@@ -60,8 +60,9 @@
         <p class="job-dates">Nov 2025 to present · Matthews, NC</p>
       </div>
       <ul>
-        <li>Own and operate a commercial and residential landscaping company, reached about $6K in a peak month in the first year.</li>
-        <li>Do the hard physical work: patios, drainage systems, grading, and full installs.</li>
+        <li>Own and operate a commercial and residential landscaping company: sales, quoting, scheduling, client communication, subcontractor coordination, and the company books in QuickBooks Online.</li>
+        <li>First eight months on the books (Feb to Oct 2026): $43.6K revenue at a 47% net margin, best month $10.4K. Peak figures, not the current run rate.</li>
+        <li>Field background: patios, drainage systems, grading, aeration, and full landscape installs.</li>
         <li>Designed and built the company website: custom botanical brand identity with hand-drawn illustration, plus a quote builder that composes complete quote-request emails with an intake checklist and no backend.</li>
       </ul>
     </article>
@@ -109,23 +110,28 @@
 
     <article class="edu-item">
       <h3>Central Piedmont Community College</h3>
-      <p class="job-dates">Junior · Mechanical Engineering Technology</p>
+      <p class="job-dates">Junior · Mechanical Engineering Technology through Fall 2026. Program change into the Artificial Intelligence Technology associate program (A25710) submitted Nov 6, 2026; registered for Spring 2027 in the new program, tuition paid.</p>
     </article>
 
     <article class="edu-item">
       <h3>University of North Carolina at Charlotte</h3>
-      <p class="job-dates">Mechanical Engineering Technology · previously attended (started in Mechanical Engineering)</p>
+      <p class="job-dates">Mechanical Engineering Technology · previously attended 2024 to 2025 (started in Mechanical Engineering)</p>
+    </article>
+
+    <article class="edu-item">
+      <h3>Weddington High School</h3>
+      <p class="job-dates">Class of 2024 · 4.4 GPA, honors · swim team captain 2023-24</p>
     </article>
   </section>
 
   <section class="entry resume-section" aria-labelledby="cert-head">
     <h2 id="cert-head">Certifications</h2>
-    <p class="skills-list">OSHA 10 - held.</p>
+    <p class="skills-list">OSHA 10 - held (earned Oct 26, 2026). GH-600, GitHub Certified: Agentic AI Developer Associate - in progress, exam not yet taken, not certified.</p>
   </section>
 
   <section class="entry resume-section" aria-labelledby="skills-head">
     <h2 id="skills-head">Skills</h2>
-    <p class="skills-list">Web Design, Artificial Intelligence, Entrepreneurship, Bookkeeping, Mechanical Aptitude, Client Interaction, Team Leadership, Sales, Customer Service, Problem-Solving, CAD, Mechanical Systems Analysis.</p>
+    <p class="skills-list">AI agents and multi-agent orchestration, AI output evaluation (rubric design, LLM judge calibration, benchmark design), API integration, TypeScript/JavaScript, Python, Luau and Roblox Studio, Blender, git/GitHub, GitHub Actions and CI/CD, Next.js, Stripe, QuickBooks Online, small business operations, sales and quoting, team leadership, staff training and performance evaluation, customer service, CAD, mechanical systems.</p>
   </section>
 
   <section class="entry resume-section" aria-labelledby="built-head">
@@ -141,10 +147,56 @@
 
     <article class="job">
       <div class="job-head">
+        <h3>LongRun Bench <span class="stamp">Public, open source</span></h3>
+      </div>
+      <p>An open benchmark (MIT) for long, multi-step AI agent runs: 85 parameterized tasks with weighted rubrics and partial credit, an LLM judge with calibration machinery, gaming resistance through runtime-drawn parameters and canary tasks, and a signature-verifying leaderboard.</p>
+      <p class="exp-links"><span class="link-label">Repo:</span> <a href="https://github.com/darek225/longrun-bench">github.com/darek225/longrun-bench</a></p>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <h3>Muse PC <span class="stamp">Built, in daily use</span></h3>
+      </div>
+      <p>A Tauri desktop app that pairs a Windows PC to an AI agent over an encrypted relay: local API lane, supervised long jobs, structured GUI control, and an approval system with an audit log. Hardening pass merged Nov 30, 2026 with the full protocol test battery green: 138 checks across ten suites, zero failures.</p>
+      <p class="exp-links"><span class="link-label">Repo:</span> <a href="https://github.com/darek225/muse-pc-app">github.com/darek225/muse-pc-app</a></p>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <h3>Offsides+ <span class="stamp">Released</span></h3>
+      </div>
+      <p>Maintained fork of the open source Offsides Android client, v1.3.2 shipped and signed Nov 16, 2026. A contributed fix to the upstream sidechat.js library was reviewed and merged by the original author.</p>
+      <p class="exp-links"><span class="link-label">Repo:</span> <a href="https://github.com/darek225/offsides-improved">github.com/darek225/offsides-improved</a></p>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <h3>Deal Snipers <span class="stamp">Live, automated</span></h3>
+      </div>
+      <p>A deal-hunting pipeline on GitHub Actions (3-hour cycle) that verifies product identity and sale price against price history before posting to Telegram and Bluesky under a strict gate: score 90 or higher and at least 50% off.</p>
+      <p class="exp-links"><span class="link-label">Channels:</span> <a href="https://t.me/thedealsnipers">t.me/thedealsnipers</a></p>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
         <h3>Bookvera <span class="stamp">In development</span></h3>
       </div>
-      <p>An AI bookkeeping plugin for QuickBooks Online: categorizing transactions, catching duplicates and anomalies, and flagging problems before they cost real money.</p>
+      <p>An AI bookkeeping plugin for QuickBooks Online: categorizing transactions, catching duplicates and anomalies, and flagging problems before they cost real money. Accuracy is evaluated on a 2,291-case corpus and calibration-gated; no paying customers yet.</p>
       <p class="exp-links"><span class="link-label">Live:</span> <a href="https://acuity-lovat.vercel.app">acuity-lovat.vercel.app</a></p>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <h3>SubBoard <span class="stamp">In development, code-complete</span></h3>
+      </div>
+      <p>A subcontractor marketplace and B2B network for Charlotte-area small businesses. Release build verified Nov 23, 2026 with 1,111 tests passing; launch waits on infrastructure decisions.</p>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <h3>Dowser <span class="stamp">In development</span></h3>
+      </div>
+      <p>An outbound prospecting data platform: contact database census-certified at 10,231,786 prospects (10,226,900 with email) from free public sources, with deduplication and unverifiable-address quarantine. Sending has not launched.</p>
     </article>
 
     <article class="job">
