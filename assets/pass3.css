@@ -3,9 +3,10 @@
 
 /* ===== A. HERO = THE DETROIT SCREEN: one big window, most of the viewport ===== */
 #android-hero{min-height:100vh;padding:10px;background:#0d141b;display:flex;align-items:center;justify-content:center}
-#ah-window{position:relative;width:97vw;height:94vh;max-width:1560px;border-radius:10px;overflow:hidden;background:#dfe9f2;box-shadow:0 24px 80px rgba(0,0,0,.55),0 0 0 1px rgba(140,190,240,.35)}
+#ah-window{position:relative;width:97vw;height:min(93vh,54.6vw);max-width:1560px;border-radius:10px;overflow:hidden;background:#dfe9f2;box-shadow:0 24px 80px rgba(0,0,0,.55),0 0 0 1px rgba(140,190,240,.35)}
 #ah-screen{position:absolute;inset:0;will-change:transform}
-#ah-video{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;background:#dfe9f2}
+#ah-video{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;background:#dfe9f2}
+@media(max-width:700px){ #ah-window{height:64vh} }
 .ah-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 42%,transparent 55%,rgba(10,25,40,.28) 100%),linear-gradient(180deg,rgba(240,248,255,.14),transparent 22%,transparent 78%,rgba(10,25,40,.22))}
 #ah-window .ah-hud{top:18px;font-size:12px;color:#0d5a94;text-shadow:0 1px 0 rgba(255,255,255,.6)}
 #ah-window .ah-hud-tl{left:22px;top:18px}
@@ -93,4 +94,49 @@ body.t-scrap .burst span,body.t-gloss .burst span{display:inline-block;animation
 @media (prefers-reduced-motion:reduce){
  .p3-orbit svg,.ah-scroll,.kit-top nav a:hover .p3-glyph,body.t-paper .job,body.t-news .stamp,body.t-flash .chapter-title,body.t-catalog .index-card{animation:none!important}
  .p3-tilt{transition:none}
+}
+
+/* ===== A2. HERO CLIP PLAYER: two stacked videos, crossfade at neutral frames ===== */
+.ah-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .12s linear;background:#dfe9f2}
+.ah-vid.ah-on{opacity:1}
+#ah-screen.ah-duck{transform:translateY(14px) rotate(1.2deg) scale(1.05)!important;transition:transform .12s}
+#ah-screen{transition:transform .3s ease-out}
+
+/* ===== B5. HOME SCROLL = ERA JOURNEY: each band a different design language ===== */
+.era-band{position:relative;padding-top:26px;padding-bottom:30px;margin-top:10px;
+  box-shadow:0 0 0 100vmax var(--bandbg,#fff);clip-path:inset(0 -100vmax);background:var(--bandbg,#fff)}
+.era-band{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+.era-band.p3-inview{opacity:1;transform:none}
+.era-gloss{--bandbg:transparent;box-shadow:none;clip-path:none;background:transparent}
+.era-aero{--bandbg:linear-gradient(180deg,#bfe6f7,#e8f8ff)}
+.era-aero .sec-title{color:#0b5f86}
+.tank-window{max-width:980px;margin:0 auto;border:2px solid rgba(255,255,255,.85);border-radius:14px;overflow:hidden;box-shadow:0 18px 44px rgba(10,80,130,.35),inset 0 1px 0 #fff;background:#0b5578}
+.tank-titlebar{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;font-family:var(--fm);font-size:12px;letter-spacing:1px;color:#06314d;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(170,220,250,.75))}
+#tank-canvas{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:pointer}
+.tank-bar{margin:0;padding:6px 12px;font-family:var(--fm);font-size:11px;letter-spacing:2px;color:#cfeeff;background:rgba(6,40,66,.85)}
+.era-source{--bandbg:#2b2b2b;color:#e8e8e8}
+.era-source .sec-title{color:#fff;font-weight:300} .era-source .sec-title::after{content:"";display:block;height:6px;background:#f60;width:38%;margin-top:8px}
+.era-source .sec-note{color:#aaa} .era-source .readout{background:#3d3d3d;border-left:5px solid #f60;color:#e8e8e8;padding:12px 14px}
+.era-win95{--bandbg:#008080}
+.era-win95 .sec-title{color:#fff;font-family:'Silkscreen',Tahoma,sans-serif;text-shadow:2px 2px 0 #000}
+.era-win95 .sec-note{color:#eaffea}
+.era-win95 .card{background:#c0c0c0!important;border:2px outset #fff!important;border-radius:0!important;box-shadow:5px 5px 0 rgba(0,0,0,.35)}
+.era-news{--bandbg:#f7f2e7}
+.era-news .sec-title{font-family:'Playfair Display',serif} .era-news .sec-head{border-bottom:3px double #222}
+.era-medieval{--bandbg:#e9d9ae}
+.era-medieval .sec-title{font-family:'IM Fell English',serif;color:#4a2f16}
+.era-fallout{--bandbg:#0a120a;color:#7dff8a}
+.era-fallout .sec-title{color:#7dff8a;text-shadow:0 0 10px rgba(125,255,138,.6);font-family:'IBM Plex Mono',monospace}
+.era-fallout .door{background:#101c10;border:3px solid #3a5f3a;color:#7dff8a;border-radius:2px}
+.era-fallout .door h3 a{color:#ffb000} .era-fallout .sec-note{color:#4caf5e}
+.era-brutal{--bandbg:#fff;color:#000}
+.era-brutal .stat{border:3px solid #000!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;color:#000!important}
+.era-teletext{--bandbg:#000;color:#fff}
+.era-teletext a{color:#0ff}
+@media (prefers-reduced-motion:reduce){ .era-band{opacity:1;transform:none;transition:none} }
+
+/* ===== NOTES: Win98 starfield backing (Pass 3 addition) ===== */
+body.t-forum .note,body.t-forum .highlight-entry{background:rgba(0,0,10,.88)}
+@media (prefers-reduced-motion:reduce){
+ body.t-forum{background-image:radial-gradient(1.5px 1.5px at 12% 22%,#fff,transparent),radial-gradient(1px 1px at 68% 8%,#cfe8ff,transparent),radial-gradient(1.5px 1.5px at 84% 36%,#fff,transparent),radial-gradient(1px 1px at 34% 58%,#ffe9a8,transparent),radial-gradient(1.5px 1.5px at 52% 82%,#fff,transparent),radial-gradient(1px 1px at 92% 74%,#ffc7ec,transparent),radial-gradient(1px 1px at 6% 88%,#fff,transparent),radial-gradient(1.5px 1.5px at 44% 14%,#fff,transparent)}
 }

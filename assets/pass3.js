@@ -114,3 +114,13 @@ if(!reduce && window.matchMedia && window.matchMedia("(pointer:fine)").matches){
 }
 window.__p3Test={components:function(){return comps.slice();},log:function(){return log.slice();},badge:function(){badge.click(); return log[log.length-1];}};
 })();
+
+/* ---------- 6. SCROLL REVEAL for era bands (home era journey) ---------- */
+(function(){
+  var bands=document.querySelectorAll(".era-band");
+  if(!bands.length) return;
+  if(reduce || !("IntersectionObserver" in window)){ bands.forEach(function(b){b.classList.add("p3-inview");}); return; }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("p3-inview"); io.unobserve(e.target); } }); },{threshold:.08});
+  bands.forEach(function(b){ io.observe(b); });
+  if(window.__p3Test) window.__p3Test.bands=function(){ return document.querySelectorAll(".era-band.p3-inview").length; };
+})();

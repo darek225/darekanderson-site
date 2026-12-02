@@ -10,12 +10,14 @@ if (b.classList.contains("t-gloss")) mode="bubbles";
 else if (b.classList.contains("t-imperial")) mode="ash";
 else if (b.classList.contains("t-medieval")) mode="embers";
 else if (b.classList.contains("t-aero")) mode="dust";
-else if (b.classList.contains("t-forum")) mode="teletext";
+else if (b.classList.contains("t-forum")) mode="starfield";
 if(!mode) return;
 var cv=document.createElement("canvas"); cv.id="bg-canvas"; cv.setAttribute("aria-hidden","true");
 document.body.insertBefore(cv, document.body.firstChild);
 var ctx=cv.getContext("2d"), W=0,H=0, mobile=window.innerWidth<640;
 var CAP = mobile?22:46, ps=[], mouse={x:-999,y:-999,down:false};
+if(mode==="starfield") CAP = mobile?80:150; /* Win98 starfield: own cap */
+var warpBoost=0;
 function resize(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}
 resize(); window.addEventListener("resize",resize);
 function R(a,c){return a+Math.random()*(c-a);}
@@ -26,6 +28,10 @@ function spawn(any){
   if(mode==="embers"){p.r=R(1,2.6);p.v=R(.3,1);p.dx=R(-.2,.2);p.a=R(.3,.9);}
   if(mode==="dust"){p.r=R(.8,2.2);p.v=R(.05,.25);p.dx=R(-.15,.15);p.a=R(.15,.5);}
   if(mode==="teletext"){p.r=18;p.v=0;p.a=R(.05,.22);p.c=["#00f","#f0f","#0ff","#ff0"][Math.floor(R(0,4))];p.x=Math.floor(p.x/18)*18;p.y=Math.floor((any?R(0,H):p.y)/18)*18;}
+  if(mode==="starfield"){ /* Win98 warp starfield: x,y in [-1,1], z depth */
+    p.x=R(-1,1); p.y=R(-1,1); p.z=R(.08,1); p.tw=R(0,6.28);
+    p.c=["#ffffff","#ffffff","#ffffff","#cfe8ff","#ffe9a8","#ffc7ec"][Math.floor(R(0,6))];
+  }
   return p;
 }
 /* Realistic Windows Vista / Frutiger Aero glass sphere (Pass 3, criterion B3):
@@ -84,6 +90,7 @@ window.addEventListener("pointerdown",function(e){
     var best=null,bd=1e9;
     ps.forEach(function(p){var d=Math.hypot(p.x-e.clientX,p.y-e.clientY); if(d<bd){bd=d;best=p;}});
     if(best&&bd<best.r+26){ best.y=H+50; for(var k=0;k<2&&ps.length<CAP+8;k++){var n=spawn(true);n.x=e.clientX+R(-30,30);n.y=e.clientY+R(-20,20);n.r=R(5,14);ps.push(n);} }
+  } else if(mode==="starfield"){ warpBoost=1; /* click = warp burst */
   } else { /* burst: push particles away from click */
     ps.forEach(function(p){var dx=p.x-e.clientX,dy=p.y-e.clientY,d=Math.hypot(dx,dy)||1; if(d<140){p.x+=dx/d*18; p.y+=dy/d*18;}});
   }
@@ -94,6 +101,7 @@ var vis=true; document.addEventListener("visibilitychange",function(){vis=!docum
 function tick(){
   requestAnimationFrame(tick);
   if(!vis) return;
+  warpBoost*=.96;
   ctx.clearRect(0,0,W,H);
   ps.forEach(function(p,i){
     var dx=p.x-mouse.x, dy=p.y-mouse.y, d=Math.hypot(dx,dy)||1;
@@ -102,6 +110,19 @@ function tick(){
       else { if(d<110){p.x+=dx/d*1.6; p.y+=dy/d*.6;} p.y-=p.v; p.x+=Math.sin(p.w+=.02)*.4; }
       if(p.y<-60){ps[i]=spawn(false);}
       drawVistaBubble(p);
+    } else if(mode==="starfield"){
+      /* warp: z decreases, project from a center that parallaxes to the pointer */
+      p.z-=(0.0016+warpBoost*0.012)*(0.4+p.z);
+      if(p.z<.06||Math.abs(p.x/p.z)>1.3||Math.abs(p.y/p.z)>1.3){ ps[i]=spawn(true); ps[i].z=1; return; }
+      var cxp=W/2+(mouse.x-W/2)*.04, cyp=H/2+(mouse.y-H/2)*.04;
+      var sx=cxp+(p.x/p.z)*W*.5, sy=cyp+(p.y/p.z)*H*.5;
+      var sz=(1-p.z)*2.6+.4, tw=.55+.45*Math.sin(p.tw+=.09);
+      if(warpBoost>0.01){ /* streaks while warping */
+        ctx.strokeStyle=p.c; ctx.globalAlpha=.5*tw;
+        ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx-(p.x)*sz*7,sy-(p.y)*sz*7);ctx.stroke();ctx.globalAlpha=1;
+      }
+      ctx.fillStyle=p.c; ctx.globalAlpha=Math.min(1,tw*(1.15-p.z));
+      ctx.fillRect(sx-sz/2,sy-sz/2,sz,sz); ctx.globalAlpha=1;
     } else if(mode==="teletext"){
       if(d<70) p.a=Math.min(.6,p.a+.05); else if(p.a>.22) p.a-=.002;
       ctx.fillStyle=p.c; ctx.globalAlpha=p.a; ctx.fillRect(p.x,p.y,16,16); ctx.globalAlpha=1;
