@@ -311,4 +311,12 @@ checks (idle = 20.0s ping-pong; spokes <= 3.05s), and the static
 CSS/HTML assertions of 10b/10c.
 
 ### 10e. Live verification
-(appended after deploy)
+Verified 2026-12-01 22:25 ET (after merge 29e807c pushed to origin/main;
+note: main had advanced with a polish pass, index.html auto-merged, the
+report's append conflict was resolved keeping both sections):
+- Live assets/android-hero.js contains TAGLINE_LINES + bridgeTo.
+- sha256 live idle.mp4 = 6ceebaa3a56bd6f2... == local ping-pong encode;
+  live reach-poke.mp4 = 500ccdcdd9ee75ef... == local corrected encode.
+- assets/photos/android-neutral.jpg serves 200 (43163 bytes, == local);
+  live home references ah-still + android-neutral.jpg; live pass3.css
+  carries the plate/blend/100vw rules (9 marker matches).
