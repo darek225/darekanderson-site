@@ -1003,6 +1003,187 @@ body.t-gloss .era-teletext .term li:hover b{color:#fff}
 .ah-dialog a:hover,.ah-dialog a:focus-visible{
   text-shadow:0 0 10px var(--ah-edge,#7fd4ff)}
 
+/* ===== PASS 121 — the machines caret blinks while its row is read =====
+   Pass 102 woke the caret (step + flare on hover); under the
+   pointer it now blinks on pl-blink — the DOS cursor idiom
+   completed. The flare rides the blink: lit, then dark. */
+body.t-gloss .era-source .readout .row:hover .name::before,
+body.t-gloss .era-source .readout .row:focus-within .name::before{
+  animation:pl-blink 1.06s steps(2,start) infinite}
+
+/* ===== PASS 122 — menu numbers take the full edge color =====
+   pass3 holds .ah-mi at a 65% mix of --ah-edge even while
+   pass 28 slides it and its row lights; on hover/focus the
+   number takes the sampled edge color outright. The
+   transition re-states pass 28's with color added. */
+.ah-menu a .ah-mi{transition:transform .18s ease,color .18s ease}
+.ah-menu a:hover .ah-mi,.ah-menu a:focus-visible .ah-mi{color:var(--ah-edge)}
+
+/* ===== PASS 123 — the SECTION bar's letters open on door hover =====
+   Passes 87/108/118's label idiom, in the doors' Tahoma:
+   the .no bar's letterspace opens as the door is read.
+   The transition re-states pass 11's filter with
+   letter-spacing added, so the wake survives. */
+body.t-gloss .era-doors .door .no{transition:filter .2s ease,letter-spacing .25s ease}
+body.t-gloss .era-doors .door:hover .no,
+body.t-gloss .era-doors .door:focus-within .no{letter-spacing:.22em}
+
+/* ===== PASS 124 — the drop cap's border lands with its ink =====
+   Pass 105's twin: as the boxed initial fills on screed
+   hover, its 2px rule thickens to 3px — the stamp's edge
+   arrives with the ink. The transition re-states pass
+   105's with border-width added. */
+body.t-gloss .era-news .screed p:nth-of-type(2)::first-letter{
+  transition:background-color .3s ease,color .3s ease,border-width .3s ease}
+body.t-gloss .era-news .screed:hover p:nth-of-type(2)::first-letter{border-width:3px}
+
+/* ===== PASS 125 — the caustic pools brighten as you lean in =====
+   Passes 75/115 lean the glass and the hint toward the
+   pointer; the light itself (passes 18/47/84) now leans
+   too — a filter step on both pools while the wrap is
+   hovered. Opacity stays with pass 47's crossfade;
+   filter is the free channel. */
+.tank-wrap::before,.era-aero::before{transition:filter .45s ease}
+.tank-wrap:hover::before{filter:brightness(1.45)}
+.era-aero:has(.tank-wrap:hover)::before{filter:brightness(1.45)}
+
+/* ===== PASS 126 — the study stamps' ink deepens under the hand =====
+   pass3 already holds the stamp's color and border at
+   full brick (#7a1f1f, !important), so the deepening
+   lands where the ink actually lives: pass 30's grain
+   doubles its alpha and an ink-bleed shadow pools
+   inside the border as the stamp straightens (pass 89).
+   The transition re-states pass 89's with box-shadow. */
+body.t-gloss .era-medieval .stamp{transition:transform .3s ease,box-shadow .3s ease}
+body.t-gloss .era-medieval .scrap:hover .stamp,
+body.t-gloss .era-medieval .scrap:focus-within .stamp{
+  box-shadow:inset 0 0 0 1px rgba(122,31,31,.30),inset 0 0 14px rgba(122,31,31,.16)}
+body.t-gloss .era-medieval .scrap:hover .stamp::after,
+body.t-gloss .era-medieval .scrap:focus-within .stamp::after{
+  background:repeating-linear-gradient(63deg,transparent 0 7px,rgba(122,31,31,.13) 7px 8px,transparent 8px 13px)}
+
+/* ===== PASS 127 — the reticle corners go amber on the press =====
+   Pass 49's corners rest and hover in phosphor green;
+   while the door is pressed they take the .no chip's
+   amber (#ffb000, passes 65/73) — the targeting
+   computer confirms the shot. Border-color joins
+   pass 49's transition list. */
+body.t-gloss .era-fallout .door .no::before,
+body.t-gloss .era-fallout .door .no::after,
+body.t-gloss .era-fallout .door .btn::before,
+body.t-gloss .era-fallout .door .btn::after{
+  transition:opacity .25s ease,transform .25s ease,border-color .18s ease}
+body.t-gloss .era-fallout .door:active .no::before{border-top-color:#ffb000;border-left-color:#ffb000}
+body.t-gloss .era-fallout .door:active .no::after{border-top-color:#ffb000;border-right-color:#ffb000}
+body.t-gloss .era-fallout .door:active .btn::before{border-bottom-color:#ffb000;border-left-color:#ffb000}
+body.t-gloss .era-fallout .door:active .btn::after{border-bottom-color:#ffb000;border-right-color:#ffb000}
+
+/* ===== PASS 128 — the brutal table's paper darkens under the hand =====
+   Pass 29 ruled the cells' ground; while the strip is
+   hovered the paper itself takes a step of shade — an
+   inset shade over pass3's white, so the whole table
+   answers, not one cell. */
+body.t-gloss .era-brutal .cell{transition:box-shadow .3s ease}
+body.t-gloss .era-brutal .counter-strip:hover .cell{
+  box-shadow:inset 0 0 0 999px rgba(0,0,0,.05)}
+
+/* ===== PASS 129 — the SEARCH entry takes the gloss glow =====
+   Pass 116 warmed CD RACK, pass 52 neons the ARCADE;
+   SEARCH, the other utility destination, takes the
+   gloss band's azure — the light the hero plates
+   sample. Hover-only, like its siblings. */
+.kit-top a[href$="search.html"]:hover{text-shadow:0 0 9px rgba(127,212,255,.65)}
+
+/* ===== PASS 130 — the CTA rim fires on the press too =====
+   Pass 101 lit the rim on hover/focus; the press kept
+   pass 5's bare inset. The rim and glow now survive
+   into :active, laid over the press depth — the
+   palette is there when the button goes down. */
+body.t-gloss .era-gloss .btn:active{
+  box-shadow:inset 0 2px 6px rgba(0,30,60,.35),
+  0 0 0 2px hsl(var(--plx-hW) var(--plx-s) 74% / .8),
+  0 0 24px hsl(var(--plx-hW) var(--plx-s) var(--plx-l) / .45)}
+
+/* ===== PASS 131 — Fallout button labels open for the keyboard =====
+   Pass 87 opened the labels on hover only; the buttons
+   are links, and the keyboard now gets the same spread.
+   The transition is pass 87's own. */
+body.t-gloss .era-fallout .door .btn:focus-visible{letter-spacing:.14em}
+
+/* ===== PASS 132 — the stat hint takes the azure =====
+   Pass 118 opened the pills' labels and deliberately
+   left the .src hint flat; when the pill lights
+   (passes 6/31/111) the hint now takes the gloss
+   azure — #0b76c4, pass 1's 4.9:1 on white. */
+body.t-gloss .era-gloss .stat .src{transition:color .25s ease}
+body.t-gloss .era-gloss .stat:hover .src,
+body.t-gloss .era-gloss .stat:focus-visible .src{color:#0b76c4}
+
+/* ===== PASS 133 — the machines leaders deepen on the read line =====
+   Pass 35 strung the dotted leaders at 35% orange and
+   left them flat while the row's name, caret and value
+   all light (passes 12/102/58); the dots on the hovered
+   row now deepen to 80% — the line you read is the
+   line that's lit. */
+body.t-gloss .era-source .readout .row::after{transition:border-bottom-color .2s ease}
+body.t-gloss .era-source .readout .row:hover::after{border-bottom-color:rgba(255,102,0,.8)}
+
+/* ===== PASS 134 — door titles draw for the keyboard =====
+   Pass 11's underline draw fired on door hover only;
+   the title links are focusable, and focus-within now
+   draws the same rule — the parity passes 67/107
+   already keep in their bands. */
+body.t-gloss .era-doors .door:focus-within h3 a{background-size:100% 2px}
+
+/* ===== PASS 135 — the news ghost inks in for the keyboard =====
+   Pass 77 inked the ghost button on hover only; it is
+   a link, and focus-visible now takes the same brick
+   wash, border and type. The transition is pass 77's. */
+body.t-gloss .era-news .screed .btn-ghost:focus-visible{
+  background:rgba(122,31,31,.08);border-color:#7a1f1f;color:#7a1f1f}
+
+/* ===== PASS 136 — XP caption buttons answer the keyboard =====
+   Pass 93 lit the caption buttons under the pointer
+   only; they are real buttons, and focus-visible now
+   takes the same brightness — the close button's red
+   glow included. */
+body.t-gloss .era-xp .xp-b:focus-visible{filter:brightness(1.35)}
+body.t-gloss .era-xp .xp-close:focus-visible{filter:brightness(1.25);
+  box-shadow:0 0 9px rgba(255,92,60,.85)}
+
+/* ===== PASS 137 — footer badges letterspace open on hover =====
+   Passes 87/108/118's label idiom, in the footer's
+   register: the badge text opens a step as the badge
+   flips to its Ceefax block (pass 74). Letter-spacing
+   joins pass 74's transition list. */
+body.t-gloss .era-teletext .fbadge{
+  transition:transform .16s ease,border-color .16s ease,background .16s ease,color .16s ease,letter-spacing .25s ease}
+body.t-gloss .era-teletext .fbadge:hover{letter-spacing:.06em}
+
+/* ===== PASS 138 — XP card art wakes for the keyboard =====
+   Pass 8's zoom and grade fired on card hover only;
+   the cards hold links, and focus-within now wakes
+   the art the same way — the parity pass 57 keeps
+   for the cards' hover life. */
+body.t-gloss .era-xp .card:focus-within a.art img{
+  transform:scale(1.05);filter:saturate(1.1) contrast(1.03)}
+
+/* ===== PASS 139 — the tank hint's rim goes full white =====
+   Pass 115 brightened the hint's ground on wrap hover;
+   its pass-18 border sat at 65% white. The rim now
+   completes the lean-in: full white while the pointer
+   is over the water. */
+.tank-hint{transition:border-color .45s ease}
+.tank-wrap:hover .tank-hint{border-color:rgba(255,255,255,.95)}
+
+/* ===== PASS 140 — machines values hold tabular figures =====
+   Passes 29/81 steadied the counters and the stats;
+   the readout's values were the last proportional
+   figures on the page. Tabular now, so pass 26's
+   type-on reveals each value without the line
+   shivering as the digits land. */
+body.t-gloss .era-source .readout .val{font-variant-numeric:tabular-nums}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss .hero h1 .alt,.reroll.pl-spin,#grid.pl-shuffle .card,
@@ -1039,6 +1220,8 @@ body.t-gloss .era-teletext .term li:hover b{color:#fff}
   .tank-hint.pl-ripple,
   body.t-gloss .era-teletext .term:hover>p:first-of-type,
   body.t-gloss .era-teletext .term:focus-within>p:first-of-type,
+  body.t-gloss .era-source .readout .row:hover .name::before,
+  body.t-gloss .era-source .readout .row:focus-within .name::before,
   .pl-pagelight{animation:none!important}
   html{scroll-behavior:auto}
   body.t-gloss .btn,body.t-gloss .reroll,
