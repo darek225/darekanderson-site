@@ -116,7 +116,7 @@ function loadPlayer(w) {
   vm.runInContext(src, w.sandbox, { filename: "android-hero.js" });
   return w.sandbox.window.__androidTest;
 }
-const FWD = 1100; /* > reveal 260 + canplay fallback 450 + fade-out 270 */
+const FWD = 1500; /* > still-in 460 + canplay fallback 450 + bridge clear 470 (hero-feel 450ms crossfades) */
 
 /* ================= world 1: main flow ================= */
 now = 0; timers = [];
@@ -168,21 +168,23 @@ eq(S().stillOn, true, "exit bridge: still in at spoke end");
 advance(FWD);
 eq(S().current, "idle", "exit bridge: back on idle");
 
-/* poke interrupts look via bridge */
+/* hero-feel state machine: hard lock — requests during a spoke are
+   DROPPED, never queued, never interrupting (reach-poke excepted) */
 T.look("right"); advance(FWD);
 eq(S().current, "look-right", "look-right playing");
+eq(T.poke("left"), false, "poke during a look is dropped");
+eq(S().current, "look-right", "look uninterrupted by dropped poke");
+(function () { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; a.fire("ended"); })();
+advance(FWD);
+eq(S().current, "idle", "return to idle after look");
 T.poke("left"); advance(FWD);
-eq(S().current, "poke-left", "poke interrupts look via bridge");
-
-/* queue depth 1: poke during poke */
-T.poke("right");
-eq(S().queued, "poke-right", "poke during poke queued");
+eq(S().current, "poke-left", "poke from idle plays");
+eq(T.poke("right"), false, "poke during poke dropped, not queued");
+eq(S().queued, null, "queue stays empty (drops, not queues)");
+ok(S().dropped >= 2, "drops counted (got " + S().dropped + ")");
 (function () { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; a.fire("ended"); })();
 advance(FWD);
-eq(S().current, "poke-right", "queued poke plays after bridge");
-(function () { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; a.fire("ended"); })();
-advance(FWD);
-eq(S().current, "idle", "return to idle after queued poke");
+eq(S().current, "idle", "return to idle after spoke (no queued spoke fires)");
 
 /* zones at full-bleed 1280x800 */
 function pd(x, y) { w.win.fire("pointerdown", { target: { closest: () => null }, clientX: x, clientY: y }); }
@@ -192,9 +194,10 @@ pd(627, 400); advance(FWD); eq(S().current, "poke-nose", "nose box -> poke-nose"
 pd(563, 400); advance(FWD); eq(S().current, "poke-left", "screen-left cheek -> poke-left"); endActive();
 pd(717, 400); advance(FWD); eq(S().current, "poke-right", "screen-right cheek -> poke-right"); endActive();
 
-/* ambient via bridge */
+/* ambient via bridge (advance past the post-spoke cooldown first) */
+advance(6000);
 const pick = T.ambientNow();
-ok(["look-down", "look-up", "smirk"].includes(pick), "ambient pick valid");
+ok(["look-down", "look-up", "smirk", "stare", "cock", "nod", "laugh"].includes(pick), "ambient pick valid (weighted pool)");
 advance(FWD); eq(S().current, pick, "ambient plays via bridge");
 eq(T.ambientNow(), null, "ambient blocked while busy");
 endActive();
@@ -247,12 +250,12 @@ advance(400);
 eq(w.locationStub._href, "news.html", "fallback: fade-only navigation when clips not ready");
 
 /* ================= static checks: files, durations, CSS, HTML ================= */
-const clips = ["idle", "look-left-pp", "look-right-pp", "poke-left", "poke-right", "poke-nose", "poke-top", "look-down", "look-up", "smirk", "reach-poke"];
+const clips = ["idle", "look-left-pp", "look-right-pp", "poke-left", "poke-right", "poke-nose", "poke-top", "look-down", "look-up", "smirk", "reach-poke", "laugh", "stare", "cock", "nod"];
 clips.forEach(c => ok(fs.existsSync(ROOT + "/assets/video/hero-clips/" + c + ".mp4"), "file exists " + c));
 function dur(f) { return parseFloat(cp.execSync("ffprobe -v error -show_entries format=duration -of csv=p=0 " + f).toString()); }
 clips.forEach(c => {
   const d = dur(ROOT + "/assets/video/hero-clips/" + c + ".mp4");
-  if (c === "idle") ok(Math.abs(d - 20) < 0.1, "idle ping-pong 20s (got " + d + ")");
+  if (c === "idle") ok(Math.abs(d - 3) < 0.15, "idle ping-pong 3s (36f fwd+rev, hero-feel) (got " + d + ")");
   else ok(d <= 3.55, "duration cap " + c + " (got " + d + ")");
 });
 const css = fs.readFileSync(ROOT + "/assets/pass3.css", "utf8");
@@ -263,7 +266,12 @@ ok(css.includes(".ah-blend"), "CSS: bottom blend strip");
 ok(css.includes("@property --ah-edge"), "CSS: ambient edge var registered");
 ok(css.includes("clip-path:polygon(16px 0"), "CSS: menu chamfered clip-path");
 ok(css.includes("clip-path:polygon(0 0,calc(100% - 16px) 0"), "CSS: dialog mirrored chamfer");
-ok(css.includes("backdrop-filter:blur(9px)"), "CSS: glass backdrop blur");
+ok(css.includes("backdrop-filter:blur(16px)"), "CSS: glass backdrop blur (hero-feel 16px)");
+ok(css.includes("brightness(.52)"), "CSS: backdrop brightness carries the darkening (transparent plates)");
+ok(css.includes("#ah-gaze"), "CSS: smooth-gaze wrapper rule");
+ok(css.includes("ah-glitch-anim"), "CSS: micro-glitch keyframes");
+ok(css.includes(".ah-dip"), "CSS: transition dip rule");
+ok(css.includes("opacity .45s"), "CSS: 450ms crossfades");
 ok(css.includes("--sheen-x"), "CSS: specular sheen vars");
 ok(css.includes("drop-shadow(0 0 6px"), "CSS: luminous edge glow follows clip");
 ok(!css.includes(".ah-hud"), "CSS: no ah-hud rules remain");
@@ -271,6 +279,7 @@ ok(css.includes("z-index:5"), "CSS: overlays above video/still");
 ok(css.includes(".ah-tag-link"), "CSS: tagline link affordance");
 const html = fs.readFileSync(ROOT + "/index.html", "utf8");
 ok(html.includes('id="ah-still"'), "HTML: still img present");
+ok(html.includes('id="ah-gaze"'), "HTML: gaze wrapper present");
 ok(html.includes("android-neutral.jpg"), "HTML: neutral poster used");
 ok(html.includes('class="ah-blend"'), "HTML: blend div present");
 ok(!html.includes('id="ah-status"'), "HTML: STATUS readout removed");

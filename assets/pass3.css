@@ -7,11 +7,18 @@
    The hero now owns the whole viewport: no cap, no padding, no frame. */
 #android-hero{min-height:100vh;min-height:100svh;padding:0;background:#dfe9f2;display:block;max-width:none;width:100%;margin:0}
 #ah-window{position:relative;width:100vw;height:100vh;height:100svh;max-width:none;border:0;border-radius:0;overflow:hidden;background:#dfe9f2;box-shadow:none;margin:0}
-#ah-screen{position:absolute;inset:0;will-change:transform;z-index:1}
+#ah-screen{position:absolute;inset:0;will-change:transform;z-index:1;perspective:900px;transition:transform .3s ease-out,filter .15s ease}
+/* transition dip: peaks mid-bridge, hides the pose micro-jump between
+   two generations of the same neutral frame */
+#ah-screen.ah-dip{filter:blur(2px) brightness(1.04)}
+/* smooth gaze wrapper: the video/still stack rides a lerped 3D
+   transform (android-hero.js, 0.08/frame) so the head presence follows
+   the cursor continuously; clips are NOT swapped for tracking */
+#ah-gaze{position:absolute;inset:0;transform-origin:50% 42%;will-change:transform;z-index:1}
 /* poster bridge still: pixel-identical to idle's first frame (extracted
    from idle.mp4 itself). Fades in over every spoke boundary so no reset
    is ever visible; the clip swap happens underneath it. */
-#ah-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .25s linear;z-index:2;pointer-events:none}
+#ah-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .45s linear;z-index:2;pointer-events:none}
 #ah-still.ah-on{opacity:1}
 /* bottom blend: hero melts into the gloss band below (no hard seam) */
 .ah-blend{position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(180deg,rgba(143,212,255,0),#8fd4ff);z-index:2;pointer-events:none}
@@ -31,9 +38,12 @@
      --ah-glow  edge-glow strength, from the scene luminance
    plus --sheen-x/--sheen-y, the smoothed cursor position, which rakes
    a specular highlight across every panel. The sampler clamps its
-   output (edge lightness pinned, tint capped, plate base stays deep
-   navy at .84 alpha) so menu text holds WCAG AA at any scene extreme
-   — plateContrast() in android-hero.js, asserted in the harness.
+   output (edge lightness pinned, tint capped) so menu text holds
+   WCAG AA at any scene extreme — plateContrast() in android-hero.js,
+   asserted in the harness. Hero-feel: the plates dropped to ~.47
+   alpha (Darek: "the buttons should be more transparent"); the
+   darkening is now done by backdrop-filter brightness(.52) + a
+   stronger blur, and plateContrast() models exactly that stack.
    Panels sit at z-index 5, above video (1), still (2) and blend (2).
    Registered @property types let the ambient variables themselves
    transition, so light changes glide instead of snapping (where
@@ -49,9 +59,9 @@
 .ah-menu,.ah-dialog,.ah-scroll{
   background:
     radial-gradient(360px 230px at var(--sheen-x) var(--sheen-y),rgba(255,255,255,.17),rgba(255,255,255,0) 58%),
-    linear-gradient(155deg,rgba(18,46,74,.88),rgba(7,22,38,.84) 55%,rgba(11,32,54,.86)),
+    linear-gradient(155deg,rgba(10,26,44,.50),rgba(4,13,24,.44) 55%,rgba(6,19,34,.47)),
     linear-gradient(color-mix(in srgb,var(--ah-tint) 16%,transparent),color-mix(in srgb,var(--ah-tint) 16%,transparent));
-  backdrop-filter:blur(9px) saturate(1.3);-webkit-backdrop-filter:blur(9px) saturate(1.3);
+  backdrop-filter:blur(16px) saturate(1.35) brightness(.52);-webkit-backdrop-filter:blur(16px) saturate(1.35) brightness(.52);
   box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ah-edge) 55%,transparent),
     inset 0 1px 0 rgba(255,255,255,.22),
     0 16px 36px rgba(3,12,22,.38);
@@ -75,6 +85,18 @@
 @keyframes ah-ring{to{transform:scale(6);opacity:0}}
 /* parallax: menu + dialog counter-shift a few px against the aim move */
 .ah-menu,.ah-dialog{transform:translate3d(var(--aimpx,0px),var(--aimpy,0px),0)}
+/* micro-glitch (hero-feel): 120-180ms slice jitter + RGB fringe on ONE
+   window, then clean. JS adds .ah-glitch with an inline
+   animation-duration; Detroit-machine vibe, not corruption. */
+.ah-menu.ah-glitch,.ah-dialog.ah-glitch{animation-name:ah-glitch-anim;animation-timing-function:steps(2,end);animation-fill-mode:both}
+@keyframes ah-glitch-anim{
+ 0%{transform:translate3d(var(--aimpx,0px),var(--aimpy,0px),0)}
+ 22%{transform:translate3d(calc(var(--aimpx,0px) + 2px),var(--aimpy,0px),0);filter:drop-shadow(2px 0 rgba(255,40,80,.45)) drop-shadow(-2px 0 rgba(0,229,255,.45)) brightness(1.12)}
+ 48%{transform:translate3d(calc(var(--aimpx,0px) - 1px),calc(var(--aimpy,0px) + 1px),0);filter:drop-shadow(-1px 0 rgba(255,40,80,.35)) drop-shadow(1px 0 rgba(0,229,255,.35)) brightness(.94)}
+ 71%{transform:translate3d(calc(var(--aimpx,0px) + 1px),var(--aimpy,0px),0);filter:drop-shadow(1px 0 rgba(255,40,80,.3)) drop-shadow(-1px 0 rgba(0,229,255,.3))}
+ 100%{transform:translate3d(var(--aimpx,0px),var(--aimpy,0px),0)}
+}
+@media (prefers-reduced-motion: reduce){ .ah-menu.ah-glitch,.ah-dialog.ah-glitch{animation:none} #ah-screen.ah-dip{filter:none} }
 /* page transitions: destinations fade in (animation only, never a
    visibility gate), the home page fades out under the reach-poke */
 @keyframes p3pagein{from{opacity:0}}
@@ -179,9 +201,9 @@ body.t-scrap .burst span,body.t-gloss .burst span{display:inline-block;animation
 }
 
 /* ===== A2. HERO CLIP PLAYER: two stacked videos, crossfade at neutral frames ===== */
-.ah-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .25s linear;background:#dfe9f2;z-index:1}
+.ah-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .45s linear;background:#dfe9f2;z-index:1}
 .ah-vid.ah-on{opacity:1}
-#ah-screen{transition:transform .3s ease-out}
+#ah-screen{transition:transform .3s ease-out,filter .15s ease}
 
 /* ===== B5. HOME SCROLL = ERA JOURNEY: each band a different design language ===== */
 .era-band{position:relative;padding-top:26px;padding-bottom:30px;margin-top:10px;

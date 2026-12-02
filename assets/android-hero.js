@@ -59,7 +59,31 @@
      at any scene extreme (see clampAmbient + plateContrast).
    Reduced motion or data-saver: poster still only; a tap still plays a
    poke spoke if the clips have loaded. Ambient light is sampled once,
-   statically; no sheen tracking. */
+   statically; no sheen tracking.
+   Hero-feel pass (Darek 22:37-22:38 ET: "very glitched and choppy",
+   "tons of cuts", "easy to overload"):
+   - INPUT DISCIPLINE: a strict state machine (IDLE / SPOKE / REACH).
+     One spoke at a time under a hard lock; clicks during a spoke are
+     DROPPED, never queued. pointermove only records; all evaluation
+     happens once per rAF frame. Ambient never fires during a spoke or
+     reach and sits out a post-spoke cooldown.
+   - SMOOTH GAZE: cursor following is a lerped 3D transform on the
+     #ah-gaze wrapper (rotateY/rotateX <= 2.5deg, translate <= 6px,
+     lerp 0.08/frame), NOT clip swaps. Discrete look clips fire only
+     on zone ENTRY (far left/right/up/down) with a >=1.2s cooldown.
+   - TRANSITION MASKING: poster bridge kept, crossfades lengthened to
+     ~450ms, plus a mid-transition dip (blur 2px + brightness 1.04)
+     on #ah-screen that hides pose micro-jumps. All spokes re-trimmed
+     by min-diff search (+/-10 frames) against the poster.
+   - NEW CLIPS: eyes-open idle (ping-ponged in the encode), laugh,
+     cold stare, head cock, slow nod, new smirk — ambient rotation is
+     weighted, laugh rarest.
+   - GLASS: plates are more transparent (~.47 alpha) with a stronger
+     blur + backdrop brightness(.52) doing the darkening, so the
+     contrast contract (plateContrast) still holds AA.
+   - GLITCH: every 9-20s one hero window gets a 120-180ms micro-glitch
+     (slice jitter + RGB fringe); occasionally one rides a transition.
+     Never during a reach, never under reduced motion. */
 (function(){
 "use strict";
 var win=document.getElementById("ah-window"); if(!win) return;
@@ -67,10 +91,14 @@ var screen=document.getElementById("ah-screen"),
     vids=[document.getElementById("ah-vid-a"), document.getElementById("ah-vid-b")],
     still=document.getElementById("ah-still");
 if(!vids[0]) return;
-var SRC={idle:"assets/video/hero-clips/idle.mp4","look-left":"assets/video/hero-clips/look-left-pp.mp4","look-right":"assets/video/hero-clips/look-right-pp.mp4","poke-left":"assets/video/hero-clips/poke-left.mp4","poke-right":"assets/video/hero-clips/poke-right.mp4","poke-nose":"assets/video/hero-clips/poke-nose.mp4","poke-top":"assets/video/hero-clips/poke-top.mp4","look-down":"assets/video/hero-clips/look-down.mp4","look-up":"assets/video/hero-clips/look-up.mp4",smirk:"assets/video/hero-clips/smirk.mp4","reach-poke":"assets/video/hero-clips/reach-poke.mp4"};
+var SRC={idle:"assets/video/hero-clips/idle.mp4","look-left":"assets/video/hero-clips/look-left-pp.mp4","look-right":"assets/video/hero-clips/look-right-pp.mp4","poke-left":"assets/video/hero-clips/poke-left.mp4","poke-right":"assets/video/hero-clips/poke-right.mp4","poke-nose":"assets/video/hero-clips/poke-nose.mp4","poke-top":"assets/video/hero-clips/poke-top.mp4","look-down":"assets/video/hero-clips/look-down.mp4","look-up":"assets/video/hero-clips/look-up.mp4",smirk:"assets/video/hero-clips/smirk.mp4","reach-poke":"assets/video/hero-clips/reach-poke.mp4",laugh:"assets/video/hero-clips/laugh.mp4",stare:"assets/video/hero-clips/stare.mp4",cock:"assets/video/hero-clips/cock.mp4",nod:"assets/video/hero-clips/nod.mp4"};
 var reduce=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var saveData=!!(navigator.connection && navigator.connection.saveData);
 var log=[], cur=0, current="idle", pending=null, queued=null, busy=false, clipsReady=false;
+/* interaction state machine: IDLE -> SPOKE -> IDLE, IDLE -> REACH -> IDLE.
+   Hard lock: while pstate is not IDLE, spoke requests are dropped. */
+var S_IDLE=0, S_SPOKE=1, S_REACH=2, pstate=S_IDLE;
+var spokesStarted=0, droppedReqs=0, lastSpokeEnd=0;
 /* ================= TAGLINE_LINES =================
    Darek supplies the lines; edit ONLY this list. One entry is picked
    at random per page load. Entries are { text, href? }: a line with
@@ -95,12 +123,16 @@ var TAGLINE_LINES=[
 })();
 function active(){return vids[cur];} function idleEl(){return vids[1-cur];}
 window.__androidTest={
-  state:function(){return {current:current,busy:busy,pending:pending,queued:queued,bridging:bridging,stillOn:!!(still&&still.classList.contains("ah-on")),lastAmbient:lastAmbient,aim:{x:aimTgt.x,y:aimTgt.y,z:aimTgt.z,on:aimOn},playing:!active().paused,src:(active().currentSrc||"").split("/").pop()};},
+  state:function(){return {current:current,busy:busy,pending:pending,queued:queued,bridging:bridging,pstate:pstate,spokesStarted:spokesStarted,dropped:droppedReqs,stillOn:!!(still&&still.classList.contains("ah-on")),lastAmbient:lastAmbient,aim:{x:aimTgt.x,y:aimTgt.y,z:aimTgt.z,on:aimOn},playing:!active().paused,src:(active().currentSrc||"").split("/").pop()};},
   log:function(){return log.slice();},
-  poke:function(zone){ requestSpoke(zone==="left"?"poke-left":zone==="right"?"poke-right":zone==="top"?"poke-top":"poke-nose", true); },
-  look:function(dir){ requestSpoke(dir==="left"?"look-left":"look-right", false); },
+  poke:function(zone){ return requestSpoke(zone==="left"?"poke-left":zone==="right"?"poke-right":zone==="top"?"poke-top":"poke-nose", true); },
+  look:function(dir){ return requestSpoke(dir==="left"?"look-left":"look-right", false); },
   ambientNow:function(){ return fireAmbient(); },
+  pickAmbient:function(){ return pickAmbient(); },
   aimFor:function(el){ return computeAim(el); },
+  gaze:function(){ return {x:gz.x,y:gz.y,tx:tx,ty:ty}; },
+  step:function(n){ for(var i=0;i<(n||1);i++) frameStep(); },
+  glitch:function(){ return glitchOnce(150); },
   ambient:{ clamp:clampAmbient, contrast:plateContrast, sample:sampleAmbient,
             state:function(){ return ambState; } }
 };
@@ -141,10 +173,11 @@ function preload(done){
    into CSS variables on #ah-window (--ah-edge luminous edge color,
    --ah-tint glass wash, --ah-glow edge-glow strength). The clamp is
    the readability contract: edge lightness is pinned at 0.66, tint
-   saturation is capped, and the plate base in CSS stays a deep
-   84%-alpha navy, so plateContrast() (worst case: plate composited
-   over the sampled scene itself) holds AA for the menu text at any
-   scene extreme — asserted in the harness. Sampling pauses when the
+   saturation is capped, and the plate stack (hero-feel: ~.47-alpha
+   near-black navy over a backdrop-filter brightness(.52) backdrop)
+   keeps plateContrast() (worst case: plate composited over the
+   sampled scene itself) at AA for the menu text at any scene
+   extreme — asserted in the harness. Sampling pauses when the
    hero is off-screen (IntersectionObserver) or the tab is hidden.
    No canvas 2d (stub/old browser) = sampling silently disables and
    the CSS default variables carry the look. */
@@ -193,11 +226,14 @@ function relLum(r,g,b){
   return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b);
 }
 function plateContrast(ar,ag,ab,dr,dg,db){
-  /* worst case: the glass plate (deep navy, alpha .84, plus a .14 tint
-     wash) composited directly over the sampled scene color; text is
-     the menu's #dceefb. Returns the WCAG contrast ratio. */
+  /* worst case, hero-feel plates: the glass is now ~.47 alpha over a
+     backdrop the CSS darkens with backdrop-filter brightness(.52)
+     (plus blur), then a .14 tint wash. Model exactly that: scene is
+     dimmed to 52% by the backdrop filter, the near-black navy base
+     (6,19,33) composites at .47 over it, tint wash at .14 on top.
+     Text is the menu's #dceefb. Returns the WCAG contrast ratio. */
   var cl=clampAmbient(ar,ag,ab,dr,dg,db), t=cl.tintRgb;
-  var pr=(7*.84+ar*.16)*.86+t[0]*.14, pg=(22*.84+ag*.16)*.86+t[1]*.14, pb=(38*.84+ab*.16)*.86+t[2]*.14;
+  var pr=(6*.47+(ar*.52)*.53)*.86+t[0]*.14, pg=(19*.47+(ag*.52)*.53)*.86+t[1]*.14, pb=(33*.47+(ab*.52)*.53)*.86+t[2]*.14;
   var lt=relLum(220,238,251), lp=relLum(pr,pg,pb);
   return Math.round(((lt+0.05)/(lp+0.05))*100)/100;
 }
@@ -229,13 +265,21 @@ function sampleAmbient(){
   return res;
 }
 /* ---------- switching: the poster bridge ----------
-   bridgeTo(name): fade the poster still IN (250ms) over the playing
+   bridgeTo(name): fade the poster still IN (~450ms) over the playing
    clip, swap clips underneath it, fade the still OUT over the new
-   clip's neutral first frames. The swap itself is never seen. */
+   clip's neutral first frames. The swap itself is never seen. A dip
+   (blur 2px + brightness 1.04 on #ah-screen, peaking mid-transition)
+   hides the pose micro-jump between two generations of the same
+   neutral frame. Occasionally a <=120ms micro-glitch rides along. */
 var bridging=false, bridgeNext=null;
 function bridgeTo(name){
   if(bridging){ bridgeNext={name:name}; return; }
   bridging=true;
+  if(screen&&screen.classList){
+    screen.classList.add("ah-dip");
+    setTimeout(function(){ screen.classList.remove("ah-dip"); },300);
+  }
+  if(!reduce && Math.random()<0.3) setTimeout(function(){ glitchOnce(110); },430);
   var reveal=function(){
     var from=active(), to=idleEl();
     if(from._spokeH){ from.removeEventListener("ended",from._spokeH); from._spokeH=null; }
@@ -246,6 +290,9 @@ function bridgeTo(name){
       var p=to.play(); if(p&&p.catch) p.catch(function(){});
       to.classList.add("ah-on");
       cur=1-cur; current=name; busy=(name!=="idle");
+      if(name==="idle") pstate=S_IDLE;
+      else if(name==="reach-poke") pstate=S_REACH;
+      else if(pstate!==S_REACH) pstate=S_SPOKE;
       log.push("play:"+name);
       if(name==="reach-poke"&&reachStartHook){ var hk2=reachStartHook; reachStartHook=null; hk2(); }
       if(name!=="idle"){
@@ -256,8 +303,7 @@ function bridgeTo(name){
       setTimeout(function(){
         bridging=false;
         if(bridgeNext){ var bn=bridgeNext; bridgeNext=null; bridgeTo(bn.name); }
-        else if(queued && current==="idle"){ var q2=queued; queued=null; bridgeTo(q2); }
-      },270);
+      },470);
     };
     if((to.getAttribute("src")||"").indexOf(SRC[name])===-1 || to.readyState<2){
       to.src=SRC[name];
@@ -266,19 +312,20 @@ function bridgeTo(name){
       setTimeout(function(){ if(!done){done=true;start();} },450);
     } else start();
   };
-  if(still){ still.classList.add("ah-on"); setTimeout(reveal,260); }
+  if(still){ still.classList.add("ah-on"); setTimeout(reveal,460); }
   else reveal();
 }
 function finishSpoke(){
+  lastSpokeEnd=Date.now();
   /* menu reach-poke has its own completion hook (navigate / scroll / contact) */
   if(current==="reach-poke" && reachEndCb){
     var cb=reachEndCb; reachEndCb=null; cb();
     if(current==="reach-poke") bridgeTo("idle");
     armAmbient(); return;
   }
-  /* spoke ended on its neutral frame: bridge back to the hub */
-  if(queued){ var q=queued; queued=null; bridgeTo(q); }
-  else { bridgeTo("idle"); armAmbient(); }
+  /* spoke ended on its neutral frame: bridge back to the hub.
+     Nothing is ever queued behind a spoke (drops, not queues). */
+  bridgeTo("idle"); armAmbient();
 }
 /* ---------- menu reach-poke: he presses the item for you ---------- */
 var CONTACT_MS=1800, reachBusy=false, reachBypass=false, reachEndCb=null, reachStartHook=null;
@@ -290,6 +337,7 @@ function forceSpoke(name){
   /* top priority: interrupt anything, drop pending/queued, silence the
      interrupted spoke's ended handler so it can't fire finishSpoke later */
   pending=null; queued=null; bridgeNext=null;
+  pstate=S_REACH; if(ambientTimer){ clearTimeout(ambientTimer); ambientTimer=null; }
   var a=active();
   if(a._spokeH){ a.removeEventListener("ended",a._spokeH); a._spokeH=null; }
   if(current!=="idle") a.pause();
@@ -385,45 +433,73 @@ Array.prototype.forEach.call(menuLinks,function(a){
     });
   });
 });
-/* ---------- idle variety: ambient spokes ---------- */
-var AMBIENT=["look-down","look-up","smirk"], lastAmbient=null, ambientTimer=null;
+/* ---------- idle variety: ambient spokes (weighted) ----------
+   Weights: the everyday moves (look-down/up, smirk) at 3, the
+   character moves (stare, cock, nod) at 2, the laugh at 1 — rarest,
+   ~1 in 16 picks, well under the 1-in-5 cap. Never the same clip
+   twice in a row. Ambient only fires from IDLE, never during a spoke
+   or reach, and sits out a cooldown after any spoke ends. */
+var AMBIENT=[["look-down",3],["look-up",3],["smirk",3],["stare",2],["cock",2],["nod",2],["laugh",1]],
+    lastAmbient=null, ambientTimer=null, AMBIENT_COOLDOWN_MS=5000;
 function armAmbient(){
   if(reduce||saveData) return;
   if(ambientTimer) clearTimeout(ambientTimer);
   ambientTimer=setTimeout(fireAmbient, 20000+Math.random()*20000); /* ~20-40s */
 }
+function pickAmbient(){
+  var pool=AMBIENT.filter(function(x){return x[0]!==lastAmbient;});
+  var tot=0, i; for(i=0;i<pool.length;i++) tot+=pool[i][1];
+  var r=Math.random()*tot;
+  for(i=0;i<pool.length;i++){ r-=pool[i][1]; if(r<=0) return pool[i][0]; }
+  return pool[pool.length-1][0];
+}
 function fireAmbient(){
   ambientTimer=null;
-  if(current!=="idle"||busy||pending||queued||document.hidden) return null;
-  var pool=AMBIENT.filter(function(n){return n!==lastAmbient;});
-  var pick=pool[Math.floor(Math.random()*pool.length)];
+  if(pstate!==S_IDLE||current!=="idle"||busy||bridging||document.hidden) return null;
+  if(Date.now()-lastSpokeEnd<AMBIENT_COOLDOWN_MS){ armAmbient(); return null; }
+  var pick=pickAmbient();
   lastAmbient=pick;
   requestSpoke(pick,false);   /* enters via the poster bridge */
   log.push("ambient:"+pick);
   return pick;
 }
+/* ---------- the state machine gate ----------
+   IDLE: a request starts its spoke immediately (bridge covers entry).
+   SPOKE / REACH: every request is DROPPED and counted — no queue, no
+   backlog, no interrupt. The reach-poke menu flow is the only
+   interrupt path and it goes through forceSpoke, not here. */
 function requestSpoke(name, isPoke){
-  if(reachBusy){ log.push("req-blocked-reach:"+name); return; }
-  if(current==="idle" && !busy && !bridging){
-    bridgeTo(name);                           /* the bridge covers entry from any idle frame */
-  } else if(busy && current.indexOf("look")===0 && isPoke){
-    bridgeTo(name);                           /* poke interrupts a look, via the bridge */
-  } else if(isPoke){
-    queued=name;                              /* one deep, latest wins */
+  if(pstate!==S_IDLE || bridging){
+    droppedReqs++; log.push("drop:"+name); return false;
   }
+  pstate=S_SPOKE; spokesStarted++;
+  if(ambientTimer){ clearTimeout(ambientTimer); ambientTimer=null; }
+  bridgeTo(name);
   log.push("req:"+name+(isPoke?"(poke)":""));
+  return true;
 }
-/* ---------- triggers ---------- */
-var zoneTimer=null, zoneName=null;
+/* ---------- triggers ----------
+   pointermove ONLY records (rAF-coalesced by construction: the values
+   are read once per frame in frameStep). Zone evaluation also happens
+   per frame: a look clip fires only on zone ENTRY (the candidate zone
+   changes into a far region), with a >=1.2s cooldown between zone
+   looks, and only from IDLE — the state machine drops it otherwise.
+   Continuous following is the gaze transform's job, never clips. */
+var zoneCand=null, zoneName=null, zoneOverLink=false, lastZoneAt=0;
 win.addEventListener("pointermove",function(e){
   var r=win.getBoundingClientRect();
-  var fx=(e.clientX-r.left)/r.width;
-  var z= fx<.36 ? "look-left" : fx>.64 ? "look-right" : null;
-  if(z!==zoneName){
-    zoneName=z; clearTimeout(zoneTimer);
-    if(z) zoneTimer=setTimeout(function(){ if(current==="idle") requestSpoke(z,false); },600);
-  }
+  var fx=(e.clientX-r.left)/r.width, fy=(e.clientY-r.top)/r.height;
+  zoneOverLink=!!(e.target&&e.target.closest&&e.target.closest("a"));
+  zoneCand = fx<.30 ? "look-left" : fx>.70 ? "look-right" : fy<.16 ? "look-up" : fy>.84 ? "look-down" : null;
 });
+function evalZone(){
+  if(zoneCand===zoneName) return;
+  var entered=zoneCand; zoneName=zoneCand;
+  if(!entered||reduce||zoneOverLink) return;
+  var t=Date.now();
+  if(t-lastZoneAt<1200) return;
+  if(requestSpoke(entered,false)) lastZoneAt=t;
+}
 function zoneOf(e){
   var r=win.getBoundingClientRect();
   var fx=(e.clientX-r.left)/r.width, fy=(e.clientY-r.top)/r.height;
@@ -451,11 +527,21 @@ function ripple(x,y){
   setTimeout(function(){r.remove();},650);
 }
 var tx=0,ty=0,cx=0,cy=0,lastMove=Date.now();
+/* smooth gaze: lerped wrapper transform on the video/still stack.
+   rotateY/rotateX <= 2.5deg, translate <= 6px, lerp 0.08/frame toward
+   the cursor; the target is forced to zero while aiming / reaching so
+   the reach-poke geometry stays exact. */
+var gazeEl=document.getElementById("ah-gaze"), gz={x:0,y:0};
 window.addEventListener("pointermove",function(e){
   tx=(e.clientX/window.innerWidth-.5)*2; ty=(e.clientY/window.innerHeight-.5)*2; lastMove=Date.now();
 });
-if(!reduce)(function loop(){
+function frameStep(){
+  evalZone();
   cx+=(tx-cx)*.045; cy+=(ty-cy)*.045;
+  var aimingNow=aimAnim||Math.abs(aimCur.x)>0.4||Math.abs(aimCur.y)>0.4||Math.abs(aimCur.z-BASE_SCALE)>0.004;
+  var gtx2=(aimingNow||pstate===S_REACH)?0:tx, gty2=(aimingNow||pstate===S_REACH)?0:ty;
+  gz.x+=(gtx2-gz.x)*.08; gz.y+=(gty2-gz.y)*.08;
+  if(gazeEl) gazeEl.style.transform="rotateY("+(gz.x*2.5).toFixed(3)+"deg) rotateX("+(-gz.y*2.5).toFixed(3)+"deg) translate3d("+(gz.x*6).toFixed(2)+"px,"+(gz.y*6).toFixed(2)+"px,0)";
   if(screen){
     var aiming=aimAnim||Math.abs(aimCur.x)>0.4||Math.abs(aimCur.y)>0.4||Math.abs(aimCur.z-BASE_SCALE)>0.004;
     if(aiming){
@@ -488,7 +574,40 @@ if(!reduce)(function loop(){
     win.style.setProperty("--sheen-x",Math.round(50+cx*38)+"%");
     win.style.setProperty("--sheen-y",Math.round(26+cy*26)+"%");
   }
-  requestAnimationFrame(loop);
+}
+if(!reduce)(function loop(){ frameStep(); requestAnimationFrame(loop); })();
+/* ---------- subtle digital glitches on the hero windows ----------
+   Every 9-20s (randomized), ONE window (menu or tagline plate) gets a
+   120-180ms micro-glitch: a 1-2px horizontal slice jitter, a faint
+   RGB fringe on its edges, a brief brightness flicker — then clean.
+   Never during a reach (never near the contact moment), never when
+   the tab is hidden or the hero off-screen, OFF under reduced motion.
+   bridgeTo also rides one onto ~30% of transitions at <=120ms. */
+var glitchEls=[];
+(function collectGlitch(){
+  var m=document.querySelector(".ah-menu"); if(m) glitchEls.push(m);
+  var d=document.querySelector(".ah-dialog"); if(d) glitchEls.push(d);
+})();
+var glitchBusy=false;
+function glitchOnce(dur){
+  if(reduce||saveData) return false;
+  if(pstate===S_REACH||reachBusy) return false;
+  if(glitchBusy||!glitchEls.length) return false;
+  var el=glitchEls[Math.floor(Math.random()*glitchEls.length)];
+  if(!el||!el.classList) return false;
+  glitchBusy=true;
+  el.style.animationDuration=(dur||150)+"ms";
+  el.classList.add("ah-glitch");
+  setTimeout(function(){ el.classList.remove("ah-glitch"); el.style.animationDuration=""; glitchBusy=false; },(dur||150)+30);
+  log.push("glitch:"+(dur||150));
+  return true;
+}
+(function glitchLoop(){
+  if(reduce||saveData) return;
+  setTimeout(function tick(){
+    if(!document.hidden&&heroVisible) glitchOnce(120+Math.floor(Math.random()*61));
+    setTimeout(tick, 9000+Math.random()*11000);
+  }, 9000+Math.random()*11000);
 })();
 log.push("init:player");
 })();
