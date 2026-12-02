@@ -122,4 +122,16 @@ run `node clipv3/harness2.js`): **PASS 122 FAIL 0**.
 
 ## 6. Live verification
 
-(appended after merge + deploy)
+Merged to main (`a956691`, on top of Tank v2 / CD Rack which landed
+mid-pass; merge verified clean — readouts absent, tank caption intact,
+harness re-run post-merge: PASS 122 FAIL 0). Fetched from production
+2026-12-02T03:36:16Z (22:36 ET Dec 1):
+
+- `https://www.darekanderson.me/` 200; `assets/android-hero.js` 200;
+  `assets/pass3.css` 200.
+- Absence in live bytes: `ah-status` 0× in HTML and JS; `ah-mode` 0× in
+  HTML and JS; `DAREK ANDERSON // EST. 2026` 0× in HTML; `.ah-hud` 0×
+  in CSS.
+- Presence in live bytes: `sampleAmbient` 5× and `clampAmbient` 6× in
+  JS; `@property --ah-edge` 1×, menu chamfer `clip-path:polygon(16px 0`
+  1×, `--sheen-x` 3× in CSS and 2× in JS.
