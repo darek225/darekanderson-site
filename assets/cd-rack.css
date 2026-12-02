@@ -1,0 +1,207 @@
+/* THE CD RACK (cd-rack pass, 2026-12-01).
+   Y2K chrome era: brushed silver, translucent smoked plastic, chunky
+   beveled buttons, dot-matrix LCD. Discs are CSS 3D: pointer-tracked
+   tilt + a conic diffraction sheen whose angle follows the pointer,
+   like light raking across a real disc. No WebGL, so the printed art
+   and ring text stay crisp at any size. */
+
+/* author display rules below would otherwise override [hidden] */
+.cdr-rack[hidden], .cdr-rack-empty[hidden], .cdr-tray-empty[hidden],
+.cdr-info[hidden], .cdr-info-note[hidden], #cdr-player-disc[hidden] { display: none !important; }
+
+body.t-chrome { background: linear-gradient(180deg, #dfe5ec 0%, #b9c3cf 34%, #98a5b5 100%); }
+body.t-chrome .page { background: transparent; }
+
+/* ---------- stage layout ---------- */
+.cdr-stage {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr);
+  gap: 28px; align-items: start; margin: 26px 0 8px;
+}
+@media (max-width: 900px) { .cdr-stage { grid-template-columns: 1fr; } }
+
+.cdr-h {
+  font-family: "Arial Black", Arial, sans-serif; letter-spacing: .14em; font-size: 13px;
+  color: #22303f; margin: 0 0 10px; text-shadow: 0 1px 0 rgba(255,255,255,.7);
+}
+
+/* ---------- the rack ---------- */
+.cdr-rack-wrap {
+  background: linear-gradient(180deg, #f4f7fa, #cfd8e2);
+  border: 1px solid #7e8b9b; border-radius: 14px; padding: 16px 16px 20px;
+  box-shadow: inset 0 1px 0 #fff, inset 0 -14px 24px rgba(70,85,105,.25), 0 10px 24px rgba(30,40,55,.25);
+}
+.cdr-rack {
+  display: flex; flex-wrap: wrap; gap: 18px 14px; padding: 14px 8px 16px;
+  background:
+    repeating-linear-gradient(90deg, rgba(90,105,125,.16) 0 2px, transparent 2px 118px),
+    linear-gradient(180deg, #aeb9c6, #8d9aab 78%, #6f7d8f);
+  border-radius: 8px; border: 1px solid #66727f;
+  box-shadow: inset 0 2px 8px rgba(20,30,45,.45), inset 0 -3px 0 rgba(255,255,255,.35);
+  min-height: 150px;
+}
+.cdr-rack-empty {
+  margin: 0; padding: 34px 10px; text-align: center;
+  font-family: "Arial Black", Arial, sans-serif; letter-spacing: .18em; font-size: 15px; color: #31404f;
+  border: 2px dashed rgba(70,85,105,.55); border-radius: 8px; background: rgba(255,255,255,.35);
+}
+.cdr-rack-empty span { display: block; margin-top: 6px; font-size: 11px; letter-spacing: .3em; color: #54657a; }
+
+/* ---------- the disc (shared: rack + player) ---------- */
+.cdr-slot {
+  appearance: none; border: 0; background: none; padding: 0; cursor: pointer;
+  perspective: 700px; border-radius: 50%; flex: 0 0 auto;
+}
+.cdr-slot:focus-visible { outline: 3px solid #0b5cad; outline-offset: 4px; }
+.cdr-disc {
+  --rx: 8deg; --ry: -12deg; --ang: 40deg; --mx: 30%; --my: 22%;
+  width: 132px; height: 132px; border-radius: 50%; position: relative;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform .35s ease, filter .35s ease;
+  filter: drop-shadow(0 10px 10px rgba(15,25,40,.45));
+}
+.cdr-slot:hover .cdr-disc, .cdr-slot:focus-visible .cdr-disc {
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) translateY(-12px) scale(1.05);
+  filter: drop-shadow(0 22px 16px rgba(15,25,40,.5));
+}
+.cdr-slot[aria-pressed="true"] .cdr-disc { outline: 3px solid #ffb300; outline-offset: 3px; }
+.cdr-disc-face {
+  position: absolute; inset: 0; border-radius: 50%; overflow: hidden;
+  background: #c8ccd2 center/cover no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(20,30,45,.35), inset 0 0 22px rgba(255,255,255,.25);
+}
+/* diffraction: rainbow conic sheen, angle driven by pointer */
+.cdr-disc-face::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background:
+    radial-gradient(circle at var(--mx) var(--my), rgba(255,255,255,.85), rgba(255,255,255,0) 42%),
+    conic-gradient(from var(--ang),
+      rgba(255,0,80,.20), rgba(255,160,0,.20), rgba(255,255,0,.16), rgba(0,255,140,.18),
+      rgba(0,160,255,.20), rgba(140,0,255,.20), rgba(255,0,80,.20));
+  mix-blend-mode: screen; pointer-events: none;
+}
+/* mirror band like a pressed disc's data zone edge */
+.cdr-disc-face::after {
+  content: ""; position: absolute; inset: 9%; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.5);
+  box-shadow: inset 0 0 0 1px rgba(30,40,60,.18), 0 0 0 1px rgba(30,40,60,.10);
+  pointer-events: none;
+}
+.cdr-disc-art { position: absolute; inset: 0; border-radius: 50%; background: center/cover no-repeat; }
+.cdr-disc-sheen { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; }
+.cdr-disc-hole {
+  position: absolute; left: 50%; top: 50%; width: 17%; height: 17%;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(circle, #20262e 0 32%, #e8ecf1 34% 62%, #9aa5b3 64% 100%);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.6), 0 0 0 2px rgba(255,255,255,.35);
+  z-index: 3;
+}
+.cdr-disc-ring { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.cdr-disc-ring text {
+  font-family: Arial, sans-serif; font-size: 8.2px; font-weight: 700; letter-spacing: .18em;
+  fill: #10151c; paint-order: stroke; stroke: rgba(255,255,255,.65); stroke-width: 2px;
+}
+.cdr-disc-title {
+  position: absolute; left: 50%; bottom: 15%; transform: translateX(-50%); z-index: 2;
+  width: 76%; text-align: center; pointer-events: none;
+  font-family: Arial, sans-serif; font-size: 9.5px; font-weight: 700; line-height: 1.25; color: #10151c;
+  text-shadow: 0 0 3px rgba(255,255,255,.9), 0 0 6px rgba(255,255,255,.7);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* ---------- the player ---------- */
+.cdr-player {
+  background: linear-gradient(160deg, #f7fafc 0%, #c3cdd9 45%, #93a2b3 100%);
+  border: 1px solid #6d7a89; border-radius: 18px; padding: 16px 16px 12px;
+  box-shadow: inset 0 1px 0 #fff, inset 0 -18px 30px rgba(60,75,95,.35), 0 16px 34px rgba(25,35,50,.35);
+  position: sticky; top: 14px;
+}
+@media (max-width: 900px) { .cdr-player { position: static; } }
+.cdr-player-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+.cdr-brand { font-family: "Arial Black", Arial, sans-serif; font-size: 13px; letter-spacing: .1em; color: #1c2836; }
+.cdr-model { font-size: 10px; letter-spacing: .28em; color: #43536a; font-weight: 700; }
+
+.cdr-lid {
+  position: relative; border-radius: 50%; width: min(300px, 82vw); aspect-ratio: 1; margin: 2px auto 14px;
+  background: radial-gradient(circle at 35% 30%, #4a5563, #232a33 70%);
+  border: 3px solid #78858f;
+  box-shadow: inset 0 2px 10px rgba(0,0,0,.7), inset 0 -2px 6px rgba(255,255,255,.25), 0 4px 14px rgba(20,30,45,.4);
+}
+.cdr-tray { position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(circle, #39424e 0 58%, #2a313a 59% 100%); box-shadow: inset 0 3px 14px rgba(0,0,0,.8); overflow: hidden; }
+.cdr-tray-empty {
+  position: absolute; inset: 0; display: flex; flex-direction: column; gap: 5px;
+  align-items: center; justify-content: center; text-align: center; margin: 0;
+  font-family: "Arial Black", Arial, sans-serif; font-size: 14px; letter-spacing: .2em; color: #aeb9c6;
+}
+.cdr-tray-empty span { font-family: Arial, sans-serif; font-weight: 700; font-size: 9px; letter-spacing: .24em; color: #7e8b9b; max-width: 70%; line-height: 1.7; }
+.cdr-lid-glass {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: linear-gradient(125deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.06) 34%, rgba(255,255,255,0) 55%, rgba(255,255,255,.12) 100%);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.15);
+}
+.cdr-disc--in-player { width: 100%; height: 100%; --rx: 0deg; --ry: 0deg; filter: none; }
+.cdr-disc--in-player .cdr-disc { width: 100%; height: 100%; }
+#cdr-player-disc { position: absolute; inset: 0; }
+#cdr-player-face { transition: filter .4s ease; }
+.cdr-player.is-inserting #cdr-player-disc { animation: cdr-insert .55s ease; }
+.cdr-player.is-ejecting #cdr-player-disc { animation: cdr-eject .45s ease forwards; }
+.cdr-player.is-playing #cdr-player-face { animation: cdr-spin 1.6s linear infinite; filter: blur(.5px) brightness(1.06); }
+@keyframes cdr-insert { from { transform: translateY(-46px) scale(.55) rotate(-24deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes cdr-eject { to { transform: translateY(-46px) scale(.55) rotate(24deg); opacity: 0; } }
+@keyframes cdr-spin { to { transform: rotate(360deg); } }
+
+/* LCD */
+.cdr-lcd {
+  background: linear-gradient(180deg, #2c4416, #22350f);
+  border: 2px solid #101408; border-radius: 8px; padding: 10px 12px 9px;
+  box-shadow: inset 0 2px 10px rgba(0,0,0,.75), inset 0 0 34px rgba(140,255,90,.12);
+  color: #c9ff8f; font-family: "Courier New", monospace; margin-bottom: 12px;
+}
+.cdr-lcd-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 0 6px rgba(160,255,100,.55); }
+.cdr-lcd-main { font-size: 17px; font-weight: 700; letter-spacing: .06em; }
+.cdr-lcd-sub { font-size: 12.5px; letter-spacing: .1em; opacity: .92; margin-top: 2px; }
+.cdr-lcd-meta { display: flex; justify-content: space-between; font-size: 12px; margin-top: 7px; letter-spacing: .08em; }
+.cdr-progress { height: 7px; background: rgba(0,0,0,.5); border: 1px solid rgba(180,255,130,.4); margin-top: 7px; }
+.cdr-progress-fill { height: 100%; width: 0%; background: repeating-linear-gradient(90deg, #b6ff6e 0 5px, #8fe34a 5px 10px); transition: width .3s linear; }
+
+/* chunky transport buttons */
+.cdr-controls { display: flex; gap: 9px; justify-content: space-between; }
+.cdr-btn {
+  flex: 1 1 0; min-height: 52px; cursor: pointer; border-radius: 11px;
+  border: 1px solid #5d6a79; color: #16222f; font-size: 16px;
+  background: linear-gradient(180deg, #fdfefe 0%, #c9d3de 48%, #9fb0c1 52%, #c2cedb 100%);
+  box-shadow: 0 3px 0 #5d6a79, 0 6px 10px rgba(25,35,50,.35), inset 0 1px 0 #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+}
+.cdr-btn span { font-size: 8.5px; font-weight: 700; letter-spacing: .22em; font-family: Arial, sans-serif; }
+.cdr-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #5d6a79, 0 3px 6px rgba(25,35,50,.3), inset 0 1px 0 #fff; }
+.cdr-btn:focus-visible { outline: 3px solid #0b5cad; outline-offset: 2px; }
+.cdr-btn--play { background: linear-gradient(180deg, #fff3c4 0%, #ffd34d 48%, #f0a500 52%, #ffc93c 100%); border-color: #8a6100; box-shadow: 0 3px 0 #8a6100, 0 6px 10px rgba(25,35,50,.35), inset 0 1px 0 #fff; }
+.cdr-player-note { font-size: 11.5px; color: #33424f; margin: 10px 2px 2px; }
+
+/* ---------- info card ---------- */
+.cdr-info {
+  display: grid; grid-template-columns: 190px 1fr; gap: 22px; margin: 30px 0 6px;
+  background: linear-gradient(180deg, #f6f9fc, #d3dce6); border: 1px solid #7e8b9b; border-radius: 14px;
+  padding: 18px; box-shadow: inset 0 1px 0 #fff, 0 10px 24px rgba(30,40,55,.2);
+}
+@media (max-width: 640px) { .cdr-info { grid-template-columns: 110px 1fr; } }
+.cdr-info-art img { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 6px 16px rgba(20,30,45,.4); display: block; }
+.cdr-info-title { margin: 0 0 4px; font-size: 24px; color: #16222f; }
+.cdr-info-meta { margin: 0 0 10px; color: #3c4c5e; font-size: 14px; }
+.cdr-info-note {
+  margin: 0 0 12px; padding: 9px 12px; background: #fffbe8; border-left: 4px solid #f0a500;
+  color: #26313d; font-size: 14.5px; line-height: 1.5;
+}
+.cdr-tracks { margin: 0; padding-left: 22px; color: #1d2a38; }
+.cdr-tracks li { padding: 3.5px 6px; border-radius: 5px; font-size: 14.5px; line-height: 1.45; }
+.cdr-tracks li.is-playing { background: #22350f; color: #c9ff8f; font-weight: 700; }
+.cdr-tracks .cdr-track-dur { color: inherit; opacity: .65; font-size: 12.5px; margin-left: 8px; }
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .cdr-disc, .cdr-slot:hover .cdr-disc { transition: none; }
+  .cdr-player.is-playing #cdr-player-face { animation: none; filter: none; }
+  .cdr-player.is-inserting #cdr-player-disc, .cdr-player.is-ejecting #cdr-player-disc { animation: none; }
+  .cdr-progress-fill { transition: none; }
+}
