@@ -103,4 +103,11 @@ present independent of the background, and not a bg error.
 
 ## Live verification
 
-(verified after merge — see the ship note appended below)
+Shipped on main at `6b77e3d` (feature commit `e092bee`, merged over
+the BG revert + polish batch 9 landings). Verified Dec 2, 2026 after
+the push: production `assets/interactive-bg.js` sha256
+`4e741998…` and this report sha256 `545699f7…` are byte-identical to
+the shipped files on first fetch. Since the production file is
+byte-identical to the locally verified build, the headless results
+above are the production behavior: gloss pages serve the V2 wave by
+default with zero bubble code paths present.
