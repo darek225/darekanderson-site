@@ -53,7 +53,8 @@ if(finePointer && !reduce){
    The taskbar strip is aria-hidden decoration; the clock shows the
    visitor's local time in the XP tray idiom ("3:42 PM"). */
 var tray = document.querySelector(".xp-taskbar .xp-tray");
-var clockEl = null;
+var clockEl = null, clockH = null, clockColon = null, clockRest = null;
+var plClockLast = null;
 function plClockText(d){
   var h = d.getHours(), m = d.getMinutes();
   var ap = h >= 12 ? "PM" : "AM"; h = h % 12; if(h === 0) h = 12;
@@ -62,8 +63,25 @@ function plClockText(d){
 if(tray){
   clockEl = document.createElement("span");
   clockEl.className = "pl-clock";
+  /* PASS 83: split-node build — hour, colon and rest are separate
+     spans so the colon can blink on the second (CSS). The composed
+     text is exactly pass 10's string. */
+  clockH = document.createElement("span");
+  clockColon = document.createElement("span");
+  clockColon.className = "pl-colon";
+  clockColon.textContent = ":";
+  clockRest = document.createElement("span");
+  clockEl.appendChild(clockH);
+  clockEl.appendChild(clockColon);
+  clockEl.appendChild(clockRest);
   tray.appendChild(clockEl);
-  var tick = function(){ clockEl.textContent = plClockText(new Date()); };
+  var tick = function(){
+    var s = plClockText(new Date());
+    var i = s.indexOf(":");
+    clockH.textContent = s.slice(0, i);
+    clockRest.textContent = s.slice(i + 1);
+    plClockLast = s;
+  };
   tick();
   setInterval(tick, 20000);
 }
@@ -240,6 +258,43 @@ if(term && !reduce){
   plOnEnter(term, .3, function(){ term.classList.add("pl-lit"); });
 }
 
+/* PASS 86: the news masthead's rule is inked in, once. The CSS
+   draws the brick rule only under .pl-ruledraw; pre-entry and
+   no-JS states render the shipped border untouched. */
+var newsHead = document.querySelector(".era-news .sec-head");
+var ruledrawWired = false;
+if(newsHead && !reduce){
+  ruledrawWired = plOnEnter(newsHead, .5, function(){
+    newsHead.classList.add("pl-ruledraw");
+  });
+}
+
+/* PASS 91: the gloss band's stat pills count up, once — pass 36's
+   reveal on the hero's own figures, same easing and helper.
+   Suffixes ride along; the final frame is byte-identical. */
+var statsEl = document.querySelector(".era-gloss .stats");
+var statCountWired = false;
+if(statsEl && !reduce){
+  statCountWired = plOnEnter(statsEl, .4, function(){
+    statsEl.querySelectorAll(".stat b").forEach(function(b, i){
+      var full = b.textContent;
+      if(!/^(\d+)/.test(full)) return;
+      setTimeout(function(){
+        var t0 = null;
+        function step(ts){
+          if(!t0) t0 = ts;
+          var f = Math.min(1, (ts - t0) / 850);
+          var e = 1 - Math.pow(1 - f, 3);
+          b.textContent = plCountText(full, e);
+          if(f < 1) requestAnimationFrame(step);
+          else b.textContent = full;
+        }
+        requestAnimationFrame(step);
+      }, i * 120);
+    });
+  });
+}
+
 /* ---------- PASS 63: the taskbar's task button types on ----------
    The strip is aria-hidden decoration; its task button names the
    band ("All of my projects, in detail") and now types that name
@@ -341,9 +396,27 @@ if(document.body && typeof document.body.insertBefore === "function"){
   skipBuilt = true;
 }
 
+/* ---------- PASS 100: the page takes the wave's light, once ----------
+   One fixed screen-blend pool in the live palette (CSS), laid over
+   the page on arrival; it swells, dies, and removes itself. Never
+   built under reduced motion. */
+var pagelightBuilt = false;
+if(document.body && typeof document.body.appendChild === "function" && !reduce){
+  var light = document.createElement("div");
+  light.className = "pl-pagelight";
+  if(light.setAttribute) light.setAttribute("aria-hidden", "true");
+  document.body.appendChild(light);
+  pagelightBuilt = true;
+  var lightKill = function(){
+    if(light.parentNode && light.parentNode.removeChild) light.parentNode.removeChild(light);
+  };
+  if(light.addEventListener) light.addEventListener("animationend", lightKill);
+  setTimeout(lightKill, 4200);
+}
+
 window.__plTest = {
-  passes: 80,
-  clockText: function(){ return clockEl ? clockEl.textContent : null; },
+  passes: 100,
+  clockText: function(){ return plClockLast; },
   clockFormat: function(d){ return plClockText(d || new Date()); },
   shuffleWired: !!(reroll && grid),
   paletteApplied: function(){ return plPalOK; },
@@ -357,6 +430,9 @@ window.__plTest = {
   hsettleWired: hsettleWired,
   progWired: progWired,
   skipBuilt: skipBuilt,
-  bandProgress: plBandProgress
+  bandProgress: plBandProgress,
+  ruledrawWired: ruledrawWired,
+  statCountWired: statCountWired,
+  pagelightBuilt: pagelightBuilt
 };
 })();
