@@ -42,7 +42,12 @@ var T=[
 {id:"source-console",name:"Source Console",layout:"console",fd:"IBM Plex Mono",fb:"IBM Plex Mono",bg:"#1f1f1f",ink:"#e8e8e8",acc:"#ff6600",tex:"none",orn:"tilde",align:"left",ibg:"dust"},
 {id:"source-chapter",name:"Source Chapter Card",layout:"chapter-card",fd:"Work Sans",fb:"Verdana",bg:"#3d3d3d",ink:"#ffffff",acc:"#ff6600",tex:"noise.svg",orn:"loading-bar",align:"left",ibg:"dust"},
 {id:"wiki-plain",name:"Wiki Plain",layout:"article",fd:"Georgia",fb:"Arial",bg:"#ffffff",ink:"#202122",acc:"#3366cc",tex:"none",orn:"edit-tag",align:"left",ibg:"none"},
-{id:"card-catalog",name:"Card Catalog",layout:"catalog-card",fd:"Special Elite",fb:"Courier Prime",bg:"#fdf6dd",ink:"#3a3222",acc:"#a33327",tex:"paper-grain.svg",orn:"brass-label",align:"left",ibg:"none"}
+{id:"card-catalog",name:"Card Catalog",layout:"catalog-card",fd:"Special Elite",fb:"Courier Prime",bg:"#fdf6dd",ink:"#3a3222",acc:"#a33327",tex:"paper-grain.svg",orn:"brass-label",align:"left",ibg:"none"},
+{id:"grunge-xerox",name:"Grunge Zine",layout:"zine",fd:"Rubik Burned",fb:"Courier Prime",bg:"#e9e5d9",ink:"#171410",acc:"#a52a12",tex:"noise.svg",orn:"staples",align:"left",ibg:"none"},
+{id:"psychedelia-poster",name:"Psychedelia Poster",layout:"poster",fd:"Fascinate Inline",fb:"PT Serif",bg:"#fdeed3",ink:"#33055c",acc:"#b3126e",tex:"swirl.svg",orn:"swirl",align:"left",ibg:"none"},
+{id:"memphis-confetti",name:"Memphis Confetti",layout:"confetti",fd:"Bungee",fb:"Work Sans",bg:"#fff3e2",ink:"#141414",acc:"#c4006b",tex:"memphis.svg",orn:"confetti",align:"left",ibg:"none"},
+{id:"frutiger-metro",name:"Frutiger Metro",layout:"tiles",fd:"Work Sans",fb:"Work Sans",bg:"#ffffff",ink:"#1b1b1b",acc:"#d80073",tex:"metro-swoosh.svg",orn:"swoosh",align:"left",ibg:"none"},
+{id:"dreamcore-haze",name:"Dreamcore Haze",layout:"liminal",fd:"Georgia",fb:"Georgia",bg:"#e8e4f0",ink:"#262036",acc:"#7a4a63",tex:"haze.svg",orn:"soft-halo",align:"left",ibg:"none"}
 ];
 window.POST_TEMPLATES=T;
 function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return Math.abs(h);}
