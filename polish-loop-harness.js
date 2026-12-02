@@ -1,6 +1,6 @@
-/* POLISH LOOP harness — verifies batches 1-12 (passes 1-240):
+/* POLISH LOOP harness — verifies batches 1-13 (passes 1-260):
    - index.html loads polish-loop.css (after alive.css) + polish-loop.js
-   - CSS is well-formed (balanced braces) and carries all 240 pass blocks
+   - CSS is well-formed (balanced braces) and carries all 260 pass blocks
    - the reduced-motion block kills every polish-loop animation
    - polish-loop.js runs clean in a stub DOM: taskbar clock appears in
      XP format, reroll click wires the feedback classes, shadow vars
@@ -41,7 +41,7 @@ ok("index.html loads polish-loop.js", html.includes('src="assets/polish-loop.js"
 let depth = 0, minDepth = 0;
 for (const ch of css) { if (ch === "{") depth++; if (ch === "}") depth--; if (depth < minDepth) minDepth = depth; }
 ok("CSS braces balanced", depth === 0 && minDepth === 0, "depth=" + depth);
-for (let n = 1; n <= 240; n++) {
+for (let n = 1; n <= 260; n++) {
   ok("CSS carries PASS " + n + " block", new RegExp("PASS " + n + " \\u2014").test(css));
 }
 const rm = css.slice(css.lastIndexOf("prefers-reduced-motion:reduce"));
@@ -155,7 +155,7 @@ vm.runInContext(js, sandbox);
 const T = sandbox.window.__plTest;
 
 ok("polish-loop.js executes in stub DOM", !!T);
-ok("test hook reports 240 passes", T && T.passes === 240);
+ok("test hook reports 260 passes", T && T.passes === 260);
 ok("clock element appended to tray", tray.children.length === 1 && tray.children[0].className === "pl-clock");
 ok("clock text is XP format", /^\d{1,2}:\d{2} [AP]M$/.test(T.clockText()), T.clockText());
 /* batch 5: the clock is a split-node build (pass 83) */
@@ -360,6 +360,41 @@ tankWrapEl.fire("pointerdown");
 ok("wrap press lands the ping class (pass 222)", tankHintEl.classList.contains("pl-ping"));
 tankHintEl.fire("animationend");
 ok("ping class leaves on animationend (pass 222)", !tankHintEl.classList.contains("pl-ping"));
+
+/* ---------- batch 13: repair + arrival-state spot checks ---------- */
+ok("hero ring repair present (pass 241)", css.includes("body.t-gloss .ah-menu a:focus-visible")
+  && css.includes("body.t-gloss .ah-dialog a:focus-visible"));
+ok("readout label warm mix present (pass 242)", css.includes(".era-source:target .readout .row .name")
+  && css.includes("color-mix(in srgb,#ff6600 50%,#ffffff)"));
+ok("stat row quarter glow present (pass 243)", css.includes(".era-gloss:focus-within .stat:not(:focus-visible) b")
+  && css.includes("rgba(11,118,196,.22)"));
+ok("start bevel flip present (pass 244)", css.includes(".era-xp .xp-start:active")
+  && css.includes("inset 0 2px 5px rgba(0,30,0,.5)"));
+ok("chip ground arrival fill present (pass 245)", css.includes(".era-fallout:target .door .no")
+  && css.includes("background-color:rgba(255,176,0,.16)"));
+ok("entry title half ink present (pass 246)", css.includes(".era-medieval:target .scrap h3")
+  && css.includes("color-mix(in srgb,#5f2413 50%,#4a2f16)"));
+ok("prompt caret tempo present (pass 247)", css.includes(".term:focus-within>p:first-of-type::after")
+  && css.includes("animation-duration:.8s"));
+ok("tagline plate rim present (pass 248)", css.includes(".ah-dialog:focus-within")
+  && css.includes("drop-shadow(0 0 10px"));
+ok("nav shared light present (pass 249)", css.includes(".kit-top nav a:hover,.kit-top nav a:focus-visible")
+  && css.includes("text-shadow:0 0 9px rgba(240,248,255,.4)"));
+ok("tank wrap arrival rim present (pass 250)", css.includes(".era-aero:target .tank-wrap"));
+ok("fallout title arrival draw present (pass 251)", css.includes(".era-fallout:target .door h3")
+  && css.includes("color:#a5ffb0!important"));
+ok("readout rim arrival present (pass 252)", css.includes(".era-source:target .readout{"));
+ok("drop cap arrival edge present (pass 253)", css.includes(".era-news:target .screed p:nth-of-type(2)::first-letter"));
+ok("catalogue rule arrival draw present (pass 254)", css.includes(".era-medieval:target .scrap h3{background-size:100% 2px}"));
+ok("menu plate rim present (pass 255)", css.includes(".ah-menu:focus-within"));
+ok("stat sibling sweep present (pass 256)", css.includes(".era-gloss:focus-within .stat:not(:focus-visible)::after{left:135%}"));
+ok("footer link press block present (pass 257)", css.includes(".era-teletext .term li a:active{background:#ff0;color:#000}"));
+ok("task caret attended present (pass 258)", css.includes(".era-xp:focus-within:not(:target) .xp-task:not(.pl-typing)::after"));
+ok("badge held opening present (pass 259)", css.includes(".era-teletext .term:active .fbadge{letter-spacing:.06em}"));
+ok("scroll cue pre-light present (pass 260)", css.includes(".ah-scroll:focus-visible{filter:brightness(1.25)")
+  && css.includes("pl-cuepulse 12s ease-in-out -4s infinite}"));
+ok("batch-13 transitions killed under reduced motion",
+  rm.includes("body.t-gloss .era-source .readout .row .name,") && rm.includes(".ah-dialog,.ah-menu,.ah-scroll,"));
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
