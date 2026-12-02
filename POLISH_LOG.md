@@ -2580,3 +2580,278 @@ untouched.
      pass-42 tick pulse (the tagline's sibling).
   10. Brutal band: counter labels tick-flash once as their
       count-up (pass 36) completes.
+
+## Batch 11 — passes 201–220 (2026-12-02)
+
+### Pass 201 — the stat figure takes the azure on the press
+- Before: pass 182 lit the pill's hint through
+  the press; the figure itself (the pill's `b`)
+  rode the resting ink down — the number was the
+  one part of the pill that didn't answer.
+- Change: on :active the figure takes pass 1's
+  azure (#0b76c4, 4.9:1 on the pill's light
+  glass), on a short color transition.
+- Why better: the whole pill now confirms the
+  press — hint (182), ground (155), and figure.
+
+### Pass 202 — the filing edge bleeds at half depth off the title
+- Before: pass 162's full bleed (12px at .45)
+  belongs to the direct tab, the title itself
+  :focus-visible. A mouse-set focus on the title
+  is :focus-within without that flag, and got
+  only pass 142's flat edge.
+- Change: focus-within without the title's
+  :focus-visible takes the same bleed at half
+  depth — 6px at .22 — on pass 183's tempo.
+- Why better: the edge grades by how the focus
+  arrived: direct tab full, resting focus half,
+  hover flat.
+
+### Pass 203 — the sonar ring fires once on arrival
+- Before: pass 62's sonar ring repeated only
+  while the wrap was hovered; arriving at the
+  tank by anchor (the SCROLL cue's path) lit
+  the pools (196) but never pinged.
+- Change: while the band is :target, the hint's
+  ring runs pl-sonar once (2.6s ease-out, one
+  iteration). While targeted, the arrival ping
+  owns the ::after channel over 62's repeat.
+- Why better: the page's own invitation gets a
+  sonar answer, once, like a ping on arrival.
+
+### Pass 204 — the readout rows wash in stagger on arrival
+- Before: pass 194's 5% wash was hover's, one
+  row at a time; a :target arrival woke the
+  carets (185) and the rim (88) but the rows'
+  ground stayed dark.
+- Change: on :target all six rows take the
+  wash in stagger — per-row transition-delay
+  (.07s steps) stated on the :target state, so
+  the wash arrives in sequence and, the delay
+  living only there, leaves all at once.
+- Why better: the console lights up line by
+  line when you land on it, like it is reading
+  itself out.
+
+### Pass 205 — the Start pill's light returns slowly
+- Before: the pill's press (191) fell at pass
+  43's even .18s both ways — the light left as
+  fast as it fell, where pass 166 had already
+  taught the taskbar asymmetry.
+- Change: the resting pill (:not(:active))
+  carries a .5s filter return; transform keeps
+  .18s. The .pl-dip's light settles at the
+  same resting tempo.
+- Why better: the Start pill exhales — press
+  fast, glow slow — the batch's asymmetry
+  idiom on the page's most famous button.
+
+### Pass 206 — the Fallout title answers its own button
+- Before: pass 198 keys the title's amber on
+  the door's :active. Where a keyboard-activated
+  button does not propagate :active to its
+  ancestors, the pairing could silently miss.
+- Change: the pairing is stated directly —
+  :has(.btn:active) on the door takes the same
+  #ffb000, on pass 167's color transition.
+- Why better: the confirmation is guaranteed
+  where it is meant, not inherited by accident
+  of event propagation.
+
+### Pass 207 — the pin's shadow tightens as the paper gives
+- Before: pass 199 presses the paper back to
+  1px, but the pin (pass3's seal, resting
+  shadow 0 2px 6px) floated at hover depth
+  through the press.
+- Change: while the scrap is :active the pin's
+  shadow tightens to 0 1px 2px at .5; box-shadow
+  joins pass 14's ::after transition.
+- Why better: the pin is driven home with the
+  paper — one physical event, both surfaces.
+
+### Pass 208 — menu rows pre-glow for the keyboard
+- Before: the menu row's light arrived only
+  with the press (pass 197's 12px glow); the
+  tab's arrival lit the number (122) and the
+  ticks (189) but not the row's text.
+- Change: :focus-visible pre-glows the link at
+  half the press strength (6px of --ah-edge),
+  on pass 197's transition.
+- Why better: the row is lit before the press
+  lands — the press now confirms a light that
+  is already there.
+
+### Pass 209 — the badge letters open for resting focus
+- Before: pass 190 opened the badge letters on
+  :focus-visible only; a mouse-down tab resting
+  in the term (focus-within, no visible flag)
+  left them shut — the gap pass 189 closed for
+  the menu ticks, still open in the footer.
+- Change: term :focus-within takes the same
+  .06em opening, on pass 137's transition.
+- Why better: the footer's type answers every
+  kind of arrival, not two of three.
+
+### Pass 210 — the ARCADE entry takes its press step
+- Before: the nav trio's lights were complete
+  (ARCADE neon 52, CD RACK warmth 173, SEARCH
+  glow 181) but ARCADE never pressed — and its
+  neon owns text-shadow by animation, so the
+  usual glow channel was closed.
+- Change: :active steps the link 1px down on
+  transform, pass 71's transition carrying it.
+- Why better: the trio's last unpressed light
+  now answers the hand in the channel left to it.
+
+### Pass 211 — the marquee holds still under a held touch
+- Before: pass 25 pauses the badge track on
+  hover; a touch reader holding the strip got
+  no pause — the badges slid under the finger.
+- Change: inside pass 25's 1600px gate, the
+  strip's :active holds the track paused, the
+  same animation-play-state as hover.
+- Why better: the hold-to-read gesture works
+  for the hand that has no hover.
+
+### Pass 212 — the hint inverts for the tap too
+- Before: pass 144's inversion (deep ground,
+  foam text) was hover's; the tap that feeds
+  the fish — a touch press on the wrap — never
+  inverted the pill.
+- Change: wrap :active takes the same ground
+  and foam, on pass 144's transition list as
+  re-stated by 164. The palette glow (184)
+  stays hover's; the tap is too brief to light.
+- Why better: the feed tap confirms on the
+  pill itself, in the pill's own language.
+
+### Pass 213 — the card art settles under the press
+- Before: the art zooms to 1.05 for the hand
+  and the tab (8/57/138) and held the full
+  zoom through the click — the press read on
+  the chrome (174/179/192) but not the picture.
+- Change: while the card is :active the art
+  settles partway home: scale 1.02, saturation
+  and contrast eased with it, on pass 8's
+  transitions.
+- Why better: the picture leans back as the
+  card goes down — the press has depth.
+
+### Pass 214 — the stamp presses with the paper
+- Before: pass 199 gives the paper and pass
+  207 drives the pin, but the stamp on the
+  paper (30/89) kept its full size through
+  the press.
+- Change: while the scrap is :active the
+  stamp scales to .94 at its straightened
+  angle. The even-scrap twin is stated
+  outright, as pass 89 states its twins.
+- Why better: paper, pin, and stamp now move
+  as one pressed object.
+
+### Pass 215 — the SECTION bar's glow deepens on the press
+- Before: pass 180 lit the bar's letters at
+  6px/.55 for hover and focus; a press on the
+  door added nothing to its own title bar.
+- Change: under :active the glow deepens to
+  10px/.8, on pass 180's text-shadow
+  transition.
+- Why better: the Win95 bar brightens as it
+  is pushed, one step past its wake.
+
+### Pass 216 — the door tick holds its breath on the shot
+- Before: pass 65's amber pulse kept cycling
+  the door's chip through the press — while
+  the reticle closed (178) and the title
+  flashed amber (198), the chip breathed on.
+- Change: while the door is :active the
+  chip's pulse pauses (animation-play-state).
+- Why better: the confirmation reads steady
+  for the beat of the shot; the pulse resumes
+  on release.
+
+### Pass 217 — the SCROLL cue flashes on the press
+- Before: the cue bobbed and glowed on its
+  own clocks, but pressing it gave nothing —
+  its animations own transform and shadow, so
+  the press had no channel.
+- Change: :active flashes brightness 1.45 —
+  the free channel — gone on release.
+- Why better: the down beat lands before
+  pass 32's glide takes the page.
+
+### Pass 218 — the tray's middle light answers the pointer
+- Before: the tray's three dots had a
+  flicker (56), a breath (78), and a middle
+  dot that did nothing at all — the one
+  inert element in an animated trio.
+- Change: on tray hover the middle dot
+  lights (filter brightness 1.6 — the channel
+  its siblings' opacity animations leave
+  free), on a short filter transition.
+- Why better: the whole tray now answers
+  the pointer that crosses it.
+
+### Pass 219 — the ornament finishes its turn under the press
+- Before: the headline diamond quarter-turns
+  for hover and focus-within (114/143, to
+  135deg) and stopped there, mid-gesture.
+- Change: while the screed is :active the
+  diamond turns a quarter further, to
+  225deg — a full half-turn from rest — on
+  pass 114's transition, on the same beat
+  the drop cap stamps (171).
+- Why better: the press completes the
+  ornament's gesture instead of repeating it.
+
+### Pass 220 — the first tab stop presses too (capstone)
+- Before: pass 200 gave the skip link the
+  room's rim and glow as it reveals, but the
+  press itself landed flat — the first
+  surface of the keyboard journey was the
+  last one without press physics.
+- Change: while revealed and pressed, the
+  link settles 1px (translateY), on its
+  box-shadow/transform transitions.
+- Why better: the journey now starts with
+  the same down beat the pointer's surfaces
+  got in passes 5/155/191 — bookend to 200.
+
+## Continuation state
+
+- Next pass number: **221** — the program keeps going.
+- Batch 12 candidate queue (ranked):
+  1. Gloss band: the stat figure's azure
+     (pass 201) gains a :focus-visible pre-state
+     at half strength — the number half-lights
+     for the tab before the press.
+  2. Tank band: the sonar ring (62/203) pings
+     once on wrap :active — the feed tap gets
+     the arrival's answer too.
+  3. Doors band: the filing edge takes pass
+     162's full bleed while the door is
+     :active — the press pulls the card fully.
+  4. Machines band: the readout values lift
+     white (pass 58) in stagger behind pass
+     204's wash on :target arrival.
+  5. Fallout band: the reticle corners take
+     the amber at half strength on door
+     :focus-within — the frame pre-lights for
+     the keyboard before the shot.
+  6. XP band: the task button's caret (pass
+     63) blinks while the band is :target —
+     the taskbar wakes on anchor arrival like
+     the machines console (185).
+  7. Study band: the pin (207) twists flat on
+     scrap :active — rotate(0) scale(.95),
+     pressed home with the stamp (214).
+  8. Hero plates: the tagline plate's links
+     take pass 208's pre-glow at half strength
+     on :focus-visible — the sibling plate
+     joins the menu.
+  9. Footer: the colophon cycle (50/90/170)
+     starts while the term is :active — the
+     press wakes the palette.
+  10. Nav: SEARCH and CD RACK take pass 210's
+      press step — the trio's press parity
+      completes.
