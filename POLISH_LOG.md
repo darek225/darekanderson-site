@@ -3146,3 +3146,355 @@ untouched.
       palette light while the band is
       :target — 236 lit the hint; the
       water's frame keeps it.
+
+## Batch 13 — passes 241–260
+
+### Pass 241 — REPAIR: the hero rings take the sampled light
+- Before: pass 160 stated outline-color on the
+  menu/dialog anchors at specificity (0,2,1);
+  pass 1's shorthand ring (body.t-gloss
+  a:focus-visible) sits at (0,2,2) and won, so
+  the rings rendered --accent2 orange in
+  production — batch 12 diagnosed it via CDP
+  matched styles, and a keyboard-focus probe
+  re-proved it (outline rgb(255,138,0)).
+- Change: the declaration is re-stated with
+  the body.t-gloss prefix at (0,3,2), the fix
+  pass 233 proved on the SCROLL cue. Pass 160's
+  block stays as the historical statement.
+- Why better: verified in a live render — the
+  focused menu and dialog rings now compute to
+  the plate's own live --ah-edge sample
+  (rgb(135,173,201) at probe time; the sampler
+  sets the var per plate, so the ring tracks
+  the light the plate is actually wearing).
+
+### Pass 242 — the readout labels warm at half strength (adapted)
+- Before: pass 224 lifted the readout VALUES
+  white in stagger on :target; the queue said
+  the LABELS rest grey through it. A computed
+  probe disproved the premise: .name rests
+  WHITE (the values were the grey family).
+- Change: on :target the names take the wash's
+  orange at half strength as a 50% mix from
+  the resting white toward #ff6600
+  (color-mix), on pass 204's pattern (the
+  transition lives on the :target state).
+- Why better: a row now reads warm-over-white
+  on arrival — labels peach, values white —
+  and the mix holds AA on the console's
+  near-black (verified live: computed color
+  equals the reference mix exactly).
+
+### Pass 243 — the stat row lights together for the tab
+- Before: pass 221 half-lit the tabbed figure;
+  the other three figures sat dark while focus
+  rested anywhere in the row.
+- Change: while any stat holds focus, the
+  unfocused figures glow at quarter strength
+  (rgba(11,118,196,.22), half of 221's .45) on
+  the same 8px azure; the :not(:focus-visible)
+  guard keeps the tabbed figure at 221's half.
+- Why better: the row answers as a row.
+  Verified live: focused figure .45, sibling
+  .22, same frame.
+
+### Pass 244 — the Start pill's bevel flips under the press
+- Before: pass 191 gave the pill travel (3px)
+  and a darker face on :active, but its Luna
+  bevel — lit top, shaded foot — stayed the
+  resting carving through the click.
+- Change: on :active the box-shadow inverts:
+  top inset shadowed (0 2px 5px rgba(0,30,0,.5)),
+  foot inset lit — the button reads pressed
+  INTO the taskbar. Box-shadow was the free
+  channel beside 191's transform/filter.
+- Why better: verified with a CDP-forced
+  :active — the flipped bevel computes exactly
+  as stated; the press now has depth, not
+  just travel.
+
+### Pass 245 — the chip's ground fills on arrival (adapted)
+- Before: the queue asked the Fallout chip's
+  numeral to take the amber on band :target,
+  believing it rests green. A computed probe
+  disproved it: the numeral ALREADY rests at
+  #ffb000 (pass 65's amber face).
+- Change: the arrival lands on the free
+  channel — the chip's ground deepens from
+  its resting rgba(255,176,0,.07) to .16 while
+  the band is :target. Pass 65's pulse owns
+  box-shadow only, so the ground is untouched
+  by the animation.
+- Why better: the numeral stands on a filled
+  chip when the page lands on the doors
+  (verified live: background computes to .16).
+
+### Pass 246 — the entry titles take the ink at half strength
+- Before: pass 238 inked the entry NUMBERS at
+  full #5f2413 on arrival; the titles beside
+  them stayed at their resting #4a2f16
+  (probe-verified).
+- Change: on band :target the titles take the
+  same ink at half strength — color-mix of
+  #5f2413 and #4a2f16 at 50% — on pass 148's
+  color transition.
+- Why better: the catalogue line reads
+  stamped head-to-tail on landing, numbers
+  still darkest (verified live against the
+  reference mix, exact match).
+
+### Pass 247 — the prompt caret steps up for the tab (adapted)
+- Before: the queue asked the term's prompt
+  caret to blink while the term is
+  :focus-within. Pass 17 already blinks it at
+  1.1s from rest — the blink was never the
+  gap; the focus STATE was.
+- Change: while focus rests in the term, the
+  caret's animation-duration steps to .8s —
+  the tempo of pass 226's task caret.
+- Why better: the terminal answers the
+  keyboard at work tempo and settles back
+  when the tab leaves (verified live:
+  duration computes to 0.8s inside the term).
+
+### Pass 248 — the tagline plate's rim wakes for its link
+- Before: pass 228 stepped the tagline link's
+  own glow up the stair (10/12/16px); the
+  plate around it never answered.
+- Change: while the link holds focus, the
+  plate takes a drop-shadow rim in the
+  sampled --ah-edge (filter, pass 149's free
+  channel) — the sampler's inset ring stack
+  is never re-stated, only the silhouette lit.
+- Why better: the stair gains its frame
+  (verified live: drop-shadow present on
+  :focus-within, absent at rest).
+
+### Pass 249 — the nav's plain entries share a light
+- Before: SEARCH (129), CD RACK (116) and
+  CONTACT (240) each wear a light of their
+  own metal; the plain text entries (WORK,
+  NOTES, STUDY, STORY, RESUME) rested dark
+  under the pointer.
+- Change: a shared neutral light at half of
+  pass 240's halo — same 9px reach, .4 alpha,
+  white-azure, NOT gold (the gold stays
+  CONTACT's alone), stated for hover and
+  :focus-visible. The specials outrank it on
+  specificity ((0,3,1)/(0,3,2) vs (0,2,2))
+  and ARCADE's neon is an animation.
+- Why better: verified live — RESUME takes
+  the shared light, SEARCH keeps its azure,
+  CONTACT keeps its gold, same session.
+
+### Pass 250 — the tank's frame holds the room light on arrival
+- Before: pass 236 lit the hint pill with the
+  palette glow on :target; the water's frame
+  itself stayed dark.
+- Change: while era-aero is :target the wrap
+  holds a 26px rim in the live --plx-* hue
+  at .4, on pass 204's pattern (transition
+  on the :target state).
+- Why better: arriving at the tank reads as
+  arriving at a lit aquarium (verified live:
+  the rim computes in the room's current
+  hue, indigo at probe time).
+
+### Pass 251 — the Fallout titles draw lit on arrival
+- Before: passes 107/167 draw the title's
+  phosphor rule (and step its color) at the
+  door's own hover/focus; an anchor arrival
+  left all three titles undrawn.
+- Change: while the band is :target every
+  title sits at the drawn state — rule full,
+  color #a5ffb0. The color half carries
+  !important on evidence: CDP matched styles
+  showed pass3 locks the resting green with
+  !important (#7dff8a !important), and among
+  !importants this rule wins on specificity
+  (0,4,2) over (0,2,2), only while targeted.
+- Why better: verified live — color computes
+  to rgb(165,255,176) with the rule at 100%.
+  SIDE FINDING: the same !important is why
+  pass 167's own color step never renders;
+  flagged for batch 14, not silently fixed.
+
+### Pass 252 — the console's rim warms on arrival
+- Before: pass 80 warmed the readout's rim
+  on hover; the SCROLL cue's path lands
+  readers on #machines without hovering it.
+- Change: while the band is :target the
+  readout wears pass 80's full shadow — the
+  inset console light plus the 26px orange
+  rim — on pass 80's own transition.
+- Why better: the console is lit for the
+  landing, not only the lean-in (verified
+  live: the full three-layer shadow computes).
+
+### Pass 253 — the drop cap's edge lands on arrival
+- Before: pass 124 thickened the boxed
+  initial's rule to 3px on screed hover and
+  pass 231 carried the ink fill to the
+  keyboard; arrival (pass 237's turn) landed
+  neither.
+- Change: while the news band is :target the
+  cap's border-width sits at 3px, on pass
+  124's transition.
+- Why better: the stamp is complete before
+  the hand arrives (verified live: 3px).
+
+### Pass 254 — the catalogue rules draw on arrival
+- Before: pass 67 grows each scrap title's
+  rule on the scrap's own hover/focus; 238
+  inked the numbers and 246 the titles on
+  arrival, but the rules stayed at 0%.
+- Change: while the study band is :target
+  all three titles' rules sit drawn
+  (background-size 100% 2px).
+- Why better: with 238/246 the catalogue
+  reads finished on landing (verified live).
+
+### Pass 255 — the menu plate takes its rim too
+- Before: pass 248 lit the tagline plate for
+  its link; the menu plate — whose rows carry
+  passes 149/189/197/208 — sat dark while its
+  rows were tabbed.
+- Change: the same drop-shadow rim in the
+  sampled --ah-edge on :focus-within.
+- Why better: both hero plates now frame the
+  keyboard alike (verified live).
+
+### Pass 256 — the stat row sweeps together for the tab
+- Before: pass 111 crossed the gloss sweep
+  over the tabbed pill alone; its siblings
+  kept their shine parked at -90% while
+  focus rested in the row.
+- Change: while any stat holds focus, the
+  unfocused pills' ::after sweeps to 135%
+  (pass 6's channel, its own .5s transition);
+  the focused pill keeps 111's fuller light.
+- Why better: the whole row answers the tab
+  (verified live: sibling ::after computes
+  past the pill's full width).
+
+### Pass 257 — the footer links press in Ceefax yellow
+- Before: pass 17 blocks the term's links
+  blue for the hand and pass 150 blocks them
+  yellow for the tab; a mouse press still
+  showed the hover's blue.
+- Change: on :active the link takes pass
+  150's yellow block (yellow ground, black
+  text).
+- Why better: the held link reads pressed in
+  the terminal's second color before it
+  navigates (verified with a CDP-forced
+  :active: rgb(255,255,0) on rgb(0,0,0)).
+
+### Pass 258 — the task caret stands while the band holds the tab
+- Before: pass 226 blinks the task caret on
+  anchor arrival and pass 63 types it on
+  once; while the keyboard simply worked
+  inside the work band the button sat
+  caret-less.
+- Change: while era-xp is :focus-within (and
+  not :target, and not mid-type-on) the
+  caret stands SOLID after the task name —
+  present, not blinking.
+- Why better: the console reads attended,
+  not announcing (verified live: ::after
+  content computes to the block glyph with
+  no animation).
+
+### Pass 259 — the term's badges open under a held term
+- Before: passes 190/209 open the badge
+  letters for the tab's arrivals; a held
+  press on the term itself (pass 229's
+  state) left them shut.
+- Change: while the term is :active all its
+  badges take the same .06em opening, on
+  pass 137's letter-spacing transition.
+- Why better: the footer spreads under the
+  held hand as it does under the tab
+  (verified with a CDP-forced :active).
+
+### Pass 260 — the SCROLL cue pre-lights for the tab (capstone, adapted)
+- Before: the cue's keyboard arrival had
+  only pass 241's repaired ring; pass 217's
+  press flare (brightness 1.45) was the
+  model. The queue's premise — filter is a
+  free channel — proved false on inspection:
+  pass 85's pl-glow animates filter on the
+  cue infinitely, overriding any static
+  filter declaration.
+- Change: on :focus-visible the cue
+  re-states its animation list WITHOUT
+  pl-glow (bob and the 12s tick keep
+  running) and takes brightness(1.25) —
+  exactly between rest and 217's press.
+- Why better: verified live — filter
+  computes to brightness(1.25) and the
+  animation list computes to p3-bob +
+  pl-cuepulse only. SIDE FINDING: the same
+  override silently kills pass 217's press
+  flash in production; flagged for batch 14.
+
+## Continuation state — after batch 13
+- Next pass number: 261.
+- Batch 13 verification: polish-loop harness
+  514/514 (260 pass blocks + batch-13 spot
+  checks + RM transition kills); clipv3
+  harness2 233/0, harness3 44/0; tank 11/11;
+  bg 61/61; home-polish 29/29 (no D3 flake
+  this run). Every pass also verified in a
+  live headless-Chromium render (keyboard
+  focus walks, hash arrivals with rAF pumps,
+  CDP-forced :active states) — first-round
+  failures were diagnosed to mid-transition
+  sampling, the live per-plate --ah-edge
+  value, and stale CDP node ids, and re-run
+  clean rather than chased.
+- Found during batch 13, not fixed: pass
+  217's press flash is dead in production
+  (pl-glow owns the cue's filter), and pass
+  167's color step is dead (pass3's
+  !important green). Both queued first for
+  batch 14.
+- Batch 14 candidate queue, ranked:
+  1. Hero plates: repair pass 217 — re-state
+     the cue's animation list without pl-glow
+     on :active (pass 260's proven pattern),
+     so the press flare renders at 1.45.
+  2. Fallout band: repair pass 167's color
+     step — #a5ffb0 !important on its
+     hover/focus rules (pass 251's proven
+     fix), so the drawn title lights as
+     designed.
+  3. Fallout band: the chip's pulse holds its
+     lit frame while the band is :target —
+     245 filled the ground; the bloom should
+     stand at its peak for the landing.
+  4. Gloss band: the stat .src hints light
+     together at half azure while the band is
+     :focus-within (243's row logic, one line
+     down).
+  5. XP band: the Start pill's flipped bevel
+     releases at .3s against the press's
+     snap (205's asymmetry, on box-shadow).
+  6. Hero plates: the tagline plate takes
+     248's rim on :active too — the stair's
+     third step, for the plate itself.
+  7. Nav: the five plain entries take the
+     1px press step (210/230/239 parity
+     completes the row).
+  8. Machines band: the readout labels take
+     pass 12's text-shadow glow at half
+     strength on :target, under 242's warm
+     color.
+  9. Study band: the stamps take 246's
+     half-ink family on band :focus-within —
+     the catalogue answers the tab in ink.
+  10. Brutal band: the cell labels tick-flash
+      once when the band enters view
+      (p3-inview — the id-less band's only
+      arrival), 70's flash keyed on sight.
