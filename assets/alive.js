@@ -38,21 +38,9 @@
       var en = first(".opener .entry-no");
       if (en) { var d = el("span", "alive-dot"); en.insertBefore(d, en.firstChild); injected.push("online-dot"); }
     }
-    if (b.classList.contains("t-y2k")) {
-      var op = first(".opener");
-      if (op) { el("div", "alive-cd", op); injected.push("cd-disc"); }
-    }
-    if (b.classList.contains("t-aqua")) {
-      var host = first(".opener .entry-no") || first(".opener");
-      if (host) {
-        var lights = el("span", "alive-lights", host);
-        ["al-r", "al-y", "al-g"].forEach(function (c, i2) {
-          var sp = el("span", c, lights);
-          sp.style.animationDelay = (-0.8 * i2) + "s";
-        });
-        injected.push("traffic-lights");
-      }
-    }
+    /* era-commit (2026-12-02): the t-y2k chrome CD-disc and the t-aqua
+       macOS traffic-lights injections were removed — Y2K/Aqua ornaments
+       on pages that now commit to Mac OS 9 Platinum / NeXTSTEP. */
     if (b.classList.contains("t-medieval")) {
       var mop = first(".opener");
       if (mop) {
