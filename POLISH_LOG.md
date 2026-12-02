@@ -658,7 +658,223 @@ surfaces that landed after batch 1 (WebGL wave, calmed hero).
 - Why better: the index reads like a teletext contents
   page, color-coded the way Ceefax coded its sections.
 
+## Batch 4 — passes 61–80 (2026-12-02)
+
+### Pass 61 — RE-ROLL's shadow deepens while the cascade runs
+- Before: pass 4 spun the button and cascaded the cards, but
+  the button itself sat at its resting shadow for the whole
+  beat — the hand throwing the dice cast no shadow.
+- Change: polish JS adds .pl-casting to the button for the
+  cascade's life (~820ms); its shadow deepens and lifts,
+  smoothed by pass 5's box-shadow transition.
+- Why better: cause, effect and weight now agree — the
+  button presses the page and the page answers.
+
+### Pass 62 — The tank hint grows a sonar ring on wrap hover
+- Before: the hint pill rippled once on entry (pass 27) and
+  then sat still, even with the pointer over the water.
+- Change: while the wrap itself is hovered, the pill's ring
+  repeats as a sonar pulse — expanding, fading, re-firing
+  every 2.6s. fishtank.js untouched.
+- Why better: hovering the water feels like pinging it; the
+  hint advertises the click the tank is waiting for.
+
+### Pass 63 — The taskbar's task button types on
+- Before: the XP taskbar's task button ("All of my
+  projects, in detail") simply existed — the one text in
+  the strip that never booted.
+- Change: on the taskbar's first entry it types its own
+  text on with a block caret, pass 26's engine in the tray.
+  The final frame is the shipped string, byte-identical.
+- Why better: the taskbar finishes booting like the
+  console did — every readout on the page now earns its text.
+
+### Pass 64 — The news headline settles
+- Before: the screed's headline (LINES OPEN) arrived set in
+  stone; pass 48 settled the study numbers but the
+  broadsheet's biggest type never moved.
+- Change: on first entry the headline settles — letterspacing
+  relaxes from .14em as it fades/rises in, once, via the
+  entry observer. Pre-entry and no-JS states are untouched.
+- Why better: the headline reads as type being set, not
+  type being pasted — the press sets its own headline.
+
+### Pass 65 — Fallout door numbers take an amber tick pulse
+- Before: the door chips (DOOR I/II/III) wore their amber
+  border statically; pass 28's tick travelled the hero menu
+  but never reached the doors.
+- Change: one soft amber box-shadow bloom per chip per
+  9.6s cycle, staggered 3.2s apart so a single door ticks
+  at a time. The chip's face never changes.
+- Why better: the doors idle like equipment on standby —
+  a slow amber heartbeat in the band's own color.
+
+### Pass 66 — The marquee's edge fades tint toward the palette
+- Before: pass 25's marquee faded the badges through a
+  neutral mask; the track dissolved into nothing in
+  particular.
+- Change: two still washes inside the same 1600px gate lay
+  the live --plx-* hue over both fades, so the badges
+  dissolve into the room's current color.
+- Why better: the footer now ends in the same light the
+  wave is wearing — the page's first and last surfaces agree.
+
+### Pass 67 — Study scrap titles draw their underline
+- Before: pass 11 drew underlines under the Win95 doors'
+  titles; the study scraps' titles (Universal Schematic,
+  Essays and discourse) sat unruled on their cards.
+- Change: each scrap title grows the same background-draw
+  underline on scrap hover and focus-within, in the
+  title's own brick currentColor.
+- Why better: the catalog's titles get the catalog's rule —
+  the two reading bands now share one gesture.
+
+### Pass 68 — Machines rows trail a left-edge afterglow
+- Before: pass 58 lit the hovered row's leader and value,
+  but the row's own edge answered nothing; leaving a row
+  cut its light instantly.
+- Change: the row's left edge lights fast on hover (.12s
+  in) and releases slow on leave (1.1s), an orange inset
+  bar that lingers behind the reading eye.
+- Why better: the console remembers where you were reading
+  for a beat — phosphor persistence, machines edition.
+
+### Pass 69 — The menu plate's bottom edge takes the tick pulse
+- Before: the tagline plate's tick strip breathed (pass
+  42) while the menu plate's matching strip sat frozen at
+  55% — one plate alive, one not.
+- Change: a twin strip along the menu plate's bottom edge
+  breathes on the same 12s cycle, half a cycle out of
+  phase, so the two plates alternate. Plates only.
+- Why better: the hero's furniture shares one slow clock —
+  the calm hero breathes in alternation, never in chorus.
+
+### Pass 70 — Brutal labels tick-flash as their count lands
+- Before: pass 36 counted the figures up and stopped; the
+  labels (CASE FILES, OPERATING BUSINESS…) never marked
+  the moment a count completed.
+- Change: the frame a cell's count completes, polish JS
+  flags the cell and its label flashes the band's signal
+  red once (.55s).
+- Why better: each counter now signs its own arrival —
+  the strip reads as four machines reporting in sequence.
+
+### Pass 71 — Nav links draw an underline
+- Before: the shared nav's links lifted on hover (pass3)
+  but left no mark; you could hover a link and see only
+  the lift.
+- Change: a currentColor rule draws left-to-right under
+  the hovered or keyboard-focused nav link, home-scoped.
+  The transition re-states pass3's so the lift survives.
+- Why better: the doorway every page shares finally marks
+  where your hand is, in the link's own color.
+
+### Pass 72 — The Start pill answers the pointer
+- Before: pass 43 made the Start pill answer the ALL
+  filter, but the pointer itself got nothing — the band's
+  most iconic object was inert under the mouse.
+- Change: the pill brightens 15% on hover, riding pass
+  43's own filter transition.
+- Why better: the Start pill now behaves like a button
+  before it's clicked, the way Start always did.
+
+### Pass 73 — Fallout door buttons press in amber
+- Before: pass 15 lit the hovered door button with an
+  amber glow, but the press fell back to pass 5's glass
+  physics — wrong material for switchgear.
+- Change: on :active the button sinks 2px into a dark
+  amber-lit inset, the outer glow collapsing to a rim.
+- Why better: the press feels mechanical — a Pip-Boy
+  switch going down, not a bubble being pushed.
+
+### Pass 74 — Footer badges take Ceefax blocks on hover
+- Before: the footer's badges lifted with a yellow border
+  on hover (pass 17); pass 60 colored the term's labels
+  but the badges stayed monochrome.
+- Change: each badge flips to a full teletext block on
+  hover, cycling blue/magenta/green/yellow by position
+  (4n patterns, so the marquee's clones match too).
+- Why better: the page's last row joins its band's color
+  system — the badges are teletext pages now, not tags.
+
+### Pass 75 — The tank's glass edge lights on hover
+- Before: the tank wrap was frameless chrome; hovering
+  the water changed nothing outside the canvas.
+- Change: on wrap hover a top glass highlight and a
+  shallow inner glow fade in over .45s. Wrap chrome only.
+- Why better: leaning over the tank feels like leaning
+  over glass — the surface acknowledges the lean.
+
+### Pass 76 — The study's button presses like wax on paper
+- Before: OPEN THE STUDY took pass 5's generic glass
+  press — lift, dip, blue-grey shadow — on a parchment page.
+- Change: band-scoped press: the button sinks 2px into a
+  warm brown inset with a sepia step down.
+- Why better: the study's one button presses in its own
+  material, like the news buttons did in pass 46.
+
+### Pass 77 — The news ghost button inks in on hover
+- Before: READ THE NOTES is solid and finished; FOLLOW
+  ON X sat as a pale ghost that hover barely touched.
+- Change: on hover the ghost takes the screed's brick
+  ink — border, ground wash and type all go #7a1f1f
+  (AA on the newsprint cream).
+- Why better: the ghost gets inked like a stamp on
+  hover — the broadsheet's second door dresses itself.
+
+### Pass 78 — The XP tray's second light breathes
+- Before: pass 56 gave the first tray dot a hard-drive
+  flicker; the other two dots sat dark beside it.
+- Change: the last tray dot breathes slow and even
+  (opacity .45↔1, 2.8s) next to the flicker.
+- Why better: the tray now shows activity and standby
+  side by side — two lights, two tempos, one strip.
+
+### Pass 79 — Teletext rows wash blue under the pointer
+- Before: pass 17 blocked the hovered link in solid
+  blue, but the row around it stayed black — the line
+  you were reading wasn't the line that was lit.
+- Change: the whole term row takes a Ceefax-blue wash
+  on hover, under the link's own solid block.
+- Why better: the terminal highlights by line, the way
+  teletext highlighted by line.
+
+### Pass 80 — The machines console glows at its edges on hover
+- Before: pass 12 lit the readout from inside (inset
+  shadow, name glow on rows) but its rim stayed cold.
+- Change: hovering the readout adds a warm orange outer
+  glow around pass 12's insets, on a .3s fade.
+- Why better: the console warms as a whole when you
+  arrive — the machine notices the reader.
+
 ## Continuation state
+
+- Next pass number: **81**
+- Batch 5 candidate queue (ranked):
+  1. Gloss band: the stat pills' numbers take pass 29's
+     tabular figures (the last proportional figures on
+     the page).
+  2. Doors band (Win95): the door body text's first line
+     takes a hanging indent on hover, like a file card
+     being pulled.
+  3. XP band: the tray clock's colon blinks on the second
+     (pass 10's clock, split-node build).
+  4. Tank band: the caustic pools (passes 18/47) warm
+     toward the --plx-* palette at the amber phase.
+  5. Hero plates: the scroll cue's label takes the
+     pass-42/69 tick pulse (the third plate joins the clock).
+  6. News band: the screed's rule above the headline
+     draws in on first entry (pass 53's draw, print weight).
+  7. Fallout band: the doors' .btn labels letterspace
+     open on hover, Pip-Boy selection style.
+  8. Machines band: the readout's row names take pass
+     58's white lift on focus-within as well as hover.
+  9. Study band: the stamps (pass 30) straighten on
+     scrap hover, pressed flat by the reading hand.
+  10. Footer: the colophon's Ceefax block (pass 50)
+      gains the pass-74 badge palette on its second line.
+
+## Continuation state (superseded — batch 3 record)
 
 - Next pass number: **61**
 - Batch 4 candidate queue (ranked):
