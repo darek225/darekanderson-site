@@ -830,7 +830,8 @@ async function init() {
   albums.forEach((album, i) => {
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "cdr3d-album-btn";
+    b.className = "cdr3d-album-btn" + (album.featured ? " is-featured" : "");
+    b.dataset.idx = i;
     b.setAttribute("aria-pressed", "false");
     b.setAttribute("aria-label", "Load " + album.album + " by " + album.artist + " (" + album.year + ") into the CD player");
     const nm = document.createElement("span");
@@ -839,6 +840,12 @@ async function init() {
     ar.className = "cdr3d-album-btn-artist";
     ar.textContent = album.artist;
     b.append(nm, ar);
+    if (album.featured) {
+      const tag = document.createElement("span");
+      tag.className = "cdr3d-album-btn-tag";
+      tag.textContent = album.badge || "FEATURED";
+      b.appendChild(tag);
+    }
     b.addEventListener("click", () => {
       const d = discs[i];
       if (d === loadedDisc) ejectFlow();
@@ -847,10 +854,34 @@ async function init() {
     barBtns.appendChild(b);
   });
   function refreshBar() {
-    Array.prototype.forEach.call(barBtns.children, (el, i) => {
+    Array.prototype.forEach.call(barBtns.children, (el) => {
+      const i = Number(el.dataset.idx);
       el.setAttribute("aria-pressed", discs[i] === loadedDisc || i === selected ? "true" : "false");
     });
   }
+
+  /* Genre filter + sort (assets/cd-filter.js broadcasts cdr:filter).
+     Genre shelves the room: non-matching discs leave the crate and their
+     bar buttons hide; the loaded disc and any disc mid-flight stay put.
+     Sort reorders the bar buttons (featured stays pinned first). */
+  window.addEventListener("cdr:filter", (e) => {
+    const { genre, sort } = e.detail || { genre: "All", sort: "rack" };
+    discs.forEach((d) => {
+      const match = genre === "All" || (d.album.genre || "Other") === genre;
+      if (d.state === "rack") d.root.visible = match;
+    });
+    const ordered = window.__cdrOrderAlbums ? window.__cdrOrderAlbums(albums, sort) : null;
+    Array.prototype.forEach.call(barBtns.children, (el) => {
+      const album = albums[Number(el.dataset.idx)];
+      const match = genre === "All" || (album.genre || "Other") === genre;
+      el.style.display = match ? "" : "none";
+    });
+    if (ordered) {
+      const byIdx = {};
+      Array.prototype.forEach.call(barBtns.children, (el) => { byIdx[el.dataset.idx] = el; });
+      ordered.forEach((entry) => { const el = byIdx[entry.index]; if (el) barBtns.appendChild(el); });
+    }
+  });
   function markPlayingTrack() {
     const snap = player.snapshot();
     Array.prototype.forEach.call(sideTracks.children, (li, ti) => {
@@ -870,6 +901,11 @@ async function init() {
       " · " + album.tracks.length + (album.tracks.length === 1 ? " track" : " tracks");
     if (album.note) { sideNote.textContent = album.note; sideNote.hidden = false; }
     else sideNote.hidden = true;
+    const sideSpotify = $("cdr3d-side-spotify");
+    if (sideSpotify) {
+      if (album.spotifyUrl) { sideSpotify.href = album.spotifyUrl; sideSpotify.hidden = false; }
+      else sideSpotify.hidden = true;
+    }
     sideTracks.innerHTML = "";
     album.tracks.forEach((t, ti) => {
       const li = document.createElement("li");

@@ -137,9 +137,26 @@
       lcdTime = $("cdr-lcd-time"), lcdState = $("cdr-lcd-state"), progFill = $("cdr-progress-fill");
   var infoEl = $("cdr-info"), infoImg = $("cdr-info-img"), infoAlbum = $("cdr-info-album"),
       infoArtist = $("cdr-info-artist"), infoYear = $("cdr-info-year"), infoGenre = $("cdr-info-genre"),
-      infoCount = $("cdr-info-count"), infoNote = $("cdr-info-note"), tracksEl = $("cdr-tracks");
+      infoCount = $("cdr-info-count"), infoNote = $("cdr-info-note"), tracksEl = $("cdr-tracks"),
+      infoSpotify = $("cdr-info-spotify");
   var audio = $("cdr-audio");
   var albums = [], selected = -1, animating = false;
+  var filterState = { genre: "All", sort: "rack" };
+
+  /* Genre filter + sort, driven by assets/cd-filter.js via cdr:filter. */
+  function visibleList() {
+    var list = window.__cdrOrderAlbums
+      ? window.__cdrOrderAlbums(albums, filterState.sort)
+      : albums.map(function (album, index) { return { album: album, index: index }; });
+    if (filterState.genre !== "All") {
+      list = list.filter(function (e) { return (e.album.genre || "Other") === filterState.genre; });
+    }
+    return list;
+  }
+  window.addEventListener("cdr:filter", function (e) {
+    filterState = e.detail || filterState;
+    buildRack();
+  });
 
   var adapter = {
     load: function (url) { audio.src = url; audio.load(); },
@@ -169,14 +186,18 @@
 
   function buildRack() {
     rackEl.innerHTML = "";
-    albums.forEach(function (album, i) {
+    var list = visibleList();
+    list.forEach(function (entry) {
+      var album = entry.album, i = entry.index;
       var btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "cdr-slot";
+      btn.className = "cdr-slot" + (album.featured ? " is-featured" : "");
+      btn.dataset.idx = i;
       btn.setAttribute("role", "listitem");
-      btn.setAttribute("aria-pressed", "false");
+      btn.setAttribute("aria-pressed", selected === i ? "true" : "false");
       btn.setAttribute("aria-label", "Load " + album.album + " by " + album.artist + " (" + album.year + ") into the CD player");
-      btn.innerHTML = '<div class="cdr-disc"><div class="cdr-disc-face">' + discFaceHTML(album, "r" + i) + "</div></div>";
+      btn.innerHTML = '<div class="cdr-disc"><div class="cdr-disc-face">' + discFaceHTML(album, "r" + i) + "</div></div>" +
+        (album.featured ? '<span class="cdr-badge">' + (album.badge || "FEATURED") + "</span>" : "");
       btn.addEventListener("click", function () { selectAndLoad(i); });
       if (!reduce) {
         btn.addEventListener("pointermove", function (e) {
@@ -197,8 +218,8 @@
       }
       rackEl.appendChild(btn);
     });
-    emptyEl.hidden = albums.length > 0;
-    rackEl.hidden = albums.length === 0;
+    emptyEl.hidden = list.length > 0;
+    rackEl.hidden = list.length === 0;
   }
 
   function showInfo(i) {
@@ -211,6 +232,10 @@
     infoYear.textContent = album.year;
     infoGenre.textContent = album.genre || "";
     infoCount.textContent = album.tracks.length + (album.tracks.length === 1 ? " track" : " tracks");
+    if (infoSpotify) {
+      if (album.spotifyUrl) { infoSpotify.href = album.spotifyUrl; infoSpotify.hidden = false; }
+      else infoSpotify.hidden = true;
+    }
     if (album.note) { infoNote.textContent = album.note; infoNote.hidden = false; }
     else infoNote.hidden = true;
     tracksEl.innerHTML = "";
@@ -244,8 +269,8 @@
   function selectAndLoad(i, startTrack, autoplay) {
     if (animating) return;
     selected = i;
-    Array.prototype.forEach.call(rackEl.children, function (el, j) {
-      el.setAttribute("aria-pressed", j === i ? "true" : "false");
+    Array.prototype.forEach.call(rackEl.children, function (el) {
+      el.setAttribute("aria-pressed", Number(el.dataset.idx) === i ? "true" : "false");
     });
     showInfo(i);
     var album = albums[i];
