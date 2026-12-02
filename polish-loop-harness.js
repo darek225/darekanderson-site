@@ -1,6 +1,6 @@
-/* POLISH LOOP harness — verifies batches 1-4 (passes 1-80):
+/* POLISH LOOP harness — verifies batches 1-5 (passes 1-100):
    - index.html loads polish-loop.css (after alive.css) + polish-loop.js
-   - CSS is well-formed (balanced braces) and carries all 80 pass blocks
+   - CSS is well-formed (balanced braces) and carries all 100 pass blocks
    - the reduced-motion block kills every polish-loop animation
    - polish-loop.js runs clean in a stub DOM: taskbar clock appears in
      XP format, reroll click wires the feedback classes, shadow vars
@@ -39,7 +39,7 @@ ok("index.html loads polish-loop.js", html.includes('src="assets/polish-loop.js"
 let depth = 0, minDepth = 0;
 for (const ch of css) { if (ch === "{") depth++; if (ch === "}") depth--; if (depth < minDepth) minDepth = depth; }
 ok("CSS braces balanced", depth === 0 && minDepth === 0, "depth=" + depth);
-for (let n = 1; n <= 80; n++) {
+for (let n = 1; n <= 100; n++) {
   ok("CSS carries PASS " + n + " block", new RegExp("PASS " + n + " \\u2014").test(css));
 }
 const rm = css.slice(css.lastIndexOf("prefers-reduced-motion:reduce"));
@@ -48,7 +48,9 @@ for (const sel of ["pl-sheen", "pl-spin", "pl-crt", "pl-blink", "pl-rise", "pl-g
                    "pl-open", "pl-rivet", "pl-marquee", "pl-ripple", "pl-sweep", "pl-tick", "pl-vig",
                    "pl-burstpool", "pl-tagpulse", "pl-doorbar", "pl-typeon", "pl-caustic-a", "pl-caustic-b",
                    "pl-settle", "pl-neon", "pl-hdd",
-                   "pl-sonar", "pl-hsettle", "pl-nopulse", "pl-menupulse", "pl-tickflash", "pl-traybreathe"]) {
+                   "pl-sonar", "pl-hsettle", "pl-nopulse", "pl-menupulse", "pl-tickflash", "pl-traybreathe",
+                   "pl-cuepulse", "pl-ruledraw", "pl-machlift", "pl-colopal", "pl-slugdraw", "pl-targetflash",
+                   "pl-pagelight"]) {
   ok("keyframe " + sel + " defined", css.includes("@keyframes " + sel));
 }
 ok("reduced-motion block disables animations", rm.includes("animation:none!important"));
@@ -70,6 +72,14 @@ ok("door tick pulse disabled under reduced motion", rm.includes(".era-fallout .d
 ok("menu plate pulse disabled under reduced motion", rm.includes(".ah-menu::before"));
 ok("label tick-flash disabled under reduced motion", rm.includes(".cell.pl-ticked span"));
 ok("tray breathe disabled under reduced motion", rm.includes(".xp-tdot:last-child"));
+ok("kicker cursor disabled under reduced motion", rm.includes(".hero .kicker::after"));
+ok("clock colon disabled under reduced motion", rm.includes(".pl-clock .pl-colon"));
+ok("masthead ruledraw disabled under reduced motion", rm.includes(".sec-head.pl-ruledraw::before"));
+ok("machines target sweep disabled under reduced motion", rm.includes(".era-source:target .readout"));
+ok("colophon palette cycle disabled under reduced motion", rm.includes(".term:hover .colophon"));
+ok("slug draw disabled under reduced motion", rm.includes(".era-source.p3-inview .sec-title::after"));
+ok("target flash disabled under reduced motion", rm.includes(".era-band:target .sec-title"));
+ok("page light disabled under reduced motion", rm.includes(".pl-pagelight"));
 
 /* ---------- guard rails ---------- */
 ok("polish-loop.js never touches the hero player", !/ah-vid|ah-window|android-hero/.test(js));
@@ -131,9 +141,16 @@ vm.runInContext(js, sandbox);
 const T = sandbox.window.__plTest;
 
 ok("polish-loop.js executes in stub DOM", !!T);
-ok("test hook reports 80 passes", T && T.passes === 80);
+ok("test hook reports 100 passes", T && T.passes === 100);
 ok("clock element appended to tray", tray.children.length === 1 && tray.children[0].className === "pl-clock");
 ok("clock text is XP format", /^\d{1,2}:\d{2} [AP]M$/.test(T.clockText()), T.clockText());
+/* batch 5: the clock is a split-node build (pass 83) */
+const clockKids = tray.children[0] ? tray.children[0].children : [];
+ok("clock is a split-node build (3 spans)", clockKids.length === 3, "kids=" + clockKids.length);
+ok("clock colon is its own span", clockKids.length === 3 && clockKids[1].className === "pl-colon"
+  && clockKids[1].textContent === ":");
+ok("clock spans compose the clock text", clockKids.length === 3
+  && clockKids[0].textContent + ":" + clockKids[2].textContent === T.clockText());
 ok("clock formatter: midnight", T.clockFormat(new Date(2026, 0, 1, 0, 5)) === "12:05 AM");
 ok("clock formatter: noon", T.clockFormat(new Date(2026, 0, 1, 12, 30)) === "12:30 PM");
 ok("clock formatter: afternoon pads minutes", T.clockFormat(new Date(2026, 0, 1, 15, 7)) === "3:07 PM");
@@ -176,7 +193,7 @@ ok("entry settle unwired without IntersectionObserver (graceful)", T.settleWired
 ok("scroll-depth unwired without bands (graceful)", T.progWired === false);
 ok("skip link built", T.skipBuilt === true);
 ok("skip link is the body's first child",
-  bodyEl.children.length === 1 && bodyEl.children[0].className === "pl-skip");
+  bodyEl.children.length >= 1 && bodyEl.children[0].className === "pl-skip");
 ok("skip link targets the work", bodyEl.children[0] && bodyEl.children[0].href === "#work");
 ok("bandProgress: band below viewport is 0", T.bandProgress(1000, 500, 800) === 0);
 ok("bandProgress: band fully traversed is 1", T.bandProgress(-500, 500, 800) === 1);
@@ -191,6 +208,13 @@ sandbox.setTimeout = () => 99; /* hold cleanup timers so the classes stay observ
 reroll.fire("click");
 ok("reroll click raises the casting shadow (pass 61)", reroll.classList.contains("pl-casting"));
 sandbox.setTimeout = realST;
+
+/* ---------- batch 5: masthead hook, stat count-up, page light ---------- */
+ok("masthead ruledraw unwired without IntersectionObserver (graceful)", T.ruledrawWired === false);
+ok("stat count-up unwired without IntersectionObserver (graceful)", T.statCountWired === false);
+ok("page light built on arrival (pass 100)", T.pagelightBuilt === true);
+ok("page light element is in the body",
+  bodyEl.children.some(c => c.className === "pl-pagelight"));
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
