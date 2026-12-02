@@ -86,6 +86,27 @@
     });
   }
 
+  /* ---------- 4b. starfield strips (round 2): JS-scattered twinkling stars.
+     The strips are their own decorative bands — no text ever sits on them.
+     With JS off the strips still show the sprite + gradient field. ---------- */
+  document.querySelectorAll(".wc-stars").forEach(function (field) {
+    var frag = document.createDocumentFragment();
+    for (var s = 0; s < 42; s++) {
+      var star = document.createElement("i");
+      var size = Math.random() < 0.22 ? 3 : 2;
+      star.style.left = (Math.random() * 98).toFixed(1) + "%";
+      star.style.top = (4 + Math.random() * 44).toFixed(0) + "px";
+      star.style.width = size + "px";
+      star.style.height = size + "px";
+      var roll = Math.random();
+      if (roll > 0.86) star.className = "r"; else if (roll > 0.72) star.className = "a";
+      star.style.animationDelay = (Math.random() * 2.8).toFixed(2) + "s";
+      star.style.animationDuration = (2 + Math.random() * 2.4).toFixed(2) + "s";
+      frag.appendChild(star);
+    }
+    field.appendChild(frag);
+  });
+
   /* ---------- 5. targeting computer ---------- */
   var readout = document.getElementById("wc-readout");
   var scanBtn = document.getElementById("wc-scan-btn");
@@ -136,13 +157,20 @@
     var panel = t.id ? document.getElementById(t.id) : null;
     if (panel) { void panel.offsetWidth; panel.classList.add("wc-locked"); }
     var full = t.lines.join("\n");
-    if (reduce) { readout.innerHTML = full; return; }
+    function addCursor() {
+      var cur = document.createElement("span");
+      cur.className = "wc-cursor";
+      cur.setAttribute("aria-hidden", "true");
+      cur.textContent = "█";
+      readout.appendChild(cur);
+    }
+    if (reduce) { readout.innerHTML = full; addCursor(); return; }
     /* staggered line render: first line lands instantly, rest tick in */
     if (typing) window.clearInterval(typing);
     readout.innerHTML = "";
     var li = 0;
     function nextLine() {
-      if (li >= t.lines.length) { window.clearInterval(typing); typing = null; return; }
+      if (li >= t.lines.length) { window.clearInterval(typing); typing = null; addCursor(); return; }
       var div = document.createElement("div");
       div.innerHTML = t.lines[li];
       readout.appendChild(div);

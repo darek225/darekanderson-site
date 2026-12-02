@@ -255,3 +255,167 @@ body.t-terminator .hire-pill,body.t-terminator .pop-veil{display:none !important
   body.t-terminator .chapter-title .wc-glitch{display:none}
   .wc-scanline{display:none}
 }
+
+/* =====================================================================
+   ROUND 2 — IMAGERY + 90s CLIP ART + MOTION
+   Generated homage art lives in assets/img/ (own plates, never under
+   text). Motion lives in chrome, strips and dividers only — body copy
+   stays on the same solid #0b0b0b panels at the same contrasts.
+   ===================================================================== */
+
+/* dithered checker worked into the page margins (body field) */
+body.t-terminator{
+  background-image:
+    radial-gradient(900px 480px at 50% -120px,rgba(255,30,18,.14),transparent 70%),
+    conic-gradient(rgba(255,77,66,.05) 25%,transparent 0 50%,rgba(255,77,66,.05) 0 75%,transparent 0),
+    linear-gradient(rgba(255,77,66,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,77,66,.045) 1px,transparent 1px);
+  background-size:auto,8px 8px,44px 44px,44px 44px;
+}
+
+/* ---------- starstrips: twinkling starfield bands (own zone, no text) ---------- */
+.wc-starstrip{
+  position:relative;height:54px;overflow:hidden;margin:0 0 16px;
+  border:2px solid #6a7076;background:
+    radial-gradient(120px 30px at 18% 60%,rgba(255,77,66,.16),transparent 70%),
+    radial-gradient(160px 36px at 82% 30%,rgba(255,176,0,.10),transparent 70%),
+    linear-gradient(180deg,#0a0a0c,#030304);
+  box-shadow:inset 2px 2px 0 rgba(255,255,255,.08),inset -2px -2px 0 rgba(0,0,0,.85);
+}
+.wc-stars{position:absolute;inset:0}
+.wc-stars i{position:absolute;display:block;background:#f2f2f2;animation:wc-twinkle 2.8s steps(2) infinite}
+.wc-stars i.r{background:#ff4d42}.wc-stars i.a{background:#ffb000}
+@keyframes wc-twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+.wc-sprite-bot{
+  position:absolute;right:14px;bottom:4px;height:46px;width:auto;image-rendering:pixelated;
+  animation:wc-bob 1.8s steps(2) infinite;
+}
+@keyframes wc-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.wc-sprite-skull-strip{
+  position:absolute;right:16px;bottom:5px;height:42px;width:auto;image-rendering:pixelated;
+  animation:wc-bob 2.3s steps(2) infinite;
+}
+
+/* ---------- hero skull plate ---------- */
+.wc-hero-art{max-width:430px;margin:6px auto 22px}
+.wc-art-wrap{position:relative;line-height:0}
+.wc-art-wrap img{width:100%;height:auto;display:block}
+.wc-eye{
+  position:absolute;width:11%;aspect-ratio:1;border-radius:50%;pointer-events:none;
+  transform:translate(-50%,-50%);mix-blend-mode:screen;
+  background:radial-gradient(circle,#fff 0 7%,#ff5147 26%,rgba(255,42,30,.55) 48%,transparent 70%);
+  animation:wc-eye-pulse 5s linear infinite;
+}
+.wc-eye-l{left:37.8%;top:44.7%}
+.wc-eye-r{left:66.6%;top:44.7%}
+@keyframes wc-eye-pulse{
+  0%,88%,96%,100%{opacity:1}
+  46%{opacity:.55}
+  91%{opacity:.08} /* the blink */
+  93.5%{opacity:.9}
+}
+/* banner + detail plates */
+.wc-banner-art{margin:0 0 22px}
+.wc-banner-art img{width:100%;height:auto;display:block}
+.wc-detail-art{float:right;max-width:248px;margin:2px 0 10px 16px}
+.wc-detail-art img{width:100%;height:auto;display:block}
+.wc-sprite-skull{float:right;width:54px;height:auto;image-rendering:pixelated;margin:2px 0 6px 10px}
+
+/* ---------- alert ticker (marquee idiom; facts duplicate the case file) ---------- */
+.wc-ticker{
+  overflow:hidden;border:2px solid #ff4d42;background:#000;margin:0 0 20px;
+  box-shadow:inset 2px 2px 0 rgba(0,0,0,.9),inset -2px -2px 0 rgba(255,255,255,.10);
+}
+.wc-ticker-track{
+  display:flex;width:max-content;white-space:nowrap;
+  font-family:var(--fm);font-weight:700;font-size:13px;letter-spacing:2px;color:#ffb000;
+  padding:7px 0;animation:wc-tick 30s linear infinite;
+}
+@keyframes wc-tick{to{transform:translateX(-50%)}}
+
+/* ---------- pixel divider bars ---------- */
+.wc-divider{
+  height:12px;margin:0 0 20px;border:1px solid #000;
+  background:repeating-linear-gradient(90deg,#ff4d42 0 16px,#ffb000 16px 32px,#16181b 32px 48px);
+  background-size:48px 100%;animation:wc-divslide 1.2s steps(3) infinite;
+}
+@keyframes wc-divslide{to{background-position-x:48px}}
+.wc-divider.hazard{
+  height:16px;
+  background:repeating-linear-gradient(45deg,#ffb000 0 18px,#050505 18px 36px);
+  background-size:51px 51px;animation:wc-hazslide 1.6s linear infinite;
+}
+@keyframes wc-hazslide{to{background-position-x:51px}}
+
+/* ---------- chrome beveled buttons (90s OS idiom) ---------- */
+.wc-target-btn{
+  background:linear-gradient(180deg,#dfe4ea,#9aa2ad 55%,#7d858f);color:#000;
+  border:2px solid;border-color:#f4f6f8 #3a3f45 #3a3f45 #f4f6f8;border-radius:0;
+  box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 rgba(0,0,0,.45);
+}
+.wc-target-btn:hover{color:#000;border-color:#ff4d42 #3a3f45 #3a3f45 #ff4d42}
+.wc-target-btn:active,.wc-target-btn[aria-pressed="true"]{
+  background:linear-gradient(180deg,#ff8a7a,#f03a28);color:#000;
+  border-color:#5c0a05 #ffb3ab #ffb3ab #5c0a05;
+  box-shadow:inset 2px 2px 0 rgba(0,0,0,.5),inset -1px -1px 0 rgba(255,255,255,.35);
+}
+.wc-scan-btn{
+  border:2px solid;border-color:#ffb3ab #5c0a05 #5c0a05 #ffb3ab;
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.35),inset -1px -1px 0 rgba(0,0,0,.6);
+}
+.wc-scan-btn:active{border-color:#5c0a05 #ffb3ab #ffb3ab #5c0a05}
+body.t-terminator .case-nav a{
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.14),inset -1px -1px 0 rgba(0,0,0,.8);
+}
+
+/* ---------- beveled panels + sunken readout ---------- */
+body.t-terminator .tab-panel,body.t-terminator .index-card,.wc-scanner{
+  box-shadow:6px 6px 0 rgba(255,77,66,.16),inset 2px 2px 0 rgba(255,255,255,.10),inset -2px -2px 0 rgba(0,0,0,.85);
+}
+.wc-scanner{box-shadow:8px 8px 0 rgba(255,77,66,.18),inset 2px 2px 0 rgba(255,255,255,.10),inset -2px -2px 0 rgba(0,0,0,.85)}
+.wc-readout{box-shadow:inset 3px 3px 0 rgba(0,0,0,.9),inset -1px -1px 0 rgba(255,176,0,.18)}
+.wc-cursor{color:#ffb000;animation:wc-blink 1s steps(1) infinite}
+.wc-syscheck{
+  margin:0;padding:8px 12px;border-top:1px dashed #6a7076;
+  font-family:var(--fm);font-size:11.5px;letter-spacing:1.5px;color:#c9c9c9;
+}
+
+/* ---------- NEW starburst on the newest case file (RESULTS) ---------- */
+body.t-terminator .tab-panel{position:relative}
+.wc-newburst{
+  position:absolute;top:-20px;right:-8px;z-index:2;width:76px;height:76px;
+  display:grid;place-items:center;background:#ffb000;color:#000;
+  font-family:var(--fd);font-size:14px;letter-spacing:1px;
+  clip-path:polygon(50% 0%,59% 12%,72% 5%,76% 19%,90% 15%,90% 29%,100% 33%,93% 45%,100% 55%,88% 60%,90% 74%,77% 74%,74% 88%,62% 81%,55% 94%,47% 83%,34% 90%,33% 76%,19% 79%,21% 65%,8% 58%,16% 49%,7% 38%,20% 34%,20% 20%,33% 23%,38% 9%,47% 17%);
+  animation:wc-burst 1.5s steps(2) infinite;
+}
+@keyframes wc-burst{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(6deg) scale(1.1)}}
+
+/* ---------- stat block (RESULTS field data; numbers from the panel copy) ---------- */
+.wc-stats-head{
+  font-family:var(--fm);font-size:11.5px;font-weight:700;letter-spacing:2px;color:#ffb000;margin:0 0 8px;
+}
+.wc-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 14px}
+.wc-stats>div{
+  background:#050505;border:2px solid #6a7076;padding:9px 6px 8px;text-align:center;
+  box-shadow:inset 2px 2px 0 rgba(0,0,0,.9),inset -1px -1px 0 rgba(255,255,255,.10);
+}
+.wc-stats dt{font-family:var(--fm);font-size:10.5px;font-weight:700;letter-spacing:1.5px;color:#ffb000}
+.wc-stats dt svg{display:block;width:16px;height:16px;margin:0 auto 5px}
+.wc-stats dd{font-family:var(--fd);font-size:19px;color:#fff;margin:3px 0 0}
+
+/* ---------- round 2 small screens ---------- */
+@media (max-width:640px){
+  .wc-stats{grid-template-columns:repeat(2,1fr)}
+  .wc-detail-art{float:none;max-width:100%;margin:0 0 12px}
+  .wc-newburst{width:62px;height:62px;font-size:12px;top:-14px;right:2px}
+  .wc-hero-art{max-width:100%}
+}
+
+/* ---------- round 2 reduced motion: every new animation freezes ---------- */
+@media (prefers-reduced-motion: reduce){
+  .wc-stars i,.wc-sprite-bot,.wc-sprite-skull-strip,.wc-eye,.wc-ticker-track,
+  .wc-divider,.wc-divider.hazard,.wc-newburst,.wc-cursor{animation:none !important}
+  .wc-eye{opacity:.85}
+  .wc-ticker-track{transform:none}
+}
