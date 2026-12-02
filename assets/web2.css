@@ -683,27 +683,11 @@ body.t-skeuo .case-nav a{color:#e8dcc4}
 body.t-skeuo .job-card{border-style:dashed}
 body.t-skeuo .kit-marquee{background:#241a10;color:#e8dcc4;border-bottom-color:#8a6a42}
 
-/* ---------- WORK: BACKSEAT — Y2K chrome + frosted plastic ---------- */
-body.t-y2k{
-  --bg:#dfeaff; --panel:rgba(255,255,255,.82); --panel2:rgba(240,247,255,.85); --ink:#1c2b4a; --muted:#5a6f9e;
-  --accent:#6a3df0; --accent2:#00a3b8; --line:#b9c8ee; --link:#3d2fd6; --rad:18px; --pagew:1020px;
-  --fd:'Archivo Black',Tahoma,sans-serif; --fb:Tahoma,Verdana,sans-serif; --fm:'Orbitron',Tahoma,sans-serif;
-  --btn1a:#b79dff; --btn1b:#6a3df0; --btn2a:#7fe7f2; --btn2b:#00a3b8; --btn3a:#b79dff; --btn3b:#6a3df0;
-  --shadow:0 10px 28px rgba(60,60,160,.22); --ghost:"BRIDGE";
-  background:
-    radial-gradient(500px 260px at 90% 0%,rgba(255,170,240,.35),transparent 70%),
-    radial-gradient(520px 300px at 0% 40%,rgba(127,231,242,.35),transparent 70%),
-    linear-gradient(180deg,#cfe5ff,#eef6ff 60%,#f7fbff);
-}
-body.t-y2k .chapter-title{
-  background:linear-gradient(180deg,#fdfdff 5%,#aebedd 42%,#546d94 50%,#c8dcf5 58%,#ffffff);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 2px 2px rgba(28,43,74,.35));letter-spacing:1px;
-}
-body.t-y2k .tab-panel,body.t-y2k .index-card,body.t-y2k .job-card{backdrop-filter:blur(3px)}
-body.t-y2k .stamp{border-radius:14px;background:linear-gradient(180deg,#ffffff,#c8dcf5);color:#3d2fd6;border-color:#8fa8d8}
-body.t-y2k .photo-frame img{filter:saturate(1.25) contrast(1.05)}
-body.t-y2k .btn,body.t-y2k .tab-btn,body.t-y2k .nav-link{border-radius:20px}
+/* ---------- WORK: BACKSEAT (body.t-y2k) — Mac OS 9 Platinum lives in pass2.css §7.
+   The web2 Y2K chrome block (pill radii, frosted panels, chrome title,
+   saturated photos, purple/cyan button vars) was DELETED in the
+   era-commit pass (2026-12-02, AESTHETICS_MAP rec #5) so none of it
+   can leak into the Platinum skin. Do not re-add Y2K rules here. ---------- */
 
 /* ---------- WORK: BOOKVERA — newspaper editorial ---------- */
 body.t-news{
@@ -770,26 +754,11 @@ body.t-xp .foot-nav a{color:#d6e6f7}
 body.t-xp .kit-marquee{background:#245edb;color:#fff;border-bottom-color:#1941a5}
 body.t-xp .kit-marquee b{color:#ffd94d}
 
-/* ---------- WORK: CONTINUOUS AI — Aqua pinstripe ---------- */
-body.t-aqua{
-  --bg:#dde3e6; --panel:#ffffff; --panel2:#eef1f3; --ink:#22282c; --muted:#68737a;
-  --accent:#2b7cd3; --accent2:#6ab04c; --line:#aeb8bd; --link:#1a5fa8; --rad:10px; --pagew:980px;
-  --fd:'Lucida Grande','Segoe UI',Tahoma,sans-serif; --fb:'Lucida Grande','Segoe UI',Tahoma,sans-serif;
-  --fm:'Lucida Grande','Segoe UI',Tahoma,sans-serif;
-  --btn1a:#7cc0f7; --btn1b:#2b7cd3; --btn2a:#a8d97c; --btn2b:#6ab04c; --btn3a:#7cc0f7; --btn3b:#2b7cd3;
-  --shadow:0 8px 22px rgba(30,50,70,.22); --ghost:"TICK";
-  background-image:repeating-linear-gradient(0deg,#e6eaec 0 2px,#d5dbde 2px 4px);
-}
-body.t-aqua .chapter-title{text-shadow:0 1px 0 #fff, 0 8px 18px rgba(43,124,211,.25)}
-body.t-aqua .site-nav{
-  background:linear-gradient(180deg,#fcfcfc,#d9dee1 45%,#c3c9cd 55%,#e2e6e9);border-bottom:1px solid #8a939a;
-}
-body.t-aqua .tab-panel,body.t-aqua .index-card{
-  background-image:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.014) 3px 4px);
-}
-body.t-aqua .stamp{border-radius:12px}
-body.t-aqua .btn{border-radius:18px;box-shadow:inset 0 2px 3px rgba(255,255,255,.8),inset 0 -8px 12px rgba(0,0,0,.12), var(--shadow)}
-body.t-aqua .photo-frame{border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+/* ---------- WORK: CONTINUOUS AI (body.t-aqua) — NeXTSTEP lives in pass2.css §10.
+   The web2 Aqua block (18px pill buttons with inset gloss, pinstripe
+   panel texture, rounded stamp/photo frame, blue button vars) was
+   DELETED in the era-commit pass (2026-12-02, AESTHETICS_MAP rec #4)
+   so none of it can leak into the NeXTSTEP skin. Do not re-add. ---------- */
 
 /* ---------- WORK: DEAL SNIPERS — utilitarian wiki ---------- */
 body.t-wiki{
@@ -847,45 +816,11 @@ body.t-medieval .photo-frame{border:6px solid #8a6a34;outline:2px solid #5d4a22;
 body.t-medieval .site-nav{background:linear-gradient(180deg,#f3e5bd,#e0cb90);border-bottom:3px double var(--accent2)}
 body.t-medieval .btn{border-radius:3px;font-variant:small-caps}
 
-/* ---------- WORK: FRONTIER — Chinese imperial red & gold ---------- */
-body.t-imperial{
-  --bg:#6d0a0e; --panel:#fdf6e0; --panel2:#f7ead0; --ink:#2a1410; --muted:#7a5a3a;
-  --accent:#b8860b; --accent2:#c8102e; --line:#d4af37; --link:#8c1d18; --rad:2px; --pagew:960px;
-  --fd:'Noto Serif SC',serif; --fb:'Noto Serif SC',serif; --fm:'Noto Serif SC',serif;
-  --btn1a:#d9a441; --btn1b:#b8860b; --btn2a:#d63a24; --btn2b:#a00d24; --btn3a:#d9a441; --btn3b:#b8860b;
-  --shadow:0 6px 18px rgba(0,0,0,.45); --ghost:"MAP"; color:#f7ead0;
-  background-image:
-    repeating-linear-gradient(45deg,rgba(212,175,55,.06) 0 2px,transparent 2px 26px),
-    repeating-linear-gradient(-45deg,rgba(212,175,55,.06) 0 2px,transparent 2px 26px);
-}
-body.t-imperial .chapter-title{color:#f7ead0;text-shadow:0 2px 4px rgba(0,0,0,.5)}
-body.t-imperial .chapter-gloss{color:#ecd9ac;border-left:3px solid var(--line);padding-left:12px}
-body.t-imperial .entry-no{color:var(--line)}
-body.t-imperial .double-rule{border-top:3px double var(--line);border-bottom:0;height:0}
-body.t-imperial .site-nav{background:linear-gradient(180deg,#8c1218,#6d0a0e);border-bottom:3px double var(--line)}
-body.t-imperial .nav-brand{color:#f7ead0}
-body.t-imperial .nav-link{background:rgba(253,246,224,.1);border-color:rgba(212,175,55,.6);color:#f7ead0}
-body.t-imperial .nav-link.active{background:#c8102e;color:#fff}
-body.t-imperial .tab-panel,body.t-imperial .index-card,body.t-imperial .job-card{
-  color:#2a1410;border:3px double var(--accent);
-}
-body.t-imperial .index-card-rows dt{color:#7a5a3a}
-body.t-imperial .project-stamp .stamp{
-  background:#c8102e;color:#fff;border:2px solid #8c0a1e;border-radius:4px;
-  font-family:'Ma Shan Zheng',cursive;font-size:17px;padding:8px 11px;letter-spacing:2px;
-  box-shadow:0 3px 6px rgba(0,0,0,.4);
-}
-body.t-imperial .photo-frame{border:4px solid #2a1410;outline:2px solid var(--line)}
-body.t-imperial .case-nav a{color:#f7ead0}
-body.t-imperial .colophon p{color:#d8bd85}
-body.t-imperial .foot-nav a{color:#d8bd85}
-body.t-imperial .kit-marquee{background:#57070b;color:#f7ead0;border-bottom-color:var(--line)}
-body.t-imperial .opener{position:relative}
-body.t-imperial .opener::after{ /* vertical text accent */
-  content:" frontier ";position:absolute;top:0;right:0;
-  writing-mode:vertical-rl;font-family:'Ma Shan Zheng',cursive;font-size:19px;
-  color:var(--line);letter-spacing:6px;opacity:.85;
-}
+/* ---------- WORK: FRONTIER (body.t-imperial) — Fallout Pip-Boy CRT lives in pass2.css §13.
+   The web2 Chinese imperial block (red/gold vars, vertical Ma Shan Zheng
+   calligraphy on the opener, red seal stamp, gold colophon/foot-nav text)
+   was DELETED in the era-commit pass (2026-12-02, AESTHETICS_MAP rec #1)
+   so no imperial remnant can leak into the Pip-Boy skin. Do not re-add. ---------- */
 
 /* ---------- WORK: MUSE PC — Vista Aero glass ---------- */
 body.t-aero{
