@@ -107,6 +107,26 @@ if(refilterWired){
   });
 }
 
+/* ---------- PASS 43: the Start pill dips when ALL is chosen ----------
+   The taskbar strip is aria-hidden decoration; its Start pill is the
+   one button-shaped object in it. Choosing ALL is the strip's own
+   reset, so the pill takes the press. */
+var startPill = document.querySelector(".xp-taskbar .xp-start");
+var dipWired = false;
+if(startPill && tabs && tabs.length && !reduce){
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      if(typeof tab.getAttribute !== "function") return;
+      if(tab.getAttribute("data-filter") !== "all") return;
+      startPill.classList.remove("pl-dip");
+      void startPill.offsetWidth;
+      startPill.classList.add("pl-dip");
+      setTimeout(function(){ startPill.classList.remove("pl-dip"); }, 380);
+    });
+  });
+  dipWired = true;
+}
+
 /* ---------- PASS 25: footer badges marquee, very wide only ----------
    Badges are gathered into one track and the set cloned once, so the
    -50% loop is seamless. Static under 1600px and reduced motion. */
@@ -142,6 +162,10 @@ var readout = document.querySelector(".era-source .readout");
 var typeWired = false;
 if(readout && !reduce){
   typeWired = plOnEnter(readout, .35, function(){
+    /* PASS 45: the console's own report line (a pass3 ::after) types
+       on with the values — CSS steps a clip reveal; its content
+       string is never read or written here. */
+    readout.classList.add("pl-typed");
     readout.querySelectorAll(".val").forEach(function(v, i){
       if(v.children && v.children.length) return;
       var full = v.textContent;
@@ -206,8 +230,73 @@ if(term && !reduce){
   plOnEnter(term, .3, function(){ term.classList.add("pl-lit"); });
 }
 
+/* ---------- PASS 48: study entry numbers settle, once each ----------
+   The CSS animation exists only under .pl-settle, so pre-entry and
+   no-JS states render the shipped type untouched. */
+var scraps = document.querySelectorAll(".era-medieval .scrap");
+var settleWired = false;
+if(scraps && scraps.length && !reduce){
+  scraps.forEach(function(scrap){
+    if(plOnEnter(scrap, .4, function(){ scrap.classList.add("pl-settle"); }))
+      settleWired = true;
+  });
+}
+
+/* ---------- PASS 53: scroll-depth rules under the section heads ----------
+   Each titled band publishes its scroll-through progress (0 when its
+   top reaches the viewport bottom, 1 when its bottom leaves the top)
+   as --plprog; the CSS rule under its head scales to match. rAF-
+   throttled, transform-only on the consuming side. Under reduced
+   motion the vars are set to 1 once: full, static rules. */
+function plBandProgress(top, height, vh){
+  var p = (vh - top) / (height + vh);
+  return p < 0 ? 0 : p > 1 ? 1 : p;
+}
+var progBands = [];
+document.querySelectorAll(".era-band").forEach(function(band){
+  if(band.querySelector && band.querySelector(".sec-head")) progBands.push(band);
+});
+var progWired = false;
+if(progBands.length){
+  if(reduce || typeof window.addEventListener !== "function"
+      || typeof requestAnimationFrame !== "function"){
+    progBands.forEach(function(band){ band.style.setProperty("--plprog", "1"); });
+  } else {
+    var progTick = false;
+    var plProg = function(){
+      progTick = false;
+      var vh = window.innerHeight || 800;
+      progBands.forEach(function(band){
+        var r = band.getBoundingClientRect();
+        band.style.setProperty("--plprog", plBandProgress(r.top, r.height, vh).toFixed(3));
+      });
+    };
+    var plProgReq = function(){
+      if(!progTick){ progTick = true; requestAnimationFrame(plProg); }
+    };
+    window.addEventListener("scroll", plProgReq, { passive: true });
+    window.addEventListener("resize", plProgReq);
+    plProg();
+    progWired = true;
+  }
+}
+
+/* ---------- PASS 54: a skip link for the keyboard journey ----------
+   Functional chrome like pass 10's clock: one gloss pill, parked
+   above the viewport, revealed on :focus-visible, jumping to THE
+   WORK. Its label is UI furniture, not page copy. */
+var skipBuilt = false;
+if(document.body && typeof document.body.insertBefore === "function"){
+  var skip = document.createElement("a");
+  skip.className = "pl-skip";
+  skip.href = "#work";
+  skip.textContent = "Skip to content";
+  document.body.insertBefore(skip, document.body.firstChild || null);
+  skipBuilt = true;
+}
+
 window.__plTest = {
-  passes: 40,
+  passes: 60,
   clockText: function(){ return clockEl ? clockEl.textContent : null; },
   clockFormat: function(d){ return plClockText(d || new Date()); },
   shuffleWired: !!(reroll && grid),
@@ -215,6 +304,11 @@ window.__plTest = {
   refilterWired: refilterWired,
   marqueeBuilt: marqueeBuilt,
   typeWired: typeWired,
-  countText: plCountText
+  countText: plCountText,
+  dipWired: dipWired,
+  settleWired: settleWired,
+  progWired: progWired,
+  skipBuilt: skipBuilt,
+  bandProgress: plBandProgress
 };
 })();
