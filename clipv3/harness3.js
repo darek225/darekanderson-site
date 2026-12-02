@@ -190,29 +190,8 @@ advance(FWD);
 eq(S().current, "look-right", "zone: re-entry after cooldown fires look-right");
 endActive();
 
-/* --- AMBIENT: cooldown after a spoke, no back-to-back repeat --- */
-eq(T.ambientNow(), null, "ambient: blocked inside post-spoke cooldown");
-advance(6000);
-const p1 = T.ambientNow();
-ok(p1 !== null, "ambient: fires after cooldown");
-advance(FWD);
-eq(S().current, p1, "ambient: pick plays");
-endActive();
-advance(6000);
-const p2 = T.ambientNow();
-ok(p2 !== null && p2 !== p1, "ambient: never the same clip back-to-back");
-endActive();
-
-/* --- AMBIENT WEIGHTS: laugh is rarest, <= 1 in 5 --- */
-let laugh = 0; const N = 4000, counts = {};
-const excluded = S().lastAmbient; /* pickAmbient always excludes the last-played clip */
-for (let i = 0; i < N; i++) { const p = T.pickAmbient(); counts[p] = (counts[p] || 0) + 1; if (p === "laugh") laugh++; }
-eq(counts[excluded] || 0, 0, "ambient weights: last-played clip excluded from picks");
-ok(laugh / N <= 0.2, "ambient weights: laugh share <= 1/5 (got " + (laugh / N).toFixed(3) + ")");
-ok(laugh > 0, "ambient weights: laugh does occur");
-["look-down", "look-up", "smirk", "stare", "cock", "nod"].filter(k => k !== excluded).forEach(k => ok(counts[k] > laugh, "ambient weights: " + k + " commoner than laugh"));
-
 /* --- GLITCH: fires on a window, cleans up, suppressed during reach --- */
+advance(400); /* let any transition-ride glitch from the last bridge clear */
 eq(T.glitch(), true, "glitch: fires while idle");
 ok(w.dialog.classList.contains("ah-glitch"), "glitch: class applied to a window");
 advance(300);
@@ -224,6 +203,34 @@ eq(T.glitch(), false, "glitch: suppressed during reach-poke");
 endActive();
 advance(500);
 eq(w.locationStub._href, "news.html", "glitch test: reach still navigates cleanly");
+
+/* ================= world 2: ambient (deterministic clock) =================
+   Fresh world: total fake time stays under the ambient timer's first
+   possible fire (init arm is 20-40s out; each finishSpoke re-arms), so
+   no timer-fired ambient can race the manual checks. */
+now = 0; timers = [];
+w = buildWorld(); T = loadPlayer(w); S = () => T.state();
+advance(4600); /* preload */
+advance(6000); /* t=10600: past the 5s post-spoke cooldown baseline */
+const p1 = T.ambientNow();
+ok(p1 !== null, "ambient: fires after cooldown");
+advance(FWD);
+eq(S().current, p1, "ambient: pick plays");
+endActive();
+eq(T.ambientNow(), null, "ambient: blocked inside post-spoke cooldown");
+advance(6000);
+const p2 = T.ambientNow();
+ok(p2 !== null && p2 !== p1, "ambient: never the same clip back-to-back (p1 " + p1 + ", p2 " + p2 + ")");
+endActive();
+
+/* --- AMBIENT WEIGHTS: laugh is rarest, <= 1 in 5 --- */
+let laugh = 0; const N = 4000, counts = {};
+const excluded = S().lastAmbient; /* pickAmbient always excludes the last-played clip */
+for (let i = 0; i < N; i++) { const p = T.pickAmbient(); counts[p] = (counts[p] || 0) + 1; if (p === "laugh") laugh++; }
+eq(counts[excluded] || 0, 0, "ambient weights: last-played clip excluded from picks");
+ok(laugh / N <= 0.2, "ambient weights: laugh share <= 1/5 (got " + (laugh / N).toFixed(3) + ")");
+ok(excluded === "laugh" || laugh > 0, "ambient weights: laugh does occur (unless it is the excluded last-played clip)");
+["look-down", "look-up", "smirk", "stare", "cock", "nod"].filter(k => k !== excluded).forEach(k => ok(counts[k] > laugh, "ambient weights: " + k + " commoner than laugh"));
 
 console.log("PASS " + PASS + " FAIL " + FAIL);
 process.exit(FAIL ? 1 : 0);
