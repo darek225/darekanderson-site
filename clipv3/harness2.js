@@ -194,13 +194,33 @@ pd(627, 400); advance(FWD); eq(S().current, "poke-nose", "nose box -> poke-nose"
 pd(563, 400); advance(FWD); eq(S().current, "poke-left", "screen-left cheek -> poke-left"); endActive();
 pd(717, 400); advance(FWD); eq(S().current, "poke-right", "screen-right cheek -> poke-right"); endActive();
 
-/* ambient via bridge (advance past the post-spoke cooldown first) */
+/* ambient via bridge (advance past the post-spoke cooldown first).
+   The ambient TIMER (random 20-40s) may legitimately fire during the
+   advances above and start an ambient spoke on its own; if so, drain
+   that spoke and re-arm past the cooldown before the direct call. */
 advance(6000);
+if (S().current !== "idle") { endActive(); advance(6000); }
 const pick = T.ambientNow();
 ok(["look-down", "look-up", "smirk", "stare", "cock", "nod", "laugh"].includes(pick), "ambient pick valid (weighted pool)");
 advance(FWD); eq(S().current, pick, "ambient plays via bridge");
 eq(T.ambientNow(), null, "ambient blocked while busy");
 endActive();
+
+/* hero-cuts rest cycle: hub segments chain on "ended", no looping;
+   the bridge still wears the incoming segment's base */
+eq(S().hubSeg, "idle", "rest: starts on idle segment");
+eq(S().stillSrc, "android-neutral.jpg", "rest: still wears new base on idle");
+(function () { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; a.fire("ended"); })();
+advance(FWD);
+eq(S().hubSeg, "look-down", "rest: idle end advances to look-down");
+eq(S().src, "look-down.mp4", "rest: look-down file playing");
+eq(S().current, "idle", "rest: logical state stays idle in hub");
+eq(S().stillSrc, "android-neutral-wide2.jpg", "rest: still swaps to old base for old segment");
+(function () { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; a.fire("ended"); })();
+advance(FWD);
+eq(S().hubSeg, "idle", "rest: look-down end advances back to idle");
+eq(S().src, "idle.mp4", "rest: idle file playing again");
+eq(S().stillSrc, "android-neutral.jpg", "rest: still swaps back to new base");
 
 /* aim table at full-bleed geometry */
 const expectZ = [1.36, 1.46, 1.57, 1.67, 1.78, 1.88, 1.98, 2.09];
@@ -255,9 +275,17 @@ clips.forEach(c => ok(fs.existsSync(ROOT + "/assets/video/hero-clips/" + c + ".m
 function dur(f) { return parseFloat(cp.execSync("ffprobe -v error -show_entries format=duration -of csv=p=0 " + f).toString()); }
 clips.forEach(c => {
   const d = dur(ROOT + "/assets/video/hero-clips/" + c + ".mp4");
-  if (c === "idle") ok(Math.abs(d - 3) < 0.15, "idle ping-pong 3s (36f fwd+rev, hero-feel) (got " + d + ")");
+  if (c === "idle") ok(Math.abs(d - 6.21) < 0.15, "idle segment 6.21s splice (hero-cuts rest cycle) (got " + d + ")");
   else ok(d <= 3.55, "duration cap " + c + " (got " + d + ")");
 });
+/* hero-cuts rest cycle: idle -> look-down -> idle -> look-up ->
+   look-left -> look-right must run >= 15s before anything repeats */
+const cyc = 2 * dur(ROOT + "/assets/video/hero-clips/idle.mp4")
+  + dur(ROOT + "/assets/video/hero-clips/look-down.mp4")
+  + dur(ROOT + "/assets/video/hero-clips/look-up.mp4")
+  + dur(ROOT + "/assets/video/hero-clips/look-left-pp.mp4")
+  + dur(ROOT + "/assets/video/hero-clips/look-right-pp.mp4");
+ok(cyc >= 15, "rest cycle >= 15s before repeat (got " + cyc.toFixed(2) + "s)");
 const css = fs.readFileSync(ROOT + "/assets/pass3.css", "utf8");
 ok(css.includes("width:100vw"), "CSS: hero window 100vw full-bleed");
 ok(css.includes("max-width:none"), "CSS: pagew cap overridden");
