@@ -42,15 +42,114 @@ function buildBubbleTank(){
   bubble();bubble();bubble();
   return tank;
 }
-/* Mini mines — 5x5 grid, 3 mines (CTS: t-xp) */
-function buildMiniMines(){
-  var ms=el("section","toy","<h2 class='sec-title' style='color:#fff'>MINI MINES</h2><p style='color:#fff'>Click squares. Avoid the 3 mines.</p>");
-  var grid=el("div",""); grid.style.cssText="display:grid;grid-template-columns:repeat(5,38px);gap:2px";
-  var mines={}; while(Object.keys(mines).length<3) mines[Math.floor(Math.random()*25)]=1;
-  for(var i=0;i<25;i++){(function(i){var c=el("button","","·");c.type="button";c.style.cssText="width:38px;height:38px;background:#c0c0c0;border:2px outset #fff;font-weight:700";
-    c.addEventListener("click",function(){c.textContent=mines[i]?"💣":"✓";c.style.background=mines[i]?"#f88":"#9f9";log.push("mine:"+i);});grid.appendChild(c);})(i);}
-  ms.appendChild(grid);
-  return ms;
+/* Minesweeper — the classic game, beginner board: 9x9, 10 mines (CTS: t-xp).
+   Straight classic rules: left-click reveals with number clues, empty regions
+   flood-reveal, right-click flags (flag-mode toggle + long-press for touch).
+   Mines are placed after the first reveal, excluding the clicked cell and its
+   neighbors, so the first click is always safe. Smiley face resets and reacts.
+   opts.seed exists for tests only: it makes mine placement deterministic.
+   The returned section carries a __ms test API (state/mines/reveal/flag/reset). */
+function buildMinesweeper(opts){
+  opts=opts||{};
+  var ROWS=9, COLS=9, MINES=10, TOTAL=ROWS*COLS;
+  var NUMCOLORS={1:"#0000ff",2:"#007b00",3:"#ff0000",4:"#00007b",5:"#7b0000",6:"#007b7b",7:"#000000",8:"#7b7b7b"};
+  if(!document.getElementById("ms-style")){
+    var st=el("style",""); st.id="ms-style";
+    st.textContent=
+    ".ms-frame{background:#c0c0c0;border:3px solid;border-color:#fff #7b7b7b #7b7b7b #fff;padding:8px;width:max-content;max-width:100%;font-family:Tahoma,Verdana,sans-serif}"+
+    ".ms-head{display:flex;justify-content:space-between;align-items:center;border:2px solid;border-color:#7b7b7b #fff #fff #7b7b7b;padding:4px 6px;margin-bottom:8px}"+
+    ".ms-led{background:#000;color:#ff0000;font-family:'Courier New',monospace;font-weight:700;font-size:22px;line-height:1;padding:3px 4px;min-width:54px;text-align:center;letter-spacing:2px}"+
+    ".ms-face{width:42px;height:42px;font-size:23px;line-height:1;background:#c0c0c0;border:3px solid;border-color:#fff #7b7b7b #7b7b7b #fff;cursor:pointer;padding:0}"+
+    ".ms-face:active{border-color:#7b7b7b #fff #fff #7b7b7b}"+
+    ".ms-grid{display:grid;grid-template-columns:repeat(9,30px);gap:0;border:3px solid;border-color:#7b7b7b #fff #fff #7b7b7b;background:#7b7b7b;width:max-content}"+
+    ".ms-cell{width:30px;height:30px;padding:0;font-family:Tahoma,Verdana,sans-serif;font-weight:700;font-size:16px;background:#c0c0c0;border:3px solid;border-color:#fff #7b7b7b #7b7b7b #fff;cursor:pointer;line-height:1;position:relative;border-radius:0}"+
+    ".ms-cell.open{border:1px solid #7b7b7b;cursor:default}"+
+    ".ms-cell.boom{background:#ff0000}"+
+    ".ms-cell.wrong::after{content:'\\2715';position:absolute;inset:0;color:#ff0000;font-size:21px;font-weight:700;line-height:26px;text-align:center;pointer-events:none}"+
+    ".ms-flagbtn{margin-top:8px;background:#c0c0c0;border:2px solid;border-color:#fff #7b7b7b #7b7b7b #fff;font-family:Tahoma,Verdana,sans-serif;font-size:12px;font-weight:700;padding:5px 10px;cursor:pointer;color:#000}"+
+    ".ms-flagbtn[aria-pressed='true']{border-color:#7b7b7b #fff #fff #7b7b7b;background:#b2b2b2}"+
+    ".ms-status{margin-left:10px;font-family:Tahoma,Verdana,sans-serif;font-size:12px;font-weight:700;color:#fff}";
+    document.head.appendChild(st);
+  }
+  var rand = opts.seed!=null ? (function(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};})(opts.seed) : Math.random;
+
+  var sec=el("section","toy","<h2 class='sec-title' style='color:#fff'>MINESWEEPER</h2><p style='color:#fff'>Reveal every square that is not a mine. Click reveals, right-click flags. The first click is always safe.</p>");
+  var frame=el("div","ms-frame");
+  var head=el("div","ms-head");
+  var counter=el("div","ms-led","010"); counter.setAttribute("aria-label","Mines remaining");
+  var face=el("button","ms-face","🙂"); face.type="button"; face.setAttribute("aria-label","New game");
+  var timerEl=el("div","ms-led","000"); timerEl.setAttribute("aria-label","Seconds elapsed");
+  head.appendChild(counter); head.appendChild(face); head.appendChild(timerEl);
+  var grid=el("div","ms-grid"); grid.setAttribute("role","group"); grid.setAttribute("aria-label","Minesweeper board, 9 by 9, 10 mines");
+  frame.appendChild(head); frame.appendChild(grid); sec.appendChild(frame);
+  var flagBtn=el("button","ms-flagbtn","🚩 FLAG MODE: OFF"); flagBtn.type="button"; flagBtn.setAttribute("aria-pressed","false");
+  var status=el("span","ms-status",""); status.setAttribute("aria-live","polite");
+  sec.appendChild(flagBtn); sec.appendChild(status);
+
+  var cells=[], mines=null, revealed={}, flagged={}, counts={};
+  var over=false, won=false, started=false, seconds=0, timerId=null, flagsUsed=0, revealedCount=0, flagMode=false;
+
+  function pad(n){ if(n<0){var s=String(Math.min(99,-n)); return "-"+(s.length<2?"0"+s:s);} var t=String(Math.min(999,n)); while(t.length<3)t="0"+t; return t; }
+  function updCounter(){ counter.textContent=pad(MINES-flagsUsed); }
+  function updTimer(){ timerEl.textContent=pad(seconds); }
+  function startTimer(){ if(timerId==null){ timerId=setInterval(function(){ if(seconds<999)seconds++; updTimer(); },1000); } }
+  function stopTimer(){ if(timerId!=null){ clearInterval(timerId); timerId=null; } }
+  function nbrs(i){ var r=Math.floor(i/COLS), c=i%COLS, out=[]; for(var dr=-1;dr<=1;dr++)for(var dc=-1;dc<=1;dc++){ if(!dr&&!dc)continue; var nr=r+dr, nc=c+dc; if(nr>=0&&nr<ROWS&&nc>=0&&nc<COLS) out.push(nr*COLS+nc); } return out; }
+  function placeMines(safe){ var banned={}; banned[safe]=1; nbrs(safe).forEach(function(n){banned[n]=1;}); var pool=[]; for(var i=0;i<TOTAL;i++) if(!banned[i]) pool.push(i); mines={}; for(var k=0;k<MINES;k++){ var j=k+Math.floor(rand()*(pool.length-k)); var tmp=pool[k]; pool[k]=pool[j]; pool[j]=tmp; mines[pool[k]]=1; } for(var m=0;m<TOTAL;m++) counts[m]=nbrs(m).reduce(function(a,n){return a+(mines[n]?1:0);},0); }
+  function renderCell(i){ var c=cells[i]; c.className="ms-cell"; c.textContent=""; if(revealed[i]){ c.classList.add("open"); if(mines&&mines[i]){ c.textContent="💣"; } else if(counts[i]>0){ c.textContent=String(counts[i]); c.style.color=NUMCOLORS[counts[i]]; } } else { c.style.color=""; if(flagged[i]) c.textContent="🚩"; } }
+  function reveal(i){
+    if(over||revealed[i]||flagged[i]) return;
+    if(!started){ started=true; placeMines(i); startTimer(); }
+    if(mines[i]){ lose(i); return; }
+    var stack=[i];
+    while(stack.length){ var cur=stack.pop(); if(revealed[cur]||flagged[cur]) continue; revealed[cur]=1; revealedCount++; renderCell(cur); if(counts[cur]===0){ nbrs(cur).forEach(function(n){ if(!revealed[n]) stack.push(n); }); } }
+    log.push("ms-reveal:"+i);
+    if(revealedCount===TOTAL-MINES) win();
+  }
+  function toggleFlag(i){
+    if(over||revealed[i]) return;
+    if(!started){ started=true; startTimer(); }
+    flagged[i]=!flagged[i]; flagsUsed+=flagged[i]?1:-1; renderCell(i); updCounter(); log.push("ms-flag:"+i);
+  }
+  function lose(hit){
+    over=true; stopTimer(); face.textContent="😵"; status.textContent="GAME OVER";
+    for(var i=0;i<TOTAL;i++){ if(mines[i]&&!flagged[i]){ revealed[i]=1; renderCell(i); } else if(!mines[i]&&flagged[i]){ cells[i].textContent="💣"; cells[i].classList.add("wrong"); } }
+    cells[hit].classList.add("boom"); log.push("ms-lose");
+  }
+  function win(){
+    over=true; won=true; stopTimer(); face.textContent="😎"; status.textContent="YOU WIN";
+    for(var i=0;i<TOTAL;i++) if(mines[i]&&!flagged[i]){ flagged[i]=1; renderCell(i); }
+    flagsUsed=MINES; updCounter(); log.push("ms-win");
+  }
+  function reset(){
+    mines=null; revealed={}; flagged={}; counts={}; over=false; won=false; started=false; seconds=0; flagsUsed=0; revealedCount=0;
+    stopTimer(); face.textContent="🙂"; status.textContent=""; updCounter(); updTimer();
+    for(var i=0;i<TOTAL;i++) renderCell(i); log.push("ms-reset");
+  }
+
+  var lpTimer=null, lpFired=false, pressing=false;
+  for(var ci=0;ci<TOTAL;ci++){(function(i){
+    var c=el("button","ms-cell",""); c.type="button";
+    c.setAttribute("aria-label","Square "+(Math.floor(i/COLS)+1)+", "+(i%COLS+1));
+    c.addEventListener("click",function(){ if(lpFired){ lpFired=false; return; } if(flagMode) toggleFlag(i); else reveal(i); });
+    c.addEventListener("contextmenu",function(ev){ ev.preventDefault(); if(!lpFired) toggleFlag(i); });
+    c.addEventListener("pointerdown",function(ev){ pressing=true; if(!over) face.textContent="😮"; lpFired=false; if(ev.button===0){ lpTimer=setTimeout(function(){ lpFired=true; toggleFlag(i); },450); } });
+    ["pointerup","pointercancel","pointerleave"].forEach(function(evt){ c.addEventListener(evt,function(){ if(lpTimer){clearTimeout(lpTimer); lpTimer=null;} if(pressing){ pressing=false; if(!over) face.textContent=won?"😎":"🙂"; } }); });
+    cells.push(c); grid.appendChild(c);
+  })(ci);}
+  face.addEventListener("click",reset);
+  flagBtn.addEventListener("click",function(){ flagMode=!flagMode; flagBtn.textContent=flagMode?"🚩 FLAG MODE: ON":"🚩 FLAG MODE: OFF"; flagBtn.setAttribute("aria-pressed",String(flagMode)); });
+  updCounter(); updTimer();
+
+  sec.__ms={
+    state:function(){ return {over:over,won:won,started:started,flags:flagsUsed,revealed:revealedCount,seconds:seconds,minesPlaced:!!mines,flagMode:flagMode}; },
+    mines:function(){ return mines?Object.keys(mines).map(Number).sort(function(a,b){return a-b;}):[]; },
+    counts:function(){ return counts; },
+    reveal:reveal, flag:toggleFlag, reset:reset,
+    cell:function(i){ return cells[i]; },
+    face:function(){ return face; }
+  };
+  return sec;
 }
 /* Developer console — fake Source-style console (Muse-PC: t-aero).
    chapters: optional array of chapter names; defaults to the page's own. */
@@ -93,17 +192,17 @@ function buildPipboy(){
   return pb;
 }
 
-window.__toys={bubbleTank:buildBubbleTank,miniMines:buildMiniMines,devConsole:buildConsole,pipboy:buildPipboy};
+window.__toys={bubbleTank:buildBubbleTank,minesweeper:buildMinesweeper,devConsole:buildConsole,pipboy:buildPipboy};
 
 /* HOME: bubble tank */
 if(b.classList.contains("t-gloss")){ mount(buildBubbleTank()); }
-/* CTS (Win95): draggable windows + working clock + minesweeper mini grid */
+/* CTS (Win95): draggable windows + working clock + full Minesweeper board */
 if(b.classList.contains("t-xp")){
   document.querySelectorAll(".tab-panel,.index-card").forEach(function(w){var h=w.querySelector(".case-label,.index-card-head"); if(h) drag(h,w);});
   var clk=el("div","toy",""); clk.style.cssText="position:fixed;right:10px;bottom:10px;background:#c0c0c0;border:2px outset #fff;padding:6px 10px;font-family:Tahoma;font-size:12px;z-index:60;color:#000";
   document.body.appendChild(clk);
   setInterval(function(){clk.textContent="🕐 "+new Date().toLocaleTimeString();},1000);
-  mount(buildMiniMines());
+  mount(buildMinesweeper());
 }
 /* MUSE-PC (Source): working fake developer console */
 if(b.classList.contains("t-aero")){ mount(buildConsole()); }
