@@ -2132,7 +2132,303 @@ surfaces that landed after batch 1 (WebGL wave, calmed hero).
 - Why better: the bar's wake now reaches its
   type — the SECTION letters glow as they open.
 
+## Batch 10 — passes 181–200
+
+Batch 10 is a state-parity batch like batch 9:
+zero new keyframes, zero new JS behavior (the JS
+change is the test-hook counter, 180 → 200). Four
+queue items were adapted honestly to the shipped
+DOM (182, 185, 186, 190) — each entry says what
+the queue assumed and what is actually true.
+Bubble note: the background bubbles are being
+removed by another lane. No batch-10 pass touches
+bubbles. Pass 21's rim rule targets `.dom-bubble`
+(the DOM toy's bubbles); if those elements leave
+the page the rule simply matches nothing — inert
+by construction, left in place as history. The
+`--plx-*` palette feed itself (pass 21's sibling
+machinery in polish-loop.js) is load-bearing for
+passes 31/51/84/101/130/141/161/184/200 and is
+untouched.
+
+### Pass 181 — SEARCH glows for the keyboard
+- Before: pass 129 lit the SEARCH entry on hover
+  only — the last of the nav trio lit for one
+  hand (ARCADE is ambient by pass 52, CD RACK was
+  completed for the keyboard by pass 173).
+- Change: :focus-visible takes pass 129's azure
+  text-shadow verbatim. The shadow snaps, as
+  129's does.
+- Why better: all three utility destinations now
+  answer both hands, each in its own light.
+
+### Pass 182 — the stat hint's azure holds through the press (adapted)
+- Before: the queue asked the hint's azure (pass
+  132) to hold through the pill's press; hover
+  and focus already carried it through most
+  presses, but :active was nowhere a declared
+  state for the hint.
+- Change: :active now names the azure, and the
+  hint takes a soft azure glow of its own for
+  the beat of the press; text-shadow joins pass
+  132's transition.
+- Why better: the smallest text on the pill
+  answers the press too, in the color it already
+  wears when lit.
+
+### Pass 183 — the filing edge softens back slowly
+- Before: pass 142's edge and pass 162's bleed
+  rode one even .25s box-shadow both ways — the
+  card's edge snapped home the moment the hand
+  or the tab left.
+- Change: pass 166's asymmetry, on the card
+  edge. Arrivals keep their pace (the pull at
+  .25s, the bleed at .18s, each stated on its
+  state); the resting paragraph carries a .45s
+  box-shadow, so every release softens back.
+  The transition lives on the state you leave.
+- Why better: the pulled card settles back into
+  the drawer instead of snapping into it.
+
+### Pass 184 — the hint's glow warms with the room
+- Before: pass 164's outer glow was a fixed
+  teal, whatever the room's palette was doing.
+- Change: the glow now takes the live --plx-*
+  hue (the pass 21/31 feed), so at the palette's
+  amber phase the pill glows amber.
+- Why better: the hint is lit by the same light
+  as the water it floats on (passes 84/109),
+  not by a color it brought with it.
+
+### Pass 185 — the machines carets blink on arrival (adapted)
+- Before: the queue keyed pass 121's blink to a
+  row link's :focus-visible. Verified in
+  index.html: the readout's rows hold no links —
+  the machines band holds no focusable element
+  at all, so the :focus-within clauses of
+  passes 121/133/145/151/165 can never fire
+  either (their hover clauses carry them).
+- Change: the blink keys on the band's real
+  arrival state, :target (pass 88's precedent):
+  while #machines is the target, every row's
+  caret blinks on pl-blink.
+- Why better: the console wakes when you land
+  on it by anchor — a state that can actually
+  happen, stated where it happens.
+
+### Pass 186 — the chosen tab's brightness snaps home (adapted)
+- Before: the queue asked pass 166's snap
+  release to gain its filter twin; 166's own
+  re-state already carries filter at .07s (the
+  queue was drafted from its one-liner). The
+  remaining even-tempo filter was the chosen
+  tab's brightness (pass 146), riding pass
+  172's .15s list both ways.
+- Change: the unchosen tab state now returns
+  filter at .07s while rise and shadow keep
+  .15s — 166's asymmetry, where it was still
+  missing.
+- Why better: when the filter moves, the old
+  tab's light lets go fast and its rise settles
+  slow, like the task button's press.
+
+### Pass 187 — the reticle lets go at full tempo
+- Before: pass 127 snapped the corners' amber
+  in on an .18s border-color while the geometry
+  slid at .25s, and the release inherited the
+  same mixed tempo — the color left before the
+  frame did.
+- Change: the press keeps its .18s color (stated
+  on the :active corners); the resting corners
+  now carry border-color at the full .25s.
+- Why better: on release, color and geometry
+  come home together — the targeting frame
+  breathes back as one piece.
+
+### Pass 188 — the stamp's grain deepens a second step
+- Before: pass 126 deepened the stamp's grain
+  to 13% alpha under the hand and for
+  focus-within alike — the direct keyboard
+  arrival read the same as a passing hover.
+- Change: on :focus-visible inside the scrap,
+  the grain deepens again to 19% and the
+  ink-bleed pools a step darker. The :has form
+  outranks pass 126's states.
+- Why better: the deliberate tab presses the
+  stamp harder than the passing hand, in ink.
+
+### Pass 189 — the menu ticks brighten for in-between tabs
+- Before: pass 149 brightened the menu plate's
+  tick strip on hover and :focus-visible; a
+  mouse-down focus (not :focus-visible) or any
+  focus resting between rows left it dark.
+- Change: :focus-within on the plate takes the
+  same 1.6 filter step. Filter stays the
+  channel; pass 69's opacity pulse is untouched.
+- Why better: the plate's ticks answer every
+  kind of arrival on the menu, not two of three.
+
+### Pass 190 — the badge letters open for the keyboard (adapted)
+- Before: the queue keyed pass 137's letter
+  opening to a badge link's :focus-visible.
+  Verified in index.html: the badges are
+  aria-hidden spans and take no focus. They
+  live inside .term, whose contact rows do.
+- Change: while any term link is :focus-visible,
+  the badges' letters open on pass 137's
+  transition.
+- Why better: the marquee's type answers the
+  tab working the footer's rows — the only
+  keyboard the footer has.
+
+### Pass 191 — the Start pill takes a real press
+- Before: the Start pill lit for the pointer
+  (pass 72) and dipped for the ALL filter (pass
+  43), but a click on it had no travel of its
+  own — the page's most famous button shape
+  didn't press.
+- Change: :active drives it 3px down and a step
+  darker — deeper than the dip, in the dip's
+  own direction, on pass 43's transition.
+- Why better: the Start button presses like a
+  Start button.
+
+### Pass 192 — OPEN THE FILE steps further under the press
+- Before: pass 59 steps the card's OPEN link
+  4px toward the click on hover and focus; the
+  press itself added nothing.
+- Change: while the card is :active the link
+  steps 6px, on pass 59's transition.
+- Why better: the link leans into the press —
+  the down beat of the card's one call to action.
+
+### Pass 193 — the door title brightens under the press
+- Before: pass 103 inverts the door title into
+  the navy bar on hover and focus; a click on
+  it changed nothing — the title bar read the
+  same down as up.
+- Change: :active brightens the inverted bar a
+  step; filter joins pass 103's transition list.
+- Why better: the Win95 title bar answers the
+  click the way its window would.
+
+### Pass 194 — the machines row takes a wash
+- Before: a read row lit its name, caret,
+  leaders, value and left edge (passes 12/58/
+  68/133/165) but its ground never changed —
+  five lights on an unchanged field.
+- Change: the hovered row washes 5% orange;
+  background-color joins the row's transitions,
+  keeping pass 68's fast edge (.12s in) and
+  slow phosphor trail (1.1s out).
+- Why better: the line being read now sits on
+  lit ground, not just lit type.
+
+### Pass 195 — the study's button warms for the keyboard
+- Before: pass 113's sepia warmth was
+  hover-only; the study's button is a link the
+  keyboard reaches without ever warming.
+- Change: :focus-visible takes pass 113's exact
+  sepia step, on pass 76's filter transition.
+- Why better: the wax warms for the tab as it
+  does for the hand, before the press (pass 76).
+
+### Pass 196 — the tank lights when you land on it
+- Before: pass 125 brightens both caustic
+  pools only while the pointer leans in;
+  arriving at the tank by anchor (the SCROLL
+  cue's path) lit nothing.
+- Change: while the band is :target, both
+  pools hold pass 125's brighten. Their filter
+  transition also joins the reduced-motion
+  kills, where it belonged since pass 125.
+- Why better: the water is lit for the arrival
+  the page itself invites, not only for hover.
+
+### Pass 197 — menu rows answer the press with light
+- Before: the hero menu's numbers slide and
+  take the edge color (passes 28/122) and its
+  ticks brighten (149/189), but a press on a
+  row gave no light at all.
+- Change: :active swells a soft --ah-edge
+  text-shadow on the row's link, on a short
+  text-shadow transition. Plates only; the
+  player is untouched.
+- Why better: the menu confirms the press in
+  the sampled light it uses for everything else.
+
+### Pass 198 — the Fallout title flashes amber on the shot
+- Before: pass 167 steps the door title
+  brighter as its rule draws, and pass 127
+  turns the reticle corners amber on the
+  press — but the title stayed green through
+  the shot its corners were confirming.
+- Change: while the door is :active its title
+  takes the .no chip's amber, on pass 167's
+  color transition.
+- Why better: the whole door confirms in one
+  color for the beat of the press.
+
+### Pass 199 — the study scrap presses under the click
+- Before: the scraps lift 4px for the hand and
+  the tab (passes 14/152) and stayed lifted
+  through the click — pinned paper with no give.
+- Change: :active presses the scrap back to
+  1px with a shallower shadow, on pass 14's
+  transitions; the lift returns on release.
+- Why better: the paper gives under the click
+  like paper on a desk, then floats back.
+
+### Pass 200 — the first tab stop wears the room's light
+- Before: pass 54's skip link — the first
+  thing the keyboard meets on the page —
+  revealed with a plain office shadow, the one
+  surface the palette never reached.
+- Change: on :focus-visible the link takes
+  pass 101's palette rim and glow over its
+  resting shadow; box-shadow joins its
+  transition. Capstone of the second hundred.
+- Why better: the keyboard journey starts in
+  the same light the whole page is lit by.
+
 ## Continuation state
+
+- Next pass number: **201** — the program keeps going.
+- Batch 11 candidate queue (ranked):
+  1. Gloss band: the stat pill's number takes
+     the azure family on the press (pass 182
+     lit the hint; the figure itself still
+     rides the resting ink down).
+  2. Doors band: the filing edge's bleed
+     (passes 162/183) gains a :focus-within
+     step at half depth, for tabs resting
+     inside the door off the title.
+  3. Tank band: the sonar ring (pass 62) fires
+     once on :target arrival, joining pass
+     196's lit pools.
+  4. Machines band: the readout rows take pass
+     194's wash in stagger on :target arrival,
+     under pass 185's blinking carets.
+  5. XP band: the Start pill's press (pass
+     191) gains pass 166's release asymmetry —
+     brightness returns slower than it fell.
+  6. Fallout band: the title's amber press
+     (pass 198) holds while the door's own
+     button is :active, not only the door.
+  7. Study band: the scrap press (pass 199)
+     gains a pin shadow step — the pin's
+     shadow tightens as the paper gives.
+  8. Hero plates: the menu press glow (pass
+     197) takes a :focus-visible pre-glow at
+     half strength.
+  9. Footer: the badge letters (pass 190)
+     open on term :focus-within as well as
+     :focus-visible — mouse-down tabs included.
+  10. Nav: the ARCADE entry's neon (pass 52)
+      takes a press step — the trio's last
+      unpressed light.
+
+## Continuation state (superseded — batch 9 record)
 
 - Next pass number: **181**
 - Batch 10 candidate queue (ranked):
