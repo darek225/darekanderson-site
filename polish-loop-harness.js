@@ -1,6 +1,6 @@
-/* POLISH LOOP harness — verifies batches 1-3 (passes 1-60):
+/* POLISH LOOP harness — verifies batches 1-4 (passes 1-80):
    - index.html loads polish-loop.css (after alive.css) + polish-loop.js
-   - CSS is well-formed (balanced braces) and carries all 60 pass blocks
+   - CSS is well-formed (balanced braces) and carries all 80 pass blocks
    - the reduced-motion block kills every polish-loop animation
    - polish-loop.js runs clean in a stub DOM: taskbar clock appears in
      XP format, reroll click wires the feedback classes, shadow vars
@@ -8,7 +8,8 @@
      feed publishes --plx-* vars from the bg hook, the filter-tab
      hook pulses the grid, the count-up helper preserves suffixes,
      the skip link is built as the body's first child, the scroll-
-     depth helper clamps its fractions
+     depth helper clamps its fractions, the batch-4 entry hooks
+     (task type-on, headline settle) stay unwired gracefully
    - guard rails: polish-loop.js never references the hero player or
      the fishtank (other lanes own those), writes no innerHTML, and
      hardcodes no page copy (reveals transform existing text only)
@@ -38,7 +39,7 @@ ok("index.html loads polish-loop.js", html.includes('src="assets/polish-loop.js"
 let depth = 0, minDepth = 0;
 for (const ch of css) { if (ch === "{") depth++; if (ch === "}") depth--; if (depth < minDepth) minDepth = depth; }
 ok("CSS braces balanced", depth === 0 && minDepth === 0, "depth=" + depth);
-for (let n = 1; n <= 60; n++) {
+for (let n = 1; n <= 80; n++) {
   ok("CSS carries PASS " + n + " block", new RegExp("PASS " + n + " \\u2014").test(css));
 }
 const rm = css.slice(css.lastIndexOf("prefers-reduced-motion:reduce"));
@@ -46,7 +47,8 @@ ok("reduced-motion block present", rm.length > 100);
 for (const sel of ["pl-sheen", "pl-spin", "pl-crt", "pl-blink", "pl-rise", "pl-glow", "pl-diamond", "pl-cardpulse",
                    "pl-open", "pl-rivet", "pl-marquee", "pl-ripple", "pl-sweep", "pl-tick", "pl-vig",
                    "pl-burstpool", "pl-tagpulse", "pl-doorbar", "pl-typeon", "pl-caustic-a", "pl-caustic-b",
-                   "pl-settle", "pl-neon", "pl-hdd"]) {
+                   "pl-settle", "pl-neon", "pl-hdd",
+                   "pl-sonar", "pl-hsettle", "pl-nopulse", "pl-menupulse", "pl-tickflash", "pl-traybreathe"]) {
   ok("keyframe " + sel + " defined", css.includes("@keyframes " + sel));
 }
 ok("reduced-motion block disables animations", rm.includes("animation:none!important"));
@@ -62,6 +64,12 @@ ok("entry settle disabled under reduced motion", rm.includes(".scrap.pl-settle .
 ok("report type-on disabled under reduced motion", rm.includes(".readout.pl-typed::after"));
 ok("neon nav disabled under reduced motion", rm.includes('a[href$="arcade.html"]'));
 ok("tray light disabled under reduced motion", rm.includes(".xp-tdot:first-child"));
+ok("sonar ring disabled under reduced motion", rm.includes(".tank-wrap:hover .tank-hint::after"));
+ok("headline settle disabled under reduced motion", rm.includes(".big.pl-hsettle"));
+ok("door tick pulse disabled under reduced motion", rm.includes(".era-fallout .door .no"));
+ok("menu plate pulse disabled under reduced motion", rm.includes(".ah-menu::before"));
+ok("label tick-flash disabled under reduced motion", rm.includes(".cell.pl-ticked span"));
+ok("tray breathe disabled under reduced motion", rm.includes(".xp-tdot:last-child"));
 
 /* ---------- guard rails ---------- */
 ok("polish-loop.js never touches the hero player", !/ah-vid|ah-window|android-hero/.test(js));
@@ -123,7 +131,7 @@ vm.runInContext(js, sandbox);
 const T = sandbox.window.__plTest;
 
 ok("polish-loop.js executes in stub DOM", !!T);
-ok("test hook reports 60 passes", T && T.passes === 60);
+ok("test hook reports 80 passes", T && T.passes === 80);
 ok("clock element appended to tray", tray.children.length === 1 && tray.children[0].className === "pl-clock");
 ok("clock text is XP format", /^\d{1,2}:\d{2} [AP]M$/.test(T.clockText()), T.clockText());
 ok("clock formatter: midnight", T.clockFormat(new Date(2026, 0, 1, 0, 5)) === "12:05 AM");
@@ -175,6 +183,14 @@ ok("bandProgress: band fully traversed is 1", T.bandProgress(-500, 500, 800) ===
 ok("bandProgress: mid-traversal fraction",
   Math.abs(T.bandProgress(0, 500, 800) - 800 / 1300) < 0.001,
   String(T.bandProgress(0, 500, 800)));
+
+/* ---------- batch 4: task type-on + headline settle hooks ---------- */
+ok("task type-on unwired without the taskbar (graceful)", T.taskTypeWired === false);
+ok("headline settle unwired without IntersectionObserver (graceful)", T.hsettleWired === false);
+sandbox.setTimeout = () => 99; /* hold cleanup timers so the classes stay observable */
+reroll.fire("click");
+ok("reroll click raises the casting shadow (pass 61)", reroll.classList.contains("pl-casting"));
+sandbox.setTimeout = realST;
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
