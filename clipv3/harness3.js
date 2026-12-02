@@ -148,11 +148,12 @@ advance(FWD);
 eq(S().current, "idle", "stress: back to idle, no backlog fired");
 eq(S().spokesStarted, 2, "stress: still exactly 2 spokes after settling");
 
-/* --- GAZE: lerp is smooth, bounded, converges --- */
+/* --- GAZE (hero-calm gains): lerp 0.04, rotate cap 0.8deg,
+   translate cap 2px, centre dead zone, stillness decay --- */
 w.sandbox.window.fireWindow("pointermove", { clientX: 0, clientY: 400 }); /* tx -> -1 */
 let prev = T.gaze().x, maxStep = 0, mono = true, firstStep = 0, lastStep = 0;
 const d0 = Math.abs(-1 - prev);
-for (let i = 0; i < 80; i++) {
+for (let i = 0; i < 200; i++) {
   T.step(1);
   const gx = T.gaze().x;
   const st = Math.abs(gx - prev);
@@ -163,14 +164,27 @@ for (let i = 0; i < 80; i++) {
   prev = gx;
 }
 ok(mono, "gaze: monotone approach to target (no jumps/snapping)");
-ok(maxStep <= 0.08 * d0 + 0.002, "gaze: per-frame step bounded by the 0.08 lerp (max " + maxStep.toFixed(3) + " vs bound " + (0.08 * d0).toFixed(3) + ")");
+ok(maxStep <= 0.04 * d0 + 0.002, "gaze: per-frame step bounded by the 0.04 lerp (max " + maxStep.toFixed(3) + " vs bound " + (0.04 * d0).toFixed(3) + ")");
 ok(lastStep < firstStep, "gaze: steps decay geometrically (first " + firstStep.toFixed(4) + ", last " + lastStep.toFixed(5) + ")");
 ok(T.gaze().x < -0.99, "gaze: converges to cursor target (got " + T.gaze().x.toFixed(3) + ")");
 const rotY = parseFloat(((w.gaze.style.transform || "").match(/rotateY\((-?[0-9.]+)deg\)/) || [])[1] || "0");
-ok(rotY <= -2.49 && rotY >= -2.51, "gaze: wrapper transform reaches the -2.5deg rotateY cap (got " + rotY + ")");
+ok(rotY <= -0.79 && rotY >= -0.81, "gaze: wrapper transform reaches the -0.8deg rotateY cap (got " + rotY + ")");
+const trX = parseFloat(((w.gaze.style.transform || "").match(/translate3d\((-?[0-9.]+)px/) || [])[1] || "0");
+ok(trX <= -1.97 && trX >= -2.0, "gaze: wrapper translate reaches the -2px cap (got " + trX + ")");
 w.sandbox.window.fireWindow("pointermove", { clientX: 640, clientY: 400 });
-for (let i = 0; i < 80; i++) T.step(1);
+for (let i = 0; i < 200; i++) T.step(1);
 ok(Math.abs(T.gaze().x) < 0.01, "gaze: recenters smoothly");
+/* dead zone: a near-centre cursor (|tx| < 0.15) is read as zero */
+w.sandbox.window.fireWindow("pointermove", { clientX: 672, clientY: 400 }); /* tx = +0.05, inside the dead zone */
+for (let i = 0; i < 60; i++) T.step(1);
+ok(Math.abs(T.gaze().x) < 0.01, "gaze: dead zone holds centre for small offsets (got " + T.gaze().x.toFixed(3) + ")");
+/* stillness: 300ms without a pointermove decays the gaze to zero */
+w.sandbox.window.fireWindow("pointermove", { clientX: 0, clientY: 400 });
+for (let i = 0; i < 60; i++) T.step(1);
+ok(T.gaze().x < -0.5, "gaze: engaged while the pointer is fresh (got " + T.gaze().x.toFixed(3) + ")");
+advance(400); /* pointer now still for > 300ms of clock time */
+for (let i = 0; i < 200; i++) T.step(1);
+ok(Math.abs(T.gaze().x) < 0.01, "gaze: decays to centre after 300ms of pointer stillness (got " + T.gaze().x.toFixed(3) + ")");
 
 /* --- ZONE ENTRY: fires once on entry, cooldown blocks instant refire --- */
 function endActive() { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; a.fire("ended"); advance(FWD); }
@@ -195,13 +209,13 @@ advance(FWD);
 eq(S().current, "look-right", "zone: re-entry after cooldown fires look-right");
 endActive();
 
-/* --- GLITCH: fires on a window, cleans up, suppressed during reach --- */
-advance(400); /* let any transition-ride glitch from the last bridge clear */
-/* the randomized glitch LOOP may itself be mid-burst at this instant
-   (glitchBusy) — retry across a few hundred ms before judging */
-let gf = false;
-for (let i = 0; i < 12 && !gf; i++) { gf = T.glitch(); if (!gf) advance(250); }
-eq(gf, true, "glitch: fires while idle");
+/* --- GLITCH (hero-calm): the randomized scheduler is deleted;
+   glitchOnce survives only as this test hook — it still fires on
+   demand while idle, cleans up, and stays suppressed during reach.
+   Nothing in the live player calls it (harness2 asserts the
+   scheduler's absence from the source). --- */
+const gf = T.glitch();
+eq(gf, true, "glitch: test hook fires while idle");
 ok(w.dialog.classList.contains("ah-glitch"), "glitch: class applied to a window");
 advance(300);
 ok(!w.dialog.classList.contains("ah-glitch"), "glitch: class removed after the burst");
@@ -213,17 +227,22 @@ endActive();
 advance(500);
 eq(w.locationStub._href, "news.html", "glitch test: reach still navigates cleanly");
 
-/* ================= world 2: ambient (deterministic clock) =================
-   Fresh world: total fake time stays under the ambient timer's first
-   possible fire (init arm is 20-40s out; each finishSpoke re-arms), so
-   no timer-fired ambient can race the manual checks. */
+/* ================= world 2: ambient (hero-calm spacing) =================
+   Ambient is disarmed for 75s after any poke (lastPokeEnd starts at
+   the epoch, so the world must first age past the window). The init
+   arm is 75-150s out: during the long advance the timer may fire an
+   ambient on its own — adopt it as p1 if so. Total fake time after
+   that stays inside the re-armed window, so no second timer fire
+   can race the manual checks. */
 now = 0; timers = [];
 w = buildWorld(); T = loadPlayer(w); S = () => T.state();
 advance(4600); /* preload */
-advance(6000); /* t=10600: past the 5s post-spoke cooldown baseline */
-const p1 = T.ambientNow();
-ok(p1 !== null, "ambient: fires after cooldown");
-advance(FWD);
+eq(T.ambientNow(), null, "ambient: disarmed early (post-poke spacing window from the epoch)");
+advance(80000); /* t=84600: past the 75s disarm + the 5s cooldown baseline */
+let p1;
+if (S().current !== "idle") { p1 = S().current; } /* the ambient timer fired one itself */
+else { p1 = T.ambientNow(); advance(FWD); }
+ok(p1 !== null && p1 !== undefined, "ambient: fires after the spacing window");
 eq(S().current, p1, "ambient: pick plays");
 endActive();
 eq(T.ambientNow(), null, "ambient: blocked inside post-spoke cooldown");
@@ -232,14 +251,19 @@ const p2 = T.ambientNow();
 ok(p2 !== null && p2 !== p1, "ambient: never the same clip back-to-back (p1 " + p1 + ", p2 " + p2 + ")");
 endActive();
 
-/* --- AMBIENT WEIGHTS: laugh is rarest, <= 1 in 5 --- */
+/* --- AMBIENT WEIGHTS + LOOK CLASS: laugh is rarest, <= 1 in 5;
+   the last-played clip is excluded, and when it was a look, the
+   WHOLE look class sits out (max one look per window) --- */
 let laugh = 0; const N = 4000, counts = {};
-const excluded = S().lastAmbient; /* pickAmbient always excludes the last-played clip */
+const excluded = S().lastAmbient; /* = p2, the last-played clip */
+const LOOKS = ["look-down", "look-up"];
+const classExcluded = LOOKS.includes(excluded) ? LOOKS : [];
 for (let i = 0; i < N; i++) { const p = T.pickAmbient(); counts[p] = (counts[p] || 0) + 1; if (p === "laugh") laugh++; }
 eq(counts[excluded] || 0, 0, "ambient weights: last-played clip excluded from picks");
+classExcluded.filter(k => k !== excluded).forEach(k => eq(counts[k] || 0, 0, "ambient look-class: " + k + " also excluded after a look (" + excluded + ")"));
 ok(laugh / N <= 0.2, "ambient weights: laugh share <= 1/5 (got " + (laugh / N).toFixed(3) + ")");
 ok(excluded === "laugh" || laugh > 0, "ambient weights: laugh does occur (unless it is the excluded last-played clip)");
-["look-down", "look-up", "smirk", "stare", "cock", "nod"].filter(k => k !== excluded).forEach(k => ok(counts[k] > laugh, "ambient weights: " + k + " commoner than laugh"));
+["look-down", "look-up", "smirk", "stare", "cock", "nod"].filter(k => k !== excluded && !classExcluded.includes(k)).forEach(k => ok(counts[k] > laugh, "ambient weights: " + k + " commoner than laugh"));
 
 console.log("PASS " + PASS + " FAIL " + FAIL);
 process.exit(FAIL ? 1 : 0);
