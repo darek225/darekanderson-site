@@ -827,3 +827,71 @@ body.t-gloss .era-xp .sec-title{
 @media (prefers-reduced-motion:reduce){
   .era-fallout .door{transition:none}
 }
+
+/* ===== MOBILE PASS (2026-12-02) — Darek: "the website doesn't correctly
+   display on mobile." Audit + evidence: MOBILE_PASS_REPORT.md.
+   Everything in this section is scoped to <=700px (or the one defect it
+   names) so desktop rendering is byte-for-byte the old behavior. ===== */
+@media (max-width:700px){
+  /* M1 (S1, critical): the injected top nav (.kit-top) sized its <nav> to
+     max-content — web2 gives it flex:none (0 0 auto) — 606-669px of links,
+     which forced the layout viewport open (index laid out at 745px on a
+     390px phone), clipped RESUME/CONTACT/SEARCH/CD RACK off-screen, and
+     disengaged every <=640px media query. The header now wraps; the nav
+     takes its own full row and wraps inside the real viewport. */
+  .kit-top{flex-wrap:wrap;row-gap:6px}
+  .kit-top nav{flex:1 1 100%;min-width:0;margin-left:0;order:3}
+  /* M2: tap targets — nav/dock links measured 31-35px tall, kit-mark 34px,
+     ON THIS PAGE links 23px. All to the 44px floor on touch-sized screens. */
+  .kit-top nav a,.site-nav .nav-link{min-height:44px;padding:10px 12px}
+  .kit-mark{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .p3-otp-list a{display:block;min-height:44px;padding:11px 12px}
+  /* M3: fixed corner chrome to the same floor (hire 40px, to-top 42px). */
+  .hire-pill{min-height:44px}
+  .to-top{min-width:44px;min-height:44px}
+  /* M4: hero height — the standing <=700px rule computed to 88vh, which
+     ignores mobile browser chrome. Dynamic viewport units track the
+     visible area; svh line first as the fallback. */
+  #ah-window{height:100svh;height:100dvh}
+  /* M5: hero plates overlapped by 1,845px^2 at 390x844 (tagline plate sat
+     on the menu's CONTACT row) and menu links were 30px targets. Menu
+     narrows to the left column, tagline to the right, no shared pixels. */
+  .ah-menu{left:10px;bottom:10px;width:44vw;min-width:0;padding:10px 10px 6px 12px}
+  .ah-menu a{font-size:12px;letter-spacing:1px;padding:6px;min-height:44px;display:flex;align-items:center}
+  .ah-dialog{right:10px;bottom:10px;max-width:46vw;padding:11px 13px}
+  #ah-line{font-size:15px;line-height:1.35}
+  /* (the scroll cue needs no rule here: the hero-ui <=700px block already
+     sets .ah-scroll{display:none} on small screens.) */
+  /* M6: XP ribbon stamps (.card .rubber, right:-32px) clipped ~18px at
+     the screen edge; the overhang now stays mostly on the card. */
+  .card .rubber{right:-4px;padding-left:20px;padding-right:20px}
+  /* M7: notes — the 397px versus table was clipped by its .viz panel;
+     wide viz content now scrolls inside the panel instead. */
+  .viz{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  /* M8: notes month drawer tabs were 27px tall at 10px type. */
+  .drawer-tab{font-size:11px;padding:10px 11px;min-height:40px;display:inline-flex;align-items:center}
+  /* M9: deal-snipers (t-wiki) — .site-nav bleeds -14px against a page
+     padding of 8px, pushing 6px off each screen edge (402px at 390). */
+  body.t-wiki .site-nav{margin-left:-8px;margin-right:-8px}
+}
+
+@media (max-width:700px){
+  /* M10: the work-page header project URL is one unbroken string; on
+     WildClash (youtube.com/@WildClashArenaHQ, 360px at x=14) it widened
+     the whole layout by 14px at a 360px device. Long URLs may wrap. */
+  .project-link a{overflow-wrap:anywhere}
+  /* M11: secondary nav/control rows measured under the target floor at
+     390 (section-index links 27px, home filter tabs 28px, work-page tab
+     buttons 32px, notes filter buttons 32px, re-roll 34px, print 37px,
+     share 28px, footer nav links 20px, brand link 28px, resume contents
+     links 33px). Inline links inside prose are content, not controls,
+     and are deliberately not padded. */
+  .p3-secindex a{display:inline-flex;align-items:center;min-height:44px;padding:8px 6px}
+  .tab,.tab-btn,.filter-btn{min-height:44px}
+  .reroll{min-height:44px}
+  .print-btn{min-height:44px}
+  .share-btn{min-height:40px}
+  .foot-nav a{display:inline-flex;align-items:center;min-height:40px;padding:8px 6px}
+  .nav-brand{display:inline-flex;align-items:center;min-height:44px}
+  .resume-contents a{display:block;min-height:40px;padding:9px 4px}
+}

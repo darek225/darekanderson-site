@@ -139,6 +139,17 @@ eq(S().current, "idle", "init current=idle");
 advance(4600); /* preload fallback timers -> clipsReady */
 ok(T.log().join(" ").includes("spokes-preloaded"), "spokes preloaded");
 
+/* hero-calm contracts: single-segment rest, rare ambient, whisper gaze */
+const CALM = T.calm();
+eq(CALM.seq.length, 1, "calm: rest state is exactly one segment");
+eq(CALM.seq[0], "idle", "calm: the one rest segment is idle");
+eq(CALM.ambientMin, 75000, "calm: ambient spacing min is 75s");
+eq(CALM.ambientMax, 150000, "calm: ambient spacing max is 150s");
+ok(CALM.gazeRot <= 0.8, "calm: gaze rotation capped at 0.8deg (got " + CALM.gazeRot + ")");
+ok(CALM.gazeTrans <= 2, "calm: gaze translate capped at 2px (got " + CALM.gazeTrans + ")");
+ok(CALM.gazeLerp <= 0.04, "calm: gaze lerp at most 0.04 (got " + CALM.gazeLerp + ")");
+eq(w.va.loop, true, "calm: hub video loops natively from init");
+
 /* hero-ui ambient light: sampler guards + contrast clamp */
 ok(T.ambient && typeof T.ambient.clamp === "function", "ambient clamp exposed");
 eq(T.ambient.sample(), null, "ambient sample no-ops without canvas 2d (stub env)");
@@ -204,35 +215,35 @@ pd(627, 400); advance(FWD); eq(S().current, "poke-nose", "nose box -> poke-nose"
 pd(563, 400); advance(FWD); eq(S().current, "poke-left", "screen-left cheek -> poke-left"); endActive();
 pd(717, 400); advance(FWD); eq(S().current, "poke-right", "screen-right cheek -> poke-right"); endActive();
 
-/* ambient via bridge (advance past the post-poke quiet window —
-   hero-regen: 10s after a poke, ambient may not chain — and the 5s
-   post-spoke cooldown first). The ambient TIMER (random 20-40s) may
-   legitimately fire during the advances above and start an ambient
-   spoke on its own; if so, drain that spoke and re-arm past the
-   cooldown before the direct call. */
-advance(11000);
-if (S().current !== "idle") { endActive(); advance(11000); }
+/* ambient via bridge (hero-calm: ambient stays disarmed for the
+   FULL 75s spacing window after a poke, plus the 5s post-spoke
+   cooldown). The ambient TIMER (random 75-150s) may legitimately
+   fire during the long advance and start an ambient spoke on its
+   own; if so, drain that spoke and re-arm past the cooldown
+   before the direct call. */
+advance(80000);
+if (S().current !== "idle") { endActive(); advance(6000); }
 const pick = T.ambientNow();
 ok(["look-down", "look-up", "smirk", "stare", "cock", "nod", "laugh"].includes(pick), "ambient pick valid (weighted pool)");
 advance(FWD); eq(S().current, pick, "ambient plays via bridge");
 eq(T.ambientNow(), null, "ambient blocked while busy");
 endActive();
 
-/* hero-cuts rest cycle: hub segments chain on "ended", no looping;
-   the bridge still wears the incoming segment's base */
-eq(S().hubSeg, "idle", "rest: starts on idle segment");
+/* hero-calm rest state: ONE segment, looping natively. The hub
+   never advances, never changes file, and an "ended" event on the
+   hub element changes nothing (no handler is attached; loop=true
+   means a real browser never fires it at rest). */
+eq(S().hubSeg, "idle", "rest: hub segment is idle");
+eq(S().src, "idle.mp4", "rest: idle file playing");
+eq(S().restIdx, 0, "rest: cycle index pinned at 0");
 eq(S().stillSrc, "android-neutral.jpg", "rest: still wears new base on idle");
 (function () { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; a.fire("ended"); })();
 advance(FWD);
-eq(S().hubSeg, "look-down", "rest: idle end advances to look-down");
-eq(S().src, "look-down.mp4", "rest: look-down file playing");
+eq(S().hubSeg, "idle", "rest: hub 'ended' changes nothing (native loop)");
+eq(S().src, "idle.mp4", "rest: still the idle file after hub 'ended'");
 eq(S().current, "idle", "rest: logical state stays idle in hub");
-eq(S().stillSrc, "android-neutral.jpg", "rest: still stays new base for look-down (hero-regen: look-down is real-base now)");
-(function () { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; a.fire("ended"); })();
-advance(FWD);
-eq(S().hubSeg, "idle", "rest: look-down end advances back to idle");
-eq(S().src, "idle.mp4", "rest: idle file playing again");
-eq(S().stillSrc, "android-neutral.jpg", "rest: still swaps back to new base");
+eq(S().restIdx, 0, "rest: index still 0 after hub 'ended'");
+(function () { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; eq(a.loop, true, "rest: the active hub video has loop=true"); })();
 
 /* aim table at full-bleed geometry */
 const expectZ = [1.36, 1.46, 1.57, 1.67, 1.78, 1.88, 1.98, 2.09];
@@ -307,27 +318,30 @@ eq(S().outPaused, true, "ghost: outgoing video stays paused after swap");
 endActive4();
 eq(S().current, "idle", "ghost: clean return to idle");
 
-/* REPLAY: with the hub sitting on a look segment, a poke must
-   return to the plain idle segment, NOT chain back into the look,
-   and no look segment may play inside the 10s post-poke window */
-advance(11000); /* lapse the ghost poke's quiet window */
-let guard4 = 0;
-while (S().hubSeg === "idle" && guard4++ < 8) endActive4(); /* walk the cycle onto a look segment */
-ok(S().hubSeg === "look-down" || S().hubSeg === "look-up" || S().hubSeg === "look-left" || S().hubSeg === "look-right", "replay setup: hub sits on a look segment (got " + S().hubSeg + ")");
-const segBefore = S().hubSeg;
+/* REPLAY + CALM REST: a poke returns to the idle segment; the hub
+   has no cycle to resume (restIdx pinned at 0, the hub never leaves
+   idle.mp4, a hub "ended" is a no-op); ambient may not fire inside
+   the full 75s post-poke spacing window and re-arms after it */
 T.poke("left"); advance(FWD);
-eq(S().current, "poke-left", "replay: poke interrupts the look segment");
+eq(S().current, "poke-left", "replay: poke plays from the hub");
 endActive4();
-eq(S().hubSeg, "idle", "replay: post-poke hub is the idle segment, not " + segBefore);
+eq(S().hubSeg, "idle", "replay: post-poke hub is the idle segment");
 eq(S().src, "idle.mp4", "replay: idle file playing after poke");
-const idxAfterPoke = S().restIdx;
+eq(S().restIdx, 0, "replay: no cycle index exists to advance");
+(function () { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; a.fire("ended"); })();
+advance(FWD);
+eq(S().hubSeg, "idle", "replay: hub 'ended' is a no-op (native loop)");
+eq(S().src, "idle.mp4", "replay: still idle.mp4 after hub 'ended'");
+eq(S().restIdx, 0, "replay: index still pinned at 0");
+eq(T.ambientNow(), null, "replay: ambient disarmed inside the post-poke spacing window");
+advance(80000); /* spacing window lapses */
+if (S().current !== "idle") { endActive4(); advance(6000); } /* drain a timer-fired ambient if one raced in */
+const pick4 = T.ambientNow();
+ok(pick4 !== null, "replay: ambient re-arms after the spacing window");
+advance(FWD);
+eq(S().current, pick4, "replay: ambient plays after the window");
 endActive4();
-eq(S().hubSeg, "idle", "replay: quiet window holds the hub on idle");
-eq(S().restIdx, idxAfterPoke, "replay: cycle does not advance inside the quiet window");
-advance(11000); /* quiet window lapses */
-if (S().current !== "idle") { endActive4(); } /* drain a timer-fired ambient if one raced in */
-endActive4();
-eq(S().restIdx, idxAfterPoke + 1, "replay: cycle resumes advancing after the quiet window");
+eq(S().current, "idle", "replay: back to the calm hub after ambient");
 
 /* LEFT CHEEK: a click landing during a hover-look buffers and the
    poke plays when the look ends (the dead-cheek watch scenario) */
@@ -344,7 +358,7 @@ eq(S().current, "idle", "cheek: back to idle");
 /* REACH: a menu click during an in-flight bridge preempts it (the
    reach starts fast, not seconds later), and navigation is gated on
    the contact timestamp */
-(function () { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; a.fire("ended"); })(); /* start a hub bridge */
+T.look("left"); /* start a spoke bridge and do not let it settle */
 eq(S().bridging, true, "reach: a bridge is in flight at click time");
 const clickAt = now;
 w.links[1].fire("click", clickEv(w.links[1]));
@@ -367,17 +381,15 @@ clips.forEach(c => ok(fs.existsSync(ROOT + "/assets/video/hero-clips/" + c + ".m
 function dur(f) { return parseFloat(cp.execSync("ffprobe -v error -show_entries format=duration -of csv=p=0 " + f).toString()); }
 clips.forEach(c => {
   const d = dur(ROOT + "/assets/video/hero-clips/" + c + ".mp4");
-  if (c === "idle") ok(Math.abs(d - 6.21) < 0.15, "idle segment 6.21s splice (hero-cuts rest cycle) (got " + d + ")");
+  if (c === "idle") ok(d >= 5 && d <= 6.5, "idle calm loop ~5.6s ping-pong at 0.85x (hero-calm) (got " + d + ")");
   else ok(d <= 3.55, "duration cap " + c + " (got " + d + ")");
 });
-/* hero-cuts rest cycle: idle -> look-down -> idle -> look-up ->
-   look-left -> look-right must run >= 15s before anything repeats */
-const cyc = 2 * dur(ROOT + "/assets/video/hero-clips/idle.mp4")
-  + dur(ROOT + "/assets/video/hero-clips/look-down.mp4")
-  + dur(ROOT + "/assets/video/hero-clips/look-up.mp4")
-  + dur(ROOT + "/assets/video/hero-clips/look-left-pp.mp4")
-  + dur(ROOT + "/assets/video/hero-clips/look-right-pp.mp4");
-ok(cyc >= 15, "rest cycle >= 15s before repeat (got " + cyc.toFixed(2) + "s)");
+/* hero-calm: the rest state is the idle file ALONE, looping
+   natively. There is no cycle to measure any more; the loop's own
+   duration is the repeat period, and its ping-pong construction
+   makes the wrap frame-identical (seam MAD measured in
+   HERO_CALM_REPORT.md). */
+ok(dur(ROOT + "/assets/video/hero-clips/idle.mp4") >= 5, "rest: the single calm loop is >= 5s");
 const css = fs.readFileSync(ROOT + "/assets/pass3.css", "utf8");
 ok(css.includes("width:100vw"), "CSS: hero window 100vw full-bleed");
 ok(css.includes("max-width:none"), "CSS: pagew cap overridden");
@@ -415,6 +427,11 @@ ok(!html.includes("'I turn ideas into things that"), "HTML: killed line out of h
 const js = fs.readFileSync(ROOT + "/assets/android-hero.js", "utf8");
 ok(!js.includes('getElementById("ah-status")') && !js.includes('getElementById("ah-mode")'), "JS: no reads of removed readouts");
 ok(js.includes("clampAmbient") && js.includes("sampleAmbient"), "JS: ambient sampler present");
+ok(js.includes("AMBIENT_MIN_MS=75000") && js.includes("AMBIENT_MAX_MS=150000"), "JS: ambient spacing constants are 75s/150s (hero-calm)");
+ok(js.includes("AMBIENT_MIN_MS+Math.random()*(AMBIENT_MAX_MS-AMBIENT_MIN_MS)"), "JS: ambient arm draws from the 75-150s window");
+ok(!js.includes("glitchLoop"), "JS: the randomized glitch scheduler is gone (hero-calm)");
+ok(!js.includes("Math.random()<0.3"), "JS: no glitch rides bridge transitions (hero-calm)");
+ok(js.includes('REST_SEQ=["idle"]'), "JS: REST_SEQ is the single idle segment (hero-calm)");
 ok(js.includes("TAGLINE_LINES"), "JS: TAGLINE_LINES list present");
 ok(js.includes("armed robot dogs in Haiti"), "JS: seeded tagline present");
 ok(/TAGLINE_LINES\.length\)\{[^}]*display="none"/.test(js.replace(/\s+/g, " ")), "JS: empty list hides slot");
