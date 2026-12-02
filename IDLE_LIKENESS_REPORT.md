@@ -221,3 +221,18 @@ truest frame the site has.
   metrics second, his verdict last and final.
 - Until then, the photograph is the rest state, and it cannot
   drift.
+
+## 7. Ship record
+
+Committed on `idle-likeness` as `757e5b5` (darek225 identity),
+merged forward over origin/main `c27dea3` (polish batch 7 had
+landed; merge `fc69184`, no conflicts — this change's files were
+untouched by the intervening lanes), harnesses re-run green on
+the merged tree (212/0, 44/0), pushed to main as `fc69184`.
+**Live verification, Dec 2 2026, ~17:0x ET:** production
+`assets/android-hero.js` sha256 `8a71e9553d36726c…` byte-identical
+to the shipped file on the first fetch after the push; production
+`/` serves `id="ah-still" class="ah-on"
+src="assets/photos/android-base-real.webp"` and contains zero
+references to a markup-loaded `idle.mp4`. The resting face on
+darekanderson.me is now the photograph.
