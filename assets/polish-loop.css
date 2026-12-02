@@ -1184,6 +1184,174 @@ body.t-gloss .era-xp .card:focus-within a.art img{
    shivering as the digits land. */
 body.t-gloss .era-source .readout .val{font-variant-numeric:tabular-nums}
 
+/* ===== PASS 141 — RE-ROLL takes the CTA rim =====
+   Passes 101/130 lit the .btn rims in the live palette;
+   RE-ROLL — pass 5's .btn sibling for physics — was
+   skipped. It takes the same rim on hover/focus, held
+   out while .pl-casting so pass 61's deepened shadow
+   owns the cascade. Pass 5's transition carries it. */
+body.t-gloss .era-gloss .reroll:not(.pl-casting):hover,
+body.t-gloss .era-gloss .reroll:not(.pl-casting):focus-visible{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 24px rgba(10,50,90,.35),
+  0 0 0 2px hsl(var(--plx-hW) var(--plx-s) 74% / .8),
+  0 0 24px hsl(var(--plx-hW) var(--plx-s) var(--plx-l) / .45)}
+
+/* ===== PASS 142 — the pulled door card shows its filing edge =====
+   Queue item 2 asked for pass 82's indent to gain a
+   focus-within trigger; the shipped pass 82 already
+   carries both triggers (the queue was drafted from
+   its one-liner). What the indent still lacked: an
+   edge. While pulled, the paragraph takes an inset
+   navy filing edge — the drawer's card edge, in the
+   title bar's #000080. Box-shadow joins pass 82's
+   transition list. */
+body.t-gloss .era-doors .door p:last-of-type{
+  transition:padding-left .25s ease,text-indent .25s ease,box-shadow .25s ease}
+body.t-gloss .era-doors .door:hover p:last-of-type,
+body.t-gloss .era-doors .door:focus-within p:last-of-type{
+  box-shadow:inset 3px 0 0 #000080}
+
+/* ===== PASS 143 — the news ornament turns for the keyboard =====
+   Pass 114's quarter-turn, for the reader tabbed into
+   the screed: focus-within takes the same turned
+   state, centering translate kept. Pass 114's
+   transition carries it. */
+body.t-gloss .era-news .screed:focus-within .big::after{
+  transform:translateX(-50%) rotate(135deg)}
+
+/* ===== PASS 144 — the tank hint inverts to carry its foam =====
+   The queue's foam-white text would sit near 1:1 on
+   the pill's light glass (passes 18/115), so the pill
+   inverts instead: the ground deepens to the hint's
+   own ink and the text takes #eafffb (~6.6:1), under
+   pass 139's white rim. The transition re-states the
+   full list — pass 139's border-only re-state had
+   been snapping pass 115's ground since batch 7. */
+.tank-hint{transition:background .3s ease,border-color .45s ease,color .3s ease}
+.tank-wrap:hover .tank-hint{background:rgba(11,95,134,.92);color:#eafffb}
+
+/* ===== PASS 145 — machines leaders deepen for the keyboard =====
+   Pass 133's 80% dots, on focus-within rows — parity
+   with passes 88/102's row reading. Pass 133's
+   transition carries it. */
+body.t-gloss .era-source .readout .row:focus-within::after{
+  border-bottom-color:rgba(255,102,0,.8)}
+
+/* ===== PASS 146 — the chosen tab's rise is held by a class (JS hook) =====
+   polish-loop.js marks the active filter's tab
+   .pl-chosen (pass 104's pattern, seeded from
+   aria-pressed); the class holds a deeper rise than
+   pass 34's attribute state, on pass 34's own
+   transition, for as long as the filter is active. */
+body.t-gloss .era-xp .tab.pl-chosen{
+  transform:translateY(-2px);filter:brightness(1.1)}
+
+/* ===== PASS 147 — Fallout doors dip for the keyboard =====
+   Pass 97's 2px dip, on focus-within: the door
+   settles as its button takes focus, so a keyboard
+   press reads before it lands. Pass 97's transform
+   transition carries it. */
+body.t-gloss .era-fallout .door:focus-within{transform:translateY(2px)}
+
+/* ===== PASS 148 — study underlines ink as they draw =====
+   Pass 67's rule is currentColor; deepening the
+   title's ink on the drawn state darkens the rule
+   with the word. Past pass 106's brick, and darker
+   only raises contrast. Color joins pass 67's
+   transition. */
+body.t-gloss .era-medieval .scrap h3{transition:background-size .3s ease,color .3s ease}
+body.t-gloss .era-medieval .scrap:hover h3,
+body.t-gloss .era-medieval .scrap:focus-within h3{color:#5f2413}
+
+/* ===== PASS 149 — the menu plate's ticks brighten over its rows =====
+   Pass 69's strip breathes on opacity (the
+   animation's channel); the brighten rides filter,
+   pass 125's free channel, while any menu link is
+   hovered or focus-visible. */
+.ah-menu:has(a:hover)::before,.ah-menu:has(a:focus-visible)::before{
+  filter:brightness(1.6)}
+
+/* ===== PASS 150 — footer links take the Ceefax yellow on focus =====
+   Pass 17's blue block stays the hover state; the
+   keyboard gets its own block — Ceefax yellow,
+   black text — so pointer and tab read differently
+   at a glance. */
+body.t-gloss .era-teletext .term li a:focus-visible{
+  background:#ff0;color:#000}
+
+/* ===== PASS 151 — machines names glow for the keyboard =====
+   Pass 12's console glow, on focus-within rows:
+   the read line lights at its name first. Pass 12's
+   transition carries it. */
+body.t-gloss .era-source .readout .row:focus-within .name{
+  text-shadow:0 0 9px rgba(255,102,0,.75)}
+
+/* ===== PASS 152 — study scraps lift for the keyboard =====
+   Pass 14's pinned-paper life — straighten, lift,
+   deepened shadow, the pin's twist — on
+   focus-within, on pass 14's own transitions. */
+body.t-gloss .era-medieval .scrap:focus-within{transform:rotate(0) translateY(-4px);
+  box-shadow:0 18px 30px rgba(74,47,22,.38)}
+body.t-gloss .era-medieval .scrap:focus-within::after{transform:rotate(12deg) scale(1.1)}
+
+/* ===== PASS 153 — XP title-bar sheen sweeps for the keyboard =====
+   Pass 37's sweep, on card focus-within: art
+   (pass 138) and chrome wake together. Pass 37's
+   left transition carries it. */
+body.t-gloss .era-xp .card:focus-within .xp-bar::after{left:125%}
+
+/* ===== PASS 154 — Fallout buttons glow amber for the keyboard =====
+   Pass 15's halo, on focus-visible — pass 131
+   opened the labels; the ring lands too. Pass 15's
+   transition carries it. */
+body.t-gloss .era-fallout .door .btn:focus-visible{
+  box-shadow:0 0 14px rgba(255,176,0,.55)!important}
+
+/* ===== PASS 155 — stat pills take a press =====
+   The gloss stats are buttons with hover life
+   (passes 6/31/111) but no down state; they take
+   pass 5's family physics at pill scale: a 1px
+   settle into a shallow inset. */
+body.t-gloss .era-gloss .stat{transition:transform .16s ease,box-shadow .16s ease}
+body.t-gloss .era-gloss .stat:active{transform:translateY(1px);
+  box-shadow:inset 0 2px 6px rgba(0,30,60,.3)}
+
+/* ===== PASS 156 — teletext rows wash for the keyboard =====
+   Pass 79's Ceefax-blue wash, on focus-within:
+   the row holding the tabbed link lights like the
+   hovered one. Pass 79's transition carries it. */
+body.t-gloss .era-teletext .term li:focus-within{background:rgba(0,0,255,.28)}
+
+/* ===== PASS 157 — teletext links press yellow =====
+   Pass 17's block gets its down beat: on :active
+   the block flips to pass 150's Ceefax yellow, so
+   the press rhymes with the focus state. Pass 17's
+   transition carries it. */
+body.t-gloss .era-teletext .term li a:active{background:#ff0;color:#000}
+
+/* ===== PASS 158 — the news drop cap stamps for the keyboard =====
+   Passes 105/124's full stamp — fill, cream
+   letter, 3px edge — on screed focus-within, on
+   the initial's own transitions (pass 124's
+   re-state carries border-width). */
+body.t-gloss .era-news .screed:focus-within p:nth-of-type(2)::first-letter{
+  background-color:rgba(122,31,31,.92);color:#fff7ea;border-width:3px}
+
+/* ===== PASS 159 — footer badges press back =====
+   Pass 74's -2px lift gains its down beat: on
+   :active the badge returns to the baseline with
+   its block colors held. Pass 74's transition
+   list (as re-stated by pass 137) carries it. */
+body.t-gloss .era-teletext .fbadge:active{transform:translateY(0)}
+
+/* ===== PASS 160 — the hero's focus ring takes the sampled light =====
+   Pass 1 rings the whole page in --accent2 orange;
+   the plates sample --ah-edge for everything else
+   (passes 28/69/120/122/149), so their links keep
+   the ring geometry and take the edge color. */
+.ah-menu a:focus-visible,.ah-dialog a:focus-visible{
+  outline-color:var(--ah-edge,#7fd4ff)}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss .hero h1 .alt,.reroll.pl-spin,#grid.pl-shuffle .card,
@@ -1241,7 +1409,8 @@ body.t-gloss .era-source .readout .val{font-variant-numeric:tabular-nums}
   body.t-gloss .era-fallout .door .btn::before,
   body.t-gloss .era-fallout .door .btn::after,
   body.t-gloss .hero,
-  .tank-wrap,.kit-top nav a,
+  .tank-wrap,.kit-top nav a,.tank-hint,
+  body.t-gloss .era-gloss .stat,
   body.t-gloss .era-medieval .scrap h3,
   body.t-gloss .era-medieval .btn,
   body.t-gloss .era-source .readout,

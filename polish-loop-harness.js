@@ -1,4 +1,4 @@
-/* POLISH LOOP harness — verifies batches 1-7 (passes 1-140):
+/* POLISH LOOP harness — verifies batches 1-8 (passes 1-160):
    - index.html loads polish-loop.css (after alive.css) + polish-loop.js
    - CSS is well-formed (balanced braces) and carries all 140 pass blocks
    - the reduced-motion block kills every polish-loop animation
@@ -41,7 +41,7 @@ ok("index.html loads polish-loop.js", html.includes('src="assets/polish-loop.js"
 let depth = 0, minDepth = 0;
 for (const ch of css) { if (ch === "{") depth++; if (ch === "}") depth--; if (depth < minDepth) minDepth = depth; }
 ok("CSS braces balanced", depth === 0 && minDepth === 0, "depth=" + depth);
-for (let n = 1; n <= 140; n++) {
+for (let n = 1; n <= 160; n++) {
   ok("CSS carries PASS " + n + " block", new RegExp("PASS " + n + " \\u2014").test(css));
 }
 const rm = css.slice(css.lastIndexOf("prefers-reduced-motion:reduce"));
@@ -153,7 +153,7 @@ vm.runInContext(js, sandbox);
 const T = sandbox.window.__plTest;
 
 ok("polish-loop.js executes in stub DOM", !!T);
-ok("test hook reports 140 passes", T && T.passes === 140);
+ok("test hook reports 160 passes", T && T.passes === 160);
 ok("clock element appended to tray", tray.children.length === 1 && tray.children[0].className === "pl-clock");
 ok("clock text is XP format", /^\d{1,2}:\d{2} [AP]M$/.test(T.clockText()), T.clockText());
 /* batch 5: the clock is a split-node build (pass 83) */
@@ -230,6 +230,17 @@ ok("page light element is in the body",
 
 /* ---------- batch 6: task pressed-inset hook ---------- */
 ok("task pressed-inset unwired without the taskbar (graceful)", T.taskPressedWired === false);
+
+/* ---------- batch 8: spot checks + chosen-tab hook ---------- */
+ok("RE-ROLL rim held out while casting (pass 141)", css.includes(".reroll:not(.pl-casting):hover"));
+ok("door filing edge present (pass 142)", css.includes("box-shadow:inset 3px 0 0 #000080"));
+ok("tank hint inversion present (pass 144)", css.includes("background:rgba(11,95,134,.92);color:#eafffb"));
+ok("chosen tab class state present (pass 146)", css.includes(".tab.pl-chosen"));
+ok("menu tick brighten present (pass 149)", css.includes(".ah-menu:has(a:hover)::before"));
+ok("footer focus yellow present (pass 150)", css.includes("background:#ff0;color:#000"));
+ok("hint/stat transitions killed under reduced motion", rm.includes(".tank-hint,"));
+ok("chosen-tab hook wired", T.chosenWired === true);
+ok("tab click marks the tab chosen (pass 146)", tab.classList.contains("pl-chosen"));
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
