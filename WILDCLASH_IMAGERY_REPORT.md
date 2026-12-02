@@ -83,6 +83,13 @@ regeneration. Verified visually after the recolor.
 
 Branch `wildclash-imagery` (worktree `~/workspace/darekanderson-site-wt/imagery`,
 based on origin/main 55f8851 so the clip agent's uncommitted tree was never touched),
-merged to main and pushed; Vercel auto-deploys from main. Live check: production
-page fetched and grepped for the new image filenames — see the timestamped result
-appended below at ship time.
+merged to main and pushed (main at 885b6ac); Vercel auto-deploys from main.
+
+**Live verification — 2026-12-02T03:14:16Z (22:14 ET):** production
+`https://www.darekanderson.me/work/wildclash.html` returned 200 and references all
+five new images; each image URL returned 200 at its exact shipped byte size
+(endo-skull-hero 70,934 B; hk-banner 91,248 B; endo-hand 93,074 B; sprite-bot
+13,858 B; sprite-skull 21,712 B, referenced twice). Motion/clip-art markers
+(`wc-ticker`, `wc-newburst`, `wc-starstrip`) present in the served HTML.
+No real-browser screenshot: subagents have no browser access; a visual pass in
+the user's Chrome is the remaining check.

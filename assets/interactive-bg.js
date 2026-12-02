@@ -1,7 +1,9 @@
 /* Interactive backgrounds (Pass 2). One fixed canvas, pointer-events:none;
    interaction is read from window pointer events so content clicks are never blocked.
    Modes by body class / template bg field: bubbles | ash | embers | dust | teletext.
-   Caps: desktop <=46 particles, mobile <=22. Reduced motion: nothing runs. */
+   Caps: desktop <=46 particles, mobile <=22. Reduced motion: nothing runs.
+   Bubbles mode upgraded (Bubble Realism pass): offscreen scene + spherical
+   lens magnification per bubble, depth planes, photoreal soap-film finish. */
 (function(){
 "use strict";
 var REDUCE = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -23,7 +25,13 @@ resize(); window.addEventListener("resize",resize);
 function R(a,c){return a+Math.random()*(c-a);}
 function spawn(any){
   var p={x:R(0,W), y:any?R(0,H):H+R(10,60)};
-  if(mode==="bubbles"){p.r=Math.random()<.14?R(30,56):R(5,28);p.v=R(.25,.9);p.w=R(0,6.28);p.hue=195+R(0,25);p.ph=R(0,6.28);}
+  if(mode==="bubbles"){
+    p.z=Math.pow(Math.random(),1.25);              /* depth plane: 0 far .. 1 near */
+    p.r=5+p.z*44+R(0,7);                           /* far ~5-16px, near ~40-56px */
+    p.v=R(.22,.5)+p.z*R(.15,.45);                  /* near bubbles rise a touch faster */
+    p.w=R(0,6.28);p.hue=195+R(0,25);p.ph=R(0,6.28);
+    p.magC=1.10+0.38*p.z; p.magE=1.02+0.05*p.z;    /* lens strength grows with depth */
+  }
   if(mode==="ash"){p.r=R(1,3.4);p.v=R(.2,.7);p.dx=R(-.3,.3);p.a=R(.25,.8);}
   if(mode==="embers"){p.r=R(1,2.6);p.v=R(.3,1);p.dx=R(-.2,.2);p.a=R(.3,.9);}
   if(mode==="dust"){p.r=R(.8,2.2);p.v=R(.05,.25);p.dx=R(-.15,.15);p.a=R(.15,.5);}
@@ -34,62 +42,133 @@ function spawn(any){
   }
   return p;
 }
-/* Soap-film bubble matched to assets/video/ambient-loop.mp4 (Pass 3 fix,
-   Darek 2026-12-01: "the bubbles should be like the one in that ambient
-   loop thing with that background"). Studying extracted frames of the loop:
-   the bubbles are NOT thick glass spheres — they are thin soap films:
-   interior almost fully transparent (background shows through, slightly
-   brightened), a THIN iridescent rim of thin-film rainbow segments (pink,
-   gold, green, cyan, violet) running around the circumference, one soft
-   white highlight arc upper-left, and a small 4-point star glint on the rim.
-   Background behind them: luminous cyan core radiating to saturated azure
-   edges (see body.t-gloss override in pass3.css). */
-function drawSoapBubble(p){
-  var x=p.x,y=p.y,r=p.r,h=p.hue,ph=p.ph||0;
-  /* interior: barely there — a whisper of brightened backdrop + faint tint,
-     stronger only in a thin band just inside the rim (film edge) */
-  var g=ctx.createRadialGradient(x,y,r*.55,x,y,r);
-  g.addColorStop(0,"hsla("+h+",100%,98%,.05)");
-  g.addColorStop(.78,"hsla("+h+",95%,90%,.04)");
-  g.addColorStop(.93,"hsla("+h+",95%,80%,.16)");
-  g.addColorStop(1,"hsla("+h+",95%,75%,.05)");
-  ctx.beginPath();ctx.arc(x,y,r,0,6.29);ctx.fillStyle=g;ctx.fill();
-  /* faint refraction wash low in the film (loop bubbles carry a soft
-     green/gold patch near the bottom) */
-  var rg=ctx.createRadialGradient(x,y+r*.8,r*.05,x,y+r*.45,r*.95);
-  rg.addColorStop(0,"hsla(95,85%,68%,.13)");
-  rg.addColorStop(.6,"hsla(45,90%,70%,.06)");
-  rg.addColorStop(1,"hsla(45,90%,70%,0)");
-  ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,6.29);ctx.clip();ctx.fillStyle=rg;ctx.fillRect(x-r,y-r,r*2,r*2);ctx.restore();
-  /* thin-film iridescent rim: rainbow segments around the circumference,
-     hues slowly travelling (phase per bubble) */
-  var cols=[320,275,205,160,95,45];
-  ctx.lineWidth=Math.max(1,r*.04);
-  for(var i=0;i<cols.length;i++){
-    var a0=ph+i*(Math.PI*2/cols.length), a1=a0+Math.PI*2/cols.length*.92;
-    ctx.strokeStyle="hsla("+cols[i]+",95%,72%,.55)";
-    ctx.beginPath();ctx.arc(x,y,r-.7,a0,a1);ctx.stroke();
+/* Photoreal soap bubbles with a real LENS (Bubble Realism pass, Darek
+   22:12 ET: "photorealistic and volumetric — there should be magnification
+   that happens in the bubbles, think PS3 moving background with realistic
+   bubbles"). Visual target stays the ambient-loop bubbles (thin soap
+   films, near-transparent interiors, soft iridescent rims over a luminous
+   cyan field) — but the interior is no longer a flat tint: the background
+   scene (azure gradient + ribbons) is rendered to an OFFSCREEN canvas and
+   each bubble re-draws the scene region behind it through a spherical
+   lens profile, so ribbons visibly bend and enlarge through the bubble.
+   Finish: thin iridescent rim (hue travels around the circumference,
+   brightest toward the light), soft specular upper-left + glint point,
+   faint secondary reflection lower-right, limb shading, and a soft
+   contact shadow so the bubble sits IN the space. Depth planes vary
+   size, lens strength, sharpness (far bubbles sample a downscaled =
+   pre-blurred scene copy), speed and pointer parallax. */
+/* LENS-MATH-BEGIN — pure + Node-testable. Magnification of a spherical
+   lens is highest at the centre and falls smoothly to the rim:
+   m(rho) = magE + (magC-magE)*(1-rho^2)^1.35, rho = normalised radius.
+   lensRings() turns the profile into concentric discs (outer -> inner);
+   the renderer samples one drawImage per disc using the profile value at
+   the disc's mid-radius, so adjacent discs differ by a small bounded
+   step and the bend reads continuous. */
+function lensProfile(rho,magC,magE){
+  if(rho<=0) return magC;
+  if(rho>=1) return magE;
+  var u=1-rho*rho;
+  return magE+(magC-magE)*Math.pow(u,1.35);
+}
+function lensRings(magC,magE,count){
+  var edges = (count && count<4) ? [1,0.6,0] : [1,0.74,0.5,0.27,0];
+  var rings=[], i, mid;
+  for(i=0;i<edges.length-1;i++){
+    mid=(edges[i]+edges[i+1])/2;
+    rings.push({rho:edges[i], mag:lensProfile(mid,magC,magE)});
   }
-  /* white rim light over the top-left of the rainbow rim */
-  ctx.lineWidth=Math.max(1,r*.045);
-  ctx.strokeStyle="hsla(200,100%,98%,.8)";
-  ctx.beginPath();ctx.arc(x,y,r-.7,Math.PI*1.02,Math.PI*1.52);ctx.stroke();
-  /* soft specular: one elongated highlight, upper-left, kept delicate */
-  ctx.save();ctx.translate(x-r*.34,y-r*.44);ctx.rotate(-.55);
-  var hg=ctx.createRadialGradient(0,0,0,0,0,r*.36);
-  hg.addColorStop(0,"rgba(255,255,255,.85)");hg.addColorStop(.45,"rgba(255,255,255,.28)");hg.addColorStop(1,"rgba(255,255,255,0)");
-  ctx.fillStyle=hg;ctx.beginPath();ctx.ellipse(0,0,r*.36,r*.17,0,0,6.29);ctx.fill();ctx.restore();
-  /* 4-point star glint on the rim (the loop's signature sparkle), only on
-     bubbles big enough to carry it */
-  if(r>15){
-    var gx=x-r*.52, gy=y-r*.62, s=r*.30;
-    ctx.save();ctx.translate(gx,gy);ctx.fillStyle="rgba(255,255,255,.9)";
-    ctx.beginPath();
-    ctx.moveTo(0,-s);ctx.quadraticCurveTo(0,0,s,0);ctx.quadraticCurveTo(0,0,0,s);
-    ctx.quadraticCurveTo(0,0,-s,0);ctx.quadraticCurveTo(0,0,0,-s);ctx.fill();ctx.restore();
-    ctx.beginPath();ctx.arc(gx,gy,Math.max(1,r*.045),0,6.29);ctx.fillStyle="rgba(255,255,255,.95)";ctx.fill();
+  return rings;
+}
+/* LENS-MATH-END */
+/* --- offscreen scene: azure base (cached per resize) + ribbons/frame --- */
+var sceneCv=document.createElement("canvas"), sceneCtx=sceneCv.getContext("2d");
+var baseCv=document.createElement("canvas"), baseCtx=baseCv.getContext("2d");
+var blurCv=document.createElement("canvas"), blurCtx=blurCv.getContext("2d");
+var BLUR_SCALE=0.25, parX=0, parY=0;
+function paintBase(){
+  baseCv.width=W; baseCv.height=H;
+  var g, cx=W/2;
+  g=baseCtx.createRadialGradient(cx,H*.28,0,cx,H*.28,Math.max(W,H)*.78); /* main azure */
+  g.addColorStop(0,"#55d6f5"); g.addColorStop(.55,"#18a9e9"); g.addColorStop(1,"#0a6cc4");
+  baseCtx.fillStyle=g; baseCtx.fillRect(0,0,W,H);
+  g=baseCtx.createRadialGradient(cx,H*1.15,0,cx,H*1.15,H*.62);          /* green settle */
+  g.addColorStop(0,"rgba(140,230,120,.35)"); g.addColorStop(1,"rgba(140,230,120,0)");
+  baseCtx.fillStyle=g; baseCtx.fillRect(0,0,W,H);
+  g=baseCtx.createRadialGradient(cx,250,0,cx,250,Math.min(980,Math.max(W,H)*.66)); /* luminous core */
+  g.addColorStop(0,"rgba(232,255,255,.96)"); g.addColorStop(.44,"rgba(150,236,255,.55)"); g.addColorStop(.76,"rgba(150,236,255,0)");
+  baseCtx.fillStyle=g; baseCtx.fillRect(0,0,W,H);
+  g=baseCtx.createRadialGradient(W*.10,-30,0,W*.10,-30,460);            /* pink bloom */
+  g.addColorStop(0,"rgba(255,165,225,.50)"); g.addColorStop(.7,"rgba(255,165,225,0)");
+  baseCtx.fillStyle=g; baseCtx.fillRect(0,0,W,H);
+}
+function sizeScene(){
+  sceneCv.width=W; sceneCv.height=H;
+  blurCv.width=Math.max(2,Math.round(W*BLUR_SCALE));
+  blurCv.height=Math.max(2,Math.round(H*BLUR_SCALE));
+  paintBase();
+}
+function renderScene(t){
+  if(sceneCv.width!==W||sceneCv.height!==H) sizeScene();
+  sceneCtx.drawImage(baseCv,0,0);
+  drawRibbons(sceneCtx,t);
+  blurCtx.drawImage(sceneCv,0,0,blurCv.width,blurCv.height); /* downscale = cheap blur for far plane */
+}
+function drawLensBubble(p){
+  var r=p.r*(1+0.012*Math.sin(p.w*1.3));                 /* gentle wobble pulse */
+  var cx=p.x+parX*p.z+Math.sin(p.w)*r*0.03;              /* parallax + drift wobble */
+  var cy=p.y+parY*p.z+Math.cos(p.w*0.9)*r*0.03;
+  /* soft contact shadow, offset low — grounds the bubble in the space */
+  ctx.save();ctx.translate(cx+r*.10,cy+r*.96);ctx.scale(1,.30);
+  var sg=ctx.createRadialGradient(0,0,0,0,0,r*1.05);
+  sg.addColorStop(0,"rgba(6,55,115,.20)");sg.addColorStop(1,"rgba(6,55,115,0)");
+  ctx.fillStyle=sg;ctx.beginPath();ctx.arc(0,0,r*1.05,0,6.29);ctx.fill();ctx.restore();
+  /* THE LENS: concentric discs sampling the scene behind the bubble,
+     magnification rising toward the centre — ribbons bend + enlarge */
+  var far=p.z<0.45, src=far?blurCv:sceneCv, sScale=src.width/W;
+  var rings=lensRings(p.magC,p.magE, r>26?4 : (r>13?3 : 2)), i, dr, mag, hs;
+  ctx.save();
+  for(i=0;i<rings.length;i++){
+    dr=r*rings[i].rho; mag=rings[i].mag; hs=dr/mag;
+    ctx.beginPath();ctx.arc(cx,cy,dr,0,6.29);ctx.clip();
+    ctx.drawImage(src,(cx-hs)*sScale,(cy-hs)*sScale,2*hs*sScale,2*hs*sScale,cx-dr,cy-dr,2*dr,2*dr);
   }
-  p.ph=ph+.0025; /* iridescence slowly travels */
+  ctx.restore();
+  /* limb shading: clear centre, whisper of shade at the very edge */
+  var lg=ctx.createRadialGradient(cx,cy,r*.72,cx,cy,r);
+  lg.addColorStop(0,"rgba(255,255,255,0)");lg.addColorStop(.88,"rgba(180,230,255,.03)");
+  lg.addColorStop(.97,"rgba(10,70,140,.12)");lg.addColorStop(1,"rgba(255,255,255,.06)");
+  ctx.beginPath();ctx.arc(cx,cy,r,0,6.29);ctx.fillStyle=lg;ctx.fill();
+  /* thin-film iridescent rim: hue travels around the circumference and
+     with time; brightest toward the upper-left light. Subtle, not clown. */
+  var N=26, lw=Math.max(1,r*.035);
+  ctx.lineWidth=lw;
+  for(i=0;i<N;i++){
+    var a0=i/N*Math.PI*2, a1=(i+.92)/N*Math.PI*2;
+    var hue=205+120*Math.sin(a0*2+p.ph);
+    var lit=.5+.5*Math.cos(a0+2.35);                     /* 1 at upper-left */
+    ctx.strokeStyle="hsla("+hue+",95%,76%,"+(0.13+0.30*lit)+")";
+    ctx.beginPath();ctx.arc(cx,cy,r-lw*.5,a0,a1);ctx.stroke();
+  }
+  /* soft specular: one elongated highlight, upper-left */
+  ctx.save();ctx.translate(cx-r*.36,cy-r*.44);ctx.rotate(-.55);
+  var hg=ctx.createRadialGradient(0,0,0,0,0,r*.34);
+  var sa=.45+.45*p.z;
+  hg.addColorStop(0,"rgba(255,255,255,"+(.9*sa)+")");hg.addColorStop(.45,"rgba(255,255,255,"+(.30*sa)+")");hg.addColorStop(1,"rgba(255,255,255,0)");
+  ctx.fillStyle=hg;ctx.beginPath();ctx.ellipse(0,0,r*.34,r*.155,0,0,6.29);ctx.fill();ctx.restore();
+  /* glint point on the rim, near bubbles only */
+  if(r>20&&p.z>.55){
+    ctx.beginPath();ctx.arc(cx-r*.55,cy-r*.60,Math.max(1,r*.05),0,6.29);
+    ctx.fillStyle="rgba(255,255,255,.92)";ctx.fill();
+  }
+  /* faint secondary reflection, lower-right */
+  ctx.lineWidth=Math.max(1,r*.05);
+  ctx.strokeStyle="hsla(190,100%,96%,.16)";
+  ctx.beginPath();ctx.arc(cx,cy,r*.965,Math.PI*.18,Math.PI*.52);ctx.stroke();
+  ctx.save();ctx.translate(cx+r*.40,cy+r*.48);ctx.rotate(.6);
+  var rg2=ctx.createRadialGradient(0,0,0,0,0,r*.30);
+  rg2.addColorStop(0,"rgba(255,255,255,.10)");rg2.addColorStop(1,"rgba(255,255,255,0)");
+  ctx.fillStyle=rg2;ctx.beginPath();ctx.ellipse(0,0,r*.30,r*.13,0,0,6.29);ctx.fill();ctx.restore();
+  p.ph+=.0016; /* iridescence slowly travels */
 }
 /* Vista aurora / PS3 XMB ribbons (Pass 3 defect pass addition, Darek
    21:53-21:54 ET, reference frame: redesign-previews/pass3/ambient-loop-
@@ -101,7 +180,7 @@ function drawSoapBubble(p){
    bubbles (canvas) -> page content (z-index above the fixed canvas).
    Cost: 3 bands x ~90 sine points, no gradients rebuilt per point (one
    linear gradient per band per frame). Pauses with the tab (vis flag). */
-function drawRibbons(t){
+function drawRibbons(g,t){
   var bands=[
     {base:.24, amp:30, len:.0038, sp:.50, w:92, ph:0.0, alpha:.34},
     {base:.46, amp:38, len:.0031, sp:-.38, w:66, ph:2.2, alpha:.30},
@@ -109,7 +188,7 @@ function drawRibbons(t){
   ];
   var stops=[[0,"255,120,200"],[.18,"255,170,90"],[.36,"250,230,120"],[.52,"130,235,150"],[.68,"80,200,235"],[.84,"90,140,250"],[1,"190,110,240"]];
   bands.forEach(function(bd){
-    var grad=ctx.createLinearGradient(0,0,W,0);
+    var grad=g.createLinearGradient(0,0,W,0);
     stops.forEach(function(s){ grad.addColorStop(s[0],"rgba("+s[1]+","+bd.alpha+")"); });
     var step=18, pts=[], x, y, w;
     for(x=-20;x<=W+20;x+=step){
@@ -118,17 +197,17 @@ function drawRibbons(t){
       w=bd.w*(0.78+0.22*Math.sin(x*.002+bd.ph+t*bd.sp*.4));
       pts.push([x,y,w]);
     }
-    ctx.beginPath();
-    pts.forEach(function(p,i){ if(i===0) ctx.moveTo(p[0],p[1]-p[2]/2); else ctx.lineTo(p[0],p[1]-p[2]/2); });
-    for(var i=pts.length-1;i>=0;i--){ ctx.lineTo(pts[i][0],pts[i][1]+pts[i][2]/2); }
-    ctx.closePath(); ctx.fillStyle=grad; ctx.fill();
+    g.beginPath();
+    pts.forEach(function(p,i){ if(i===0) g.moveTo(p[0],p[1]-p[2]/2); else g.lineTo(p[0],p[1]-p[2]/2); });
+    for(var i=pts.length-1;i>=0;i--){ g.lineTo(pts[i][0],pts[i][1]+pts[i][2]/2); }
+    g.closePath(); g.fillStyle=grad; g.fill();
     /* glassy highlight along the top edge, shade along the bottom edge */
-    ctx.beginPath();
-    pts.forEach(function(p,i){ if(i===0) ctx.moveTo(p[0],p[1]-p[2]/2+3); else ctx.lineTo(p[0],p[1]-p[2]/2+3); });
-    ctx.strokeStyle="rgba(255,255,255,.35)"; ctx.lineWidth=5; ctx.stroke();
-    ctx.beginPath();
-    pts.forEach(function(p,i){ if(i===0) ctx.moveTo(p[0],p[1]+p[2]/2-3); else ctx.lineTo(p[0],p[1]+p[2]/2-3); });
-    ctx.strokeStyle="rgba(20,60,140,.16)"; ctx.lineWidth=6; ctx.stroke();
+    g.beginPath();
+    pts.forEach(function(p,i){ if(i===0) g.moveTo(p[0],p[1]-p[2]/2+3); else g.lineTo(p[0],p[1]-p[2]/2+3); });
+    g.strokeStyle="rgba(255,255,255,.35)"; g.lineWidth=5; g.stroke();
+    g.beginPath();
+    pts.forEach(function(p,i){ if(i===0) g.moveTo(p[0],p[1]+p[2]/2-3); else g.lineTo(p[0],p[1]+p[2]/2-3); });
+    g.strokeStyle="rgba(20,60,140,.16)"; g.lineWidth=6; g.stroke();
   });
 }
 for(var i=0;i<CAP;i++) ps.push(spawn(true));
@@ -152,14 +231,13 @@ function tick(ts){
   if(!vis) return;
   warpBoost*=.96;
   ctx.clearRect(0,0,W,H);
-  if(mode==="bubbles") drawRibbons((ts||0)/1000); /* ribbons BEHIND the bubbles */
   ps.forEach(function(p,i){
     var dx=p.x-mouse.x, dy=p.y-mouse.y, d=Math.hypot(dx,dy)||1;
     if(mode==="bubbles"){
       if(mouse.down && d<90){ p.x+= (mouse.x-p.x)*.18; p.y+=(mouse.y-p.y)*.18; }
       else { if(d<110){p.x+=dx/d*1.6; p.y+=dy/d*.6;} p.y-=p.v; p.x+=Math.sin(p.w+=.02)*.4; }
       if(p.y<-60){ps[i]=spawn(false);}
-      drawSoapBubble(p);
+      /* drawing happens after the loop: scene first, bubbles far -> near */
     } else if(mode==="starfield"){
       /* warp: z decreases, project from a center that parallaxes to the pointer */
       p.z-=(0.0016+warpBoost*0.012)*(0.4+p.z);
@@ -185,19 +263,29 @@ function tick(ts){
       ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.29);ctx.fill();
     }
   });
+  if(mode==="bubbles"){
+    /* scene (azure + ribbons) to the offscreen canvas, blit it, then draw
+       the lens bubbles far -> near so near bubbles overlap far ones */
+    renderScene((ts||0)/1000);
+    ctx.drawImage(sceneCv,0,0);
+    parX = mouse.x>=0 ? (mouse.x-W/2)*0.03 : 0;
+    parY = mouse.y>=0 ? (mouse.y-H/2)*0.02 : 0;
+    ps.slice().sort(function(a,b){return a.z-b.z;}).forEach(drawLensBubble);
+  }
 }
 if(REDUCE){
   /* Reduced motion: no animation anywhere. On the gloss home page, paint ONE
-     static frame — ribbons + soap bubbles — so the Vista composition is
-     still present without movement. Other modes stay canvas-free as before. */
+     static frame — scene + lens bubbles with the magnification baked in —
+     so the Vista composition is still present without movement. Other
+     modes stay canvas-free as before. */
   if(mode==="bubbles"){
-    ctx.clearRect(0,0,W,H);
-    drawRibbons(4.2);
-    ps.forEach(function(p){ drawSoapBubble(p); });
+    renderScene(4.2);
+    ctx.drawImage(sceneCv,0,0);
+    ps.slice().sort(function(a,b){return a.z-b.z;}).forEach(drawLensBubble);
   }
-  window.__bgTest={mode:mode,static:true,count:function(){return ps.length;},positions:function(){return ps.slice(0,3).map(function(p){return [Math.round(p.x),Math.round(p.y)];});}};
+  window.__bgTest={mode:mode,static:true,renderer:"lens-v1",lensProfile:lensProfile,lensRings:lensRings,count:function(){return ps.length;},positions:function(){return ps.slice(0,3).map(function(p){return [Math.round(p.x),Math.round(p.y)];});}};
   return;
 }
 tick();
-/* test hook */ window.__bgTest={mode:mode,count:function(){return ps.length;},positions:function(){return ps.slice(0,3).map(function(p){return [Math.round(p.x),Math.round(p.y)];});}};
+/* test hook */ window.__bgTest={mode:mode,renderer:"lens-v1",lensProfile:lensProfile,lensRings:lensRings,count:function(){return ps.length;},positions:function(){return ps.slice(0,3).map(function(p){return [Math.round(p.x),Math.round(p.y)];});}};
 })();
