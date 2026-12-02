@@ -59,4 +59,14 @@ First, a correction to the premise I was handed: **the density pass added zero f
 
 ## Live verification
 
-(verified after merge + deploy — see below)
+Pushed as `bf80460` (imagery-fix → main), verified 2026-12-01 22:49–22:50 ET against production:
+
+- `https://www.darekanderson.me/` — 200; served HTML contains zero `ix-` markers (all four band images and both footer sprites gone).
+- `work/dowser.html` — 200; owl served as `ix-inset ix-inset-tall` inside the BUILT panel; no PLATE caption.
+- `news.html` — 200; press served as `ix-inset` inside the chapter body.
+- `work/neverreteach.html` — 200; owl served as `ix-stampcard` on the index card.
+- `resume.html` — 200; typewriter served as `ix-headphoto` at the page head.
+- Caption sweep on live pages: no "PLATE 01" on Dowser, Bookvera, Continuous AI or NeverReteach; "PLATE 02" absent from Story; Story's justified "PLATE 01, DAREK WITH FRIENDS…" still present.
+- Kept images serve 200 at exact local byte sizes (owl 151,954 B; books 129,750 B; house 43,242 B; binoculars 16,320 B; catalog owl 83,612 B; press 91,214 B; typewriter 25,502 B). Sampled cut images (rocket, chrome CD, goldfish, XP clip-art) return 404. `assets/imagery2.css` serves 200.
+
+Caveat (standing): no browser in this lane, so float behavior is CSS-asserted, not screenshot-verified; the floated insets at mobile widths are the thing to eyeball in the consolidated Chrome visual pass.
