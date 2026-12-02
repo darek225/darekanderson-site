@@ -1,6 +1,6 @@
-/* POLISH LOOP harness — verifies batches 1-8 (passes 1-160):
+/* POLISH LOOP harness — verifies batches 1-9 (passes 1-180):
    - index.html loads polish-loop.css (after alive.css) + polish-loop.js
-   - CSS is well-formed (balanced braces) and carries all 140 pass blocks
+   - CSS is well-formed (balanced braces) and carries all 180 pass blocks
    - the reduced-motion block kills every polish-loop animation
    - polish-loop.js runs clean in a stub DOM: taskbar clock appears in
      XP format, reroll click wires the feedback classes, shadow vars
@@ -41,7 +41,7 @@ ok("index.html loads polish-loop.js", html.includes('src="assets/polish-loop.js"
 let depth = 0, minDepth = 0;
 for (const ch of css) { if (ch === "{") depth++; if (ch === "}") depth--; if (depth < minDepth) minDepth = depth; }
 ok("CSS braces balanced", depth === 0 && minDepth === 0, "depth=" + depth);
-for (let n = 1; n <= 160; n++) {
+for (let n = 1; n <= 180; n++) {
   ok("CSS carries PASS " + n + " block", new RegExp("PASS " + n + " \\u2014").test(css));
 }
 const rm = css.slice(css.lastIndexOf("prefers-reduced-motion:reduce"));
@@ -153,7 +153,7 @@ vm.runInContext(js, sandbox);
 const T = sandbox.window.__plTest;
 
 ok("polish-loop.js executes in stub DOM", !!T);
-ok("test hook reports 160 passes", T && T.passes === 160);
+ok("test hook reports 180 passes", T && T.passes === 180);
 ok("clock element appended to tray", tray.children.length === 1 && tray.children[0].className === "pl-clock");
 ok("clock text is XP format", /^\d{1,2}:\d{2} [AP]M$/.test(T.clockText()), T.clockText());
 /* batch 5: the clock is a split-node build (pass 83) */
@@ -241,6 +241,31 @@ ok("footer focus yellow present (pass 150)", css.includes("background:#ff0;color
 ok("hint/stat transitions killed under reduced motion", rm.includes(".tank-hint,"));
 ok("chosen-tab hook wired", T.chosenWired === true);
 ok("tab click marks the tab chosen (pass 146)", tab.classList.contains("pl-chosen"));
+
+/* ---------- batch 9: state-pass spot checks (CSS-only batch) ---------- */
+ok("RE-ROLL rim on press present (pass 161)", css.includes(".reroll:not(.pl-casting):active"));
+ok("filing edge bleed present (pass 162)", css.includes("inset 3px 0 12px rgba(0,0,128,.45)"));
+ok("ghost press ink present (pass 163)", css.includes(".btn-ghost:active")
+  && css.includes("background:rgba(122,31,31,.2)"));
+ok("hint inversion glow present (pass 164)", css.includes("box-shadow:0 0 22px rgba(64,200,220,.5)"));
+ok("machines value fade present (pass 165)", css.includes(".readout .val{transition:color .2s ease,text-shadow .2s ease}"));
+ok("task release snap present (pass 166)", css.includes(".xp-task:not(.pl-pressed)"));
+ok("phosphor draw brightens present (pass 167)", css.includes("door:focus-within h3{color:#a5ffb0"));
+ok("entry number deepening present (pass 168)", css.includes(".scrap:focus-within .entry-no{color:#5f2413}"));
+ok("tagline tick brighten present (pass 169)", css.includes(".ah-dialog:has(a:hover)::after"));
+ok("colophon focus cycle present (pass 170)", css.includes(".term:has(a:focus-visible) .colophon"));
+ok("drop cap press stamp present (pass 171)", css.includes(".screed:active p:nth-of-type(2)::first-letter"));
+ok("chosen tab shadow present (pass 172)", css.includes(".tab.pl-chosen{box-shadow:0 3px 7px rgba(0,25,70,.35)"));
+ok("CD RACK focus warmth present (pass 173)", css.includes('a[href$="cds.html"]:focus-visible'));
+ok("XP close press present (pass 174)", css.includes(".xp-close:active"));
+ok("doors depth rule present (pass 175)", css.includes(".era-doors .sec-head::after{background:#000080}"));
+ok("scrap ruling deepens present (pass 176)", css.includes("rgba(122,90,40,.2) 23px 24px"));
+ok("tagline link press present (pass 177)", css.includes(".ah-dialog a:active"));
+ok("reticle corners close present (pass 178)", css.includes(".door:active .no::before{transform:translate(1px,1px)"));
+ok("tab press settle present (pass 179)", css.includes(".era-xp .tab:active"));
+ok("SECTION letters glow present (pass 180)", css.includes("text-shadow:0 0 6px rgba(255,255,255,.55)"));
+ok("colophon focus cycle killed under reduced motion", rm.includes(".term:has(a:focus-visible) .colophon"));
+ok("batch-9 transitions killed under reduced motion", rm.includes(".readout .val,.ah-dialog::after,.ah-dialog a"));
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

@@ -21,10 +21,28 @@
    sheet in 3D space, a dedicated particle-emitter field (fine sparkles
    + defocused dust at real depths), and backdrop + glare passes. The
    palette clocks drive the shader uniforms verbatim. The V2 2D
-   renderer below is kept intact as the no-WebGL2 fallback. */
+   renderer below is kept intact as the no-WebGL2 fallback.
+   BG REVERT (Dec 2, Darek: "the ps3 background got worse"): the V3
+   WebGL ribbon reads worse to him than the V2 2D wave he called
+   "pretty close", so V2 IS THE DEFAULT AGAIN — exactly the BG V2 +
+   BG XMB behaviour (palette clocks, month/time state). The
+   V3 WebGL code stays in this file intact but OPT-IN ONLY, behind
+   ?bg=webgl or window.__bgWebGL (see BG_WEBGL below), so a future
+   faithful rebuild can iterate against it without re-landing it.
+   NO BUBBLES (Dec 2, later same day): the soap bubbles that composited
+   above the scene are removed entirely — see NO_BUBBLES_REPORT.md. */
 (function(){
 "use strict";
 var REDUCE = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+/* BG REVERT: V3 WebGL opt-in flag, default OFF. Set either by the
+   ?bg=webgl query param or by window.__bgWebGL===true assigned before
+   this script loads. With the flag off, initGL() is never called and
+   no WebGL context is ever created. activeRenderer names the path
+   that actually drew the most recent scene frame and is what the
+   __bgTest hook reports — never a hardcoded label. */
+var BG_WEBGL=false;
+try{ BG_WEBGL=(window.__bgWebGL===true)||/[?&]bg=webgl([&#]|$)/.test(String((window.location&&window.location.search)||"")); }catch(e){ BG_WEBGL=false; }
+var activeRenderer="wave-v2";
 var mode=null, b=document.body;
 if (b.classList.contains("t-gloss")) mode="bubbles";
 else if (b.classList.contains("t-imperial")) mode="ash";
@@ -65,10 +83,12 @@ function spawn(any){
    room changes mood as one organism, never a rainbow strobe.
    BG XMB layer: renderScene resolves paletteXmbAt(t, date) — the
    micro-cycle above, biased by month and exposed by time of day.
-   BG V3 layer: when WebGL2 is available, renderScene renders the GL
-   scene (backdrop, spline ribbon, particle field) into an offscreen
-   GL canvas and blits it here; the 2D drawBase/drawWave/drawSparks
-   path below is the fallback and is otherwise untouched.
+   BG V3 layer (opt-in only since the BG REVERT): when BG_WEBGL is
+   set and WebGL2 is available, renderScene renders the GL scene
+   (backdrop, spline ribbon, particle field) into an offscreen GL
+   canvas and blits it here; by default renderScene takes the 2D
+   drawBase/drawWave/drawSparks path below, which is otherwise
+   untouched.
    ===================================================================== */
 var sceneCv=document.createElement("canvas"), sceneCtx=sceneCv.getContext("2d");
 var sparks=[];
@@ -222,16 +242,19 @@ function renderScene(t,date){
      the same month/time state. */
   var pal=paletteXmbAt(t,date||new Date());
   xmbExposure=pal.exposure;
-  /* BG V3: the WebGL scene (XMB architecture in 3D) is the primary
-     renderer; the shipped V2 2D scene is the fallback when WebGL2 is
-     unavailable or GL setup fails. Either way the frame lands in
-     sceneCv, so the page blit downstream is unchanged. */
-  if(W>2&&H>2&&initGL()){
+  /* Renderer choice (BG REVERT): the shipped V2 2D scene is the
+     default. The V3 WebGL scene renders only under the explicit
+     opt-in flag (BG_WEBGL) and only when WebGL2 setup succeeds;
+     every other case takes the 2D path. Either way the frame lands
+     in sceneCv, so the page blit downstream is unchanged. */
+  if(BG_WEBGL&&W>2&&H>2&&initGL()){
     renderGL(t,pal);
+    activeRenderer="wave-v3";
   } else {
     drawBase(sceneCtx,pal);
     drawWave(sceneCtx,t,pal);
     drawSparks(sceneCtx,t,pal);
+    activeRenderer="wave-v2";
   }
   return pal;
 }
@@ -692,9 +715,9 @@ if(REDUCE){
     var rpal=renderScene(26);
     ctx.drawImage(sceneCv,0,0);
   }
-  window.__bgTest={mode:mode,static:true,renderer:"wave-v3",webgl:glOK,paletteAt:paletteAt,ambientAt:ambientAt,paletteXmbAt:paletteXmbAt,count:function(){return ps.length;},positions:function(){return ps.slice(0,3).map(function(p){return [Math.round(p.x),Math.round(p.y)];});}};
+  window.__bgTest={mode:mode,static:true,bgWebGL:BG_WEBGL,get renderer(){return activeRenderer;},webgl:glOK,paletteAt:paletteAt,ambientAt:ambientAt,paletteXmbAt:paletteXmbAt,count:function(){return ps.length;},positions:function(){return ps.slice(0,3).map(function(p){return [Math.round(p.x),Math.round(p.y)];});}};
   return;
 }
 tick();
-/* test hook */ window.__bgTest={mode:mode,renderer:"wave-v3",webgl:glOK,paletteAt:paletteAt,ambientAt:ambientAt,paletteXmbAt:paletteXmbAt,count:function(){return ps.length;},positions:function(){return ps.slice(0,3).map(function(p){return [Math.round(p.x),Math.round(p.y)];});}};
+/* test hook */ window.__bgTest={mode:mode,bgWebGL:BG_WEBGL,get renderer(){return activeRenderer;},webgl:glOK,paletteAt:paletteAt,ambientAt:ambientAt,paletteXmbAt:paletteXmbAt,count:function(){return ps.length;},positions:function(){return ps.slice(0,3).map(function(p){return [Math.round(p.x),Math.round(p.y)];});}};
 })();

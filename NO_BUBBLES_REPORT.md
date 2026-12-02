@@ -27,11 +27,14 @@ both renderers, and the palette clocks are untouched.
 
 ## What remains, behavior-identical
 
-- The wave scene and its renderers exactly as shipped: `renderScene()`
-  still tries the WebGL2 (BG V3) scene first and falls back to the
-  BG V2 2D renderer (`drawBase`/`drawWave`/`drawSparks`) when WebGL2
-  is unavailable or GL setup fails. Renderer selection was not touched
-  by this pass.
+- The wave scene and its renderers exactly as shipped. Renderer
+  selection note: while this pass was in flight, the BG revert lane
+  landed on main (V2 2D is the default again; the V3 WebGL scene is
+  opt-in via `?bg=webgl` / `window.__bgWebGL`). This branch merged
+  over it; the merged `renderScene()` keeps the revert's gating
+  (`BG_WEBGL && initGL()`) verbatim, and the bubble removal applied
+  cleanly around it. Neither lane's change altered the other's
+  behavior.
 - The palette clocks: `paletteAt()`, the XMB ambient layer
   (`paletteXmbAt()`, month bias, time-of-day exposure, evening warmth)
   — byte-identical.
@@ -57,24 +60,26 @@ both renderers, and the palette clocks are untouched.
 
 ## Harness
 
-`bg-harness.js`: **54 passed, 0 failed.** The three lens assertions
-(profile endpoints, monotonicity, ring counts) were retired with an
-explanatory comment in the harness — the math they tested existed only
-to serve the bubbles — the lens extraction was dropped from the pure
-block, and one new assertion was added: the shipped source contains no
-`drawBubble`/`lensProfile`/`lensRings`/`filmHue` at all. All palette,
-XMB, GL-geometry, and stub-DOM assertions pass as before; the stub now
+`bg-harness.js` on the merged tree: **61 passed, 0 failed.** The three
+lens assertions (profile endpoints, monotonicity, ring counts) were
+retired with an explanatory comment in the harness — the math they
+tested existed only to serve the bubbles — the lens extraction was
+dropped from the pure block, and one new assertion was added: the
+shipped source contains no `drawBubble`/`lensProfile`/`lensRings`/
+`filmHue` at all. The revert lane's flag assertions (default renderer
+wave-v2, opt-in flag off by default) pass alongside; the stub now
 asserts the gloss particle count is 0 (was: 13 bubbles).
 
 ## Headless verification (Chromium headless shell, real pages, CDP)
 
 Every page that loads `interactive-bg.js`, pixel-sampled on its
-`#bg-canvas` (wave band = middle 35–70% of the canvas):
+`#bg-canvas` (wave band = middle 35–70% of the canvas), run against
+the merged tree (bubbles removed + BG revert in place):
 
-| Page | Mode | Renderer | Particles | Wave band non-dark | Bg errors |
+| Page | Mode | Renderer (default) | Particles | Wave band non-dark | Bg errors |
 |---|---|---|---|---|---|
-| index.html | gloss | WebGL2 live | 0 | 92.5% | 0 |
-| updates.html | gloss | WebGL2 live | 0 | 93.2% | 0 |
+| index.html | gloss | wave-v2 (2D default) | 0 | 72.4% | 0 |
+| updates.html | gloss | wave-v2 (2D default) | 0 | 71.9% | 0 |
 | notes.html | starfield | 2D | 150 | n/a (particle mode) | 0 |
 | work/dowser.html | embers | 2D | 46 | n/a | 0 |
 | work/frontier.html | ash | 2D | 46 | n/a | 0 |
@@ -82,12 +87,15 @@ Every page that loads `interactive-bg.js`, pixel-sampled on its
 
 Home page, extra paths:
 
-- **No WebGL** (`--disable-webgl`): GL init fails gracefully, the 2D
-  fallback carries the wave (band 71.9% non-dark, 19 colour buckets),
-  0 bg errors.
+- **Opt-in WebGL** (`?bg=webgl`): the flag still engages the V3 scene
+  (`renderer: wave-v3`, WebGL live, band 91.9% non-dark, 37 colour
+  buckets), particle count still 0, 0 bg errors.
 - **Reduced motion** (emulated): static frame painted through the same
-  `renderScene(26)` path, canvas visible, band 90.8% non-dark,
-  0 bg errors.
+  `renderScene(26)` path on the default V2 renderer, canvas visible,
+  band 75.4% non-dark, 0 bg errors.
+- (The pre-merge standalone build was also checked with WebGL fully
+  disabled: GL init failed gracefully and the 2D path carried the
+  wave — that is now simply the default path above.)
 
 The only console noise on any page was `ERR_TUNNEL_CONNECTION_FAILED`
 for external resources through this VM's egress proxy — environmental,

@@ -16,6 +16,13 @@
      geometry — line sim bounded + moving, sheet hangs + curls from
      the line, normals unit, particle field counts/kinds; ribbon
      build cost per frame
+   - BG REVERT: the DEFAULT renderer is the shipped V2 2D wave; the
+     V3 WebGL scene runs only behind the opt-in flag (?bg=webgl or
+     window.__bgWebGL). Default-path assertions check renderer
+     "wave-v2" and that GL is never attempted; the V3 geometry/code
+     checks above still run (the code stays in the file), and a
+     flagged stub run proves the flag parses and GL failure under a
+     stub still falls back to the 2D path gracefully
    - stub-DOM execution of the shipped file (normal + reduced motion);
      under the stub there is no real WebGL, so GL init must fail
      gracefully and the 2D fallback carries the frames
@@ -53,7 +60,7 @@ function makeCtx() {
     set() { return true; }
   });
 }
-function runStub(reduce) {
+function runStub(reduce, webglFlag) {
   let rafCb = null;
   const ctx = makeCtx();
   const canvas = () => ({ style: {}, width: 0, height: 0, setAttribute() {}, getContext: () => ctx });
@@ -69,6 +76,7 @@ function runStub(reduce) {
     matchMedia: () => ({ matches: reduce }),
     document: sandbox.document
   };
+  if (webglFlag) sandbox.window.__bgWebGL = true;
   sandbox.window.window = sandbox.window;
   vm.createContext(sandbox);
   vm.runInContext(SRC, sandbox);
@@ -202,7 +210,12 @@ ok("code: renderScene resolves paletteXmbAt", /function renderScene\(t,date\)[\s
 ok("code: wave alphas scaled by xmbExposure", (SRC.match(/xmbExposure/g) || []).length >= 5);
 ok("code: reduced-motion static frame uses renderScene(26)", SRC.includes("renderScene(26)"));
 ok("code: __bgTest exposes ambientAt + paletteXmbAt", SRC.includes("ambientAt:ambientAt") && SRC.includes("paletteXmbAt:paletteXmbAt"));
-ok("code: BG V3 attempts a webgl2 context", SRC.includes('getContext("webgl2"'));
+ok("code: BG V3 code still present (opt-in): attempts a webgl2 context", SRC.includes('getContext("webgl2"'));
+ok("code: BG REVERT gate: renderScene only calls initGL behind BG_WEBGL", SRC.includes("if(BG_WEBGL&&W>2&&H>2&&initGL())"));
+ok("code: BG REVERT flag: ?bg=webgl query + window.__bgWebGL, default off",
+   SRC.includes("bg=webgl") && SRC.includes("window.__bgWebGL===true") && SRC.includes("var BG_WEBGL=false"));
+ok("code: BG REVERT: __bgTest renderer is live (getter over activeRenderer), not hardcoded",
+   SRC.includes("get renderer(){return activeRenderer;}") && !SRC.includes('renderer:"wave-v3"'));
 ok("code: BG V3 spline ribbon + POINTS emitter present",
    SRC.includes("buildRibbon") && SRC.includes("gl.POINTS") && SRC.includes("createParticleField"));
 ok("code: BG V3 composites GL into sceneCv (scene blit kept)", SRC.includes("sceneCtx.drawImage(glCv,0,0)"));
@@ -286,17 +299,26 @@ const G = new Function(glSrc +
   ok("gl particles: positions inside the emitter box", inBox);
 }
 
-/* ---------- stub-DOM execution (normal mode) ---------- */
+/* ---------- stub-DOM execution (normal mode, DEFAULT path = V2) ---------- */
 {
   const { sandbox, drive } = runStub(false);
   const T = sandbox.window.__bgTest;
-  ok("stub: __bgTest present, gloss mode ('bubbles' id), wave-v3", !!T && T.mode === "bubbles" && T.renderer === "wave-v3");
-  ok("stub: no real WebGL under stub DOM -> glOK false (fallback carried the frames)", !!T && T.webgl === false);
+  ok("stub: __bgTest present, gloss mode ('bubbles' id), default renderer wave-v2", !!T && T.mode === "bubbles" && T.renderer === "wave-v2");
+  ok("stub: opt-in flag off by default (bgWebGL false, GL never attempted -> webgl false)", !!T && T.bgWebGL === false && T.webgl === false);
   ok("stub: gloss mode carries no particle layer (bubbles removed)", T && T.count() === 0, T ? "count=" + T.count() : "no hook");
   drive(240);
-  ok("stub: 240 frames, zero errors", true);
+  ok("stub: 240 frames on the V2 path, zero errors", true);
   const amb = T.ambientAt(new Date());
   ok("stub: ambientAt live, exposure in bounds", amb.exposure >= 0.62 && amb.exposure <= 1.12 && Math.abs(amb.bias) <= 34.01);
+}
+/* ---------- stub-DOM execution (opt-in flag ON; stub has no real GL) ---------- */
+{
+  const { sandbox, drive } = runStub(false, true);
+  const T = sandbox.window.__bgTest;
+  ok("stub-flag: flag parsed (bgWebGL true)", !!T && T.bgWebGL === true);
+  ok("stub-flag: GL init fails gracefully under stub -> V2 fallback carries, renderer wave-v2", !!T && T.webgl === false && T.renderer === "wave-v2");
+  drive(120);
+  ok("stub-flag: 120 frames, zero errors", true);
 }
 /* ---------- stub-DOM execution (reduced motion, child process) ---------- */
 {
@@ -306,6 +328,7 @@ const G = new Function(glSrc +
   const { sandbox } = (() => { const s = runStub(true); return s; })();
   const T = sandbox.window.__bgTest;
   ok("stub-reduce: static hook set, paletteXmbAt exposed", !!T && T.static === true && typeof T.paletteXmbAt === "function");
+  ok("stub-reduce: static frame rendered by the default V2 path", !!T && T.renderer === "wave-v2" && T.bgWebGL === false);
 }
 
 console.log("\n" + pass + " passed, " + fail + " failed");
