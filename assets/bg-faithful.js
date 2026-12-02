@@ -992,8 +992,12 @@ function drawParticles(w,h,preset,tint){
 var lastT=null, acc=0, warmed=false;
 var sPrev=new Float32Array(NP*3), sOut=new Float32Array(NP*3);
 function warmup(preset){
+  /* 600 steps = 10 sim-seconds: the cold-start initial condition
+     needs ~5-9 s of sim time to reach full travelling-wave
+     amplitude; the firmware boots from a settled state, so we
+     pre-roll to the equivalent before the first presented frame. */
   var i;
-  for(i=0;i<240;i++){
+  for(i=0;i<600;i++){
     simStep();
     buildControlPoints(sPos,preset);
     buildMirror();
