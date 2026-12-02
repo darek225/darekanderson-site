@@ -28,6 +28,54 @@ function spawn(any){
   if(mode==="teletext"){p.r=18;p.v=0;p.a=R(.05,.22);p.c=["#00f","#f0f","#0ff","#ff0"][Math.floor(R(0,4))];p.x=Math.floor(p.x/18)*18;p.y=Math.floor((any?R(0,H):p.y)/18)*18;}
   return p;
 }
+/* Realistic Windows Vista / Frutiger Aero glass sphere (Pass 3, criterion B3):
+   layered rendering — body gradient lit from top-left, refraction crescent at
+   the bottom (darker, saturated), rim light arc, a soft specular ellipse plus
+   a hard specular dot, and a faint rainbow sheen arc. Not a flat circle. */
+function drawVistaBubble(p){
+  var x=p.x,y=p.y,r=p.r,h=p.hue;
+  ctx.save();
+  /* body: light gathers top-left, depth at the rim */
+  var g=ctx.createRadialGradient(x-r*.38,y-r*.42,r*.08,x,y,r);
+  g.addColorStop(0,"hsla("+h+",95%,97%,.62)");
+  g.addColorStop(.28,"hsla("+h+",92%,84%,.30)");
+  g.addColorStop(.62,"hsla("+h+",88%,66%,.20)");
+  g.addColorStop(.88,"hsla("+h+",90%,52%,.34)");
+  g.addColorStop(1,"hsla("+h+",92%,44%,.52)");
+  ctx.beginPath();ctx.arc(x,y,r,0,6.29);ctx.fillStyle=g;ctx.fill();
+  ctx.clip();
+  /* refraction: bright caustic crescent low in the sphere */
+  var rg=ctx.createRadialGradient(x,y+r*.95,r*.1,x,y+r*.55,r*1.05);
+  rg.addColorStop(0,"hsla("+((h+40)%360)+",95%,72%,.38)");
+  rg.addColorStop(.55,"hsla("+h+",90%,58%,.16)");
+  rg.addColorStop(1,"hsla("+h+",90%,50%,0)");
+  ctx.fillStyle=rg;ctx.fillRect(x-r,y-r,r*2,r*2);
+  /* inner shadow: top edge falls off (sphere curvature) */
+  var sg=ctx.createRadialGradient(x,y-r*1.25,r*.4,x,y,r*1.45);
+  sg.addColorStop(0,"hsla("+h+",80%,38%,.30)");sg.addColorStop(.5,"hsla("+h+",80%,40%,0)");
+  ctx.fillStyle=sg;ctx.fillRect(x-r,y-r,r*2,r*2);
+  /* rainbow sheen: two thin arcs */
+  ctx.lineWidth=Math.max(1,r*.045);
+  ctx.strokeStyle="hsla(320,90%,78%,.28)";
+  ctx.beginPath();ctx.arc(x,y,r*.86,Math.PI*1.05,Math.PI*1.45);ctx.stroke();
+  ctx.strokeStyle="hsla(160,90%,70%,.25)";
+  ctx.beginPath();ctx.arc(x,y,r*.86,Math.PI*.15,Math.PI*.45);ctx.stroke();
+  ctx.restore();
+  /* rim light: crisp bright lower-right, softer upper-left */
+  ctx.lineWidth=Math.max(1,r*.05);
+  ctx.strokeStyle="hsla("+h+",95%,96%,.75)";
+  ctx.beginPath();ctx.arc(x,y,r-.8,Math.PI*.95,Math.PI*1.6);ctx.stroke();
+  ctx.strokeStyle="hsla("+h+",95%,88%,.5)";
+  ctx.beginPath();ctx.arc(x,y,r-.8,Math.PI*.05,Math.PI*.6);ctx.stroke();
+  /* specular: soft ellipse + hard dot, upper-left */
+  ctx.save();ctx.translate(x-r*.36,y-r*.42);ctx.rotate(-.5);
+  var hg=ctx.createRadialGradient(0,0,0,0,0,r*.34);
+  hg.addColorStop(0,"rgba(255,255,255,.95)");hg.addColorStop(.4,"rgba(255,255,255,.45)");hg.addColorStop(1,"rgba(255,255,255,0)");
+  ctx.fillStyle=hg;ctx.beginPath();ctx.ellipse(0,0,r*.34,r*.19,0,0,6.29);ctx.fill();ctx.restore();
+  ctx.beginPath();ctx.arc(x-r*.44,y-r*.5,Math.max(1.2,r*.06),0,6.29);ctx.fillStyle="rgba(255,255,255,.95)";ctx.fill();
+  /* secondary bounce highlight, lower-right */
+  ctx.beginPath();ctx.arc(x+r*.42,y+r*.4,Math.max(1,r*.09),0,6.29);ctx.fillStyle="rgba(255,255,255,.28)";ctx.fill();
+}
 for(var i=0;i<CAP;i++) ps.push(spawn(true));
 window.addEventListener("pointermove",function(e){mouse.x=e.clientX;mouse.y=e.clientY;});
 window.addEventListener("pointerdown",function(e){
@@ -53,11 +101,7 @@ function tick(){
       if(mouse.down && d<90){ p.x+= (mouse.x-p.x)*.18; p.y+=(mouse.y-p.y)*.18; }
       else { if(d<110){p.x+=dx/d*1.6; p.y+=dy/d*.6;} p.y-=p.v; p.x+=Math.sin(p.w+=.02)*.4; }
       if(p.y<-60){ps[i]=spawn(false);}
-      var g=ctx.createRadialGradient(p.x-p.r*.35,p.y-p.r*.35,2,p.x,p.y,p.r);
-      g.addColorStop(0,"hsla("+p.hue+",90%,88%,.05)"); g.addColorStop(.7,"hsla("+p.hue+",85%,65%,.16)"); g.addColorStop(1,"hsla("+p.hue+",90%,55%,.35)");
-      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.29);ctx.fillStyle=g;ctx.fill();
-      ctx.strokeStyle="hsla("+p.hue+",90%,95%,.55)";ctx.stroke();
-      ctx.beginPath();ctx.arc(p.x-p.r*.35,p.y-p.r*.4,p.r*.22,0,6.29);ctx.fillStyle="rgba(255,255,255,.5)";ctx.fill();
+      drawVistaBubble(p);
     } else if(mode==="teletext"){
       if(d<70) p.a=Math.min(.6,p.a+.05); else if(p.a>.22) p.a-=.002;
       ctx.fillStyle=p.c; ctx.globalAlpha=p.a; ctx.fillRect(p.x,p.y,16,16); ctx.globalAlpha=1;

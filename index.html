@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/web2.css"><link rel="stylesheet" href="assets/pass2.css">
+<link rel="stylesheet" href="assets/web2.css"><link rel="stylesheet" href="assets/pass2.css"><link rel="stylesheet" href="assets/pass3.css">
 <link rel="alternate" type="application/rss+xml" title="Darek Anderson: Field Notes" href="notes.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Darek Anderson">
@@ -23,19 +23,28 @@
 
 <!-- HERO: headline re-rolls on every load, like the source. Numbers never change. -->
 <section id="android-hero" aria-label="Android portrait">
- <div id="ah-bg"></div>
- <div class="ah-hud ah-hud-tl">DAREK ANDERSON // EST. 2026</div>
- <div class="ah-hud ah-hud-tr" id="ah-status">STATUS: IDLE // AWAITING INPUT</div>
- <div id="ah-stage">
-   <div id="ah-face"><img src="assets/photos/android-darek.jpg" alt="Darek Anderson portrait" width="760" height="640">
-     
-     <span class="ah-lid" id="ah-lid-l" aria-hidden="true"></span><span class="ah-lid" id="ah-lid-r" aria-hidden="true"></span>
-     
-     <span class="ah-ring" aria-hidden="true"></span>
-   </div>
+ <div id="ah-window">
+  <div id="ah-screen">
+   <video id="ah-video" autoplay muted loop playsinline preload="auto" poster="assets/photos/android-darek-straight.jpg" src="assets/video/android-loop.mp4" aria-label="Animated portrait of Darek Anderson looking around"></video>
+   <div class="ah-vig" aria-hidden="true"></div>
+  </div>
+  <div class="ah-hud ah-hud-tl">DAREK ANDERSON // EST. 2026</div>
+  <div class="ah-hud ah-hud-tr" id="ah-status">STATUS: IDLE // AWAITING INPUT</div>
+  <div class="ah-hud ah-hud-br" id="ah-mode">MODE: OBSERVE</div>
+  <nav class="ah-menu" aria-label="Main menu">
+   <p class="ah-menu-head">MAIN MENU</p>
+   <a href="#work"><span class="ah-mi">01</span>WORK</a>
+   <a href="news.html"><span class="ah-mi">02</span>NEWS</a>
+   <a href="updates.html"><span class="ah-mi">03</span>PROJECT UPDATES</a>
+   <a href="businesses.html"><span class="ah-mi">04</span>BUSINESSES</a>
+   <a href="notes.html"><span class="ah-mi">05</span>NOTES</a>
+   <a href="story.html"><span class="ah-mi">06</span>STORY</a>
+   <a href="resume.html"><span class="ah-mi">07</span>RESUME</a>
+   <a href="#" data-contact><span class="ah-mi">08</span>CONTACT</a>
+  </nav>
+  <div class="ah-dialog"><p id="ah-line">I turn ideas into things that exist.</p></div>
+  <a class="ah-scroll" href="#machines">SCROLL &#9660;</a>
  </div>
- <div class="ah-dialog"><p id="ah-line" data-line="I turn ideas into things that exist.">I turn ideas into things that exist.</p>
- <p class="ah-choices"><a href="#work">▸ WORK</a> <a href="news.html">▸ NEWS</a> <a href="businesses.html">▸ BUSINESSES</a> <a href="#machines">▸ SCROLL</a></p></div>
 </section><div class="hero">
   <div class="burst" aria-hidden="true"><span>EST. 2026 ★ MATTHEWS, NC ★</span></div>
   <p class="kicker">// EST. 2026</p>
@@ -346,7 +355,7 @@
   });
 })();
 </script>
-<script src="assets/kit.js" defer=""></script>
+<script src="assets/kit.js" defer=""></script><script src="assets/pass3.js" defer></script>
 
 
 <script src="assets/interactive-bg.js"></script><script src="assets/toys.js"></script><script src="assets/android-hero.js"></script></body></html>
