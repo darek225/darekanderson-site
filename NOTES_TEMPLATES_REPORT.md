@@ -101,4 +101,18 @@ the request.
 
 ## Live verification
 
-(appended at merge time below)
+Merged to main as b877d65 (feature commit b401bd4, darek225 identity;
+origin/main merged in twice en route — BG XMB and NeverReteach lanes
+landed concurrently, no conflicts in this lane's files; both
+harnesses re-run ALL PASS on the merged tree before the push).
+
+Verified Dec 2, 2026, 13:58 ET (18:58 UTC) against production:
+
+- `https://www.darekanderson.me/assets/post-templates.js` sha256
+  `433859507a5144ec7ce27c7e9f898f17a43f29eaca18b1e721fad61216716728`
+  — byte-identical to the shipped file; all five new ids present in
+  the served bytes.
+- Production notes.html serves the extended Google Fonts link
+  (`family=Rubik+Burned` et al. present).
+- All four new textures serve 200: swirl.svg, memphis.svg,
+  metro-swoosh.svg, haze.svg.
