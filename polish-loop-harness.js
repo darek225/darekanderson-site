@@ -1,12 +1,14 @@
-/* POLISH LOOP harness — verifies batches 1-2 (passes 1-40):
+/* POLISH LOOP harness — verifies batches 1-3 (passes 1-60):
    - index.html loads polish-loop.css (after alive.css) + polish-loop.js
-   - CSS is well-formed (balanced braces) and carries all 40 pass blocks
+   - CSS is well-formed (balanced braces) and carries all 60 pass blocks
    - the reduced-motion block kills every polish-loop animation
    - polish-loop.js runs clean in a stub DOM: taskbar clock appears in
      XP format, reroll click wires the feedback classes, shadow vars
      are set/cleared by pointer events on a work card, the palette
      feed publishes --plx-* vars from the bg hook, the filter-tab
-     hook pulses the grid, the count-up helper preserves suffixes
+     hook pulses the grid, the count-up helper preserves suffixes,
+     the skip link is built as the body's first child, the scroll-
+     depth helper clamps its fractions
    - guard rails: polish-loop.js never references the hero player or
      the fishtank (other lanes own those), writes no innerHTML, and
      hardcodes no page copy (reveals transform existing text only)
@@ -36,13 +38,15 @@ ok("index.html loads polish-loop.js", html.includes('src="assets/polish-loop.js"
 let depth = 0, minDepth = 0;
 for (const ch of css) { if (ch === "{") depth++; if (ch === "}") depth--; if (depth < minDepth) minDepth = depth; }
 ok("CSS braces balanced", depth === 0 && minDepth === 0, "depth=" + depth);
-for (let n = 1; n <= 40; n++) {
+for (let n = 1; n <= 60; n++) {
   ok("CSS carries PASS " + n + " block", new RegExp("PASS " + n + " \\u2014").test(css));
 }
 const rm = css.slice(css.lastIndexOf("prefers-reduced-motion:reduce"));
 ok("reduced-motion block present", rm.length > 100);
 for (const sel of ["pl-sheen", "pl-spin", "pl-crt", "pl-blink", "pl-rise", "pl-glow", "pl-diamond", "pl-cardpulse",
-                   "pl-open", "pl-rivet", "pl-marquee", "pl-ripple", "pl-sweep", "pl-tick", "pl-vig"]) {
+                   "pl-open", "pl-rivet", "pl-marquee", "pl-ripple", "pl-sweep", "pl-tick", "pl-vig",
+                   "pl-burstpool", "pl-tagpulse", "pl-doorbar", "pl-typeon", "pl-caustic-a", "pl-caustic-b",
+                   "pl-settle", "pl-neon", "pl-hdd"]) {
   ok("keyframe " + sel + " defined", css.includes("@keyframes " + sel));
 }
 ok("reduced-motion block disables animations", rm.includes("animation:none!important"));
@@ -50,6 +54,14 @@ ok("cardpulse disabled under reduced motion", rm.includes("#grid.pl-shuffle .car
 ok("refilter open disabled under reduced motion", rm.includes("#grid.pl-refilter .card"));
 ok("marquee disabled under reduced motion", rm.includes(".pl-mtrack"));
 ok("smooth scroll reverts under reduced motion", rm.includes("scroll-behavior:auto"));
+ok("burst pool disabled under reduced motion", rm.includes("body.t-gloss .burst"));
+ok("tagline pulse disabled under reduced motion", rm.includes(".ah-dialog::after"));
+ok("door glint disabled under reduced motion", rm.includes(".era-doors .door .no::before"));
+ok("caustic drift disabled under reduced motion", rm.includes(".era-aero::before"));
+ok("entry settle disabled under reduced motion", rm.includes(".scrap.pl-settle .entry-no"));
+ok("report type-on disabled under reduced motion", rm.includes(".readout.pl-typed::after"));
+ok("neon nav disabled under reduced motion", rm.includes('a[href$="arcade.html"]'));
+ok("tray light disabled under reduced motion", rm.includes(".xp-tdot:first-child"));
 
 /* ---------- guard rails ---------- */
 ok("polish-loop.js never touches the hero player", !/ah-vid|ah-window|android-hero/.test(js));
@@ -80,10 +92,14 @@ function makeEl(tag) {
 }
 const tray = makeEl("span"), reroll = makeEl("button"), grid = makeEl("div"), card = makeEl("article");
 const tab = makeEl("button"), rootEl = makeEl("html");
+const bodyEl = makeEl("body");
+bodyEl.firstChild = null;
+bodyEl.insertBefore = function(c) { this.children.unshift(c); return c; };
 const intervals = [];
 const sandbox = {
   window: null, document: {
     documentElement: rootEl,
+    body: bodyEl,
     getElementById: id => id === "reroll" ? reroll : id === "grid" ? grid : null,
     querySelector: sel => sel.includes("xp-tray") ? tray : null,
     querySelectorAll: sel => sel.includes(".era-xp .card") ? [card]
@@ -107,7 +123,7 @@ vm.runInContext(js, sandbox);
 const T = sandbox.window.__plTest;
 
 ok("polish-loop.js executes in stub DOM", !!T);
-ok("test hook reports 40 passes", T && T.passes === 40);
+ok("test hook reports 60 passes", T && T.passes === 60);
 ok("clock element appended to tray", tray.children.length === 1 && tray.children[0].className === "pl-clock");
 ok("clock text is XP format", /^\d{1,2}:\d{2} [AP]M$/.test(T.clockText()), T.clockText());
 ok("clock formatter: midnight", T.clockFormat(new Date(2026, 0, 1, 0, 5)) === "12:05 AM");
@@ -145,6 +161,20 @@ ok("countText: full frame is the shipped string", T.countText("11", 1) === "11")
 ok("countText: suffix rides the count", T.countText("2 / DAY", 0.5) === "1 / DAY");
 ok("countText: suffix exact at rest", T.countText("2 / DAY", 1) === "2 / DAY");
 ok("countText: non-numeric untouched", T.countText("N/A", 0.5) === "N/A");
+
+/* ---------- batch 3: dip, settle, scroll-depth, skip link ---------- */
+ok("start-pill dip unwired without the pill (graceful)", T.dipWired === false);
+ok("entry settle unwired without IntersectionObserver (graceful)", T.settleWired === false);
+ok("scroll-depth unwired without bands (graceful)", T.progWired === false);
+ok("skip link built", T.skipBuilt === true);
+ok("skip link is the body's first child",
+  bodyEl.children.length === 1 && bodyEl.children[0].className === "pl-skip");
+ok("skip link targets the work", bodyEl.children[0] && bodyEl.children[0].href === "#work");
+ok("bandProgress: band below viewport is 0", T.bandProgress(1000, 500, 800) === 0);
+ok("bandProgress: band fully traversed is 1", T.bandProgress(-500, 500, 800) === 1);
+ok("bandProgress: mid-traversal fraction",
+  Math.abs(T.bandProgress(0, 500, 800) - 800 / 1300) < 0.001,
+  String(T.bandProgress(0, 500, 800)));
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
