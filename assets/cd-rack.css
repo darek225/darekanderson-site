@@ -429,3 +429,16 @@ body.cdr3d-full .foot { display: none; }
   .cdr3d-veil { transition: none; }
   .cdr3d-grain { animation: none; }
 }
+
+/* MOBILE PASS (2026-12-02): genre chips measured ~27px tall, the sort
+   button 32px, disc titles 9.5px and the featured badge 9px at phone
+   widths. Targets to the 44px floor, labels up a step. Rim text on the
+   discs is artwork and stays. */
+@media (max-width:700px){
+  .cdr-chip{min-height:44px;padding:10px 14px;font-size:12px}
+  .cdr-sort-btn{min-height:44px !important}
+  .cdr-disc-title{font-size:11px}
+  .cdr-badge{font-size:10.5px}
+  .cdr3d-bar-label{font-size:11px}
+  .cdr3d-album-btn .cdr3d-album-btn-artist{font-size:11px}
+}
