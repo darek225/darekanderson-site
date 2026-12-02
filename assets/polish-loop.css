@@ -524,6 +524,175 @@ body.t-gloss .era-teletext .term li:nth-child(3) b{color:#f0f}
 body.t-gloss .era-teletext .term li:nth-child(4) b{color:#0f0}
 body.t-gloss .era-teletext .term li:nth-child(5) b{color:#fff}
 
+/* ===== PASS 61 — RE-ROLL's shadow deepens while the cascade runs =====
+   .pl-casting is added by polish-loop.js alongside pass 4's
+   .pl-shuffle and removed with it; pass 5's box-shadow transition
+   smooths the deepen and the release. */
+.reroll.pl-casting{box-shadow:0 16px 30px rgba(10,50,90,.5),
+  inset 0 1px 0 rgba(255,255,255,.55)}
+
+/* ===== PASS 62 — the tank hint grows a sonar ring on wrap hover =====
+   Pass 27's ::after, re-read as a sonar emitter: while the wrap
+   itself is hovered the ring repeats, expanding and fading.
+   fishtank.js untouched; the hint's text never moves. */
+.tank-wrap:hover .tank-hint::after{animation:pl-sonar 2.6s ease-out infinite}
+@keyframes pl-sonar{0%{opacity:.7;transform:scale(1)}
+  70%{opacity:0;transform:scale(1.35,1.9)}
+  100%{opacity:0;transform:scale(1.35,1.9)}}
+
+/* ===== PASS 63 — the taskbar's task button types on (JS hook) ===== */
+body.t-gloss .era-xp .xp-task.pl-typing::after{content:"\258C";
+  margin-left:2px;color:#fff;animation:pl-blink .8s steps(2,start) infinite}
+
+/* ===== PASS 64 — the news headline settles (JS adds .pl-hsettle) ===== */
+body.t-gloss .era-news .screed .big.pl-hsettle{animation:pl-hsettle .8s ease both}
+@keyframes pl-hsettle{from{opacity:0;transform:translateY(4px);letter-spacing:.14em}
+  to{opacity:1;transform:none}}
+
+/* ===== PASS 65 — Fallout door numbers take an amber tick pulse =====
+   Pass 28's tick, translated to the door chips: one soft amber
+   bloom per 9.6s cycle, staggered so one door ticks at a time.
+   Box-shadow only — the chip's amber face never changes. */
+body.t-gloss .era-fallout .door .no{animation:pl-nopulse 9.6s ease-in-out infinite}
+body.t-gloss .era-fallout .doors .door:nth-child(2) .no{animation-delay:3.2s}
+body.t-gloss .era-fallout .doors .door:nth-child(3) .no{animation-delay:6.4s}
+@keyframes pl-nopulse{0%,100%{box-shadow:0 0 0 rgba(255,176,0,0)}
+  4%{box-shadow:0 0 14px rgba(255,176,0,.6)}
+  9%{box-shadow:0 0 0 rgba(255,176,0,0)}}
+
+/* ===== PASS 66 — the marquee's edge fades tint toward the palette =====
+   Pass 25's mask fades the badges out; these washes (inside the
+   same 1600px gate) lay the live --plx-* hue over the fade, so
+   the track dissolves into the room's current color. */
+@media(min-width:1600px){
+  .foot-badges.pl-marquee-on{position:relative}
+  .foot-badges.pl-marquee-on::before,
+  .foot-badges.pl-marquee-on::after{content:"";position:absolute;top:0;bottom:0;
+    width:7%;z-index:2;pointer-events:none}
+  .foot-badges.pl-marquee-on::before{left:0;
+    background:linear-gradient(90deg,hsl(var(--plx-hW) var(--plx-s) var(--plx-l) / .30),transparent)}
+  .foot-badges.pl-marquee-on::after{right:0;
+    background:linear-gradient(270deg,hsl(var(--plx-hW) var(--plx-s) var(--plx-l) / .30),transparent)}
+}
+
+/* ===== PASS 67 — study scrap titles draw their underline =====
+   Pass 11's draw, in the catalog's brick: the rule under each
+   scrap's title grows on hover and keyboard focus alike. */
+body.t-gloss .era-medieval .scrap h3{
+  background:linear-gradient(currentColor,currentColor) left bottom/0% 2px no-repeat;
+  transition:background-size .3s ease}
+body.t-gloss .era-medieval .scrap:hover h3,
+body.t-gloss .era-medieval .scrap:focus-within h3{background-size:100% 2px}
+
+/* ===== PASS 68 — machines rows trail a left-edge afterglow =====
+   The row's left edge lights fast on hover (.12s in) and lets
+   go slow on leave (the base 1.1s), so the orange lingers
+   behind the reading eye like a phosphor trail. */
+body.t-gloss .era-source .readout .row{transition:box-shadow 1.1s ease}
+body.t-gloss .era-source .readout .row:hover{
+  box-shadow:inset 3px 0 0 rgba(255,102,0,.9);transition:box-shadow .12s ease}
+
+/* ===== PASS 69 — the menu plate's bottom edge takes the tick pulse =====
+   A ::before twin of the plate's top tick strip (pass3), laid
+   along the bottom edge, breathing on pass 42's 12s cycle but
+   half a cycle out of phase — the two plates alternate.
+   Plates only; the player is untouched. */
+.ah-menu::before{content:"";position:absolute;bottom:0;left:22px;right:10px;
+  height:6px;pointer-events:none;opacity:.55;
+  background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ah-edge) 55%,transparent) 0 1px,transparent 1px 9px);
+  animation:pl-menupulse 12s ease-in-out -6s infinite}
+@keyframes pl-menupulse{0%,100%{opacity:.55}4%{opacity:1}10%{opacity:.55}}
+
+/* ===== PASS 70 — brutal labels tick-flash as their count lands =====
+   JS adds .pl-ticked to a cell the frame its count-up completes
+   (pass 36); the label flashes the band's signal red once. */
+body.t-gloss .era-brutal .cell.pl-ticked span{animation:pl-tickflash .55s ease 1}
+@keyframes pl-tickflash{35%{color:#ff3b30}}
+
+/* ===== PASS 71 — nav links draw an underline =====
+   The shared chrome's links lifted (pass3) but never marked
+   themselves; a currentColor rule now draws under the hovered
+   or focused link. Home-scoped: polish CSS loads only here.
+   The transition list re-states pass3's so the lift survives. */
+.kit-top nav a{background-image:linear-gradient(currentColor,currentColor);
+  background-repeat:no-repeat;background-position:0 100%;background-size:0% 2px;
+  transition:transform .16s ease,background-size .25s ease,color .16s ease}
+.kit-top nav a:hover,.kit-top nav a:focus-visible{background-size:100% 2px}
+
+/* ===== PASS 72 — the Start pill answers the pointer =====
+   Pass 43 made it answer the ALL filter; it now also lights
+   under the pointer, on pass 43's own filter transition. */
+body.t-gloss .era-xp .xp-start:hover{filter:brightness(1.15)}
+
+/* ===== PASS 73 — Fallout door buttons press in amber =====
+   Pass 15 lit the hover; the press now sinks the button into
+   an amber-lit inset, Pip-Boy switchgear rather than glass. */
+body.t-gloss .era-fallout .door .btn{
+  transition:box-shadow .2s ease,transform .16s ease}
+body.t-gloss .era-fallout .door .btn:active{transform:translateY(2px);
+  box-shadow:inset 0 3px 9px rgba(0,0,0,.65),0 0 6px rgba(255,176,0,.35)!important}
+
+/* ===== PASS 74 — footer badges take Ceefax blocks on hover =====
+   Pass 60 colored the term's labels; the badges below join in:
+   each badge flips to a teletext block on hover, cycling
+   blue/magenta/green/yellow (4n patterns cover the marquee's
+   clones too). */
+body.t-gloss .era-teletext .fbadge{
+  transition:transform .16s ease,border-color .16s ease,background .16s ease,color .16s ease}
+body.t-gloss .era-teletext .fbadge:nth-child(4n+1):hover{background:#00f;color:#ff0;border-color:#ff0}
+body.t-gloss .era-teletext .fbadge:nth-child(4n+2):hover{background:#f0f;color:#000;border-color:#000}
+body.t-gloss .era-teletext .fbadge:nth-child(4n+3):hover{background:#0f0;color:#000;border-color:#000}
+body.t-gloss .era-teletext .fbadge:nth-child(4n):hover{background:#ff0;color:#000;border-color:#000}
+
+/* ===== PASS 75 — the tank's glass edge lights on hover =====
+   A top glass highlight and a shallow inner glow, so leaning
+   over the tank feels like leaning over glass. Wrap chrome
+   only; fishtank.js untouched. */
+.tank-wrap{transition:box-shadow .45s ease}
+.tank-wrap:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.30),
+  inset 0 24px 44px -30px rgba(200,235,255,.35)}
+
+/* ===== PASS 76 — the study's button presses like wax on paper =====
+   Pass 5's glass press, translated to the study band: the
+   button sinks into a warm brown inset with a sepia step. */
+body.t-gloss .era-medieval .btn{
+  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+body.t-gloss .era-medieval .btn:active{transform:translateY(2px);
+  filter:sepia(.25) brightness(.96);
+  box-shadow:inset 0 3px 8px rgba(74,47,22,.5)}
+
+/* ===== PASS 77 — the news ghost button inks in on hover =====
+   READ THE NOTES is solid; FOLLOW ON X is a ghost. On hover
+   the ghost takes the screed's brick ink — outline, ground
+   wash and type — like a stamp being inked. */
+body.t-gloss .era-news .screed .btn-ghost{
+  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease,
+  background .18s ease,border-color .18s ease,color .18s ease}
+body.t-gloss .era-news .screed .btn-ghost:hover{
+  background:rgba(122,31,31,.08);border-color:#7a1f1f;color:#7a1f1f}
+
+/* ===== PASS 78 — the XP tray's second light breathes =====
+   Pass 56 gave the first tray dot a hard-drive flicker; the
+   last dot now breathes slow and even beside it — activity
+   and standby, side by side. */
+body.t-gloss .era-xp .xp-tray .xp-tdot:last-child{animation:pl-traybreathe 2.8s ease-in-out infinite}
+@keyframes pl-traybreathe{0%,100%{opacity:.45}50%{opacity:1}}
+
+/* ===== PASS 79 — teletext rows wash blue under the pointer =====
+   Pass 17 blocked the links; the whole row now takes a
+   Ceefax-blue wash on hover, so the line you're reading
+   is the line that's lit. */
+body.t-gloss .era-teletext .term li{transition:background .15s ease}
+body.t-gloss .era-teletext .term li:hover{background:rgba(0,0,255,.28)}
+
+/* ===== PASS 80 — the machines console glows at its edges on hover =====
+   Pass 12's inset console light, extended outward: hovering
+   the readout warms its rim with the band's orange. */
+body.t-gloss .era-source .readout{transition:box-shadow .3s ease}
+body.t-gloss .era-source .readout:hover{
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 0 42px rgba(0,0,0,.5),
+  0 0 26px rgba(255,102,0,.18)}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss .hero h1 .alt,.reroll.pl-spin,#grid.pl-shuffle .card,
@@ -542,7 +711,14 @@ body.t-gloss .era-teletext .term li:nth-child(5) b{color:#fff}
   body.t-gloss .era-medieval .scrap.pl-settle .entry-no,
   body.t-gloss .era-source .readout.pl-typed::after,
   .kit-top a[href$="arcade.html"],
-  body.t-gloss .era-xp .xp-tray .xp-tdot:first-child{animation:none!important}
+  body.t-gloss .era-xp .xp-tray .xp-tdot:first-child,
+  .tank-wrap:hover .tank-hint::after,
+  body.t-gloss .era-xp .xp-task.pl-typing::after,
+  body.t-gloss .era-news .screed .big.pl-hsettle,
+  body.t-gloss .era-fallout .door .no,
+  .ah-menu::before,
+  body.t-gloss .era-brutal .cell.pl-ticked span,
+  body.t-gloss .era-xp .xp-tray .xp-tdot:last-child{animation:none!important}
   html{scroll-behavior:auto}
   body.t-gloss .btn,body.t-gloss .reroll,
   body.t-gloss .era-gloss .stat::after,
@@ -560,5 +736,14 @@ body.t-gloss .era-teletext .term li:nth-child(5) b{color:#fff}
   body.t-gloss .era-fallout .door .no::after,
   body.t-gloss .era-fallout .door .btn::before,
   body.t-gloss .era-fallout .door .btn::after,
-  body.t-gloss .hero{transition:none!important}
+  body.t-gloss .hero,
+  .tank-wrap,.kit-top nav a,
+  body.t-gloss .era-medieval .scrap h3,
+  body.t-gloss .era-medieval .btn,
+  body.t-gloss .era-source .readout,
+  body.t-gloss .era-source .readout .row,
+  body.t-gloss .era-fallout .door .btn,
+  body.t-gloss .era-news .screed .btn-ghost,
+  body.t-gloss .era-teletext .fbadge,
+  body.t-gloss .era-teletext .term li{transition:none!important}
 }
