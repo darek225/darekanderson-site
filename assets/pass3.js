@@ -117,6 +117,12 @@ window.__p3Test={components:function(){return comps.slice();},log:function(){ret
 
 /* ---------- 6. SCROLL REVEAL for era bands (home era journey) ---------- */
 (function(){
+  /* FIX (2026-12-01): this IIFE previously read `reduce` from the first
+     IIFE's scope -> ReferenceError on the home page, so .p3-inview was
+     never added and every .era-band sat at the old CSS opacity:0 forever.
+     `reduce` is now defined locally. Bands are also visible by default in
+     CSS now; this observer only adds an entrance animation. */
+  var reduce=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var bands=document.querySelectorAll(".era-band");
   if(!bands.length) return;
   if(reduce || !("IntersectionObserver" in window)){ bands.forEach(function(b){b.classList.add("p3-inview");}); return; }
