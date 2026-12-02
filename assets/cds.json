@@ -1,1 +1,37 @@
-[]
+[
+  {
+    "artist": "Stone Temple Pilots",
+    "album": "Core",
+    "year": 1992,
+    "collectionId": 1285806791
+  },
+  {
+    "artist": "Metallica",
+    "album": "...And Justice for All",
+    "year": 1988,
+    "collectionId": 1434424163
+  },
+  {
+    "artist": "Pantera",
+    "album": "Far Beyond Driven",
+    "year": 1994,
+    "collectionId": 1163813169
+  },
+  {
+    "artist": "The Prodigy",
+    "album": "The Fat of the Land",
+    "year": 1997,
+    "collectionId": 500162127
+  },
+  {
+    "artist": "Savatage",
+    "album": "Hall of the Mountain King",
+    "year": 1987
+  },
+  {
+    "artist": "Stevie Ray Vaughan & Double Trouble",
+    "album": "Texas Flood",
+    "year": 1983,
+    "collectionId": 930561264
+  }
+]

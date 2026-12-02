@@ -53,9 +53,13 @@ function norm(s) {
 }
 
 async function resolveAlbum(seed) {
+  const wantA = norm(seed.artist), wantT = norm(seed.album);
+  if (seed.collectionId) {
+    const lookup = await getJSON(`${API}/lookup?id=${seed.collectionId}&entity=song&country=US`);
+    return finishAlbum(seed, lookup);
+  }
   const term = encodeURIComponent(seed.artist + " " + seed.album);
   const search = await getJSON(`${API}/search?term=${term}&entity=album&limit=10&country=US`);
-  const wantA = norm(seed.artist), wantT = norm(seed.album);
   let hit = (search.results || []).find(
     r => norm(r.artistName) === wantA && norm(r.collectionName) === wantT
   );
@@ -64,9 +68,33 @@ async function resolveAlbum(seed) {
       r => norm(r.collectionName) === wantT && norm(r.artistName).includes(wantA.split(" ")[0])
     );
   }
+  if (!hit) {
+    // Fallback: walk the artist's album catalog and match on a
+    // suffix-stripped title (catalog titles carry "(Remastered)" etc.,
+    // and plain album search misses whole records — AJFA, FBD, FotL).
+    const strip = s => norm(s).replace(/\b(remastered|remaster|deluxe|expanded|anniversary|edition|super|box set)\b/g, " ").replace(/\s+/g, " ").trim();
+    const aRes = await getJSON(`${API}/search?term=${encodeURIComponent(seed.artist)}&entity=musicArtist&limit=5&country=US`);
+    const cand = (aRes.results || []).find(r => norm(r.artistName) === wantA) || (aRes.results || [])[0];
+    if (cand) {
+      const cat = await getJSON(`${API}/lookup?id=${cand.artistId}&entity=album&limit=200&country=US`);
+      const albums = (cat.results || []).filter(r => r.wrapperType === "collection");
+      const scored = albums.map(r => {
+        let sc = 0;
+        if (strip(r.collectionName) === strip(seed.album)) sc += 4;
+        if (seed.year && String(r.releaseDate || "").startsWith(String(seed.year))) sc += 2;
+        if (/deluxe|expanded|anniversary|box set/i.test(r.collectionName)) sc -= 2;
+        return { r, sc };
+      }).filter(x => x.sc >= 4).sort((a, b) => b.sc - a.sc || a.r.trackCount - b.r.trackCount);
+      if (scored.length) hit = scored[0].r;
+    }
+  }
   if (!hit) throw new Error("no iTunes album match");
 
   const lookup = await getJSON(`${API}/lookup?id=${hit.collectionId}&entity=song&country=US`);
+  return finishAlbum(seed, lookup);
+}
+
+async function finishAlbum(seed, lookup) {
   const rows = lookup.results || [];
   const meta = rows.find(r => r.wrapperType === "collection");
   const songs = rows
