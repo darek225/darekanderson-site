@@ -191,3 +191,106 @@ pressed/ring/fade-in/parallax CSS present; no ah-duck remnants.
 ## 9. Live verification
 
 (appended after deploy)
+
+## 10. v3.1 addendum (22:10-22:17 ET feedback) — supersedes where it differs
+
+### 10a. "I still see my character reset" — poster bridge + color match + idle ping-pong
+- **Poster bridge.** New element `#ah-still` (in #ah-screen, z-index 2) whose
+  src is `assets/photos/android-neutral.jpg` — a still EXTRACTED FROM
+  idle.mp4's own first frame, so it is pixel-identical to the hub's frame 0
+  (measured poster-vs-idle-frame0 MAD 0.776 at 156x88 gray = JPEG encode
+  noise only). The same file is now the video poster. Player switching was
+  rewritten around `bridgeTo(name)`: fade the still IN over the playing
+  clip (250ms), swap clips underneath it, fade the still OUT over the new
+  clip's neutral first frames. No boundary is ever a visible cut.
+- **Color match.** Per-channel mean RGB of every clip's neutral frame was
+  measured against the poster. Raw deltas were small but real (worst:
+  poke-right blue -2.0/255; a constant lutrgb colorspace offset of about
+  (-1.8,-2.5,-0.9) also appeared). Two measured lutrgb gain passes
+  (gains 0.994-1.013 per channel, per clip) brought every first frame to
+  within +/-0.68 of the poster per channel (most within +/-0.35).
+- **Idle ping-pong.** idle.mp4 is now forward+reverse (480 frames, 20.0s):
+  its last frame IS its first frame, so the loop point cannot cut.
+  Measured wrap MAD (last vs first frame) = 1.444 (x264 re-encode noise;
+  zero pose change).
+- **Boundary diffs (156x88 gray MAD vs the poster still), final:**
+
+  | clip | first frame | last frame |
+  |---|---|---|
+  | look-left-pp | 1.92 | 1.85 |
+  | look-right-pp | 4.06 | 3.94 |
+  | poke-left | 4.46 | 12.71 |
+  | poke-right | 5.24 | 8.17 |
+  | poke-nose | 4.10 | 9.53 |
+  | poke-top | 5.05 | 14.02 |
+  | look-down | 1.85 | 12.84 |
+  | look-up | 1.94 | 9.39 |
+  | smirk | 4.78 | 13.82 |
+  | reach-poke | 1.73 | 6.33 |
+
+  First frames: color is matched (above); the residual 1.7-5.2 MAD is
+  per-generation pose micro-difference (each clip's frame 0 is a separate
+  model render of the same still, not a pixel copy) — the bridge turns it
+  into a 250ms cross-blend. Last frames are higher BY DESIGN: the ~3s
+  duration caps cut the slow settle tail, so a spoke ends mid-return; the
+  bridge fades that frame into the poster over 250ms (a settle, not a
+  reset). A hard cut at these diffs was the old visible pop; a fade at
+  these diffs is the fix.
+
+### 10b. Hero presentation fails (cloud-browser verification, 22:09 ET)
+Diagnosed from the CSS cascade, not guessed:
+- **Not full-bleed:** web2.css line 170 caps EVERY `section` at
+  `max-width:var(--pagew)` (1180px) centered — #android-hero included.
+  The "cyan gutters" were the body gloss gradient beside the capped
+  section. Fix: `#android-hero{max-width:none;width:100%;margin:0;
+  padding:0}`, `#ah-window{width:100vw;height:100vh/100svh}` — the video
+  (object-fit cover) now fills the viewport edge to edge.
+- **Overlays invisible:** HUD/menu text was bare steel-blue (#0d5a94 /
+  #0a2f47) at 11-14px over the pale studio backdrop — it washed out at
+  screenshot scale, and the menu sits low so top crops missed it. Fix:
+  every overlay (HUD TL/TR/BR, menu head + links, dialog, SCROLL) now
+  sits on a dark plate `rgba(7,22,38,.78)` with #eaf4fc text at
+  z-index 5 (above video z1, still z2, blend z2). Plate composite over
+  the backdrop = rgb(55,68,83); measured contrast vs text = 8.88:1
+  (WCAG AA, needs 4.5:1).
+- **Bottom hard seam:** the window's framed bottom edge + box-shadow met
+  the next band directly. Fix: frame removed (full-bleed) plus a
+  `.ah-blend` strip (110px gradient from transparent to #8fd4ff, the
+  gloss band's top color) across the hero's bottom edge.
+- **Aim table updated for the full-bleed window** (1280x800, item
+  centers x=131): Z = 1.36, 1.46, 1.57, 1.67, 1.78, 1.88, 1.98, 2.09 for
+  items 01-08; translate up to (+662,+433); residual 0.00px every item
+  (harness asserts the same table). Aim remains computed live from
+  getBoundingClientRect, so other viewports solve at click time.
+- Harness layout assertions: overlay rects inside the hero rect, plate /
+  z-index / 100vw / blend markers in CSS, still + blend + poster in HTML.
+
+### 10c. Tagline rotator (killed line: "I turn ideas into things that exist")
+- Mechanism in android-hero.js, one clearly-marked list:
+  `TAGLINE_LINES` — entries `{ text, href? }`, one picked at random per
+  page load. With href: renders as a link (new tab, rel=noopener,
+  class .ah-tag-link: quiet blue, underline on hover/focus). Without:
+  plain text. Empty list: slot stays hidden (it also starts
+  display:none in HTML, so no empty plate ever flashes).
+- Seeded with Darek's first line (22:15 ET):
+  "They're deploying armed robot dogs in Haiti" ->
+  https://x.com/nayibbukele/status/2121033839468306541
+- The slot is the hero dialog (bottom-right, on a plate, max-width
+  min(480px,44vw), overflow-wrap) — fully inside the hero.
+- The killed line was also the H1 rotation's first variant and the
+  static H1: removed from the rotation; static H1 now shows another
+  EXISTING line ("Software that runs without me."). No copy invented.
+  NOTE: the line still appears in the <title>/og:title metadata —
+  left untouched as page-title scope; Darek's call if he wants it gone.
+
+### 10d. Harness v3.1
+Rebuilt for the bridge architecture (stub DOM from the real index.html,
+fake clock): **86/86 checks PASS** — tagline link rendering (exact text,
+href, target), bridge entry/exit/interrupt/queue, all zones at
+full-bleed geometry, ambient, aim Z table (8 items), page/anchor/contact
+menu flows through the bridge, clips-not-ready fallback, file/duration
+checks (idle = 20.0s ping-pong; spokes <= 3.05s), and the static
+CSS/HTML assertions of 10b/10c.
+
+### 10e. Live verification
+(appended after deploy)

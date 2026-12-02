@@ -1,13 +1,18 @@
 /* Detroit-screen android hero (Pass 3 + Clip v3): HUB-AND-SPOKE CLIP PLAYER.
    Every clip was generated from the same still and starts AND ends on the
-   identical neutral front frame. That shared frame is the seam-hider:
-   - idle.mp4 is the hub and loops.
-   - A spoke is only entered at idle's loop point (neutral frame) and only
-     left at the spoke's final frame (neutral again), with a ~250ms
-     crossfade between two stacked <video> elements (ping-pong). Never a
-     mid-motion cut. (Clip v3: every spoke was also frame-difference
-     trimmed so its first/last frames are the closest-to-neutral frames
-     in the raw footage.)
+   identical neutral front frame. Clip v3.1 seam strategy (the reset was
+   still visible with plain crossfades, so the boundary is now bridged):
+   - POSTER BRIDGE: #ah-still is a still image extracted from idle.mp4's
+     own first frame (pixel-identical source). Every transition fades
+     the still IN over whatever is playing (~250ms), swaps the clip
+     underneath it, then fades the still OUT over the new clip's neutral
+     first frames. No cut is ever visible; the eye only ever sees the
+     poster cross-blend with near-identical frames.
+   - COLOR MATCH: every spoke was re-encoded with a per-channel gain
+     (lutrgb) measured so its neutral frame's mean RGB matches the
+     poster's numerically (worst raw delta was 2.0/255; now ~0).
+   - idle.mp4 is the hub and is itself PING-PONG (forward + reverse),
+     so even its loop point has no cut at all.
    - Exception: a poke interrupts a look immediately (250ms blend) —
      pokes outrank looks. Queue depth is 1; further pokes replace the
      queued one.
@@ -19,7 +24,7 @@
      the forehead zone, replacing the old poke-nose + CSS-duck hack).
    - Idle variety: every ~20-40s (randomized, never back-to-back, never
      the same clip twice in a row) the hub plays look-down, look-up or
-     smirk as an ambient event, entering at the loop point like a look.
+     smirk as an ambient event, entering via the poster bridge.
    - Menu clicks: any Detroit menu item plays reach-poke as a
      top-priority spoke (interrupts anything, never queued, extra
      clicks ignored). The screen aim-shifts so his fingertip lands
@@ -50,15 +55,38 @@
 var win=document.getElementById("ah-window"); if(!win) return;
 var screen=document.getElementById("ah-screen"),
     vids=[document.getElementById("ah-vid-a"), document.getElementById("ah-vid-b")],
+    still=document.getElementById("ah-still"),
     status=document.getElementById("ah-status"), mode=document.getElementById("ah-mode");
 if(!vids[0]) return;
 var SRC={idle:"assets/video/hero-clips/idle.mp4","look-left":"assets/video/hero-clips/look-left-pp.mp4","look-right":"assets/video/hero-clips/look-right-pp.mp4","poke-left":"assets/video/hero-clips/poke-left.mp4","poke-right":"assets/video/hero-clips/poke-right.mp4","poke-nose":"assets/video/hero-clips/poke-nose.mp4","poke-top":"assets/video/hero-clips/poke-top.mp4","look-down":"assets/video/hero-clips/look-down.mp4","look-up":"assets/video/hero-clips/look-up.mp4",smirk:"assets/video/hero-clips/smirk.mp4","reach-poke":"assets/video/hero-clips/reach-poke.mp4"};
 var reduce=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var saveData=!!(navigator.connection && navigator.connection.saveData);
 var log=[], cur=0, current="idle", pending=null, queued=null, busy=false, clipsReady=false;
+/* ================= TAGLINE_LINES =================
+   Darek supplies the lines; edit ONLY this list. One entry is picked
+   at random per page load. Entries are { text, href? }: a line with
+   href renders as a link (opens in a new tab, underline on hover);
+   without href it renders as plain text. Empty list = the tagline
+   slot stays hidden. No placeholder lines, ever. */
+var TAGLINE_LINES=[
+  { text:"They're deploying armed robot dogs in Haiti", href:"https://x.com/nayibbukele/status/2121033839468306541" }
+];
+(function tagline(){
+  var slot=document.querySelector(".ah-dialog"), line=document.getElementById("ah-line");
+  if(!slot||!line) return;
+  if(!TAGLINE_LINES.length){ slot.style.display="none"; log.push("tagline:hidden(empty)"); return; }
+  var pick=TAGLINE_LINES[Math.floor(Math.random()*TAGLINE_LINES.length)];
+  if(pick.href){
+    var a=document.createElement("a");
+    a.href=pick.href; a.target="_blank"; a.rel="noopener"; a.className="ah-tag-link";
+    a.textContent=pick.text; line.appendChild(a);
+  } else line.textContent=pick.text;
+  slot.style.display="";
+  log.push("tagline:"+(pick.href?"link":"text"));
+})();
 function active(){return vids[cur];} function idleEl(){return vids[1-cur];}
 window.__androidTest={
-  state:function(){return {current:current,busy:busy,pending:pending,queued:queued,lastAmbient:lastAmbient,aim:{x:aimTgt.x,y:aimTgt.y,z:aimTgt.z,on:aimOn},playing:!active().paused,src:(active().currentSrc||"").split("/").pop()};},
+  state:function(){return {current:current,busy:busy,pending:pending,queued:queued,bridging:bridging,stillOn:!!(still&&still.classList.contains("ah-on")),lastAmbient:lastAmbient,aim:{x:aimTgt.x,y:aimTgt.y,z:aimTgt.z,on:aimOn},playing:!active().paused,src:(active().currentSrc||"").split("/").pop()};},
   log:function(){return log.slice();},
   poke:function(zone){ requestSpoke(zone==="left"?"poke-left":zone==="right"?"poke-right":zone==="top"?"poke-top":"poke-nose", true); },
   look:function(dir){ requestSpoke(dir==="left"?"look-left":"look-right", false); },
@@ -90,39 +118,57 @@ function preload(done){
     setTimeout(function(){ if(++n===names.length) done&&done(); },4000); /* don't hang on one clip */
   });
 }
-/* ---------- switching ---------- */
-function crossfadeTo(name){
-  var from=active(), to=idleEl();
-  to.loop = (name==="idle");
-  var start=function(){
-    to.currentTime=0;
-    var p=to.play(); if(p&&p.catch) p.catch(function(){});
-    to.classList.add("ah-on"); from.classList.remove("ah-on");
-    cur=1-cur; current=name; busy=(name!=="idle");
-    log.push("play:"+name);
-    if(name==="reach-poke"&&reachStartHook){ var hk2=reachStartHook; reachStartHook=null; hk2(); }
-    if(name!=="idle"){
-      var h=function(){ to.removeEventListener("ended",h); if(to._spokeH===h) to._spokeH=null; finishSpoke(); };
-      to._spokeH=h; to.addEventListener("ended",h);
-    }
+/* ---------- switching: the poster bridge ----------
+   bridgeTo(name): fade the poster still IN (250ms) over the playing
+   clip, swap clips underneath it, fade the still OUT over the new
+   clip's neutral first frames. The swap itself is never seen. */
+var bridging=false, bridgeNext=null;
+function bridgeTo(name){
+  if(bridging){ bridgeNext={name:name}; return; }
+  bridging=true;
+  var reveal=function(){
+    var from=active(), to=idleEl();
+    if(from._spokeH){ from.removeEventListener("ended",from._spokeH); from._spokeH=null; }
+    from.pause(); from.classList.remove("ah-on");
+    to.loop=(name==="idle");
+    var start=function(){
+      to.currentTime=0;
+      var p=to.play(); if(p&&p.catch) p.catch(function(){});
+      to.classList.add("ah-on");
+      cur=1-cur; current=name; busy=(name!=="idle");
+      log.push("play:"+name);
+      if(name==="reach-poke"&&reachStartHook){ var hk2=reachStartHook; reachStartHook=null; hk2(); }
+      if(name!=="idle"){
+        var h=function(){ to.removeEventListener("ended",h); if(to._spokeH===h) to._spokeH=null; finishSpoke(); };
+        to._spokeH=h; to.addEventListener("ended",h);
+      }
+      if(still) still.classList.remove("ah-on");
+      setTimeout(function(){
+        bridging=false;
+        if(bridgeNext){ var bn=bridgeNext; bridgeNext=null; bridgeTo(bn.name); }
+        else if(queued && current==="idle"){ var q2=queued; queued=null; bridgeTo(q2); }
+      },270);
+    };
+    if((to.getAttribute("src")||"").indexOf(SRC[name])===-1 || to.readyState<2){
+      to.src=SRC[name];
+      var done=false;
+      to.addEventListener("canplay",function h(){ to.removeEventListener("canplay",h); if(!done){done=true;start();} });
+      setTimeout(function(){ if(!done){done=true;start();} },450);
+    } else start();
   };
-  if((to.getAttribute("src")||"").indexOf(SRC[name])===-1 || to.readyState<2){
-    to.src=SRC[name];
-    var done=false;
-    to.addEventListener("canplay",function h(){ to.removeEventListener("canplay",h); if(!done){done=true;start();} });
-    setTimeout(function(){ if(!done){done=true;start();} },450);
-  } else start();
+  if(still){ still.classList.add("ah-on"); setTimeout(reveal,260); }
+  else reveal();
 }
 function finishSpoke(){
   /* menu reach-poke has its own completion hook (navigate / scroll / contact) */
   if(current==="reach-poke" && reachEndCb){
     var cb=reachEndCb; reachEndCb=null; cb();
-    if(current==="reach-poke") crossfadeTo("idle");
+    if(current==="reach-poke") bridgeTo("idle");
     armAmbient(); return;
   }
-  /* spoke ended exactly on the neutral frame: hand back to the hub */
-  if(queued){ var q=queued; queued=null; crossfadeTo(q); }
-  else { crossfadeTo("idle"); armAmbient(); }
+  /* spoke ended on its neutral frame: bridge back to the hub */
+  if(queued){ var q=queued; queued=null; bridgeTo(q); }
+  else { bridgeTo("idle"); armAmbient(); }
 }
 /* ---------- menu reach-poke: he presses the item for you ---------- */
 var CONTACT_MS=1800, reachBusy=false, reachBypass=false, reachEndCb=null, reachStartHook=null;
@@ -133,11 +179,11 @@ function navFade(url){
 function forceSpoke(name){
   /* top priority: interrupt anything, drop pending/queued, silence the
      interrupted spoke's ended handler so it can't fire finishSpoke later */
-  pending=null; queued=null;
+  pending=null; queued=null; bridgeNext=null;
   var a=active();
   if(a._spokeH){ a.removeEventListener("ended",a._spokeH); a._spokeH=null; }
   if(current!=="idle") a.pause();
-  crossfadeTo(name);
+  bridgeTo(name);
 }
 function onReachEnd(cb){
   var done=false;
@@ -203,7 +249,7 @@ Array.prototype.forEach.call(menuLinks,function(a){
     }
     reachBusy=true;
     /* aim + press are clocked from the moment the clip really starts
-       (crossfadeTo's start), not from the click */
+       (bridgeTo's swap), not from the click */
     reachStartHook=function(){
       applyAim(a);
       setTimeout(function(){
@@ -242,29 +288,21 @@ function fireAmbient(){
   var pool=AMBIENT.filter(function(n){return n!==lastAmbient;});
   var pick=pool[Math.floor(Math.random()*pool.length)];
   lastAmbient=pick;
-  requestSpoke(pick,false);   /* enters at idle's loop point, like a look */
+  requestSpoke(pick,false);   /* enters via the poster bridge */
   log.push("ambient:"+pick);
   return pick;
 }
 function requestSpoke(name, isPoke){
-  if(current==="idle" && !busy){
-    if(isPoke){ crossfadeTo(name); }         /* idle is at neutral on its loop; poke may enter at loop point via pending */
-    else pending=name;                        /* looks wait for the exact loop point */
-    if(isPoke) pending=null;
+  if(reachBusy){ log.push("req-blocked-reach:"+name); return; }
+  if(current==="idle" && !busy && !bridging){
+    bridgeTo(name);                           /* the bridge covers entry from any idle frame */
   } else if(busy && current.indexOf("look")===0 && isPoke){
-    crossfadeTo(name);                        /* poke interrupts a look now */
-  } else if(busy && isPoke){
+    bridgeTo(name);                           /* poke interrupts a look, via the bridge */
+  } else if(isPoke){
     queued=name;                              /* one deep, latest wins */
   }
   log.push("req:"+name+(isPoke?"(poke)":""));
 }
-/* idle loop-point watcher: execute a pending look exactly at the seam */
-setInterval(function(){
-  var a=active();
-  if(pending && current==="idle" && a.duration && (a.duration-a.currentTime)<0.16){
-    var p=pending; pending=null; crossfadeTo(p);
-  }
-},60);
 /* ---------- triggers ---------- */
 var zoneTimer=null, zoneName=null;
 win.addEventListener("pointermove",function(e){

@@ -25,10 +25,12 @@
 <section id="android-hero" aria-label="Android portrait">
  <div id="ah-window">
   <div id="ah-screen">
-   <video id="ah-vid-a" class="ah-vid ah-on" autoplay muted loop playsinline preload="auto" poster="assets/photos/android-darek-straight.jpg" src="assets/video/hero-clips/idle.mp4" aria-label="Animated portrait of Darek Anderson"></video>
+   <video id="ah-vid-a" class="ah-vid ah-on" autoplay muted loop playsinline preload="auto" poster="assets/photos/android-neutral.jpg" src="assets/video/hero-clips/idle.mp4" aria-label="Animated portrait of Darek Anderson"></video>
    <video id="ah-vid-b" class="ah-vid" muted playsinline preload="auto" aria-hidden="true"></video>
+   <img id="ah-still" src="assets/photos/android-neutral.jpg" alt="" aria-hidden="true">
    <div class="ah-vig" aria-hidden="true"></div>
   </div>
+  <div class="ah-blend" aria-hidden="true"></div>
   <div class="ah-hud ah-hud-tl">DAREK ANDERSON // EST. 2026</div>
   <div class="ah-hud ah-hud-tr" id="ah-status">STATUS: IDLE // AWAITING INPUT</div>
   <div class="ah-hud ah-hud-br" id="ah-mode">MODE: OBSERVE</div>
@@ -43,7 +45,7 @@
    <a href="resume.html"><span class="ah-mi">07</span>RESUME</a>
    <a href="#" data-contact><span class="ah-mi">08</span>CONTACT</a>
   </nav>
-  <div class="ah-dialog"><p id="ah-line">I turn ideas into things that exist.</p></div>
+  <div class="ah-dialog" style="display:none"><p id="ah-line"></p></div>
   <a class="ah-scroll" href="#machines">SCROLL &#9660;</a>
  </div>
 </section><div class="hero era-band era-gloss">
@@ -51,7 +53,7 @@
   <p class="kicker">// EST. 2026</p>
   <div class="hero-grid">
     <div>
-      <h1 id="headline">I turn ideas into things that <span class="alt">exist.</span></h1>
+      <h1 id="headline">Software that runs <span class="alt">without me.</span></h1>
       <p class="hero-sub">I’m a 20-year-old builder running a landscaping business and shipping software solutions based off gaps I've noticed in my day-to-day life. This site is a record of what I'm working on, as well as a personal blog.</p>
       <div class="cta-row">
         <a class="btn btn-green" href="#doors">COMBINE RESOURCES</a>
@@ -329,7 +331,6 @@
   // Rotating hero: the source re-rolls its headline per load. Ours rotates
   // through lines already on the live site. Numbers are never touched.
   var headlines = [
-    'I turn ideas into things that <span class="alt">exist.</span>',
     'Software that runs <span class="alt">without me.</span>',
     'Real business. Real revenue. <span class="alt">Receipts included.</span>',
     'Every experiment, <span class="alt">labeled honestly.</span>'
