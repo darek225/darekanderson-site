@@ -16,12 +16,16 @@ var grid = document.getElementById("grid");
 if(reroll && grid && !reduce){
   reroll.addEventListener("click", function(){
     reroll.classList.remove("pl-spin"); grid.classList.remove("pl-shuffle");
+    reroll.classList.remove("pl-casting");
     /* restart the animations even on rapid re-clicks */
     void reroll.offsetWidth;
     reroll.classList.add("pl-spin"); grid.classList.add("pl-shuffle");
+    /* PASS 61: the button's shadow deepens for the cascade's life */
+    reroll.classList.add("pl-casting");
     setTimeout(function(){
       reroll.classList.remove("pl-spin"); grid.classList.remove("pl-shuffle");
-    }, 750);
+      reroll.classList.remove("pl-casting");
+    }, 820);
   });
 }
 
@@ -216,7 +220,13 @@ if(strip && !reduce){
           var f = Math.min(1, (ts - t0) / 850);
           var e = 1 - Math.pow(1 - f, 3);
           b.textContent = plCountText(full, e);
-          if(f < 1) requestAnimationFrame(step); else b.textContent = full;
+          if(f < 1) requestAnimationFrame(step);
+          else {
+            b.textContent = full;
+            /* PASS 70: the cell's label tick-flashes as its count lands */
+            var cell = b.parentNode;
+            if(cell && cell.classList) cell.classList.add("pl-ticked");
+          }
         }
         requestAnimationFrame(step);
       }, i * 120);
@@ -228,6 +238,42 @@ if(strip && !reduce){
 var term = document.querySelector(".era-teletext .term");
 if(term && !reduce){
   plOnEnter(term, .3, function(){ term.classList.add("pl-lit"); });
+}
+
+/* ---------- PASS 63: the taskbar's task button types on ----------
+   The strip is aria-hidden decoration; its task button names the
+   band ("All of my projects, in detail") and now types that name
+   on, once, when the taskbar first enters. The final frame is the
+   shipped string, byte-identical; the text is read, never written
+   from here. */
+var taskEl = document.querySelector(".xp-taskbar .xp-task");
+var taskbar = document.querySelector(".xp-taskbar");
+var taskTypeWired = false;
+if(taskEl && taskbar && !reduce){
+  taskTypeWired = plOnEnter(taskbar, .5, function(){
+    var full = taskEl.textContent;
+    if(!full) return;
+    taskEl.classList.add("pl-typing");
+    taskEl.textContent = "";
+    var n = 0;
+    var iv = setInterval(function(){
+      n++;
+      taskEl.textContent = full.slice(0, n);
+      if(n >= full.length){
+        clearInterval(iv);
+        taskEl.classList.remove("pl-typing");
+      }
+    }, 34);
+  });
+}
+
+/* ---------- PASS 64: the news headline settles, once ----------
+   CSS-only animation under .pl-hsettle; pre-entry and no-JS
+   states render the shipped headline untouched. */
+var big = document.querySelector(".era-news .screed .big");
+var hsettleWired = false;
+if(big && !reduce){
+  hsettleWired = plOnEnter(big, .6, function(){ big.classList.add("pl-hsettle"); });
 }
 
 /* ---------- PASS 48: study entry numbers settle, once each ----------
@@ -296,7 +342,7 @@ if(document.body && typeof document.body.insertBefore === "function"){
 }
 
 window.__plTest = {
-  passes: 60,
+  passes: 80,
   clockText: function(){ return clockEl ? clockEl.textContent : null; },
   clockFormat: function(d){ return plClockText(d || new Date()); },
   shuffleWired: !!(reroll && grid),
@@ -307,6 +353,8 @@ window.__plTest = {
   countText: plCountText,
   dipWired: dipWired,
   settleWired: settleWired,
+  taskTypeWired: taskTypeWired,
+  hsettleWired: hsettleWired,
   progWired: progWired,
   skipBuilt: skipBuilt,
   bandProgress: plBandProgress
