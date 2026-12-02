@@ -38,4 +38,4 @@ Flicker and roll-bar animations exist only inside `@media (prefers-reduced-motio
 
 ## Live verification
 
-_Pending deploy — updated in the shipped commit's follow-up._
+Merged over the concurrent tank-v3/BG landings with zero conflicts; pushed to main as `12e9f99` (branch commit `b595b26`). Verified against production at **13:40 ET, Dec 2 2026**: `https://www.darekanderson.me/` serves all 11 `xp-bar` title bars, the `xp-taskbar`, and the `Share+Tech+Mono` font load; the served `assets/pass3.css` contains the BANDS AUTHENTICITY block including the `pip-roll`/`pip-flick` keyframes. First check at ~45s post-push still showed the prior deploy; markers confirmed on the recheck after the build propagated.
