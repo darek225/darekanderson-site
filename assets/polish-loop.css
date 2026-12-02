@@ -2434,6 +2434,289 @@ body.t-gloss .era-teletext .term:active .fbadge{letter-spacing:.06em}
   animation:p3-bob 2.2s ease-in-out infinite,
   pl-cuepulse 12s ease-in-out -4s infinite}
 
+/* ===== PASS 261 — REPAIR: the press flare renders (pass 217) =====
+   Batch 13 flagged it; this batch re-proved it in
+   production computed styles before touching it:
+   with :active forced by CDP, the cue's filter
+   computed to pl-glow's animated drop-shadow
+   (mid-glow sample) and its animation list still
+   read p3-bob, pl-glow, pl-cuepulse — pass 217's
+   brightness(1.45) never rendered, because pass
+   85's pl-glow animates filter infinitely and
+   overrides the static declaration. The repair is
+   pass 260's proven pattern, one state over: on
+   :active the cue re-states its animation list
+   WITHOUT pl-glow (bob and the tick keep running)
+   and the flare is re-stated here so the press
+   outranks 260's focus pre-light while both hold.
+   Pass 217's block stays above as the historical
+   statement. */
+.ah-scroll:active{filter:brightness(1.45);
+  animation:p3-bob 2.2s ease-in-out infinite,
+  pl-cuepulse 12s ease-in-out -4s infinite}
+
+/* ===== PASS 262 — REPAIR: the phosphor step renders (pass 167) =====
+   Re-proved before fixing: with :hover forced by
+   CDP, a door's h3 computed rgb(125,255,138) —
+   pass3's #7dff8a, locked !important — so pass
+   167's step to #a5ffb0 never rendered (the same
+   h3 under :target computed rgb(165,255,176) via
+   pass 251, proving the channel). The step is
+   re-stated with !important on pass 251's pattern:
+   among !importants it wins on specificity,
+   (0,4,2) over pass3's (0,2,1), on hover and
+   focus-within only. The amber confirmations ride
+   with it, also !important and stated after, so
+   passes 198/206 keep the title amber on the shot
+   instead of being overridden by the new green. */
+body.t-gloss .era-fallout .door:hover h3,
+body.t-gloss .era-fallout .door:focus-within h3{color:#a5ffb0!important}
+body.t-gloss .era-fallout .door:active h3{color:#ffb000!important}
+body.t-gloss .era-fallout .door:has(.btn:active) h3{color:#ffb000!important}
+
+/* ===== PASS 263 — the chip's bloom stands at its peak on arrival =====
+   Pass 245 filled the chip's ground for the
+   landing; its bloom still cycled through —
+   probed under :target, the shadow samples
+   transparent between pulses. While the band is
+   :target the pulse retires and the chip stands
+   at pl-nopulse's own peak frame (the 4% bloom),
+   lit for the whole landing. Passes 216/234 keep
+   their door-level holds; this is the band's. */
+body.t-gloss .era-fallout:target .door .no{animation:none;
+  box-shadow:0 0 14px rgba(255,176,0,.6)}
+
+/* ===== PASS 264 — the stat hints light together for the tab =====
+   Pass 243's row logic, one line down: while any
+   stat holds focus, the OTHER pills' .src hints
+   take the same quarter-strength azure — 6px at
+   .22, half of pass 221's figure glow, in the
+   hint's own blur from pass 182. The focused
+   pill's hint keeps its own states (132/182) via
+   the :not guard. Pass 182's text-shadow
+   transition on the hint carries it. */
+body.t-gloss .era-gloss:focus-within .stat:not(:focus-visible) .src{
+  text-shadow:0 0 6px rgba(11,118,196,.22)}
+
+/* ===== PASS 265 — the Start bevel lets go slowly =====
+   Pass 205's asymmetry, extended to pass 244's
+   bevel: the resting pill's transition list is
+   re-stated with box-shadow at .3s, so on release
+   the flipped bevel eases home over .3s while the
+   press-in still snaps — the after-change style
+   governs, and pass 43's base list (the :active
+   state's) carries no box-shadow tempo at all.
+   Filter keeps 205's .5s return, transform .18s. */
+body.t-gloss .era-xp .xp-start:not(:active){
+  transition:transform .18s ease,filter .5s ease,box-shadow .3s ease}
+
+/* ===== PASS 266 — the tagline plate takes its rim on the press =====
+   Pass 248 rimmed the plate for its link's focus
+   and 255 framed the menu plate alike; a press on
+   the plate itself — the touch reader's beat on
+   the stair's frame — left it dark. On :active
+   the plate takes the same rim at full strength:
+   rest, focus frame, press frame. The transition
+   is stated here as 248 states its own. */
+.ah-dialog:active{
+  filter:drop-shadow(0 0 10px color-mix(in srgb,var(--ah-edge,#7fd4ff) 55%,transparent));
+  transition:filter .25s ease}
+
+/* ===== PASS 267 — the nav's plain entries take the press step =====
+   Passes 210/230/239 stepped the specials
+   (ARCADE, SEARCH, CD RACK, CONTACT); the five
+   plain entries — WORK, NOTES, STUDY, STORY,
+   RESUME — pressed flat under both hands. They
+   take the same 1px step on :active, on pass 71's
+   transform transition: every entry in the nav
+   now answers the press as well as the light
+   (pass 249). */
+.kit-top nav a[href$="#work"]:active,
+.kit-top nav a[href$="notes.html"]:active,
+.kit-top nav a[href$="study.html"]:active,
+.kit-top nav a[href$="story.html"]:active,
+.kit-top nav a[href$="resume.html"]:active{transform:translateY(1px)}
+
+/* ===== PASS 268 — the readout labels glow at half strength on arrival =====
+   Pass 12 glows the read row's name at 9px/.75;
+   pass 242 warmed the names' color for the
+   landing but left them unlit. On :target the
+   names now take pass 12's glow at half strength
+   (.38) under 242's warm color — the console
+   reads lit, not just tinted. Pass 242's
+   text-shadow transition (stated on its :target
+   rule) carries the arrival. */
+body.t-gloss .era-source:target .readout .row .name{
+  text-shadow:0 0 9px rgba(255,102,0,.38)}
+
+/* ===== PASS 269 — the stamps pool at half ink for the tab (adapted) =====
+   The queue asked the stamps to take pass 246's
+   half-ink family while the band is :focus-within;
+   a stamp's COLOR is pass3-locked at full brick
+   !important (pass 126's evidence), so the family
+   lands where the stamp's ink actually lives —
+   pass 126's pool, at half its alphas (.15/.08
+   against .30/.16), on every stamp at once while
+   focus rests anywhere in the catalogue. The
+   scrap actually being read keeps 126's full pool
+   on specificity, (0,5,1) over (0,4,1). Pass 126's
+   box-shadow transition on the stamp carries it. */
+body.t-gloss .era-medieval:focus-within .stamp{
+  box-shadow:inset 0 0 0 1px rgba(122,31,31,.15),inset 0 0 14px rgba(122,31,31,.08)}
+
+/* ===== PASS 270 — the counter labels tick-flash as the strip lands =====
+   The brutal band has no anchor id — its only
+   arrival is sight itself. Pass 70 flashes a
+   label red as its count lands; as the strip
+   first enters view (pass3's .p3-inview) all
+   four labels now flash once in sequence, .12s
+   apart — the counters announce themselves the
+   way they answer a finished count. Same
+   keyframes, one iteration; the count-up's own
+   flashes (pass 70) are untouched. */
+body.t-gloss .era-brutal.p3-inview .cell span{animation:pl-tickflash .55s ease 1}
+body.t-gloss .era-brutal.p3-inview .cell:nth-child(2) span{animation-delay:.12s}
+body.t-gloss .era-brutal.p3-inview .cell:nth-child(3) span{animation-delay:.24s}
+body.t-gloss .era-brutal.p3-inview .cell:nth-child(4) span{animation-delay:.36s}
+
+/* ===== PASS 271 — the SECTION bars light as the doors land =====
+   The doors band, like the counters, has no
+   anchor id; its arrival is sight. Pass 180 lit
+   the .no bars for the door's own hover and
+   focus; once the band has entered view (pass3's
+   .p3-inview, which stays) all three bars hold
+   that same wake glow — the sections read lit
+   before a hand reaches them. The :not(:active)
+   guard keeps pass 215's deeper press glow while
+   a shot is held. Pass 180's text-shadow
+   transition on the bar carries the landing. */
+body.t-gloss .era-doors.p3-inview .door:not(:active) .no{
+  text-shadow:0 0 6px rgba(255,255,255,.55)}
+
+/* ===== PASS 272 — the footer badges open on arrival =====
+   Passes 190/209/259 open the badge letters for
+   the tab's arrivals and the held press; landing
+   on #contact by anchor — the nav's CONTACT, the
+   SCROLL cue's long road — left them shut. While
+   the term is :target the badges take the same
+   .06em opening, on pass 137's letter-spacing
+   transition: the footer spreads for the landing
+   as it does for the hand. */
+body.t-gloss .era-teletext:target .fbadge{letter-spacing:.06em}
+
+/* ===== PASS 273 — the menu number steps further under the press =====
+   Pass 28 slides the row's number 3px for the
+   hand and the tab, and pass 122 lights it; the
+   press itself never moved it — the idiom pass
+   192 set on the work cards (.open steps 4px,
+   then 6px under the press). On :active the
+   number steps to 5px, on its own transform
+   transition: the row's press reads in the
+   number before the page turns. */
+.ah-menu a:active .ah-mi{transform:translateX(5px)}
+
+/* ===== PASS 274 — the menu plate rims at half strength for the hand =====
+   Pass 255 rimmed the menu plate at full strength
+   (55%) for the keyboard; the pointer crossing
+   the plate got nothing. On hover — and only
+   while no row holds focus, so the keyboard's
+   full rim is never dimmed under it — the plate
+   takes the same rim at 30%: the hand's arrival
+   is the quieter of the two framings. */
+.ah-menu:hover:not(:focus-within){
+  filter:drop-shadow(0 0 10px color-mix(in srgb,var(--ah-edge,#7fd4ff) 30%,transparent));
+  transition:filter .25s ease}
+
+/* ===== PASS 275 — the stat figure glows for the hand =====
+   The pill's hover already opens its label
+   (pass 161) and azures its hint (pass 132), but
+   the figure itself only ever lit for the press
+   (201), the tab (221) and the row (243). On
+   hover the figure takes 243's quarter glow —
+   8px at .22 — the hand's preview of the tab's
+   light. The :not(:focus-visible) guard keeps
+   221's half glow (.45) on the tabbed pill.
+   Pass 221's text-shadow transition carries it. */
+body.t-gloss .era-gloss .stat:hover:not(:focus-visible) b{
+  text-shadow:0 0 8px rgba(11,118,196,.22)}
+
+/* ===== PASS 276 — the tray's middle light answers the landing =====
+   Pass 218 lights the tray's middle dot for the
+   pointer; arriving at #work by anchor left the
+   taskbar dark until a hand crossed it. While
+   the band is :target the middle dot holds
+   218's brightness — the tray is awake on the
+   landing, between the flicker and the breath
+   of its siblings. Pass 218's filter transition
+   on the dot carries it. */
+body.t-gloss .era-xp:target .xp-tray .xp-tdot:nth-child(2){filter:brightness(1.6)}
+
+/* ===== PASS 277 — the console's rim warms at half strength for the tab =====
+   Pass 252 wears the readout's full rim (26px at
+   .18) for the anchor landing; tabbing into the
+   console got only the rows' own states. While
+   focus rests in the band — and the band is not
+   the landing, which keeps its full rim — the
+   readout takes the same rim at half strength
+   (.09): the console warms for the keyboard at
+   work, not just on arrival. Pass 80's box-shadow
+   transition carries it. */
+body.t-gloss .era-source:focus-within:not(:target) .readout{
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 0 42px rgba(0,0,0,.5),
+  0 0 26px rgba(255,102,0,.09)}
+
+/* ===== PASS 278 — the stamps stand straight on arrival (adapted) =====
+   Pass 89 straightens a stamp as its scrap is
+   read; passes 238/246/254 inked the catalogue
+   for the landing but the stamps stayed askew.
+   While the band is :target every stamp now
+   stands at rotate(0) — odd and even stated
+   outright, as pass 89 states its twins — the
+   catalogue squared for the landing. ADAPTED on
+   evidence found in verification: alive.css
+   rocks every medieval stamp (alive-rock, 4s,
+   alternate-reverse, under no-preference), and
+   a running animation overrides any static
+   transform — probed mid-rock at +1.2/-1.25deg
+   regardless of state. Pass 261's pattern
+   applies: the :target rules also retire the
+   rock (animation:none), so the straighten
+   renders; the rock resumes when the landing
+   ends. (The same override bears on passes 89
+   and 214 — flagged for batch 15, not fixed
+   here.) Pass 89's transform transition
+   carries the arrival. */
+body.t-gloss .era-medieval:target .stamp{animation:none;transform:rotate(0)}
+body.t-gloss .era-medieval:target .scraps .scrap:nth-child(even) .stamp{
+  animation:none;transform:rotate(0)}
+
+/* ===== PASS 279 — the drop cap fills on arrival =====
+   Pass 253 landed the boxed initial's 3px edge
+   for the landing; its ink fill (passes 105/231)
+   still waited for a hand or a tab. While the
+   notes band is :target the initial now sits
+   filled as well — 231's 92% brick and cream —
+   the stamp complete on arrival, edge and ink
+   together. Pass 105's transition on the initial
+   carries it. */
+body.t-gloss .era-news:target .screed p:nth-of-type(2)::first-letter{
+  background-color:rgba(122,31,31,.92);color:#fff7ea}
+
+/* ===== PASS 280 — the last line wakes on arrival (capstone) =====
+   The colophon's color cycle starts for the
+   hand, the tab and the held press (passes
+   156/229); landing on #contact by anchor left
+   the page's last line asleep. While the term
+   is :target the cycle now runs for the landing
+   too. With pass 270's counters and 271's doors,
+   every band on the page answers its arrival —
+   by anchor where it has one, by sight where it
+   has none — and the batch that opened by
+   repairing two dead passes closes by completing
+   the arrival set. */
+body.t-gloss .era-teletext:target .term .colophon{
+  animation:pl-colopal 6s linear infinite}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss .hero h1 .alt,.reroll.pl-spin,#grid.pl-shuffle .card,
@@ -2478,6 +2761,8 @@ body.t-gloss .era-teletext .term:active .fbadge{letter-spacing:.06em}
   .tank-wrap .tank-hint.pl-ping::after,
   body.t-gloss .era-xp:target .xp-task::after,
   body.t-gloss .era-teletext .term:active .colophon,
+  body.t-gloss .era-brutal.p3-inview .cell span,
+  body.t-gloss .era-teletext:target .term .colophon,
   .pl-pagelight{animation:none!important}
   html{scroll-behavior:auto}
   body.t-gloss .btn,body.t-gloss .reroll,

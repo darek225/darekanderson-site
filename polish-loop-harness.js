@@ -1,6 +1,6 @@
-/* POLISH LOOP harness — verifies batches 1-13 (passes 1-260):
+/* POLISH LOOP harness — verifies batches 1-14 (passes 1-280):
    - index.html loads polish-loop.css (after alive.css) + polish-loop.js
-   - CSS is well-formed (balanced braces) and carries all 260 pass blocks
+   - CSS is well-formed (balanced braces) and carries all 280 pass blocks
    - the reduced-motion block kills every polish-loop animation
    - polish-loop.js runs clean in a stub DOM: taskbar clock appears in
      XP format, reroll click wires the feedback classes, shadow vars
@@ -41,7 +41,7 @@ ok("index.html loads polish-loop.js", html.includes('src="assets/polish-loop.js"
 let depth = 0, minDepth = 0;
 for (const ch of css) { if (ch === "{") depth++; if (ch === "}") depth--; if (depth < minDepth) minDepth = depth; }
 ok("CSS braces balanced", depth === 0 && minDepth === 0, "depth=" + depth);
-for (let n = 1; n <= 260; n++) {
+for (let n = 1; n <= 280; n++) {
   ok("CSS carries PASS " + n + " block", new RegExp("PASS " + n + " \\u2014").test(css));
 }
 const rm = css.slice(css.lastIndexOf("prefers-reduced-motion:reduce"));
@@ -155,7 +155,7 @@ vm.runInContext(js, sandbox);
 const T = sandbox.window.__plTest;
 
 ok("polish-loop.js executes in stub DOM", !!T);
-ok("test hook reports 260 passes", T && T.passes === 260);
+ok("test hook reports 280 passes", T && T.passes === 280);
 ok("clock element appended to tray", tray.children.length === 1 && tray.children[0].className === "pl-clock");
 ok("clock text is XP format", /^\d{1,2}:\d{2} [AP]M$/.test(T.clockText()), T.clockText());
 /* batch 5: the clock is a split-node build (pass 83) */
@@ -395,6 +395,43 @@ ok("scroll cue pre-light present (pass 260)", css.includes(".ah-scroll:focus-vis
   && css.includes("pl-cuepulse 12s ease-in-out -4s infinite}"));
 ok("batch-13 transitions killed under reduced motion",
   rm.includes("body.t-gloss .era-source .readout .row .name,") && rm.includes(".ah-dialog,.ah-menu,.ah-scroll,"));
+
+/* ---------- batch 14: repairs + arrival-state spot checks ---------- */
+ok("scroll cue press-flare repair present (pass 261)", css.includes(".ah-scroll:active{filter:brightness(1.45);")
+  && css.includes("pl-cuepulse 12s ease-in-out -4s infinite}"));
+ok("phosphor step repair present (pass 262)", css.includes(".era-fallout .door:hover h3")
+  && css.includes("color:#a5ffb0!important")
+  && css.includes(".door:active h3{color:#ffb000!important}")
+  && css.includes(":has(.btn:active) h3{color:#ffb000!important}"));
+ok("chip peak arrival present (pass 263)", css.includes(".era-fallout:target .door .no{animation:none")
+  && css.includes("box-shadow:0 0 14px rgba(255,176,0,.6)"));
+ok("stat hint row light present (pass 264)", css.includes(".era-gloss:focus-within .stat:not(:focus-visible) .src")
+  && css.includes("text-shadow:0 0 6px rgba(11,118,196,.22)"));
+ok("start bevel slow release present (pass 265)", css.includes("filter .5s ease,box-shadow .3s ease"));
+ok("tagline plate press rim present (pass 266)", css.includes(".ah-dialog:active{"));
+ok("nav plain press steps present (pass 267)", css.includes('a[href$="#work"]:active')
+  && css.includes('a[href$="notes.html"]:active') && css.includes('a[href$="resume.html"]:active'));
+ok("readout label arrival glow present (pass 268)", css.includes("text-shadow:0 0 9px rgba(255,102,0,.38)"));
+ok("stamp half-ink pool present (pass 269)", css.includes(".era-medieval:focus-within .stamp{")
+  && css.includes("rgba(122,31,31,.15)"));
+ok("counter arrival flash present (pass 270)", css.includes(".era-brutal.p3-inview .cell span{animation:pl-tickflash .55s ease 1}")
+  && css.includes("animation-delay:.36s"));
+ok("counter arrival flash killed under reduced motion", rm.includes(".era-brutal.p3-inview .cell span"));
+ok("doors arrival light present (pass 271)", css.includes(".era-doors.p3-inview .door:not(:active) .no"));
+ok("footer badge arrival opening present (pass 272)", css.includes(".era-teletext:target .fbadge{letter-spacing:.06em}"));
+ok("menu number press step present (pass 273)", css.includes(".ah-menu a:active .ah-mi{transform:translateX(5px)}"));
+ok("menu plate hover rim present (pass 274)", css.includes(".ah-menu:hover:not(:focus-within)")
+  && css.includes("var(--ah-edge,#7fd4ff) 30%,transparent"));
+ok("stat figure hover glow present (pass 275)", css.includes(".stat:hover:not(:focus-visible) b")
+  && css.includes("text-shadow:0 0 8px rgba(11,118,196,.22)"));
+ok("tray landing light present (pass 276)", css.includes(".era-xp:target .xp-tray .xp-tdot:nth-child(2){filter:brightness(1.6)}"));
+ok("readout half rim present (pass 277)", css.includes(".era-source:focus-within:not(:target) .readout")
+  && css.includes("rgba(255,102,0,.09)"));
+ok("stamp arrival straighten present (pass 278)", css.includes(".era-medieval:target .stamp{animation:none;transform:rotate(0)}"));
+ok("drop cap arrival fill present (pass 279)", css.includes(".era-news:target .screed p:nth-of-type(2)::first-letter")
+  && css.includes("background-color:rgba(122,31,31,.92)"));
+ok("colophon arrival cycle present (pass 280)", css.includes(".era-teletext:target .term .colophon"));
+ok("colophon arrival cycle killed under reduced motion", rm.includes(".era-teletext:target .term .colophon"));
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
