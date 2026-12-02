@@ -693,6 +693,162 @@ body.t-gloss .era-source .readout:hover{
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 0 42px rgba(0,0,0,.5),
   0 0 26px rgba(255,102,0,.18)}
 
+/* ===== PASS 81 — stat figures go tabular =====
+   Pass 29 steadied the brutal cells; the gloss band's own
+   numbers were the last proportional figures on the page. */
+body.t-gloss .era-gloss .stat b{font-variant-numeric:tabular-nums}
+
+/* ===== PASS 82 — door body text takes a hanging indent =====
+   First line anchored, wrapped lines trail: a file card
+   pulled from the drawer. Padding transitions; the negative
+   text-indent rides the same timing. */
+body.t-gloss .era-doors .door p:last-of-type{
+  transition:padding-left .25s ease,text-indent .25s ease}
+body.t-gloss .era-doors .door:hover p:last-of-type,
+body.t-gloss .era-doors .door:focus-within p:last-of-type{
+  padding-left:.95em;text-indent:-.95em}
+
+/* ===== PASS 83 — the tray clock's colon blinks (JS builds the spans) ===== */
+.pl-clock .pl-colon{animation:pl-blink 1s steps(2,start) infinite}
+
+/* ===== PASS 84 — caustic pools take the room's light =====
+   Passes 18/47's pools, re-stated with the live palette mixed
+   into the warm white; the mix tracks --plx-* like passes
+   21/31/51/66 and reads warmest at the amber phase. Pass 47's
+   opacity crossfade is untouched. */
+.tank-wrap::before{
+  background:radial-gradient(58% 26% at 50% 0%,
+    color-mix(in srgb,rgba(255,255,240,.16) 52%,hsl(var(--plx-hW) var(--plx-s) 72% / .16)),
+    rgba(255,255,240,0) 70%)}
+.era-aero::before{
+  background:radial-gradient(42% 20% at 30% 0%,
+    color-mix(in srgb,rgba(255,255,240,.15) 52%,hsl(var(--plx-hW) var(--plx-s) 72% / .15)),
+    rgba(255,255,240,0) 70%)}
+
+/* ===== PASS 85 — the scroll cue joins the tick clock =====
+   Pass 20's animation list re-stated with a third beat: a
+   text-shadow tick on the plates' 12s cycle (passes 42/69),
+   offset -4s so the three plates fire in turn. */
+.ah-scroll{animation:p3-bob 2.2s ease-in-out infinite,pl-glow 3.2s ease-in-out infinite,
+  pl-cuepulse 12s ease-in-out -4s infinite}
+@keyframes pl-cuepulse{0%,100%{text-shadow:0 0 0 transparent}
+  4%{text-shadow:0 0 14px var(--ah-edge,#7fd4ff)}
+  10%{text-shadow:0 0 0 transparent}}
+
+/* ===== PASS 86 — the masthead rule is inked in on entry (JS hook) =====
+   The ::before exists only under .pl-ruledraw: a brick rule
+   draws across the masthead's 6px black rule, holds, fades.
+   Pre-entry and no-JS states render the border untouched. */
+body.t-gloss .era-news .sec-head.pl-ruledraw::before{
+  content:"";position:absolute;top:-6px;left:0;right:0;height:6px;
+  background:#7a1f1f;transform-origin:0 50%;pointer-events:none;
+  animation:pl-ruledraw 1.15s ease both}
+@keyframes pl-ruledraw{0%{transform:scaleX(0);opacity:1}
+  62%{transform:scaleX(1);opacity:1}
+  100%{transform:scaleX(1);opacity:0}}
+
+/* ===== PASS 87 — Fallout button labels letterspace open =====
+   The transition re-states pass 73's list plus letter-spacing,
+   so the amber press survives in the same declaration. */
+body.t-gloss .era-fallout .door .btn{letter-spacing:.02em;
+  transition:box-shadow .2s ease,transform .16s ease,letter-spacing .25s ease}
+body.t-gloss .era-fallout .door .btn:hover{letter-spacing:.14em}
+
+/* ===== PASS 88 — machines rows answer the anchor and the keyboard =====
+   :focus-within twins of passes 12/58 (the rows hold no
+   focusables today — parity), plus the live path: a one-shot
+   warm rim sweep when the section is the :target. The
+   keyframes carry pass 12's insets so nothing jumps. */
+body.t-gloss .era-source .readout .row:focus-within::after{
+  border-bottom-color:rgba(255,102,0,.9)}
+body.t-gloss .era-source .readout .row:focus-within .val{color:#fff}
+body.t-gloss .era-source .readout .row:focus-within .name{
+  text-shadow:0 0 9px rgba(255,102,0,.75)}
+body.t-gloss .era-source:target .readout{animation:pl-machlift 1.6s ease 1}
+@keyframes pl-machlift{
+  0%{box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 0 42px rgba(0,0,0,.5)}
+  30%{box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 0 42px rgba(0,0,0,.5),
+    0 0 26px rgba(255,102,0,.35)}
+  100%{box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 0 42px rgba(0,0,0,.5)}}
+
+/* ===== PASS 89 — study stamps straighten under the hand =====
+   The even-scrap twin is stated outright: pass 30's
+   nth-child(even) rule outranks a plain hover rule there. */
+body.t-gloss .era-medieval .stamp{transition:transform .3s ease}
+body.t-gloss .era-medieval .scrap:hover .stamp,
+body.t-gloss .era-medieval .scrap:focus-within .stamp,
+body.t-gloss .era-medieval .scraps .scrap:nth-child(even):hover .stamp,
+body.t-gloss .era-medieval .scraps .scrap:nth-child(even):focus-within .stamp{
+  transform:rotate(0)}
+
+/* ===== PASS 90 — the colophon block cycles the badge palette =====
+   Pass 50's flat blue block, promoted to pass 74's full
+   palette: hard 1.5s steps, text flipping with each ground. */
+body.t-gloss .era-teletext .term:hover .colophon,
+body.t-gloss .era-teletext .term:focus-within .colophon{
+  animation:pl-colopal 6s linear infinite}
+@keyframes pl-colopal{
+  0%,24.9%{background:#00f;color:#ff0;box-shadow:6px 0 0 #00f,-6px 0 0 #00f}
+  25%,49.9%{background:#f0f;color:#000;box-shadow:6px 0 0 #f0f,-6px 0 0 #f0f}
+  50%,74.9%{background:#0f0;color:#000;box-shadow:6px 0 0 #0f0,-6px 0 0 #0f0}
+  75%,100%{background:#ff0;color:#000;box-shadow:6px 0 0 #ff0,-6px 0 0 #ff0}}
+
+/* ===== PASS 91 — stat pills count up (JS in polish-loop.js) =====
+   No CSS state: pass 36's reveal, gloss edition. Pass 81's
+   tabular figures keep the pills from changing width. */
+
+/* ===== PASS 92 — Win95 doors press into the desk =====
+   Pass 11's transition re-stated with transform; on :active
+   the door steps 2px toward its shadow and the shadow
+   closes from 10px to 6px. */
+body.t-gloss .era-doors .door{transition:box-shadow .2s ease,transform .12s ease}
+body.t-gloss .era-doors .door:active{transform:translate(2px,2px);
+  box-shadow:6px 6px 0 rgba(0,0,0,.4)!important}
+
+/* ===== PASS 93 — XP caption buttons answer individually ===== */
+body.t-gloss .era-xp .xp-b:hover{filter:brightness(1.35)}
+body.t-gloss .era-xp .xp-close:hover{filter:brightness(1.25);
+  box-shadow:0 0 9px rgba(255,92,60,.85)}
+
+/* ===== PASS 94 — the machines slug draws in =====
+   Gated on pass3's own .p3-inview entry flag (the trigger
+   pass 19 uses); the slug draws to its shipped 38% width. */
+body.t-gloss .era-source.p3-inview .sec-title::after{
+  animation:pl-slugdraw .9s ease .2s both}
+@keyframes pl-slugdraw{from{width:0}to{width:38%}}
+
+/* ===== PASS 95 — study scraps take ledger ruling ===== */
+body.t-gloss .era-medieval .scrap{
+  background-image:repeating-linear-gradient(0deg,transparent 0 23px,
+    rgba(122,90,40,.10) 23px 24px)!important}
+
+/* ===== PASS 96 — anchored titles flash once on arrival ===== */
+body.t-gloss .era-band:target .sec-title{animation:pl-targetflash 1.5s ease 1}
+@keyframes pl-targetflash{0%,100%{text-shadow:0 0 0 transparent}
+  30%{text-shadow:0 0 18px currentColor}}
+
+/* ===== PASS 97 — Fallout doors dip when pressed ===== */
+body.t-gloss .era-fallout .door{transition:box-shadow .25s ease,transform .14s ease}
+body.t-gloss .era-fallout .door:active{transform:translateY(2px)}
+
+/* ===== PASS 98 — XP tabs light under the pointer ===== */
+body.t-gloss .era-xp .tab:hover{filter:brightness(1.07)}
+
+/* ===== PASS 99 — the kicker takes a cursor ===== */
+body.t-gloss .hero .kicker::after{content:"\2588";margin-left:6px;
+  color:var(--accent);animation:pl-blink 1.1s steps(2,start) infinite}
+
+/* ===== PASS 100 — the page takes the wave's light, once (JS-built) =====
+   One fixed screen-blend pool in the live palette; the
+   element is built and removed by polish-loop.js, and is
+   never built under reduced motion. */
+.pl-pagelight{position:fixed;inset:0;z-index:150;pointer-events:none;
+  mix-blend-mode:screen;opacity:0;
+  background:radial-gradient(60% 45% at 50% 32%,
+    hsl(var(--plx-hW) var(--plx-s) 70% / .5),transparent 70%);
+  animation:pl-pagelight 2.8s ease .35s 1 both}
+@keyframes pl-pagelight{0%{opacity:0}38%{opacity:.55}100%{opacity:0}}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss .hero h1 .alt,.reroll.pl-spin,#grid.pl-shuffle .card,
@@ -718,7 +874,15 @@ body.t-gloss .era-source .readout:hover{
   body.t-gloss .era-fallout .door .no,
   .ah-menu::before,
   body.t-gloss .era-brutal .cell.pl-ticked span,
-  body.t-gloss .era-xp .xp-tray .xp-tdot:last-child{animation:none!important}
+  body.t-gloss .era-xp .xp-tray .xp-tdot:last-child,
+  body.t-gloss .hero .kicker::after,
+  .pl-clock .pl-colon,
+  body.t-gloss .era-news .sec-head.pl-ruledraw::before,
+  body.t-gloss .era-source:target .readout,
+  body.t-gloss .era-teletext .term:hover .colophon,
+  body.t-gloss .era-source.p3-inview .sec-title::after,
+  body.t-gloss .era-band:target .sec-title,
+  .pl-pagelight{animation:none!important}
   html{scroll-behavior:auto}
   body.t-gloss .btn,body.t-gloss .reroll,
   body.t-gloss .era-gloss .stat::after,
@@ -745,5 +909,8 @@ body.t-gloss .era-source .readout:hover{
   body.t-gloss .era-fallout .door .btn,
   body.t-gloss .era-news .screed .btn-ghost,
   body.t-gloss .era-teletext .fbadge,
-  body.t-gloss .era-teletext .term li{transition:none!important}
+  body.t-gloss .era-teletext .term li,
+  body.t-gloss .era-doors .door p:last-of-type,
+  body.t-gloss .era-medieval .stamp,
+  body.t-gloss .era-xp .xp-b{transition:none!important}
 }
