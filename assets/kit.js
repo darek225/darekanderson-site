@@ -1,7 +1,10 @@
-/* FIELD KIT shell + popups. Injected on every page of the prototype.
-   The shell stays thin: a top bar where the page has none, a bottom
-   kit bar with the signal ticker, and the popup system. All popup
-   copy is real: schedules, statuses, sources. Nothing invented. */
+/* Web 2.0 Mixtape shell + popups (branch redesign-web2).
+   Injects: a slim top nav where the page has none, a status marquee,
+   and a hire-me pill that opens the contact popup. Popup system:
+   welcome (home, once per session), per-page notices (once per
+   session, never on WildClash), source popups for the home stats,
+   and project quick-view modals on the home grid.
+   All popup copy is real: schedules, statuses, sources. Nothing invented. */
 (function () {
   "use strict";
   var script = document.currentScript;
@@ -12,70 +15,42 @@
   var path = window.location.pathname;
   var page = path.split("/").pop() || "index.html";
   if (path.indexOf("/work/") !== -1) page = "work/" + page;
+  var isHome = page === "index.html";
 
-  /* ---------- bottom kit bar ---------- */
-  var LINES = [
-    "<b>WILDCLASH ARENA</b> // TWO NEW SHORTS TODAY, 09:00 + 17:00 ET",
-    "<b>DEAL SNIPERS</b> // ONLY DEALS VERIFIED AGAINST PRICE HISTORY GET POSTED",
-    "<b>ANDOLA</b> // LATEST JOB: PATIO EXTENSION, OCT 2026",
-    "<b>FIELD NOTES</b> // NEWEST NOTE: OCT 2026",
-    "<b>BACKSEAT</b> // V0.9.14 IS THE CURRENT BUILD"
-  ];
-  var tabs = [
-    ["index.html", "HOME"],
-    ["index.html#work", "WORK"],
-    ["notes.html", "NOTES"],
-    ["study.html", "STUDY"],
-    ["story.html", "STORY"],
-    ["resume.html", "RESUME"]
-  ];
-  var current = page === "index.html" ? "index.html"
-    : page === "notes.html" ? "notes.html"
-    : page === "study.html" ? "study.html"
-    : page === "story.html" ? "story.html"
-    : page === "resume.html" ? "resume.html"
-    : page.indexOf("work/") === 0 ? "index.html#work" : "";
-
-  var bar = document.createElement("div");
-  bar.className = "kit-bar";
-  var ticker = document.createElement("div");
-  ticker.className = "kit-ticker";
-  var ti = Math.floor(Math.random() * LINES.length);
-  ticker.innerHTML = LINES[ti];
-  bar.appendChild(ticker);
-  var nav = document.createElement("nav");
-  nav.className = "kit-tabs";
-  nav.setAttribute("aria-label", "Site");
-  tabs.forEach(function (t) {
-    var a = document.createElement("a");
-    a.href = base + t[0];
-    a.textContent = t[1];
-    if (t[0] === current) a.setAttribute("aria-current", "page");
-    nav.appendChild(a);
-  });
-  bar.appendChild(nav);
-  document.body.appendChild(bar);
-  setInterval(function () {
-    ti = (ti + 1) % LINES.length;
-    ticker.innerHTML = LINES[ti];
-  }, 4000);
-
-  /* ---------- top bar, only where the page has none ---------- */
+  /* ---------- slim top nav, only where the page has none ---------- */
   if (!document.querySelector(".kit-top, .site-nav")) {
     var top = document.createElement("header");
     top.className = "kit-top";
     top.innerHTML =
       '<a class="kit-mark" href="' + base + 'index.html">DA</a>' +
-      '<span class="kit-word">DAREK ANDERSON <small>// FIELD KIT</small></span>' +
+      '<span class="kit-word">DAREK ANDERSON <small>// EST. 2026</small></span>' +
       "<nav>" +
+      '<a href="' + base + 'index.html#work">WORK</a>' +
       '<a href="' + base + 'notes.html">NOTES</a>' +
       '<a href="' + base + 'study.html">STUDY</a>' +
       '<a href="' + base + 'story.html">STORY</a>' +
       '<a href="' + base + 'resume.html">RESUME</a>' +
-      '<a class="hot" href="' + base + 'index.html#doors">CONTACT</a>' +
+      '<a class="hot" href="#" data-contact>CONTACT</a>' +
       "</nav>";
     document.body.insertBefore(top, document.body.firstChild);
   }
+
+  /* ---------- status marquee (real lines, same as the readouts) ---------- */
+  var LINES = [
+    "<b>WILDCLASH ARENA</b> // TWO NEW SHORTS TODAY, 09:00 + 17:00 ET",
+    "<b>DEAL SNIPERS</b> // ONLY DEALS VERIFIED AGAINST PRICE HISTORY GET POSTED",
+    "<b>ANDOLA</b> // LATEST JOB: PATIO EXTENSION, OCT 2026",
+    "<b>FIELD NOTES</b> // NEWEST NOTE: NOV 2026",
+    "<b>BACKSEAT</b> // V0.9.14 IS THE CURRENT BUILD"
+  ];
+  var mq = document.createElement("div");
+  mq.className = "kit-marquee";
+  mq.setAttribute("aria-hidden", "true");
+  var half = LINES.map(function (l) { return "<span>" + l + "</span>"; }).join('<span class="mq-sep">★</span>');
+  mq.innerHTML = '<div class="kit-marquee-track">' + half + '<span class="mq-sep">★</span>' + half + '<span class="mq-sep">★</span></div>';
+  var anchor = document.querySelector(".kit-top, .site-nav");
+  if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(mq, anchor.nextSibling);
+  else document.body.insertBefore(mq, document.body.firstChild);
 
   /* ---------- popup system ---------- */
   function openPop(kind, head, big, bodyHtml, actions) {
@@ -92,7 +67,7 @@
     var x = document.createElement("button");
     x.className = "pop-x";
     x.type = "button";
-    x.textContent = "X";
+    x.textContent = "✕";
     x.setAttribute("aria-label", "Close");
     x.addEventListener("click", closePop);
     h.appendChild(x);
@@ -108,7 +83,7 @@
         var el = document.createElement(a.href ? "a" : "button");
         el.className = "btn " + (a.cls || "btn-yellow");
         el.textContent = a.label;
-        if (a.href) { el.href = a.href; }
+        if (a.href) { el.href = a.href; el.addEventListener("click", closePop); }
         else { el.type = "button"; el.addEventListener("click", function () { if (a.fn) a.fn(); closePop(); }); }
         row.appendChild(el);
       });
@@ -127,6 +102,29 @@
     document.removeEventListener("keydown", escClose);
   }
 
+  /* ---------- contact / hire-me popup (site-wide) ---------- */
+  function openContact() {
+    openPop("notice", "CONTACT // HIRE ME", "Work with me.",
+      "<p>Open to founder partnerships, business development, and AI automation work. The fastest route is email.</p>" +
+      "<ul>" +
+      '<li><b>Email:</b> <a href="mailto:darek.m.anderson@gmail.com">darek.m.anderson@gmail.com</a></li>' +
+      '<li><b>LinkedIn:</b> <a href="https://www.linkedin.com/in/darek-anderson-012110329">linkedin.com/in/darek-anderson-012110329</a></li>' +
+      '<li><b>GitHub:</b> <a href="https://github.com/darek225">github.com/darek225</a></li>' +
+      '<li><b>X:</b> <a href="https://x.com/Darek_225">@Darek_225</a></li>' +
+      "</ul>",
+      [{ label: "EMAIL ME", href: "mailto:darek.m.anderson@gmail.com", cls: "btn-green" },
+       { label: "READ THE RESUME", href: base + "resume.html", cls: "btn-ghost" }]);
+  }
+  document.querySelectorAll("[data-contact]").forEach(function (el) {
+    el.addEventListener("click", function (e) { e.preventDefault(); openContact(); });
+  });
+  var pill = document.createElement("button");
+  pill.className = "hire-pill";
+  pill.type = "button";
+  pill.textContent = "✉ HIRE ME";
+  pill.addEventListener("click", openContact);
+  document.body.appendChild(pill);
+
   /* ---------- source popups (tap a number, get its source) ---------- */
   var SOURCES = {
     files: ["SOURCE // CASE FILES", "Eleven case files.",
@@ -134,7 +132,7 @@
     business: ["SOURCE // THE WORK", "One operating business.",
       "<p>Andola Landscape Services: a commercial and residential landscaping company in the Charlotte area. The case file has the details.</p>"],
     systems: ["SOURCE // THE WORK", "Ten software systems.",
-      "<p>Backseat, Bookvera, Dowser, Carolina Trade Sites, Deal Snipers, WildClash Arena, NeverReteach, Continuous AI, Muse PC, and Frontier. Each one has its own case file below.</p>"],
+      "<p>Backseat, Bookvera, Dowser, Carolina Trade Sites, Deal Snipers, WildClash Arena, NeverReteach, Continuous AI, Muse PC, and Frontier. Each one has its own case file below.</p>"]
   };
   document.querySelectorAll("[data-pop]").forEach(function (el) {
     el.addEventListener("click", function () {
@@ -143,51 +141,94 @@
     });
   });
 
-  /* ---------- the field notice (once per session) ---------- */
-  var NOTICES = {
-    "index.html": ["FIELD NOTICE // 001", "Backseat v0.9.14 is the current build.",
-      "<p>v0.9.14 shipped with the timeout fix and checkpointing. It is agent-agnostic: any agentic AI that can use shell and git can sit in the architect seat, not just Muse.</p>",
-      [{ label: "OPEN THE REPO", href: "https://github.com/darek225/backseat", cls: "btn-red" }, { label: "FILE IT", cls: "btn-ghost" }]],
-    "work/andola.html": ["FIELD NOTICE // EXP-01", "$43.6K revenue. $20.6K net.",
-      "<p>$43.6K revenue and $20.6K net in the first eight months on the books. If a number is not in QuickBooks, it is not on this page.</p>",
-      [{ label: "ANDOLALANDSCAPING.COM", href: "https://andolalandscaping.com", cls: "btn-red" }, { label: "FILE IT", cls: "btn-ghost" }]],
-    "work/backseat.html": ["FIELD NOTICE // EXP-02", "V0.9.14 is the current build.",
-      "<p>v0.9.14 shipped with the timeout fix and checkpointing. It is agent-agnostic: any agentic AI that can use shell and git can sit in the architect seat, not just Muse.</p>",
-      [{ label: "OPEN THE REPO", href: "https://github.com/darek225/backseat", cls: "btn-red" }, { label: "FILE IT", cls: "btn-ghost" }]],
-    "work/bookvera.html": ["FIELD NOTICE // EXP-03", "Bookvera is in development.",
-      "<p>An AI bookkeeping plugin for QuickBooks Online that keeps small-business books clean in the background.</p>",
-      [{ label: "OPEN THE APP", href: "https://acuity-lovat.vercel.app", cls: "btn-red" }, { label: "FILE IT", cls: "btn-ghost" }]],
-    "work/dowser.html": ["FIELD NOTICE // EXP-04", "Dowser is in development.",
-      "<p>An AI outbound engine that finds prospects and turns cold outreach into booked meetings.</p>",
-      [{ label: "OPEN THE DEMO", href: "https://dowser-peach.vercel.app", cls: "btn-red" }, { label: "FILE IT", cls: "btn-ghost" }]],
-    "work/carolina-trade-sites.html": ["FIELD NOTICE // EXP-05", "The demo hub is live.",
-      "<p>Productized website design for Charlotte home-service companies, built by AI and audited by humans.</p>",
-      [{ label: "OPEN THE HUB", href: "https://carolina-trade-sites.vercel.app", cls: "btn-red" }, { label: "FILE IT", cls: "btn-ghost" }]],
-    "work/deal-snipers.html": ["FIELD NOTICE // EXP-06", "Only verified deals get posted.",
-      "<p>A multi-agent system that hunts deep discounts, verifies them, and posts the real ones automatically. Posts only deals verified against price history.</p>",
-      [{ label: "OPEN THE HUB", href: "https://dealsnipers.github.io/deal-snipers-links/", cls: "btn-red" }, { label: "FILE IT", cls: "btn-ghost" }]],
-    "work/neverreteach.html": ["FIELD NOTICE // EXP-08", "Teach each lesson once.",
-      "<p>A self-building memory wiki for AI coding agents. Teach each lesson once; it files itself and loads on every future project.</p>",
-      [{ label: "OPEN THE REPO", href: "https://github.com/darek225/neverreteach", cls: "btn-red" }, { label: "FILE IT", cls: "btn-ghost" }]],
-    "study.html": ["FIELD NOTICE // THE STUDY", "What I'm thinking.",
-      "<p>Longer writing on the ideas in The Hypothesis: what AI is actually good for, found empirically. Published here as field notes grow into essays.</p>",
-      [{ label: "READ THE STORY", href: base + "story.html", cls: "btn-red" }, { label: "FILE IT", cls: "btn-ghost" }]],
-    "notes.html": ["FIELD NOTICE // NOTES", "Build logs, three times a week.",
-      "<p>Build logs, three times a week. What is actually working with AI, found empirically, no hype.</p>",
-      [{ label: "RSS FEED", href: base + "notes.xml", cls: "btn-red" }, { label: "FILE IT", cls: "btn-ghost" }]],
-    "resume.html": ["FIELD NOTICE // RESUME", "Print / save as PDF.",
-      "<p>Use the button below to print this page or save it as a PDF. The site machinery does not print.</p>",
-      [{ label: "PRINT / SAVE PDF", cls: "btn-red", fn: function () { window.print(); } }, { label: "FILE IT", cls: "btn-ghost" }]]
+  /* ---------- project quick-view modals (home grid; never WildClash) ---------- */
+  var QUICK = {
+    "andola": ["ANDOLA", "OPERATING BUSINESS", "A commercial and residential landscaping company in the Charlotte area.", "work/andola.html"],
+    "backseat": ["BACKSEAT", "LIVE, OPEN SOURCE", "A bridge that lets an AI architect on my phone drive Cline in VS Code on my PC, through GitHub. V0.9.14 shipped.", "work/backseat.html"],
+    "bookvera": ["Bookvera", "IN DEVELOPMENT", "An AI bookkeeping plugin for QuickBooks Online that keeps small-business books clean in the background.", "work/bookvera.html"],
+    "dowser": ["DOWSER", "IN DEVELOPMENT", "An AI outbound engine that finds prospects and turns cold outreach into booked meetings.", "work/dowser.html"],
+    "carolina-trade-sites": ["Carolina Trade Sites", "IN DEVELOPMENT", "Productized website design for Charlotte home-service companies, built by AI and audited by humans.", "work/carolina-trade-sites.html"],
+    "deal-snipers": ["DEAL SNIPERS", "PIPELINE PAUSED", "A multi-agent system that hunts deep discounts, verifies them against price history, and posts the real ones. Posting is paused at the Amazon wall; the scout still watches.", "work/deal-snipers.html"],
+    "neverreteach": ["NeverReteach", "LIVE, OPEN SOURCE", "A self-building memory wiki for AI coding agents. Teach each lesson once; it files itself and loads on every future project.", "work/neverreteach.html"],
+    "continuous-ai": ["CONTINUOUS AI", "IN DEVELOPMENT", "A new kind of AI that runs continuously instead of in turns, with persistent state. First job: drive a PC screen.", "work/continuous-ai.html"],
+    "muse-pc": ["Muse PC", "LIVE, ON HIS PC", "A desktop app that gives Muse hands on Darek's PC: command line, scripting, and GUI control over a relay that works from any network.", "work/muse-pc.html"],
+    "frontier": ["FRONTIER", "IN DEVELOPMENT", "A browser strategy game rebuilt from an OpenFront fork into a different game, one gated phase at a time.", "work/frontier.html"]
   };
-  try {
-    if (!sessionStorage.getItem("kit-notice")) {
-      var n = NOTICES[page];
-      if (n) {
-        setTimeout(function () {
-          sessionStorage.setItem("kit-notice", "1");
-          openPop("notice", n[0], n[1], n[2], n[3]);
-        }, 1100);
-      }
+  if (isHome) {
+    Object.keys(QUICK).forEach(function (slug) {
+      var card = document.querySelector(".skin-" + (slug === "carolina-trade-sites" ? "cts" : slug === "deal-snipers" ? "snipers" : slug === "continuous-ai" ? "continuous" : slug === "muse-pc" ? "musepc" : slug));
+      if (!card) return;
+      var body = card.querySelector(".body");
+      if (!body) return;
+      var btn = document.createElement("button");
+      btn.className = "qv";
+      btn.type = "button";
+      btn.textContent = "QUICK VIEW";
+      btn.addEventListener("click", function () {
+        var q = QUICK[slug];
+        openPop("source", "QUICK VIEW // " + q[1], q[0], "<p>" + q[2] + "</p>",
+          [{ label: "OPEN THE FILE >>", href: base + q[3], cls: "btn-green" },
+           { label: "CLOSE", cls: "btn-ghost" }]);
+      });
+      body.appendChild(btn);
+    });
+  }
+
+  /* ---------- welcome popup (home only, once per session) ---------- */
+  function once(key) {
+    try {
+      if (sessionStorage.getItem(key)) return false;
+      sessionStorage.setItem(key, "1");
+      return true;
+    } catch (e) { return false; }
+  }
+  if (isHome) {
+    if (once("w2-welcome")) {
+      setTimeout(function () {
+        openPop("notice", "WELCOME // FIRST TIME HERE?", "Darek Anderson, Matthews, NC.",
+          "<p>I run a landscaping business and ship software with AI as the builder. This site is the record: 11 case files, field notes, and a resume. Every page is designed differently, on purpose.</p>",
+          [{ label: "SEE THE WORK", href: "#work", cls: "btn-green", fn: null },
+           { label: "WORK WITH ME", cls: "btn-yellow", fn: function () { setTimeout(openContact, 60); } },
+           { label: "JUST LOOKING", cls: "btn-ghost" }]);
+      }, 1100);
     }
-  } catch (e) { /* private mode: no notice, no harm */ }
+  } else {
+    /* ---------- per-page notices (once per session; no WildClash entry, by rule) ---------- */
+    var NOTICES = {
+      "work/andola.html": ["FIELD NOTICE // EXP-01", "$43.6K revenue. $20.6K net.",
+        "<p>$43.6K revenue and $20.6K net in the first eight months on the books. If a number is not in QuickBooks, it is not on this page.</p>",
+        [{ label: "ANDOLALANDSCAPING.COM", href: "https://andolalandscaping.com", cls: "btn-red" }, { label: "FILE IT", cls: "btn-ghost" }]],
+      "work/backseat.html": ["FIELD NOTICE // EXP-02", "V0.9.14 is the current build.",
+        "<p>v0.9.14 shipped with the timeout fix and checkpointing. It is agent-agnostic: any agentic AI that can use shell and git can sit in the architect seat, not just Muse.</p>",
+        [{ label: "OPEN THE REPO", href: "https://github.com/darek225/backseat", cls: "btn-red" }, { label: "FILE IT", cls: "btn-ghost" }]],
+      "work/bookvera.html": ["FIELD NOTICE // EXP-03", "Bookvera is in development.",
+        "<p>An AI bookkeeping plugin for QuickBooks Online that keeps small-business books clean in the background.</p>",
+        [{ label: "OPEN THE APP", href: "https://acuity-lovat.vercel.app", cls: "btn-red" }, { label: "FILE IT", cls: "btn-ghost" }]],
+      "work/dowser.html": ["FIELD NOTICE // EXP-04", "Dowser is in development.",
+        "<p>An AI outbound engine that finds prospects and turns cold outreach into booked meetings.</p>",
+        [{ label: "OPEN THE DEMO", href: "https://dowser-peach.vercel.app", cls: "btn-red" }, { label: "FILE IT", cls: "btn-ghost" }]],
+      "work/carolina-trade-sites.html": ["FIELD NOTICE // EXP-05", "The demo hub is live.",
+        "<p>Productized website design for Charlotte home-service companies, built by AI and audited by humans.</p>",
+        [{ label: "OPEN THE HUB", href: "https://carolina-trade-sites.vercel.app", cls: "btn-red" }, { label: "FILE IT", cls: "btn-ghost" }]],
+      "work/deal-snipers.html": ["FIELD NOTICE // EXP-06", "Only verified deals get posted.",
+        "<p>A multi-agent system that hunts deep discounts, verifies them, and posts the real ones automatically. Posts only deals verified against price history.</p>",
+        [{ label: "OPEN THE HUB", href: "https://dealsnipers.github.io/deal-snipers-links/", cls: "btn-red" }, { label: "FILE IT", cls: "btn-ghost" }]],
+      "work/neverreteach.html": ["FIELD NOTICE // EXP-08", "Teach each lesson once.",
+        "<p>A self-building memory wiki for AI coding agents. Teach each lesson once; it files itself and loads on every future project.</p>",
+        [{ label: "OPEN THE REPO", href: "https://github.com/darek225/neverreteach", cls: "btn-red" }, { label: "FILE IT", cls: "btn-ghost" }]],
+      "study.html": ["FIELD NOTICE // THE STUDY", "What I'm thinking.",
+        "<p>Longer writing on the ideas in The Hypothesis: what AI is actually good for, found empirically. Published here as field notes grow into essays.</p>",
+        [{ label: "READ THE STORY", href: base + "story.html", cls: "btn-red" }, { label: "FILE IT", cls: "btn-ghost" }]],
+      "notes.html": ["FIELD NOTICE // NOTES", "Build logs, three times a week.",
+        "<p>Build logs, three times a week. What is actually working with AI, found empirically, no hype.</p>",
+        [{ label: "RSS FEED", href: base + "notes.xml", cls: "btn-red" }, { label: "FILE IT", cls: "btn-ghost" }]],
+      "resume.html": ["FIELD NOTICE // RESUME", "Print / save as PDF.",
+        "<p>Use the button below to print this page or save it as a PDF. The site machinery does not print.</p>",
+        [{ label: "PRINT / SAVE PDF", cls: "btn-red", fn: function () { window.print(); } }, { label: "FILE IT", cls: "btn-ghost" }]]
+    };
+    var n = NOTICES[page];
+    if (n && once("kit-notice")) {
+      setTimeout(function () { openPop("notice", n[0], n[1], n[2], n[3]); }, 1100);
+    }
+  }
 })();
