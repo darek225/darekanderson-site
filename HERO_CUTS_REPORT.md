@@ -195,4 +195,20 @@ lost to tool failures this pass).
 
 ## 9. Live verification
 
-(verified after merge — see below)
+Merged to main as `282ce87` (on top of the visual-fix lane's
+`daa1b4a`; clean rebase, harnesses re-run green post-rebase:
+harness2 150/150, harness3 36/36 FAIL 0). Fetched from
+`https://www.darekanderson.me` after the Vercel deploy — sha256
+(first 16) of production bytes match the local files byte-for-byte:
+
+- idle.mp4 `b6e6694ce8aa8652` MATCH
+- look-left-pp.mp4 `a1e417fc9c04b20c` MATCH
+- look-down.mp4 `7a3a536bf49a9f7e` MATCH
+- poke-top.mp4 `fc2cb91ed8b3c749` MATCH
+- android-neutral.jpg (new poster) `1823a6be72a0af19` MATCH
+- android-neutral-wide2.jpg (old-base still) `030d9c3d10d5baa5` MATCH
+- android-hero.js `8c115bf379646303` MATCH
+
+Not verified here: the lived feel in a real browser (no browser in
+this lane) — the rest-cycle pacing and the cross-base still swap
+want Darek's eyes, same standing caveat as prior passes.
