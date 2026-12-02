@@ -241,4 +241,17 @@ measures at its floor.
 
 ## LIVE VERIFICATION
 
-(appended after merge + deploy below)
+Merged to main as `3bc4e2a` (merge of mobile-pass `ebc8fe1`) and pushed
+2026-12-02. Production checked 2026-12-02 15:19–15:20 ET:
+
+- All five touched assets served by www.darekanderson.me are byte-identical
+  to this worktree (sha256): pass3.css `05e8f031…`, pass3.js `a46c92d3…`,
+  alive.css `27e1c72a…`, cd-rack.css `7f9db2b1…`, cd-rack-3d.js `b3ec9785…`.
+  The served pass3.css contains the MOBILE PASS block.
+- Fetched at a Pixel 8 mobile UA: `/`, `/work/wildclash.html`, `/cds.html`,
+  `/resume.html` all return 200; the home page references the new
+  pass3.css.
+- Merge-route note: `main` was checked out in the defectfix worktree
+  (holding its own unpushed local commits, left untouched), so the merge
+  was made in a temporary detached worktree at origin/main and pushed as
+  a fast-forward; no other lane's state was modified.
