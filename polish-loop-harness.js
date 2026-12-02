@@ -1,6 +1,6 @@
-/* POLISH LOOP harness — verifies batches 1-11 (passes 1-220):
+/* POLISH LOOP harness — verifies batches 1-12 (passes 1-240):
    - index.html loads polish-loop.css (after alive.css) + polish-loop.js
-   - CSS is well-formed (balanced braces) and carries all 220 pass blocks
+   - CSS is well-formed (balanced braces) and carries all 240 pass blocks
    - the reduced-motion block kills every polish-loop animation
    - polish-loop.js runs clean in a stub DOM: taskbar clock appears in
      XP format, reroll click wires the feedback classes, shadow vars
@@ -41,7 +41,7 @@ ok("index.html loads polish-loop.js", html.includes('src="assets/polish-loop.js"
 let depth = 0, minDepth = 0;
 for (const ch of css) { if (ch === "{") depth++; if (ch === "}") depth--; if (depth < minDepth) minDepth = depth; }
 ok("CSS braces balanced", depth === 0 && minDepth === 0, "depth=" + depth);
-for (let n = 1; n <= 220; n++) {
+for (let n = 1; n <= 240; n++) {
   ok("CSS carries PASS " + n + " block", new RegExp("PASS " + n + " \\u2014").test(css));
 }
 const rm = css.slice(css.lastIndexOf("prefers-reduced-motion:reduce"));
@@ -122,6 +122,7 @@ function makeEl(tag) {
 }
 const tray = makeEl("span"), reroll = makeEl("button"), grid = makeEl("div"), card = makeEl("article");
 const tab = makeEl("button"), rootEl = makeEl("html");
+const tankWrapEl = makeEl("div"), tankHintEl = makeEl("p");
 const bodyEl = makeEl("body");
 bodyEl.firstChild = null;
 bodyEl.insertBefore = function(c) { this.children.unshift(c); return c; };
@@ -131,7 +132,8 @@ const sandbox = {
     documentElement: rootEl,
     body: bodyEl,
     getElementById: id => id === "reroll" ? reroll : id === "grid" ? grid : null,
-    querySelector: sel => sel.includes("xp-tray") ? tray : null,
+    querySelector: sel => sel.includes("xp-tray") ? tray
+      : sel === ".tank-wrap" ? tankWrapEl : sel === ".tank-hint" ? tankHintEl : null,
     querySelectorAll: sel => sel.includes(".era-xp .card") ? [card]
       : sel.includes(".era-xp .tab") ? [tab] : [],
     createElement: t => makeEl(t)
@@ -153,7 +155,7 @@ vm.runInContext(js, sandbox);
 const T = sandbox.window.__plTest;
 
 ok("polish-loop.js executes in stub DOM", !!T);
-ok("test hook reports 220 passes", T && T.passes === 220);
+ok("test hook reports 240 passes", T && T.passes === 240);
 ok("clock element appended to tray", tray.children.length === 1 && tray.children[0].className === "pl-clock");
 ok("clock text is XP format", /^\d{1,2}:\d{2} [AP]M$/.test(T.clockText()), T.clockText());
 /* batch 5: the clock is a split-node build (pass 83) */
@@ -321,6 +323,43 @@ ok("tray middle light present (pass 218)", css.includes(".xp-tray:hover .xp-tdot
 ok("tray middle transition killed under reduced motion", rm.includes("xp-tdot:nth-child(2)"));
 ok("ornament press turn present (pass 219)", css.includes("rotate(225deg)"));
 ok("skip link press present (pass 220)", css.includes(".pl-skip:active{transform:translateY(1px)}"));
+
+/* ---------- batch 12: state-pass spot checks + ping hook ---------- */
+ok("stat figure half-light present (pass 221)", css.includes(".stat:focus-visible b")
+  && css.includes("text-shadow:0 0 8px rgba(11,118,196,.45)"));
+ok("stat figure transition killed under reduced motion", rm.includes("body.t-gloss .era-gloss .stat b,"));
+ok("sonar press ping present (pass 222)", css.includes(".tank-hint.pl-ping::after{animation:pl-sonar 2.6s ease-out 1}"));
+ok("sonar press ping killed under reduced motion", rm.includes(".tank-hint.pl-ping::after"));
+ok("filing edge press bleed present (pass 223)", css.includes(".era-doors .door:active p:last-of-type"));
+ok("readout value stagger present (pass 224)", css.includes(".era-source:target .readout .row .val{color:#fff}")
+  && css.includes(".row:nth-child(6) .val{transition-delay:.35s}"));
+ok("reticle half amber present (pass 225)", css.includes(".door:focus-within:not(:active) .no::before")
+  && css.includes("border-top-color:rgba(255,176,0,.5)"));
+ok("task caret arrival present (pass 226)", css.includes(".era-xp:target .xp-task::after"));
+ok("task caret killed under reduced motion", rm.includes(".era-xp:target .xp-task::after"));
+ok("pin press flat present (pass 227)", css.includes(".scrap:active::after{transform:rotate(0) scale(.95)}"));
+ok("tagline focus stair present (pass 228)", css.includes(".ah-dialog a:focus-visible")
+  && css.includes("text-shadow:0 0 12px var(--ah-edge,#7fd4ff)"));
+ok("colophon press cycle present (pass 229)", css.includes(".term:active .colophon"));
+ok("colophon press cycle killed under reduced motion", rm.includes(".term:active .colophon"));
+ok("nav trio press steps present (pass 230)", css.includes('a[href$="search.html"]:active')
+  && css.includes('a[href$="cds.html"]:active'));
+ok("drop cap keyboard fill present (pass 231)", css.includes(".screed:focus-within p:nth-of-type(2)::first-letter"));
+ok("marquee footer-tab hold present (pass 232)", css.includes(".term:focus-within .pl-mtrack{animation-play-state:paused}"));
+ok("scroll cue ring takes the edge light (pass 233)", css.includes("body.t-gloss .ah-scroll:focus-visible{outline-color:var(--ah-edge,#7fd4ff)}"));
+ok("door tick tab hold present (pass 234)", css.includes(".era-fallout .door:focus-within .no{animation-play-state:paused}"));
+ok("reticle arrival posts present (pass 235)", css.includes(".era-fallout:target .door:not(:active) .no::before"));
+ok("hint arrival glow present (pass 236)", css.includes(".era-aero:target .tank-hint"));
+ok("ornament arrival turn present (pass 237)", css.includes(".era-news:target .screed:not(:active) .big::after"));
+ok("entry number arrival ink present (pass 238)", css.includes(".era-medieval:target .entry-no{color:#5f2413}"));
+ok("CONTACT press step present (pass 239)", css.includes(".kit-top nav a.hot:active"));
+ok("CONTACT gold light present (pass 240)", css.includes(".kit-top nav a.hot:focus-visible")
+  && css.includes("text-shadow:0 0 9px rgba(255,190,60,.8)"));
+ok("ping hook wired", T.pingWired === true);
+tankWrapEl.fire("pointerdown");
+ok("wrap press lands the ping class (pass 222)", tankHintEl.classList.contains("pl-ping"));
+tankHintEl.fire("animationend");
+ok("ping class leaves on animationend (pass 222)", !tankHintEl.classList.contains("pl-ping"));
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
