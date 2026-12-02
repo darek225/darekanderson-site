@@ -157,6 +157,52 @@ var win=document.getElementById("ah-window"); if(!win) return;
 var screen=document.getElementById("ah-screen"),
     vids=[document.getElementById("ah-vid-a"), document.getElementById("ah-vid-b")],
     still=document.getElementById("ah-still");
+/* ---------- still-life: the resting photograph, breathing ----------
+   #ah-life re-composites the photograph from a backdrop plate and a
+   subject cutout (split offline; at zero offset the composite IS the
+   photograph, recomposite MAD 0.14 at 156x88). At rest it fades in
+   over #ah-still and carries motion at the edge of perception: the
+   subject drifts a few px against the backdrop on the same lerped
+   gaze state as the whisper gaze (ONE RIGID LAYER — translate only,
+   no warp anywhere), and breathes 1.000->1.008 on an 8s ease about
+   a low origin (the chest), with a matching ~1px rise. A slow
+   screen-blend glow drifts the light by ~1-2%. Every bridge calls
+   setLife(false) FIRST: the stack fades out and its amplitude eases
+   to zero while the plain still is still up, so the still<->clip
+   boundary that follows is byte-for-byte the shipped one. Under
+   prefers-reduced-motion frameStep never runs, so the stack can be
+   visible but never moves (frozen photograph); under save-data it
+   never appears at all (two extra images is exactly what the mode
+   exists to skip). */
+var lifeEl=document.getElementById("ah-life"),
+    lifeBg=document.getElementById("ah-life-bg"),
+    lifeSubj=document.getElementById("ah-life-subj"),
+    lifeBreath=document.getElementById("ah-life-breath"),
+    lifeGlow=document.getElementById("ah-life-glow");
+var lifeOn=false, lifeAmp=0, lifeBreathV=0, lifePar={x:0,y:0};
+function setLife(on){
+  if(!lifeEl) return;
+  if(saveData) on=false;
+  on=!!on;
+  if(on===lifeOn) return;
+  lifeOn=on;
+  if(on) lifeEl.classList.add("ah-on"); else lifeEl.classList.remove("ah-on");
+  log.push(on?"life:on":"life:off");
+}
+function lifeStep(){
+  if(!lifeEl) return;
+  var now=Date.now();
+  var atRest=lifeOn && !bridging && pstate===S_IDLE && current==="idle" && heroVisible && !document.hidden;
+  lifeAmp += ((atRest?1:0)-lifeAmp)*0.03;
+  if(!atRest && lifeAmp<0.002) lifeAmp=0;
+  var b=(Math.sin((now%8000)/8000*Math.PI*2-Math.PI/2)+1)/2; /* 0..1, 8s breath */
+  lifeBreathV=b;
+  if(lifeBreath) lifeBreath.style.transform="translateY("+(-1.2*lifeAmp*b).toFixed(2)+"px) scale("+(1+0.008*lifeAmp*b).toFixed(4)+")";
+  lifePar.x=gz.x*3*lifeAmp; lifePar.y=gz.y*2*lifeAmp;
+  if(lifeSubj) lifeSubj.style.transform="translate3d("+lifePar.x.toFixed(2)+"px,"+lifePar.y.toFixed(2)+"px,0)";
+  if(lifeBg) lifeBg.style.transform="translate3d("+(-gz.x*1.2*lifeAmp).toFixed(2)+"px,"+(-gz.y*0.8*lifeAmp).toFixed(2)+"px,0)";
+  if(lifeGlow) lifeGlow.style.opacity=(lifeAmp*(0.03+0.02*Math.sin(now/23000*Math.PI*2))).toFixed(3);
+}
 if(!vids[0]) return;
 var SRC={idle:"assets/video/hero-clips/idle.mp4","look-left":"assets/video/hero-clips/look-left-pp.mp4","look-right":"assets/video/hero-clips/look-right-pp.mp4","poke-left":"assets/video/hero-clips/poke-left.mp4","poke-right":"assets/video/hero-clips/poke-right.mp4","poke-nose":"assets/video/hero-clips/poke-nose.mp4","poke-top":"assets/video/hero-clips/poke-top.mp4","look-down":"assets/video/hero-clips/look-down.mp4","look-up":"assets/video/hero-clips/look-up.mp4",smirk:"assets/video/hero-clips/smirk.mp4","reach-poke":"assets/video/hero-clips/reach-poke.mp4",laugh:"assets/video/hero-clips/laugh.mp4",stare:"assets/video/hero-clips/stare.mp4",cock:"assets/video/hero-clips/cock.mp4",nod:"assets/video/hero-clips/nod.mp4"};
 /* ================= HERO-CUTS PASS (Dec 2) =================
@@ -263,6 +309,7 @@ window.__androidTest={
   pickAmbient:function(){ return pickAmbient(); },
   aimFor:function(el){ return computeAim(el); },
   gaze:function(){ return {x:gz.x,y:gz.y,tx:tx,ty:ty}; },
+  life:function(){ return {on:lifeOn,amp:lifeAmp,breath:lifeBreathV,parX:lifePar.x,parY:lifePar.y,el:!!lifeEl}; },
   step:function(n){ for(var i=0;i<(n||1);i++) frameStep(); },
   glitch:function(){ return glitchOnce(150); },
   ambient:{ clamp:clampAmbient, contrast:plateContrast, sample:sampleAmbient,
@@ -278,6 +325,10 @@ if(reduce||saveData){
   });
   /* still preload spokes quietly so a tap can play one */
   preload(function(){clipsReady=true;});
+  /* still-life: visible here only under reduced-motion, and frozen —
+     frameStep never runs in this branch, so no transform is ever
+     written. Under save-data setLife suppresses itself. */
+  setLife(true);
   /* ambient light: one static sample from the poster frame, no tracking */
   setTimeout(sampleAmbient,700);
 } else {
@@ -288,6 +339,7 @@ if(reduce||saveData){
      bridge. The ambient sampler falls back to the still, so the
      glass still takes the scene's light from the photograph. */
   if(still) still.classList.add("ah-on");
+  setLife(true); /* still-life: rest from the first frame */
   vids[0].pause(); vids[0].classList.remove("ah-on");
   preload(function(){clipsReady=true; log.push("spokes-preloaded");});
   armAmbient();
@@ -423,6 +475,11 @@ function sampleAmbient(){
    or spoke whose "ended" never arrives — no frozen holds. */
 var bridging=false, bridgeNext=null, bridgeGen=0, watchdogTimer=null;
 function bridgeTo(name){
+  /* still-life: the living stack leaves BEFORE anything else moves —
+     it fades out over the plain still (which is up or rising on the
+     shipped schedule) and lifeStep eases its amplitude to zero, so
+     the boundary that follows is the shipped still<->clip one. */
+  setLife(false);
   if(bridging){ bridgeNext={name:name}; return; }
   bridging=true;
   var gen=++bridgeGen;
@@ -460,6 +517,10 @@ function bridgeTo(name){
       if(still){ if(still.getAttribute("src")!==STILLS[inBase]) still.src=STILLS[inBase]; still.classList.add("ah-on"); }
       current="idle"; curFile=inFile; busy=false; pstate=S_IDLE; hubSeg=segName;
       log.push("play:idle(still)");
+      /* still-life: the photograph is up and staying up — the living
+         stack fades back in over it (its composite is the same
+         photograph) and the breath eases back in via lifeAmp. */
+      setLife(true);
       setTimeout(function(){
         if(gen!==bridgeGen) return;
         bridging=false;
@@ -847,6 +908,7 @@ function frameStep(){
     win.style.setProperty("--sheen-x",Math.round(50+cx*38)+"%");
     win.style.setProperty("--sheen-y",Math.round(26+cy*26)+"%");
   }
+  lifeStep();
 }
 if(!reduce)(function loop(){ frameStep(); requestAnimationFrame(loop); })();
 /* ---------- digital glitches on the hero windows: REMOVED ----------

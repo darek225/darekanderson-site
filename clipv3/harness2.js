@@ -75,6 +75,12 @@ function buildWorld() {
   const va = makeEl("video"); va._cls = "ah-vid"; va.classList = classList(va); els["ah-vid-a"] = va;
   const vb = makeEl("video"); vb._cls = "ah-vid"; vb.classList = classList(vb); els["ah-vid-b"] = vb;
   const still = makeEl("img"); still._src = "assets/photos/android-base-real.webp"; still._cls = "ah-on"; still.classList = classList(still); els["ah-still"] = still;
+  /* still-life: the living stack mirrors the shipped markup */
+  const life = makeEl("div"); els["ah-life"] = life;
+  const lifeBg = makeEl("img"); lifeBg._src = "assets/photos/android-backdrop.webp"; els["ah-life-bg"] = lifeBg;
+  const lifeSubj = makeEl("div"); els["ah-life-subj"] = lifeSubj;
+  const lifeBreath = makeEl("div"); els["ah-life-breath"] = lifeBreath;
+  const lifeGlow = makeEl("div"); els["ah-life-glow"] = lifeGlow;
   /* hero-ui: ah-status / ah-mode elements no longer exist in index.html;
      getElementById returns null for them, as in production */
   const line = makeEl("p"); els["ah-line"] = line;
@@ -153,6 +159,18 @@ eq(S().playing, false, "rest: no video playing at rest (idle-likeness)");
 eq(S().stillSrc, "android-base-real.webp", "rest: still is the real-photo base (idle-likeness)");
 ok(!S().onA && !S().onB, "rest: both videos dark at rest (idle-likeness)");
 
+/* still-life contract: at rest the photograph is composited from
+   the backdrop plate + subject cutout and carries edge-of-
+   perception motion; the stack leaves before any bridge and its
+   amplitude freezes out, so boundaries stay the shipped ones. */
+ok(T.life && typeof T.life === "function", "life: test hook exposed");
+eq(T.life().el, true, "life: stack element found");
+eq(T.life().on, true, "life: stack visible at rest from init");
+T.step(120);
+ok(T.life().amp > 0.9, "life: amplitude eases to ~1 at rest (got " + T.life().amp + ")");
+ok(T.life().breath >= 0 && T.life().breath <= 1, "life: breath phase within [0,1] (got " + T.life().breath + ")");
+ok(Math.abs(T.life().parX) <= 3.01 && Math.abs(T.life().parY) <= 2.01, "life: parallax bounded at 3px/2px (got " + T.life().parX + "/" + T.life().parY + ")");
+
 /* hero-ui ambient light: sampler guards + contrast clamp */
 ok(T.ambient && typeof T.ambient.clamp === "function", "ambient clamp exposed");
 eq(T.ambient.sample(), null, "ambient sample no-ops without canvas 2d (stub env)");
@@ -168,6 +186,7 @@ eq(T.ambient.state(), null, "ambient state null before first sample");
 
 /* bridge entry: look */
 T.look("left");
+eq(T.life().on, false, "life: stack leaves the moment a bridge starts (still-life)");
 eq(S().stillOn, true, "bridge: still fades in on look request");
 eq(S().current, "idle", "bridge: still idle during fade-in");
 advance(FWD);
@@ -175,12 +194,16 @@ eq(S().current, "look-left", "bridge: look-left playing after swap");
 eq(S().src, "look-left-pp.mp4", "bridge: ping-pong file");
 eq(S().stillOn, false, "bridge: still faded out over spoke");
 eq(S().bridging, false, "bridge: bridge complete");
+T.step(90);
+ok(T.life().amp < 0.1, "life: amplitude frozen out while a spoke plays (got " + T.life().amp + ")");
+eq(T.life().on, false, "life: stack stays down while a spoke plays");
 /* spoke end -> bridge home */
 w.sandbox.window.__activeEl = null;
 (function () { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; a.fire("ended"); })();
 eq(S().stillOn, true, "exit bridge: still in at spoke end");
 advance(FWD);
 eq(S().current, "idle", "exit bridge: back on idle");
+eq(T.life().on, true, "life: stack returns with the photograph at rest (still-life)");
 
 /* hero-regen state machine: one spoke at a time; a poke during a
    spoke BUFFERS (queue depth 1) and plays the moment the spoke ends;
@@ -446,6 +469,21 @@ ok(js.includes("TAGLINE_LINES"), "JS: TAGLINE_LINES list present");
 ok(js.includes("armed robot dogs in Haiti"), "JS: seeded tagline present");
 ok(/TAGLINE_LINES\.length\)\{[^}]*display="none"/.test(js.replace(/\s+/g, " ")), "JS: empty list hides slot");
 ok(fs.existsSync(ROOT + "/assets/photos/android-neutral.jpg"), "poster file exists");
+/* still-life statics: the layer files exist, the markup carries the
+   stack inside #ah-gaze, the CSS carries the layer rules, and the
+   JS carries the life module with its bounds (3px/2px parallax,
+   1.008 breath ceiling, 8s breath). */
+ok(fs.existsSync(ROOT + "/assets/photos/android-backdrop.webp"), "life: backdrop plate exists");
+ok(fs.existsSync(ROOT + "/assets/photos/android-subject.webp"), "life: subject cutout exists");
+ok(html.includes('id="ah-life"'), "HTML: living stack present");
+ok(html.includes('id="ah-life-bg" src="assets/photos/android-backdrop.webp"'), "HTML: backdrop layer wired");
+ok(html.includes('src="assets/photos/android-subject.webp"'), "HTML: subject layer wired");
+ok(css.includes("#ah-life"), "CSS: living stack rule");
+ok(css.includes("#ah-life-breath"), "CSS: breath layer rule (low origin)");
+ok(js.includes("function setLife") && js.includes("function lifeStep"), "JS: life module present");
+ok(js.includes("0.008*lifeAmp"), "JS: breath ceiling is 1.008");
+ok(js.includes("gz.x*3*lifeAmp") && js.includes("gz.y*2*lifeAmp"), "JS: parallax bounded at 3px/2px off the gaze state");
+ok(js.includes("setLife(false)") && js.includes("setLife(true)"), "JS: bridges drop the stack, rest restores it");
 
 console.log("PASS " + PASS + " FAIL " + FAIL);
 process.exit(FAIL ? 1 : 0);
