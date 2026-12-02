@@ -1,6 +1,6 @@
-/* POLISH LOOP harness — verifies batches 1-9 (passes 1-180):
+/* POLISH LOOP harness — verifies batches 1-10 (passes 1-200):
    - index.html loads polish-loop.css (after alive.css) + polish-loop.js
-   - CSS is well-formed (balanced braces) and carries all 180 pass blocks
+   - CSS is well-formed (balanced braces) and carries all 200 pass blocks
    - the reduced-motion block kills every polish-loop animation
    - polish-loop.js runs clean in a stub DOM: taskbar clock appears in
      XP format, reroll click wires the feedback classes, shadow vars
@@ -41,7 +41,7 @@ ok("index.html loads polish-loop.js", html.includes('src="assets/polish-loop.js"
 let depth = 0, minDepth = 0;
 for (const ch of css) { if (ch === "{") depth++; if (ch === "}") depth--; if (depth < minDepth) minDepth = depth; }
 ok("CSS braces balanced", depth === 0 && minDepth === 0, "depth=" + depth);
-for (let n = 1; n <= 180; n++) {
+for (let n = 1; n <= 200; n++) {
   ok("CSS carries PASS " + n + " block", new RegExp("PASS " + n + " \\u2014").test(css));
 }
 const rm = css.slice(css.lastIndexOf("prefers-reduced-motion:reduce"));
@@ -153,7 +153,7 @@ vm.runInContext(js, sandbox);
 const T = sandbox.window.__plTest;
 
 ok("polish-loop.js executes in stub DOM", !!T);
-ok("test hook reports 180 passes", T && T.passes === 180);
+ok("test hook reports 200 passes", T && T.passes === 200);
 ok("clock element appended to tray", tray.children.length === 1 && tray.children[0].className === "pl-clock");
 ok("clock text is XP format", /^\d{1,2}:\d{2} [AP]M$/.test(T.clockText()), T.clockText());
 /* batch 5: the clock is a split-node build (pass 83) */
@@ -266,6 +266,31 @@ ok("tab press settle present (pass 179)", css.includes(".era-xp .tab:active"));
 ok("SECTION letters glow present (pass 180)", css.includes("text-shadow:0 0 6px rgba(255,255,255,.55)"));
 ok("colophon focus cycle killed under reduced motion", rm.includes(".term:has(a:focus-visible) .colophon"));
 ok("batch-9 transitions killed under reduced motion", rm.includes(".readout .val,.ah-dialog::after,.ah-dialog a"));
+
+/* ---------- batch 10: state-pass spot checks (CSS-only batch) ---------- */
+ok("SEARCH focus glow present (pass 181)", css.includes('a[href$="search.html"]:focus-visible'));
+ok("stat hint press azure present (pass 182)", css.includes(".stat:active .src{color:#0b76c4"));
+ok("filing edge slow release present (pass 183)", css.includes("box-shadow .45s ease"));
+ok("hint glow palette-fed present (pass 184)", css.includes("box-shadow:0 0 22px hsl(var(--plx-hW)"));
+ok("machines target blink present (pass 185)", css.includes(".era-source:target .readout .row .name::before"));
+ok("chosen tab filter snap present (pass 186)", css.includes(".tab:not(.pl-chosen)"));
+ok("reticle release tempo present (pass 187)", css.includes("border-color .25s ease"));
+ok("reticle press tempo present (pass 187)", css.includes("border-color .18s ease"));
+ok("stamp grain second step present (pass 188)", css.includes("rgba(122,31,31,.19) 7px 8px"));
+ok("menu tick focus-within present (pass 189)", css.includes(".ah-menu:focus-within::before"));
+ok("badge letters keyboard present (pass 190)", css.includes(".term:has(a:focus-visible) .fbadge"));
+ok("start pill press present (pass 191)", css.includes(".xp-start:active"));
+ok("open link press step present (pass 192)", css.includes(".card:active .open{transform:translateX(6px)"));
+ok("door title press present (pass 193)", css.includes(".door h3 a:active{filter:brightness(1.3)"));
+ok("machines row wash present (pass 194)", css.includes(".readout .row:hover{background:rgba(255,102,0,.05)"));
+ok("study button focus warmth present (pass 195)", css.includes(".era-medieval .btn:focus-visible"));
+ok("tank target light present (pass 196)", css.includes(".era-aero:target .tank-wrap::before"));
+ok("menu press glow present (pass 197)", css.includes(".ah-menu a:active"));
+ok("fallout title amber press present (pass 198)", css.includes(".era-fallout .door:active h3{color:#ffb000}"));
+ok("scrap press present (pass 199)", css.includes(".era-medieval .scrap:active"));
+ok("skip link palette rim present (pass 200)", css.includes(".pl-skip:focus-visible"));
+ok("machines target blink killed under reduced motion", rm.includes(".era-source:target .readout .row .name::before"));
+ok("batch-10 transitions killed under reduced motion", rm.includes(".era-doors .door h3 a,.ah-menu a"));
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
