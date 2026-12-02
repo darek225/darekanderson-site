@@ -1,73 +1,162 @@
-/* Detroit-style android hero (Pass 2, criterion 14, amended).
-   Layered-photo rig: bg layer + face layer at different rates (2.5D).
-   Gaze follows pointer (clamped). Idle: looks around on its own.
-   UNCANNY BY REQUEST: lerp is a fraction too slow/smooth, stare holds,
-   blink is delayed + asymmetric (right lid trails left by ~90ms),
-   head tilt goes a degree too far.
-   CLICK/TAP = POKE at that point (NO talking): gaze snaps to poke point,
-   startle blink, recoil away from the poked side, zone reactions
-   (cheek / forehead-duck / nose cross-eye / shoulder shrug), HUD frame
-   flickers blue->yellow->red->blue, local ripple at poke point.
-   Recovers to follow/idle after ~1s. Reduced motion: static. */
+/* Detroit-screen android hero (Pass 3): HUB-AND-SPOKE CLIP PLAYER.
+   Every clip was generated from the same still and starts AND ends on the
+   identical neutral front frame. That shared frame is the seam-hider:
+   - idle.mp4 is the hub and loops.
+   - A spoke (look-left / look-right / poke-left / poke-right / poke-nose)
+     is only entered at idle's loop point (neutral frame) and only left at
+     the spoke's final frame (neutral again), with a ~120ms crossfade
+     between two stacked <video> elements (ping-pong). Never a mid-motion cut.
+   - Exception: a poke interrupts a look immediately (120ms blend) — pokes
+     outrank looks. Queue depth is 1; further pokes replace the queued one.
+   Triggers:
+   - Cursor sustained ~600ms in the hero's left/right third -> look spoke.
+     Center third -> stay on idle.
+   - Click/tap zones on the face: left third poke-left, right third
+     poke-right, center/nose box poke-nose, forehead/top band poke-nose
+     plus a CSS duck transform on the screen.
+   - HUD flickers on poke (no talking, ever). Subtle mouse-follow transform
+     rides on top of the whole screen.
+   Reduced motion or data-saver: poster still only; a tap still plays a
+   poke spoke if the clips have loaded, else just the HUD flicker. */
 (function(){
 "use strict";
-var stage=document.getElementById("android-hero"); if(!stage) return;
-var face=document.getElementById("ah-face"), bg=document.getElementById("ah-bg"),
-    lidL=document.getElementById("ah-lid-l"), lidR=document.getElementById("ah-lid-r"),
-    status=document.getElementById("ah-status");
+var win=document.getElementById("ah-window"); if(!win) return;
+var screen=document.getElementById("ah-screen"),
+    vids=[document.getElementById("ah-vid-a"), document.getElementById("ah-vid-b")],
+    status=document.getElementById("ah-status"), mode=document.getElementById("ah-mode");
+if(!vids[0]) return;
+var SRC={idle:"assets/video/hero-clips/idle.mp4","look-left":"assets/video/hero-clips/look-left.mp4","look-right":"assets/video/hero-clips/look-right.mp4","poke-left":"assets/video/hero-clips/poke-left.mp4","poke-right":"assets/video/hero-clips/poke-right.mp4","poke-nose":"assets/video/hero-clips/poke-nose.mp4"};
 var reduce=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var tx=0,ty=0,cx=0,cy=0,lastMove=Date.now(),pokeUntil=0,rx=0,ry=0, log=[];
-window.__androidTest={log:function(){return log.slice();},gaze:function(){return [Math.round(cx*100)/100,Math.round(cy*100)/100];},poke:function(x,y){doPoke(x,y);}};
-if(reduce){ log.push("reduced-motion: static"); return; }
-function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
-window.addEventListener("pointermove",function(e){
-  if(Date.now()<pokeUntil) return;
-  tx=clamp((e.clientX/window.innerWidth-.5)*2,-1,1);
-  ty=clamp((e.clientY/window.innerHeight-.5)*2,-1,1);
-  lastMove=Date.now();
-});
-setInterval(function(){
-  if(Date.now()-lastMove>3000 && Date.now()>pokeUntil){ tx=clamp(Math.sin(Date.now()/1700)*.85,-1,1); ty=clamp(Math.cos(Date.now()/2300)*.4,-1,1); if(Math.random()<.3) log.push("idle-gaze"); }
-},900);
-(function loop(){
-  cx+=(tx-cx)*.035; cy+=(ty-cy)*.035; /* too smooth, too slow — deliberate */
-  rx*=.88; ry*=.88;
-  face.style.transform="translate("+(cx*14+rx)+"px,"+(cy*10+ry)+"px) rotate("+(cx*2.4)+"deg)"; /* tilt a degree too far */
-  bg.style.transform="translate("+(cx*-6)+"px,"+(cy*-4)+"px) scale(1.06)";
-  requestAnimationFrame(loop);
-})();
-function blink(asym){
-  if(lidL){lidL.style.transform="scaleY(1)"; setTimeout(function(){lidL.style.transform="scaleY(0)";},130);}
-  if(lidR){ setTimeout(function(){lidR.style.transform="scaleY(1)"; setTimeout(function(){lidR.style.transform="scaleY(0)";},130);}, asym?90:0); }
-  log.push("blink"+(asym?"-asym":""));
+var saveData=!!(navigator.connection && navigator.connection.saveData);
+var log=[], cur=0, current="idle", pending=null, queued=null, busy=false, clipsReady=false;
+function active(){return vids[cur];} function idleEl(){return vids[1-cur];}
+window.__androidTest={
+  state:function(){return {current:current,busy:busy,pending:pending,queued:queued,playing:!active().paused,src:(active().currentSrc||"").split("/").pop()};},
+  log:function(){return log.slice();},
+  poke:function(zone){ requestSpoke(zone==="left"?"poke-left":zone==="right"?"poke-right":"poke-nose", true); },
+  look:function(dir){ requestSpoke(dir==="left"?"look-left":"look-right", false); }
+};
+if(reduce||saveData){
+  vids[0].removeAttribute("autoplay"); vids[0].pause();
+  log.push((reduce?"reduced-motion":"data-saver")+": poster only");
+  win.addEventListener("pointerdown",function(e){
+    if(e.target.closest("a")) return;
+    hudFlicker();
+    if(clipsReady){ var z=zoneOf(e); requestSpoke(z,true); }
+    log.push("tap-static");
+  });
+  /* still preload spokes quietly so a tap can play one */
+  preload(function(){clipsReady=true;});
+} else {
+  var pr=vids[0].play(); if(pr&&pr.catch) pr.catch(function(){log.push("autoplay-blocked");});
+  preload(function(){clipsReady=true; log.push("spokes-preloaded");});
 }
-(function schedule(){ setTimeout(function(){blink(true); schedule();}, 2600+Math.random()*2800); })();
+function preload(done){
+  var names=Object.keys(SRC), n=0;
+  names.forEach(function(k){
+    if(k==="idle"){ if(++n===names.length) done&&done(); return; }
+    var v=document.createElement("video"); v.muted=true; v.preload="auto"; v.src=SRC[k];
+    v.addEventListener("canplaythrough",function(){ if(++n===names.length) done&&done(); },{once:true});
+    setTimeout(function(){ if(++n===names.length) done&&done(); },4000); /* don't hang on one clip */
+  });
+}
+/* ---------- switching ---------- */
+function crossfadeTo(name){
+  var from=active(), to=idleEl();
+  to.loop = (name==="idle");
+  var start=function(){
+    to.currentTime=0;
+    var p=to.play(); if(p&&p.catch) p.catch(function(){});
+    to.classList.add("ah-on"); from.classList.remove("ah-on");
+    cur=1-cur; current=name; busy=(name!=="idle");
+    log.push("play:"+name);
+    if(name!=="idle"){
+      to.addEventListener("ended",function h(){ to.removeEventListener("ended",h); finishSpoke(); });
+    }
+  };
+  if((to.getAttribute("src")||"").indexOf(SRC[name])===-1 || to.readyState<2){
+    to.src=SRC[name];
+    var done=false;
+    to.addEventListener("canplay",function h(){ to.removeEventListener("canplay",h); if(!done){done=true;start();} });
+    setTimeout(function(){ if(!done){done=true;start();} },450);
+  } else start();
+}
+function finishSpoke(){
+  /* spoke ended exactly on the neutral frame: hand back to the hub */
+  if(queued){ var q=queued; queued=null; crossfadeTo(q); }
+  else crossfadeTo("idle");
+}
+function requestSpoke(name, isPoke){
+  if(current==="idle" && !busy){
+    if(isPoke){ crossfadeTo(name); }         /* idle is at neutral on its loop; poke may enter at loop point via pending */
+    else pending=name;                        /* looks wait for the exact loop point */
+    if(isPoke) pending=null;
+  } else if(busy && current.indexOf("look")===0 && isPoke){
+    crossfadeTo(name);                        /* poke interrupts a look now */
+  } else if(busy && isPoke){
+    queued=name;                              /* one deep, latest wins */
+  }
+  log.push("req:"+name+(isPoke?"(poke)":""));
+}
+/* idle loop-point watcher: execute a pending look exactly at the seam */
+setInterval(function(){
+  var a=active();
+  if(pending && current==="idle" && a.duration && (a.duration-a.currentTime)<0.16){
+    var p=pending; pending=null; crossfadeTo(p);
+  }
+},60);
+/* ---------- triggers ---------- */
+var zoneTimer=null, zoneName=null;
+win.addEventListener("pointermove",function(e){
+  var r=win.getBoundingClientRect();
+  var fx=(e.clientX-r.left)/r.width;
+  var z= fx<.36 ? "look-left" : fx>.64 ? "look-right" : null;
+  if(z!==zoneName){
+    zoneName=z; clearTimeout(zoneTimer);
+    if(z) zoneTimer=setTimeout(function(){ if(current==="idle") requestSpoke(z,false); },600);
+  }
+});
+function zoneOf(e){
+  var r=win.getBoundingClientRect();
+  var fx=(e.clientX-r.left)/r.width, fy=(e.clientY-r.top)/r.height;
+  /* calibrated to the wide frame (face centered: nose ~(.49,.50),
+     forehead band <.30, cheeks split at the nose) */
+  if(fy<.30) return "forehead";
+  if(fx>.43&&fx<.57&&fy>.40&&fy<.60) return "poke-nose";
+  if(fx<.49) return "poke-left";
+  if(fx>=.49) return "poke-right";
+  return "poke-nose";
+}
+win.addEventListener("pointerdown",function(e){
+  if(e.target.closest("a")) return;
+  var z=zoneOf(e);
+  hudFlicker(); ripple(e.clientX-win.getBoundingClientRect().left, e.clientY-win.getBoundingClientRect().top);
+  if(z==="forehead"){
+    screen.classList.add("ah-duck"); setTimeout(function(){screen.classList.remove("ah-duck");},520);
+    requestSpoke("poke-nose",true); log.push("poke:forehead(duck+nose)");
+  } else { requestSpoke(z,true); log.push("poke:"+z); }
+});
+/* ---------- dressing: HUD, ripple, screen follow ---------- */
 function hudFlicker(){
-  var cols=["#eab308","#dc2626","#2b6cb0"], i=0; status.style.color=cols[0];
+  if(!status) return;
+  var cols=["#eab308","#dc2626","#0d5a94"], i=0; status.style.color=cols[0]; status.textContent="STATUS: CONTACT DETECTED";
   var iv=setInterval(function(){ i++; if(i>=cols.length){clearInterval(iv); status.style.color=""; status.textContent="STATUS: IDLE // AWAITING INPUT"; return;} status.style.color=cols[i]; },140);
-  status.textContent="STATUS: CONTACT DETECTED";
 }
 function ripple(x,y){
   var r=document.createElement("span"); r.className="ah-ripple";
-  r.style.left=x+"px"; r.style.top=y+"px"; stage.appendChild(r);
+  r.style.left=x+"px"; r.style.top=y+"px"; win.appendChild(r);
   setTimeout(function(){r.remove();},650);
 }
-function doPoke(clientX,clientY){
-  var rect=face.getBoundingClientRect();
-  var px=(clientX-rect.left)/rect.width, py=(clientY-rect.top)/rect.height;
-  var zone = py<0.22 ? "forehead" : (px>0.36&&px<0.55&&py>0.30&&py<0.45) ? "nose"
-           : px<0.38 ? "left-cheek" : px>0.62 ? "right-cheek" : py>0.72 ? "shoulder" : "face";
-  tx=clamp((clientX/window.innerWidth-.5)*2,-1,1); ty=clamp((clientY/window.innerHeight-.5)*2,-1,1); /* gaze snaps toward poke */
-  cx=tx*.9; cy=ty*.9;
-  blink(false); hudFlicker(); ripple(clientX-stage.getBoundingClientRect().left, clientY-stage.getBoundingClientRect().top);
-  if(zone==="left-cheek"){ rx=16; ry=2; }
-  if(zone==="right-cheek"){ rx=-16; ry=2; }
-  if(zone==="forehead"){ ry=14; rx=0; }        /* duck */
-  if(zone==="nose"){ cx=0; cy=.55; tx=0; ty=.55; rx=0; ry=4; } /* cross-eyed down at nose */
-  if(zone==="shoulder"){ ry=-8; rx=(px<.5?7:-7); } /* shrug-side recoil */
-  pokeUntil=Date.now()+1000; lastMove=Date.now();
-  log.push("poke:"+zone);
-}
-stage.addEventListener("pointerdown",function(e){ doPoke(e.clientX,e.clientY); });
-log.push("init");
+var tx=0,ty=0,cx=0,cy=0,lastMove=Date.now();
+window.addEventListener("pointermove",function(e){
+  tx=(e.clientX/window.innerWidth-.5)*2; ty=(e.clientY/window.innerHeight-.5)*2; lastMove=Date.now();
+});
+if(!reduce)(function loop(){
+  cx+=(tx-cx)*.045; cy+=(ty-cy)*.045;
+  if(screen && !screen.classList.contains("ah-duck"))
+    screen.style.transform="translate("+(cx*10)+"px,"+(cy*7)+"px) rotate("+(cx*.7)+"deg) scale(1.05)";
+  if(mode) mode.textContent = busy?("MODE: "+current.toUpperCase().replace("-"," ")):(Date.now()-lastMove>3500?"MODE: OBSERVE":"MODE: TRACKING");
+  requestAnimationFrame(loop);
+})();
+log.push("init:player");
 })();
