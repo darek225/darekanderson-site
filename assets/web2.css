@@ -468,18 +468,6 @@ footer{scroll-margin-top:70px}
 .term ul{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}
 .term li b{font-family:var(--fm);font-size:9px;color:var(--accent);margin-right:8px;letter-spacing:.5px}
 .home-foot{max-width:var(--pagew);margin:0 auto;padding:22px 14px 10px}
-.video-band{
-  max-width:var(--pagew);margin:0 auto;padding:0 14px;
-}
-.video-band figure{
-  margin:0;border:var(--bw) solid var(--line);border-radius:var(--rad);overflow:hidden;
-  box-shadow:var(--shadow);background:#000;position:relative;
-}
-.video-band video{width:100%;height:auto;display:block;max-height:340px;object-fit:cover}
-.video-band figcaption{
-  position:absolute;left:0;bottom:0;background:var(--accent);color:#fff;
-  font-family:var(--fm);font-size:9px;font-weight:800;padding:6px 9px;letter-spacing:.5px;
-}
 .burst{ /* rotating starburst badge (home hero) */
   position:absolute;width:104px;height:104px;z-index:3;pointer-events:none;
   background:var(--accent2);color:#fff;
@@ -517,7 +505,7 @@ footer{scroll-margin-top:70px}
 }
 @media print{
   body{background:#fff;color:#000;animation:none}
-  .kit-top,.kit-marquee,.hire-pill,.site-nav,.pop-veil,.print-btn,.foot-nav,.video-band,.burst{display:none !important}
+  .kit-top,.kit-marquee,.hire-pill,.site-nav,.pop-veil,.print-btn,.foot-nav,.burst{display:none !important}
   .page{max-width:none}
   .chapter-title,.hero-name,.job-head h3,.edu-item h3,.resume-section>h2,.row-name,.timeline-title{color:#000}
   .chapter-gloss,.job-dates,.colophon p,.job ul,.job p,.skills-list,.chapter-body p{color:#222}
