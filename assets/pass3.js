@@ -130,3 +130,34 @@ window.__p3Test={components:function(){return comps.slice();},log:function(){ret
   bands.forEach(function(b){ io.observe(b); });
   if(window.__p3Test) window.__p3Test.bands=function(){ return document.querySelectorAll(".era-band.p3-inview").length; };
 })();
+
+/* ---------- 7. BACK TO TOP (polish pass, 2026-12-01) ----------
+   Pages that load enhance.js (work pages, notes, story, study) get a
+   .to-top button from it. The pages that don't (home, news, updates,
+   businesses, resume) had NO back-to-top at all — one half of the dock
+   defect. Inject the same control here, guarded so enhance.js pages
+   (and WildClash, which is out of scope) never get a duplicate. */
+(function(){
+  "use strict";
+  if (document.body.classList.contains("t-flash")) return;
+  if (document.querySelector(".to-top")) return;
+  var btn=document.createElement("button");
+  btn.className="to-top"; btn.type="button";
+  btn.textContent="↑ TOP"; btn.setAttribute("aria-label","Back to top");
+  document.body.appendChild(btn);
+  var ticking=false;
+  function update(){
+    var y=window.pageYOffset||document.documentElement.scrollTop;
+    if (y>600) btn.classList.add("visible"); else btn.classList.remove("visible");
+    ticking=false;
+  }
+  window.addEventListener("scroll",function(){
+    if(!ticking){ ticking=true; window.requestAnimationFrame(update); }
+  },{passive:true});
+  btn.addEventListener("click",function(){
+    var reduce=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
+  });
+  update();
+  if (window.__p3Test) window.__p3Test.toTop=function(){ return !!document.querySelector(".to-top"); };
+})();
