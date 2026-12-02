@@ -1,6 +1,6 @@
-/* POLISH LOOP harness — verifies batches 1-5 (passes 1-100):
+/* POLISH LOOP harness — verifies batches 1-6 (passes 1-120):
    - index.html loads polish-loop.css (after alive.css) + polish-loop.js
-   - CSS is well-formed (balanced braces) and carries all 100 pass blocks
+   - CSS is well-formed (balanced braces) and carries all 120 pass blocks
    - the reduced-motion block kills every polish-loop animation
    - polish-loop.js runs clean in a stub DOM: taskbar clock appears in
      XP format, reroll click wires the feedback classes, shadow vars
@@ -9,7 +9,9 @@
      hook pulses the grid, the count-up helper preserves suffixes,
      the skip link is built as the body's first child, the scroll-
      depth helper clamps its fractions, the batch-4 entry hooks
-     (task type-on, headline settle) stay unwired gracefully
+     (task type-on, headline settle) stay unwired gracefully, and
+     the batch-6 task pressed-inset hook stays unwired without the
+     taskbar
    - guard rails: polish-loop.js never references the hero player or
      the fishtank (other lanes own those), writes no innerHTML, and
      hardcodes no page copy (reveals transform existing text only)
@@ -39,7 +41,7 @@ ok("index.html loads polish-loop.js", html.includes('src="assets/polish-loop.js"
 let depth = 0, minDepth = 0;
 for (const ch of css) { if (ch === "{") depth++; if (ch === "}") depth--; if (depth < minDepth) minDepth = depth; }
 ok("CSS braces balanced", depth === 0 && minDepth === 0, "depth=" + depth);
-for (let n = 1; n <= 100; n++) {
+for (let n = 1; n <= 120; n++) {
   ok("CSS carries PASS " + n + " block", new RegExp("PASS " + n + " \\u2014").test(css));
 }
 const rm = css.slice(css.lastIndexOf("prefers-reduced-motion:reduce"));
@@ -50,7 +52,7 @@ for (const sel of ["pl-sheen", "pl-spin", "pl-crt", "pl-blink", "pl-rise", "pl-g
                    "pl-settle", "pl-neon", "pl-hdd",
                    "pl-sonar", "pl-hsettle", "pl-nopulse", "pl-menupulse", "pl-tickflash", "pl-traybreathe",
                    "pl-cuepulse", "pl-ruledraw", "pl-machlift", "pl-colopal", "pl-slugdraw", "pl-targetflash",
-                   "pl-pagelight"]) {
+                   "pl-pagelight", "pl-hintshimmer"]) {
   ok("keyframe " + sel + " defined", css.includes("@keyframes " + sel));
 }
 ok("reduced-motion block disables animations", rm.includes("animation:none!important"));
@@ -80,6 +82,8 @@ ok("colophon palette cycle disabled under reduced motion", rm.includes(".term:ho
 ok("slug draw disabled under reduced motion", rm.includes(".era-source.p3-inview .sec-title::after"));
 ok("target flash disabled under reduced motion", rm.includes(".era-band:target .sec-title"));
 ok("page light disabled under reduced motion", rm.includes(".pl-pagelight"));
+ok("hint shimmer disabled under reduced motion", rm.includes(".tank-hint.pl-ripple,"));
+ok("prompt palette cycle disabled under reduced motion", rm.includes(".term:hover>p:first-of-type,"));
 
 /* ---------- guard rails ---------- */
 ok("polish-loop.js never touches the hero player", !/ah-vid|ah-window|android-hero/.test(js));
@@ -141,7 +145,7 @@ vm.runInContext(js, sandbox);
 const T = sandbox.window.__plTest;
 
 ok("polish-loop.js executes in stub DOM", !!T);
-ok("test hook reports 100 passes", T && T.passes === 100);
+ok("test hook reports 120 passes", T && T.passes === 120);
 ok("clock element appended to tray", tray.children.length === 1 && tray.children[0].className === "pl-clock");
 ok("clock text is XP format", /^\d{1,2}:\d{2} [AP]M$/.test(T.clockText()), T.clockText());
 /* batch 5: the clock is a split-node build (pass 83) */
@@ -215,6 +219,9 @@ ok("stat count-up unwired without IntersectionObserver (graceful)", T.statCountW
 ok("page light built on arrival (pass 100)", T.pagelightBuilt === true);
 ok("page light element is in the body",
   bodyEl.children.some(c => c.className === "pl-pagelight"));
+
+/* ---------- batch 6: task pressed-inset hook ---------- */
+ok("task pressed-inset unwired without the taskbar (graceful)", T.taskPressedWired === false);
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
