@@ -1,6 +1,6 @@
-/* POLISH LOOP harness — verifies batches 1-6 (passes 1-120):
+/* POLISH LOOP harness — verifies batches 1-7 (passes 1-140):
    - index.html loads polish-loop.css (after alive.css) + polish-loop.js
-   - CSS is well-formed (balanced braces) and carries all 120 pass blocks
+   - CSS is well-formed (balanced braces) and carries all 140 pass blocks
    - the reduced-motion block kills every polish-loop animation
    - polish-loop.js runs clean in a stub DOM: taskbar clock appears in
      XP format, reroll click wires the feedback classes, shadow vars
@@ -41,7 +41,7 @@ ok("index.html loads polish-loop.js", html.includes('src="assets/polish-loop.js"
 let depth = 0, minDepth = 0;
 for (const ch of css) { if (ch === "{") depth++; if (ch === "}") depth--; if (depth < minDepth) minDepth = depth; }
 ok("CSS braces balanced", depth === 0 && minDepth === 0, "depth=" + depth);
-for (let n = 1; n <= 120; n++) {
+for (let n = 1; n <= 140; n++) {
   ok("CSS carries PASS " + n + " block", new RegExp("PASS " + n + " \\u2014").test(css));
 }
 const rm = css.slice(css.lastIndexOf("prefers-reduced-motion:reduce"));
@@ -84,6 +84,14 @@ ok("target flash disabled under reduced motion", rm.includes(".era-band:target .
 ok("page light disabled under reduced motion", rm.includes(".pl-pagelight"));
 ok("hint shimmer disabled under reduced motion", rm.includes(".tank-hint.pl-ripple,"));
 ok("prompt palette cycle disabled under reduced motion", rm.includes(".term:hover>p:first-of-type,"));
+ok("caret blink disabled under reduced motion", rm.includes(".row:hover .name::before"));
+
+/* ---------- batch 7: state-pass spot checks (CSS-only batch) ---------- */
+ok("SEARCH nav glow present (pass 129)", css.includes('a[href$="search.html"]:hover'));
+ok("caustic hover brighten present (pass 125)", css.includes(".era-aero:has(.tank-wrap:hover)::before"));
+ok("reticle amber press present (pass 127)", css.includes(".era-fallout .door:active .no::before"));
+ok("drop cap border lands present (pass 124)", css.includes("border-width:3px"));
+ok("CTA rim on press present (pass 130)", css.includes(".era-gloss .btn:active"));
 
 /* ---------- guard rails ---------- */
 ok("polish-loop.js never touches the hero player", !/ah-vid|ah-window|android-hero/.test(js));
@@ -145,7 +153,7 @@ vm.runInContext(js, sandbox);
 const T = sandbox.window.__plTest;
 
 ok("polish-loop.js executes in stub DOM", !!T);
-ok("test hook reports 120 passes", T && T.passes === 120);
+ok("test hook reports 140 passes", T && T.passes === 140);
 ok("clock element appended to tray", tray.children.length === 1 && tray.children[0].className === "pl-clock");
 ok("clock text is XP format", /^\d{1,2}:\d{2} [AP]M$/.test(T.clockText()), T.clockText());
 /* batch 5: the clock is a split-node build (pass 83) */
