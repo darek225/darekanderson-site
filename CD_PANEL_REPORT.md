@@ -193,7 +193,13 @@ controlled."
   hang-module → watchdog fallback at ~10s with the step named;
   module hung + fallback script blocked → fallback stage + note
   still appear.
-- **Live verification**: (filled in below after merge + push.)
+- **Live verification** (2026-12-02, after merge `d3e9bd2` →
+  main): production `cds.html` (sha256 `1ad20882…`),
+  `assets/cd-rack-3d.js` (`f85fcbfd…`) and `assets/cd-rack.css`
+  (`2202efe2…`) fetched from www.darekanderson.me are
+  byte-identical to the merged tree, and the production bytes
+  themselves were booted in the sandboxed Chromium: milestones
+  advanced to "running", veil off, no fallback.
 
 ## Open item — needs Darek's machine
 
