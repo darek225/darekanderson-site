@@ -137,3 +137,14 @@ item).
 `assets/photos/android-subject.webp`, harness extensions in
 `clipv3/harness2.js` + `harness3.js`, and `still-audit/`
 (build_layers.py, posture.py, life-smoke.js, rest screenshots).
+
+## Live verification
+
+Pushed to main as `9cd5c75` (still-life commit `dccffe7` merged over
+origin/main `0018049`; merged tree re-verified: harness2 233/0,
+harness3 45/0, polish-loop 426/426, bg 61/61, tank 11/11).
+2026-12-02 17:52 ET: production `assets/android-hero.js` (sha256
+f6026f5c…), `assets/photos/android-subject.webp` (a9086676…) and
+`assets/photos/android-backdrop.webp` (79853e16…) are byte-identical
+to the shipped files, and production `/` serves the `#ah-life`
+stack markup.
