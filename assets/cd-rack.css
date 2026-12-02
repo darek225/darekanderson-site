@@ -8,7 +8,7 @@
 /* author display rules below would otherwise override [hidden] */
 .cdr-rack[hidden], .cdr-rack-empty[hidden], .cdr-tray-empty[hidden],
 .cdr-info[hidden], .cdr-info-note[hidden], #cdr-player-disc[hidden],
-.cdr-stage[hidden], .cdr3d-stage[hidden], .cdr3d-nowplaying[hidden] { display: none !important; }
+.cdr-stage[hidden], .cdr3d-stage[hidden] { display: none !important; }
 
 body.t-chrome { background: linear-gradient(180deg, #dfe5ec 0%, #b9c3cf 34%, #98a5b5 100%); }
 body.t-chrome .page { background: transparent; }
@@ -211,10 +211,13 @@ body.t-chrome .page { background: transparent; }
    CD RACK 3D (cd-3d pass 2026-12-02; round 2 same day).
    ROUND 2: no box. When the 3D scene boots, the body gets
    .cdr3d-full and the stage goes fixed full-viewport: the room
-   IS the page. The album panel and the control bar stop being
-   web UI and become hardware: a brushed dark-metal deck bar
-   with chunky physical buttons and an inset LCD readout, and a
-   smoked metal-glass program panel floating in the room.
+   IS the page.
+   CD-PANEL pass (2026-12-02, later): the DOM album panel and
+   deck bar are GONE from the 3D path — every control now lives
+   on a floating panel inside the 3D room itself (canvas texture
+   on a furniture-scale screen, raycast buttons; see
+   assets/cd-rack-3d.js). What remains here is the stage shell,
+   the veil, and the boot-failure note the 2D fallback shows.
    The 2D player above stays as the fallback.
    ================================================================ */
 body.cdr3d-full { overflow: hidden; }
@@ -261,131 +264,28 @@ body.cdr3d-full .foot { display: none; }
   100% { transform: translate(0, 0); }
 }
 .cdr3d-hint {
-  position: absolute; left: 14px; bottom: 104px; margin: 0; z-index: 3;
+  position: absolute; left: 14px; bottom: 14px; margin: 0; z-index: 3;
   font-size: 11.5px; letter-spacing: .06em; color: #f3e5c3;
   background: rgba(12, 9, 6, .62); padding: 5px 9px; border-radius: 6px;
   border: 1px solid rgba(255, 220, 160, .25); pointer-events: none;
 }
-
-/* ---------- program panel: the deck's smoked-glass side display ---------- */
-.cdr3d-side {
-  position: absolute; top: 84px; right: 14px; bottom: 116px; width: 292px; z-index: 4;
-  overflow-y: auto; overscroll-behavior: contain;
-  color: #eadfc6; padding: 16px 16px 12px; border-radius: 10px;
-  background:
-    repeating-linear-gradient(90deg, rgba(255,255,255,.014) 0 1px, rgba(0,0,0,0) 1px 3px),
-    linear-gradient(180deg, rgba(43,45,50,.93), rgba(20,21,24,.95));
-  border: 1px solid #55585e;
-  box-shadow: 0 22px 44px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.6);
-  backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
+/* screen-reader-only live status (the visible readout is the
+   in-scene panel + the deck's own display) */
+.cdr3d-sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
-.cdr3d-side .cdr-h {
-  color: #d8c491; text-shadow: none; margin-top: 0;
-  font-family: "Arial Black", Arial, sans-serif; font-size: 11px; letter-spacing: .26em;
-  border-bottom: 1px solid rgba(255, 225, 170, .18); padding-bottom: 9px;
-}
-.cdr3d-side-art img {
-  width: 100%; height: auto; display: block; border-radius: 4px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255,255,255,.1); margin-bottom: 10px; background: #0d0a07;
-}
-.cdr3d-side-art img[src=""], .cdr3d-side-art img:not([src]) { display: none; }
-.cdr3d-side-title { margin: 0 0 3px; font-size: 19px; line-height: 1.25; color: #f6ecd2; }
-.cdr3d-side-meta { margin: 0 0 10px; font-size: 12.5px; color: #bfae8b; line-height: 1.5; }
-.cdr3d-side .cdr-info-note { background: #2b2413; color: #f0e3bb; border-left-color: #ffb300; }
-.cdr3d-side .cdr-tracks { color: #e6d9ba; padding-left: 20px; }
-.cdr3d-side .cdr-tracks li {
-  cursor: pointer; border-bottom: 1px solid rgba(255, 235, 190, .07);
-  font-family: "Courier New", monospace; font-size: 13.5px;
-}
-.cdr3d-side .cdr-tracks li:hover { background: rgba(255, 220, 150, .09); }
-.cdr3d-side .cdr-tracks li.is-playing { background: #0a1f13; color: #8dffce; box-shadow: inset 2px 0 0 #2bff9d; }
-.cdr3d-side .cdr-tracks li.is-loaded { color: #ffe9a8; }
-
-/* ---------- the deck bar: brushed metal, chunky buttons, inset LCD ---------- */
-.cdr3d-bar {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: 5;
-  display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center;
-  padding: 13px 16px 15px;
-  background:
-    repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 1px, rgba(0,0,0,0) 1px 3px),
-    linear-gradient(180deg, #3b3e43 0%, #2a2c30 46%, #1d1e21 54%, #232428 100%);
-  border-top: 1px solid #5a5e64;
-  box-shadow: 0 -14px 34px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.22), inset 0 -2px 0 rgba(0,0,0,.55);
-}
-.cdr3d-bar-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-/* the disc bank scrolls inside its slot instead of growing the bar */
-#cdr3d-album-btns {
-  display: flex; flex-wrap: wrap; gap: 5px; align-content: flex-start;
-  max-height: 116px; overflow-y: auto; padding: 2px 4px 4px 2px;
-  scrollbar-width: thin; scrollbar-color: #6b5a33 #17181a;
+/* boot-failure note at the top of the 2D fallback: factual, small,
+   only present when the 3D room was attempted and failed */
+.cdr-boot-note {
+  margin: 0 0 14px; padding: 9px 12px; border-radius: 6px;
+  background: #2b2413; color: #f0e3bb; border-left: 3px solid #ffb300;
+  font-size: 13px; line-height: 1.5;
 }
 .cdr3d-bar-label {
   font-family: "Arial Black", Arial, sans-serif; font-size: 9.5px; letter-spacing: .26em; color: #c9ae74;
   margin-right: 2px; text-shadow: 0 1px 0 rgba(0,0,0,.8);
 }
-.cdr3d-bar .cdr-btn {
-  flex: 0 0 auto; min-height: 46px; padding: 5px 15px; font-size: 15px;
-  color: #ece7da; border: 1px solid #0e0f11; border-radius: 7px;
-  background: linear-gradient(180deg, #54575d 0%, #3a3c40 48%, #2b2c2f 52%, #333539 100%);
-  box-shadow: 0 3px 0 #0c0d0f, 0 6px 10px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.28), inset 0 -1px 0 rgba(0,0,0,.5);
-  text-shadow: 0 1px 1px rgba(0,0,0,.75);
-}
-.cdr3d-bar .cdr-btn span { color: #b9bdc4; }
-.cdr3d-bar .cdr-btn:hover { filter: brightness(1.14); }
-.cdr3d-bar .cdr-btn:active {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 #0c0d0f, 0 3px 6px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.2), inset 0 2px 6px rgba(0,0,0,.45);
-}
-.cdr3d-bar .cdr-btn--play {
-  background: linear-gradient(180deg, #ffd968 0%, #f5b81e 48%, #d18d00 52%, #eda812 100%);
-  border-color: #4a3200; color: #2a1c00;
-  box-shadow: 0 3px 0 #4a3200, 0 6px 10px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(90,55,0,.5);
-  text-shadow: 0 1px 0 rgba(255,240,200,.6);
-}
-.cdr3d-bar .cdr-btn--play span { color: #5c3f00; }
-.cdr3d-bar .cdr-btn--play:active { box-shadow: 0 1px 0 #4a3200, 0 3px 6px rgba(0,0,0,.5), inset 0 2px 6px rgba(90,55,0,.4); }
-
-/* the LCD readout, inset into the bar like part of the deck */
-.cdr3d-lcd {
-  flex: 1 1 240px; min-width: 210px; max-width: 430px;
-  display: flex; align-items: center; gap: 8px;
-  min-height: 46px; padding: 7px 12px; border-radius: 5px;
-  background: linear-gradient(180deg, #06110b, #08170f);
-  border: 1px solid #0a0c0a;
-  box-shadow: inset 0 2px 9px rgba(0,0,0,.9), inset 0 0 22px rgba(43,255,157,.06), 0 1px 0 rgba(255,255,255,.13);
-  font-family: "Courier New", monospace; font-size: 12.5px; letter-spacing: .07em; color: #8dffce;
-}
-.cdr3d-lcd-idle { color: rgba(141,255,206,.55); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cdr3d-nowplaying {
-  display: flex; align-items: center; gap: 8px; min-width: 0;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  text-shadow: 0 0 7px rgba(43,255,157,.55);
-}
-.cdr3d-nowplaying[hidden] { display: none !important; }
-.cdr3d-nowplaying[hidden] + .cdr3d-lcd-idle { display: block; }
-.cdr3d-lcd:has(.cdr3d-nowplaying:not([hidden])) .cdr3d-lcd-idle { display: none; }
-.cdr3d-np-dot {
-  flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: #57ff9a;
-  box-shadow: 0 0 8px #57ff9a; animation: cdr3d-pulse 1.6s ease-in-out infinite;
-}
-@keyframes cdr3d-pulse { 50% { opacity: .35; } }
-
-.cdr3d-album-btn {
-  appearance: none; cursor: pointer; border-radius: 6px; padding: 6px 11px 6px 14px;
-  border: 1px solid #101114; color: #f3e5c3; font-family: Arial, sans-serif; font-size: 12px; font-weight: 700;
-  background: linear-gradient(180deg, #3f3a30, #2a251b);
-  box-shadow: 0 3px 0 #0d0b06, 0 5px 8px rgba(0,0,0,.45), inset 0 1px 0 rgba(255, 235, 190, .22), inset 3px 0 0 #6b5a38;
-  max-width: 190px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left;
-}
-.cdr3d-album-btn:hover { filter: brightness(1.2); }
-.cdr3d-album-btn:focus-visible { outline: 3px solid #ffb300; outline-offset: 2px; }
-.cdr3d-album-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #0d0b06, inset 0 1px 0 rgba(255,235,190,.18), inset 3px 0 0 #6b5a38; }
-.cdr3d-album-btn[aria-pressed="true"] {
-  background: linear-gradient(180deg, #57451a, #3a2d0e); color: #ffe1a0; border-color: #0d0b06;
-  box-shadow: 0 3px 0 #0d0b06, 0 0 14px rgba(255, 179, 0, .28), inset 0 1px 0 rgba(255,235,190,.3), inset 3px 0 0 #ffb300;
-}
-.cdr3d-album-btn .cdr3d-album-btn-artist { display: block; font-size: 9.5px; font-weight: 400; letter-spacing: .08em; opacity: .75; text-transform: uppercase; }
-.cdr3d-bar-note { flex: 1 1 100%; margin: 0; font-size: 11.5px; color: #9a917e; }
 
 /* ---- genre filter + sort + featured (cd-spotify pass) ---- */
 .cdr-chip {
@@ -406,26 +306,13 @@ body.cdr3d-full .foot { display: none; }
   box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
 }
 .cdr-slot.is-featured .cdr-disc { outline: 3px solid #ffb300; outline-offset: 3px; }
-.cdr3d-album-btn.is-featured { border-color: #ffb300; }
-.cdr3d-album-btn-tag {
-  display: block; margin-top: 2px; font-size: 8.5px; font-weight: 900; letter-spacing: .18em; color: #ffb300;
-}
-.cdr3d-album-btn[aria-pressed="true"] .cdr3d-album-btn-tag { color: #241a02; }
-.cdr-side-spotify { margin: 6px 0 0; }
-.cdr-side-spotify a, #cdr-info-spotify { color: #1db954; font-weight: 700; text-decoration: none; }
-.cdr-side-spotify a:hover, #cdr-info-spotify:hover { text-decoration: underline; }
+#cdr-info-spotify { color: #1db954; font-weight: 700; text-decoration: none; }
+#cdr-info-spotify:hover { text-decoration: underline; }
 
 @media (max-width: 900px) {
-  .cdr3d-side {
-    top: auto; left: 10px; right: 10px; bottom: 158px; width: auto; max-height: 32vh;
-  }
   .cdr3d-hint { display: none; }
-  .cdr3d-bar { gap: 8px 12px; padding: 10px 10px 12px; }
-  .cdr3d-lcd { flex-basis: 100%; max-width: none; order: -1; min-height: 38px; }
-  .cdr3d-bar-note { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cdr3d-np-dot { animation: none; }
   .cdr3d-veil { transition: none; }
   .cdr3d-grain { animation: none; }
 }
@@ -440,5 +327,4 @@ body.cdr3d-full .foot { display: none; }
   .cdr-disc-title{font-size:11px}
   .cdr-badge{font-size:10.5px}
   .cdr3d-bar-label{font-size:11px}
-  .cdr3d-album-btn .cdr3d-album-btn-artist{font-size:11px}
 }
