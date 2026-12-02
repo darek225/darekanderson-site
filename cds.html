@@ -47,8 +47,9 @@
       <h2 class="cdr-h" id="cdr3d-side-h">NOW IN THE ROOM</h2>
       <div class="cdr3d-side-art"><img id="cdr3d-side-img" alt="" width="300" height="300" loading="lazy"></div>
       <h3 class="cdr3d-side-title" id="cdr3d-side-album">Pick a disc</h3>
-      <p class="cdr3d-side-meta" id="cdr3d-side-meta">Six albums in the rack. Drag one into the tray, or click it.</p>
+      <p class="cdr3d-side-meta" id="cdr3d-side-meta">Drag one into the tray, or click it.</p>
       <p class="cdr-info-note" id="cdr3d-side-note" hidden></p>
+      <p class="cdr-side-spotify"><a id="cdr3d-side-spotify" href="#" target="_blank" rel="noopener" hidden>Listen on Spotify &#8599;</a></p>
       <ol class="cdr-tracks" id="cdr3d-tracks"></ol>
     </aside>
     <div class="cdr3d-bar" aria-label="CD player controls">
@@ -62,6 +63,11 @@
         <span class="cdr3d-bar-label">DISCS</span>
         <span id="cdr3d-album-btns"></span>
       </div>
+      <div class="cdr3d-bar-group" role="group" aria-label="Genre filter">
+        <span class="cdr3d-bar-label">GENRE</span>
+        <span id="cdr3d-genre-chips"></span>
+        <button class="cdr-btn cdr-sort-btn" id="cdr3d-sort-btn" type="button" aria-label="Change album sort order">SORT: RACK</button>
+      </div>
       <div class="cdr3d-bar-group" role="group" aria-label="Transport">
         <span class="cdr3d-bar-label">PLAYER</span>
         <button class="cdr-btn" id="cdr3-btn-open" type="button" aria-label="Open or close the tray">&#9167;<span>OPEN</span></button>
@@ -71,7 +77,7 @@
         <button class="cdr-btn" id="cdr3-btn-stop" type="button" aria-label="Stop">&#9209;<span>STOP</span></button>
         <button class="cdr-btn" id="cdr3-btn-eject" type="button" aria-label="Eject the disc">&#9167;<span>EJECT</span></button>
       </div>
-      <p class="cdr3d-bar-note">Previews are 30 seconds per track, streamed from Apple Music.</p>
+      <p class="cdr3d-bar-note">Previews are 30 seconds per track, streamed from Apple Music. The rack mixes a hand-picked shelf with albums from Darek's Spotify library and recent Liked Songs.</p>
     </div>
   </section>
 
@@ -79,6 +85,11 @@
   <section class="cdr-stage" id="cdr-fallback-stage" aria-label="CD rack and player" hidden>
     <div class="cdr-rack-wrap">
       <h2 class="cdr-h">THE RACK</h2>
+      <div class="cdr-filterbar" role="group" aria-label="Genre filter">
+        <span class="cdr3d-bar-label">GENRE</span>
+        <span id="cdr-genre-chips"></span>
+        <button class="cdr-btn cdr-sort-btn" id="cdr-sort-btn" type="button" aria-label="Change album sort order">SORT: RACK</button>
+      </div>
       <div class="cdr-rack" id="cdr-rack" role="list" aria-label="Albums on the rack"></div>
       <p class="cdr-rack-empty" id="cdr-rack-empty" hidden>THE RACK IS EMPTY<span>ALBUMS GO HERE</span></p>
     </div>
@@ -127,7 +138,7 @@
     <div class="cdr-info-art"><img id="cdr-info-img" alt="" width="300" height="300" loading="lazy"></div>
     <div class="cdr-info-body">
       <h2 class="cdr-info-title"><span id="cdr-info-album"></span></h2>
-      <p class="cdr-info-meta"><span id="cdr-info-artist"></span> &middot; <span id="cdr-info-year"></span> &middot; <span id="cdr-info-genre"></span> &middot; <span id="cdr-info-count"></span></p>
+      <p class="cdr-info-meta"><span id="cdr-info-artist"></span> &middot; <span id="cdr-info-year"></span> &middot; <span id="cdr-info-genre"></span> &middot; <span id="cdr-info-count"></span> &middot; <a id="cdr-info-spotify" href="#" target="_blank" rel="noopener" hidden>Listen on Spotify &#8599;</a></p>
       <p class="cdr-info-note" id="cdr-info-note" hidden></p>
       <ol class="cdr-tracks" id="cdr-tracks"></ol>
     </div>
@@ -140,6 +151,7 @@
 <audio id="cdr-audio" preload="none"></audio>
 <script src="assets/kit.js" defer></script><script src="assets/pass3.js" defer></script>
 <script src="assets/cd-rack.js" defer></script>
+<script src="assets/cd-filter.js" defer></script>
 <script>
 /* CD RACK BOOT: try the 3D scene first; any failure (no WebGL,
    reduced motion, CDN/module trouble) lands on the 2D player,

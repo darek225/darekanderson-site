@@ -84,7 +84,15 @@ async function init() {
   const PLAYER_POS = new THREE.Vector3(0.55, CONSOLE_TOP, -0.3);
   // the tower rack: 2-column grid standing on the credenza, left of
   // the player. Slots fill bottom-row-first (see PURE rackSlot).
-  const RACK = { cols: 2, cx: -3.35, spacingX: 1.34, baseY: CONSOLE_TOP + 0.74, rowH: 1.30, z: 0.14 };
+  // The collection outgrew the furniture (26 albums after the
+  // Spotify merge), so the tower is a fixed 8-slot shelf: the
+  // genre filter + sort (assets/cd-filter.js, "cdr:filter" events)
+  // decide which discs are shelved; the rest load straight from
+  // the album bar with no mesh flight (see loadAlbumDirect).
+  const RACK = { cols: 2, rows: 4, slots: 8, cx: -3.35, spacingX: 1.34, baseY: CONSOLE_TOP + 0.74, rowH: 1.30, z: 0.14 };
+  let filterState = (window.__cdrFilter && window.__cdrFilter.genre)
+    ? { genre: window.__cdrFilter.genre, sort: window.__cdrFilter.sort }
+    : { genre: "All", sort: "rack" };
   const DISC_R = 0.6;
   const TRAY_OPEN_Z = 1.55;
   const SEAT_LOCAL = new THREE.Vector3(0.30, 0.115, 0.30); // in tray-group space
@@ -106,8 +114,8 @@ async function init() {
   scene.fog = new THREE.Fog(0x0d0a07, 16, 30);
 
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 60);
-  const camTarget = new THREE.Vector3(-0.2, 3.2, 0);
-  const camBase = new THREE.Vector3(-0.2, 4.3, 9.6);
+  const camTarget = new THREE.Vector3(-0.2, 3.8, 0);
+  const camBase = new THREE.Vector3(-0.2, 4.9, 9.6);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -791,7 +799,7 @@ async function init() {
   const rack = new THREE.Group();
   rack.position.set(RACK.cx, CONSOLE_TOP, RACK.z - 0.12);
   scene.add(rack);
-  const rackRows = Math.max(1, Math.ceil(discs.length / RACK.cols));
+  const rackRows = RACK.rows;
   const rackH = 0.30 + rackRows * RACK.rowH + 0.42;
   const rackW = RACK.spacingX + DISC_R * 2 + 0.34;
   box(0.08, rackH, 1.30, woodMat, -(rackW / 2 - 0.04), rackH / 2, 0, rack);          // left cheek
@@ -810,16 +818,64 @@ async function init() {
   }
 
   const leanBase = THREE.MathUtils.degToRad(80);
-  discs.forEach((d, i) => {
-    const s = P.rackSlot(i, RACK.cols, RACK.cx, RACK.spacingX, RACK.baseY, RACK.rowH, RACK.z);
-    d.slotPos = new THREE.Vector3(s.x, s.y, s.z);
-    const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(
-      leanBase + (i % 3 - 1) * 0.016, (i % 2 ? 1 : -1) * 0.028, (i % 3 - 1) * 0.024));
-    d.slotQuat = q;
-    d.root.position.copy(d.slotPos);
-    d.root.quaternion.copy(q);
+  function slotQuatFor(pos) {
+    return new THREE.Quaternion().setFromEuler(new THREE.Euler(
+      leanBase + (pos % 3 - 1) * 0.016, (pos % 2 ? 1 : -1) * 0.028, (pos % 3 - 1) * 0.024));
+  }
+  // every album gets a disc; all start parked off-stage and
+  // applyShelf() deals them into the tower (or not)
+  discs.forEach((d) => {
+    d.state = "shelved";
+    d.root.position.set(0, -60, 0);
+    d.root.visible = false;
     scene.add(d.root);
     clickables.push(d.mesh);
+  });
+
+  /* ---- shelf management: filter + sort decide the tower ----
+     Mirrors the 2D stage's visibleList() semantics exactly:
+     __cdrOrderAlbums ordering (featured pinned first), then the
+     genre filter, then the first RACK.slots fill the tower. */
+  let uiReady = false;
+  function orderedEntries() {
+    let list = window.__cdrOrderAlbums
+      ? window.__cdrOrderAlbums(albums, filterState.sort)
+      : albums.map((album, index) => ({ album, index }));
+    if (filterState.genre !== "All") {
+      list = list.filter((e) => (e.album.genre || "Other") === filterState.genre);
+    }
+    return list;
+  }
+  function applyShelf(animate) {
+    const list = orderedEntries();
+    const shelved = new Set();
+    list.slice(0, RACK.slots).forEach((e, pos) => {
+      shelved.add(e.index);
+      const d = discs[e.index];
+      if (!d || d.state === "loaded" || d.state === "flying" || d.state === "seated") return;
+      const s = P.rackSlot(pos, RACK.cols, RACK.cx, RACK.spacingX, RACK.baseY, RACK.rowH, RACK.z);
+      const posV = new THREE.Vector3(s.x, s.y, s.z);
+      const q = slotQuatFor(pos);
+      const wasShelved = d.state === "shelved";
+      d.slotPos = posV;
+      d.slotQuat = q;
+      d.state = "rack";
+      d.root.visible = true;
+      if (animate && !wasShelved) flyTo(d, posV, q, 0.55, 0.25);
+      else { d.root.position.copy(posV); d.root.quaternion.copy(q); }
+    });
+    discs.forEach((d) => {
+      if (!shelved.has(d.index) && d.state === "rack") {
+        d.state = "shelved";
+        d.root.visible = false;
+        d.root.position.set(0, -60, 0);
+      }
+    });
+    if (uiReady) refreshBar();
+  }
+  window.addEventListener("cdr:filter", (e) => {
+    filterState = (e && e.detail) || filterState;
+    applyShelf(true);
   });
 
   /* ---- jewel cases stacked flat on the credenza, right of the deck ---- */
@@ -1036,6 +1092,7 @@ async function init() {
     if (!disc) return;
     loadedDisc = null;
     player.eject();
+    if (disc.virtual) return; // bar-loaded album: no mesh to fly home
     disc.root.visible = true;
     if (!trayOpen) await setTray(true);
     scene.attach(disc.root);
@@ -1051,7 +1108,7 @@ async function init() {
       .then(() => wait(0.25))
       .then(() => { if (trayOpen) return setTray(false); })
       .catch(() => {})
-      .then(() => { opBusy = false; });
+      .then(() => { applyShelf(false); opBusy = false; });
   }
   async function insertFlow(disc, startTrack, autoplay) {
     if (opBusy || !disc || disc.state !== "rack") return;
@@ -1087,6 +1144,23 @@ async function init() {
   function returnDisc(disc) {
     disc.state = "flying";
     flyTo(disc, disc.slotPos, disc.slotQuat, 0.55, 0.4).then(() => { disc.state = "rack"; });
+  }
+  /* Load an album that is not on the tower (filtered out or past
+     the eighth slot): no mesh exists in the room for it, so the
+     tray theatrics are skipped and the core loads it directly.
+     loadedDisc becomes a stub the eject path knows how to clear. */
+  async function loadAlbumDirect(idx, startTrack, autoplay) {
+    if (opBusy || !albums[idx]) return;
+    opBusy = true;
+    try {
+      if (loadedDisc && loadedDisc.index !== idx) await doEject();
+      loadedDisc = { virtual: true, album: albums[idx], index: idx };
+      player.insert(albums[idx], startTrack || 0);
+      if (autoplay) player.play();
+      selectAlbum(idx, true);
+      refreshBar();
+    } catch (e) {}
+    opBusy = false;
   }
 
   /* ================= transport actions ================= */
@@ -1129,7 +1203,8 @@ async function init() {
   albums.forEach((album, i) => {
     const b = document.createElement("button");
     b.type = "button";
-    b.className = "cdr3d-album-btn";
+    b.className = "cdr3d-album-btn" + (album.featured ? " is-featured" : "");
+    b.dataset.idx = i;
     b.setAttribute("aria-pressed", "false");
     b.setAttribute("aria-label", "Load " + album.album + " by " + album.artist + " (" + album.year + ") into the CD player");
     const nm = document.createElement("span");
@@ -1138,18 +1213,46 @@ async function init() {
     ar.className = "cdr3d-album-btn-artist";
     ar.textContent = album.artist;
     b.append(nm, ar);
+    if (album.featured) {
+      const tag = document.createElement("span");
+      tag.className = "cdr3d-album-btn-tag";
+      tag.textContent = album.badge || "FEATURED";
+      b.appendChild(tag);
+    }
     b.addEventListener("click", () => {
       const d = discs[i];
-      if (d === loadedDisc) ejectFlow();
-      else insertFlow(d, 0, false);
+      if (loadedDisc && loadedDisc.index === i) ejectFlow();
+      else if (d && d.state === "rack") insertFlow(d, 0, false);
+      else loadAlbumDirect(i, 0, false);
     });
     barBtns.appendChild(b);
   });
   function refreshBar() {
-    Array.prototype.forEach.call(barBtns.children, (el, i) => {
-      el.setAttribute("aria-pressed", discs[i] === loadedDisc || i === selected ? "true" : "false");
+    Array.prototype.forEach.call(barBtns.children, (el) => {
+      const i = Number(el.dataset.idx);
+      el.setAttribute("aria-pressed", (loadedDisc && loadedDisc.index === i) || i === selected ? "true" : "false");
     });
   }
+
+  /* Genre filter + sort (assets/cd-filter.js broadcasts cdr:filter).
+     This listener owns the BAR: non-matching albums' buttons hide,
+     sort reorders them (featured stays pinned first). The discs
+     themselves are shelved by applyShelf() in the rack section,
+     which listens for the same event. */
+  window.addEventListener("cdr:filter", (e) => {
+    const { genre, sort } = e.detail || { genre: "All", sort: "rack" };
+    const ordered = window.__cdrOrderAlbums ? window.__cdrOrderAlbums(albums, sort) : null;
+    Array.prototype.forEach.call(barBtns.children, (el) => {
+      const album = albums[Number(el.dataset.idx)];
+      const match = genre === "All" || (album.genre || "Other") === genre;
+      el.style.display = match ? "" : "none";
+    });
+    if (ordered) {
+      const byIdx = {};
+      Array.prototype.forEach.call(barBtns.children, (el) => { byIdx[el.dataset.idx] = el; });
+      ordered.forEach((entry) => { const el = byIdx[entry.index]; if (el) barBtns.appendChild(el); });
+    }
+  });
   function markPlayingTrack() {
     const snap = player.snapshot();
     Array.prototype.forEach.call(sideTracks.children, (li, ti) => {
@@ -1169,6 +1272,11 @@ async function init() {
       " · " + album.tracks.length + (album.tracks.length === 1 ? " track" : " tracks");
     if (album.note) { sideNote.textContent = album.note; sideNote.hidden = false; }
     else sideNote.hidden = true;
+    const sideSpotify = $("cdr3d-side-spotify");
+    if (sideSpotify) {
+      if (album.spotifyUrl) { sideSpotify.href = album.spotifyUrl; sideSpotify.hidden = false; }
+      else sideSpotify.hidden = true;
+    }
     sideTracks.innerHTML = "";
     album.tracks.forEach((t, ti) => {
       const li = document.createElement("li");
@@ -1179,7 +1287,8 @@ async function init() {
       li.appendChild(d);
       li.addEventListener("click", () => {
         if (loadedDisc && loadedDisc.index === i) { player.insert(album, ti); player.play(); }
-        else insertFlow(discs[i], ti, true);
+        else if (discs[i] && discs[i].state === "rack") insertFlow(discs[i], ti, true);
+        else loadAlbumDirect(i, ti, true);
       });
       sideTracks.appendChild(li);
     });
@@ -1294,15 +1403,18 @@ async function init() {
     }
   }, { passive: false });
   mount.addEventListener("keydown", (e) => {
-    if (!discs.length) return;
+    // keyboard walks the discs actually on the tower
+    const rackDiscs = discs.filter((d) => d.state === "rack");
+    if (!rackDiscs.length) return;
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-      kbIndex = (kbIndex + (e.key === "ArrowRight" ? 1 : discs.length - 1)) % discs.length;
-      discs.forEach((d, i) => d.labelMat.emissive.setHex(i === kbIndex ? 0x2a1e05 : 0x000000));
-      selectAlbum(kbIndex);
+      kbIndex = (kbIndex + (e.key === "ArrowRight" ? 1 : rackDiscs.length - 1)) % rackDiscs.length;
+      const sel = rackDiscs[kbIndex];
+      discs.forEach((d) => d.labelMat.emissive.setHex(d === sel ? 0x2a1e05 : 0x000000));
+      selectAlbum(sel.index);
       e.preventDefault();
-    } else if ((e.key === "Enter" || e.key === " ") && discs[kbIndex]) {
-      const d = discs[kbIndex];
-      if (d === loadedDisc) ejectFlow();
+    } else if ((e.key === "Enter" || e.key === " ")) {
+      const d = rackDiscs[kbIndex % rackDiscs.length];
+      if (loadedDisc && loadedDisc.index === d.index) ejectFlow();
       else insertFlow(d, 0, false);
       e.preventDefault();
     }
@@ -1320,7 +1432,7 @@ async function init() {
     // whole) instead of shrinking the whole scene to fit the width;
     // desktop fits the full room: rack edge to lamp, floor to rack top
     const hw = camera.aspect < 1.15 ? Math.max(2.6, 5.0 * camera.aspect / 1.15) : 5.0;
-    const dist = Math.min(17.5, Math.max(hw / tH, 3.95 / tV));
+    const dist = Math.min(19, Math.max(hw / tH, 4.55 / tV));
     camBase.set(camTarget.x, camTarget.y + 1.1, dist);
     camera.updateProjectionMatrix();
   }
@@ -1371,6 +1483,8 @@ async function init() {
   }
   loop();
 
+  uiReady = true;
+  applyShelf(false);
   renderUI(player.snapshot());
   if (veil) veil.classList.add("is-off");
   if (veilText && !albums.length) veilText.textContent = "THE RACK IS EMPTY — ALBUMS GO HERE";

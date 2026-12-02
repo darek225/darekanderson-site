@@ -381,6 +381,34 @@ body.cdr3d-full .foot { display: none; }
 .cdr3d-album-btn .cdr3d-album-btn-artist { display: block; font-size: 9.5px; font-weight: 400; letter-spacing: .08em; opacity: .75; text-transform: uppercase; }
 .cdr3d-bar-note { flex: 1 1 100%; margin: 0; font-size: 11.5px; color: #9a917e; }
 
+/* ---- genre filter + sort + featured (cd-spotify pass) ---- */
+.cdr-chip {
+  appearance: none; cursor: pointer; border-radius: 999px; padding: 5px 11px;
+  border: 1px solid #6b5a38; color: #f3e5c3; font-family: Arial, sans-serif; font-size: 11px; font-weight: 700;
+  background: linear-gradient(180deg, #3a2d18, #241a0c);
+  box-shadow: 0 2px 0 #191204, inset 0 1px 0 rgba(255, 235, 190, .25);
+}
+.cdr-chip:hover { filter: brightness(1.2); }
+.cdr-chip:focus-visible { outline: 3px solid #ffb300; outline-offset: 2px; }
+.cdr-chip[aria-pressed="true"] { background: linear-gradient(180deg, #ffb300, #c77f00); color: #241a02; border-color: #8a6100; }
+.cdr-sort-btn { min-height: 32px !important; font-size: 11px !important; }
+.cdr-filterbar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin: 0 0 14px; }
+.cdr-badge {
+  display: inline-block; margin-top: 8px; padding: 3px 8px; border-radius: 4px;
+  background: linear-gradient(180deg, #ffb300, #c77f00); color: #241a02;
+  font-family: "Arial Black", Arial, sans-serif; font-size: 9px; letter-spacing: .14em;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
+}
+.cdr-slot.is-featured .cdr-disc { outline: 3px solid #ffb300; outline-offset: 3px; }
+.cdr3d-album-btn.is-featured { border-color: #ffb300; }
+.cdr3d-album-btn-tag {
+  display: block; margin-top: 2px; font-size: 8.5px; font-weight: 900; letter-spacing: .18em; color: #ffb300;
+}
+.cdr3d-album-btn[aria-pressed="true"] .cdr3d-album-btn-tag { color: #241a02; }
+.cdr-side-spotify { margin: 6px 0 0; }
+.cdr-side-spotify a, #cdr-info-spotify { color: #1db954; font-weight: 700; text-decoration: none; }
+.cdr-side-spotify a:hover, #cdr-info-spotify:hover { text-decoration: underline; }
+
 @media (max-width: 900px) {
   .cdr3d-side {
     top: auto; left: 10px; right: 10px; bottom: 158px; width: auto; max-height: 32vh;
