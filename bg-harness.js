@@ -1,8 +1,12 @@
 /* BG harness — extracts the pure blocks from assets/interactive-bg.js
-   (lens math, micro-cycle palette, XMB ambient layer, BG V3 GL
+   (micro-cycle palette, XMB ambient layer, BG V3 GL
    geometry) and asserts:
-   - BG V2 contract: lens profile/rings, palette continuity (no jumps,
-     cycle closes, all four families visited, amber desaturated)
+   - BG V2 contract: palette continuity (no jumps,
+     cycle closes, all four families visited, amber desaturated).
+     RETIRED Dec 2 (NO_BUBBLES): the lens-profile/lens-rings contract —
+     the lens math existed only to refract the scene through the soap
+     bubbles; the bubbles are gone, so the math and its tests went with
+     them.
    - BG XMB: month-wheel interpolation continuity (never jumps on the
      1st, bounded daily drift, seasonal shape, warm-hue damping),
      time-of-day exposure bounds (floor/ceiling, deep-night minimum,
@@ -81,21 +85,15 @@ function sliceBetween(a, b) {
   return SRC.slice(i, j);
 }
 const pureSrc =
-  sliceBetween("function lensProfile", "/* LENS-MATH-END */") +
   sliceBetween("var PALETTE=", "/* XMB-AMBIENT-BEGIN") +
   sliceBetween("var XMB_MONTH_BIAS=", "/* XMB-AMBIENT-END */");
 const P = new Function(pureSrc +
-  "; return {lensProfile, lensRings, paletteAt, ambientAt, paletteXmbAt," +
+  "; return {paletteAt, ambientAt, paletteXmbAt," +
   " xmbMonthBiasAt, xmbDayExposureAt, xmbDayWarmthAt, xmbBiasForHue};")();
 
-/* ---------- lens contract (BG V2) ---------- */
-ok("lens: profile endpoints", P.lensProfile(0, 1.075, 1.0) === 1.075 && P.lensProfile(1, 1.075, 1.0) === 1.0);
-{
-  let mono = true, prev = Infinity;
-  for (let r = 0; r <= 1.0001; r += 0.05) { const v = P.lensProfile(Math.min(r, 1), 1.075, 1.0); if (v > prev + 1e-12) mono = false; prev = v; }
-  ok("lens: profile monotonic", mono);
-}
-ok("lens: weak band = 2 rings, default = 4", P.lensRings(1.075, 1.0, 2).length === 2 && P.lensRings(1.48, 1.0).length === 4);
+/* ---------- lens contract (BG V2) — RETIRED Dec 2 with the bubbles.
+   lensProfile/lensRings refracted the scene through the soap bubbles;
+   both the functions and these assertions were removed together. ---- */
 
 /* ---------- palette continuity (BG V2) ---------- */
 {
@@ -207,7 +205,9 @@ ok("code: __bgTest exposes ambientAt + paletteXmbAt", SRC.includes("ambientAt:am
 ok("code: BG V3 attempts a webgl2 context", SRC.includes('getContext("webgl2"'));
 ok("code: BG V3 spline ribbon + POINTS emitter present",
    SRC.includes("buildRibbon") && SRC.includes("gl.POINTS") && SRC.includes("createParticleField"));
-ok("code: BG V3 composites GL into sceneCv (bubble lens path kept)", SRC.includes("sceneCtx.drawImage(glCv,0,0)"));
+ok("code: BG V3 composites GL into sceneCv (scene blit kept)", SRC.includes("sceneCtx.drawImage(glCv,0,0)"));
+ok("code: bubbles fully removed (no drawBubble/lens/film code)",
+   !SRC.includes("drawBubble") && !SRC.includes("lensProfile") && !SRC.includes("lensRings") && !SRC.includes("filmHue"));
 ok("code: 2D fallback renderer intact (drawWaveBand/drawSparks)",
    SRC.includes("function drawWaveBand") && SRC.includes("function drawSparks"));
 
@@ -290,9 +290,9 @@ const G = new Function(glSrc +
 {
   const { sandbox, drive } = runStub(false);
   const T = sandbox.window.__bgTest;
-  ok("stub: __bgTest present, bubbles mode, wave-v3", !!T && T.mode === "bubbles" && T.renderer === "wave-v3");
+  ok("stub: __bgTest present, gloss mode ('bubbles' id), wave-v3", !!T && T.mode === "bubbles" && T.renderer === "wave-v3");
   ok("stub: no real WebGL under stub DOM -> glOK false (fallback carried the frames)", !!T && T.webgl === false);
-  ok("stub: 13 bubbles live (desktop cap)", T && T.count() === 13, T ? "count=" + T.count() : "no hook");
+  ok("stub: gloss mode carries no particle layer (bubbles removed)", T && T.count() === 0, T ? "count=" + T.count() : "no hook");
   drive(240);
   ok("stub: 240 frames, zero errors", true);
   const amb = T.ambientAt(new Date());

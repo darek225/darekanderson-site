@@ -1,0 +1,98 @@
+# NO BUBBLES — background soap bubbles removed
+
+Darek, Dec 2, 17:20 ET: "the bubbles can go now too." The soap-bubble
+layer that floated over the wave background is gone. The wave itself,
+both renderers, and the palette clocks are untouched.
+
+## What was removed (all in `assets/interactive-bg.js`, −176/+33 lines with the harness)
+
+- **Bubble spawning**: the `bubbles`-mode branch of `spawn()` (depth
+  planes, far/main classes, satellite "kid" bubbles, lens strengths)
+  and the desktop-13 / mobile-8 bubble cap override. Gloss mode no
+  longer populates the particle array at all.
+- **Bubble rendering**: `filmHue()`, `drawBubbleBody()`, `drawBubble()`
+  — the thin-film rim with travelling hue bands, key specular, window
+  glint, bounce light, volume-preserving wobble, satellite bubbles.
+- **The lens composite path**: the whole LENS-MATH block
+  (`lensProfile()` / `lensRings()`) and the per-disc `drawImage`
+  sampling of the scene canvas that refracted the wave through each
+  bubble's interior. Nothing else used it.
+- **Bubble interaction**: click-to-pop on pointerdown, drag-follow and
+  pointer-repulsion physics in the tick loop, and the `parX`/`parY`
+  parallax globals that only the bubbles consumed.
+- **Bubble draw calls**: the far→near bubble pass after the scene blit,
+  in both the animated loop and the reduced-motion static frame.
+- **Test hooks**: `lensProfile`/`lensRings` removed from both
+  `window.__bgTest` exposures.
+
+## What remains, behavior-identical
+
+- The wave scene and its renderers exactly as shipped: `renderScene()`
+  still tries the WebGL2 (BG V3) scene first and falls back to the
+  BG V2 2D renderer (`drawBase`/`drawWave`/`drawSparks`) when WebGL2
+  is unavailable or GL setup fails. Renderer selection was not touched
+  by this pass.
+- The palette clocks: `paletteAt()`, the XMB ambient layer
+  (`paletteXmbAt()`, month bias, time-of-day exposure, evening warmth)
+  — byte-identical.
+- The wave's own sparkle motes (`drawSparks` / the GL particle field).
+  Those are part of the PS3 wave scene, not the soap bubbles.
+- Every other mode: ash (Frontier), embers (Dowser), dust (Muse PC),
+  starfield (Notes) — code and behavior untouched.
+- The gloss mode id stays `"bubbles"` internally (body class `t-gloss`
+  → mode), so page classes, the `__bgTest` contract, and polish-loop's
+  `paletteXmbAt` sampling don't churn. A comment in the file header
+  records that the name is historical.
+
+## Out of scope, verified untouched
+
+- **Arcade Bubble Tank toy** (`assets/toys.js`): a shelf game, not the
+  background. Not edited.
+- **Fishtank** internals: not edited.
+- **Polish-loop files**: not edited. Checked their bubble references:
+  pass 21's `.dom-bubble` rim light targets the toys.js Bubble Tank's
+  DOM bubbles, which still exist, and `polish-loop.js` samples
+  `__bgTest.paletteXmbAt`, which is unchanged — so no polish selector
+  or hook was orphaned by this removal. Polish harness: 298/298.
+
+## Harness
+
+`bg-harness.js`: **54 passed, 0 failed.** The three lens assertions
+(profile endpoints, monotonicity, ring counts) were retired with an
+explanatory comment in the harness — the math they tested existed only
+to serve the bubbles — the lens extraction was dropped from the pure
+block, and one new assertion was added: the shipped source contains no
+`drawBubble`/`lensProfile`/`lensRings`/`filmHue` at all. All palette,
+XMB, GL-geometry, and stub-DOM assertions pass as before; the stub now
+asserts the gloss particle count is 0 (was: 13 bubbles).
+
+## Headless verification (Chromium headless shell, real pages, CDP)
+
+Every page that loads `interactive-bg.js`, pixel-sampled on its
+`#bg-canvas` (wave band = middle 35–70% of the canvas):
+
+| Page | Mode | Renderer | Particles | Wave band non-dark | Bg errors |
+|---|---|---|---|---|---|
+| index.html | gloss | WebGL2 live | 0 | 92.5% | 0 |
+| updates.html | gloss | WebGL2 live | 0 | 93.2% | 0 |
+| notes.html | starfield | 2D | 150 | n/a (particle mode) | 0 |
+| work/dowser.html | embers | 2D | 46 | n/a | 0 |
+| work/frontier.html | ash | 2D | 46 | n/a | 0 |
+| work/muse-pc.html | dust | 2D | 46 | n/a | 0 |
+
+Home page, extra paths:
+
+- **No WebGL** (`--disable-webgl`): GL init fails gracefully, the 2D
+  fallback carries the wave (band 71.9% non-dark, 19 colour buckets),
+  0 bg errors.
+- **Reduced motion** (emulated): static frame painted through the same
+  `renderScene(26)` path, canvas visible, band 90.8% non-dark,
+  0 bg errors.
+
+The only console noise on any page was `ERR_TUNNEL_CONNECTION_FAILED`
+for external resources through this VM's egress proxy — environmental,
+present independent of the background, and not a bg error.
+
+## Live verification
+
+(verified after merge — see the ship note appended below)
