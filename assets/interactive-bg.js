@@ -234,6 +234,28 @@ function drawSparks(g,t,pal){
     }
   }
 }
+/* BG FAITHFUL (opt-in only, Dec 2): the faithful PS3 XMB wave
+   rebuild lives in assets/bg-faithful.js and is loaded lazily, only
+   when the URL carries ?bg=webgl or ?bg=faithful. It never changes
+   the default renderer; while the module loads (or if it fails) the
+   renderers below carry the frame. No bubble layer: the faithful
+   frame is wave + particles + backdrop only. */
+var BG_FAITHFUL=false; try{ BG_FAITHFUL=/[?&]bg=(webgl|faithful)([&#]|$)/.test(location.search||""); }catch(e){}
+var faithfulState=0; /* 0 idle, 1 loading, 2 ready, 3 failed */
+function faithfulRender(cv,t,pal){
+  if(window.__bgFaithful) { faithfulState=2; return window.__bgFaithful.render(cv,t,pal); }
+  if(faithfulState===0){
+    faithfulState=1;
+    var tag=document.querySelector('script[src$="interactive-bg.js"]');
+    var src=tag? tag.getAttribute("src").replace(/interactive-bg\.js$/,"bg-faithful.js") : "assets/bg-faithful.js";
+    var sc=document.createElement("script");
+    sc.src=src;
+    sc.onload=function(){ faithfulState=2; };
+    sc.onerror=function(){ faithfulState=3; };
+    document.head.appendChild(sc);
+  }
+  return false;
+}
 function renderScene(t,date){
   if(sceneCv.width!==W||sceneCv.height!==H) sizeScene();
   /* XMB ambient state: month hue bias + time-of-day exposure from the
@@ -242,6 +264,13 @@ function renderScene(t,date){
      the same month/time state. */
   var pal=paletteXmbAt(t,date||new Date());
   xmbExposure=pal.exposure;
+  /* BG FAITHFUL opt-in branch (see above): behind ?bg=webgl /
+     ?bg=faithful only; never the default. On success the faithful
+     frame is already in sceneCv. */
+  if(BG_FAITHFUL&&W>2&&H>2&&faithfulRender(sceneCv,t,pal)){
+    activeRenderer="wave-faithful";
+    return pal;
+  }
   /* Renderer choice (BG REVERT): the shipped V2 2D scene is the
      default. The V3 WebGL scene renders only under the explicit
      opt-in flag (BG_WEBGL) and only when WebGL2 setup succeeds;

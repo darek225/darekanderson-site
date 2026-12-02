@@ -1,0 +1,17 @@
+{
+  "errors": [],
+  "day": {
+    "renderer": "wave-faithful",
+    "alive": 2027,
+    "draws": 30
+  },
+  "night": {
+    "renderer": "wave-faithful",
+    "alive": 2030,
+    "draws": 30
+  },
+  "defaultPage": {
+    "faithfulLoaded": false,
+    "renderer": "wave-v2"
+  }
+}

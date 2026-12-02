@@ -1,0 +1,111 @@
+{
+  "errors": [],
+  "day": {
+    "params": {
+      "brightness": 0.701917,
+      "fresnel": 0.638971,
+      "mipBias": 1.86707,
+      "exposure": 1.05,
+      "white": 0.999878,
+      "angRot": 18.1208,
+      "ffdP1": -1.33509,
+      "scale2": [
+        3.2,
+        1.27579,
+        2.88782
+      ],
+      "pGlare": 0.201367
+    },
+    "alive": 1188,
+    "pool": 2049,
+    "draws": 30,
+    "frameMs": 29909.3,
+    "sim": {
+      "clock": 0.04819999999999982,
+      "share": 0
+    }
+  },
+  "dayImg": {
+    "mean": 13,
+    "sd": 13.6,
+    "brightPct": 0.1
+  },
+  "seq": [
+    {
+      "mean": 17,
+      "sd": 13.8,
+      "brightPct": 0.1
+    },
+    {
+      "mean": 14,
+      "sd": 14.2,
+      "brightPct": 0
+    },
+    {
+      "mean": 12,
+      "sd": 14,
+      "brightPct": 0.1
+    },
+    {
+      "mean": 17,
+      "sd": 14.5,
+      "brightPct": 0.1
+    }
+  ],
+  "dayLater": {
+    "alive": 1434,
+    "frameMs": 9413.6,
+    "sim": {
+      "clock": 0.056999999999999766,
+      "share": 0
+    }
+  },
+  "night": {
+    "params": {
+      "brightness": 0.9,
+      "fresnel": 0.52,
+      "mipBias": 1.86707,
+      "exposure": 1.41,
+      "white": 0.999878,
+      "angRot": 10,
+      "ffdP1": -1.83395,
+      "scale2": [
+        3.2,
+        1.2,
+        3
+      ],
+      "pGlare": 0.159705
+    },
+    "alive": 1185,
+    "draws": 30,
+    "frameMs": 12360.4
+  },
+  "nightImg": {
+    "mean": 10,
+    "sd": 14.7,
+    "brightPct": 0
+  },
+  "defaultPage": {
+    "faithfulLoaded": false
+  },
+  "mobile": {
+    "pool": 1024,
+    "alive": 1024,
+    "draws": 30,
+    "frameMs": 9071.9
+  },
+  "mobileImg": {
+    "mean": 10,
+    "sd": 9.6,
+    "brightPct": 0
+  },
+  "fallback": {
+    "faithful": false,
+    "renderer": "wave-v3"
+  },
+  "fallbackImg": {
+    "mean": 22,
+    "sd": 17.2,
+    "brightPct": 0
+  }
+}
