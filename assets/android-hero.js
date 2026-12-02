@@ -91,7 +91,24 @@
    the worst clip tails were rebuilt as ping-pong constructions.
    Full record: HERO_CUTS_REPORT.md. (The v3.1 notes above predate
    this: idle no longer loops or ping-pongs, and no lutrgb gain pass
-   is used — hero-feel dropped it.) */
+   is used — hero-feel dropped it.)
+   Hero-regen pass (Dec 2, live-watch evidence, HERO_REGEN_REPORT.md):
+   - GHOST FRAME killed at the mechanism: the two videos no longer
+     crossfade (their .45s opacity transition is gone — visibility is
+     binary). Only the poster still fades, over pose-matched neutral
+     frames; the outgoing clip is frozen the moment a bridge starts
+     so the still never dissolves over a MOVING posed head.
+   - REPLAY killed: a poke returns to the plain idle segment and a
+     10s post-poke quiet window suppresses rest-cycle look segments
+     and ambient, so a reaction never chains into look-up/look-down.
+     A stall watchdog (duration + 6s) force-advances any segment or
+     spoke whose "ended" never arrives — no frozen holds.
+   - QUEUE DEPTH 1: one poke may buffer behind a playing spoke and
+     plays the moment it ends (a click during a hover-look is no
+     longer silently dead); further clicks still drop. Reach never
+     buffers and still preempts — it now also cancels an in-flight
+     bridge instead of queueing behind it, and navigation is gated
+     on the contact timestamp, not on a click-relative fallback. */
 (function(){
 "use strict";
 var win=document.getElementById("ah-window"); if(!win) return;
@@ -120,13 +137,40 @@ var SRC={idle:"assets/video/hero-clips/idle.mp4","look-left":"assets/video/hero-
    - CUTS: look-down / look-up / poke-left / poke-nose / poke-right /
      poke-top were rebuilt as ping-pong / hold constructions from
      their raws so every tail lands on the same near-neutral frame
-     as its head (worst tail was 11.89, now <= ~4.7). */
+     as its head (worst tail was 11.89, now <= ~4.7).
+   - HERO-REGEN (Dec 2): look-right-pp, poke-left, poke-right,
+     poke-nose, poke-top and look-down were REGENERATED from the
+     real-photo base (NEW_FILES above) — frame-judged spans only
+     (the raws' full-profile turns, crying grimaces, drowsy tails
+     and phantom-hand frames were cut; two pokes are splices that
+     excise the hand the generator drew). The batch rendered ~4%
+     larger than the poster framing, so each clip carries a fitted
+     scale/offset alignment (k=0.96, look-down 0.95) onto a
+     blur-padded self-frame; boundaries measure 2.9-3.3 vs the new
+     poster. Still wide2-base: look-up, smirk, laugh, stare, cock,
+     nod, reach-poke (batch 2). See HERO_REGEN_REPORT.md. */
 var REST_SEQ=["idle","look-down","idle","look-up","look-left","look-right"];
 var restIdx=0, hubSeg="idle", curFile=SRC.idle;
-var NEW_FILES={"idle.mp4":1,"look-left-pp.mp4":1};
+/* hero-regen: post-poke quiet window. After a poke ends, the hub
+   serves ONLY the plain idle segment (hubSegName) and ambient sits
+   out, for POST_POKE_QUIET_MS — a reaction can never chain into a
+   rest-cycle look segment (the "look-up after every click" replay). */
+var lastPokeEnd=0, POST_POKE_QUIET_MS=10000;
+var POKE_NAMES=["poke-left","poke-right","poke-nose","poke-top"];
+var NEW_FILES={"idle.mp4":1,"look-left-pp.mp4":1,"look-right-pp.mp4":1,"poke-left.mp4":1,"poke-right.mp4":1,"poke-nose.mp4":1,"poke-top.mp4":1,"look-down.mp4":1};
 var STILLS={new:"assets/photos/android-neutral.jpg", old:"assets/photos/android-neutral-wide2.jpg"};
 function baseOfFile(f){ return NEW_FILES[(f||"").split("/").pop()] ? "new" : "old"; }
-function hubFile(){ return SRC[REST_SEQ[restIdx%REST_SEQ.length]]; }
+function hubSegName(){
+  if(Date.now()-lastPokeEnd<POST_POKE_QUIET_MS) return "idle";
+  return REST_SEQ[restIdx%REST_SEQ.length];
+}
+function hubFile(){ return SRC[hubSegName()]; }
+function advanceRest(){
+  /* the cycle only advances outside the post-poke quiet window;
+     inside it the hub simply re-serves the idle segment */
+  if(Date.now()-lastPokeEnd>=POST_POKE_QUIET_MS) restIdx++;
+  bridgeTo("idle");
+}
 if(typeof Image!=="undefined") [STILLS.new,STILLS.old].forEach(function(s){ var im=new Image(); im.src=s; });
 var reduce=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var saveData=!!(navigator.connection && navigator.connection.saveData);
@@ -159,7 +203,7 @@ var TAGLINE_LINES=[
 })();
 function active(){return vids[cur];} function idleEl(){return vids[1-cur];}
 window.__androidTest={
-  state:function(){return {current:current,busy:busy,pending:pending,queued:queued,bridging:bridging,pstate:pstate,spokesStarted:spokesStarted,dropped:droppedReqs,stillOn:!!(still&&still.classList.contains("ah-on")),lastAmbient:lastAmbient,aim:{x:aimTgt.x,y:aimTgt.y,z:aimTgt.z,on:aimOn},playing:!active().paused,src:(active().currentSrc||"").split("/").pop(),restIdx:restIdx,hubSeg:hubSeg,stillSrc:still?String(still.getAttribute("src")||"").split("/").pop():""};},
+  state:function(){return {current:current,busy:busy,pending:pending,queued:queued,bridging:bridging,pstate:pstate,spokesStarted:spokesStarted,dropped:droppedReqs,stillOn:!!(still&&still.classList.contains("ah-on")),onA:!!(vids[0]&&vids[0].classList.contains("ah-on")),onB:!!(vids[1]&&vids[1].classList.contains("ah-on")),outPaused:!!(vids[1-cur]&&vids[1-cur].paused),lastAmbient:lastAmbient,lastPokeEnd:lastPokeEnd,reach:{startedAt:reachStartedAt,contactAt:reachContactAt,ended:reachEnded},aim:{x:aimTgt.x,y:aimTgt.y,z:aimTgt.z,on:aimOn},playing:!active().paused,src:(active().currentSrc||"").split("/").pop(),restIdx:restIdx,hubSeg:hubSeg,stillSrc:still?String(still.getAttribute("src")||"").split("/").pop():""};},
   rest:function(){return {idx:restIdx,seg:hubSeg,seq:REST_SEQ.slice()};},
   log:function(){return log.slice();},
   poke:function(zone){ return requestSpoke(zone==="left"?"poke-left":zone==="right"?"poke-right":zone==="top"?"poke-top":"poke-nose", true); },
@@ -190,7 +234,7 @@ if(reduce||saveData){
   /* the markup element loops idle.mp4 natively; the rest cycle owns
      it now: kill the native loop and join the cycle on "ended" */
   vids[0].loop=false;
-  var h0=function(){ vids[0].removeEventListener("ended",h0); if(vids[0]._spokeH===h0) vids[0]._spokeH=null; restIdx++; bridgeTo("idle"); };
+  var h0=function(){ vids[0].removeEventListener("ended",h0); if(vids[0]._spokeH===h0) vids[0]._spokeH=null; advanceRest(); };
   vids[0]._spokeH=h0; vids[0].addEventListener("ended",h0);
   preload(function(){clipsReady=true; log.push("spokes-preloaded");});
   armAmbient();
@@ -312,15 +356,28 @@ function sampleAmbient(){
    clip's neutral first frames. The swap itself is never seen. A dip
    (blur 2px + brightness 1.04 on #ah-screen, peaking mid-transition)
    hides the pose micro-jump between two generations of the same
-   neutral frame. Occasionally a <=120ms micro-glitch rides along. */
-var bridging=false, bridgeNext=null;
+   neutral frame. Occasionally a <=120ms micro-glitch rides along.
+   HERO-REGEN: video visibility is BINARY (the .ah-vid opacity
+   transition is gone in pass3.css). The outgoing clip is frozen the
+   moment a bridge starts and cut off under the opaque still; the
+   incoming clip cuts on under it too. The only crossfade anywhere
+   is still<->video over pose-matched neutral frames — a video->video
+   crossfade across different poses was the observed ghost frame.
+   Bridges carry a generation counter: forceSpoke (reach) bumps it
+   to CANCEL an in-flight bridge instead of queueing behind it. A
+   stall watchdog (clip duration + 6s) force-advances any segment
+   or spoke whose "ended" never arrives — no frozen holds. */
+var bridging=false, bridgeNext=null, bridgeGen=0, watchdogTimer=null;
 function bridgeTo(name){
   if(bridging){ bridgeNext={name:name}; return; }
   bridging=true;
+  var gen=++bridgeGen;
   /* per-base bridge stills: fade in wearing the OUTGOING clip's base,
      swap to the INCOMING clip's base under the dip, fade out over it.
-     Hub entries resolve their file through the rest cycle. */
-  var inFile=(name==="idle") ? hubFile() : SRC[name];
+     Hub entries resolve their segment through the rest cycle (or the
+     post-poke quiet window, which serves only the idle segment). */
+  var segName=(name==="idle") ? hubSegName() : null;
+  var inFile= segName ? SRC[segName] : SRC[name];
   var outBase=baseOfFile(curFile), inBase=baseOfFile(inFile), crossBase=(inBase!==outBase);
   if(still && still.getAttribute("src")!==STILLS[outBase]) still.src=STILLS[outBase];
   if(screen&&screen.classList){
@@ -328,32 +385,48 @@ function bridgeTo(name){
     setTimeout(function(){ screen.classList.remove("ah-dip"); }, crossBase?900:300);
   }
   if(!reduce && Math.random()<0.3) setTimeout(function(){ glitchOnce(110); },430);
+  /* freeze the outgoing frame NOW: the still dissolving over a still-
+     moving posed head smears into a ghost double-head; over a frozen
+     frame the same dissolve reads clean */
+  var outEl=active(); if(outEl) outEl.pause();
   var reveal=function(){
+    if(gen!==bridgeGen) return; /* superseded by a reach preemption */
     var from=active(), to=idleEl();
     if(from._spokeH){ from.removeEventListener("ended",from._spokeH); from._spokeH=null; }
     from.pause(); from.classList.remove("ah-on");
     to.loop=false; /* nothing loops any more: the hub chains segments */
     var start=function(){
+      if(gen!==bridgeGen) return; /* superseded while loading */
       to.currentTime=0;
       var p=to.play(); if(p&&p.catch) p.catch(function(){});
       to.classList.add("ah-on");
       cur=1-cur; current=name; curFile=inFile; busy=(name!=="idle");
-      if(name==="idle"){ pstate=S_IDLE; hubSeg=REST_SEQ[restIdx%REST_SEQ.length]; }
+      if(name==="idle"){ pstate=S_IDLE; hubSeg=segName; }
       else if(name==="reach-poke") pstate=S_REACH;
       else if(pstate!==S_REACH) pstate=S_SPOKE;
       log.push("play:"+name+(name==="idle"?("("+hubSeg+")"):""));
       if(name==="reach-poke"&&reachStartHook){ var hk2=reachStartHook; reachStartHook=null; hk2(); }
+      /* stall watchdog: nothing may hold a pose past its own
+         duration + 6s; a lost "ended" force-advances instead */
+      if(watchdogTimer) clearTimeout(watchdogTimer);
+      var wd=(typeof to.duration==="number"&&isFinite(to.duration)&&to.duration>0)?to.duration:3;
+      watchdogTimer=setTimeout(function(){
+        log.push("watchdog:"+name);
+        if(name==="idle") advanceRest(); else finishSpoke();
+      }, Math.round((wd+6)*1000));
       if(name!=="idle"){
-        var h=function(){ to.removeEventListener("ended",h); if(to._spokeH===h) to._spokeH=null; finishSpoke(); };
+        var h=function(){ to.removeEventListener("ended",h); if(to._spokeH===h) to._spokeH=null; if(watchdogTimer) clearTimeout(watchdogTimer); finishSpoke(); };
         to._spokeH=h; to.addEventListener("ended",h);
       } else {
-        var hh=function(){ to.removeEventListener("ended",hh); if(to._spokeH===hh) to._spokeH=null; restIdx++; bridgeTo("idle"); };
+        var hh=function(){ to.removeEventListener("ended",hh); if(to._spokeH===hh) to._spokeH=null; if(watchdogTimer) clearTimeout(watchdogTimer); advanceRest(); };
         to._spokeH=hh; to.addEventListener("ended",hh);
       }
       if(still){ if(still.getAttribute("src")!==STILLS[inBase]) still.src=STILLS[inBase]; still.classList.remove("ah-on"); }
       setTimeout(function(){
+        if(gen!==bridgeGen) return;
         bridging=false;
         if(bridgeNext){ var bn=bridgeNext; bridgeNext=null; bridgeTo(bn.name); }
+        else fireBuffered();
       },470);
     };
     if((to.getAttribute("src")||"").indexOf(inFile)===-1 || to.readyState<2){
@@ -366,28 +439,55 @@ function bridgeTo(name){
   if(still){ still.classList.add("ah-on"); setTimeout(reveal,460); }
   else reveal();
 }
+function fireBuffered(){
+  /* queue depth 1: the one buffered poke plays the moment the stage
+     is free (spoke done, bridge settled, no reach in flight) */
+  if(!queued || pstate!==S_IDLE || bridging || reachBusy) return;
+  var q=queued; queued=null;
+  pstate=S_SPOKE; spokesStarted++;
+  if(ambientTimer){ clearTimeout(ambientTimer); ambientTimer=null; }
+  bridgeTo(q);
+  log.push("req:"+q+"(buffered)");
+}
 function finishSpoke(){
   lastSpokeEnd=Date.now();
+  if(POKE_NAMES.indexOf(current)>=0) lastPokeEnd=lastSpokeEnd;
   /* menu reach-poke has its own completion hook (navigate / scroll / contact) */
   if(current==="reach-poke" && reachEndCb){
     var cb=reachEndCb; reachEndCb=null; cb();
-    if(current==="reach-poke") bridgeTo("idle");
     armAmbient(); return;
   }
-  /* spoke ended on its neutral frame: bridge back to the hub.
-     Nothing is ever queued behind a spoke (drops, not queues). */
+  /* a buffered poke (queue depth 1) plays immediately instead of the
+     hub; anything past the one buffer was already dropped */
+  if(queued){
+    var q=queued; queued=null; spokesStarted++;
+    bridgeTo(q); armAmbient();
+    log.push("req:"+q+"(buffered)");
+    return;
+  }
+  /* spoke ended on its neutral frame: bridge back to the hub, which
+     re-enters at the plain idle segment inside the quiet window */
   bridgeTo("idle"); armAmbient();
 }
 /* ---------- menu reach-poke: he presses the item for you ---------- */
 var CONTACT_MS=1800, reachBusy=false, reachBypass=false, reachEndCb=null, reachStartHook=null;
+/* hero-regen: reach timing is anchored to the CLIP START (recorded by
+   the start hook), never to the click — the old click-relative
+   fallback let navigation fire seconds after the hand was due */
+var reachStartedAt=0, reachContactAt=0, reachEnded=false;
 function navFade(url){
   if(document.body&&document.body.classList) document.body.classList.add("p3-leaving");
   setTimeout(function(){ window.location.href=url; },400);
 }
 function forceSpoke(name){
   /* top priority: interrupt anything, drop pending/queued, silence the
-     interrupted spoke's ended handler so it can't fire finishSpoke later */
+     interrupted spoke's ended handler so it can't fire finishSpoke
+     later. HERO-REGEN: also CANCELS any in-flight bridge (generation
+     bump + take the bridge over) — the reach used to queue behind a
+     rest-cycle bridge, which is why the hand showed up seconds late */
   pending=null; queued=null; bridgeNext=null;
+  bridgeGen++; bridging=false;
+  if(watchdogTimer) clearTimeout(watchdogTimer);
   pstate=S_REACH; if(ambientTimer){ clearTimeout(ambientTimer); ambientTimer=null; }
   var a=active();
   if(a._spokeH){ a.removeEventListener("ended",a._spokeH); a._spokeH=null; }
@@ -395,10 +495,24 @@ function forceSpoke(name){
   bridgeTo(name);
 }
 function onReachEnd(cb){
+  /* the action (navigate / scroll / contact replay) may only run
+     once BOTH the clip has ended (or the fallback elapsed) AND the
+     contact timestamp has passed — the hand lands BEFORE anything
+     proceeds. The fallback is anchored to clip start + clip length,
+     not to the click. */
   var done=false;
-  var run=function(){ if(done) return; done=true; cb(); };
-  reachEndCb=run;
-  setTimeout(run, CONTACT_MS+1800); /* fallback if 'ended' never arrives */
+  var run=function(){
+    if(done) return; done=true; cb();
+    if(current==="reach-poke") bridgeTo("idle");
+  };
+  var tryRun=function(){
+    if(!reachEnded) return;
+    var wait=reachContactAt-Date.now();
+    if(wait>0){ setTimeout(tryRun, wait); return; }
+    run();
+  };
+  reachEndCb=function(){ reachEnded=true; tryRun(); };
+  setTimeout(function(){ reachEnded=true; tryRun(); }, CONTACT_MS+4200);
 }
 /* ----- aim: land the fingertip exactly on the clicked item -----
    Fingertip calibrated from the encoded clip's contact plateau
@@ -460,6 +574,7 @@ Array.prototype.forEach.call(menuLinks,function(a){
     /* aim + press are clocked from the moment the clip really starts
        (bridgeTo's swap), not from the click */
     reachStartHook=function(){
+      reachStartedAt=Date.now(); reachContactAt=reachStartedAt+CONTACT_MS; reachEnded=false;
       applyAim(a);
       setTimeout(function(){
         a.classList.add("ah-pressed");
@@ -508,6 +623,9 @@ function fireAmbient(){
   ambientTimer=null;
   if(pstate!==S_IDLE||current!=="idle"||busy||bridging||document.hidden) return null;
   if(Date.now()-lastSpokeEnd<AMBIENT_COOLDOWN_MS){ armAmbient(); return null; }
+  /* hero-regen: ambient also sits out the full post-poke quiet
+     window — nothing may chain behind a reaction */
+  if(Date.now()-lastPokeEnd<POST_POKE_QUIET_MS){ armAmbient(); return null; }
   var pick=pickAmbient();
   lastAmbient=pick;
   requestSpoke(pick,false);   /* enters via the poster bridge */
@@ -516,18 +634,23 @@ function fireAmbient(){
 }
 /* ---------- the state machine gate ----------
    IDLE: a request starts its spoke immediately (bridge covers entry).
-   SPOKE / REACH: every request is DROPPED and counted — no queue, no
-   backlog, no interrupt. The reach-poke menu flow is the only
-   interrupt path and it goes through forceSpoke, not here. */
+   SPOKE: a POKE may BUFFER (queue depth 1) and plays the moment the
+   playing spoke ends — hero-regen change: drop-all read as a dead
+   face (a click landing during a hover-look produced no reaction).
+   Looks never buffer. REACH: everything drops; the reach-poke menu
+   flow is the only interrupt path and goes through forceSpoke. */
 function requestSpoke(name, isPoke){
-  if(pstate!==S_IDLE || bridging){
-    droppedReqs++; log.push("drop:"+name); return false;
+  if(pstate===S_IDLE && !bridging){
+    pstate=S_SPOKE; spokesStarted++;
+    if(ambientTimer){ clearTimeout(ambientTimer); ambientTimer=null; }
+    bridgeTo(name);
+    log.push("req:"+name+(isPoke?"(poke)":""));
+    return true;
   }
-  pstate=S_SPOKE; spokesStarted++;
-  if(ambientTimer){ clearTimeout(ambientTimer); ambientTimer=null; }
-  bridgeTo(name);
-  log.push("req:"+name+(isPoke?"(poke)":""));
-  return true;
+  if(isPoke && pstate!==S_REACH && !queued){
+    queued=name; log.push("buffer:"+name); return true;
+  }
+  droppedReqs++; log.push("drop:"+name); return false;
 }
 /* ---------- triggers ----------
    pointermove ONLY records (rAF-coalesced by construction: the values

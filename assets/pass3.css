@@ -216,8 +216,13 @@ body.t-scrap .burst span,body.t-gloss .burst span{display:inline-block;animation
  .p3-tilt{transition:none}
 }
 
-/* ===== A2. HERO CLIP PLAYER: two stacked videos, crossfade at neutral frames ===== */
-.ah-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .45s linear;background:#dfe9f2;z-index:1;pointer-events:none}
+/* ===== A2. HERO CLIP PLAYER: two stacked videos, still-bridged swaps =====
+   hero-regen: NO opacity transition on the videos — visibility is
+   binary. The old .45s video crossfade stacked two different poses
+   at partial opacity mid-transition (the ghost-frame double head).
+   Only #ah-still fades, over pose-matched neutral frames, and the
+   swap happens underneath it while it is opaque. */
+.ah-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;background:#dfe9f2;z-index:1;pointer-events:none}
 /* visual-fix: the videos are display-only — the face click zone is
    #ah-window (the pointerdown handler lives there). With the videos,
    the poster still, the vignette and the blend strip all at
