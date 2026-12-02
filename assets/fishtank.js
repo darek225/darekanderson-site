@@ -1,4 +1,7 @@
-/* Fishtank v2 — Bass Pro / murky river aquarium (Pass 3 tank, v2 rebuild).
+/* Fishtank v3 — open pond / river (v2 was the Bass Pro aquarium; v3 removes
+   the aquarium: no back wall, no box, the water is open murk on every side
+   and the canvas feathers into the page itself). Bumpy riverbed, boulder
+   rocks, a brush pile of branches for cover.
    Real WebGL scene, integrated into the page band (no window chrome, CSS
    feathers the edges). PS2-era textured fish: canvas-generated 128-256px
    texture maps, NEAREST filtering, low-poly tube bodies.
@@ -31,13 +34,23 @@ var OBSTACLES=[
   {t:"cap", a:[7.8,-5.4,-1.5],  b:[8.6,-0.8,-2.0],  r:.42},  /* standing snag */
   {t:"cap", a:[8.2,-2.6,-1.8],  b:[9.6,-1.4,-2.6],  r:.18},  /* snag branch */
   {t:"cap", a:[-2.5,-1.2,-4.2], b:[4.5,-0.4,-4.5],  r:.30},  /* mid-water back branch (corridor behind it fits the bass) */
+  {t:"cap", a:[8.4,-1.6,-1.9],  b:[7.2,-0.7,-2.8],  r:.12},  /* snag branch, reaching out */
+  {t:"cap", a:[2.6,-5.15,2.4],  b:[6.2,-4.9,1.4],   r:.14},  /* fallen branch lying on the bed, front right */
+  /* brush pile, back left: crisscrossed branches + twigs = the cover */
+  {t:"cap", a:[-8.6,-5.0,-4.6], b:[-5.9,-4.6,-5.5], r:.10},
+  {t:"cap", a:[-8.4,-4.7,-5.5], b:[-6.1,-5.1,-4.5], r:.08},
+  {t:"cap", a:[-7.9,-5.2,-5.8], b:[-6.6,-4.4,-4.7], r:.07},
+  {t:"cap", a:[-8.8,-4.9,-5.2], b:[-7.0,-4.2,-5.9], r:.06},
+  {t:"cap", a:[-6.9,-5.25,-4.35], b:[-5.7,-4.75,-5.1], r:.07},
   {t:"sph", c:[-9.3,-5.1,1.8],  r:1.1},
   {t:"sph", c:[5.6,-5.2,2.6],   r:.9},
   {t:"sph", c:[9.8,-5.0,-3.9],  r:1.3},
   {t:"sph", c:[-5.8,-5.25,-5.2],r:.8},
   {t:"sph", c:[1.8,-5.3,3.6],   r:.7}
 ];
-var HIDE_POINTS=[[-4.5,-3.3,-4.1],[1.2,-2.7,-4.1],[8.3,-1.9,-3.2],[-1.0,-0.9,-5.4],[-6.8,-3.9,-3.6]];
+/* cover lives in the brush pile now (back left): points sit inside the
+   branch tangle, offset from the branch cores so the resolve can hold them */
+var HIDE_POINTS=[[-7.4,-4.6,-5.0],[-6.6,-4.9,-5.3],[-8.0,-4.4,-4.9],[-6.2,-4.5,-4.8],[-7.0,-4.1,-5.6]];
 var REST_SPOTS=[[-6.2,-5.0,-0.9],[-2.5,-3.38,-2.85],[4.2,-5.0,0.8],[7.0,-5.0,-3.4]]; /* floor, on the log, floor, floor */
 
 /* ================= SPECIES ================= */
@@ -728,26 +741,83 @@ function logMesh(a,b,r,rep){
       if(e) triG("bark",cen.p,A.p,B.p,cen.uv,A.uv,B.uv,o); else triG("bark",cen.p,B.p,A.p,cen.uv,B.uv,A.uv,o); }
   });
 }
+/* Boulders: a subdivided icosahedron with smooth low-frequency radial
+   displacement — lumpy and rounded, never faceted cones/gems. Moss tints
+   the up-facing verts, sediment lightens them; bottoms stay buried. */
 function rockMesh(c,r,seed){
   var rng=mulberry32(seed);
-  var dirs=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
-  var vs=dirs.map(function(dv){
-    var s=r*(0.82+rng()*.36);
-    return {p:[c[0]+dv[0]*s, c[1]+dv[1]*s*.78, c[2]+dv[2]*s],
-            uv:[Math.atan2(dv[2],dv[0])/6.283+.5, .5+dv[1]*.5]};
+  var ph=[rng()*6.28, rng()*6.28, rng()*6.28];
+  var gt=(1+Math.sqrt(5))/2;
+  function nrm(v){ var l=Math.hypot(v[0],v[1],v[2])||1; return [v[0]/l,v[1]/l,v[2]/l]; }
+  var V=[[-1,gt,0],[1,gt,0],[-1,-gt,0],[1,-gt,0],[0,-1,gt],[0,1,gt],[0,-1,-gt],[0,1,-gt],[gt,0,-1],[gt,0,1],[-gt,0,-1],[-gt,0,1]].map(nrm);
+  var F=[[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],
+         [3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]];
+  var midCache={};
+  function mid(i,j){
+    var k=i<j? i*1000+j : j*1000+i;
+    if(midCache[k]!=null) return midCache[k];
+    V.push(nrm([(V[i][0]+V[j][0])/2,(V[i][1]+V[j][1])/2,(V[i][2]+V[j][2])/2]));
+    midCache[k]=V.length-1; return midCache[k];
+  }
+  var F2=[];
+  F.forEach(function(f){
+    var a=f[0],b=f[1],cc=f[2], ab=mid(a,b), bc=mid(b,cc), ca=mid(cc,a);
+    F2.push([a,ab,ca],[b,bc,ab],[cc,ca,bc],[ab,bc,ca]);
   });
-  var F=[[0,2,4],[0,4,3],[0,3,5],[0,5,2],[1,4,2],[1,3,4],[1,5,3],[1,2,5]];
-  F.forEach(function(fc){ triG("rock",vs[fc[0]].p,vs[fc[1]].p,vs[fc[2]].p,vs[fc[0]].uv,vs[fc[1]].uv,vs[fc[2]].uv); });
+  var pts=V.map(function(d){
+    var lobe=0.5+0.5*Math.sin(d[0]*2.7+ph[0])*Math.cos(d[1]*2.1+ph[1])
+             +0.22*Math.sin(d[2]*3.4+ph[2]+d[0]*1.3);
+    var f=(0.86+0.26*Math.max(0,Math.min(1,lobe)))*r;
+    var up=Math.max(0,Math.min(1,(d[1]-0.05)/0.75));
+    var moss=Math.max(0,Math.min(0.85, up*(0.45+0.4*Math.sin(d[0]*5.1+ph[2])*Math.cos(d[2]*4.3+ph[0]))));
+    var col=[(1-moss*0.42)*(0.94+up*0.08), (1-moss*0.24)*(0.94+up*0.07), (1-moss*0.55)*(0.92+up*0.03)];
+    return {p:[c[0]+d[0]*f, c[1]+d[1]*f*0.74, c[2]+d[2]*f],
+            uv:[Math.atan2(d[2],d[0])/6.283+.5, .5+d[1]*.5], col:col};
+  });
+  F2.forEach(function(f){
+    var A=pts[f[0]],B=pts[f[1]],C=pts[f[2]];
+    triG("rock",A.p,B.p,C.p,A.uv,B.uv,C.uv,{vcols:[A.col,B.col,C.col]});
+  });
 }
-function cone(x,y,z,r,h,tint,sway){
-  var seg=6, apex=[x+sway,y+h,z], i, a0, a1, o={tint:tint};
-  for(i=0;i<seg;i++){
-    a0=i/seg*Math.PI*2; a1=(i+1)/seg*Math.PI*2;
-    triG("white",[x+Math.cos(a0)*r,y,z+Math.sin(a0)*r],[x+Math.cos(a1)*r,y,z+Math.sin(a1)*r],apex,[0,0],[0,0],[0,0],o);
+/* The riverbed: large soft undulations over the sim's flat FLOOR_Y.
+   Mostly troughs (down to -0.55), crests capped at +0.26 so the bed never
+   reaches a resting fish or a settled pellet. Visual only — the sim keeps
+   its flat floor; decor sits in the bed, half-buried. */
+function bedHeight(x,z){
+  var b=0.20*Math.sin(x*0.42+1.7)*Math.cos(z*0.5)
+      +0.15*Math.sin(x*0.83-0.6)*Math.sin(z*0.77+2.0)
+      +0.09*Math.sin(x*1.6+z*1.25+0.4);
+  return FLOOR_Y+Math.max(-0.55,Math.min(0.26,b));
+}
+function floorMesh(){
+  var X0=-24,X1=24,Z0=-17,Z1=7,SX=2.0,SZ=1.6;
+  function pt(x,z){
+    var y=bedHeight(x,z);
+    var d=(y-FLOOR_Y+0.55)/0.81;                 /* 0 trough .. 1 crest */
+    var s=0.70+0.40*d;                           /* troughs sit darker */
+    return {p:[x,y,z], uv:[x*0.14, z*0.14], col:[s, s*(0.99+0.03*d), s*0.96]};
+  }
+  for(var x=X0;x<X1;x+=SX) for(var z=Z0;z<Z1;z+=SZ){
+    var A=pt(x,z),B=pt(x+SX,z),C=pt(x+SX,z+SZ),D=pt(x,z+SZ);
+    triG("floor",A.p,C.p,B.p,A.uv,C.uv,B.uv,{vcols:[A.col,C.col,B.col]});
+    triG("floor",A.p,D.p,C.p,A.uv,D.uv,C.uv,{vcols:[A.col,D.col,C.col]});
   }
 }
-var PLANTS=[[-8.6,-5.4,-4.9,.9],[6.9,-5.4,-5.5,.8],[-3.4,-5.4,-5.8,.7],[10.9,-5.4,.9,1.0],
-            [-10.5,-5.4,3.5,1.8],[10.6,-5.4,3.7,1.9]];
+/* Low pond weed: short blade tufts rooted in the bed. Nothing tall,
+   nothing conical — no trees in the water. */
+var WEEDS=[[-8.9,-4.4],[-5.5,-5.1],[9.9,-4.3],[-9.9,1.4],[2.2,3.4],[7.4,-5.4],[-3.1,-6.0],[11.3,-3.3]];
+function weedTuft(x,z,t,seed){
+  var rng=mulberry32(seed);
+  for(var i=0;i<6;i++){
+    var bx=x+(rng()-.5)*.7, bz=z+(rng()-.5)*.7, by=bedHeight(bx,bz);
+    var h=.45+rng()*.5, lean=(rng()-.5)*.3+Math.sin(t*.9+seed+i)*0.06;
+    var wdt=.045+rng()*.03;
+    var o={tint:hexRgb(rng()<.5? "#425f31":"#4e7040")};
+    var tip=[bx+lean, by+h, bz];
+    triG("white",[bx-wdt,by,bz],[bx+wdt,by,bz],tip,[0,0],[0,0],[0,0],o);
+    triG("white",[bx+wdt,by,bz],[bx-wdt,by,bz],tip,[0,0],[0,0],[0,0],o);
+  }
+}
 var MOTES=[]; (function(){ var r=mulberry32(4242);
   for(var i=0;i<70;i++) MOTES.push({x:-12+r()*24, y:-5.4+r()*11.4, z:-6+r()*10.4, s:.05+r()*.11, ph:r()*6.28, dr:.1+r()*.25});
 })();
@@ -760,26 +830,17 @@ function frame(now){
   G={}; BP=[]; BC=[]; BU=[];
   camX+=(camTX*1.7+Math.sin(t*.13)*.5-camX)*.04;
   camY+=(camTY*-1.0+Math.cos(t*.11)*.3-camY)*.04;
-  /* backdrop: murk gradient (per-vertex colors, no fog — it IS the distance) */
-  var cBot=hexRgb("#202b1b"), cMid=hexRgb("#3a4d2d"), cTop=hexRgb("#6d8152");
-  triG("white",[-14,-7,-6.6],[14,-7,-6.6],[14,8,-6.6],[0,0],[0,0],[0,0],{noFog:true,noShade:true,vcols:[cBot,cBot,cTop]});
-  triG("white",[-14,-7,-6.6],[14,8,-6.6],[-14,8,-6.6],[0,0],[0,0],[0,0],{noFog:true,noShade:true,vcols:[cBot,cTop,cTop]});
-  /* leaf-litter floor */
-  quadG("floor",[-13,FLOOR_Y,5.5],[13,FLOOR_Y,5.5],[13,FLOOR_Y,-6.6],[-13,FLOOR_Y,-6.6],
-        [0,0],[3,0],[3,2.4],[0,2.4]);
+  /* NO backdrop, no walls: the clear color IS the fog color, so open water
+     fades into murk in every direction and nothing reads as an aquarium.
+     The riverbed runs far past full-fog depth, so its edges never show. */
+  floorMesh();
   /* decor from the obstacle table: logs/branches (capsules) + rocks (spheres) */
   OBSTACLES.forEach(function(o,ix){
     if(o.t==="cap") logMesh(o.a,o.b,o.r, o.r>.4? 2.2:1.2);
     else rockMesh(o.c,o.r*1.04, 500+ix*77);
   });
-  /* weed cones, murk greens */
-  PLANTS.forEach(function(pl,ix){
-    for(var sgm=0;sgm<3;sgm++){
-      var sway=Math.sin(t*1.2+ix*2+sgm)*.2*(sgm+1)*.3;
-      cone(pl[0], pl[1]+sgm*.75*pl[3], pl[2], (.46-sgm*.1)*pl[3], 1.1*pl[3],
-           sgm%2? hexRgb("#425f31"):hexRgb("#4e7040"), sway);
-    }
-  });
+  /* low weed tufts in the bed */
+  WEEDS.forEach(function(wd,ix){ weedTuft(wd[0], wd[1], t, 700+ix*31); });
   /* fish */
   fishStats=[]; var fishRanges=[];
   sim.fish.forEach(function(f){ fishRanges.push(fishVerts(f)); });
@@ -790,10 +851,11 @@ function frame(now){
     fishStats.push({depth:Math.round(dep*10)/10, screenH:Math.round(Math.abs(py(top)-py(bot))),
                     fog:Math.round(fogMix([0,0,0],dep)[3]*100)/100, col:f.def.col, sp:f.sp, state:f.state});
   });
-  /* pellets */
+  /* pellets (settled ones rest on the bed, not the sim's flat floor) */
   sim.pellets.forEach(function(p){
     var s=.1+.13*Math.cbrt(Math.max(p.mass,.05));
-    boxG("white",p.x,p.y,p.z,s,[.79,.63,.31]);
+    var py=p.rest? Math.max(p.y, bedHeight(p.x,p.z)+0.13) : p.y;
+    boxG("white",p.x,py,p.z,s,[.79,.63,.31]);
   });
   /* blend pass: god rays, motes, bubbles */
   RAYS.forEach(function(r,i){

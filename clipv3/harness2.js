@@ -168,23 +168,33 @@ eq(S().stillOn, true, "exit bridge: still in at spoke end");
 advance(FWD);
 eq(S().current, "idle", "exit bridge: back on idle");
 
-/* hero-feel state machine: hard lock — requests during a spoke are
-   DROPPED, never queued, never interrupting (reach-poke excepted) */
+/* hero-regen state machine: one spoke at a time; a poke during a
+   spoke BUFFERS (queue depth 1) and plays the moment the spoke ends;
+   anything past the one buffer drops. Reach still preempts all. */
 T.look("right"); advance(FWD);
 eq(S().current, "look-right", "look-right playing");
-eq(T.poke("left"), false, "poke during a look is dropped");
-eq(S().current, "look-right", "look uninterrupted by dropped poke");
+eq(T.poke("left"), true, "poke during a look buffers (queue depth 1)");
+eq(S().current, "look-right", "look uninterrupted by buffered poke");
+eq(S().queued, "poke-left", "buffer holds the poke");
 (function () { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; a.fire("ended"); })();
 advance(FWD);
-eq(S().current, "idle", "return to idle after look");
+eq(S().current, "poke-left", "buffered poke plays when the look ends");
+eq(S().queued, null, "buffer drained on play");
+(function () { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; a.fire("ended"); })();
+advance(FWD);
+eq(S().current, "idle", "return to idle after buffered poke");
 T.poke("left"); advance(FWD);
 eq(S().current, "poke-left", "poke from idle plays");
-eq(T.poke("right"), false, "poke during poke dropped, not queued");
-eq(S().queued, null, "queue stays empty (drops, not queues)");
-ok(S().dropped >= 2, "drops counted (got " + S().dropped + ")");
+eq(T.poke("right"), true, "second poke buffers behind the playing poke");
+eq(T.poke("nose"), false, "third poke drops (queue depth 1 full)");
+eq(S().queued, "poke-right", "buffer holds exactly one poke");
+ok(S().dropped >= 1, "drops counted (got " + S().dropped + ")");
 (function () { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; a.fire("ended"); })();
 advance(FWD);
-eq(S().current, "idle", "return to idle after spoke (no queued spoke fires)");
+eq(S().current, "poke-right", "buffered poke-right plays after poke-left");
+(function () { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; a.fire("ended"); })();
+advance(FWD);
+eq(S().current, "idle", "return to idle after the buffered chain");
 
 /* zones at full-bleed 1280x800 */
 function pd(x, y) { w.win.fire("pointerdown", { target: { closest: () => null }, clientX: x, clientY: y }); }
@@ -194,12 +204,14 @@ pd(627, 400); advance(FWD); eq(S().current, "poke-nose", "nose box -> poke-nose"
 pd(563, 400); advance(FWD); eq(S().current, "poke-left", "screen-left cheek -> poke-left"); endActive();
 pd(717, 400); advance(FWD); eq(S().current, "poke-right", "screen-right cheek -> poke-right"); endActive();
 
-/* ambient via bridge (advance past the post-spoke cooldown first).
-   The ambient TIMER (random 20-40s) may legitimately fire during the
-   advances above and start an ambient spoke on its own; if so, drain
-   that spoke and re-arm past the cooldown before the direct call. */
-advance(6000);
-if (S().current !== "idle") { endActive(); advance(6000); }
+/* ambient via bridge (advance past the post-poke quiet window —
+   hero-regen: 10s after a poke, ambient may not chain — and the 5s
+   post-spoke cooldown first). The ambient TIMER (random 20-40s) may
+   legitimately fire during the advances above and start an ambient
+   spoke on its own; if so, drain that spoke and re-arm past the
+   cooldown before the direct call. */
+advance(11000);
+if (S().current !== "idle") { endActive(); advance(11000); }
 const pick = T.ambientNow();
 ok(["look-down", "look-up", "smirk", "stare", "cock", "nod", "laugh"].includes(pick), "ambient pick valid (weighted pool)");
 advance(FWD); eq(S().current, pick, "ambient plays via bridge");
@@ -215,7 +227,7 @@ advance(FWD);
 eq(S().hubSeg, "look-down", "rest: idle end advances to look-down");
 eq(S().src, "look-down.mp4", "rest: look-down file playing");
 eq(S().current, "idle", "rest: logical state stays idle in hub");
-eq(S().stillSrc, "android-neutral-wide2.jpg", "rest: still swaps to old base for old segment");
+eq(S().stillSrc, "android-neutral.jpg", "rest: still stays new base for look-down (hero-regen: look-down is real-base now)");
 (function () { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; a.fire("ended"); })();
 advance(FWD);
 eq(S().hubSeg, "idle", "rest: look-down end advances back to idle");
@@ -269,6 +281,86 @@ w.links[1].fire("click", clickEv(w.links[1]));
 advance(400);
 eq(w.locationStub._href, "news.html", "fallback: fade-only navigation when clips not ready");
 
+/* ================= world 4: hero-regen contracts =================
+   Live-watch evidence (Dec 2, Darek's Chrome): ghost frame, look-up
+   chaining after pokes, dead left cheek, invisible reach-poke. */
+now = 0; timers = [];
+w = buildWorld(); T = loadPlayer(w); S = () => T.state();
+advance(4600); /* preload -> clipsReady */
+function endActive4() { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; a.fire("ended"); advance(FWD); }
+function pd4(x, y) { w.win.fire("pointerdown", { target: { closest: () => null }, clientX: x, clientY: y }); }
+
+/* GHOST: video visibility is binary — at no sampled instant are both
+   videos on; the swap happens under the opaque still; the outgoing
+   video is frozen from the moment the bridge starts */
+T.poke("left");
+eq(S().stillOn, true, "ghost: still rises at bridge start");
+eq(S().playing, false, "ghost: outgoing video frozen at bridge start");
+ok(!(S().onA && S().onB), "ghost: never both videos on (bridge start)");
+advance(500);
+ok(!(S().onA && S().onB), "ghost: never both videos on (mid-bridge)");
+advance(1000);
+eq(S().current, "poke-left", "ghost: poke playing after swap");
+ok(S().onA !== S().onB, "ghost: exactly one video on after swap");
+eq(S().stillOn, false, "ghost: still settled over the incoming clip");
+eq(S().outPaused, true, "ghost: outgoing video stays paused after swap");
+endActive4();
+eq(S().current, "idle", "ghost: clean return to idle");
+
+/* REPLAY: with the hub sitting on a look segment, a poke must
+   return to the plain idle segment, NOT chain back into the look,
+   and no look segment may play inside the 10s post-poke window */
+advance(11000); /* lapse the ghost poke's quiet window */
+let guard4 = 0;
+while (S().hubSeg === "idle" && guard4++ < 8) endActive4(); /* walk the cycle onto a look segment */
+ok(S().hubSeg === "look-down" || S().hubSeg === "look-up" || S().hubSeg === "look-left" || S().hubSeg === "look-right", "replay setup: hub sits on a look segment (got " + S().hubSeg + ")");
+const segBefore = S().hubSeg;
+T.poke("left"); advance(FWD);
+eq(S().current, "poke-left", "replay: poke interrupts the look segment");
+endActive4();
+eq(S().hubSeg, "idle", "replay: post-poke hub is the idle segment, not " + segBefore);
+eq(S().src, "idle.mp4", "replay: idle file playing after poke");
+const idxAfterPoke = S().restIdx;
+endActive4();
+eq(S().hubSeg, "idle", "replay: quiet window holds the hub on idle");
+eq(S().restIdx, idxAfterPoke, "replay: cycle does not advance inside the quiet window");
+advance(11000); /* quiet window lapses */
+if (S().current !== "idle") { endActive4(); } /* drain a timer-fired ambient if one raced in */
+endActive4();
+eq(S().restIdx, idxAfterPoke + 1, "replay: cycle resumes advancing after the quiet window");
+
+/* LEFT CHEEK: a click landing during a hover-look buffers and the
+   poke plays when the look ends (the dead-cheek watch scenario) */
+T.look("left"); advance(FWD);
+eq(S().current, "look-left", "cheek: hover-look playing");
+pd4(563, 400); /* screen-left cheek coords */
+eq(S().queued, "poke-left", "cheek: click during the look buffers as poke-left");
+eq(S().current, "look-left", "cheek: look finishes first");
+endActive4();
+eq(S().current, "poke-left", "cheek: buffered poke-left plays after the look");
+endActive4();
+eq(S().current, "idle", "cheek: back to idle");
+
+/* REACH: a menu click during an in-flight bridge preempts it (the
+   reach starts fast, not seconds later), and navigation is gated on
+   the contact timestamp */
+(function () { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; a.fire("ended"); })(); /* start a hub bridge */
+eq(S().bridging, true, "reach: a bridge is in flight at click time");
+const clickAt = now;
+w.links[1].fire("click", clickEv(w.links[1]));
+advance(1000);
+eq(S().current, "reach-poke", "reach: reach clip starts promptly despite the in-flight bridge");
+ok(S().reach.startedAt > 0 && S().reach.startedAt - clickAt <= 1000, "reach: clip start <=1s after click (got " + (S().reach.startedAt - clickAt) + "ms)");
+eq(S().reach.contactAt - S().reach.startedAt, 1800, "reach: contact anchored to clip start + 1800ms");
+eq(w.locationStub._n || 0, 0, "reach: no navigation before contact");
+advance(1800);
+ok(w.links[1].classList.contains("ah-pressed"), "reach: pressed fires at the contact timestamp");
+eq(w.locationStub._n || 0, 0, "reach: still no navigation at contact (clip not ended)");
+endActive4();
+advance(400);
+eq(w.locationStub._href, "news.html", "reach: navigation proceeds after contact + clip end");
+ok(now >= S().reach.contactAt, "reach: navigation timestamp is at/after the contact timestamp");
+
 /* ================= static checks: files, durations, CSS, HTML ================= */
 const clips = ["idle", "look-left-pp", "look-right-pp", "poke-left", "poke-right", "poke-nose", "poke-top", "look-down", "look-up", "smirk", "reach-poke", "laugh", "stare", "cock", "nod"];
 clips.forEach(c => ok(fs.existsSync(ROOT + "/assets/video/hero-clips/" + c + ".mp4"), "file exists " + c));
@@ -300,6 +392,10 @@ ok(css.includes("#ah-gaze"), "CSS: smooth-gaze wrapper rule");
 ok(css.includes("ah-glitch-anim"), "CSS: micro-glitch keyframes");
 ok(css.includes(".ah-dip"), "CSS: transition dip rule");
 ok(css.includes("opacity .45s"), "CSS: 450ms crossfades");
+const vidRule = (css.match(/\.ah-vid\{[^}]*\}/) || [""])[0];
+ok(!vidRule.includes("transition"), "CSS: .ah-vid has NO opacity transition (binary visibility — no video->video crossfade, hero-regen)");
+const stillRule = (css.match(/#ah-still\{[^}]*\}/) || [""])[0];
+ok(stillRule.includes("opacity .45s"), "CSS: #ah-still keeps the 450ms fade (the only crossfade in the player)");
 ok(css.includes("--sheen-x"), "CSS: specular sheen vars");
 ok(css.includes("drop-shadow(0 0 6px"), "CSS: luminous edge glow follows clip");
 ok(!css.includes(".ah-hud"), "CSS: no ah-hud rules remain");

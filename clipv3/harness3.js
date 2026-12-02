@@ -126,8 +126,8 @@ for (let i = 0; i < 30; i++) {
   guard(() => w.win.fire("pointerdown", { target: { closest: () => null }, clientX: 563, clientY: 400 }));
 }
 eq(S().spokesStarted, 1, "stress: exactly 1 spoke started from 30 rapid clicks");
-eq(S().dropped, 29, "stress: other 29 clicks dropped, none queued");
-eq(S().queued, null, "stress: queue empty");
+eq(S().dropped, 28, "stress: 28 clicks dropped (queue depth 1 buffers exactly one)");
+eq(S().queued, "poke-left", "stress: the second click is buffered, not dropped");
 ok(w.screen.classList.contains("ah-dip"), "stress: transition dip applied at bridge start");
 for (let i = 0; i < 200; i++) {
   const x = Math.floor(Math.random() * 1280), y = Math.floor(Math.random() * 800);
@@ -140,8 +140,13 @@ advance(FWD);
 eq(S().current, "poke-left", "stress: the single spoke is the first click's poke");
 (function () { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; a.fire("ended"); })();
 advance(FWD);
+eq(S().current, "poke-left", "stress: the buffered poke plays right after the first");
+eq(S().spokesStarted, 2, "stress: exactly 2 spokes total from 30 clicks (1 played + 1 buffered)");
+eq(S().queued, null, "stress: buffer drained");
+(function () { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; a.fire("ended"); })();
+advance(FWD);
 eq(S().current, "idle", "stress: back to idle, no backlog fired");
-eq(S().spokesStarted, 1, "stress: still exactly 1 spoke after settling");
+eq(S().spokesStarted, 2, "stress: still exactly 2 spokes after settling");
 
 /* --- GAZE: lerp is smooth, bounded, converges --- */
 w.sandbox.window.fireWindow("pointermove", { clientX: 0, clientY: 400 }); /* tx -> -1 */
@@ -192,7 +197,11 @@ endActive();
 
 /* --- GLITCH: fires on a window, cleans up, suppressed during reach --- */
 advance(400); /* let any transition-ride glitch from the last bridge clear */
-eq(T.glitch(), true, "glitch: fires while idle");
+/* the randomized glitch LOOP may itself be mid-burst at this instant
+   (glitchBusy) — retry across a few hundred ms before judging */
+let gf = false;
+for (let i = 0; i < 12 && !gf; i++) { gf = T.glitch(); if (!gf) advance(250); }
+eq(gf, true, "glitch: fires while idle");
 ok(w.dialog.classList.contains("ah-glitch"), "glitch: class applied to a window");
 advance(300);
 ok(!w.dialog.classList.contains("ah-glitch"), "glitch: class removed after the burst");
