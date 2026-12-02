@@ -203,4 +203,26 @@ rest cycle only look-up still crosses bases.
 
 ## 5. Live verification
 
-(merged + production hash check appended below)
+Merged to main as `dfb3635` (lane commit `8a1337e` + merge of the
+advanced origin/main — writing-pass and era lanes had landed;
+post-merge harness2 187/187, harness3 39/39 re-run green).
+Fetched from `https://www.darekanderson.me` Dec 2, 14:11 ET —
+sha256 (first 16) of production bytes match the local files
+byte-for-byte:
+
+- android-hero.js `f341d923e8690410` MATCH
+- look-right-pp.mp4 `15c4a850e69319fc` MATCH
+- poke-left.mp4 `c783968b248cf392` MATCH
+- poke-right.mp4 `979c4bf9b5d9e675` MATCH
+- poke-nose.mp4 `f99ceb1ee96bea16` MATCH
+- poke-top.mp4 `38536a75e55b1018` MATCH
+- look-down.mp4 `6163d6c2dd96bc5d` MATCH
+
+Not verified here: the lived feel in a real browser (no browser in
+this lane) — the ghost/replay/cheek/reach fixes are harness-proven
+against the stub DOM + fake clock, and the new faces want Darek's
+eyes, same standing caveat as prior passes. Batch 2 (look-up,
+smirk, laugh, stare, cock, nod, reach-poke) still needs a fresh
+generation authorization; reach-poke additionally needs its
+fingertip contact calibration re-derived from the new raw before
+it can ship.
