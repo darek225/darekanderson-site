@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/web2.css"><link rel="stylesheet" href="assets/pass2.css"><link rel="stylesheet" href="assets/pass3.css"><link rel="stylesheet" href="assets/alive.css"><link rel="stylesheet" href="assets/imagery2.css">
+<link rel="stylesheet" href="assets/web2.css"><link rel="stylesheet" href="assets/pass2.css"><link rel="stylesheet" href="assets/pass3.css"><link rel="stylesheet" href="assets/alive.css"><link rel="stylesheet" href="assets/imagery2.css"><link rel="stylesheet" href="assets/story-album.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Darek Anderson">
 <meta property="og:url" content="https://darekanderson-site.vercel.app/story.html">
@@ -83,6 +83,7 @@
       <figure class="photo-frame photo-frame-researcher">
         <img src="assets/photos/researcher-darek.jpg" alt="Darek with friends on a red pickup truck at a mountain overlook" width="1120" height="840" loading="eager" fetchpriority="high">
         <figcaption class="photo-caption">PLATE 01, DAREK WITH FRIENDS ON A RED PICKUP TRUCK AT A MOUNTAIN OVERLOOK</figcaption>
+        <p class="plate-actions"><button class="plate-btn" type="button" data-plate-view>VIEW</button></p>
       </figure>
 
       <div class="story-block" id="right-now">
@@ -103,43 +104,93 @@
       </div>
 
       <p class="entry-no" id="backstory">THE BACKSTORY</p>
+      <nav class="stop-nav" aria-label="Backstory stops">
+        <button class="stop-chip" type="button" data-stop="tl-landscaper" aria-label="Stop 1: The landscaper">1</button>
+        <button class="stop-chip" type="button" data-stop="tl-band" aria-label="Stop 2: The band">2</button>
+        <button class="stop-chip" type="button" data-stop="tl-swim" aria-label="Stop 3: Swim captain">3</button>
+        <button class="stop-chip" type="button" data-stop="tl-met" aria-label="Stop 4: ME to MET">4</button>
+        <button class="stop-chip" type="button" data-stop="tl-cpcc" aria-label="Stop 5: CPCC, AI degree">5</button>
+        <button class="stop-chip" type="button" data-stop="tl-ai" aria-label="Stop 6: Coding with AI">6</button>
+      </nav>
       <ol class="timeline">
-        <li class="timeline-entry">
+        <li class="timeline-entry" id="tl-landscaper">
           <p class="timeline-date">AGE 16</p>
           <h2 class="timeline-title">The landscaper</h2>
           <p>Working with my hands came first: landscaping jobs, done myself, years before any of the software existed.</p>
+          <p class="keepsake-row"><button class="keepsake-btn" type="button" aria-expanded="true" aria-controls="keep-landscaper">DETAILS <span class="keep-mark" aria-hidden="true">+</span></button></p>
+          <div class="keepsake" id="keep-landscaper">
+            <p class="keep-line">Owner, Andola Landscape Services &middot; Nov 2025 to present &middot; Matthews, NC</p>
+            <ul class="keep-xref">
+              <li><a href="work/andola.html"><span class="kx-name">Andola</span></a></li>
+              <li><a href="notes.html#note-bought-out-partner"><span class="kx-name">Bought out my partner</span> <span class="kx-date">OCT 15, 2026</span></a></li>
+            </ul>
+          </div>
         </li>
-        <li class="timeline-entry">
+        <li class="timeline-entry" id="tl-band">
           <p class="timeline-date">HIGH SCHOOL</p>
           <h2 class="timeline-title">The band</h2>
           <p>Played in a band through school. The first thing I built was with other people, on stage.</p>
         </li>
-        <li class="timeline-entry">
+        <li class="timeline-entry" id="tl-swim">
           <p class="timeline-date">HIGH SCHOOL</p>
           <h2 class="timeline-title">Swim captain</h2>
           <p>Swim team captain.</p>
+          <p class="keepsake-row"><button class="keepsake-btn" type="button" aria-expanded="true" aria-controls="keep-swim">DETAILS <span class="keep-mark" aria-hidden="true">+</span></button></p>
+          <div class="keepsake" id="keep-swim">
+            <p class="keep-line">Weddington High School &middot; Class of 2024 &middot; swim team captain 2023-24</p>
+            <p class="keep-line">Lifeguard, Life Time Inc. &middot; Aug 2022 to Jun 2026 &middot; Charlotte, NC</p>
+            <ul class="keep-xref">
+              <li><a href="resume.html"><span class="kx-name">Read the resume</span></a></li>
+            </ul>
+          </div>
         </li>
-        <li class="timeline-entry">
+        <li class="timeline-entry" id="tl-met">
           <p class="timeline-date">UNC CHARLOTTE</p>
           <h2 class="timeline-title">ME to MET</h2>
           <p>I started in Mechanical Engineering, switched to Mechanical Engineering Technology at UNC Charlotte because I wanted a hands-on, tangible education, and learn by building the thing, not modeling it.</p>
+          <p class="keepsake-row"><button class="keepsake-btn" type="button" aria-expanded="true" aria-controls="keep-met">DETAILS <span class="keep-mark" aria-hidden="true">+</span></button></p>
+          <div class="keepsake" id="keep-met">
+            <p class="keep-line">University of North Carolina at Charlotte &middot; Mechanical Engineering Technology &middot; previously attended 2024 to 2025 (started in Mechanical Engineering)</p>
+            <ul class="keep-xref">
+              <li><a href="resume.html"><span class="kx-name">Read the resume</span></a></li>
+            </ul>
+          </div>
         </li>
-        <li class="timeline-entry">
+        <li class="timeline-entry" id="tl-cpcc">
           <p class="timeline-date">CPCC, NOW</p>
           <h2 class="timeline-title">CPCC, AI degree</h2>
           <p>I am at Central Piedmont Community College now, switching into the AI degree. I am aiming at the AI industry.</p>
+          <p class="keepsake-row"><button class="keepsake-btn" type="button" aria-expanded="true" aria-controls="keep-cpcc">DETAILS <span class="keep-mark" aria-hidden="true">+</span></button></p>
+          <div class="keepsake" id="keep-cpcc">
+            <p class="keep-line">Program change into the Artificial Intelligence Technology associate program (A25710) submitted Nov 6, 2026; registered for Spring 2027 in the new program, tuition paid.</p>
+            <ul class="keep-xref">
+              <li><a href="resume.html"><span class="kx-name">Read the resume</span></a></li>
+            </ul>
+          </div>
         </li>
-        <li class="timeline-entry">
+        <li class="timeline-entry" id="tl-ai">
           <p class="timeline-date">AUG 2026</p>
           <h2 class="timeline-title">Coding with AI</h2>
           <p>I started coding with AI in August 2026. I had used AI a ton since it came out, and used it a lot for Andola; one of my first real uses was making invoice templates. About two months in, this logbook is the result: one operating business and seven software systems, most of them running without me.</p>
           <figure class="photo-frame timeline-photo">
             <img src="assets/photos/hero-darek.jpg" alt="Darek Anderson standing in front of red rock desert formations" width="840" height="1120" loading="lazy">
+            <figcaption class="photo-caption">Darek Anderson standing in front of red rock desert formations</figcaption>
+            <p class="plate-actions"><button class="plate-btn" type="button" data-plate-view>VIEW</button></p>
           </figure>
+          <p class="keepsake-row"><button class="keepsake-btn" type="button" aria-expanded="true" aria-controls="keep-ai">DETAILS <span class="keep-mark" aria-hidden="true">+</span></button></p>
+          <div class="keepsake" id="keep-ai">
+            <ul class="keep-xref">
+              <li><a href="notes.html#note-september-2026-roundup"><span class="kx-name">September 2026: I started building with AI</span> <span class="kx-date">SEP 2026</span></a></li>
+              <li><a href="notes.html#note-site-editor"><span class="kx-name">This site got an editor</span> <span class="kx-date">NOV 20, 2026</span></a></li>
+              <li><a href="index.html#work"><span class="kx-name">Work</span></a></li>
+            </ul>
+          </div>
         </li>
       </ol>
 
+      <div class="thesis-card">
       <p>The thread through all of it: having the capability to design and build any system or solution with simply a thought is the largest advancement in human productivity. That&rsquo;s the real utility I&rsquo;m testing: how much one person can do when building stops being the bottleneck. I believe advancement never truly regresses once an idea is brought into the world.</p>
+      </div>
       <p>CPCC: switching into the AI degree.</p>
       <p class="resume-line"><a class="cta-btn cta-btn-inline" href="resume.html">Read the resume</a></p>
     </div>
@@ -194,6 +245,6 @@
 
 </div><!-- /.page -->
 <script src="assets/enhance.js" defer></script>
-<script src="assets/kit.js" defer></script><script src="assets/pass3.js" defer></script><script src="assets/alive.js" defer></script>
+<script src="assets/kit.js" defer></script><script src="assets/pass3.js" defer></script><script src="assets/alive.js" defer></script><script src="assets/story.js" defer></script>
 <script src="assets/toys.js"></script></body>
 </html>

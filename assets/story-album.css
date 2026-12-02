@@ -1,0 +1,142 @@
+/* STORY — ALBUM LAYER (de-boring pass, 2026-12-02). Loads last on
+   story.html only, on top of the t-scrap scrapbook skin (web2/pass2/
+   pass3). Adds: the stop jumper, keepsake drawers under timeline
+   entries, the scroll-drawn thread, the taped thesis card, photo
+   VIEW affordances, and the album plate viewer. Presentation and
+   affordances only — every word is existing page copy, existing
+   resume lines, or functional labels. */
+
+/* ---------- stop jumper: six pins above the backstory ---------- */
+body.t-scrap .stop-nav{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 14px 16px}
+body.t-scrap .stop-chip{
+  width:40px;height:40px;border-radius:50%;cursor:pointer;
+  font-family:var(--fb);font-size:17px;color:var(--ink);
+  background:radial-gradient(circle at 35% 32%,#fffef8,var(--panel) 70%);
+  border:2px solid var(--accent);box-shadow:2px 3px 0 rgba(74,56,38,.25);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+body.t-scrap .stop-chip:hover{transform:translateY(-2px) rotate(-4deg);box-shadow:3px 5px 0 rgba(74,56,38,.25)}
+body.t-scrap .stop-chip:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+body.t-scrap .stop-chip.stop-hit{background:var(--accent);color:#fff}
+
+/* ---------- the thread draws itself (JS sets the fill height) ---------- */
+body.t-scrap .timeline{position:relative}
+body.t-scrap .timeline-fill{
+  position:absolute;left:-3px;top:0;width:3px;height:0;
+  background:var(--accent);pointer-events:none;
+}
+body.t-scrap .timeline-entry.tl-in::before{animation:db-pin .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes db-pin{from{transform:scale(.3)}to{transform:scale(1)}}
+body.t-scrap .timeline-entry.pin-flash .timeline-title{color:var(--accent)}
+
+/* ---------- keepsake drawers ---------- */
+body.t-scrap .keepsake-row{margin:8px 0 2px}
+body.t-scrap .keepsake-btn{
+  font-family:var(--fb);font-size:14.5px;letter-spacing:.06em;color:var(--ink);
+  background:rgba(240,214,120,.85);border:1px solid rgba(0,0,0,.08);
+  padding:5px 14px;cursor:pointer;transform:rotate(-1deg);
+  box-shadow:2px 3px 0 rgba(74,56,38,.18);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+body.t-scrap .keepsake-btn:hover{transform:rotate(0deg) translateY(-1px);box-shadow:3px 4px 0 rgba(74,56,38,.18)}
+body.t-scrap .keepsake-btn:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+body.t-scrap .keepsake-btn .keep-mark{display:inline-block;transition:transform .25s ease}
+body.t-scrap .keepsake-btn[aria-expanded="true"] .keep-mark{transform:rotate(45deg)}
+body.t-scrap .keepsake{
+  background:var(--panel2);border:2px dashed var(--line);border-radius:6px;
+  padding:12px 14px 8px;margin:8px 0 6px;max-width:560px;
+  box-shadow:var(--shadow);
+}
+body.t-scrap .keepsake.keepsake-in{animation:db-keep-in .35s ease}
+@keyframes db-keep-in{from{opacity:0;transform:translateY(-6px) rotate(-.4deg)}to{opacity:1;transform:none}}
+body.t-scrap .keep-line{font-size:15.5px;margin:0 0 6px}
+body.t-scrap .keep-xref{list-style:none;margin:4px 0 4px;padding:0}
+body.t-scrap .keep-xref li{border-top:1px dashed var(--line);padding:5px 0}
+body.t-scrap .keep-xref a{color:var(--link);text-decoration:none;font-size:16px}
+body.t-scrap .keep-xref a:hover .kx-name,
+body.t-scrap .keep-xref a:focus-visible .kx-name{text-decoration:underline;text-underline-offset:3px}
+body.t-scrap .kx-date{
+  font-family:var(--fm);font-size:14px;color:var(--muted);margin-left:8px;white-space:nowrap;
+}
+
+/* ---------- the thesis, taped up as a note card ---------- */
+body.t-scrap .thesis-card{
+  position:relative;background:var(--panel);border-radius:4px;
+  box-shadow:var(--shadow);padding:20px 20px 8px;margin:26px 0 18px;
+  transform:rotate(-.6deg);
+}
+body.t-scrap .thesis-card::before{ /* tape strip */
+  content:"";position:absolute;top:-13px;left:50%;transform:translateX(-50%) rotate(1.5deg);
+  width:130px;height:24px;background:rgba(240,214,120,.75);border:1px solid rgba(0,0,0,.08);z-index:2;
+}
+body.t-scrap .thesis-card p{font-size:17.5px}
+
+/* ---------- photos: draggable (toys.js) + a VIEW tab ---------- */
+body.t-scrap .photo-frame{cursor:grab}
+body.t-scrap .photo-frame:active{cursor:grabbing}
+body.t-scrap .plate-actions{margin:0;padding:2px 0 6px;text-align:center;background:#fff}
+body.t-scrap .plate-btn{
+  font-family:var(--fd);font-size:19px;font-weight:700;color:var(--accent);
+  background:transparent;border:0;border-bottom:2px solid var(--accent);
+  padding:2px 10px;cursor:pointer;
+}
+body.t-scrap .plate-btn:hover{color:var(--ink);border-bottom-color:var(--ink)}
+body.t-scrap .plate-btn:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+
+/* contents rows lean in */
+body.t-scrap .contents-row a{transition:transform .25s ease}
+body.t-scrap .contents-row a:hover{transform:translateX(4px)}
+body.t-scrap .contents-open{display:inline-block;transition:transform .25s ease}
+body.t-scrap .contents-row a:hover .contents-open{transform:translateX(3px)}
+
+/* scroll reveal (classes added by story.js only; no-JS = fully visible) */
+body.t-scrap .db-rv{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+body.t-scrap .db-rv.db-in{opacity:1;transform:none}
+
+/* ---------- album plate viewer (built by story.js) ---------- */
+body.t-scrap .plate-viewer{
+  position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+  background:rgba(43,32,20,.88);padding:18px;
+}
+body.t-scrap .plate-viewer[hidden]{display:none}
+body.t-scrap .plate-viewer .pv-frame{
+  position:relative;background:#fff;padding:14px 14px 8px;
+  max-width:min(880px,94vw);max-height:94vh;display:flex;flex-direction:column;
+  box-shadow:0 24px 70px rgba(0,0,0,.55);transform:rotate(-.5deg);
+}
+body.t-scrap .plate-viewer .pv-frame::before{ /* tape strip */
+  content:"";position:absolute;top:-14px;left:50%;transform:translateX(-50%) rotate(-2deg);z-index:2;
+  width:130px;height:24px;background:rgba(240,214,120,.8);border:1px solid rgba(0,0,0,.08);
+}
+body.t-scrap .plate-viewer .pv-stage{overflow:hidden;display:flex;align-items:center;justify-content:center;background:#f6ecd4}
+body.t-scrap .plate-viewer .pv-stage img{max-width:100%;max-height:72vh;display:block;transition:transform .25s ease}
+body.t-scrap .plate-viewer .pv-stage.pv-zoom{cursor:grab}
+body.t-scrap .plate-viewer .pv-stage.pv-zoom img{transition:none}
+body.t-scrap .plate-viewer .pv-cap{
+  font-family:var(--fd);font-size:20px;font-weight:500;color:#755f45;
+  text-align:center;padding:8px 6px 2px;margin:0;
+}
+body.t-scrap .plate-viewer .pv-bar{display:flex;gap:10px;justify-content:center;padding:8px 0 4px;flex-wrap:wrap}
+body.t-scrap .plate-viewer .pv-btn{
+  font-family:var(--fb);font-size:14.5px;color:var(--ink);
+  background:var(--panel);border:2px solid var(--accent);border-radius:24px;
+  padding:7px 16px;cursor:pointer;box-shadow:2px 3px 0 rgba(74,56,38,.2);
+}
+body.t-scrap .plate-viewer .pv-btn:hover{background:var(--accent);color:#fff}
+body.t-scrap .plate-viewer .pv-btn:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+body.t-scrap .plate-viewer .pv-btn[hidden]{display:none}
+
+@media (max-width:640px){
+  body.t-scrap .stop-nav{margin-left:0}
+  body.t-scrap .keepsake{max-width:none}
+  body.t-scrap .thesis-card{padding:16px 14px 6px}
+  body.t-scrap .plate-viewer{padding:10px}
+  body.t-scrap .plate-viewer .pv-stage img{max-height:62vh}
+}
+@media (prefers-reduced-motion:reduce){
+  body.t-scrap .db-rv{opacity:1;transform:none;transition:none}
+  body.t-scrap .timeline-entry.tl-in::before{animation:none}
+  body.t-scrap .keepsake.keepsake-in{animation:none}
+  body.t-scrap .stop-chip,body.t-scrap .keepsake-btn,body.t-scrap .contents-row a,body.t-scrap .contents-open{transition:none}
+  body.t-scrap .plate-viewer .pv-stage img{transition:none}
+}
