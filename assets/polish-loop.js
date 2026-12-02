@@ -322,6 +322,23 @@ if(taskEl && taskbar && !reduce){
   });
 }
 
+/* ---------- PASS 104: the task button presses while a filter is chosen ----------
+   The strip is aria-hidden decoration; Luna's task buttons sit
+   pressed while their window is active. Any non-ALL filter presses
+   the band's task button; ALL releases it. */
+var taskPressedWired = false;
+if(taskEl && tabs && tabs.length && !reduce){
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      if(typeof tab.getAttribute !== "function") return;
+      if(tab.getAttribute("data-filter") === "all")
+        taskEl.classList.remove("pl-pressed");
+      else taskEl.classList.add("pl-pressed");
+    });
+  });
+  taskPressedWired = true;
+}
+
 /* ---------- PASS 64: the news headline settles, once ----------
    CSS-only animation under .pl-hsettle; pre-entry and no-JS
    states render the shipped headline untouched. */
@@ -415,7 +432,7 @@ if(document.body && typeof document.body.appendChild === "function" && !reduce){
 }
 
 window.__plTest = {
-  passes: 100,
+  passes: 120,
   clockText: function(){ return plClockLast; },
   clockFormat: function(d){ return plClockText(d || new Date()); },
   shuffleWired: !!(reroll && grid),
@@ -433,6 +450,7 @@ window.__plTest = {
   bandProgress: plBandProgress,
   ruledrawWired: ruledrawWired,
   statCountWired: statCountWired,
-  pagelightBuilt: pagelightBuilt
+  pagelightBuilt: pagelightBuilt,
+  taskPressedWired: taskPressedWired
 };
 })();
