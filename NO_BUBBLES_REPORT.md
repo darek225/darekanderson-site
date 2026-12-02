@@ -4,7 +4,7 @@ Darek, Dec 2, 17:20 ET: "the bubbles can go now too." The soap-bubble
 layer that floated over the wave background is gone. The wave itself,
 both renderers, and the palette clocks are untouched.
 
-## What was removed (all in `assets/interactive-bg.js`; net −150 lines in that file vs the pre-change main)
+## What was removed (all in `assets/interactive-bg.js`; +21/−163 lines in that file vs the pre-change main)
 
 - **Bubble spawning**: the `bubbles`-mode branch of `spawn()` (depth
   planes, far/main classes, satellite "kid" bubbles, lens strengths)
