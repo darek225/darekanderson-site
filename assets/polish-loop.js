@@ -432,7 +432,7 @@ if(document.body && typeof document.body.appendChild === "function" && !reduce){
 }
 
 window.__plTest = {
-  passes: 120,
+  passes: 140,
   clockText: function(){ return plClockLast; },
   clockFormat: function(d){ return plClockText(d || new Date()); },
   shuffleWired: !!(reroll && grid),
