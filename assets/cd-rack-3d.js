@@ -363,8 +363,7 @@ async function init() {
     });
     return g;
   }
-  towerSpeaker(-5.85);
-  towerSpeaker(5.85);
+  const speakers = [towerSpeaker(-5.85), towerSpeaker(5.85)];
 
   function artPanel(w, h, x, y, draw) {
     const t = canvasTex(512, Math.round(512 * h / w), draw);
@@ -1421,36 +1420,191 @@ async function init() {
     }
   });
 
-  /* ================= camera framing + main loop ================= */
+  /* ================= camera framing + main loop =================
+     FRAMING FIX (2026-12-02): the old fit framed the RAW canvas —
+     a fixed half-width/half-height at one aspect, tuned at
+     1600x1000. On real windows the room's furniture fell out of
+     the visible area: the deck bar (~310px of album bank), the
+     floating kit nav and the side panel occlude large parts of
+     the full-viewport canvas, and the fit never knew. At
+     1438x848 the deck landed exactly on the bar's top edge and
+     its lower half, the credenza and the floor went behind the
+     bar; the tower's top row went behind the nav.
+     Now: measure the UNOCCLUDED rectangle of the canvas (below
+     the nav, above the bar, left of the side panel), fit the
+     furniture's real bounding boxes into THAT rectangle by
+     solving camera distance (and, when the window is short, a
+     wider fov so the camera stays out of the fog) against
+     projected box corners, and shift the frustum with
+     setViewOffset so the composition lands in the visible rect
+     while the scene still renders edge to edge behind the
+     translucent chrome. Portrait keeps the old cinematic deal:
+     height fits everything, width fits the deck and crops the
+     room sides. */
+  const fitGroups = { deck: playerGroup, tower: rack, credenza: console_, lamp, speakers };
+  const fitBoxes = {};
+  {
+    scene.updateMatrixWorld(true);
+    fitBoxes.deck = new THREE.Box3().setFromObject(playerGroup);
+    fitBoxes.tower = new THREE.Box3().setFromObject(rack);
+    fitBoxes.credenza = new THREE.Box3().setFromObject(console_);
+    fitBoxes.lamp = new THREE.Box3().setFromObject(lamp);
+    fitBoxes.speakers = speakers.map((s) => new THREE.Box3().setFromObject(s));
+  }
+  const fitUnion = new THREE.Box3();
+  [fitBoxes.deck, fitBoxes.tower, fitBoxes.credenza, fitBoxes.lamp, ...fitBoxes.speakers]
+    .forEach((b) => fitUnion.union(b));
+  const fitCx = (fitUnion.min.x + fitUnion.max.x) / 2;
+  const fitCy = (fitUnion.min.y + fitUnion.max.y) / 2;
+  let lastVis = { x: 0, y: 0, w: 0, h: 0 };
+  const _fv = new THREE.Vector3();
+  function boxCorners(box, axes, out) {
+    const { min, max } = box;
+    for (const x of [min.x, max.x]) for (const y of [min.y, max.y]) for (const z of [min.z, max.z])
+      out.push({ x, y, z, axes });
+    return out;
+  }
   function frameCamera() {
     const w = mount.clientWidth, h = mount.clientHeight;
     if (!w || !h) return;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    const tV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-    const tH = tV * camera.aspect;
-    // portrait canvases crop the room sides cinematically (player stays
-    // whole) instead of shrinking the whole scene to fit the width;
-    // desktop fits the full room: rack edge to lamp, floor to rack top
-    // MOBILE PASS (2026-12-02): on phone portrait (aspect < 0.75) the old
-    // frame fit +-2.6 units around x=-0.2 -> visible [-2.8, 2.4], but the
-    // rack tower spans x [-4.02, -2.68]: its left disc column was
-    // off-frame, invisible and undraggable. Narrow portrait now fits the
-    // full console span (hw 3.35 around x=-0.85 -> [-4.2, 2.5]: rack edge
-    // to player edge), allows the longer throw that needs, and caps the
-    // pixel ratio a step lower for phone GPUs.
-    const narrow = camera.aspect < 0.75;
-    let hw = 5.0, tx = camTarget.x;
-    if (narrow) { hw = 3.35; tx = -0.85; }
-    else if (camera.aspect < 1.15) hw = Math.max(2.6, 5.0 * camera.aspect / 1.15);
-    const dist = Math.min(narrow ? 23 : 19, Math.max(hw / tH, 4.55 / tV));
-    camBase.set(tx, camTarget.y + 1.1, dist);
-    lookTarget.set(tx, camTarget.y, 0);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, narrow ? 1.5 : 1.75));
+    /* MOBILE PASS narrow portrait (canvas aspect < 0.75) keeps its
+       own composition, composed with the visible-rect fit below:
+       fit the console span (rack edge to player edge) on the raw
+       canvas, no view offset, gentler pixel ratio for phone GPUs.
+       (Their pass measured the old frame cropping the tower's left
+       disc column off-frame on phones.) Wider canvases fall
+       through to the visible-rect solver. */
+    if (w / h < 0.75) {
+      camera.clearViewOffset();
+      camera.fov = 38;
+      camera.aspect = w / h;
+      const ntV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      const ntH = ntV * camera.aspect;
+      const ndist = Math.min(23, Math.max(3.35 / ntH, 4.55 / ntV));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.setSize(w, h, false);
+      camTarget.set(-0.2, 3.8, 0);
+      camBase.set(-0.85, camTarget.y + 1.1, ndist);
+      lookTarget.set(-0.85, camTarget.y, 0);
+      camera.position.copy(camBase);
+      camera.lookAt(lookTarget);
+      camera.updateProjectionMatrix();
+      camera.updateMatrixWorld();
+      lastVis = { x: 0, y: 0, w, h };
+      return;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    /* ---- the unoccluded rectangle, in canvas pixels ---- */
+    const mR = mount.getBoundingClientRect();
+    let vL = 0, vT = 0, vR = w, vB = h;
+    // top chrome: kit.js augments .site-nav on this page (a
+    // .kit-top header on pages without one); pass3 floats it at
+    // z-190, above the stage. Confirm with a hit test so an
+    // in-flow header hidden under the stage never counts.
+    const nav = document.querySelector(".kit-top, .site-nav");
+    if (nav) {
+      const r = nav.getBoundingClientRect();
+      if (r.width && r.height && r.bottom > mR.top && r.top < mR.top + h * 0.45) {
+        const hx = Math.min(Math.max(r.left + r.width / 2, mR.left + 4), mR.right - 4);
+        const hy = Math.min(Math.max(r.top + r.height / 2, mR.top + 4), mR.bottom - 4);
+        const hit = document.elementFromPoint(hx, hy);
+        if (hit && (hit === nav || nav.contains(hit)))
+          vT = Math.max(vT, Math.min(h * 0.4, r.bottom - mR.top + 8));
+      }
+    }
+    const barEl = stage.querySelector(".cdr3d-bar");
+    if (barEl) {
+      const r = barEl.getBoundingClientRect();
+      if (r.height && r.top > mR.top) vB = Math.min(vB, Math.max(vT + 140, r.top - mR.top - 8));
+    }
+    const sideEl = stage.querySelector(".cdr3d-side");
+    if (sideEl && getComputedStyle(sideEl).display !== "none") {
+      const r = sideEl.getBoundingClientRect();
+      if (r.width && r.height) {
+        if (r.left > mR.left + w * 0.45 && r.top < mR.top + h * 0.5) {
+          // right rail: composition ends at its left edge
+          vR = Math.min(vR, Math.max(vL + 200, r.left - mR.left - 8));
+        } else if (r.width > w * 0.5 && r.top > mR.top + vT) {
+          // bottom sheet (narrow screens): composition ends above it
+          vB = Math.min(vB, Math.max(vT + 140, r.top - mR.top - 8));
+        }
+      }
+    }
+    const vis = { x: vL, y: vT, w: Math.max(160, vR - vL), h: Math.max(140, vB - vT) };
+    lastVis = vis;
+    /* ---- virtual image for setViewOffset: the canvas is a
+       window into a larger virtual frame whose centre is the
+       visible rect's centre, so an on-axis camera composes the
+       room into the visible rect while the frustum still covers
+       the whole canvas (the room continues behind the chrome).
+       (A naive setViewOffset of the visible rect itself would
+       stretch that rect across the full canvas instead.) ---- */
+    const visCx = vis.x + vis.w / 2, visCy = vis.y + vis.h / 2;
+    const VW = 2 * Math.max(visCx, w - visCx), VH = 2 * Math.max(visCy, h - visCy);
+    const VOX = VW / 2 - visCx, VOY = VH / 2 - visCy;
+    /* ---- fit corners: landscape checks both axes on every box;
+       portrait checks height on all, width on the deck only ---- */
+    const portrait = vis.w / vis.h < 1.15;
+    const corners = [];
+    boxCorners(fitBoxes.deck, "xy", corners);
+    boxCorners(fitBoxes.tower, portrait ? "y" : "xy", corners);
+    boxCorners(fitBoxes.credenza, portrait ? "y" : "xy", corners);
+    boxCorners(fitBoxes.lamp, portrait ? "y" : "xy", corners);
+    fitBoxes.speakers.forEach((b) => boxCorners(b, portrait ? "y" : "xy", corners));
+    // crop bounds in NDC, shrunk 4% as parallax/rounding guard
+    const nx0 = (vis.x / w) * 2 - 1, nx1 = ((vis.x + vis.w) / w) * 2 - 1;
+    const nyT = 1 - (vis.y / h) * 2, nyB = 1 - ((vis.y + vis.h) / h) * 2;
+    const gx = (nx1 - nx0) * 0.04, gy = (nyT - nyB) * 0.04;
+    function fitsAt(d, fov) {
+      camera.fov = fov;
+      camera.position.set(fitCx, fitCy + 1.1, d);
+      camera.lookAt(fitCx, fitCy, 0);
+      camera.setViewOffset(VW, VH, VOX, VOY, w, h);
+      camera.updateProjectionMatrix();
+      camera.updateMatrixWorld();
+      for (const c of corners) {
+        _fv.set(c.x, c.y, c.z).project(camera);
+        if (_fv.z > 1 || _fv.y < nyB + gy || _fv.y > nyT - gy) return false;
+        if (c.axes === "xy" && (_fv.x < nx0 + gx || _fv.x > nx1 - gx)) return false;
+      }
+      return true;
+    }
+    function minDist(fov) {
+      if (!fitsAt(42, fov)) return Infinity;
+      let lo = 3.5, hi = 42;
+      for (let i = 0; i < 22; i++) { const mid = (lo + hi) / 2; if (fitsAt(mid, fov)) hi = mid; else lo = mid; }
+      return hi;
+    }
+    // prefer the stock 38° lens; widen only as far as needed to
+    // keep the camera at or inside the fog line (fog starts at 16)
+    let chosen = null;
+    for (const fov of [38, 44, 50, 56]) {
+      const d = minDist(fov);
+      chosen = { fov, d };
+      if (d <= 15.5) break;
+    }
+    camera.fov = chosen.fov;
+    camera.position.set(fitCx, fitCy + 1.1, chosen.d);
+    camera.lookAt(fitCx, fitCy, 0);
+    camera.setViewOffset(VW, VH, VOX, VOY, w, h);
     camera.updateProjectionMatrix();
+    camera.updateMatrixWorld();
+    camTarget.set(fitCx, fitCy, 0);
+    lookTarget.set(fitCx, fitCy, 0);
+    camBase.set(fitCx, fitCy + 1.1, chosen.d);
   }
+
   new ResizeObserver(frameCamera).observe(mount);
+  const barEl0 = stage.querySelector(".cdr3d-bar");
+  const sideEl0 = stage.querySelector(".cdr3d-side");
+  if (barEl0) new ResizeObserver(frameCamera).observe(barEl0);
+  if (sideEl0) new ResizeObserver(frameCamera).observe(sideEl0);
+  window.addEventListener("resize", frameCamera);
+  window.addEventListener("load", frameCamera);
   frameCamera();
+  // the kit nav is injected by a deferred script and webfonts can
+  // re-wrap the bar: re-measure once everything has settled
+  setTimeout(frameCamera, 1500);
 
   let inView = true;
   new IntersectionObserver((es) => { inView = es[0].isIntersecting; }, { threshold: 0.02 }).observe(stage);
@@ -1495,6 +1649,29 @@ async function init() {
     renderer.render(scene, camera);
   }
   loop();
+
+  /* framing test hook (cd-framing-harness.js): live camera, the
+     furniture fit boxes, and the current unoccluded rect, with a
+     projector that maps box corners to canvas pixels. */
+  window.__cdr3dTest = {
+    camera, scene, fitBoxes,
+    visibleRect: () => ({ ...lastVis }),
+    frameCamera,
+    projectBox: (box) => {
+      const w = mount.clientWidth, h = mount.clientHeight, pts = [];
+      const { min, max } = box;
+      for (const x of [min.x, max.x]) for (const y of [min.y, max.y]) for (const z of [min.z, max.z]) {
+        _fv.set(x, y, z).project(camera);
+        pts.push({ px: ((_fv.x + 1) / 2) * w, py: ((1 - _fv.y) / 2) * h, nz: _fv.z });
+      }
+      return pts;
+    },
+    boxCenterPx: (box) => {
+      const w = mount.clientWidth, h = mount.clientHeight;
+      _fv.copy(box.min).add(box.max).multiplyScalar(0.5).project(camera);
+      return { px: ((_fv.x + 1) / 2) * w, py: ((1 - _fv.y) / 2) * h };
+    }
+  };
 
   uiReady = true;
   applyShelf(false);
