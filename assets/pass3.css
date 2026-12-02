@@ -68,13 +68,21 @@
 .p3-tilt::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(220px circle at var(--p3mx,50%) var(--p3my,50%),rgba(255,255,255,.20),transparent 65%);opacity:0;transition:opacity .15s}
 .p3-tilt:hover::after{opacity:1}
 
-/* ===== B3. Bubble Tank bubbles: layered Vista glass (overrides toy inline bg) ===== */
+/* ===== B3 (REVISED, Pass 3 fix): soap-film bubbles + the ambient-loop
+   background. Darek: bubbles and background should look like
+   assets/video/ambient-loop.mp4 — luminous cyan core radiating out to
+   saturated azure, a pink bloom top-left, green settling at the bottom,
+   and thin-film soap bubbles (transparent centers, iridescent rims). ===== */
+body.t-gloss{background-color:#0b6ec2;background-blend-mode:normal;background-image:
+ radial-gradient(460px 320px at 10% -30px,rgba(255,165,225,.50),transparent 70%),
+ radial-gradient(980px 660px at 50% 250px,rgba(232,255,255,.96),rgba(150,236,255,.55) 44%,transparent 76%),
+ radial-gradient(150% 105% at 50% 28%,#55d6f5 0%,#18a9e9 55%,#0a6cc4 100%),
+ radial-gradient(120% 60% at 50% 115%,rgba(140,230,120,.35),transparent 70%)}
 .dom-bubble{background:
- radial-gradient(circle at 68% 82%,rgba(140,220,255,.40),transparent 42%),
- radial-gradient(ellipse 46% 30% at 34% 26%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),
- radial-gradient(circle at 50% 50%,rgba(170,225,255,.14) 55%,rgba(70,160,235,.42) 88%,rgba(40,130,220,.55) 100%)!important;
- border:1.5px solid rgba(255,255,255,.9)!important;
- box-shadow:inset 0 -10px 18px rgba(50,140,220,.35),inset 0 8px 14px rgba(255,255,255,.5),0 6px 14px rgba(30,90,160,.25)}
+ radial-gradient(ellipse 46% 30% at 34% 26%,rgba(255,255,255,.9),rgba(255,255,255,0) 70%),
+ radial-gradient(circle at 50% 50%,rgba(200,240,255,.06) 62%,rgba(255,170,225,.20) 82%,rgba(140,255,200,.18) 92%,rgba(120,200,255,.22) 100%)!important;
+ border:1.5px solid rgba(255,255,255,.85)!important;
+ box-shadow:inset 0 -8px 14px rgba(255,190,90,.16),inset 8px 0 14px rgba(255,140,220,.14),inset -8px 0 14px rgba(120,255,190,.13),inset 0 8px 12px rgba(255,255,255,.45),0 6px 14px rgba(20,90,160,.22)}
 .dom-bubble::after{content:"";position:absolute;left:16%;top:10%;width:26%;height:16%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);transform:rotate(-24deg)}
 
 /* ===== B1/B4. per-page extra motion (on-load animation, not hover-only) ===== */
@@ -105,8 +113,13 @@ body.t-scrap .burst span,body.t-gloss .burst span{display:inline-block;animation
 /* ===== B5. HOME SCROLL = ERA JOURNEY: each band a different design language ===== */
 .era-band{position:relative;padding-top:26px;padding-bottom:30px;margin-top:10px;
   box-shadow:0 0 0 100vmax var(--bandbg,#fff);clip-path:inset(0 -100vmax);background:var(--bandbg,#fff)}
-.era-band{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
-.era-band.p3-inview{opacity:1;transform:none}
+/* VISIBILITY FIX (Pass 3 fix, 2026-12-01): bands are VISIBLE BY DEFAULT.
+   The reveal is an animation applied only when JS adds .p3-inview; if JS is
+   off, errors, or the observer never fires, content simply shows. Never
+   gate content visibility on a JS-added class again. */
+.era-band{opacity:1;transform:none}
+.era-band.p3-inview{animation:p3-bandin .6s ease both}
+@keyframes p3-bandin{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 .era-gloss{--bandbg:transparent;box-shadow:none;clip-path:none;background:transparent}
 .era-aero{--bandbg:linear-gradient(180deg,#bfe6f7,#e8f8ff)}
 .era-aero .sec-title{color:#0b5f86}
@@ -133,7 +146,7 @@ body.t-scrap .burst span,body.t-gloss .burst span{display:inline-block;animation
 .era-brutal .stat{border:3px solid #000!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;color:#000!important}
 .era-teletext{--bandbg:#000;color:#fff}
 .era-teletext a{color:#0ff}
-@media (prefers-reduced-motion:reduce){ .era-band{opacity:1;transform:none;transition:none} }
+@media (prefers-reduced-motion:reduce){ .era-band{opacity:1;transform:none;animation:none} }
 
 /* ===== NOTES: Win98 starfield backing (Pass 3 addition) ===== */
 body.t-forum .note,body.t-forum .highlight-entry{background:rgba(0,0,10,.88)}
