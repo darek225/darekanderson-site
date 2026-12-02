@@ -225,4 +225,15 @@ browser; the pages are live and directly viewable at darekanderson.me.
 
 ## Deploy verification
 
-(appended after deploy)
+Merged to main (`9abee07`, wide set) then asset-swapped to wide2
+(`1e1b286`), both authored as darek225, pushed; Vercel deployed.
+Verified live 2026-12-01 21:35 ET by fetching production bytes:
+- `https://www.darekanderson.me/assets/video/hero-clips/idle.mp4`
+  sha256 = e520e875d7c2d9bbb4eed08d3acb1bb2df1ffa3ae2e0539c08ecd6fb96d25bd4
+  — byte-identical to the local wide2 encode. WIDE2 IS LIVE.
+- Home page HTML contains hero-clips/idle.mp4, pass3.css, fishtank.js,
+  9 era-band sections, tank-canvas, and the Detroit ah-menu.
+- All 6 clips return 200 at wide2 sizes (idle 395492, look-left 453067,
+  look-right 374241, poke-left 520206, poke-right 537632, poke-nose 584804).
+- notes.html and work/dowser.html serve the Pass 3 includes; poster,
+  android-hero.js, pass3.css all 200.
