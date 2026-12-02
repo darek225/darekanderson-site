@@ -89,11 +89,23 @@ Measured during the audit; both sit on the same gloss band:
 One-line fixes if Darek wants them; not bundled in here.
 
 ## Regressions
-- `clipv3/harness2.js` 150/150, `clipv3/harness3.js` 36/36.
-- `visual-fix-harness.js` exit 0 (hero plates, hit stack, floats, news/resume
-  badge clearance + stripe, tank label all still pass — the guard coexists
-  with the news/resume bottom padding).
-- `tank-harness.js` 11/11.
+- `clipv3/harness2.js` 150/150, `clipv3/harness3.js` 36/36 (pre-merge tree).
+- `tank-harness.js` 11/11 (pre-merge tree).
+- `home-polish-harness.js` re-run on the merged tree (after merging the bands
+  lane's XP/Pip-Boy pass, which restyled the very `#doors` band three cases
+  use): **29/29**. Sandbox note: the headless Chromium starves animation
+  frames on this page (hero video + WebGL tank + bg canvas under
+  SwiftShader), so the release check asserts the guard's class state against
+  independent geometry and reads the badge's *target* opacity with
+  transitions frozen; the animated fade itself is asserted settled in all
+  7 collision cases. On a real 60fps browser the fade is the CSS 250ms ease.
+- `visual-fix-harness.js`: all visual-fix assertions pass **except one
+  pre-existing stale assertion**, not a regression from this lane: its D5
+  check asserts `index.html` contains "Low-poly, textured, always swimming",
+  but Tank v3 (8236d04, in the base this lane branched from) removed the
+  tank labels entirely — the string's count in `index.html` is 0 at base
+  commit 2ef2982 as well. The assertion needs updating by its owner to the
+  tank-v3 reality (no label; "click the water to feed them" hint only).
 - Facts/copy: unchanged. Only additions are the guard JS, two CSS blocks
   (HP1/HP2), this report and the harness. The guard ships in pass3.js/css,
   so every page that carries the corner chrome gets the fix, not just home.

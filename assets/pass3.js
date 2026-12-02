@@ -222,7 +222,8 @@ window.__p3Test={components:function(){return comps.slice();},log:function(){ret
   window.addEventListener("resize", function(){ cands = null; schedule(); });
   window.setInterval(function(){ cands = null; schedule(); }, 1500);
   if (window.__p3Test) window.__p3Test.chromeGuard = function(){
-    return { chrome: chrome.length, candidates: cands ? cands.length : 0,
+    if (!cands) collect();
+    return { chrome: chrome.length, candidates: cands.length,
       cleared: chrome.filter(function(c){ return c.classList.contains("p3-chrome-clear"); }).length };
   };
 })();
