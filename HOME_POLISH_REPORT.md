@@ -115,4 +115,6 @@ Dec 2, 2026, 13:53 ET (after merge to main, HEAD 8f440a3): production bytes
 at https://www.darekanderson.me are sha256-identical to the shipped files —
 `assets/pass3.js` 8b08eee6…, `assets/pass3.css` a37ae096…, `index.html`
 23c59ada…. The guard (§8 in pass3.js), HP1 fade rules and HP2 hero-sub rule
-are live.
+are live. Final re-run of `home-polish-harness.js` on the fully merged main
+(32ef245, including the BG XMB ambient update to the backdrop): **29/29**,
+hero-sub CR vs p99 backdrop worst **6.08:1**, sub-AA backdrop pixels ≤0.03%.
