@@ -282,7 +282,6 @@ var spokesStarted=0, droppedReqs=0, lastSpokeEnd=0;
    without href it renders as plain text. Empty list = the tagline
    slot stays hidden. No placeholder lines, ever. */
 var TAGLINE_LINES=[
-  { text:"They're deploying armed robot dogs in Haiti", href:"https://x.com/nayibbukele/status/2121033839468306541" }
 ];
 (function tagline(){
   var slot=document.querySelector(".ah-dialog"), line=document.getElementById("ah-line");
