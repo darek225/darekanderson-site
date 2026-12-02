@@ -218,6 +218,25 @@ if(hint && !reduce){
   });
 }
 
+/* ---------- PASS 222: the sonar ring pings on the feed press ----------
+   The queue keyed the ping to the wrap's :active, but a raw :active
+   animation dies at release (~100ms into the 2.6s ping). The press is
+   taken on pointerdown instead — pass 27's class pattern: the class
+   lands, the ping plays out once, animationend takes it off. */
+var tankWrap = document.querySelector(".tank-wrap");
+var pingWired = false;
+if(tankWrap && hint && !reduce){
+  tankWrap.addEventListener("pointerdown", function(){
+    hint.classList.remove("pl-ping");
+    void hint.offsetWidth;
+    hint.classList.add("pl-ping");
+  });
+  hint.addEventListener("animationend", function(){
+    hint.classList.remove("pl-ping");
+  });
+  pingWired = true;
+}
+
 /* PASS 36: brutal counters count up, once. Suffixes ride along and
    the final frame is the shipped string, byte-identical. */
 function plCountText(full, f){
@@ -450,7 +469,7 @@ if(tabs && tabs.length){
 }
 
 window.__plTest = {
-  passes: 220,
+  passes: 240,
   clockText: function(){ return plClockLast; },
   clockFormat: function(d){ return plClockText(d || new Date()); },
   shuffleWired: !!(reroll && grid),
@@ -470,6 +489,7 @@ window.__plTest = {
   statCountWired: statCountWired,
   pagelightBuilt: pagelightBuilt,
   taskPressedWired: taskPressedWired,
-  chosenWired: chosenWired
+  chosenWired: chosenWired,
+  pingWired: pingWired
 };
 })();
