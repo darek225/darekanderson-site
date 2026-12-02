@@ -151,3 +151,13 @@ study-mobile. Caveat: sandbox browser font fetching worked via agent-browser
 
 ## Deploy verification
 Filled in after merge + deploy (see final section appended below).
+
+## Deploy verification (LIVE)
+- Merged redesign-web2 -> main (merge commit 2080312, authored darek225) and
+  pushed; Vercel git integration auto-deployed.
+- Fetched https://www.darekanderson.me/ at 2026-12-01 20:40 ET (01:40 UTC):
+  HTTP 200, bytes contain pass2.css, android-hero.js, interactive-bg.js.
+- notes.html live: post-templates.js present. work/frontier.html live:
+  pass2.css present. news.html live: Playfair/newspaper markers present.
+  businesses.html live: Andola present. updates.html live: interactive-bg.js.
+- assets/photos/android-darek.jpg live: HTTP 200, 139,757 bytes.
