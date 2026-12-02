@@ -16,7 +16,6 @@
 @keyframes alive-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes alive-rock{from{transform:rotate(-1.6deg)}to{transform:rotate(1.2deg)}}
 @keyframes alive-scan{from{transform:translateY(-110%)}to{transform:translateY(1100%)}}
-@keyframes alive-drift{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
 @keyframes alive-mote{0%{transform:translate(0,0);opacity:0}12%{opacity:.8}88%{opacity:.6}100%{transform:translate(14px,-120px);opacity:0}}
 @keyframes alive-crawl{to{background-position:28px 0}}
 @keyframes alive-crawly{to{background-position:0 40px}}
@@ -29,10 +28,6 @@
 .alive-tele-strip{display:flex;gap:4px;margin:10px 0 2px}
 .alive-tele-strip span{flex:1;height:14px}
 .alive-dot{display:inline-block;width:.5em;height:.5em;border-radius:50%;background:#0f0;margin-right:.45em;box-shadow:0 0 7px #0f0}
-.alive-cd{position:absolute;top:10px;right:14px;width:74px;height:74px;border-radius:50%;pointer-events:none;opacity:.9;background:radial-gradient(circle,transparent 0 11px,rgba(0,0,0,.18) 12px,transparent 13px),conic-gradient(from 0deg,#f8f8ff,#9fd8ff,#ffb3ec,#fff7ae,#b3ffd9,#9fd8ff,#f8f8ff);box-shadow:0 2px 10px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,255,255,.5)}
-.alive-lights{display:inline-flex;gap:6px;margin-left:12px;vertical-align:middle}
-.alive-lights span{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 -2px 3px rgba(0,0,0,.3),0 1px 2px rgba(0,0,0,.25)}
-.alive-lights .al-r{background:#ff5f57}.alive-lights .al-y{background:#febc2e}.alive-lights .al-g{background:#28c840}
 .alive-candle{position:absolute;top:-30px;width:190px;height:190px;border-radius:50%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle,rgba(255,176,66,.5),rgba(255,120,20,.18) 45%,transparent 68%)}
 .alive-candle.al-c1{left:-50px}.alive-candle.al-c2{right:-50px}
 .alive-mote{position:absolute;bottom:6px;width:4px;height:4px;border-radius:50%;background:rgba(255,214,140,.85);pointer-events:none}
@@ -90,8 +85,6 @@ body.t-gloss .era-xp .card::after,body.t-xp .index-card::after{content:"";positi
 /* one-off static decorations */
 body.t-news.alive-pg-bookvera .opener::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,.05))}
 body.t-skeuo.alive-pg-businesses .job-card::before{content:"";position:absolute;inset:5px;pointer-events:none;background:radial-gradient(circle 4px at 8px 8px,rgba(255,255,255,.75),transparent 5px),radial-gradient(circle 4px at calc(100% - 8px) 8px,rgba(255,255,255,.75),transparent 5px),radial-gradient(circle 4px at 8px calc(100% - 8px),rgba(255,255,255,.75),transparent 5px),radial-gradient(circle 4px at calc(100% - 8px) calc(100% - 8px),rgba(255,255,255,.75),transparent 5px)}
-body.t-y2k .index-card::after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.5),transparent 65%);top:-50px;right:-30px}
-body.t-aqua .opener::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background:repeating-linear-gradient(0deg,rgba(255,255,255,.16) 0 1px,transparent 1px 4px);background-size:100% 8px}
 body.t-aqua .index-card-head::after{content:"";position:absolute;left:0;bottom:-5px;height:3px;width:64px;background:repeating-linear-gradient(45deg,var(--accent) 0 8px,rgba(255,255,255,.65) 8px 16px);background-size:23px 100%}
 body.t-imperial .photo-frame::after{content:"";position:absolute;left:0;right:0;top:0;height:12%;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(140,255,170,.16),transparent)}
 body.t-aero .opener::before{content:"";position:absolute;top:6px;right:16px;width:54px;height:54px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 35% 32%,rgba(255,255,255,.95),rgba(120,200,255,.55) 45%,rgba(30,110,200,.35) 75%,transparent);box-shadow:0 0 18px rgba(110,190,255,.55)}
@@ -107,15 +100,12 @@ body.t-wiki .chapter-title::after{content:"_";margin-left:.12em;color:var(--acce
 body.t-gloss.alive-pg-updates .row .name::before{content:"";display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--accent2);margin-right:.5em;box-shadow:0 0 6px var(--accent2)}
 body.t-gloss .era-news .stamp,body.t-gloss .era-medieval .stamp,body.t-paper .stamp,body.t-skeuo.alive-pg-andola .project-stamp{display:inline-block}
 body.t-imperial .chapter-title{text-shadow:0 0 10px rgba(90,255,140,.4)}
-body.t-y2k .chapter-title{text-shadow:0 0 12px rgba(160,210,255,.55),0 2px 0 rgba(255,255,255,.35)}
 body.t-forum .chapter-title{text-shadow:0 0 9px rgba(0,255,255,.35)}
 body.t-gloss .era-medieval .sec-title{text-shadow:0 0 14px rgba(255,170,40,.45)}
 
 @media (prefers-reduced-motion: no-preference){
-  .alive-cd{animation:alive-spin 7s linear infinite}
   .alive-dot{animation:alive-pulse 1.8s ease-in-out infinite}
   .alive-tele-strip span{animation:alive-tele 2.8s steps(1) infinite}
-  .alive-lights span{animation:alive-glow 2.4s ease-in-out infinite}
   .alive-candle{animation:alive-flick 2.9s linear infinite}
   .alive-candle.al-c2{animation-delay:-1.4s}
   .alive-mote{animation:alive-mote 9s linear infinite}
@@ -127,13 +117,13 @@ body.t-gloss .era-medieval .sec-title{text-shadow:0 0 14px rgba(255,170,40,.45)}
   body.t-gloss .era-news .stamp,body.t-paper .stamp,body.t-skeuo.alive-pg-andola .project-stamp{animation:alive-rock 4s ease-in-out infinite alternate}
   body.t-gloss .era-medieval .stamp{animation:alive-rock 4s ease-in-out infinite alternate-reverse}
   body.t-gloss .era-news .sec-head,body.t-news.alive-pg-bookvera .opener::before,body.t-gloss.alive-pg-updates .entry-no,
-  body.t-y2k .chapter-title,body.t-skeuo.alive-pg-businesses .job-card::before,body.t-gloss .era-fallout .door{animation:alive-glow 3.2s ease-in-out infinite}
+  body.t-skeuo.alive-pg-businesses .job-card::before,body.t-gloss .era-fallout .door{animation:alive-glow 3.2s ease-in-out infinite}
   body.t-xp .tab-btn.active,body.t-imperial .tab-btn.active,body.t-forum .filter-btn.active{animation:alive-glow 2.3s ease-in-out infinite}
   body.t-gloss .era-medieval .sec-title,body.t-imperial .chapter-title{animation:alive-flick 4.5s linear infinite}
   body.t-gloss .era-fallout .sec-title,body.t-forum .chapter-title,body.t-imperial .index-card{animation:alive-crt 5s linear infinite}
   body.t-gloss .era-fallout .door:nth-child(2){animation-delay:-1.1s}
   body.t-gloss .era-fallout .door:nth-child(3){animation-delay:-2.2s}
-  body.t-gloss .era-source .readout,body.t-aqua .opener::after{animation:alive-crawly 1.4s linear infinite}
+  body.t-gloss .era-source .readout{animation:alive-crawly 1.4s linear infinite}
   body.t-aqua .index-card-head::after{animation:alive-crawl .7s linear infinite}
   body.t-gloss .era-brutal .counter-strip::after,body.t-paper .hero-name::after,body.t-textbook .entry-no::after,
   body.t-wiki .chapter-title::after,body.t-aero .toy pre::after{animation:alive-blink 1.05s steps(1) infinite}
@@ -148,7 +138,6 @@ body.t-gloss .era-medieval .sec-title{text-shadow:0 0 14px rgba(255,170,40,.45)}
   body.t-gloss.alive-pg-updates .row:nth-child(2n) .name::before{animation-delay:-1s}
   body.t-skeuo .opener{animation:alive-sign 9s ease-in-out infinite alternate}
   body.t-skeuo.alive-pg-andola .opener{animation-duration:7.5s;animation-direction:alternate-reverse}
-  body.t-y2k .index-card::after{animation:alive-drift 6s ease-in-out infinite alternate}
   body.t-imperial .photo-frame::after{animation:alive-scan 4.6s linear infinite}
   body.t-aero .opener::before{animation:alive-pulse 3.4s ease-in-out infinite}
   body.t-catalog .colophon-stamp.alive-inview{animation:alive-wiggle .6s ease-in-out 1}
