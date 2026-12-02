@@ -1,0 +1,34 @@
+/* Imagery density pass (Dec 2026): era-true plates, band art and sprites.
+   Additive only: styles nothing but .ix-* classes introduced by this pass. */
+
+.ix-plate { margin: 1.6rem auto; max-width: 560px; }
+.ix-plate img { display: block; width: 100%; height: auto; margin: 0 auto; }
+.ix-plate-narrow { max-width: 400px; }
+
+/* Era frames */
+.ix-frame-news img { border: 1px solid #1c1c1c; box-shadow: 6px 6px 0 rgba(0, 0, 0, .5); }
+.ix-frame-wood img { border: 3px double #4a3520; background: #e8d9b0; box-shadow: 0 4px 14px rgba(40, 25, 5, .35); }
+.ix-frame-gloss img { border-radius: 22px; box-shadow: 0 10px 28px rgba(0, 90, 140, .35); }
+.ix-frame-chrome img { border-radius: 14px; box-shadow: 0 12px 30px rgba(0, 0, 0, .45); }
+.ix-frame-aqua img { border-radius: 18px; box-shadow: 0 8px 22px rgba(30, 90, 160, .3); }
+.ix-frame-xp img { border: 2px solid #fff; outline: 2px solid #2a5db0; border-radius: 10px; box-shadow: 0 8px 20px rgba(20, 60, 120, .35); }
+.ix-frame-stamp img { border: 1px solid #d8c9a3; border-radius: 6px; transform: rotate(-1.6deg); box-shadow: 0 6px 16px rgba(60, 30, 10, .3); }
+.ix-frame-photo img { border: 6px solid #fdfdf8; box-shadow: 0 8px 22px rgba(0, 0, 0, .28); transform: rotate(.6deg); }
+.ix-frame-flat img { border: 1px solid #a7d7f9; box-shadow: 0 4px 12px rgba(30, 60, 90, .18); }
+
+/* Home era-band side art */
+.ix-band-art { float: right; width: min(280px, 44%); height: auto; margin: .2rem 0 1rem 1.25rem; }
+.ix-band-art-tall { width: min(205px, 38%); }
+.era-band.ix-host::after { content: ""; display: block; clear: both; }
+@media (max-width: 640px) {
+  .ix-band-art { float: none; display: block; width: min(320px, 92%); margin: 0 auto 1rem; }
+}
+
+/* Sprites and doodles (hand-made SVG) */
+.ix-sprite { display: inline-block; vertical-align: middle; margin: 0 .35rem; }
+.ix-pixel { image-rendering: pixelated; }
+.ix-doodle { display: block; margin: .4rem 0 .2rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .ix-sprite-bob { animation: ix-bob 1.1s steps(2, end) infinite; }
+  @keyframes ix-bob { 50% { transform: translateY(-3px); } }
+}

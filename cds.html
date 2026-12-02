@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The CD Rack: Darek Anderson</title>
+<meta name="description" content="A rack of CDs and a retro CD player. Pick a disc, drop it in, press play: 30-second previews, real tracklists, real album art.">
+<link rel="stylesheet" href="assets/web2.css"><link rel="stylesheet" href="assets/pass2.css"><link rel="stylesheet" href="assets/pass3.css"><link rel="stylesheet" href="assets/cd-rack.css">
+</head>
+<body class="t-chrome">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="page">
+<header class="site-nav">
+  <a class="nav-brand" href="index.html">Darek Anderson</a>
+  <nav class="nav-links" aria-label="Site">
+    <a class="nav-link" href="index.html#work">Work</a>
+    <a class="nav-link" href="notes.html">Notes</a>
+    <a class="nav-link" href="study.html">Study</a>
+    <a class="nav-link" href="story.html">Story</a>
+    <a class="nav-link" href="#contact">Contact</a>
+  </nav>
+</header>
+<main id="main">
+  <div class="opener">
+    <p class="entry-no">THE COLLECTION</p>
+    <h1 class="chapter-title">The CD Rack</h1>
+    <p class="chapter-gloss">Pick a disc off the rack, drop it in the player, press play. Every disc carries its real album art and tracklist; the player spins up 30-second previews of each track.</p>
+  </div>
+
+  <section class="cdr-stage" aria-label="CD rack and player">
+    <div class="cdr-rack-wrap">
+      <h2 class="cdr-h">THE RACK</h2>
+      <div class="cdr-rack" id="cdr-rack" role="list" aria-label="Albums on the rack"></div>
+      <p class="cdr-rack-empty" id="cdr-rack-empty" hidden>THE RACK IS EMPTY<span>ALBUMS GO HERE</span></p>
+    </div>
+
+    <div class="cdr-player" id="cdr-player" aria-label="Retro CD player">
+      <div class="cdr-player-top">
+        <span class="cdr-brand">SOUNDWAVE&nbsp;CD-2000</span>
+        <span class="cdr-model">COMPACT DISC PLAYER</span>
+      </div>
+      <div class="cdr-lid" id="cdr-lid">
+        <div class="cdr-tray" id="cdr-tray">
+          <div class="cdr-disc cdr-disc--in-player" id="cdr-player-disc" hidden>
+            <div class="cdr-disc-face" id="cdr-player-face">
+              <div class="cdr-disc-art" id="cdr-player-art"></div>
+              <div class="cdr-disc-sheen"></div>
+              <div class="cdr-disc-hole"></div>
+              <div class="cdr-disc-ring" id="cdr-player-ring"></div>
+            </div>
+          </div>
+          <p class="cdr-tray-empty" id="cdr-tray-empty">NO DISC<span>CLICK A CD ON THE RACK TO LOAD IT</span></p>
+        </div>
+        <div class="cdr-lid-glass" aria-hidden="true"></div>
+      </div>
+      <div class="cdr-lcd" role="status" aria-live="polite">
+        <div class="cdr-lcd-line cdr-lcd-main" id="cdr-lcd-main">READY</div>
+        <div class="cdr-lcd-line cdr-lcd-sub" id="cdr-lcd-sub">NO DISC LOADED</div>
+        <div class="cdr-lcd-meta">
+          <span id="cdr-lcd-track">TRK --/--</span>
+          <span id="cdr-lcd-time">0:00 / 0:30</span>
+          <span id="cdr-lcd-state">STOP</span>
+        </div>
+        <div class="cdr-progress"><div class="cdr-progress-fill" id="cdr-progress-fill"></div></div>
+      </div>
+      <div class="cdr-controls">
+        <button class="cdr-btn" id="cdr-btn-eject" type="button" aria-label="Stop and eject">&#9167;<span>EJECT</span></button>
+        <button class="cdr-btn" id="cdr-btn-prev" type="button" aria-label="Previous track">&#9198;<span>PREV</span></button>
+        <button class="cdr-btn cdr-btn--play" id="cdr-btn-play" type="button" aria-label="Play or pause">&#9654;<span>PLAY</span></button>
+        <button class="cdr-btn" id="cdr-btn-next" type="button" aria-label="Next track">&#9197;<span>NEXT</span></button>
+        <button class="cdr-btn" id="cdr-btn-stop" type="button" aria-label="Stop">&#9209;<span>STOP</span></button>
+      </div>
+      <p class="cdr-player-note">Previews are 30 seconds per track, streamed from Apple Music.</p>
+    </div>
+  </section>
+
+  <section class="cdr-info" id="cdr-info" aria-label="Album information" hidden>
+    <div class="cdr-info-art"><img id="cdr-info-img" alt="" width="300" height="300" loading="lazy"></div>
+    <div class="cdr-info-body">
+      <h2 class="cdr-info-title"><span id="cdr-info-album"></span></h2>
+      <p class="cdr-info-meta"><span id="cdr-info-artist"></span> &middot; <span id="cdr-info-year"></span> &middot; <span id="cdr-info-genre"></span> &middot; <span id="cdr-info-count"></span></p>
+      <p class="cdr-info-note" id="cdr-info-note" hidden></p>
+      <ol class="cdr-tracks" id="cdr-tracks"></ol>
+    </div>
+  </section>
+</main>
+<footer class="foot" id="contact">
+  <nav class="foot-nav" aria-label="Site"><a href="index.html">Home</a><a href="index.html#work">Work</a><a href="notes.html">Notes</a><a href="study.html">Study</a><a href="story.html">Story</a><a href="resume.html">Resume</a><a href="#">Back to top</a></nav>
+</footer>
+</div>
+<audio id="cdr-audio" preload="none"></audio>
+<script src="assets/kit.js" defer></script><script src="assets/pass3.js" defer></script>
+<script src="assets/cd-rack.js" defer></script>
+</body>
+</html>

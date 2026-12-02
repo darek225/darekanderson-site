@@ -2,23 +2,38 @@
    movement + interaction everywhere. Loaded after pass2.css. */
 
 /* ===== A. HERO = THE DETROIT SCREEN: one big window, most of the viewport ===== */
-#android-hero{min-height:100vh;padding:10px;background:#0d141b;display:flex;align-items:center;justify-content:center}
-#ah-window{position:relative;width:97vw;height:min(93vh,54.6vw);max-width:1560px;border-radius:10px;overflow:hidden;background:#dfe9f2;box-shadow:0 24px 80px rgba(0,0,0,.55),0 0 0 1px rgba(140,190,240,.35)}
-#ah-screen{position:absolute;inset:0;will-change:transform}
+/* FULL-BLEED (v3.1): web2.css caps every <section> at --pagew (1180px)
+   centered, which showed the hero as a column with body-colored gutters.
+   The hero now owns the whole viewport: no cap, no padding, no frame. */
+#android-hero{min-height:100vh;min-height:100svh;padding:0;background:#dfe9f2;display:block;max-width:none;width:100%;margin:0}
+#ah-window{position:relative;width:100vw;height:100vh;height:100svh;max-width:none;border:0;border-radius:0;overflow:hidden;background:#dfe9f2;box-shadow:none;margin:0}
+#ah-screen{position:absolute;inset:0;will-change:transform;z-index:1}
+/* poster bridge still: pixel-identical to idle's first frame (extracted
+   from idle.mp4 itself). Fades in over every spoke boundary so no reset
+   is ever visible; the clip swap happens underneath it. */
+#ah-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .25s linear;z-index:2;pointer-events:none}
+#ah-still.ah-on{opacity:1}
+/* bottom blend: hero melts into the gloss band below (no hard seam) */
+.ah-blend{position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(180deg,rgba(143,212,255,0),#8fd4ff);z-index:2;pointer-events:none}
 #ah-video{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;background:#dfe9f2}
-@media(max-width:700px){ #ah-window{height:64vh} }
+@media(max-width:700px){ #ah-window{height:100svh} }
 .ah-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 42%,transparent 55%,rgba(10,25,40,.28) 100%),linear-gradient(180deg,rgba(240,248,255,.14),transparent 22%,transparent 78%,rgba(10,25,40,.22))}
-#ah-window .ah-hud{top:18px;font-size:12px;color:#0d5a94;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+/* Overlay legibility (v3.1): bare steel-blue text on the pale studio
+   backdrop washed out to invisibility at screenshot scale. Every overlay
+   now sits on a dark plate: composite over the backdrop is rgb(55,68,83),
+   text #eaf4fc, measured contrast 8.88:1 (WCAG AA). Plates sit at
+   z-index 5, above video (1), still (2) and blend (2). */
+#ah-window .ah-hud{top:18px;font-size:12px;color:#eaf4fc;text-shadow:none;background:rgba(7,22,38,.78);padding:5px 10px;border-radius:3px;z-index:5}
 #ah-window .ah-hud-tl{left:22px;top:18px}
 #ah-window .ah-hud-tr{right:22px;top:18px;left:auto}
-.ah-hud-br{position:absolute;right:22px;bottom:18px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;color:#0d5a94;z-index:3}
+.ah-hud-br{position:absolute;right:22px;bottom:18px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;color:#eaf4fc;background:rgba(7,22,38,.78);padding:5px 10px;border-radius:3px;z-index:5}
 /* Detroit menu: options stacked lower-left, thin rules, numbers */
-.ah-menu{position:absolute;left:26px;bottom:64px;z-index:3;display:flex;flex-direction:column;min-width:230px}
-.ah-menu-head{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:3px;color:#5b83a3;margin:0 0 6px}
-.ah-menu a{font-family:'IBM Plex Mono',monospace;font-size:14px;letter-spacing:2px;color:#0a2f47;text-decoration:none;padding:7px 10px 7px 4px;border-bottom:1px solid rgba(20,80,130,.35);background:linear-gradient(90deg,rgba(255,255,255,.0),rgba(255,255,255,.0));transition:background .18s,padding-left .18s,color .18s,transform .12s}
+.ah-menu{position:absolute;left:26px;bottom:64px;z-index:5;display:flex;flex-direction:column;min-width:230px}
+.ah-menu-head{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:3px;color:#eaf4fc;background:rgba(7,22,38,.78);padding:5px 10px;border-radius:3px;margin:0 0 6px;align-self:flex-start}
+.ah-menu a{font-family:'IBM Plex Mono',monospace;font-size:14px;letter-spacing:2px;color:#dceefb;text-decoration:none;padding:7px 10px 7px 14px;border-bottom:1px solid rgba(255,255,255,.16);background:rgba(7,22,38,.78);transition:background .18s,padding-left .18s,color .18s,transform .12s}
 /* pressed by his finger at the reach-poke contact frame */
 .ah-menu a{position:relative}
-.ah-menu a.ah-pressed{background:linear-gradient(90deg,rgba(43,143,214,.50),rgba(43,143,214,.12));color:#063b5e;transform:scale(.96);box-shadow:inset 0 2px 8px rgba(6,40,70,.45),inset 0 0 0 1px rgba(20,80,130,.55)}
+.ah-menu a.ah-pressed{background:linear-gradient(90deg,rgba(43,143,214,.85),rgba(43,143,214,.45));color:#fff;transform:scale(.96);box-shadow:inset 0 2px 8px rgba(6,40,70,.55),inset 0 0 0 1px rgba(160,215,255,.7)}
 /* glow ring emanating from the exact contact point (the item center) */
 .ah-press-ring{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid rgba(43,143,214,.85);border-radius:50%;pointer-events:none;z-index:4;animation:ah-ring .65s ease-out forwards}
 @keyframes ah-ring{to{transform:scale(6);opacity:0}}
@@ -30,11 +45,15 @@
 body{animation:p3pagein .3s ease-out}
 body.p3-leaving{opacity:0;transition:opacity .4s ease}
 @media (prefers-reduced-motion: reduce){ body{animation:none} body.p3-leaving{transition:none} }
-.ah-menu a .ah-mi{color:#2b8fd6;margin-right:10px;font-size:11px}
-.ah-menu a:hover,.ah-menu a:focus-visible{background:linear-gradient(90deg,rgba(255,255,255,.75),rgba(255,255,255,0));padding-left:12px;color:#063b5e}
-.ah-dialog{position:absolute;right:26px;bottom:64px;z-index:3;max-width:min(480px,44vw);text-align:right;margin:0}
-#ah-line{font-size:clamp(19px,2.6vw,30px);font-weight:300;color:#0d2f45;text-shadow:0 1px 0 rgba(255,255,255,.55)}
-.ah-scroll{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;z-index:3;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:3px;color:#0d5a94;text-decoration:none;animation:p3-bob 2.2s ease-in-out infinite}
+.ah-menu a .ah-mi{color:#7cc4ff;margin-right:10px;font-size:11px}
+.ah-menu a:hover,.ah-menu a:focus-visible{background:rgba(20,70,120,.92);padding-left:20px;color:#fff}
+.ah-dialog{position:absolute;right:26px;bottom:64px;z-index:5;max-width:min(480px,44vw);text-align:right;margin:0;background:rgba(7,22,38,.78);padding:10px 14px;border-radius:3px}
+#ah-line{font-size:clamp(19px,2.6vw,30px);font-weight:300;color:#eaf4fc;text-shadow:none;overflow-wrap:break-word;margin:0}
+/* tagline links (TAGLINE_LINES entries with href): quiet at rest,
+   underline on hover/focus so the affordance reads without shouting */
+.ah-tag-link{color:#9fd0ff;text-decoration:none;cursor:pointer}
+.ah-tag-link:hover,.ah-tag-link:focus-visible{text-decoration:underline}
+.ah-scroll{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;z-index:5;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:3px;color:#eaf4fc;background:rgba(7,22,38,.78);padding:5px 12px;border-radius:3px;text-decoration:none;animation:p3-bob 2.2s ease-in-out infinite}
 @keyframes p3-bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,6px)}}
 @media(max-width:700px){
  .ah-menu{left:14px;bottom:96px;min-width:0}
@@ -119,7 +138,7 @@ body.t-scrap .burst span,body.t-gloss .burst span{display:inline-block;animation
 }
 
 /* ===== A2. HERO CLIP PLAYER: two stacked videos, crossfade at neutral frames ===== */
-.ah-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .25s linear;background:#dfe9f2}
+.ah-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .25s linear;background:#dfe9f2;z-index:1}
 .ah-vid.ah-on{opacity:1}
 #ah-screen{transition:transform .3s ease-out}
 
@@ -354,3 +373,214 @@ body>.to-top{position:fixed!important;left:auto;right:14px;bottom:70px;z-index:9
   background:repeating-linear-gradient(90deg,#f00 0 26px,#0f0 26px 52px,#00f 52px 78px,#ff0 78px 104px,#0ff 104px 130px,#f0f 130px 156px)}
 .era-teletext .term{border:4px double #00f;padding:14px 16px;background:#000}
 .era-teletext .sec-title,.era-teletext h2{color:#ff0;text-transform:uppercase}
+
+
+/* ===== POLISH PASS (2026-12-01): glitch + readability sweep, real textures.
+   Evidence + root causes: POLISH_PASS_REPORT.md. Scoped body:not(.t-flash)
+   wherever a rule could reach the WildClash page, which loads this file but
+   is owned by another agent. ===== */
+:root{
+  --leather:url("textures/leather.svg"); --wood:url("textures/wood.svg");
+  --blueprint:url("textures/blueprint.svg"); --linen:url("textures/linen.svg");
+  --dither:url("textures/dither.svg"); --scanlines:url("textures/scanlines.svg");
+  --topo:url("textures/topo.svg"); --ledger:url("textures/ledger.svg");
+  --parchment:url("textures/parchment.svg");
+}
+
+/* --- P1. CHROME Z-INDEX ROOT FIX (defect item A1) ---
+   pass2.css `body>*:not(#bg-canvas){position:relative;z-index:1}` carries
+   ID-level specificity (1,0,1), so it silently beat every z-index declared
+   for the floating chrome (web2 .kit-top:70, defect fix .kit-top:60,
+   .hire-pill:75, .to-top:90, .pop-veil:200 — all normal declarations).
+   The home dock (.kit-top, injected by kit.js as body's FIRST child) ended
+   up at z-index 1, tied with every era band, and DOM order then painted the
+   bands over it the moment it stuck. position:sticky itself was fine since
+   the defect pass; the dock was sticking UNDER the page. Fix: restate the
+   chrome stacking with !important so the ID-specificity rule cannot eat it. */
+body:not(.t-flash)>.kit-top{z-index:200!important}
+body:not(.t-flash) .site-nav{z-index:190!important}
+body:not(.t-flash)>.hire-pill{z-index:210!important}
+body:not(.t-flash)>.p3-orbit{z-index:180!important}
+body:not(.t-flash)>.to-top{z-index:220!important}
+body:not(.t-flash)>.pop-veil{z-index:300!important}
+
+/* --- P2. HOME BAND HEADINGS (defect item A3) ---
+   body.t-gloss .sec-title (0,2,1) puts a pale gloss pill (white -> #dcf1ff)
+   behind EVERY home section title, while the era rules recolored the text
+   for their band backgrounds: white (source) and light green (fallout) text
+   landed on the near-white pill at ~1.1-1.3:1. Each band now carries an
+   explicit, measured background+color pair (ratios in the report). */
+body.t-gloss .era-source .sec-title{background:#161616;border:1px solid #5a5a5a;border-radius:4px;padding:4px 16px 6px;color:#fff;box-shadow:none}
+body.t-gloss .era-xp .sec-title{background:linear-gradient(180deg,#2456b8,#123f8f);border:2px solid #0a2a66;color:#fff}
+body.t-gloss .era-xp .sec-note{color:#fff;text-shadow:1px 1px 3px rgba(0,30,80,.85)}
+body.t-gloss .era-news .sec-title{background:transparent;border:0;border-radius:0;box-shadow:none;color:#191713;padding-left:0;padding-right:0}
+body.t-gloss .era-medieval .sec-title{background:#f3e5bd;border:3px double #7a5a28;border-radius:2px;color:#4a2f16;padding:4px 16px 6px}
+body.t-gloss .era-medieval .sec-note{color:#5d4520}
+body.t-gloss .era-fallout .sec-title{background:rgba(6,14,6,.94);border-color:#3a5f3a;padding:4px 16px 6px}
+
+/* --- P3. THE WORK: FULL-CARD COSTUME (defect item A2) ---
+   The XP band forced .card{background:#fff!important}, wiping the per-project
+   skin tints, and .card .body had no skin at all — the lower 2/3 of every
+   card read as a plain white card. The XP window frame (blue border) stays
+   as the band costume; each card's interior is now its own project's era:
+   skin tint restored, a real texture file in the body, an era accent rail,
+   era type for the title, measured accent colors for idx/open links. */
+body.t-gloss .era-xp .card.skin-andola{background:#eefbee!important}
+body.t-gloss .era-xp .card.skin-backseat{background:#ecfdf3!important}
+body.t-gloss .era-xp .card.skin-bookvera{background:#fdf6dd!important}
+body.t-gloss .era-xp .card.skin-dowser{background:#e8f7ff!important}
+body.t-gloss .era-xp .card.skin-cts{background:#e9f2ff!important}
+body.t-gloss .era-xp .card.skin-snipers{background:#fff0ee!important}
+body.t-gloss .era-xp .card.skin-wildclash{background:#f6eafd!important}
+body.t-gloss .era-xp .card.skin-neverreteach{background:#fdf6dd!important}
+body.t-gloss .era-xp .card.skin-continuous{background:#efeafd!important}
+body.t-gloss .era-xp .card.skin-musepc{background:#eafaf0!important}
+body.t-gloss .era-xp .card.skin-frontier{background:#f2f6e2!important}
+body.t-gloss .era-xp .card .body{background-repeat:repeat}
+body.t-gloss .era-xp .skin-andola .body{background-image:var(--leather);box-shadow:inset 4px 0 0 #256b1e}
+body.t-gloss .era-xp .skin-backseat .body{background-image:var(--scanlines);box-shadow:inset 4px 0 0 #2f2fa3}
+body.t-gloss .era-xp .skin-bookvera .body{background-image:linear-gradient(90deg,transparent 0 6px,rgba(200,40,40,.35) 6px 7px,transparent 7px),var(--ledger);box-shadow:inset 4px 0 0 #8c1d18}
+body.t-gloss .era-xp .skin-dowser .body{background-image:var(--parchment);box-shadow:inset 4px 0 0 #0b5fa5}
+body.t-gloss .era-xp .skin-cts .body{background-image:var(--blueprint);box-shadow:inset 4px 0 0 #0b3fa0}
+body.t-gloss .era-xp .skin-snipers .body{background-image:var(--dither);box-shadow:inset 4px 0 0 #b02a18}
+body.t-gloss .era-xp .skin-wildclash .body{background-image:var(--halftone);box-shadow:inset 4px 0 0 #6d28a8}
+body.t-gloss .era-xp .skin-neverreteach .body{background-image:var(--linen);box-shadow:inset 4px 0 0 #8a6d00}
+body.t-gloss .era-xp .skin-continuous .body{background-image:var(--concrete);box-shadow:inset 4px 0 0 #4b2ea8}
+body.t-gloss .era-xp .skin-musepc .body{background-image:var(--metal);box-shadow:inset 4px 0 0 #a34400}
+body.t-gloss .era-xp .skin-frontier .body{background-image:var(--topo);box-shadow:inset 4px 0 0 #556b1e}
+body.t-gloss .era-xp .skin-andola .idx,body.t-gloss .era-xp .skin-andola .open{color:#256b1e}
+body.t-gloss .era-xp .skin-backseat .idx,body.t-gloss .era-xp .skin-backseat .open{color:#2f2fa3}
+body.t-gloss .era-xp .skin-bookvera .idx,body.t-gloss .era-xp .skin-bookvera .open{color:#8c1d18}
+body.t-gloss .era-xp .skin-dowser .idx,body.t-gloss .era-xp .skin-dowser .open{color:#0b5fa5}
+body.t-gloss .era-xp .skin-cts .idx,body.t-gloss .era-xp .skin-cts .open{color:#0b3fa0}
+body.t-gloss .era-xp .skin-snipers .idx,body.t-gloss .era-xp .skin-snipers .open{color:#b02a18}
+body.t-gloss .era-xp .skin-wildclash .idx,body.t-gloss .era-xp .skin-wildclash .open{color:#6d28a8}
+body.t-gloss .era-xp .skin-neverreteach .idx,body.t-gloss .era-xp .skin-neverreteach .open{color:#8a6d00}
+body.t-gloss .era-xp .skin-continuous .idx,body.t-gloss .era-xp .skin-continuous .open{color:#4b2ea8}
+body.t-gloss .era-xp .skin-musepc .idx,body.t-gloss .era-xp .skin-musepc .open{color:#a34400}
+body.t-gloss .era-xp .skin-frontier .idx,body.t-gloss .era-xp .skin-frontier .open{color:#556b1e}
+body.t-gloss .era-xp .skin-bookvera h3,body.t-gloss .era-xp .skin-neverreteach h3{font-family:Georgia,'Times New Roman',serif}
+body.t-gloss .era-xp .skin-backseat h3,body.t-gloss .era-xp .skin-dowser h3,body.t-gloss .era-xp .skin-snipers h3,
+body.t-gloss .era-xp .skin-continuous h3,body.t-gloss .era-xp .skin-musepc h3,body.t-gloss .era-xp .skin-frontier h3{font-family:'IBM Plex Mono',monospace}
+body.t-gloss .card .idx{opacity:1}
+
+/* --- P4. CONTRAST REPAIRS (sweep item B): theme vars + direct-on-bg text.
+   Measured with the audit harness; before/after ratios in the report. --- */
+:root{--muted:#526d7d}
+body.t-textbook{--accent:#d40000}
+body.t-aero{--accent:#ff8c1a}
+body.t-xp{--link:#0a3fa8}
+body.t-aqua{--link:#083058}
+body.t-paper{--muted:#6d6250}
+body.t-scrap{--muted:#755f45;--accent:#a84a15}
+body.t-catalog{--link:#5f1f12}
+body.t-aqua .chapter-gloss{color:#f0f0f0}
+body.t-aqua .entry-no{color:#f5f5f5}
+body.t-catalog .chapter-gloss{color:#dceaff}
+body.t-catalog .entry-no{color:#ffc266}
+body.t-catalog .index-card-head{color:#5f1f12}
+body.t-skeuo .photo-caption{color:#6d5732}
+body.t-skeuo .contents-note,body.t-skeuo .bar-k,body.t-skeuo .t-date{color:#6d5732}
+
+/* --- P5. MICROTYPE FLOOR (sweep item B): real content never below 12px.
+   Decorative-only text (hero HUD, orbit badge ring, starburst) is exempt
+   and untouched. Scoped off WildClash per the sweep's page exclusion. --- */
+body:not(.t-flash) .kit-top nav a,body:not(.t-flash) .nav-link{font-size:12px}
+body:not(.t-flash) .pop-head{font-size:12px}
+body:not(.t-flash) .stamp{font-size:12px}
+body:not(.t-flash) .entry-no,body:not(.t-flash) .opener .entry-no{font-size:12px}
+body:not(.t-flash) .photo-caption{font-size:12px}
+body:not(.t-flash) .index-card-head{font-size:12px}
+body:not(.t-flash) .index-card-rows dt{font-size:12px}
+body:not(.t-flash) .link-label{font-size:12px}
+body:not(.t-flash) .contents-note{font-size:12px}
+body:not(.t-flash) .timeline-date,body:not(.t-flash) .note-date{font-size:12px}
+body:not(.t-flash) .tag{font-size:12px}
+body:not(.t-flash) .filter-btn::after{font-size:12px}
+body:not(.t-flash) .drawer-label{font-size:12px}
+body:not(.t-flash) .viz-label{font-size:12px}
+body:not(.t-flash) .bar-k,body:not(.t-flash) .t-date{font-size:12px}
+body:not(.t-flash) .kicker{font-size:12px}
+body:not(.t-flash) .card .idx{font-size:12px}
+body:not(.t-flash) .card .qv{font-size:12px}
+body:not(.t-flash) .card .badge{font-size:12px}
+body:not(.t-flash) .card .rubber{font-size:12px}
+body:not(.t-flash) .door .no{font-size:12px}
+body:not(.t-flash) .term li b{font-size:12px}
+body:not(.t-flash) .counter-strip span{font-size:12px}
+body:not(.t-flash) .stat span{font-size:12px}
+body:not(.t-flash) .readout .name{font-size:12px}
+body:not(.t-flash) .resume-contents span{font-size:12px}
+body:not(.t-flash) .foot-badges .fbadge{font-size:12px}
+body:not(.t-flash) .work-extra{font-size:12px}
+body:not(.t-flash) .tank-bar{font-size:12px}
+body:not(.t-flash) .era-source .readout::after{font-size:12px}
+body:not(.t-flash) .p3-clock{font-size:12px}
+@media (max-width:640px){
+  body:not(.t-flash) .nav-link,body:not(.t-flash) .kit-top nav a{font-size:12px;padding:6px 8px}
+}
+
+/* --- P6. GLITCH FIX: CTS window cards slid 20px past the page edge ---
+   pass2 gave even .job-card on the Win95 page margin-right:-20px at
+   >=760px; at viewport widths where .page is full-bleed the card's right
+   edge (and its offset shadow) ran off-screen and was clipped by
+   html{overflow-x:clip}. The offset stack keeps its leftward stagger;
+   the negative right margin is gone. */
+@media (min-width:760px){
+  body.t-xp .job-card:nth-of-type(even){margin-right:0}
+}
+
+/* --- P7. TEXTURE ENRICHMENT (item C): one+ NEW real texture surface per
+   page, era-matched, always behind panel surfaces — never under body text
+   at strengths that cost contrast (all overlays are baked-alpha tiles). --- */
+/* home: CRT scanlines inside the Source readout; parchment in the study scraps */
+body.t-gloss .era-source .readout{background-image:var(--scanlines)}
+body.t-gloss .era-medieval .scrap{background-image:var(--parchment)}
+/* updates: system readout gets the same CRT raster as its home counterpart */
+body.t-gloss .page .readout{background-image:var(--scanlines)}
+/* news + bookvera (t-news): aged-parchment masthead, ledger-ruled index cards */
+body.t-news .opener{background-image:var(--parchment)}
+body.t-news .index-card{background-image:var(--ledger)}
+/* businesses + andola (t-skeuo): leather job cards, wood-grain index card */
+body.t-skeuo .job-card{background-image:var(--leather)}
+body.t-skeuo .index-card{background-image:var(--wood)}
+/* resume (t-paper): linen weave on the sheet, screen only (print stays clean) */
+@media screen{ body.t-paper .page{background-image:var(--linen)} }
+/* story (t-scrap): fabric weave inside the story blocks */
+body.t-scrap .story-block{background-image:var(--linen)}
+/* study (t-textbook): dither dots on the scrap cards (brutalist print grain) */
+body.t-textbook .scrap{background-image:var(--dither)}
+/* notes (t-forum): Ceefax CRT scanlines inside the note panels */
+body.t-forum .note{background-image:var(--scanlines)}
+/* backseat (t-y2k): brushed metal tab panel (Mac-era platinum sheen) */
+body.t-y2k .tab-panel{background-image:var(--metal)}
+/* carolina trade sites (t-xp): blueprint grid inside the windows */
+body.t-xp .index-card{background-image:var(--blueprint)}
+body.t-xp .tab-panel{background-image:var(--blueprint)}
+/* continuous ai (t-aqua): dither grain on the NeXT panels */
+body.t-aqua .tab-panel{background-image:var(--dither)}
+/* deal snipers (t-wiki): DOS CRT scanlines on panels */
+body.t-wiki .tab-panel{background-image:var(--scanlines)}
+body.t-wiki .index-card{background-image:var(--scanlines)}
+/* dowser (t-medieval): heavy parchment inside the index card */
+body.t-medieval .index-card{background-image:var(--parchment)}
+/* frontier (t-imperial): map contours inside the Pip-Boy panels */
+body.t-imperial .tab-panel{background-image:var(--topo)}
+body.t-imperial .index-card{background-image:var(--topo)}
+/* muse pc (t-aero): brushed metal on the Source panels */
+body.t-aero .tab-panel{background-image:var(--metal)}
+/* neverreteach (t-catalog): ledger ruling inside the catalog card */
+body.t-catalog .index-card{background-image:var(--ledger)}
+
+
+/* --- P4b. CONTRAST REPAIRS, ROUND 2: footer/nav text sitting directly on
+   dark body backgrounds (found by tracing which elements actually consume
+   the failing var pairs — .colophon p and .foot-nav a are var(--muted),
+   .case-nav a is var(--ink), all placed on the raw body background). --- */
+body.t-aqua .colophon p,body.t-aqua .foot-nav a{color:#e8e8e8}
+body.t-aqua .case-nav a{color:#f0f0f0}
+body.t-catalog .colophon p,body.t-catalog .foot-nav a{color:#dceaff}
+body.t-catalog .case-nav a{color:#ffffff}
+body.t-catalog .link-label{color:#5f1f12}
+body.t-skeuo .link-label{color:#8a5a12}
+body.t-xp .entry-no{background:#000080;padding:3px 8px}

@@ -13,7 +13,6 @@ body.t-gloss .grid{grid-auto-flow:dense}
  body.t-gloss .grid .card:nth-child(3n+2){transform:translateY(22px)}
  body.t-gloss .grid .card:nth-child(4n){transform:rotate(.6deg)}
  body.t-gloss .doors .door:nth-child(2){transform:translateY(18px)}
- body.t-gloss .video-band{transform:rotate(-1.1deg) scale(1.02)}
  body.t-gloss .hero-photo{transform:rotate(1.6deg) translateY(10px)}
  body.t-gloss .readout{columns:2;column-gap:28px}
 }
@@ -127,7 +126,7 @@ body.t-flash{background-image:var(--halftone);background-size:24px}
 
 /* ===== mobile safety: kill offsets/transforms that could overflow ===== */
 @media(max-width:640px){
- body.t-gloss .grid .card,body.t-gloss .doors .door,body.t-gloss .video-band,body.t-gloss .hero-photo{transform:none}
+ body.t-gloss .grid .card,body.t-gloss .doors .door,body.t-gloss .hero-photo{transform:none}
  body.t-xp .job-card,body.t-skeuo .job-card,body.t-imperial .index-card{margin-left:0;margin-right:0}
  body.t-textbook .study-entry{grid-template-columns:1fr} body.t-textbook .study-head{border-right:0;border-bottom:3px solid #000}
  body.t-paper .page{border:0;padding-left:14px;padding-right:14px}

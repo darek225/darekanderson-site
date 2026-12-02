@@ -88,4 +88,20 @@ bytes, under on wire bytes; stated plainly rather than hidden).
 
 ## Live verification
 
-(appended after merge + deploy)
+Merged last, per protocol: fetched origin/main (clip agent's pass had landed:
+new hero clips, bubble realism report e479264), merged it into alive-pass
+with zero conflicts — the new-files approach kept this clear of pass3.css —
+then fast-forwarded main (e479264..79da0db) and pushed; Vercel auto-deployed.
+
+Checked 2026-12-01 22:20 ET against https://www.darekanderson.me:
+
+- All 18 changed pages return HTTP 200 and each serves exactly 1 reference
+  to `assets/alive.css` and 1 to `assets/alive.js`.
+- `assets/alive.css` serves 200 at 15,775 B and `assets/alive.js` 200 at
+  4,813 B — byte-identical sizes to the committed files; the served CSS
+  contains the alive-tele / alive-candle / alive-dice markers (12 hits).
+- work/wildclash.html serves 0 references to either file — excluded as
+  required.
+- No browser screenshot pass: subagents have no browser access in this
+  environment. The DOM-stub harness above is the executed verification; a
+  visual spot-check in the user's Chrome remains available to the parent.
