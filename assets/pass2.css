@@ -140,9 +140,8 @@ body.t-flash{background-image:var(--halftone);background-size:24px}
 #ah-face{position:relative;will-change:transform}
 #ah-face img{width:100%;height:auto;border-radius:50% 50% 46% 46%/42% 42% 58% 58%;box-shadow:0 30px 70px rgba(20,50,90,.3)}
 .ah-ring{position:absolute;inset:-4%;border:1.5px solid rgba(40,130,230,.5);border-radius:50%;pointer-events:none}
-.ah-led{position:absolute;left:79%;top:33%;width:20px;height:20px;border-radius:50%;border:3px solid #39a7ff;box-shadow:0 0 14px #39a7ff;background:rgba(57,167,255,.15)}
 .ah-lid{position:absolute;width:13%;height:7%;background:linear-gradient(180deg,#e8c39a,#d9a878);border-radius:50%;transform:scaleY(0);transform-origin:top;transition:transform .07s}
-#ah-lid-l{left:19%;top:35%} #ah-lid-r{left:58%;top:35%}
+#ah-lid-l{left:21%;top:41%} #ah-lid-r{left:51%;top:41%}
 #ah-mouth{position:absolute;left:39%;top:53.5%;width:16%;height:3.4%;background:rgba(120,50,40,.55);border-radius:50%;opacity:0}
 .ah-hud{position:absolute;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;color:#2b6cb0;z-index:3}
 .ah-hud-tl{left:16px;top:76px}.ah-hud-tr{right:16px;top:76px}
@@ -150,3 +149,6 @@ body.t-flash{background-image:var(--halftone);background-size:24px}
 #ah-line{font-size:clamp(20px,4vw,30px);font-weight:300;color:#12303f;min-height:1.4em}
 .ah-choices a{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:1px;color:#0b76c4;text-decoration:none;margin:0 8px}
 @media(prefers-reduced-motion:reduce){#ah-face,#ah-bg{transform:none!important}}
+
+.ah-ripple{position:absolute;width:14px;height:14px;margin:-7px;border:2px solid rgba(40,130,230,.8);border-radius:50%;animation:ah-rip .6s ease-out forwards;pointer-events:none;z-index:4}
+@keyframes ah-rip{to{transform:scale(5);opacity:0}}
