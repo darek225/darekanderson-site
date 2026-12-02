@@ -145,3 +145,12 @@ body.t-gloss .era-medieval .sec-title{text-shadow:0 0 14px rgba(255,170,40,.45)}
 @media (prefers-reduced-motion: reduce){
   .alive-mote,.alive-candle{display:none}
 }
+
+/* MOBILE PASS (2026-12-02): the dowser candle glow (.alive-candle.al-c2,
+   right:-50px at 190px wide) extended 36px past the right screen edge and
+   expanded the layout viewport (426px at a 390px device). Smaller glow,
+   pulled inside on small screens. */
+@media (max-width:700px){
+  .alive-candle{width:150px;height:150px;top:-20px}
+  .alive-candle.al-c2{right:-6px}
+}
