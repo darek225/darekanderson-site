@@ -6,7 +6,14 @@ where the page needs *his* information or *his* words. Each item names the
 exact spot it fills. Answer by dictation, a few minutes total; Muse will
 place the answers verbatim.
 
-1. **The band** (Story → The Backstory → stop 2, "The band").
+1. **The band** (Story → The Backstory → stop 2, "The band"). — **ANSWERED Dec 2, 2026.**
+   Darek: "Demon Monkey guitar. 2020-2024. theres instagram posts and a
+   charlotte observer article about us." Shipped: a keepsake drawer on the
+   band stop carrying his words, the sourced lineup and covers from the
+   band's Instagram (@demon_monkey_official), and links to the account and
+   its "one of our first gigs" post (Jan 15, 2022). The Charlotte Observer
+   article itself could not be retrieved (not indexed / paywalled), so no
+   article facts or link were used; its existence rests on his words above.
    The thinnest stop on the page: two sentences, nothing else exists
    anywhere on the site to put beside it.
    Needed: instrument(s)? A band name? Roughly which years? One moment
@@ -17,7 +24,10 @@ place the answers verbatim.
    Needed: how did the first landscaping jobs actually happen — whose
    lawns, how did people find you, what was the work at 16?
 
-3. **Swim** (Story → The Backstory → stop 3, "Swim captain").
+3. **Swim** (Story → The Backstory → stop 3, "Swim captain"). — **ANSWERED Dec 2, 2026.**
+   Darek: "swam competitvely since I was 5 stopped in college. was year
+   round swam for swim mac." Shipped: his words (spelling normalized only)
+   as the first line of the swim drawer's keepsake, above the resume lines.
    The drawer now carries the resume lines (Weddington, captain 2023-24,
    Life Time). What the resume cannot say:
    Needed: your events/strokes? Any meet, record, or season moment that
@@ -47,7 +57,11 @@ place the answers verbatim.
    Needed: which field note do you count as the first real essay, or is
    there a full essay you want posted in the Study as the first entry?
 
-8. **One page of the book** (Study → No. 01, "Universal Schematic").
+8. **One page of the book** (Study → No. 01, "Universal Schematic"). — **ANSWERED Dec 2, 2026: yes.**
+   Shipped: the opening paragraph of the Introduction ("The Boot
+   Sequence") from the current revised manuscript
+   (the-universal-schematic-v2.html), reproduced exactly, as an excerpt
+   specimen inside the No. 01 entry's drawer, attributed to the draft.
    The entry is two sentences: a draft exists, the language is being
    revised.
    Needed: can one real excerpt — a page, a passage, even the table of
