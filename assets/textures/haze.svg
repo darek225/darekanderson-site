@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360">
+<defs><filter id="hz" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="34"/></filter></defs>
+<g filter="url(#hz)">
+<ellipse cx="105" cy="95" rx="86" ry="62" fill="#f2b8d0" fill-opacity="0.5"/>
+<ellipse cx="262" cy="140" rx="92" ry="66" fill="#a9c6ee" fill-opacity="0.48"/>
+<ellipse cx="150" cy="268" rx="98" ry="60" fill="#cdbcf0" fill-opacity="0.45"/>
+<ellipse cx="292" cy="292" rx="70" ry="52" fill="#f6d9a8" fill-opacity="0.38"/>
+</g>
+</svg>
