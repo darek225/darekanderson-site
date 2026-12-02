@@ -431,8 +431,26 @@ if(document.body && typeof document.body.appendChild === "function" && !reduce){
   setTimeout(lightKill, 4200);
 }
 
+/* ---------- PASS 146: the chosen tab's rise is held by a class ----------
+   Pass 104's pattern, for the tabs themselves: the active filter's
+   tab carries .pl-chosen (seeded from aria-pressed, moved on click)
+   and CSS holds its deeper rise for as long as the filter is active. */
+var chosenWired = false;
+if(tabs && tabs.length){
+  var plMarkChosen = function(sel){
+    tabs.forEach(function(t){ t.classList.remove("pl-chosen"); });
+    if(sel) sel.classList.add("pl-chosen");
+  };
+  tabs.forEach(function(tab){
+    if(typeof tab.getAttribute === "function"
+        && tab.getAttribute("aria-pressed") === "true") plMarkChosen(tab);
+    tab.addEventListener("click", function(){ plMarkChosen(tab); });
+  });
+  chosenWired = true;
+}
+
 window.__plTest = {
-  passes: 140,
+  passes: 160,
   clockText: function(){ return plClockLast; },
   clockFormat: function(d){ return plClockText(d || new Date()); },
   shuffleWired: !!(reroll && grid),
@@ -451,6 +469,7 @@ window.__plTest = {
   ruledrawWired: ruledrawWired,
   statCountWired: statCountWired,
   pagelightBuilt: pagelightBuilt,
-  taskPressedWired: taskPressedWired
+  taskPressedWired: taskPressedWired,
+  chosenWired: chosenWired
 };
 })();
