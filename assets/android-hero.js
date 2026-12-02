@@ -46,17 +46,26 @@
      when the clip was generated. Mode text reads in screen terms too.
    - Every spoke's played length is capped at ~3s (trimmed reaction
      core; the 250ms neutral-boundary crossfade covers the settle).
-   - HUD flickers on poke (no talking, ever). Subtle mouse-follow transform
-     rides on top of the whole screen.
+   - Pokes flash a ripple on the screen (no talking, ever). Subtle
+     mouse-follow transform rides on top of the whole screen.
+   - Hero UI (hyperfuture glass): the STATUS / MODE readouts and the
+     name plate were removed at Darek's direction (22:28 ET). The
+     remaining windows (menu, tagline plate, scroll cue) are angular
+     glass panels lit by the scene itself: the player samples the
+     playing video (~500ms, 8x8) and drives --ah-edge / --ah-tint /
+     --ah-glow on #ah-window, and the smoothed cursor rakes a sheen
+     (--sheen-x/--sheen-y) across them. The sampler clamps its output
+     so the plate base stays deep navy and menu text keeps AA contrast
+     at any scene extreme (see clampAmbient + plateContrast).
    Reduced motion or data-saver: poster still only; a tap still plays a
-   poke spoke if the clips have loaded, else just the HUD flicker. */
+   poke spoke if the clips have loaded. Ambient light is sampled once,
+   statically; no sheen tracking. */
 (function(){
 "use strict";
 var win=document.getElementById("ah-window"); if(!win) return;
 var screen=document.getElementById("ah-screen"),
     vids=[document.getElementById("ah-vid-a"), document.getElementById("ah-vid-b")],
-    still=document.getElementById("ah-still"),
-    status=document.getElementById("ah-status"), mode=document.getElementById("ah-mode");
+    still=document.getElementById("ah-still");
 if(!vids[0]) return;
 var SRC={idle:"assets/video/hero-clips/idle.mp4","look-left":"assets/video/hero-clips/look-left-pp.mp4","look-right":"assets/video/hero-clips/look-right-pp.mp4","poke-left":"assets/video/hero-clips/poke-left.mp4","poke-right":"assets/video/hero-clips/poke-right.mp4","poke-nose":"assets/video/hero-clips/poke-nose.mp4","poke-top":"assets/video/hero-clips/poke-top.mp4","look-down":"assets/video/hero-clips/look-down.mp4","look-up":"assets/video/hero-clips/look-up.mp4",smirk:"assets/video/hero-clips/smirk.mp4","reach-poke":"assets/video/hero-clips/reach-poke.mp4"};
 var reduce=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -91,23 +100,30 @@ window.__androidTest={
   poke:function(zone){ requestSpoke(zone==="left"?"poke-left":zone==="right"?"poke-right":zone==="top"?"poke-top":"poke-nose", true); },
   look:function(dir){ requestSpoke(dir==="left"?"look-left":"look-right", false); },
   ambientNow:function(){ return fireAmbient(); },
-  aimFor:function(el){ return computeAim(el); }
+  aimFor:function(el){ return computeAim(el); },
+  ambient:{ clamp:clampAmbient, contrast:plateContrast, sample:sampleAmbient,
+            state:function(){ return ambState; } }
 };
 if(reduce||saveData){
   vids[0].removeAttribute("autoplay"); vids[0].pause();
   log.push((reduce?"reduced-motion":"data-saver")+": poster only");
   win.addEventListener("pointerdown",function(e){
     if(e.target.closest("a")) return;
-    hudFlicker();
     if(clipsReady){ var z=zoneOf(e); requestSpoke(z==="forehead"?"poke-top":z,true); }
     log.push("tap-static");
   });
   /* still preload spokes quietly so a tap can play one */
   preload(function(){clipsReady=true;});
+  /* ambient light: one static sample from the poster frame, no tracking */
+  setTimeout(sampleAmbient,700);
 } else {
   var pr=vids[0].play(); if(pr&&pr.catch) pr.catch(function(){log.push("autoplay-blocked");});
   preload(function(){clipsReady=true; log.push("spokes-preloaded");});
   armAmbient();
+  /* ambient light: sample the playing scene ~2fps while the hero is
+     on screen and the tab is visible; the CSS glides between samples */
+  setTimeout(sampleAmbient,700);
+  setInterval(function(){ if(!document.hidden&&heroVisible) sampleAmbient(); },500);
 }
 function preload(done){
   var names=Object.keys(SRC), n=0;
@@ -117,6 +133,100 @@ function preload(done){
     v.addEventListener("canplaythrough",function(){ if(++n===names.length) done&&done(); },{once:true});
     setTimeout(function(){ if(++n===names.length) done&&done(); },4000); /* don't hang on one clip */
   });
+}
+/* ---------- ambient light: the windows take on the scene's light ----------
+   Every ~500ms the playing video is drawn to an 8x8 offscreen canvas;
+   the average color sets the scene luminance and the saturation-
+   weighted average sets the dominant hue. clampAmbient() turns those
+   into CSS variables on #ah-window (--ah-edge luminous edge color,
+   --ah-tint glass wash, --ah-glow edge-glow strength). The clamp is
+   the readability contract: edge lightness is pinned at 0.66, tint
+   saturation is capped, and the plate base in CSS stays a deep
+   84%-alpha navy, so plateContrast() (worst case: plate composited
+   over the sampled scene itself) holds AA for the menu text at any
+   scene extreme — asserted in the harness. Sampling pauses when the
+   hero is off-screen (IntersectionObserver) or the tab is hidden.
+   No canvas 2d (stub/old browser) = sampling silently disables and
+   the CSS default variables carry the look. */
+var ambState=null, ambCtx=null, ambCv=null, heroVisible=true;
+try{
+  ambCv=document.createElement("canvas"); ambCv.width=8; ambCv.height=8;
+  if(ambCv.getContext) ambCtx=ambCv.getContext("2d",{willReadFrequently:true});
+}catch(e){ ambCtx=null; }
+if(window.IntersectionObserver){
+  try{ new window.IntersectionObserver(function(es){ if(es&&es[0]) heroVisible=!!es[0].isIntersecting; },{threshold:.02}).observe(win); }catch(e){}
+}
+function rgbToHsl(r,g,b){
+  r/=255; g/=255; b/=255;
+  var mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(mx+mn)/2, h=0, s=0;
+  if(mx!==mn){
+    var d=mx-mn; s=l>0.5? d/(2-mx-mn) : d/(mx+mn);
+    if(mx===r) h=(g-b)/d+(g<b?6:0); else if(mx===g) h=(b-r)/d+2; else h=(r-g)/d+4;
+    h*=60;
+  }
+  return {h:h,s:s,l:l};
+}
+function hslToRgb(h,s,l){
+  h=(((h%360)+360)%360)/360;
+  if(s===0){ var v=Math.round(l*255); return [v,v,v]; }
+  var q=l<0.5? l*(1+s) : l+s-l*s, p=2*l-q;
+  function f(t){ if(t<0)t+=1; if(t>1)t-=1;
+    if(t<1/6) return p+(q-p)*6*t; if(t<1/2) return q; if(t<2/3) return p+(q-p)*(2/3-t)*6; return p; }
+  return [Math.round(f(h+1/3)*255),Math.round(f(h)*255),Math.round(f(h-1/3)*255)];
+}
+function hex2(rgb){ return "#"+rgb.map(function(v){ return ("0"+v.toString(16)).slice(-2); }).join(""); }
+function clampAmbient(ar,ag,ab,dr,dg,db){
+  /* (ar,ag,ab) = scene average; (dr,dg,db) = saturation-weighted
+     dominant color. Output is clamped so the glass can glow with the
+     scene's hue but can never wash the plate out. */
+  var dh=rgbToHsl(dr,dg,db);
+  var lum=(0.2126*ar+0.7152*ag+0.0722*ab)/255;
+  var sat=Math.max(.38,Math.min(.82,dh.s));
+  var edge=hslToRgb(dh.h,sat,.66);
+  var tint=hslToRgb(dh.h,Math.min(sat,.6),.55);
+  return { edge:hex2(edge), tint:hex2(tint), edgeRgb:edge, tintRgb:tint,
+           glow:Math.round((0.55+0.45*lum)*100)/100,
+           lum:Math.round(lum*1000)/1000, hue:Math.round(dh.h) };
+}
+function relLum(r,g,b){
+  function f(v){ v/=255; return v<=0.03928? v/12.92 : Math.pow((v+0.055)/1.055,2.4); }
+  return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b);
+}
+function plateContrast(ar,ag,ab,dr,dg,db){
+  /* worst case: the glass plate (deep navy, alpha .84, plus a .14 tint
+     wash) composited directly over the sampled scene color; text is
+     the menu's #dceefb. Returns the WCAG contrast ratio. */
+  var cl=clampAmbient(ar,ag,ab,dr,dg,db), t=cl.tintRgb;
+  var pr=(7*.84+ar*.16)*.86+t[0]*.14, pg=(22*.84+ag*.16)*.86+t[1]*.14, pb=(38*.84+ab*.16)*.86+t[2]*.14;
+  var lt=relLum(220,238,251), lp=relLum(pr,pg,pb);
+  return Math.round(((lt+0.05)/(lp+0.05))*100)/100;
+}
+function sampleAmbient(){
+  if(!ambCtx) return null;
+  var v=active(), src=null;
+  if(v&&v.readyState>=2) src=v; else if(still) src=still;
+  if(!src) return null;
+  var d;
+  try{ ambCtx.drawImage(src,0,0,8,8); d=ambCtx.getImageData(0,0,8,8).data; }catch(e){ return null; }
+  var r=0,g=0,b=0,n=0,wr=0,wg=0,wb=0,ws=0;
+  for(var i=0;i<d.length;i+=4){
+    var pr=d[i],pg=d[i+1],pb=d[i+2]; r+=pr; g+=pg; b+=pb; n++;
+    var mx=Math.max(pr,pg,pb), mn=Math.min(pr,pg,pb);
+    var wgt=((mx-mn)/255)*((mx+mn)/510+.15); /* saturated, lit pixels steer the hue */
+    wr+=pr*wgt; wg+=pg*wgt; wb+=pb*wgt; ws+=wgt;
+  }
+  if(!n) return null;
+  var ar=r/n, ag=g/n, ab=b/n;
+  var dr=ws>0.01? wr/ws : ar, dg=ws>0.01? wg/ws : ag, db=ws>0.01? wb/ws : ab;
+  var res=clampAmbient(ar,ag,ab,dr,dg,db);
+  ambState=res;
+  if(win&&win.style){
+    win.style.setProperty("--ah-edge",res.edge);
+    win.style.setProperty("--ah-tint",res.tint);
+    win.style.setProperty("--ah-glow",String(res.glow));
+  }
+  log.push("ambient:h"+res.hue+"/lum"+res.lum);
+  return res;
 }
 /* ---------- switching: the poster bridge ----------
    bridgeTo(name): fade the poster still IN (250ms) over the playing
@@ -329,17 +439,12 @@ function zoneOf(e){
 win.addEventListener("pointerdown",function(e){
   if(e.target.closest("a")) return;
   var z=zoneOf(e);
-  hudFlicker(); ripple(e.clientX-win.getBoundingClientRect().left, e.clientY-win.getBoundingClientRect().top);
+  ripple(e.clientX-win.getBoundingClientRect().left, e.clientY-win.getBoundingClientRect().top);
   if(z==="forehead"){
     requestSpoke("poke-top",true); log.push("poke:forehead(poke-top)");
   } else { requestSpoke(z,true); log.push("poke:"+z); }
 });
-/* ---------- dressing: HUD, ripple, screen follow ---------- */
-function hudFlicker(){
-  if(!status) return;
-  var cols=["#eab308","#dc2626","#0d5a94"], i=0; status.style.color=cols[0]; status.textContent="STATUS: CONTACT DETECTED";
-  var iv=setInterval(function(){ i++; if(i>=cols.length){clearInterval(iv); status.style.color=""; status.textContent="STATUS: IDLE // AWAITING INPUT"; return;} status.style.color=cols[i]; },140);
-}
+/* ---------- dressing: ripple, screen follow, glass sheen ---------- */
 function ripple(x,y){
   var r=document.createElement("span"); r.className="ah-ripple";
   r.style.left=x+"px"; r.style.top=y+"px"; win.appendChild(r);
@@ -378,7 +483,11 @@ if(!reduce)(function loop(){
       if(win&&win.style){ win.style.setProperty("--aimpx","0px"); win.style.setProperty("--aimpy","0px"); }
     }
   }
-  if(mode) mode.textContent = busy?("MODE: "+current.toUpperCase().replace("-"," ")):(Date.now()-lastMove>3500?"MODE: OBSERVE":"MODE: TRACKING");
+  /* glass sheen: the smoothed cursor rakes light across the panels */
+  if(win&&win.style){
+    win.style.setProperty("--sheen-x",Math.round(50+cx*38)+"%");
+    win.style.setProperty("--sheen-y",Math.round(26+cy*26)+"%");
+  }
   requestAnimationFrame(loop);
 })();
 log.push("init:player");
