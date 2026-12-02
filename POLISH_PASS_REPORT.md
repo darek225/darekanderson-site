@@ -181,4 +181,24 @@ home card body.
 
 ## Live verification
 
-_(pending merge/deploy — updated in the deploy commit)_
+Merged to main as `befb088` (polish commit `e356097` + clean sync-merge over
+the nav+search landing `13c4cf2`; the alive pass's include lines in index.html
+survived alongside, no conflicts). Verified on production
+2026-12-02T03:22:57Z (22:22 ET):
+
+- `https://www.darekanderson.me/` → 200; **0** occurrences of `video-band`,
+  **0** of `ambient-loop` in the served home page (decoration gone, no gap —
+  era bands carry their own margins).
+- Served `assets/pass3.css` contains the POLISH PASS section and the
+  `z-index:200!important` dock fix; served `assets/pass3.js` contains the §7
+  back-to-top injector.
+- All 9 new textures serve 200: leather, wood, blueprint, linen, dither,
+  scanlines, topo, ledger, parchment (.svg under /assets/textures/).
+- Spot checks: /work/neverreteach.html 200, /notes.html 200.
+- Post-merge local re-check: 588 local references across all pages resolve,
+  0 missing; `node --check` clean on pass3.js.
+
+Not browser-verified by this agent (subagents have no live browser): the dock
+fix is proven at the cascade level (specificity math in A1) and by the served
+bytes; a visual scroll test in the user's Chrome remains the final eyeball
+check for A1/A2/A3.
