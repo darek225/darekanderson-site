@@ -1319,7 +1319,271 @@ surfaces that landed after batch 1 (WebGL wave, calmed hero).
 - Why better: a link that can be clicked reads
   as one, in the hero's own sampled light.
 
+### Pass 121 — The machines caret blinks while its row is read
+- Before: pass 102's caret stepped and flared on row
+  hover but then sat lit — a DOS cursor that never
+  blinks is only half the idiom.
+- Change: under :hover and :focus-within the caret's
+  ::before runs pl-blink (1.06s, steps(2,start)); the
+  flare rides the blink. Killed under reduced motion.
+- Why better: the prompt feels alive exactly while
+  you're reading its line, and still at rest.
+
+### Pass 122 — Menu numbers take the full edge color
+- Before: pass3 holds the .ah-mi numbers at a 65% mix
+  of --ah-edge; pass 28 slid the hovered number and
+  pass 120 lit the tagline's links, but the number
+  itself stayed diluted while its row was lit.
+- Change: on link hover/focus-visible the number takes
+  var(--ah-edge) outright; color joins pass 28's
+  transition. Plates only; the player is untouched.
+- Why better: the index number is the row's smallest
+  text and now its brightest — the eye lands where
+  the hand is.
+
+### Pass 123 — The SECTION bar's letters open on door hover
+- Before: the doors' .no bars woke in brightness
+  (pass 11) and carried a glint (pass 44), but their
+  Tahoma letters sat at rest spacing while the
+  Fallout, brutal and gloss labels all opened
+  (passes 87/108/118).
+- Change: the .no letterspace opens to .22em on door
+  hover/focus-within; letter-spacing joins pass 11's
+  filter transition so the wake survives.
+- Why better: the bar breathes like a title being
+  read aloud, in the band's own typeface.
+
+### Pass 124 — The drop cap's border lands with its ink
+- Before: pass 105 filled the boxed initial with ink
+  on screed hover, but pass 13's 2px rule stayed
+  2px — the fill arrived without its edge.
+- Change: the ::first-letter's border thickens to
+  3px on the same hover; border-width joins pass
+  105's transition.
+- Why better: a stamp reads by its edge; the edge
+  now lands in the same gesture as the ink.
+
+### Pass 125 — The caustic pools brighten as you lean in
+- Before: passes 75/115 leaned the tank's glass edge
+  and hint ground toward the pointer, but the light
+  on the water (passes 18/47/84) ignored the hand.
+- Change: both pools take a filter brightness step
+  (1.45) while the wrap is hovered — the band pool
+  via :has(.tank-wrap:hover) — on a .45s filter
+  transition; pass 47's opacity crossfade is
+  untouched, filter is the free channel.
+- Why better: leaning over the tank brightens the
+  water itself, not just its frame.
+
+### Pass 126 — The study stamps' ink deepens under the hand
+- Before: the stamps straightened on scrap hover
+  (pass 89) with pass 30's grain at a fixed 6%
+  alpha. (pass3 already holds the stamp's color and
+  border at full brick #7a1f1f via !important, so
+  there was no color left to deepen — the ink's
+  body was the grain and the bleed.)
+- Change: on scrap hover/focus-within the grain
+  doubles to 13% alpha and an ink-bleed shadow
+  pools inside the border (inset 1px ring at 30%,
+  14px bleed at 16%), transitioned with pass 89's
+  straighten.
+- Why better: a stamp pressed flat reads darker;
+  the deepening lands in the same press.
+
+### Pass 127 — The reticle corners go amber on the press
+- Before: pass 49's reticle corners framed the
+  Fallout doors in phosphor green at rest and
+  hover — including during the press, when pass
+  73's button already answers in amber.
+- Change: while the door is :active, all four
+  corners take the .no chip's amber #ffb000
+  (border-color per corner side); border-color
+  joins pass 49's transition list.
+- Why better: green acquires, amber confirms —
+  the targeting computer changes state when
+  the shot is taken.
+
+### Pass 128 — The brutal table's paper darkens under the hand
+- Before: pass 108 opened one cell's label at a
+  time and pass 29's ruling sat on flat white;
+  the strip as a whole never answered the pointer.
+- Change: while the counter strip is hovered,
+  every cell takes an inset shade (999px spread,
+  5% black) over pass3's white, on a .3s
+  box-shadow transition.
+- Why better: the table's paper dims a step under
+  the reading hand — the whole instrument
+  responds, not just the cell.
+
+### Pass 129 — The SEARCH entry takes the gloss glow
+- Before: the nav's utility destinations had a
+  split register — ARCADE neons (pass 52) and CD
+  RACK warms (pass 116) on hover, while SEARCH,
+  appended by kit.js like the others, took only
+  pass 71's underline.
+- Change: SEARCH takes a hover-only azure
+  text-shadow (#7fd4ff at 65%) — the gloss light
+  the hero plates sample.
+- Why better: all three destinations now speak
+  on hover, each in its own destination's light.
+
+### Pass 130 — The CTA rim fires on the press too
+- Before: pass 101 lit the gloss CTAs' palette rim
+  on hover and focus, but the press fell back to
+  pass 5's bare inset — the palette vanished at
+  the exact moment of commitment.
+- Change: :active restates the shadow as pass 5's
+  press inset plus pass 101's 2px rim and glow,
+  at the dip's depth (transform is pass 5's,
+  untouched).
+- Why better: the button carries the room's light
+  all the way down.
+
+### Pass 131 — Fallout button labels open for the keyboard
+- Before: pass 87 opened the door buttons' labels
+  on hover only; the buttons are links, so a
+  keyboard visitor tabbed through a spread that
+  never happened.
+- Change: :focus-visible takes the same .14em
+  letterspacing, on pass 87's own transition.
+- Why better: the Pip-Boy selection idiom belongs
+  to focus as much as to the pointer.
+
+### Pass 132 — The stat hint takes the azure
+- Before: pass 118 opened the stat pills' labels
+  and deliberately left the .src hint ("TAP FOR
+  SOURCE") flat grey while the pill's sweep, glow
+  and ring all fired (passes 6/31/111).
+- Change: the hint takes the gloss azure #0b76c4
+  (pass 1's 4.9:1 on white) on pill hover and
+  focus-visible, on a .25s color transition.
+- Why better: the smallest text on the pill now
+  joins its light instead of trailing it.
+
+### Pass 133 — The machines leaders deepen on the read line
+- Before: pass 35 strung the rows' dotted leaders
+  at 35% orange, flat, while the hovered row's
+  name glowed, caret flared and value whitened
+  (passes 12/102/58) — the dots connecting them
+  were the one element that didn't light.
+- Change: the hovered row's leader deepens to 80%
+  orange on a .2s border-color transition.
+- Why better: the line you read is the line
+  that's lit, end to end.
+
+### Pass 134 — Door titles draw for the keyboard
+- Before: pass 11's underline draw under the
+  Win95 door titles fired on door hover only,
+  though the titles are links.
+- Change: :focus-within draws the same 100% rule
+  (the transition is pass 11's background-size).
+- Why better: the parity passes 67/107 already
+  keep in the study and Fallout bands, extended
+  to the doors.
+
+### Pass 135 — The news ghost inks in for the keyboard
+- Before: pass 77 inked FOLLOW ON X on hover
+  only; as a link it could be tabbed to and
+  stay a ghost.
+- Change: :focus-visible takes the same brick
+  wash, border and type, on pass 77's transition.
+- Why better: the stamp inks for the keyboard
+  hand too.
+
+### Pass 136 — XP caption buttons answer the keyboard
+- Before: pass 93 lit the Luna caption buttons
+  under the pointer only; they are real buttons,
+  invisible to a keyboard pass.
+- Change: :focus-visible takes pass 93's
+  brightness on both, and the close button's
+  red glow solo.
+- Why better: window chrome answers the
+  keyboard like window chrome.
+
+### Pass 137 — Footer badges letterspace open on hover
+- Before: pass 74 flipped the footer badges to
+  Ceefax blocks on hover, but their text sat at
+  rest spacing while three other bands' labels
+  opened (passes 87/108/118).
+- Change: badge text opens to .06em on hover;
+  letter-spacing joins pass 74's transition list.
+- Why better: the flip gains a breath — the
+  block lands and the word settles into it.
+
+### Pass 138 — XP card art wakes for the keyboard
+- Before: pass 8's art zoom and grade fired on
+  card hover only; the cards hold links, so
+  keyboard focus crossed dead art.
+- Change: :focus-within takes the same scale
+  and grade, on pass 8's own transition — the
+  parity pass 57 keeps for the cards' hover life.
+- Why better: the window you're tabbed into is
+  the window that's awake.
+
+### Pass 139 — The tank hint's rim goes full white
+- Before: pass 115 brightened the hint pill's
+  ground on wrap hover, but pass 18's border
+  stayed at 65% white — the lean-in stopped at
+  the rim.
+- Change: the border completes to 95% white
+  while the pointer is over the water, on a
+  .45s border-color transition (pass 75's tempo).
+- Why better: the pill's whole surface now
+  leans in, ground and rim together.
+
+### Pass 140 — Machines values hold tabular figures
+- Before: passes 29/81 steadied the brutal
+  counters and the gloss stats, but the machines
+  readout's values were the last proportional
+  figures on the page — and pass 26 types them
+  on character by character, so each line
+  shivered as its digits landed.
+- Change: .val takes font-variant-numeric:
+  tabular-nums.
+- Why better: the type-on reveal lands on a
+  steady line; the console stops breathing
+  sideways.
+
 ## Continuation state
+
+- Next pass number: **141**
+- Batch 8 candidate queue (ranked):
+  1. Gloss band: RE-ROLL takes the CTA rim
+     (passes 101/130) on hover/focus — pass 5
+     treats it as a .btn sibling for physics,
+     but the rim skipped it.
+  2. Doors band: the body text's hanging indent
+     (pass 82) fires on focus-within as well as
+     hover — the file card pulls for the
+     keyboard too.
+  3. News band: the ornament diamond's
+     quarter-turn (pass 114) fires on screed
+     focus-within, not only hover.
+  4. Tank band: the hint pill's text takes the
+     foam white on wrap hover, completing
+     passes 115/139's lean-in.
+  5. Machines band: the leaders' deepening
+     (pass 133) extends to focus-within rows,
+     parity with passes 88/102.
+  6. XP band: the chosen tab's rise (pass 34)
+     holds while its filter is active — a
+     JS class twin of pass 104's task press.
+  7. Fallout band: the door panels' dip
+     (pass 97) gains a focus-within twin via
+     the door's button, so keyboard presses
+     read before they land.
+  8. Study band: scrap titles' underline draw
+     (pass 67) takes a brick-darkening on the
+     drawn state, the rule inking as it grows.
+  9. Hero plates: the menu plate's tick strip
+     (pass 69) brightens while a menu link is
+     hovered — the plate answers its own rows.
+  10. Footer: the term rows' links take the
+      Ceefax yellow on focus-visible — pass
+      119's whitening, for the anchors
+      themselves.
+
+## Continuation state (superseded — batch 6 record)
 
 - Next pass number: **121**
 - Batch 7 candidate queue (ranked):
