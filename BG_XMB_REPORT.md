@@ -97,4 +97,13 @@ constant while the room breathes around it.
 
 ## Live verification
 
-(pending merge — filled in below after push)
+Merged to main (`845b93e`, over the concurrent home-polish landing
+`8f440a3`; harness re-run on the merged tree: 35/35) and pushed
+2026-12-02. Fetched production
+`https://www.darekanderson.me/assets/interactive-bg.js` at 13:53 ET,
+2026-12-02: sha256 `8cb50af1f1dfd12fe239f08c421ea630f38738a5c21a2ddce6bc271a881ac5f1`,
+**byte-identical to the shipped local file**, with 8 XMB markers
+(`paletteXmbAt` / `XMB_MONTH_BIAS`) present in live bytes. The XMB
+ambient state is what production now serves. As with every visual
+lane, the lived read (this December afternoon the room sits near the
+winter base, exposure ~1.0 at fetch time) is for Darek's Chrome pass.
