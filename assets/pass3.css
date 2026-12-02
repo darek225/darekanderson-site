@@ -664,6 +664,31 @@ body.t-catalog .link-label{color:#5f1f12}
 body.t-skeuo .link-label{color:#8a5a12}
 body.t-xp .entry-no{background:#000080;padding:3px 8px}
 
+/* --- HP1. CORNER CHROME OVERLAP GUARD (home-polish, 2026-12-02) ---
+   The fixed corner chrome (.p3-orbit badge bottom-left, .to-top + .hire-pill
+   bottom-right) sat at full opacity on top of readable text at ordinary
+   scroll positions (badge over the "// EST. 2026" kicker, work-card pills,
+   FROM THE STUDY title, DOOR I text and the footer prompt; TOP/HIRE over
+   DOOR III). pass3.js section 8 detects a real rect intersection between a
+   chrome element and any text-bearing element and adds .p3-chrome-clear;
+   the chrome fades to a ghost instead of covering words. One mechanism,
+   every page, every scroll position — no per-spot offsets. */
+body>.p3-orbit,body>.to-top,body>.hire-pill{transition:opacity .25s ease}
+body>.p3-orbit.p3-chrome-clear,body>.hire-pill.p3-chrome-clear{opacity:.1!important}
+body>.to-top.p3-chrome-clear{opacity:0!important;pointer-events:none!important}
+@media (prefers-reduced-motion:reduce){
+  body>.p3-orbit,body>.to-top,body>.hire-pill{transition:none}
+}
+
+/* --- HP2. GLOSS HERO INTRO ON THE DARK PS3 BG (home-polish, 2026-12-02) ---
+   BG v2 (Dec 2) replaced the light aqua page background behind the
+   transparent .era-gloss band with the dark PS3 wave canvas, but .hero-sub
+   still inherited --ink #12303f: measured contrast 1.2-1.4:1 against the
+   sampled canvas pixels behind it (median luminance ~0.02-0.03, p99 ~0.12).
+   White measures 9.6-11.2:1 at p90 and 5.36:1 at p99 across harness
+   samples; the only sub-AA backdrop pixels are transient bubble specular
+   highlights (<0.75% of the field). Color only; copy untouched. */
+body.t-gloss .era-gloss .hero-sub{color:#fff}
 /* ===== BANDS AUTHENTICITY PASS (2026-12-02, Darek): XP Luna pushed all the
    way + the Fallout band becomes a real Pip-Boy CRT. Homage in pure CSS —
    no Microsoft or Bethesda assets, logos, or artwork. ===== */
