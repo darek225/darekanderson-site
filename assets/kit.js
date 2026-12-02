@@ -62,6 +62,32 @@
     }
   })();
 
+  /* ---------- CD rack entry in the shared nav (cd-rack pass) ----------
+     Same pattern as the search entry: one plain link to cds.html,
+     appended to whatever nav the page has. On WildClash it is only a
+     link, never an overlay or popup. On the home page it lands in the
+     footer contact list next to the search entry. */
+  (function addCdRackLink() {
+    var list = document.querySelector(".site-nav .nav-links, .kit-top nav");
+    if (list) {
+      if (list.querySelector('a[href$="cds.html"]')) return;
+      var a = document.createElement("a");
+      a.href = base + "cds.html";
+      a.textContent = "CD RACK";
+      if (list.classList.contains("nav-links")) a.className = "nav-link nav-cds";
+      list.appendChild(a);
+      return;
+    }
+    if (isHome) {
+      var foot = document.querySelector("footer .term ul");
+      if (foot && !foot.querySelector('a[href$="cds.html"]')) {
+        var li = document.createElement("li");
+        li.innerHTML = '<b>CD RACK</b><a href="' + base + 'cds.html">The CD rack</a>';
+        foot.appendChild(li);
+      }
+    }
+  })();
+
   /* ---------- status marquee (real lines, same as the readouts) ---------- */
   var LINES = [
     "<b>WILDCLASH ARENA</b> // TWO NEW SHORTS TODAY, 09:00 + 17:00 ET",
