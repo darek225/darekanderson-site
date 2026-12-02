@@ -1,0 +1,615 @@
+{
+ "generated": "scripts/build-nav-search.js",
+ "rule": "A note belongs to a project when the project name (or established alias) appears in the note title or body.",
+ "projects": {
+  "dowser": {
+   "name": "Dowser",
+   "page": "work/dowser.html",
+   "posts": [
+    {
+     "id": "note-november-2026-roundup",
+     "date": "NOV 20, 2026",
+     "title": "November 2026: hands, a flip, and ten million rows",
+     "tags": [
+      "systems",
+      "business"
+     ],
+     "url": "notes.html#note-november-2026-roundup"
+    },
+    {
+     "id": "note-dowser-ten-million",
+     "date": "NOV 17, 2026",
+     "title": "Dowser: ten million, census-certified",
+     "tags": [
+      "systems",
+      "business"
+     ],
+     "url": "notes.html#note-dowser-ten-million"
+    },
+    {
+     "id": "note-october-2026-roundup",
+     "date": "OCT 2026",
+     "title": "October 2026: everything at once",
+     "tags": [
+      "business",
+      "bookkeeping",
+      "ai",
+      "building"
+     ],
+     "url": "notes.html#note-october-2026-roundup"
+    },
+    {
+     "id": "note-dowser-form-5500",
+     "date": "OCT 2026",
+     "title": "Dowser and the Form 5500 goldmine",
+     "tags": [
+      "research",
+      "systems",
+      "business",
+      "ai"
+     ],
+     "url": "notes.html#note-dowser-form-5500"
+    },
+    {
+     "id": "note-september-2026-roundup",
+     "date": "SEP 2026",
+     "title": "September 2026: I started building with AI",
+     "tags": [
+      "ai",
+      "business",
+      "building"
+     ],
+     "url": "notes.html#note-september-2026-roundup"
+    },
+    {
+     "id": "note-every-business-did-not-exist",
+     "date": "OCT 20, 2026",
+     "title": "Every business did not exist",
+     "tags": [
+      "systems",
+      "research"
+     ],
+     "url": "notes.html#note-every-business-did-not-exist"
+    },
+    {
+     "id": "note-verifiers-disagree",
+     "date": "OCT 2026",
+     "title": "When the verifiers disagree",
+     "tags": [
+      "research",
+      "business",
+      "systems"
+     ],
+     "url": "notes.html#note-verifiers-disagree"
+    }
+   ]
+  },
+  "andola": {
+   "name": "Andola",
+   "page": "work/andola.html",
+   "posts": [
+    {
+     "id": "note-november-2026-roundup",
+     "date": "NOV 20, 2026",
+     "title": "November 2026: hands, a flip, and ten million rows",
+     "tags": [
+      "systems",
+      "business"
+     ],
+     "url": "notes.html#note-november-2026-roundup"
+    },
+    {
+     "id": "note-andola-ops-layers",
+     "date": "NOV 18, 2026",
+     "title": "Andola Ops: five layers down, and the website feeds it",
+     "tags": [
+      "business",
+      "systems"
+     ],
+     "url": "notes.html#note-andola-ops-layers"
+    },
+    {
+     "id": "note-october-2026-roundup",
+     "date": "OCT 2026",
+     "title": "October 2026: everything at once",
+     "tags": [
+      "business",
+      "bookkeeping",
+      "ai",
+      "building"
+     ],
+     "url": "notes.html#note-october-2026-roundup"
+    },
+    {
+     "id": "note-bookvera-repair-first",
+     "date": "OCT 2026",
+     "title": "Bookvera, the repair-first bookkeeper",
+     "tags": [
+      "business",
+      "bookkeeping",
+      "building",
+      "ai"
+     ],
+     "url": "notes.html#note-bookvera-repair-first"
+    },
+    {
+     "id": "note-cts-goes-live",
+     "date": "OCT 2026",
+     "title": "Week of Oct 12, 2026: Carolina Trade Sites goes live",
+     "tags": [
+      "business",
+      "building"
+     ],
+     "url": "notes.html#note-cts-goes-live"
+    },
+    {
+     "id": "note-bought-out-partner",
+     "date": "OCT 15, 2026",
+     "title": "Bought out my partner",
+     "tags": [
+      "business"
+     ],
+     "url": "notes.html#note-bought-out-partner"
+    },
+    {
+     "id": "note-september-2026-roundup",
+     "date": "SEP 2026",
+     "title": "September 2026: I started building with AI",
+     "tags": [
+      "ai",
+      "business",
+      "building"
+     ],
+     "url": "notes.html#note-september-2026-roundup"
+    }
+   ]
+  },
+  "backseat": {
+   "name": "Backseat",
+   "page": "work/backseat.html",
+   "posts": [
+    {
+     "id": "note-backseat-phone-drives",
+     "date": "OCT 2026",
+     "title": "Backseat: my phone drives the coding agent on my PC",
+     "tags": [
+      "systems",
+      "building",
+      "automation"
+     ],
+     "url": "notes.html#note-backseat-phone-drives"
+    },
+    {
+     "id": "note-backseat-launch-week",
+     "date": "OCT 2026",
+     "title": "Week of Sep 28, 2026: Backseat launch week",
+     "tags": [
+      "building",
+      "automation"
+     ],
+     "url": "notes.html#note-backseat-launch-week"
+    },
+    {
+     "id": "note-september-2026-roundup",
+     "date": "SEP 2026",
+     "title": "September 2026: I started building with AI",
+     "tags": [
+      "ai",
+      "business",
+      "building"
+     ],
+     "url": "notes.html#note-september-2026-roundup"
+    },
+    {
+     "id": "note-timeout-lied",
+     "date": "OCT 2026",
+     "title": "The timeout lied in both directions",
+     "tags": [
+      "systems",
+      "building"
+     ],
+     "url": "notes.html#note-timeout-lied"
+    }
+   ]
+  },
+  "bookvera": {
+   "name": "Bookvera",
+   "page": "work/bookvera.html",
+   "posts": [
+    {
+     "id": "note-november-2026-roundup",
+     "date": "NOV 20, 2026",
+     "title": "November 2026: hands, a flip, and ten million rows",
+     "tags": [
+      "systems",
+      "business"
+     ],
+     "url": "notes.html#note-november-2026-roundup"
+    },
+    {
+     "id": "note-bookvera-model-flip",
+     "date": "NOV 18, 2026",
+     "title": "Bookvera: the model flip, and a red gate",
+     "tags": [
+      "bookkeeping",
+      "ai"
+     ],
+     "url": "notes.html#note-bookvera-model-flip"
+    },
+    {
+     "id": "note-matrix-maxxing",
+     "date": "NOV 2, 2026",
+     "title": "Matrix maxxing: the 11th grade engineering tool that runs my AI work",
+     "tags": [
+      "systems",
+      "ai"
+     ],
+     "url": "notes.html#note-matrix-maxxing"
+    },
+    {
+     "id": "note-october-2026-roundup",
+     "date": "OCT 2026",
+     "title": "October 2026: everything at once",
+     "tags": [
+      "business",
+      "bookkeeping",
+      "ai",
+      "building"
+     ],
+     "url": "notes.html#note-october-2026-roundup"
+    },
+    {
+     "id": "note-bookvera-repair-first",
+     "date": "OCT 2026",
+     "title": "Bookvera, the repair-first bookkeeper",
+     "tags": [
+      "business",
+      "bookkeeping",
+      "building",
+      "ai"
+     ],
+     "url": "notes.html#note-bookvera-repair-first"
+    },
+    {
+     "id": "note-ai-cost-math",
+     "date": "OCT 2026",
+     "title": "The AI cost math under Bookvera",
+     "tags": [
+      "ai",
+      "bookkeeping",
+      "business",
+      "research"
+     ],
+     "url": "notes.html#note-ai-cost-math"
+    },
+    {
+     "id": "note-dowser-form-5500",
+     "date": "OCT 2026",
+     "title": "Dowser and the Form 5500 goldmine",
+     "tags": [
+      "research",
+      "systems",
+      "business",
+      "ai"
+     ],
+     "url": "notes.html#note-dowser-form-5500"
+    },
+    {
+     "id": "note-september-2026-roundup",
+     "date": "SEP 2026",
+     "title": "September 2026: I started building with AI",
+     "tags": [
+      "ai",
+      "business",
+      "building"
+     ],
+     "url": "notes.html#note-september-2026-roundup"
+    },
+    {
+     "id": "note-benchmark-lied-twice",
+     "date": "OCT 2026",
+     "title": "The benchmark lied twice",
+     "tags": [
+      "ai",
+      "bookkeeping",
+      "research"
+     ],
+     "url": "notes.html#note-benchmark-lied-twice"
+    },
+    {
+     "id": "note-invented-company",
+     "date": "OCT 20, 2026",
+     "title": "My own site invented a company",
+     "tags": [
+      "business",
+      "bookkeeping",
+      "ai"
+     ],
+     "url": "notes.html#note-invented-company"
+    },
+    {
+     "id": "note-green-deploys",
+     "date": "OCT 2026",
+     "title": "Green deploys, broken product",
+     "tags": [
+      "systems",
+      "bookkeeping"
+     ],
+     "url": "notes.html#note-green-deploys"
+    },
+    {
+     "id": "note-messy-books",
+     "date": "OCT 2026",
+     "title": "Bookvera exists because my own books were a mess.",
+     "tags": [
+      "business",
+      "bookkeeping"
+     ],
+     "url": "notes.html#note-messy-books"
+    }
+   ]
+  },
+  "carolina-trade-sites": {
+   "name": "Carolina Trade Sites",
+   "page": "work/carolina-trade-sites.html",
+   "posts": [
+    {
+     "id": "note-october-2026-roundup",
+     "date": "OCT 2026",
+     "title": "October 2026: everything at once",
+     "tags": [
+      "business",
+      "bookkeeping",
+      "ai",
+      "building"
+     ],
+     "url": "notes.html#note-october-2026-roundup"
+    },
+    {
+     "id": "note-cts-goes-live",
+     "date": "OCT 2026",
+     "title": "Week of Oct 12, 2026: Carolina Trade Sites goes live",
+     "tags": [
+      "business",
+      "building"
+     ],
+     "url": "notes.html#note-cts-goes-live"
+    }
+   ]
+  },
+  "deal-snipers": {
+   "name": "Deal Snipers",
+   "page": "work/deal-snipers.html",
+   "posts": [
+    {
+     "id": "note-deal-snipers-scout",
+     "date": "NOV 11, 2026",
+     "title": "Deal Snipers: silent, and why",
+     "tags": [
+      "automation",
+      "systems"
+     ],
+     "url": "notes.html#note-deal-snipers-scout"
+    },
+    {
+     "id": "note-deal-snipers-deterministic",
+     "date": "OCT 2026",
+     "title": "Deal Snipers: deterministic scripts do the work",
+     "tags": [
+      "systems",
+      "automation",
+      "business"
+     ],
+     "url": "notes.html#note-deal-snipers-deterministic"
+    },
+    {
+     "id": "note-september-2026-roundup",
+     "date": "SEP 2026",
+     "title": "September 2026: I started building with AI",
+     "tags": [
+      "ai",
+      "business",
+      "building"
+     ],
+     "url": "notes.html#note-september-2026-roundup"
+    }
+   ]
+  },
+  "frontier": {
+   "name": "Frontier",
+   "page": "work/frontier.html",
+   "posts": []
+  },
+  "muse-pc": {
+   "name": "Muse PC",
+   "page": "work/muse-pc.html",
+   "posts": [
+    {
+     "id": "note-november-2026-roundup",
+     "date": "NOV 20, 2026",
+     "title": "November 2026: hands, a flip, and ten million rows",
+     "tags": [
+      "systems",
+      "business"
+     ],
+     "url": "notes.html#note-november-2026-roundup"
+    }
+   ]
+  },
+  "continuous-ai": {
+   "name": "Continuous AI",
+   "page": "work/continuous-ai.html",
+   "posts": [
+    {
+     "id": "note-november-2026-roundup",
+     "date": "NOV 20, 2026",
+     "title": "November 2026: hands, a flip, and ten million rows",
+     "tags": [
+      "systems",
+      "business"
+     ],
+     "url": "notes.html#note-november-2026-roundup"
+    }
+   ]
+  },
+  "neverreteach": {
+   "name": "NeverReteach",
+   "page": "work/neverreteach.html",
+   "posts": [
+    {
+     "id": "note-neverreteach-teach-once",
+     "date": "OCT 21, 2026",
+     "title": "NeverReteach: teach your agent once",
+     "tags": [
+      "systems",
+      "ai",
+      "building"
+     ],
+     "url": "notes.html#note-neverreteach-teach-once"
+    }
+   ]
+  },
+  "wildclash": {
+   "name": "WildClash",
+   "page": "work/wildclash.html",
+   "posts": [
+    {
+     "id": "note-november-2026-roundup",
+     "date": "NOV 20, 2026",
+     "title": "November 2026: hands, a flip, and ten million rows",
+     "tags": [
+      "systems",
+      "business"
+     ],
+     "url": "notes.html#note-november-2026-roundup"
+    },
+    {
+     "id": "note-wildclash-blender-pilot",
+     "date": "NOV 16, 2026",
+     "title": "WildClash: the Blender pilot",
+     "tags": [
+      "ai",
+      "building"
+     ],
+     "url": "notes.html#note-wildclash-blender-pilot"
+    },
+    {
+     "id": "note-wildclash-floor-vanished",
+     "date": "OCT 2026",
+     "title": "WildClash: the night the floor vanished",
+     "tags": [
+      "automation",
+      "ai"
+     ],
+     "url": "notes.html#note-wildclash-floor-vanished"
+    }
+   ]
+  }
+ },
+ "notes": {
+  "note-site-editor": [],
+  "note-november-2026-roundup": [
+   "dowser",
+   "andola",
+   "bookvera",
+   "muse-pc",
+   "continuous-ai",
+   "wildclash"
+  ],
+  "note-bookvera-model-flip": [
+   "bookvera"
+  ],
+  "note-andola-ops-layers": [
+   "andola"
+  ],
+  "note-dowser-ten-million": [
+   "dowser"
+  ],
+  "note-wildclash-blender-pilot": [
+   "wildclash"
+  ],
+  "note-offsides-v132": [],
+  "note-deal-snipers-scout": [
+   "deal-snipers"
+  ],
+  "note-agentic-standards": [],
+  "note-matrix-maxxing": [
+   "bookvera"
+  ],
+  "note-offsides-plus": [],
+  "note-neverreteach-teach-once": [
+   "neverreteach"
+  ],
+  "note-october-2026-roundup": [
+   "dowser",
+   "andola",
+   "bookvera",
+   "carolina-trade-sites"
+  ],
+  "note-background-result-claim": [],
+  "note-wildclash-floor-vanished": [
+   "wildclash"
+  ],
+  "note-bookvera-repair-first": [
+   "andola",
+   "bookvera"
+  ],
+  "note-ai-cost-math": [
+   "bookvera"
+  ],
+  "note-dowser-form-5500": [
+   "dowser",
+   "bookvera"
+  ],
+  "note-backseat-phone-drives": [
+   "backseat"
+  ],
+  "note-deal-snipers-deterministic": [
+   "deal-snipers"
+  ],
+  "note-longrun-bench": [],
+  "note-cts-goes-live": [
+   "andola",
+   "carolina-trade-sites"
+  ],
+  "note-bought-out-partner": [
+   "andola"
+  ],
+  "note-voxel-terrain-first": [],
+  "note-backseat-launch-week": [
+   "backseat"
+  ],
+  "note-september-2026-roundup": [
+   "dowser",
+   "andola",
+   "backseat",
+   "bookvera",
+   "deal-snipers"
+  ],
+  "note-timeout-lied": [
+   "backseat"
+  ],
+  "note-benchmark-lied-twice": [
+   "bookvera"
+  ],
+  "note-invented-company": [
+   "bookvera"
+  ],
+  "note-green-deploys": [
+   "bookvera"
+  ],
+  "note-every-business-did-not-exist": [
+   "dowser"
+  ],
+  "note-verifiers-disagree": [
+   "dowser"
+  ],
+  "note-sediment-from-nothing": [],
+  "note-deals-in-posts-out": [],
+  "note-daemon-die": [],
+  "note-vercel-commits": [],
+  "note-messy-books": [
+   "bookvera"
+  ]
+ }
+}

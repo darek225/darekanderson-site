@@ -35,6 +35,33 @@
     document.body.insertBefore(top, document.body.firstChild);
   }
 
+  /* ---------- search entry in the shared nav (nav-search pass) ----------
+     A plain link to search.html, appended to whatever nav the page has.
+     On WildClash this is the ONLY search affordance: a link, never an
+     overlay or popup, per the no-popups rule for that page. On the home
+     page (whose nav is the hero menu, owned by the hero player) the link
+     lands in the footer contact list instead. */
+  (function addSearchLink() {
+    var list = document.querySelector(".site-nav .nav-links, .kit-top nav");
+    if (list) {
+      if (list.querySelector('a[href$="search.html"]')) return;
+      var a = document.createElement("a");
+      a.href = base + "search.html";
+      a.textContent = "SEARCH";
+      if (list.classList.contains("nav-links")) a.className = "nav-link nav-search";
+      list.appendChild(a);
+      return;
+    }
+    if (isHome) {
+      var foot = document.querySelector("footer .term ul");
+      if (foot && !foot.querySelector('a[href$="search.html"]')) {
+        var li = document.createElement("li");
+        li.innerHTML = '<b>SEARCH</b><a href="' + base + 'search.html">Search the site</a>';
+        foot.appendChild(li);
+      }
+    }
+  })();
+
   /* ---------- status marquee (real lines, same as the readouts) ---------- */
   var LINES = [
     "<b>WILDCLASH ARENA</b> // TWO NEW SHORTS TODAY, 09:00 + 17:00 ET",
