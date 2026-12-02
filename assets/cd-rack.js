@@ -113,9 +113,21 @@
   if (typeof module !== "undefined" && module.exports) {
     module.exports = { createPlayerCore: createPlayerCore };
   }
+  if (typeof window !== "undefined") {
+    window.CDRackCore = { createPlayerCore: createPlayerCore };
+  }
   if (typeof document === "undefined") return;
 
-  /* ================= browser layer ================= */
+  /* ================= browser layer (2D fallback) =================
+     Started on demand by the boot script in cds.html when WebGL is
+     unavailable, the visitor prefers reduced motion, or the 3D
+     module fails to load. The 3D layer (assets/cd-rack-3d.js) uses
+     the same createPlayerCore via window.CDRackCore. */
+  function startFallback2D() {
+    if (startFallback2D._started) return;
+    startFallback2D._started = true;
+    var stageEl = document.getElementById("cdr-fallback-stage");
+    if (stageEl) stageEl.hidden = false;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (id) { return document.getElementById(id); };
   var rackEl = $("cdr-rack"), emptyEl = $("cdr-rack-empty");
@@ -314,4 +326,6 @@
       buildRack();
       render(player.snapshot());
     });
+  }
+  window.__CDStartFallback = startFallback2D;
 })();
