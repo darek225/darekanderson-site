@@ -1,13 +1,15 @@
-/* POLISH LOOP harness — verifies batch 1 (passes 1-20):
+/* POLISH LOOP harness — verifies batches 1-2 (passes 1-40):
    - index.html loads polish-loop.css (after alive.css) + polish-loop.js
-   - CSS is well-formed (balanced braces) and carries all 20 pass blocks
+   - CSS is well-formed (balanced braces) and carries all 40 pass blocks
    - the reduced-motion block kills every polish-loop animation
    - polish-loop.js runs clean in a stub DOM: taskbar clock appears in
      XP format, reroll click wires the feedback classes, shadow vars
-     are set/cleared by pointer events on a work card
+     are set/cleared by pointer events on a work card, the palette
+     feed publishes --plx-* vars from the bg hook, the filter-tab
+     hook pulses the grid, the count-up helper preserves suffixes
    - guard rails: polish-loop.js never references the hero player or
-     the fishtank (other lanes own those), and neither new file
-     contains any page copy strings
+     the fishtank (other lanes own those), writes no innerHTML, and
+     hardcodes no page copy (reveals transform existing text only)
    Run: node polish-loop-harness.js */
 "use strict";
 const fs = require("fs");
@@ -34,22 +36,27 @@ ok("index.html loads polish-loop.js", html.includes('src="assets/polish-loop.js"
 let depth = 0, minDepth = 0;
 for (const ch of css) { if (ch === "{") depth++; if (ch === "}") depth--; if (depth < minDepth) minDepth = depth; }
 ok("CSS braces balanced", depth === 0 && minDepth === 0, "depth=" + depth);
-for (let n = 1; n <= 20; n++) {
+for (let n = 1; n <= 40; n++) {
   ok("CSS carries PASS " + n + " block", new RegExp("PASS " + n + " \\u2014").test(css));
 }
 const rm = css.slice(css.lastIndexOf("prefers-reduced-motion:reduce"));
 ok("reduced-motion block present", rm.length > 100);
-for (const sel of ["pl-sheen", "pl-spin", "pl-crt", "pl-blink", "pl-rise", "pl-glow", "pl-diamond", "pl-cardpulse"]) {
+for (const sel of ["pl-sheen", "pl-spin", "pl-crt", "pl-blink", "pl-rise", "pl-glow", "pl-diamond", "pl-cardpulse",
+                   "pl-open", "pl-rivet", "pl-marquee", "pl-ripple", "pl-sweep", "pl-tick", "pl-vig"]) {
   ok("keyframe " + sel + " defined", css.includes("@keyframes " + sel));
 }
 ok("reduced-motion block disables animations", rm.includes("animation:none!important"));
 ok("cardpulse disabled under reduced motion", rm.includes("#grid.pl-shuffle .card"));
+ok("refilter open disabled under reduced motion", rm.includes("#grid.pl-refilter .card"));
+ok("marquee disabled under reduced motion", rm.includes(".pl-mtrack"));
+ok("smooth scroll reverts under reduced motion", rm.includes("scroll-behavior:auto"));
 
 /* ---------- guard rails ---------- */
 ok("polish-loop.js never touches the hero player", !/ah-vid|ah-window|android-hero/.test(js));
 ok("polish-loop.js never touches the fishtank", !/tank-canvas|fishtank|__tank/.test(js));
-ok("polish-loop.js writes no copy (clock only)",
-  !/innerHTML/.test(js) && (js.match(/textContent/g) || []).length <= 2);
+ok("polish-loop.js writes no innerHTML", !/innerHTML/.test(js));
+ok("polish-loop.js hardcodes no page copy",
+  !/Publishes two Shorts|click the water|HAND-BUILT|CASE FILES|WILDCLASH ARENA/.test(js));
 
 /* ---------- stub-DOM execution ---------- */
 function makeEl(tag) {
@@ -72,20 +79,26 @@ function makeEl(tag) {
   return el;
 }
 const tray = makeEl("span"), reroll = makeEl("button"), grid = makeEl("div"), card = makeEl("article");
+const tab = makeEl("button"), rootEl = makeEl("html");
 const intervals = [];
 const sandbox = {
   window: null, document: {
+    documentElement: rootEl,
     getElementById: id => id === "reroll" ? reroll : id === "grid" ? grid : null,
     querySelector: sel => sel.includes("xp-tray") ? tray : null,
-    querySelectorAll: sel => sel.includes(".era-xp .card") ? [card] : [],
+    querySelectorAll: sel => sel.includes(".era-xp .card") ? [card]
+      : sel.includes(".era-xp .tab") ? [tab] : [],
     createElement: t => makeEl(t)
   },
   setInterval: (f, ms) => { intervals.push(ms); return 1; },
+  clearInterval: () => {},
   setTimeout: (f) => { f(); return 1; },
+  performance: { now: () => 360000 },
   console
 };
 sandbox.window = {
   matchMedia: q => ({ matches: q.includes("pointer:fine") }),
+  __bgTest: { paletteXmbAt: () => ({ hW: 200, hG: 210, s: 60, l: 55 }) },
   __plTest: null
 };
 sandbox.window.window = sandbox.window;
@@ -94,7 +107,7 @@ vm.runInContext(js, sandbox);
 const T = sandbox.window.__plTest;
 
 ok("polish-loop.js executes in stub DOM", !!T);
-ok("test hook reports 20 passes", T && T.passes === 20);
+ok("test hook reports 40 passes", T && T.passes === 40);
 ok("clock element appended to tray", tray.children.length === 1 && tray.children[0].className === "pl-clock");
 ok("clock text is XP format", /^\d{1,2}:\d{2} [AP]M$/.test(T.clockText()), T.clockText());
 ok("clock formatter: midnight", T.clockFormat(new Date(2026, 0, 1, 0, 5)) === "12:05 AM");
@@ -110,6 +123,28 @@ ok("card pointermove sets shadow vars",
   JSON.stringify(card.style.props));
 card.fire("pointerleave");
 ok("card pointerleave clears shadow vars", Object.keys(card.style.props).length === 0);
+
+/* ---------- batch 2: palette feed, tab hook, count helper ---------- */
+ok("palette feed applied from the bg hook", T.paletteApplied() === true);
+ok("palette var --plx-hW published", rootEl.style.props["--plx-hW"] === "200.0",
+  JSON.stringify(rootEl.style.props));
+ok("palette var --plx-hG published", rootEl.style.props["--plx-hG"] === "210.0");
+ok("palette var --plx-s carries %", rootEl.style.props["--plx-s"] === "60.0%");
+ok("palette var --plx-l carries %", rootEl.style.props["--plx-l"] === "55.0%");
+ok("palette refresh interval is 4s", intervals.includes(4000));
+ok("filter-tab hook wired", T.refilterWired === true);
+const realST = sandbox.setTimeout;
+sandbox.setTimeout = () => 99; /* hold the cleanup timer so the pulse is observable */
+tab.fire("click");
+ok("tab click pulses the refilter class", grid.classList.contains("pl-refilter"));
+sandbox.setTimeout = realST;
+ok("marquee not built below 1600px", T.marqueeBuilt === false);
+ok("type-on unwired without IntersectionObserver (graceful)", T.typeWired === false);
+ok("countText: zero frame", T.countText("11", 0) === "0");
+ok("countText: full frame is the shipped string", T.countText("11", 1) === "11");
+ok("countText: suffix rides the count", T.countText("2 / DAY", 0.5) === "1 / DAY");
+ok("countText: suffix exact at rest", T.countText("2 / DAY", 1) === "2 / DAY");
+ok("countText: non-numeric untouched", T.countText("N/A", 0.5) === "N/A");
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
