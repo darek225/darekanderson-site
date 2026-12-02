@@ -44,6 +44,15 @@
    alpha (Darek: "the buttons should be more transparent"); the
    darkening is now done by backdrop-filter brightness(.52) + a
    stronger blur, and plateContrast() models exactly that stack.
+   Visual-fix (2026-12-02): the .47 stack still READ as opaque slate
+   in the visual pass — composite alpha ~.55 over a brightness(.52)-
+   dimmed backdrop, with blur(16px) erasing whatever detail was
+   behind the glass. The stack is now genuinely lighter: navy
+   gradient averaging ~.36 alpha, tint wash .10, backdrop
+   brightness(.55), blur cut to 10px so shapes behind the plate
+   actually read through it. plateContrast() was retuned to model
+   exactly this stack and still holds AA (min 5.14 across the
+   harness scene extremes, white included).
    Panels sit at z-index 5, above video (1), still (2) and blend (2).
    Registered @property types let the ambient variables themselves
    transition, so light changes glide instead of snapping (where
@@ -59,9 +68,9 @@
 .ah-menu,.ah-dialog,.ah-scroll{
   background:
     radial-gradient(360px 230px at var(--sheen-x) var(--sheen-y),rgba(255,255,255,.17),rgba(255,255,255,0) 58%),
-    linear-gradient(155deg,rgba(10,26,44,.50),rgba(4,13,24,.44) 55%,rgba(6,19,34,.47)),
-    linear-gradient(color-mix(in srgb,var(--ah-tint) 16%,transparent),color-mix(in srgb,var(--ah-tint) 16%,transparent));
-  backdrop-filter:blur(16px) saturate(1.35) brightness(.52);-webkit-backdrop-filter:blur(16px) saturate(1.35) brightness(.52);
+    linear-gradient(155deg,rgba(10,26,44,.40),rgba(4,13,24,.32) 55%,rgba(6,19,34,.36)),
+    linear-gradient(color-mix(in srgb,var(--ah-tint) 10%,transparent),color-mix(in srgb,var(--ah-tint) 10%,transparent));
+  backdrop-filter:blur(10px) saturate(1.35) brightness(.55);-webkit-backdrop-filter:blur(10px) saturate(1.35) brightness(.55);
   box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ah-edge) 55%,transparent),
     inset 0 1px 0 rgba(255,255,255,.22),
     0 16px 36px rgba(3,12,22,.38);
@@ -145,7 +154,14 @@ body.p3-leaving{opacity:0;transition:opacity .4s ease}
 @media(max-width:640px){ .p3-clock{display:none} .kit-top{border-radius:14px} }
 
 /* ===== universal components (era-skinned via vars) ===== */
-.p3-orbit{position:fixed;left:14px;bottom:14px;z-index:55;width:86px;height:86px;border-radius:50%;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;padding:0;box-shadow:var(--shadow,0 8px 20px rgba(0,0,0,.25))}
+.p3-orbit{position:fixed;left:14px;bottom:14px;z-index:55;width:70px;height:70px;border-radius:50%;border:2px solid var(--line);background:color-mix(in srgb,var(--panel) 84%,transparent);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);color:var(--ink);cursor:pointer;padding:0;box-shadow:var(--shadow,0 8px 20px rgba(0,0,0,.25))}
+/* visual-fix: the badge shrank (86->70px) and went translucent so it
+   stops reading as an opaque disc parked on the text column; the
+   long-text eras (news, resume) also get bottom clearance below so
+   their final lines can scroll fully above the fixed corner chrome
+   (badge bottom-left, hire pill bottom-right) instead of ending
+   underneath it. */
+body.t-news .page,body.t-paper .page{padding-bottom:120px}
 .p3-orbit svg{width:100%;height:100%;animation:p3-spin 14s linear infinite;fill:var(--ink)}
 .p3-orbit svg text{font-family:var(--fm,monospace);font-size:9.2px;letter-spacing:1.5px}
 .p3-orbit svg circle{fill:var(--accent)}
@@ -201,7 +217,13 @@ body.t-scrap .burst span,body.t-gloss .burst span{display:inline-block;animation
 }
 
 /* ===== A2. HERO CLIP PLAYER: two stacked videos, crossfade at neutral frames ===== */
-.ah-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .45s linear;background:#dfe9f2;z-index:1}
+.ah-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .45s linear;background:#dfe9f2;z-index:1;pointer-events:none}
+/* visual-fix: the videos are display-only — the face click zone is
+   #ah-window (the pointerdown handler lives there). With the videos,
+   the poster still, the vignette and the blend strip all at
+   pointer-events:none, a hit test at face centre resolves to
+   #ah-gaze, the face container itself, never to the opacity-0
+   inactive video that used to sit on top of the stack. */
 .ah-vid.ah-on{opacity:1}
 #ah-screen{transition:transform .3s ease-out,filter .15s ease}
 

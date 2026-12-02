@@ -78,8 +78,8 @@
    - NEW CLIPS: eyes-open idle (ping-ponged in the encode), laugh,
      cold stare, head cock, slow nod, new smirk — ambient rotation is
      weighted, laugh rarest.
-   - GLASS: plates are more transparent (~.47 alpha) with a stronger
-     blur + backdrop brightness(.52) doing the darkening, so the
+   - GLASS: plates are more transparent (~.36 alpha, visual-fix) with
+     backdrop blur(10px) + brightness(.55) doing the darkening, so the
      contrast contract (plateContrast) still holds AA.
    - GLITCH: every 9-20s one hero window gets a 120-180ms micro-glitch
      (slice jitter + RGB fringe); occasionally one rides a transition.
@@ -173,8 +173,8 @@ function preload(done){
    into CSS variables on #ah-window (--ah-edge luminous edge color,
    --ah-tint glass wash, --ah-glow edge-glow strength). The clamp is
    the readability contract: edge lightness is pinned at 0.66, tint
-   saturation is capped, and the plate stack (hero-feel: ~.47-alpha
-   near-black navy over a backdrop-filter brightness(.52) backdrop)
+   saturation is capped, and the plate stack (visual-fix: ~.36-alpha
+   near-black navy over a backdrop-filter brightness(.55) backdrop)
    keeps plateContrast() (worst case: plate composited over the
    sampled scene itself) at AA for the menu text at any scene
    extreme — asserted in the harness. Sampling pauses when the
@@ -226,14 +226,14 @@ function relLum(r,g,b){
   return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b);
 }
 function plateContrast(ar,ag,ab,dr,dg,db){
-  /* worst case, hero-feel plates: the glass is now ~.47 alpha over a
-     backdrop the CSS darkens with backdrop-filter brightness(.52)
-     (plus blur), then a .14 tint wash. Model exactly that: scene is
-     dimmed to 52% by the backdrop filter, the near-black navy base
-     (6,19,33) composites at .47 over it, tint wash at .14 on top.
+  /* worst case, visual-fix plates: the glass is now ~.36 alpha over a
+     backdrop the CSS darkens with backdrop-filter brightness(.55)
+     (plus blur), then a .10 tint wash. Model exactly that: scene is
+     dimmed to 55% by the backdrop filter, the near-black navy base
+     (6,19,33) composites at .36 over it, tint wash at .10 on top.
      Text is the menu's #dceefb. Returns the WCAG contrast ratio. */
   var cl=clampAmbient(ar,ag,ab,dr,dg,db), t=cl.tintRgb;
-  var pr=(6*.47+(ar*.52)*.53)*.86+t[0]*.14, pg=(19*.47+(ag*.52)*.53)*.86+t[1]*.14, pb=(33*.47+(ab*.52)*.53)*.86+t[2]*.14;
+  var pr=(6*.36+(ar*.55)*.64)*.90+t[0]*.10, pg=(19*.36+(ag*.55)*.64)*.90+t[1]*.10, pb=(33*.36+(ab*.55)*.64)*.90+t[2]*.10;
   var lt=relLum(220,238,251), lp=relLum(pr,pg,pb);
   return Math.round(((lt+0.05)/(lp+0.05))*100)/100;
 }

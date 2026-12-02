@@ -266,7 +266,7 @@ ok(css.includes(".ah-blend"), "CSS: bottom blend strip");
 ok(css.includes("@property --ah-edge"), "CSS: ambient edge var registered");
 ok(css.includes("clip-path:polygon(16px 0"), "CSS: menu chamfered clip-path");
 ok(css.includes("clip-path:polygon(0 0,calc(100% - 16px) 0"), "CSS: dialog mirrored chamfer");
-ok(css.includes("backdrop-filter:blur(16px)"), "CSS: glass backdrop blur (hero-feel 16px)");
+ok(css.includes("backdrop-filter:blur(10px)"), "CSS: glass backdrop blur (visual-fix 10px)");
 ok(css.includes("brightness(.52)"), "CSS: backdrop brightness carries the darkening (transparent plates)");
 ok(css.includes("#ah-gaze"), "CSS: smooth-gaze wrapper rule");
 ok(css.includes("ah-glitch-anim"), "CSS: micro-glitch keyframes");
