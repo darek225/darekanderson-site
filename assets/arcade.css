@@ -1,0 +1,88 @@
+/* THE ARCADE — 80s arcade cabinet skin (Chromecore / Outrun-adjacent):
+   mirror-chrome marquee type, neon cyan + magenta on near-black, chunky
+   cabinet buttons. Scoped to body.t-arcade so no other page is touched. */
+
+body.t-arcade{background:#05060e;color:#e6eef7}
+body.t-arcade .page{background:
+  radial-gradient(900px 480px at 85% -80px,rgba(255,46,166,.14),transparent 60%),
+  radial-gradient(1000px 560px at 8% -120px,rgba(34,211,238,.13),transparent 60%),
+  #05060e}
+
+/* ---------- marquee header ---------- */
+.arcade-hero{position:relative;text-align:center;padding:56px 18px 30px;overflow:hidden}
+.arcade-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;pointer-events:none;
+  background:
+   linear-gradient(rgba(34,211,238,.16) 1px,transparent 1px),
+   linear-gradient(90deg,rgba(34,211,238,.16) 1px,transparent 1px);
+  background-size:44px 22px;transform:perspective(300px) rotateX(62deg);transform-origin:bottom;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 85%);mask-image:linear-gradient(180deg,transparent,#000 85%)}
+.arcade-kicker{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:3px;color:#7dd3fc;margin:0 0 10px}
+.arcade-title{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(56px,13vw,124px);
+  line-height:.95;margin:0;letter-spacing:4px;
+  background:linear-gradient(180deg,#ffffff 0%,#bcd7ff 32%,#274b8f 49%,#eaf3ff 54%,#7ea6e8 78%,#dceaff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 rgba(255,46,166,.55)) drop-shadow(0 10px 26px rgba(34,211,238,.25))}
+.arcade-rule{width:min(520px,80%);height:4px;margin:20px auto 18px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,#22d3ee 18%,#ff2ea6 82%,transparent);
+  box-shadow:0 0 14px rgba(255,46,166,.55),0 0 10px rgba(34,211,238,.5)}
+.arcade-sub{max-width:640px;margin:0 auto;font-size:17px;line-height:1.55;color:#c3d5e8;position:relative;z-index:1}
+
+/* ---------- section heads ---------- */
+.arcade-sec{max-width:1180px;margin:0 auto;padding:30px 18px 8px}
+.arcade-sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:2px solid #16324f;padding-bottom:10px}
+.arcade-sec-head h2{font-family:'Orbitron',sans-serif;font-weight:700;font-size:clamp(24px,4.5vw,36px);
+  letter-spacing:2px;margin:0;color:#f2f8ff;text-shadow:0 0 16px rgba(34,211,238,.45)}
+.arcade-tag{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;color:#ff8ac2;
+  border:1px solid #ff2ea6;border-radius:999px;padding:3px 10px;box-shadow:0 0 10px rgba(255,46,166,.35) inset}
+.arcade-note{color:#a9c1d9;font-size:15.5px;line-height:1.55;max-width:760px}
+
+/* ---------- the tank, feathered into black instead of azure ---------- */
+body.t-arcade .tank-wrap::after{background:
+  linear-gradient(180deg,#05060e 0%,rgba(5,6,14,.55) 6%,rgba(5,6,14,0) 19%,rgba(5,6,14,0) 81%,rgba(5,6,14,.55) 94%,#05060e 100%),
+  linear-gradient(90deg,rgba(5,6,14,.65) 0%,rgba(5,6,14,0) 10%,rgba(5,6,14,0) 90%,rgba(5,6,14,.65) 100%)}
+
+/* ---------- toy shelf ---------- */
+.arcade-toys{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.arcade-toy-slot{background:#0a0e1d;border:1px solid #1e3a5f;border-radius:12px;padding:16px;
+  box-shadow:0 0 0 1px rgba(34,211,238,.08),0 14px 34px rgba(0,0,0,.45)}
+.arcade-toy-slot .toy{margin:0;padding:0;max-width:none}
+.arcade-toy-slot .sec-title{font-family:'Orbitron',sans-serif;font-size:19px;letter-spacing:1.5px;color:#f2f8ff!important}
+.arcade-toy-slot p{color:#c3d5e8}
+.arcade-toy-cap{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#8fb0cc;margin:12px 0 0;letter-spacing:.3px}
+
+/* ---------- showcase cards ---------- */
+.arcade-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.arcade-card{background:#0a0e1d;border:1px solid #1e3a5f;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.arcade-card:hover{border-color:#22d3ee;box-shadow:0 0 18px rgba(34,211,238,.35),0 14px 34px rgba(0,0,0,.45)}
+.arcade-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#0d1330}
+.arcade-card-art{display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;background:
+  radial-gradient(420px 200px at 50% 0%,rgba(34,211,238,.16),transparent 70%),#0d1330}
+.arcade-doors-art{font-family:'Share Tech Mono',monospace;font-size:52px;letter-spacing:14px;color:#7dff8a;
+  text-shadow:0 0 14px rgba(125,255,138,.65)}
+.arcade-card-body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.arcade-card h3{font-family:'Orbitron',sans-serif;font-size:19px;letter-spacing:1.5px;margin:0;color:#f2f8ff}
+.arcade-card p{margin:0;color:#c3d5e8;font-size:15px;line-height:1.55;flex:1}
+.arcade-btn{align-self:flex-start;display:inline-block;font-family:'Orbitron',sans-serif;font-weight:700;font-size:14px;
+  letter-spacing:1.5px;text-decoration:none;color:#03222e;background:linear-gradient(180deg,#7deefc,#22b8dd);
+  border-radius:9px;padding:12px 18px;box-shadow:0 0 0 2px #0e7490,0 6px 0 #155e75}
+.arcade-btn:hover{filter:brightness(1.08)}
+.arcade-btn:active{transform:translateY(4px);box-shadow:0 0 0 2px #0e7490,0 2px 0 #155e75}
+.arcade-btn--green{color:#0a2e12;background:linear-gradient(180deg,#b6ffbe,#4ade80);box-shadow:0 0 0 2px #1d7a3a,0 6px 0 #14532d}
+.arcade-btn--green:active{box-shadow:0 0 0 2px #1d7a3a,0 2px 0 #14532d}
+.arcade-btn:focus-visible,.arcade-card a:focus-visible{outline:3px solid #22d3ee;outline-offset:3px}
+
+/* ---------- footer ---------- */
+.arcade-foot{max-width:1180px;margin:34px auto 0;padding:22px 18px 44px;text-align:center;color:#8fb0cc;
+  font-family:'IBM Plex Mono',monospace;font-size:13px}
+.arcade-foot a{color:#7dd3fc}
+
+@media (max-width:980px){.arcade-cards{grid-template-columns:1fr 1fr}}
+@media (max-width:680px){
+  .arcade-toys{grid-template-columns:1fr}
+  .arcade-cards{grid-template-columns:1fr}
+  .arcade-hero{padding-top:38px}
+}
+@media (prefers-reduced-motion:reduce){
+  .arcade-title{filter:none}
+}
