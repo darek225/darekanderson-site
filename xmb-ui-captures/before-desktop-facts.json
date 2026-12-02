@@ -1,0 +1,194 @@
+{
+  "scrollW": 1265,
+  "innerW": 1280,
+  "docOverflow": -15,
+  "kitTop": {
+    "rect": {
+      "x": 42.5,
+      "y": 33.25,
+      "width": 1180,
+      "height": 50.59375,
+      "top": 33.25,
+      "right": 1222.5,
+      "bottom": 83.84375,
+      "left": 42.5
+    },
+    "background-color": "rgb(255, 255, 255)",
+    "border-radius": "999px",
+    "box-shadow": "rgba(10, 30, 60, 0.28) 0px 10px 30px 0px",
+    "backdrop-filter": "blur(8px)"
+  },
+  "navA": {
+    "rect": {
+      "x": 247.234375,
+      "y": 40.25,
+      "width": 77.40625,
+      "height": 34.59375,
+      "top": 40.25,
+      "right": 324.640625,
+      "bottom": 74.84375,
+      "left": 247.234375
+    },
+    "font-family": "Verdana, Geneva, sans-serif",
+    "font-weight": "700",
+    "font-size": "12px",
+    "color": "rgb(255, 255, 255)",
+    "background-color": "rgb(11, 118, 196)",
+    "border-top-width": "2px",
+    "letter-spacing": "normal"
+  },
+  "navText": [
+    "▣WORK",
+    "✎NOTES",
+    "§STUDY",
+    "❧STORY",
+    "▤RESUME",
+    "⌂CONTACT",
+    "⌂SEARCH",
+    "⌂CD RACK",
+    "⌂ARCADE"
+  ],
+  "p3clock": {
+    "rect": {
+      "x": 1067.421875,
+      "y": 43.25,
+      "width": 143.078125,
+      "height": 28.59375,
+      "top": 43.25,
+      "right": 1210.5,
+      "bottom": 71.84375,
+      "left": 1067.421875
+    },
+    "display": "block"
+  },
+  "xmbClock": null,
+  "ahMenu": {
+    "rect": {
+      "x": 26,
+      "y": 427.4375,
+      "width": 235.6875,
+      "height": 343,
+      "top": 427.4375,
+      "right": 261.6875,
+      "bottom": 770.4375,
+      "left": 26
+    },
+    "background-color": "rgba(0, 0, 0, 0)",
+    "clip-path": "polygon(16px 0px, 100% 0px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0px 100%, 0px 16px)",
+    "box-shadow": "oklab(0.735015 -0.0300994 -0.0545844 / 0.55) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.22) 0px 1px 0px 0px inset, rgba(3, 12, 22, 0.38) 0px 16px 36px 0px",
+    "backdrop-filter": "blur(10px) saturate(1.35) brightness(0.55)"
+  },
+  "ahMenuA": {
+    "rect": {
+      "x": 40,
+      "y": 467.9375,
+      "width": 205.6875,
+      "height": 36.6875,
+      "top": 467.9375,
+      "right": 245.6875,
+      "bottom": 504.625,
+      "left": 40
+    },
+    "font-family": "\"IBM Plex Mono\", monospace",
+    "font-weight": "400",
+    "font-size": "14px",
+    "color": "rgb(220, 238, 251)",
+    "letter-spacing": "2px"
+  },
+  "ahMenuText": [
+    "01WORK",
+    "02NEWS",
+    "03PROJECT UPDATES",
+    "04BUSINESSES",
+    "05NOTES",
+    "06STORY",
+    "07RESUME",
+    "08CONTACT"
+  ],
+  "ahHead": "MAIN MENU",
+  "ahMi": {
+    "rect": {
+      "x": 52,
+      "y": 479.9375,
+      "width": 17.25,
+      "height": 13,
+      "top": 479.9375,
+      "right": 69.25,
+      "bottom": 492.9375,
+      "left": 52
+    },
+    "display": "inline"
+  },
+  "ahScroll": {
+    "rect": {
+      "x": 583.5078125,
+      "y": 793.5458374023438,
+      "width": 112.984375,
+      "height": 30.046875,
+      "top": 793.5458374023438,
+      "right": 696.4921875,
+      "bottom": 823.5927124023438,
+      "left": 583.5078125
+    },
+    "font-family": "\"IBM Plex Mono\", monospace",
+    "display": "block",
+    "clip-path": "polygon(13px 0px, calc(100% - 13px) 0px, 100% 100%, 0px 100%)"
+  },
+  "kicker": {
+    "rect": {
+      "x": 14,
+      "y": 1054.4375,
+      "width": 1237,
+      "height": 18.59375,
+      "top": 1054.4375,
+      "right": 1251,
+      "bottom": 1073.03125,
+      "left": 14
+    },
+    "font-family": "Verdana, Geneva, sans-serif",
+    "color": "rgb(11, 118, 196)",
+    "letter-spacing": "2px"
+  },
+  "h1": {
+    "rect": {
+      "x": 42.5,
+      "y": 1083.03125,
+      "width": 676.734375,
+      "height": 246.9375,
+      "top": 1083.03125,
+      "right": 719.234375,
+      "bottom": 1329.96875,
+      "left": 42.5
+    },
+    "font-family": "Nunito, Verdana, sans-serif",
+    "font-weight": "900",
+    "color": "rgb(18, 48, 63)"
+  },
+  "heroSub": {
+    "rect": {
+      "x": 42.5,
+      "y": 1341.96875,
+      "width": 467.15625,
+      "height": 93,
+      "top": 1341.96875,
+      "right": 509.65625,
+      "bottom": 1434.96875,
+      "left": 42.5
+    },
+    "font-family": "Verdana, Geneva, Tahoma, sans-serif",
+    "color": "rgb(255, 255, 255)"
+  },
+  "burst": {
+    "rect": {
+      "x": -2,
+      "y": 966.4375,
+      "width": 104,
+      "height": 104,
+      "top": 966.4375,
+      "right": 102,
+      "bottom": 1070.4375,
+      "left": -2
+    },
+    "display": "flex"
+  }
+}
