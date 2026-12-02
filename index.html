@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/web2.css">
+<link rel="stylesheet" href="assets/web2.css"><link rel="stylesheet" href="assets/pass2.css">
 <link rel="alternate" type="application/rss+xml" title="Darek Anderson: Field Notes" href="notes.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Darek Anderson">
@@ -18,11 +18,25 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Darek Anderson">
 <meta name="twitter:description" content="A 20-year-old builder running a real business and shipping real software, with AI as the builder.">
-</head>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet"></head>
 <body class="t-gloss">
 
 <!-- HERO: headline re-rolls on every load, like the source. Numbers never change. -->
-<div class="hero">
+<section id="android-hero" aria-label="Android portrait">
+ <div id="ah-bg"></div>
+ <div class="ah-hud ah-hud-tl">DAREK ANDERSON // EST. 2026</div>
+ <div class="ah-hud ah-hud-tr" id="ah-status">STATUS: IDLE // AWAITING INPUT</div>
+ <div id="ah-stage">
+   <div id="ah-face"><img src="assets/photos/android-darek.jpg" alt="Darek Anderson portrait" width="760" height="640">
+     <span class="ah-led" aria-hidden="true"></span>
+     <span class="ah-lid" id="ah-lid-l" aria-hidden="true"></span><span class="ah-lid" id="ah-lid-r" aria-hidden="true"></span>
+     <span id="ah-mouth" aria-hidden="true"></span>
+     <span class="ah-ring" aria-hidden="true"></span>
+   </div>
+ </div>
+ <div class="ah-dialog"><p id="ah-line" data-line="I turn ideas into things that exist.">I turn ideas into things that exist.</p>
+ <p class="ah-choices"><a href="#work">▸ WORK</a> <a href="news.html">▸ NEWS</a> <a href="businesses.html">▸ BUSINESSES</a> <a href="#machines">▸ SCROLL</a></p></div>
+</section><div class="hero">
   <div class="burst" aria-hidden="true"><span>EST. 2026 ★ MATTHEWS, NC ★</span></div>
   <p class="kicker">// EST. 2026</p>
   <div class="hero-grid">
@@ -41,10 +55,7 @@
         <div class="stat"><b>2 / DAY</b><span>WILDCLASH SHORTS PUBLISHED</span></div>
       </div>
     </div>
-    <figure class="hero-photo">
-      <img src="assets/photos/hero-darek.jpg" alt="Darek Anderson standing in front of red rock desert formations" width="840" height="1120" loading="eager" fetchpriority="high">
-      <figcaption>PLATE 01, DAREK ANDERSON</figcaption>
-    </figure>
+    
   </div>
 </div>
 
@@ -57,7 +68,7 @@
 </div>
 
 <!-- ON THE MACHINES: system readout -->
-<section id="machines" aria-labelledby="machines-title">
+<!-- SECTION DOORS --><section><div class="doors"><div class="door"><p class="no">SECTION 1</p><h3><a href="news.html">News</a></h3><p>Personal writing only.</p></div><div class="door"><p class="no">SECTION 2</p><h3><a href="updates.html">Project Updates</a></h3><p>Software projects and what they are doing.</p></div><div class="door"><p class="no">SECTION 3</p><h3><a href="businesses.html">Businesses</a></h3><p>The operating businesses.</p></div></div></section><section id="machines" aria-labelledby="machines-title">
   <div class="sec-head">
     <h2 class="sec-title" id="machines-title">ON THE MACHINES</h2>
     <p class="sec-note">What the systems are doing right now.</p>
@@ -338,4 +349,4 @@
 <script src="assets/kit.js" defer=""></script>
 
 
-</body></html>
+<script src="assets/interactive-bg.js"></script><script src="assets/toys.js"></script><script src="assets/android-hero.js"></script></body></html>
