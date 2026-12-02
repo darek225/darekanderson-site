@@ -1,12 +1,20 @@
 /* BG harness — extracts the pure blocks from assets/interactive-bg.js
-   (lens math, micro-cycle palette, XMB ambient layer) and asserts:
+   (lens math, micro-cycle palette, XMB ambient layer, BG V3 GL
+   geometry) and asserts:
    - BG V2 contract: lens profile/rings, palette continuity (no jumps,
      cycle closes, all four families visited, amber desaturated)
    - BG XMB: month-wheel interpolation continuity (never jumps on the
      1st, bounded daily drift, seasonal shape, warm-hue damping),
      time-of-day exposure bounds (floor/ceiling, deep-night minimum,
      dawn lift), evening warmth bounds, combined palette bounds
-   - stub-DOM execution of the shipped file (normal + reduced motion)
+   - BG V3: WebGL scene structure in code (webgl2 context, spline
+     ribbon builder, POINTS emitter, 2D fallback intact); extracted
+     geometry — line sim bounded + moving, sheet hangs + curls from
+     the line, normals unit, particle field counts/kinds; ribbon
+     build cost per frame
+   - stub-DOM execution of the shipped file (normal + reduced motion);
+     under the stub there is no real WebGL, so GL init must fail
+     gracefully and the 2D fallback carries the frames
    Run: node bg-harness.js */
 "use strict";
 const fs = require("fs");
@@ -196,12 +204,94 @@ ok("code: renderScene resolves paletteXmbAt", /function renderScene\(t,date\)[\s
 ok("code: wave alphas scaled by xmbExposure", (SRC.match(/xmbExposure/g) || []).length >= 5);
 ok("code: reduced-motion static frame uses renderScene(26)", SRC.includes("renderScene(26)"));
 ok("code: __bgTest exposes ambientAt + paletteXmbAt", SRC.includes("ambientAt:ambientAt") && SRC.includes("paletteXmbAt:paletteXmbAt"));
+ok("code: BG V3 attempts a webgl2 context", SRC.includes('getContext("webgl2"'));
+ok("code: BG V3 spline ribbon + POINTS emitter present",
+   SRC.includes("buildRibbon") && SRC.includes("gl.POINTS") && SRC.includes("createParticleField"));
+ok("code: BG V3 composites GL into sceneCv (bubble lens path kept)", SRC.includes("sceneCtx.drawImage(glCv,0,0)"));
+ok("code: 2D fallback renderer intact (drawWaveBand/drawSparks)",
+   SRC.includes("function drawWaveBand") && SRC.includes("function drawSparks"));
+
+/* ---------- BG V3 geometry (extracted pure block) ---------- */
+const glSrc = sliceBetween("/* GL-GEOM-BEGIN", "/* GL-GEOM-END */");
+const G = new Function(glSrc +
+  "; return {glSimLine, glSplinePoint, glSurfPoint, glBaseY, createRibbonState, buildRibbon, createParticleField};")();
+{
+  const line0 = G.glSimLine(0, new Float32Array(26 * 3));
+  const line9 = G.glSimLine(9, new Float32Array(26 * 3));
+  let bounded = true, moved = 0;
+  for (let i = 0; i < 26; i++) {
+    if (Math.abs(line0[i * 3 + 1]) > 0.28 || Math.abs(line0[i * 3 + 2]) > 0.45) bounded = false;
+    moved = Math.max(moved, Math.abs(line9[i * 3 + 1] - line0[i * 3 + 1]));
+  }
+  ok("gl line: 26 control points, y/z bounded", bounded);
+  ok("gl line: simulation moves with t", moved > 0.05, "max dy=" + moved.toFixed(3));
+  const mid = G.glSplinePoint(line0, 0.5, [0, 0, 0]);
+  ok("gl spline: midpoint on the line (x~0, finite)", Math.abs(mid[0]) < 0.6 && mid.every(Number.isFinite),
+     "mid=" + mid.map((v) => v.toFixed(2)).join(","));
+}
+{
+  const st = G.createRibbonState(168, 26);
+  ok("gl ribbon: state sizes (verts, uv, idx)",
+     st.pos.length === 168 * 26 * 3 && st.uv.length === 168 * 26 * 2 && st.idx.length === 167 * 25 * 6);
+  G.buildRibbon(st, 3.7, 2.35);
+  let finite = true, unit = true;
+  for (let i = 0; i < st.pos.length; i++) if (!Number.isFinite(st.pos[i])) finite = false;
+  for (let v = 0; v < 168 * 26; v += 97) {
+    const l = Math.hypot(st.nor[v * 3], st.nor[v * 3 + 1], st.nor[v * 3 + 2]);
+    if (Math.abs(l - 1) > 0.02) unit = false;
+  }
+  ok("gl ribbon: positions finite after build", finite);
+  ok("gl ribbon: normals unit length (sampled)", unit);
+  const c = 84; /* middle column */
+  const crestY = st.pos[c * 3 + 1], botY = st.pos[(25 * 168 + c) * 3 + 1];
+  const crestZ = st.pos[c * 3 + 2], botZ = st.pos[(25 * 168 + c) * 3 + 2];
+  ok("gl ribbon: sheet hangs from the line (bottom y < crest y)", botY < crestY - 1.5,
+     "crest=" + crestY.toFixed(2) + " bottom=" + botY.toFixed(2));
+  ok("gl ribbon: sheet curls away from camera (bottom z < crest z)", botZ < crestZ - 0.5,
+     "crest=" + crestZ.toFixed(2) + " bottom=" + botZ.toFixed(2));
+  let xMono = true;
+  for (let cc = 1; cc < 168; cc++) if (!(st.pos[cc * 3] > st.pos[(cc - 1) * 3])) xMono = false;
+  ok("gl ribbon: x increases along the crest row", xMono);
+  {
+    /* fast path (buildRibbon) must agree with the reference glSurfPoint */
+    const cp = G.glSimLine(3.7, new Float32Array(26 * 3));
+    const ref = G.glSurfPoint(cp, 84 / 167, 13 / 25, 3.7, G.glBaseY(2.35), 1.04 * 2.35, [0, 0, 0]);
+    const got = [st.pos[(13 * 168 + 84) * 3], st.pos[(13 * 168 + 84) * 3 + 1], st.pos[(13 * 168 + 84) * 3 + 2]];
+    const err = Math.max(Math.abs(ref[0] - got[0]), Math.abs(ref[1] - got[1]), Math.abs(ref[2] - got[2]));
+    ok("gl ribbon: fast path == glSurfPoint reference (sampled vertex)", err < 1e-6, "err=" + err.toExponential(2));
+  }
+  const t0 = process.hrtime.bigint();
+  const N = 120;
+  for (let i = 0; i < N; i++) G.buildRibbon(st, 3.7 + i * 0.016, 2.35);
+  const msPer = Number(process.hrtime.bigint() - t0) / 1e6 / N;
+  ok("gl ribbon: stress build (168x26, above ship tessellation) < 5 ms/frame", msPer < 5, "avg=" + msPer.toFixed(3) + " ms");
+  console.log("      [perf] buildRibbon 168x26 stress avg " + msPer.toFixed(3) + " ms over " + N + " builds (page ships 144x22 desktop / 104x16 mobile)");
+}
+{
+  const desk = G.createParticleField(false), mob = G.createParticleField(true);
+  ok("gl particles: desktop field = 230 fine + 34 dust", desk.count === 264 && desk.fine === 230 && desk.dust === 34,
+     "count=" + desk.count);
+  ok("gl particles: mobile field reduced", mob.count === 136 && mob.count < desk.count, "count=" + mob.count);
+  let kinds = [0, 0, 0], dustBig = false, sparkSmall = true, inBox = true;
+  for (let i = 0; i < desk.count; i++) {
+    kinds[desk.kind[i]]++;
+    const sz = desk.data[i * 4];
+    if (desk.kind[i] === 1 && sz >= 0.2) dustBig = true;
+    if (desk.kind[i] === 0 && sz > 0.03) sparkSmall = false;
+    if (Math.abs(desk.pos[i * 3]) > 6.5 || Math.abs(desk.pos[i * 3 + 1]) > 3.4) inBox = false;
+  }
+  ok("gl particles: all three kinds present (sparkle/dust/big)", kinds[0] > 200 && kinds[1] === 34 && kinds[2] >= 10,
+     kinds.join("/"));
+  ok("gl particles: dust is large + defocused class, sparkles tiny", dustBig && sparkSmall);
+  ok("gl particles: positions inside the emitter box", inBox);
+}
 
 /* ---------- stub-DOM execution (normal mode) ---------- */
 {
   const { sandbox, drive } = runStub(false);
   const T = sandbox.window.__bgTest;
-  ok("stub: __bgTest present, bubbles mode, wave-v2", !!T && T.mode === "bubbles" && T.renderer === "wave-v2");
+  ok("stub: __bgTest present, bubbles mode, wave-v3", !!T && T.mode === "bubbles" && T.renderer === "wave-v3");
+  ok("stub: no real WebGL under stub DOM -> glOK false (fallback carried the frames)", !!T && T.webgl === false);
   ok("stub: 13 bubbles live (desktop cap)", T && T.count() === 13, T ? "count=" + T.count() : "no hook");
   drive(240);
   ok("stub: 240 frames, zero errors", true);

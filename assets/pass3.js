@@ -177,13 +177,22 @@ window.__p3Test={components:function(){return comps.slice();},log:function(){ret
 (function(){
   "use strict";
   var SEL = ".p3-orbit, .to-top, .hire-pill";
+  /* .ah-menu candidate added by the mobile pass (2026-12-02), <=700px
+     only: the hero menu's text lives in <a> rows, invisible to the tag
+     list below — the orbit badge sat on the menu's 03 row at phone
+     widths without ever fading. */
   var TEXT_SEL = "p, h1, h2, h3, h4, h5, li, td, th, .card, .door, .stat, .sec-title, .kicker, .prompt, .row, .note, .index-card, .job-card";
+  /* Mobile pass (2026-12-02): at <=700px the hero menu joins the
+     candidate set (see the .ah-menu note at SEL). Desktop keeps the
+     original candidate list exactly. */
+  var TEXT_SEL_MOBILE = TEXT_SEL + ", .ah-menu";
   var chrome = [], cands = null, ticking = false;
   function collect(){
     chrome = Array.prototype.filter.call(document.querySelectorAll(SEL), function(e){
       return e.parentElement === document.body;
     });
-    cands = Array.prototype.filter.call(document.querySelectorAll(TEXT_SEL), function(e){
+    var sel = (window.matchMedia && window.matchMedia("(max-width: 700px)").matches) ? TEXT_SEL_MOBILE : TEXT_SEL;
+    cands = Array.prototype.filter.call(document.querySelectorAll(sel), function(e){
       if (!e.textContent || !e.textContent.trim()) return false;
       if (e.closest(SEL)) return false;
       if (e.closest("[aria-hidden='true']")) return false;

@@ -115,6 +115,7 @@ async function init() {
 
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 60);
   const camTarget = new THREE.Vector3(-0.2, 3.8, 0);
+  const lookTarget = camTarget.clone(); // frameCamera shifts this on narrow portrait
   const camBase = new THREE.Vector3(-0.2, 4.9, 9.6);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -1431,9 +1432,21 @@ async function init() {
     // portrait canvases crop the room sides cinematically (player stays
     // whole) instead of shrinking the whole scene to fit the width;
     // desktop fits the full room: rack edge to lamp, floor to rack top
-    const hw = camera.aspect < 1.15 ? Math.max(2.6, 5.0 * camera.aspect / 1.15) : 5.0;
-    const dist = Math.min(19, Math.max(hw / tH, 4.55 / tV));
-    camBase.set(camTarget.x, camTarget.y + 1.1, dist);
+    // MOBILE PASS (2026-12-02): on phone portrait (aspect < 0.75) the old
+    // frame fit +-2.6 units around x=-0.2 -> visible [-2.8, 2.4], but the
+    // rack tower spans x [-4.02, -2.68]: its left disc column was
+    // off-frame, invisible and undraggable. Narrow portrait now fits the
+    // full console span (hw 3.35 around x=-0.85 -> [-4.2, 2.5]: rack edge
+    // to player edge), allows the longer throw that needs, and caps the
+    // pixel ratio a step lower for phone GPUs.
+    const narrow = camera.aspect < 0.75;
+    let hw = 5.0, tx = camTarget.x;
+    if (narrow) { hw = 3.35; tx = -0.85; }
+    else if (camera.aspect < 1.15) hw = Math.max(2.6, 5.0 * camera.aspect / 1.15);
+    const dist = Math.min(narrow ? 23 : 19, Math.max(hw / tH, 4.55 / tV));
+    camBase.set(tx, camTarget.y + 1.1, dist);
+    lookTarget.set(tx, camTarget.y, 0);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, narrow ? 1.5 : 1.75));
     camera.updateProjectionMatrix();
   }
   new ResizeObserver(frameCamera).observe(mount);
@@ -1454,7 +1467,7 @@ async function init() {
     par.x += (parTarget.x - par.x) * (1 - Math.exp(-dt * 3));
     par.y += (parTarget.y - par.y) * (1 - Math.exp(-dt * 3));
     camera.position.set(camBase.x + par.x * 0.55, camBase.y - par.y * 0.32, camBase.z);
-    camera.lookAt(camTarget);
+    camera.lookAt(lookTarget);
     if (hoverXY && !drag && !knobDrag) {
       const hit = pick(hoverXY.x, hoverXY.y);
       mount.style.cursor = hit ? (hit.object.userData.discIndex !== undefined ? "grab" : "pointer") : "default";

@@ -11,7 +11,18 @@
    BG XMB (Dec 2, AESTHETICS_MAP rec #8): like the real XMB, the room
    also follows the visitor's calendar + clock — a month hue bias on an
    annual wheel and a time-of-day exposure curve layered over the
-   360 s micro-cycle (see the XMB-AMBIENT block below). */
+   360 s micro-cycle (see the XMB-AMBIENT block below).
+   BG V3 (Dec 2, Darek: "It shouldn't read like 2D sprites. Build it in
+   3D — how did the PS3 background get made? Copy whatever that was."):
+   the wave scene is rebuilt as a WebGL2 implementation of the actual
+   XMB architecture (documented from the original Q-Games / firmware
+   work): a simulated 1D line, a deformation lattice warping it, a
+   B-spline surface skinned from the line and rendered as a translucent
+   sheet in 3D space, a dedicated particle-emitter field (fine sparkles
+   + defocused dust at real depths), and backdrop + glare passes. The
+   palette clocks drive the shader uniforms verbatim. The V2 2D
+   renderer below is kept intact as the no-WebGL2 fallback; the soap
+   bubbles still composite above the scene on this 2D canvas. */
 (function(){
 "use strict";
 var REDUCE = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -98,6 +109,10 @@ function lensRings(magC,magE,count){
    room changes mood as one organism, never a rainbow strobe.
    BG XMB layer: renderScene resolves paletteXmbAt(t, date) — the
    micro-cycle above, biased by month and exposed by time of day.
+   BG V3 layer: when WebGL2 is available, renderScene renders the GL
+   scene (backdrop, spline ribbon, particle field) into an offscreen
+   GL canvas and blits it here; the 2D drawBase/drawWave/drawSparks
+   path below is the fallback and is otherwise untouched.
    ===================================================================== */
 var sceneCv=document.createElement("canvas"), sceneCtx=sceneCv.getContext("2d");
 var parX=0, parY=0, sparks=[];
@@ -251,10 +266,409 @@ function renderScene(t,date){
      the same month/time state. */
   var pal=paletteXmbAt(t,date||new Date());
   xmbExposure=pal.exposure;
-  drawBase(sceneCtx,pal);
-  drawWave(sceneCtx,t,pal);
-  drawSparks(sceneCtx,t,pal);
+  /* BG V3: the WebGL scene (XMB architecture in 3D) is the primary
+     renderer; the shipped V2 2D scene is the fallback when WebGL2 is
+     unavailable or GL setup fails. Either way the frame lands in
+     sceneCv, so the blit + bubble lens path downstream is unchanged. */
+  if(W>2&&H>2&&initGL()){
+    renderGL(t,pal);
+  } else {
+    drawBase(sceneCtx,pal);
+    drawWave(sceneCtx,t,pal);
+    drawSparks(sceneCtx,t,pal);
+  }
   return pal;
+}
+/* =====================================================================
+   BG V3 — WEBGL XMB SCENE. The original XMB wave (Q-Games, documented
+   from the firmware render plugin) is not sprites or video: it is
+   (1) a 1D LINE SIMULATION, (2) a DEFORMATION LATTICE warping the
+   line, (3) a B-SPLINE SURFACE skinned from the line and rendered as
+   a translucent sheet, (4) sparkles from a dedicated PARTICLE
+   EMITTER, and (5) BACKDROP + POST (glare/tone) passes. This block
+   implements that architecture in raw WebGL2: the line is a chain of
+   26 control points driven by layered sines; the lattice is a
+   secondary sine field plus a slow travelling swell; the surface is
+   a Catmull-Rom spline strip hanging from the line, shaded by crest
+   proximity + a fresnel term so it glows like light, not cloth;
+   particles are a true 3D point field (fine sparkles + larger
+   defocused dust at varied depths) with pointer-parallax camera
+   drift. Palette clocks drive the uniforms verbatim. Raw WebGL2, no
+   library: the scene is one ribbon + one point cloud, and exact
+   control of the additive blending matters more than an engine.
+   ===================================================================== */
+/* GL-GEOM-BEGIN — pure geometry: line sim, lattice, spline surface,
+   particle field. No DOM, no GL — Node-testable (bg-harness.js). */
+var GL_LINE_N=26, GL_LINE_SPAN=5.6;
+function glR(a,b){ return a+Math.random()*(b-a); }
+function glBaseY(halfH){ return 0.12+0.10*halfH; }
+/* (1) the line simulation: control points on a fixed x ladder, y from
+   three layered sine octaves (the V2 centreline math, in world units),
+   z breathing slowly so the line itself lives in 3D. */
+function glSimLine(t,out){
+  for(var i=0;i<GL_LINE_N;i++){
+    var x=-GL_LINE_SPAN+(2*GL_LINE_SPAN)*i/(GL_LINE_N-1);
+    out[i*3]=x;
+    out[i*3+1]= 0.150*Math.sin(0.60*x + 0.058*t)
+              + 0.048*Math.sin(1.58*x + 2.1 - 0.033*t)
+              + 0.075*Math.sin(0.246*x + 3.7 + 0.0133*t);
+    out[i*3+2]= 0.34*Math.sin(0.21*x - 0.037*t + 1.3)
+              + 0.10*Math.sin(0.53*x + 0.021*t);
+  }
+  return out;
+}
+/* (3a) the spline: Catmull-Rom through the control points. */
+var _glSplineTmp=[0,0,0];
+function glSplinePoint(cp,u,out){
+  var n=GL_LINE_N, fu=u*(n-1), seg=Math.min(n-2,Math.floor(fu)), s=fu-seg;
+  var i0=Math.max(0,seg-1)*3, i1=seg*3, i2=(seg+1)*3, i3=Math.min(n-1,seg+2)*3;
+  var s2=s*s, s3=s2*s, k;
+  for(k=0;k<3;k++){
+    var p0=cp[i0+k], p1=cp[i1+k], p2=cp[i2+k], p3=cp[i3+k];
+    out[k]=0.5*((2*p1)+(-p0+p2)*s+(2*p0-5*p1+4*p2-p3)*s2+(-p0+3*p1-3*p2+p3)*s3);
+  }
+  return out;
+}
+/* (2)+(3b) surface point at (u along the line, v down the sheet):
+   the sheet hangs from the line, curls away from camera as v grows,
+   and the deformation lattice warps it — a secondary sine field that
+   strengthens down the sheet, plus a gaussian swell that slowly
+   travels the length of the wave. This is the reference form;
+   buildRibbon evaluates the identical math with column/row factors
+   hoisted (the harness asserts the two agree). */
+function glSurfPoint(cp,u,v,t,baseY,drop,out){
+  var sp=glSplinePoint(cp,u,_glSplineTmp);
+  var swell=0.5+0.5*Math.sin(t*0.021);
+  var dx=u-swell, g=Math.exp(-dx*dx*20.25);
+  out[0]=sp[0];
+  out[1]=sp[1]+baseY-drop*v + 0.045*Math.sin(u*11.0 - t*0.06 + v*2.0)*v;
+  out[2]=sp[2] - 1.15*v*v
+       + 0.16*Math.sin(u*7.3 + t*0.11)*Math.sin(v*2.9 - t*0.083)*(0.3+0.7*v)
+       + 0.22*g*Math.sin(v*Math.PI);
+  return out;
+}
+function createRibbonState(cols,rows){
+  var n=cols*rows, uv=new Float32Array(n*2), idx=new Uint16Array((cols-1)*(rows-1)*6);
+  var c,r,i=0,j=0;
+  for(r=0;r<rows;r++) for(c=0;c<cols;c++){
+    uv[i++]=c/(cols-1); uv[i++]=r/(rows-1);
+  }
+  for(r=0;r<rows-1;r++) for(c=0;c<cols-1;c++){
+    var a=r*cols+c, b=a+1, d=a+cols, e=d+1;
+    idx[j++]=a; idx[j++]=d; idx[j++]=b; idx[j++]=b; idx[j++]=d; idx[j++]=e;
+  }
+  return { cols:cols, rows:rows, cp:new Float32Array(GL_LINE_N*3),
+           pos:new Float32Array(n*3), nor:new Float32Array(n*3),
+           uv:uv, idx:idx, tmp:[0,0,0],
+           colBase:new Float32Array(cols*3), colG:new Float32Array(cols),
+           colW:new Float32Array(cols), colL:new Float32Array(cols) };
+}
+function buildRibbon(st,t,halfH){
+  glSimLine(t,st.cp);
+  var baseY=glBaseY(halfH), drop=1.04*halfH, cols=st.cols, rows=st.rows, pos=st.pos, tmp=st.tmp;
+  var swell=0.5+0.5*Math.sin(t*0.021);
+  var c,r,i3,u,v;
+  /* column factors first: the spline point, swell weight, lattice
+     phase and warp carrier are shared by every row in the column —
+     hoisting them is what keeps the per-frame build cheap */
+  for(c=0;c<cols;c++){
+    u=c/(cols-1);
+    glSplinePoint(st.cp,u,tmp);
+    st.colBase[c*3]=tmp[0]; st.colBase[c*3+1]=tmp[1]; st.colBase[c*3+2]=tmp[2];
+    var dx=u-swell;
+    st.colG[c]=Math.exp(-dx*dx*20.25);
+    st.colW[c]=Math.sin(u*7.3 + t*0.11);
+    st.colL[c]=u*11.0 - t*0.06;
+  }
+  for(r=0;r<rows;r++){
+    v=r/(rows-1);
+    var sinV=Math.sin(v*2.9 - t*0.083), sinPi=Math.sin(v*Math.PI),
+        warpRow=0.3+0.7*v, dropV=drop*v, vv=v*v;
+    for(c=0;c<cols;c++){
+      i3=(r*cols+c)*3;
+      pos[i3]=st.colBase[c*3];
+      pos[i3+1]=st.colBase[c*3+1]+baseY-dropV + 0.045*Math.sin(st.colL[c]+v*2.0)*v;
+      pos[i3+2]=st.colBase[c*3+2] - 1.15*vv
+              + 0.16*st.colW[c]*sinV*warpRow + 0.22*st.colG[c]*sinPi;
+    }
+  }
+  /* normals from grid neighbours (central differences) */
+  var nor=st.nor;
+  for(r=0;r<rows;r++){
+    var rm=Math.max(0,r-1)*cols, rp=Math.min(rows-1,r+1)*cols, rc=r*cols;
+    for(c=0;c<cols;c++){
+      var cm=Math.max(0,c-1), cp2=Math.min(cols-1,c+1);
+      var ax=(rc+cp2)*3, bx=(rc+cm)*3, ay=(rp+c)*3, by=(rm+c)*3;
+      var tux=pos[ax]-pos[bx], tuy=pos[ax+1]-pos[bx+1], tuz=pos[ax+2]-pos[bx+2];
+      var tvx=pos[ay]-pos[by], tvy=pos[ay+1]-pos[by+1], tvz=pos[ay+2]-pos[by+2];
+      var nx=tvy*tuz-tvz*tuy, ny=tvz*tux-tvx*tuz, nz=tvx*tuy-tvy*tux;
+      var il=1/(Math.sqrt(nx*nx+ny*ny+nz*nz)||1);
+      i3=(rc+c)*3;
+      nor[i3]=nx*il; nor[i3+1]=ny*il; nor[i3+2]=nz*il;
+    }
+  }
+  return st;
+}
+/* (4) the particle field: one point cloud, three kinds — fine
+   sparkles (0), defocused dust (1: large, soft, slow, dim), and the
+   rare big sparkles (2) that carry the cross glint. Depths vary so
+   the camera parallax separates them. aData = [worldSize, phase,
+   rate, baseAlpha]. */
+function createParticleField(mobile){
+  var fine=mobile?120:230, dust=mobile?16:34, total=fine+dust;
+  var pos=new Float32Array(total*3), data=new Float32Array(total*4), kind=new Float32Array(total);
+  var i,i3,i4;
+  for(i=0;i<fine;i++){
+    var big=(i%19===0);
+    i3=i*3; i4=i*4;
+    pos[i3]=glR(-6.2,6.2); pos[i3+1]=glR(-3.4,3.4); pos[i3+2]=glR(-2.2,1.8);
+    data[i4]=big?glR(0.020,0.030):glR(0.006,0.016);
+    data[i4+1]=glR(0,40);
+    data[i4+2]=big?glR(0.4,0.9):glR(0.5,1.8);
+    data[i4+3]=big?0.85:glR(0.35,0.80);
+    kind[i]=big?2:0;
+  }
+  for(i=0;i<dust;i++){
+    var j=fine+i;
+    i3=j*3; i4=j*4;
+    pos[i3]=glR(-6.5,6.5); pos[i3+1]=glR(-3.2,3.2); pos[i3+2]=glR(-1.5,2.2);
+    data[i4]=glR(0.22,0.85);
+    data[i4+1]=glR(0,40);
+    data[i4+2]=glR(0.10,0.30);
+    data[i4+3]=glR(0.04,0.10);
+    kind[j]=1;
+  }
+  return { count:total, fine:fine, dust:dust, pos:pos, data:data, kind:kind };
+}
+/* GL-GEOM-END */
+/* ---- WebGL2 renderer (raw; see the architecture note above) ---- */
+var glCv=document.createElement("canvas"), gl=null, glOK=false, glTried=false;
+var glProgBd=null, glProgRb=null, glProgPt=null, glBdL={}, glRbL={}, glPtL={};
+var glBufBd=null, glBufPos=null, glBufNor=null, glBufUv=null, glBufIdx=null;
+var glBufPPos=null, glBufPData=null, glBufPKind=null, glRibbon=null, glParts=null;
+var glPar={x:0,y:0};
+var GL_FOV=0.9076; /* 52 degrees */
+function hslRgb(h,s,l){
+  h=(((h%360)+360)%360)/360; s/=100; l/=100;
+  var c=(1-Math.abs(2*l-1))*s, x=c*(1-Math.abs((h*6)%2-1)), m=l-c/2, r=0,g=0,b=0;
+  if(h<1/6){r=c;g=x;} else if(h<2/6){r=x;g=c;} else if(h<3/6){g=c;b=x;}
+  else if(h<4/6){g=x;b=c;} else if(h<5/6){r=x;b=c;} else {r=c;b=x;}
+  return [r+m,g+m,b+m];
+}
+function m4Persp(fov,asp){
+  var t=1/Math.tan(fov/2), n=0.1, f=30, d=1/(n-f);
+  return new Float32Array([t/asp,0,0,0, 0,t,0,0, 0,0,(f+n)*d,-1, 0,0,2*f*n*d,0]);
+}
+function m4Look(e,c){
+  var zx=e[0]-c[0], zy=e[1]-c[1], zz=e[2]-c[2], zl=Math.hypot(zx,zy,zz)||1;
+  zx/=zl; zy/=zl; zz/=zl;
+  var xx=zz, xz=-zx, xl=Math.hypot(xx,0,xz)||1; xx/=xl; xz/=xl;
+  var yx=zy*xz, yy=zz*xx-zx*xz, yz=-zy*xx;
+  return new Float32Array([
+    xx,yx,zx,0, 0,yy,zy,0, xz,yz,zz,0,
+    -(xx*e[0]+xz*e[2]), -(yx*e[0]+yy*e[1]+yz*e[2]), -(zx*e[0]+zy*e[1]+zz*e[2]), 1 ]);
+}
+function m4Mul(a,b){
+  var o=new Float32Array(16), c,r,k,s;
+  for(c=0;c<4;c++) for(r=0;r<4;r++){ s=0; for(k=0;k<4;k++) s+=a[k*4+r]*b[c*4+k]; o[c*4+r]=s; }
+  return o;
+}
+var GL_BD_VS="attribute vec2 aClip; varying vec2 vClip;"
+  +"void main(){ vClip=aClip; gl_Position=vec4(aClip,0.0,1.0); }";
+var GL_BD_FS="precision highp float; varying vec2 vClip;"
+  +"uniform vec3 uDeep; uniform vec3 uMid; uniform vec3 uGlow; uniform float uGlowA;"
+  +"void main(){ float y01=vClip.y*0.5+0.5;"
+  +" vec3 col=mix(uDeep*0.55,uMid,smoothstep(0.02,0.54,y01));"
+  +" col=mix(col,uDeep,smoothstep(0.60,0.98,y01));"
+  +" vec2 q=vec2(vClip.x,(vClip.y-0.06)*1.55);"
+  +" float pool=smoothstep(1.5,0.0,length(q));"
+  +" col+=uGlow*pool*pool*uGlowA;"
+  +" gl_FragColor=vec4(col,1.0); }";
+var GL_RB_VS="attribute vec3 aPos; attribute vec3 aNor; attribute vec2 aUV;"
+  +"uniform mat4 uMVP; uniform vec2 uExpand;"
+  +"varying vec2 vUv; varying vec3 vNor; varying vec3 vWorld;"
+  +"void main(){ vec3 p=aPos; p.y-=aUV.y*uExpand.x; p.z-=aUV.y*aUV.y*uExpand.y;"
+  +" vUv=aUV; vNor=aNor; vWorld=p; gl_Position=uMVP*vec4(p,1.0); }";
+var GL_RB_FS="precision highp float; varying vec2 vUv; varying vec3 vNor; varying vec3 vWorld;"
+  +"uniform vec3 uCol; uniform vec3 uGlowCol; uniform vec3 uCamPos; uniform float uAlpha; uniform float uTime;"
+  +"void main(){ vec3 V=normalize(uCamPos-vWorld);"
+  +" float fr=pow(1.0-abs(dot(normalize(vNor),V)),2.0);"
+  +" float crest=pow(1.0-vUv.y,3.0); float fall=pow(1.0-vUv.y,1.7);"
+  +" float bright=0.35+0.85*crest+0.55*fr;"
+  +" bright*=0.96+0.04*sin(vUv.x*180.0-uTime*0.22);"
+  +" vec3 col=mix(uCol,uGlowCol,clamp(crest*0.6+fr*0.25,0.0,1.0));"
+  +" float a=uAlpha*fall*(0.55+0.45*crest+0.50*fr);"
+  +" gl_FragColor=vec4(col*bright,a); }";
+var GL_PT_VS="attribute vec3 aPos; attribute vec4 aData; attribute float aKind;"
+  +"uniform mat4 uMVP; uniform float uTime; uniform float uPointScale;"
+  +"varying float vA; varying float vKind;"
+  +"void main(){ float isDust=step(0.5,aKind)*(1.0-step(1.5,aKind));"
+  +" vec3 p=aPos;"
+  +" p.x+=sin(uTime*0.05+aData.y)*mix(0.10,0.34,isDust)+sin(uTime*0.13+aData.y*2.7)*0.03;"
+  +" float rise=(0.012+aData.z*0.010)*mix(1.0,0.45,isDust);"
+  +" p.y=-3.4+mod(aPos.y+3.4+uTime*rise,6.8);"
+  +" vec4 mv=uMVP*vec4(p,1.0);"
+  +" float tw=pow(0.5+0.5*sin(uTime*aData.z*2.0+aData.y),2.2);"
+  +" float twAmp=mix(1.0,0.22,isDust); if(aKind>1.5) twAmp=0.55;"
+  +" vA=aData.w*(1.0-twAmp+twAmp*mix(0.30,1.0,tw));"
+  +" vKind=aKind;"
+  +" gl_PointSize=min(aData.x*uPointScale/max(0.1,-mv.z),220.0);"
+  +" gl_Position=mv; }";
+var GL_PT_FS="precision highp float; varying float vA; varying float vKind;"
+  +"uniform vec3 uSparkCol; uniform vec3 uDustCol;"
+  +"void main(){ vec2 q=gl_PointCoord-0.5; float d=length(q)*2.0;"
+  +" float isDust=step(0.5,vKind)*(1.0-step(1.5,vKind));"
+  +" float fall=pow(clamp(1.0-d,0.0,1.0),mix(3.2,1.15,isDust));"
+  +" float a=fall*vA;"
+  +" if(vKind>1.5){ float cross=exp(-abs(q.y)*46.0)+exp(-abs(q.x)*46.0); a+=cross*fall*vA*0.35; }"
+  +" if(a<0.004) discard;"
+  +" gl_FragColor=vec4(mix(uSparkCol,uDustCol,isDust),a); }";
+function glShader(type,src){
+  var sh=gl.createShader(type);
+  if(!sh) return null;
+  gl.shaderSource(sh,src); gl.compileShader(sh);
+  if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS)) return null;
+  return sh;
+}
+function glProgram(vs,fs){
+  var v=glShader(gl.VERTEX_SHADER,vs), f=glShader(gl.FRAGMENT_SHADER,fs);
+  if(!v||!f) return null;
+  var p=gl.createProgram();
+  if(!p) return null;
+  gl.attachShader(p,v); gl.attachShader(p,f); gl.linkProgram(p);
+  if(!gl.getProgramParameter(p,gl.LINK_STATUS)) return null;
+  return p;
+}
+function initGL(){
+  if(glTried) return glOK;
+  glTried=true;
+  try{
+    gl=glCv.getContext("webgl2",{alpha:false,antialias:true,preserveDrawingBuffer:true,powerPreference:"low-power"});
+    if(!gl){ gl=null; return false; }
+    glProgBd=glProgram(GL_BD_VS,GL_BD_FS);
+    glProgRb=glProgram(GL_RB_VS,GL_RB_FS);
+    glProgPt=glProgram(GL_PT_VS,GL_PT_FS);
+    if(!glProgBd||!glProgRb||!glProgPt){ gl=null; return false; }
+    glBdL={ aClip:gl.getAttribLocation(glProgBd,"aClip"),
+      uDeep:gl.getUniformLocation(glProgBd,"uDeep"), uMid:gl.getUniformLocation(glProgBd,"uMid"),
+      uGlow:gl.getUniformLocation(glProgBd,"uGlow"), uGlowA:gl.getUniformLocation(glProgBd,"uGlowA") };
+    glRbL={ aPos:gl.getAttribLocation(glProgRb,"aPos"), aNor:gl.getAttribLocation(glProgRb,"aNor"),
+      aUV:gl.getAttribLocation(glProgRb,"aUV"),
+      uMVP:gl.getUniformLocation(glProgRb,"uMVP"), uExpand:gl.getUniformLocation(glProgRb,"uExpand"),
+      uCol:gl.getUniformLocation(glProgRb,"uCol"), uGlowCol:gl.getUniformLocation(glProgRb,"uGlowCol"),
+      uCamPos:gl.getUniformLocation(glProgRb,"uCamPos"), uAlpha:gl.getUniformLocation(glProgRb,"uAlpha"),
+      uTime:gl.getUniformLocation(glProgRb,"uTime") };
+    glPtL={ aPos:gl.getAttribLocation(glProgPt,"aPos"), aData:gl.getAttribLocation(glProgPt,"aData"),
+      aKind:gl.getAttribLocation(glProgPt,"aKind"),
+      uMVP:gl.getUniformLocation(glProgPt,"uMVP"), uTime:gl.getUniformLocation(glProgPt,"uTime"),
+      uPointScale:gl.getUniformLocation(glProgPt,"uPointScale"),
+      uSparkCol:gl.getUniformLocation(glProgPt,"uSparkCol"), uDustCol:gl.getUniformLocation(glProgPt,"uDustCol") };
+    glBufBd=gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,glBufBd);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1, 3,-1, -1,3]),gl.STATIC_DRAW);
+    glRibbon=createRibbonState(mobile?104:144, mobile?16:22);
+    glBufPos=gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,glBufPos);
+    gl.bufferData(gl.ARRAY_BUFFER,glRibbon.pos,gl.DYNAMIC_DRAW);
+    glBufNor=gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,glBufNor);
+    gl.bufferData(gl.ARRAY_BUFFER,glRibbon.nor,gl.DYNAMIC_DRAW);
+    glBufUv=gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,glBufUv);
+    gl.bufferData(gl.ARRAY_BUFFER,glRibbon.uv,gl.STATIC_DRAW);
+    glBufIdx=gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,glBufIdx);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,glRibbon.idx,gl.STATIC_DRAW);
+    glParts=createParticleField(mobile);
+    glBufPPos=gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,glBufPPos);
+    gl.bufferData(gl.ARRAY_BUFFER,glParts.pos,gl.STATIC_DRAW);
+    glBufPData=gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,glBufPData);
+    gl.bufferData(gl.ARRAY_BUFFER,glParts.data,gl.STATIC_DRAW);
+    glBufPKind=gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,glBufPKind);
+    gl.bufferData(gl.ARRAY_BUFFER,glParts.kind,gl.STATIC_DRAW);
+    glOK=true;
+  }catch(e){ gl=null; glOK=false; }
+  return glOK;
+}
+function renderGL(t,pal){
+  if(glCv.width!==W||glCv.height!==H){ glCv.width=W; glCv.height=H; }
+  gl.viewport(0,0,W,H);
+  /* gentle pointer parallax: the camera drifts a few centimetres and
+     leans its gaze with it; the depth layers separate on their own */
+  var tx=(mouse.x>=0)?(mouse.x/Math.max(1,W)-0.5):0,
+      ty=(mouse.y>=0)?(mouse.y/Math.max(1,H)-0.5):0;
+  glPar.x+=(tx-glPar.x)*0.035; glPar.y+=(ty-glPar.y)*0.035;
+  var asp=W/Math.max(1,H);
+  var dist=4.82*Math.min(2.1,Math.max(1,1.25/asp));
+  var halfH=dist*Math.tan(GL_FOV/2);
+  buildRibbon(glRibbon,t,halfH);
+  gl.bindBuffer(gl.ARRAY_BUFFER,glBufPos);
+  gl.bufferSubData(gl.ARRAY_BUFFER,0,glRibbon.pos);
+  gl.bindBuffer(gl.ARRAY_BUFFER,glBufNor);
+  gl.bufferSubData(gl.ARRAY_BUFFER,0,glRibbon.nor);
+  var baseY=glBaseY(halfH);
+  var eye=[glPar.x*0.35, 0.12-glPar.y*0.18, dist], ctr=[glPar.x*0.55, baseY-0.55, 0];
+  var mvp=m4Mul(m4Persp(GL_FOV,asp), m4Look(eye,ctr));
+  var ex=xmbExposure, tW=t%3600; /* wrapped clock for GPU float precision */
+  /* (5) backdrop pass: deep room + the palette glow pooled at the wave */
+  gl.disable(gl.BLEND);
+  gl.useProgram(glProgBd);
+  gl.uniform3fv(glBdL.uDeep,hslRgb(pal.hW,48,2.8));
+  gl.uniform3fv(glBdL.uMid,hslRgb(pal.hW,42,6));
+  gl.uniform3fv(glBdL.uGlow,hslRgb(pal.hG,pal.s*0.8,26));
+  gl.uniform1f(glBdL.uGlowA,0.36*ex);
+  gl.bindBuffer(gl.ARRAY_BUFFER,glBufBd);
+  gl.enableVertexAttribArray(glBdL.aClip);
+  gl.vertexAttribPointer(glBdL.aClip,2,gl.FLOAT,false,0,0);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+  /* (3) the surface: a wide dim halo pass, then the sheet itself,
+     additively, so the crest can blow out like the original's glare */
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
+  gl.useProgram(glProgRb);
+  gl.uniformMatrix4fv(glRbL.uMVP,false,mvp);
+  gl.uniform3f(glRbL.uCamPos,eye[0],eye[1],eye[2]);
+  gl.uniform3fv(glRbL.uCol,hslRgb(pal.hW,pal.s,pal.l));
+  gl.uniform3fv(glRbL.uGlowCol,hslRgb(pal.hG,pal.s,Math.min(86,pal.l+24)));
+  gl.uniform1f(glRbL.uTime,tW);
+  gl.bindBuffer(gl.ARRAY_BUFFER,glBufPos);
+  gl.enableVertexAttribArray(glRbL.aPos);
+  gl.vertexAttribPointer(glRbL.aPos,3,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,glBufNor);
+  gl.enableVertexAttribArray(glRbL.aNor);
+  gl.vertexAttribPointer(glRbL.aNor,3,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,glBufUv);
+  gl.enableVertexAttribArray(glRbL.aUV);
+  gl.vertexAttribPointer(glRbL.aUV,2,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,glBufIdx);
+  gl.uniform2f(glRbL.uExpand,0.55,0.35);
+  gl.uniform1f(glRbL.uAlpha,0.16*ex);
+  gl.drawElements(gl.TRIANGLES,glRibbon.idx.length,gl.UNSIGNED_SHORT,0);
+  gl.uniform2f(glRbL.uExpand,0,0);
+  gl.uniform1f(glRbL.uAlpha,0.50*ex);
+  gl.drawElements(gl.TRIANGLES,glRibbon.idx.length,gl.UNSIGNED_SHORT,0);
+  /* (4) the particle emitter: one point draw, depth-attenuated */
+  gl.useProgram(glProgPt);
+  gl.uniformMatrix4fv(glPtL.uMVP,false,mvp);
+  gl.uniform1f(glPtL.uTime,tW);
+  gl.uniform1f(glPtL.uPointScale,H*0.5/Math.tan(GL_FOV/2));
+  gl.uniform3fv(glPtL.uSparkCol,hslRgb(pal.hG,85,88));
+  gl.uniform3fv(glPtL.uDustCol,hslRgb(pal.hW,pal.s*0.9,Math.min(82,pal.l+26)));
+  gl.bindBuffer(gl.ARRAY_BUFFER,glBufPPos);
+  gl.enableVertexAttribArray(glPtL.aPos);
+  gl.vertexAttribPointer(glPtL.aPos,3,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,glBufPData);
+  gl.enableVertexAttribArray(glPtL.aData);
+  gl.vertexAttribPointer(glPtL.aData,4,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,glBufPKind);
+  gl.enableVertexAttribArray(glPtL.aKind);
+  gl.vertexAttribPointer(glPtL.aKind,1,gl.FLOAT,false,0,0);
+  gl.drawArrays(gl.POINTS,0,glParts.count);
+  /* composite: the frame lands in the 2D scene canvas, so the page
+     blit and the bubbles' lens sampling read it exactly as before */
+  sceneCtx.drawImage(glCv,0,0);
 }
 /* =====================================================================
    BG V2 BUBBLES — real soap bubbles. A real bubble is 95% nothing: you
@@ -421,9 +835,9 @@ if(REDUCE){
     var rs=ps.slice().sort(function(a,b){return a.z-b.z;});
     for(var ri=0;ri<rs.length;ri++) drawBubble(rs[ri],26);
   }
-  window.__bgTest={mode:mode,static:true,renderer:"wave-v2",lensProfile:lensProfile,lensRings:lensRings,paletteAt:paletteAt,ambientAt:ambientAt,paletteXmbAt:paletteXmbAt,count:function(){return ps.length;},positions:function(){return ps.slice(0,3).map(function(p){return [Math.round(p.x),Math.round(p.y)];});}};
+  window.__bgTest={mode:mode,static:true,renderer:"wave-v3",webgl:glOK,lensProfile:lensProfile,lensRings:lensRings,paletteAt:paletteAt,ambientAt:ambientAt,paletteXmbAt:paletteXmbAt,count:function(){return ps.length;},positions:function(){return ps.slice(0,3).map(function(p){return [Math.round(p.x),Math.round(p.y)];});}};
   return;
 }
 tick();
-/* test hook */ window.__bgTest={mode:mode,renderer:"wave-v2",lensProfile:lensProfile,lensRings:lensRings,paletteAt:paletteAt,ambientAt:ambientAt,paletteXmbAt:paletteXmbAt,count:function(){return ps.length;},positions:function(){return ps.slice(0,3).map(function(p){return [Math.round(p.x),Math.round(p.y)];});}};
+/* test hook */ window.__bgTest={mode:mode,renderer:"wave-v3",webgl:glOK,lensProfile:lensProfile,lensRings:lensRings,paletteAt:paletteAt,ambientAt:ambientAt,paletteXmbAt:paletteXmbAt,count:function(){return ps.length;},positions:function(){return ps.slice(0,3).map(function(p){return [Math.round(p.x),Math.round(p.y)];});}};
 })();
