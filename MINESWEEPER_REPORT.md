@@ -93,4 +93,19 @@ the debug run proved the game logic before the harness was fixed.
 
 ## Live proof
 
-<!-- filled in after merge + production fetch -->
+Shipped on main at `e3bc8a0` (feature commit `96b0166` + merge over polish
+batch 5). Verified 2026-12-02 21:46 UTC / 16:46 ET:
+
+- Production `assets/toys.js`, `assets/arcade.js`, and `arcade.html` are
+  sha256-identical to the shipped files on the merged tree.
+- The live arcade page serves `data-toy="minesweeper"` and the caption
+  "THE CLASSIC GAME: 9X9 GRID, 10 MINES IN IT"; `mini-mines` appears
+  nowhere in it, and production `toys.js` contains `buildMinesweeper`.
+
+Shipping note: three push attempts failed before this landed — one HTTP/2
+stream cancellation on the flaky connection, and two non-fast-forward
+rejections with a mundane cause: the merge worktree was a detached HEAD,
+so `git push origin main` was pushing the stale local `main` branch
+instead of HEAD. `git push origin HEAD:main` plus an `ls-remote` check is
+the reliable sequence; the remote head was confirmed at `e3bc8a0` before
+the production fetch.
