@@ -18,13 +18,18 @@ is deleted and replaced by the clip player below; nothing of it runs.
 
 ### Clip system (hub-and-spoke, seamless by construction)
 
-Final shipping assets are the WIDE set (Darek, 21:26 ET): poster
-`assets/photos/android-darek-straight.jpg` (converted from the wide
-outpainted still, sleeves/arms natural) and clips in
-`assets/video/hero-clips/` encoded from `assets/video/clips-wide/` raws:
-idle 455K, look-left 557K, look-right 583K, poke-left 626K, poke-right 652K,
-poke-nose 653K (crf 28, audio stripped, faststart; all < 1.2MB target).
-Portrait clips/, clips-v3/, and the v2/v3/final/final2 stills were NOT used.
+Final shipping assets are the WIDE2 set (Darek, 21:31 ET — arms hanging
+straight down, supersedes the 21:26 wide set, which briefly merged in
+`9abee07` and was replaced the same night): poster
+`assets/photos/android-darek-straight.jpg` (converted from the wide2 still)
+and clips in `assets/video/hero-clips/` encoded from
+`assets/video/clips-wide2/` raws: idle 387K, look-left 443K, look-right
+366K, poke-left 509K, poke-right 526K, poke-nose 572K (crf 28, audio
+stripped, faststart; all < 1.2MB target). Portrait clips/, clips-v3/,
+clips-wide/, and the v2/v3/final/final2 stills were NOT shipped. The
+wide2 neutral frame was visually verified: arms straight down at the
+sides, face centered, nose ≈ (0.50, 0.42) of frame — inside the
+calibrated nose zone.
 
 State machine (implemented in `assets/android-hero.js`):
 - `idle.mp4` is the hub and loops. Every clip starts and ends on the
