@@ -216,26 +216,251 @@ untouched; hero work is plates/chrome CSS only.
 - Why better: the two smallest lights on the hero screen now behave
   like lights; the screen reads as one powered device.
 
+## Batch 2 — passes 21–40 (2026-12-02)
+
+Same implementation and rules as batch 1: `assets/polish-loop.css` +
+`assets/polish-loop.js`, home-only. Passes 21–30 work the recorded
+batch-2 queue; 31–40 are this batch's own finds, weighted to the
+surfaces that landed after batch 1 (WebGL wave, calmed hero).
+
+### Pass 21 — Bubble rim light breathes with the wave
+- Before: the DOM bubble toy's bubbles wore a fixed sky-blue rim
+  (inline radial gradient) while the WebGL wave behind the page
+  cycled indigo → teal → violet → amber; the toy's light never
+  agreed with the room's light.
+- Change: polish-loop.js samples the background's own palette
+  resolver (`window.__bgTest.paletteXmbAt`, fed the rAF clock so
+  the phase matches the wave exactly) every 4s and publishes
+  `--plx-hW/--plx-hG/--plx-s/--plx-l` on the root; the bubbles gain
+  an inset rim shadow + outer glow mixed from those vars, melting
+  between hues on a .8s transition. Defaults on :root are the
+  indigo family, so the pre-JS frame already matches.
+- Why better: the toy is lit by the same sun as the background;
+  when the room turns amber at the cycle's warm phase, the bubble
+  rims warm with it.
+
+### Pass 22 — XP windows open when the filter re-flows the grid
+- Before: clicking a filter tab swapped card visibility instantly —
+  windows teleported in, the one moment the XP metaphor begs for
+  an open animation.
+- Change: polish-loop.js hooks the tabs (the inline filter logic
+  is untouched) and pulses a `pl-refilter` class on the grid;
+  visible cards rise 10px and settle with a .03s-per-position
+  stagger, using the independent `translate`/`scale` properties
+  so the pass-3 tilt transform is never fought.
+- Why better: filtering now reads as windows opening on a desktop,
+  and rapid re-clicks restart cleanly like the pass-4 re-roll.
+
+### Pass 23 — Fallout rivets glint in sequence
+- Before: each door's four amber rivet dots (a ::before text row)
+  sat static; the band had CRT motion everywhere except its
+  hardware.
+- Change: a ::after twin of the rivet row, clipped to a travelling
+  light gradient (the pass-3 sheen technique), sweeps a pale glint
+  across the four dots every 7s, staggered 2.3s per door so the
+  glints chase down the row of doors instead of firing together.
+- Why better: the rivets catch light like the metal they pretend
+  to be, and the stagger gives the band a slow heartbeat.
+
+### Pass 24 — News ornament diamond on the headline rule
+- Before: the screed's spanning headline ended in a plain 1px
+  rule — the one join in the band where a broadsheet would put
+  its ornament.
+- Change: a 9px diamond (paper ground, ink border) sits centred
+  on the headline's bottom rule, straddling it.
+- Why better: the masthead join is finished; the eye gets a full
+  stop before the two columns start.
+
+### Pass 25 — Footer badges become a marquee, very wide only
+- Before: the four foot badges sat in a static wrapped row; at
+  ultrawide widths the footer had acres of dead space beside them.
+- Change: at ≥1600px (and never under reduced motion),
+  polish-loop.js gathers the badges into a single track, clones
+  the set once, and the row becomes a slow seamless marquee with
+  edge fade masks; hovering pauses it. Under 1600px nothing in
+  the DOM changes.
+- Why better: the teletext footer gains its ticker — the idiom
+  the band was already quoting — only where the width earns it.
+
+### Pass 26 — Machines readout types on
+- Before: the six system values were simply present; the console
+  band's rows never behaved like a console.
+- Change: on first entry (IntersectionObserver, once), each value
+  types itself character by character (16ms/char, rows staggered
+  140ms) with a blinking block cursor riding the active row. The
+  value containing the live blink span is skipped so its markup
+  survives; text always ends byte-identical to the shipped copy,
+  and the pre-JS / no-observer state is the full text.
+- Why better: the readout reports in, like the machines are
+  answering a query — the band's fiction made mechanical.
+
+### Pass 27 — Tank hint ripple, once
+- Before: the "click the water to feed them" pill appeared with
+  the band and never drew the eye; the site's best affordance was
+  easy to scroll past unread.
+- Change: 1s after the tank band first enters, the hint grows a
+  single expanding ripple ring (scale + fade, one shot) — a
+  water ring around the words about water. Never repeats.
+- Why better: one gesture teaches the interaction; restraint
+  (once, ever) keeps it from becoming noise.
+
+### Pass 28 — Hero menu ticks travel, and answer the pointer
+- Before: the menu's 01–08 numbers were lit by the sampled edge
+  color but inert — no motion at rest, no response on hover.
+- Change: a soft text-shadow pulse travels down the numbers
+  (9.6s cycle, .4s stagger, each tick lit for ~0.7s), and
+  hovering a row slides its number 3px toward the label. Plates
+  only; the hero player is untouched, and the pulse is kept
+  whisper-level to respect the calmed hero.
+- Why better: the menu reads as a powered index, alive at the
+  pace the calm pass set for the whole screen.
+
+### Pass 29 — Brutal counters: tabular figures, ruled ground
+- Before: the counter numerals used proportional figures and sat
+  on flat white; the Swiss band's numbers could jitter in width
+  against their own grid.
+- Change: `font-variant-numeric:tabular-nums` on the cell
+  figures, and a 27px hairline baseline grid (5.5% black) ruled
+  behind the cells like graph paper.
+- Why better: the numbers align like a table and the band gains
+  the draughtsman's ground its typography always implied.
+
+### Pass 30 — Study stamps sit hand-stamped
+- Before: the scraps' stamps were perfect rectangles, level,
+  full-strength — printed by a machine, not pressed by a hand.
+- Change: stamps become inline-blocks rotated -3° (alternating
+  +2.4° on even scraps), with irregular hand-cut border radii and
+  a faint diagonal scratch grain laid over the ink.
+- Why better: the study's paper world gains pressure and wear;
+  the stamps now match the pinned, tilted scraps they sit on
+  (pass 14).
+
+### Pass 31 — The wave palette reaches the gloss chrome
+- Before: pass 21's palette vars lit only the toy bubbles; the
+  gloss band's own chrome (burst badge, stat glows, scrollbar)
+  stayed fixed azure/orange while the room behind it changed
+  mood for six minutes at a time.
+- Change: the starburst badge gains a soft drop-shadow aura in
+  the wave's current hue; the stat pills' hover glow re-mixes
+  toward the palette hue; the scrollbar thumb's light stop blends
+  32% of the palette color into its azure. All decorative
+  surfaces — no text color moves, so AA is untouched.
+- Why better: the whole first screen now breathes one light —
+  wave, bubbles, badge, and stats in the same weather.
+
+### Pass 32 — Anchor jumps glide, and land clear
+- Before: home loaded no smooth-scroll rule (kit-v2.css's is not
+  in this page's stack), so menu/anchor clicks teleported, and
+  targets could land flush against the viewport top.
+- Change: `scroll-behavior:smooth` on the home document plus a
+  16px scroll-margin on anchored bands; reduced motion restores
+  instant jumps.
+- Why better: the page travels like the interfaces it quotes;
+  section heads arrive with breathing room.
+
+### Pass 33 — Win95 doors wake for keyboards too
+- Before: pass 11's door-wake (title bar brightens, shadow
+  deepens, underline slides) fired on hover only; a keyboard
+  user tabbing into a door got none of it.
+- Change: the same three treatments mirrored under
+  `:focus-within`.
+- Why better: the doors respond to every visitor's hand, not
+  just the pointer's — and focus gets a designed state instead
+  of only the pass-1 outline.
+
+### Pass 34 — The chosen XP tab rises
+- Before: the filter tabs showed their pressed state in color
+  alone; a real Luna tab also sits physically higher than its
+  neighbours.
+- Change: `[aria-pressed="true"]` lifts the tab 1px with a
+  brightness step, transitioned.
+- Why better: state reads in silhouette, not just in hue — the
+  tab strip behaves like the folder tabs it imitates.
+
+### Pass 35 — Machines readout grows dotted leaders
+- Before: name and value floated in a flex row with a plain gap;
+  on wide screens the eye had to swim the gap unaided.
+- Change: a flexible dotted leader (the console/printout idiom)
+  stretches between name and value, in the band's orange at 35%;
+  it vanishes in the stacked mobile layout.
+- Why better: rows scan like a ledger — name, dotted run, value —
+  and the band's two columns lock into one table.
+
+### Pass 36 — Brutal counters count up, once
+- Before: the counter strip's numbers were static from first
+  paint; the band is the page's scoreboard and never scored.
+- Change: on first entry, each figure counts from 0 to its
+  shipped value over 850ms (ease-out cubic, 120ms stagger),
+  suffixes (" / DAY") carried through the count and the final
+  frame byte-identical to the copy. Reduced motion: no count.
+- Why better: the scoreboard tallies up as you arrive — the one
+  band whose whole job is numbers earns a numeric entrance.
+
+### Pass 37 — XP title bars take a sheen sweep
+- Before: the stat pills and buttons had gloss sweeps (passes 5,
+  6) but the window title bars — the glossiest surface in Luna —
+  stayed matte under the pointer.
+- Change: each card's title bar gains the skewed light band,
+  crossing on card hover at the same .55s pace as the stats.
+- Why better: the windows themselves join the page's material
+  system; hover light now travels frame and content together
+  (with passes 7–9).
+
+### Pass 38 — The footer terminal gets one light sweep
+- Before: the teletext term was lit only by its blinking cursor
+  (pass 17); arriving at the page's last screen felt flat.
+- Change: on first entry, a single 1.7s light sweep crosses the
+  terminal glass (transform-only, clipped by the term's own
+  box), once. The term gains position/overflow context to hold
+  it; nothing inside moves.
+- Why better: the sign-off screen wakes like a monitor being
+  switched on — once, as you arrive, then it's a terminal again.
+
+### Pass 39 — The hero vignette breathes
+- Before: after the calm pass the hero is still by design; its
+  vignette overlay was the one plate still frozen at a single
+  opacity, which reads as a picture frame rather than a room.
+- Change: the vignette breathes between opacity .94 and 1 on a
+  9s ease-in-out alternate — below the threshold of "animation",
+  above the threshold of "dead". Plate overlay only.
+- Why better: the calm screen stays calm, but the light in the
+  room feels metabolic instead of printed.
+
+### Pass 40 — Selection speaks each band's language
+- Before: pass 1 gave the whole page one azure selection; the
+  bands spend the whole scroll arguing they are different
+  machines, then selected text in one voice.
+- Change: per-band ::selection — Win95 navy for the doors,
+  console orange-on-black for Machines, Luna blue for XP,
+  broadsheet brick for News, study brown for the scraps,
+  phosphor green for Fallout, Swiss red for the counters,
+  Ceefax blue/yellow for the footer. Every pair clears AA.
+- Why better: even the text you drag across keeps the local
+  accent; the era fiction survives the most OS-level gesture
+  there is.
+
 ## Continuation state
 
-- Next pass number: **21**
-- Batch 2 candidate queue (ranked):
-  1. Gloss band: bubble (DOM toy) rim light reacts to the XMB
-     palette vars the background already publishes.
-  2. XP band: window-open micro-animation when filter tabs re-flow
-     the grid (cards scale/fade in Luna idiom).
-  3. Doors band (fallout): door rivets get individual glints on a
-     slow stagger.
-  4. News band: column rule gets a centre ornament diamond where
-     the two columns meet the headline.
-  5. Footer: foot-badge row becomes a marquee at very wide
-     viewports only (static under 1600px / reduced motion).
-  6. Machines band: readout rows type-on their values when the
-     band first enters (characters, not words; values end exact).
-  7. Tank band: hint pill gets a one-time ripple ring 1s after the
-     band first enters (draws the eye to the affordance once).
-  8. Hero plates: menu tick strip gets a slow travelling highlight.
-  9. Brutal band: cell numbers get tabular figures + a hairline
-     baseline grid behind the strip.
-  10. Study band: scrap stamps rotate -4deg and gain a worn-edge
-      mask (print texture, not more color).
+- Next pass number: **41**
+- Batch 3 candidate queue (ranked):
+  1. Gloss band: the burst badge's bob gains a palette-hued
+     reflection on the hero surface beneath it (a soft ellipse
+     that follows the pass-31 aura).
+  2. Hero plates: tagline plate gets the pass-28 tick treatment
+     in miniature (its edge light pulses once per ambient cycle).
+  3. XP band: taskbar Start pill gets a pressed-state dip when
+     the filter "ALL" is chosen (the strip's one button answers).
+  4. Doors (Win95): door numbers get the pass-23 rivet treatment
+     — a glint sweep across "SECTION n" on the same stagger.
+  5. Machines band: the console's own "::after" report line gets
+     a type-on too (pass 26's engine, pseudo-element edition).
+  6. News band: the screed's buttons get letterpress press
+     physics (deeper than pass 5: ink sinks on :active).
+  7. Tank band: caustic pool (pass 18) drifts — a second pool
+     crossfades against the first so the light wanders the water.
+  8. Study band: scrap entry numbers ("THE BOOK" / "ESSAYS")
+     get letterspaced small-caps settling on first entry.
+  9. Fallout band: door hover raises a corner bracket glow
+     (targeting-reticle corners) on the focused door only.
+  10. Footer: colophon line gets the teletext block treatment on
+      hover of the term (line highlights as one block).
