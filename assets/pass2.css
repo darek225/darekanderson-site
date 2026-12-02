@@ -19,7 +19,12 @@ body.t-gloss .grid{grid-auto-flow:dense}
 body.t-gloss .sec-title::after{content:"";display:block;height:8px;background-image:var(--halftone);background-size:12px;opacity:.25;margin-top:4px}
 
 /* ===== 2. RESUME t-paper — 1970s MAINFRAME FANFOLD: 80-col narrow, tractor holes ===== */
-body.t-paper{background-image:var(--fanfold),var(--paper);background-size:auto,300px;background-repeat:repeat-y,repeat;background-position:center top,0 0;--pagew:760px}
+body.t-paper{background-image:var(--fanfold),var(--paper);background-size:auto,300px;background-repeat:repeat,repeat;background-position:center top,0 0;--pagew:760px}
+/* visual-fix: the fanfold layer was repeat-y at center top, which
+   painted the 8px fanfold tile as a single pale column down the
+   exact centre of the page (the "layout seam" in the visual pass).
+   Green-bar fanfold bands are horizontal: tile both axes so the
+   white/pale-green bands run full-width like real fanfold paper. */
 body.t-paper .page{border-left:14px dotted rgba(90,80,60,.35);border-right:14px dotted rgba(90,80,60,.35);padding-left:26px;padding-right:26px}
 @media(min-width:860px){ body.t-paper .skills-list{columns:2} body.t-paper .job{margin-left:34px} body.t-paper .job:nth-of-type(even){margin-left:0;margin-right:34px} }
 

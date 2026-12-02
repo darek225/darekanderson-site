@@ -78,12 +78,20 @@
    - NEW CLIPS: eyes-open idle (ping-ponged in the encode), laugh,
      cold stare, head cock, slow nod, new smirk — ambient rotation is
      weighted, laugh rarest.
-   - GLASS: plates are more transparent (~.47 alpha) with a stronger
-     blur + backdrop brightness(.52) doing the darkening, so the
+   - GLASS: plates are more transparent (~.36 alpha, visual-fix) with
+     backdrop blur(10px) + brightness(.55) doing the darkening, so the
      contrast contract (plateContrast) still holds AA.
    - GLITCH: every 9-20s one hero window gets a 120-180ms micro-glitch
      (slice jitter + RGB fringe); occasionally one rides a transition.
-     Never during a reach, never under reduced motion. */
+     Never during a reach, never under reduced motion.
+   Hero-cuts pass (Dec 2, Darek: "my face loops very quickly and has
+   very noticeable cuts" + "it doesn't really look like me anymore"):
+   the hub is a chained REST CYCLE (see the block at SRC), the base
+   was re-anchored to his real photo, bridge stills are per-base, and
+   the worst clip tails were rebuilt as ping-pong constructions.
+   Full record: HERO_CUTS_REPORT.md. (The v3.1 notes above predate
+   this: idle no longer loops or ping-pongs, and no lutrgb gain pass
+   is used — hero-feel dropped it.) */
 (function(){
 "use strict";
 var win=document.getElementById("ah-window"); if(!win) return;
@@ -92,6 +100,34 @@ var screen=document.getElementById("ah-screen"),
     still=document.getElementById("ah-still");
 if(!vids[0]) return;
 var SRC={idle:"assets/video/hero-clips/idle.mp4","look-left":"assets/video/hero-clips/look-left-pp.mp4","look-right":"assets/video/hero-clips/look-right-pp.mp4","poke-left":"assets/video/hero-clips/poke-left.mp4","poke-right":"assets/video/hero-clips/poke-right.mp4","poke-nose":"assets/video/hero-clips/poke-nose.mp4","poke-top":"assets/video/hero-clips/poke-top.mp4","look-down":"assets/video/hero-clips/look-down.mp4","look-up":"assets/video/hero-clips/look-up.mp4",smirk:"assets/video/hero-clips/smirk.mp4","reach-poke":"assets/video/hero-clips/reach-poke.mp4",laugh:"assets/video/hero-clips/laugh.mp4",stare:"assets/video/hero-clips/stare.mp4",cock:"assets/video/hero-clips/cock.mp4",nod:"assets/video/hero-clips/nod.mp4"};
+/* ================= HERO-CUTS PASS (Dec 2) =================
+   - REST CYCLE: the hub is no longer one 3s loop. Logical "idle"
+     chains calm segments (REST_SEQ) through the poster bridge:
+     idle -> look-down -> idle -> look-up -> look-left -> look-right,
+     ~23s before the sequence repeats. Segments never loop; each
+     segment's "ended" advances the cycle. A spoke interrupts the
+     current segment and finishSpoke re-enters the cycle at it.
+   - RE-ANCHORED BASE: idle.mp4 and look-left-pp.mp4 were regenerated
+     from a still rebuilt out of Darek's real photo (the wide2 AI
+     still had drifted: darker sculpted hair, chiseled jaw). The
+     poster / #ah-still (android-neutral.jpg) is the NEW base's
+     frame. Remaining clips still derive from the wide2 base, so the
+     bridge still is PER-BASE: it fades in wearing the OUTGOING
+     clip's base still, swaps to the INCOMING clip's base still
+     under the dip, then fades out. Cross-base bridges hold the dip
+     longer (900ms) to cover the still swap. Old-base still:
+     android-neutral-wide2.jpg. See HERO_CUTS_REPORT.md.
+   - CUTS: look-down / look-up / poke-left / poke-nose / poke-right /
+     poke-top were rebuilt as ping-pong / hold constructions from
+     their raws so every tail lands on the same near-neutral frame
+     as its head (worst tail was 11.89, now <= ~4.7). */
+var REST_SEQ=["idle","look-down","idle","look-up","look-left","look-right"];
+var restIdx=0, hubSeg="idle", curFile=SRC.idle;
+var NEW_FILES={"idle.mp4":1,"look-left-pp.mp4":1};
+var STILLS={new:"assets/photos/android-neutral.jpg", old:"assets/photos/android-neutral-wide2.jpg"};
+function baseOfFile(f){ return NEW_FILES[(f||"").split("/").pop()] ? "new" : "old"; }
+function hubFile(){ return SRC[REST_SEQ[restIdx%REST_SEQ.length]]; }
+if(typeof Image!=="undefined") [STILLS.new,STILLS.old].forEach(function(s){ var im=new Image(); im.src=s; });
 var reduce=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var saveData=!!(navigator.connection && navigator.connection.saveData);
 var log=[], cur=0, current="idle", pending=null, queued=null, busy=false, clipsReady=false;
@@ -123,7 +159,8 @@ var TAGLINE_LINES=[
 })();
 function active(){return vids[cur];} function idleEl(){return vids[1-cur];}
 window.__androidTest={
-  state:function(){return {current:current,busy:busy,pending:pending,queued:queued,bridging:bridging,pstate:pstate,spokesStarted:spokesStarted,dropped:droppedReqs,stillOn:!!(still&&still.classList.contains("ah-on")),lastAmbient:lastAmbient,aim:{x:aimTgt.x,y:aimTgt.y,z:aimTgt.z,on:aimOn},playing:!active().paused,src:(active().currentSrc||"").split("/").pop()};},
+  state:function(){return {current:current,busy:busy,pending:pending,queued:queued,bridging:bridging,pstate:pstate,spokesStarted:spokesStarted,dropped:droppedReqs,stillOn:!!(still&&still.classList.contains("ah-on")),lastAmbient:lastAmbient,aim:{x:aimTgt.x,y:aimTgt.y,z:aimTgt.z,on:aimOn},playing:!active().paused,src:(active().currentSrc||"").split("/").pop(),restIdx:restIdx,hubSeg:hubSeg,stillSrc:still?String(still.getAttribute("src")||"").split("/").pop():""};},
+  rest:function(){return {idx:restIdx,seg:hubSeg,seq:REST_SEQ.slice()};},
   log:function(){return log.slice();},
   poke:function(zone){ return requestSpoke(zone==="left"?"poke-left":zone==="right"?"poke-right":zone==="top"?"poke-top":"poke-nose", true); },
   look:function(dir){ return requestSpoke(dir==="left"?"look-left":"look-right", false); },
@@ -150,6 +187,11 @@ if(reduce||saveData){
   setTimeout(sampleAmbient,700);
 } else {
   var pr=vids[0].play(); if(pr&&pr.catch) pr.catch(function(){log.push("autoplay-blocked");});
+  /* the markup element loops idle.mp4 natively; the rest cycle owns
+     it now: kill the native loop and join the cycle on "ended" */
+  vids[0].loop=false;
+  var h0=function(){ vids[0].removeEventListener("ended",h0); if(vids[0]._spokeH===h0) vids[0]._spokeH=null; restIdx++; bridgeTo("idle"); };
+  vids[0]._spokeH=h0; vids[0].addEventListener("ended",h0);
   preload(function(){clipsReady=true; log.push("spokes-preloaded");});
   armAmbient();
   /* ambient light: sample the playing scene ~2fps while the hero is
@@ -173,8 +215,8 @@ function preload(done){
    into CSS variables on #ah-window (--ah-edge luminous edge color,
    --ah-tint glass wash, --ah-glow edge-glow strength). The clamp is
    the readability contract: edge lightness is pinned at 0.66, tint
-   saturation is capped, and the plate stack (hero-feel: ~.47-alpha
-   near-black navy over a backdrop-filter brightness(.52) backdrop)
+   saturation is capped, and the plate stack (visual-fix: ~.36-alpha
+   near-black navy over a backdrop-filter brightness(.55) backdrop)
    keeps plateContrast() (worst case: plate composited over the
    sampled scene itself) at AA for the menu text at any scene
    extreme — asserted in the harness. Sampling pauses when the
@@ -226,14 +268,14 @@ function relLum(r,g,b){
   return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b);
 }
 function plateContrast(ar,ag,ab,dr,dg,db){
-  /* worst case, hero-feel plates: the glass is now ~.47 alpha over a
-     backdrop the CSS darkens with backdrop-filter brightness(.52)
-     (plus blur), then a .14 tint wash. Model exactly that: scene is
-     dimmed to 52% by the backdrop filter, the near-black navy base
-     (6,19,33) composites at .47 over it, tint wash at .14 on top.
+  /* worst case, visual-fix plates: the glass is now ~.36 alpha over a
+     backdrop the CSS darkens with backdrop-filter brightness(.55)
+     (plus blur), then a .10 tint wash. Model exactly that: scene is
+     dimmed to 55% by the backdrop filter, the near-black navy base
+     (6,19,33) composites at .36 over it, tint wash at .10 on top.
      Text is the menu's #dceefb. Returns the WCAG contrast ratio. */
   var cl=clampAmbient(ar,ag,ab,dr,dg,db), t=cl.tintRgb;
-  var pr=(6*.47+(ar*.52)*.53)*.86+t[0]*.14, pg=(19*.47+(ag*.52)*.53)*.86+t[1]*.14, pb=(33*.47+(ab*.52)*.53)*.86+t[2]*.14;
+  var pr=(6*.36+(ar*.55)*.64)*.90+t[0]*.10, pg=(19*.36+(ag*.55)*.64)*.90+t[1]*.10, pb=(33*.36+(ab*.55)*.64)*.90+t[2]*.10;
   var lt=relLum(220,238,251), lp=relLum(pr,pg,pb);
   return Math.round(((lt+0.05)/(lp+0.05))*100)/100;
 }
@@ -275,38 +317,47 @@ var bridging=false, bridgeNext=null;
 function bridgeTo(name){
   if(bridging){ bridgeNext={name:name}; return; }
   bridging=true;
+  /* per-base bridge stills: fade in wearing the OUTGOING clip's base,
+     swap to the INCOMING clip's base under the dip, fade out over it.
+     Hub entries resolve their file through the rest cycle. */
+  var inFile=(name==="idle") ? hubFile() : SRC[name];
+  var outBase=baseOfFile(curFile), inBase=baseOfFile(inFile), crossBase=(inBase!==outBase);
+  if(still && still.getAttribute("src")!==STILLS[outBase]) still.src=STILLS[outBase];
   if(screen&&screen.classList){
     screen.classList.add("ah-dip");
-    setTimeout(function(){ screen.classList.remove("ah-dip"); },300);
+    setTimeout(function(){ screen.classList.remove("ah-dip"); }, crossBase?900:300);
   }
   if(!reduce && Math.random()<0.3) setTimeout(function(){ glitchOnce(110); },430);
   var reveal=function(){
     var from=active(), to=idleEl();
     if(from._spokeH){ from.removeEventListener("ended",from._spokeH); from._spokeH=null; }
     from.pause(); from.classList.remove("ah-on");
-    to.loop=(name==="idle");
+    to.loop=false; /* nothing loops any more: the hub chains segments */
     var start=function(){
       to.currentTime=0;
       var p=to.play(); if(p&&p.catch) p.catch(function(){});
       to.classList.add("ah-on");
-      cur=1-cur; current=name; busy=(name!=="idle");
-      if(name==="idle") pstate=S_IDLE;
+      cur=1-cur; current=name; curFile=inFile; busy=(name!=="idle");
+      if(name==="idle"){ pstate=S_IDLE; hubSeg=REST_SEQ[restIdx%REST_SEQ.length]; }
       else if(name==="reach-poke") pstate=S_REACH;
       else if(pstate!==S_REACH) pstate=S_SPOKE;
-      log.push("play:"+name);
+      log.push("play:"+name+(name==="idle"?("("+hubSeg+")"):""));
       if(name==="reach-poke"&&reachStartHook){ var hk2=reachStartHook; reachStartHook=null; hk2(); }
       if(name!=="idle"){
         var h=function(){ to.removeEventListener("ended",h); if(to._spokeH===h) to._spokeH=null; finishSpoke(); };
         to._spokeH=h; to.addEventListener("ended",h);
+      } else {
+        var hh=function(){ to.removeEventListener("ended",hh); if(to._spokeH===hh) to._spokeH=null; restIdx++; bridgeTo("idle"); };
+        to._spokeH=hh; to.addEventListener("ended",hh);
       }
-      if(still) still.classList.remove("ah-on");
+      if(still){ if(still.getAttribute("src")!==STILLS[inBase]) still.src=STILLS[inBase]; still.classList.remove("ah-on"); }
       setTimeout(function(){
         bridging=false;
         if(bridgeNext){ var bn=bridgeNext; bridgeNext=null; bridgeTo(bn.name); }
       },470);
     };
-    if((to.getAttribute("src")||"").indexOf(SRC[name])===-1 || to.readyState<2){
-      to.src=SRC[name];
+    if((to.getAttribute("src")||"").indexOf(inFile)===-1 || to.readyState<2){
+      to.src=inFile;
       var done=false;
       to.addEventListener("canplay",function h(){ to.removeEventListener("canplay",h); if(!done){done=true;start();} });
       setTimeout(function(){ if(!done){done=true;start();} },450);
