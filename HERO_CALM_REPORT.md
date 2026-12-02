@@ -158,9 +158,14 @@ watchdog, post-poke return to the plain idle segment.
 
 ## 9. Live verification
 
-(Completed after merge — production sha256 compared against the
-shipped files; see the addendum line at the bottom of this report
-once pushed.)
+Merged to main as `8307513` (hero-calm contained origin/main
+`fed67a7`; pushed via refspec because `main` is checked out in the
+defectfix worktree). Production verified **2026-12-02 20:39 UTC
+(15:39 ET)**: `https://www.darekanderson.me/assets/android-hero.js`
+sha256 prefix `d37f3cc900f08e8a` and
+`https://www.darekanderson.me/assets/video/hero-clips/idle.mp4`
+sha256 prefix `4dff689a1e006a94` — both byte-identical (`cmp`) to
+the shipped files on the first fetch after the push.
 
 Not verified here: the lived feel in a real browser (no browser in
 this lane) — the 30s rest read is measured (frame steps, pose
