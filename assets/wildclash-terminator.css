@@ -1,0 +1,257 @@
+/* WILDCLASH — TERMINATOR VISION (page-specific, loads last on work/wildclash.html only)
+   T-800 targeting HUD as a 90s game: red-on-black readouts, chrome accents,
+   scanlines, chunky pixel type, targeting brackets, dithered limited palette.
+   READABILITY CONTRACT: body copy always sits on solid #0b0b0b panels,
+   #f2f2f2 text (17.6:1), 16px/1.65. All animation lives in the chrome —
+   header, frames, HUD widgets — never behind paragraphs. */
+
+/* ---------- palette + component vars (overrides t-flash) ---------- */
+body.t-terminator{
+  --bg:#000000; --bg2:#000000; --panel:#0b0b0b; --panel2:#101010;
+  --ink:#f2f2f2; --muted:#c9c9c9; --accent:#ff4d42; --accent2:#ffb000;
+  --line:#6a7076; --link:#ff8a70; --rad:0px; --pagew:980px;
+  --fd:'Silkscreen','Archivo Black',Arial,sans-serif;
+  --fb:Verdana,Geneva,Tahoma,sans-serif;
+  --fm:'Courier New',Courier,monospace;
+  --btn1a:#ff4d42; --btn1b:#c1170d; --btn2a:#ffb000; --btn2b:#c07f00;
+  --btn3a:#ff4d42; --btn3b:#c1170d;
+  --shadow:0 0 0 1px #000, 6px 6px 0 rgba(255,77,66,.22);
+  background:#000;
+  background-image:
+    radial-gradient(900px 480px at 50% -120px,rgba(255,30,18,.14),transparent 70%),
+    linear-gradient(rgba(255,77,66,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,77,66,.045) 1px,transparent 1px);
+  background-size:auto,44px 44px,44px 44px;
+  color:var(--ink); font-size:16px;
+}
+::selection{background:#ff4d42;color:#000}
+
+/* kill inherited noise/motion that hurt reading:
+   pass2 halftone dots, pass3 H1 opacity pulse, ghost outline word */
+body.t-terminator .project-head::before{display:none}
+body.t-terminator .chapter-title{animation:none;font-style:normal}
+
+/* ---------- CRT scanlines: baked into the red chrome bars only, NEVER over copy ----------
+   (No page-wide veil: paragraphs sit on flat solid panels, untouched.
+   The scanline layer is composited into the scanner-head + case-label
+   backgrounds directly, below.) */
+
+/* ---------- nav: black HUD bar ---------- */
+body.t-terminator .site-nav{
+  background:#000;border-bottom:3px solid #ff4d42;border-radius:0;
+  box-shadow:0 4px 0 rgba(255,77,66,.25);margin-top:0;
+}
+body.t-terminator .nav-brand{
+  font-family:var(--fm);font-weight:700;letter-spacing:2px;color:#fff;text-transform:uppercase;
+}
+body.t-terminator .nav-brand::before{content:"◉ ";color:#ff4d42}
+body.t-terminator .nav-link{
+  background:#0b0b0b;color:#f2f2f2;border:1px solid #6a7076;border-radius:0;
+  font-family:var(--fm);letter-spacing:1px;
+}
+body.t-terminator .nav-link:hover{border-color:#ff4d42;color:#ff4d42;transform:none}
+body.t-terminator .nav-link.active,body.t-terminator .nav-link.p3-active{
+  background:#ff4d42;color:#000;border-color:#ff4d42;outline:none;
+}
+body.t-terminator .p3-clock{border-color:#6a7076;color:#ffb000;border-radius:0;background:#000}
+body.t-terminator .p3-progress{background:#ff4d42}
+body.t-terminator .kit-marquee{background:#000;color:#f2f2f2;border-bottom:1px solid #ff4d42}
+body.t-terminator .kit-marquee b{color:#ff4d42}
+body.t-terminator .kit-marquee .mq-sep{color:#ffb000}
+
+/* ---------- HUD header bar ---------- */
+.wc-hudbar{
+  display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;
+  border:2px solid #ff4d42;background:#000;color:#ff4d42;
+  font-family:var(--fm);font-size:12px;font-weight:700;letter-spacing:2px;
+  padding:8px 12px;margin:14px 0 18px;text-transform:uppercase;
+}
+.wc-hudbar .wc-rec{color:#fff}
+.wc-hudbar .wc-rec::before{content:"● ";color:#ff2a1e;animation:wc-blink 1.2s steps(1) infinite}
+.wc-hudbar .wc-mode{color:#ffb000}
+@keyframes wc-blink{50%{opacity:.15}}
+
+/* ---------- title block ---------- */
+body.t-terminator .entry-no{font-family:var(--fm);color:#ffb000;font-size:13px;letter-spacing:3px}
+body.t-terminator .entry-no::before{content:"▸ TARGET FILE: ";color:#ff4d42}
+body.t-terminator .chapter-title{
+  font-family:var(--fd);color:#fff;font-size:clamp(34px,7.5vw,58px);line-height:1.04;
+  letter-spacing:1px;text-transform:uppercase;position:relative;
+  text-shadow:3px 3px 0 #c1170d, 6px 6px 0 rgba(255,77,66,.25);
+}
+/* glitch slices: copies of the title, shown only in brief flicker windows */
+body.t-terminator .chapter-title .wc-glitch{
+  position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;
+  color:#fff;text-shadow:-3px 0 #ff2a1e, 3px 0 #35e0e6;
+}
+body.t-terminator .chapter-title .wc-glitch.g1{clip-path:inset(12% 0 62% 0)}
+body.t-terminator .chapter-title .wc-glitch.g2{clip-path:inset(58% 0 8% 0)}
+body.t-terminator .chapter-title{animation:wc-glitch-a 4.7s steps(1) infinite}
+body.t-terminator .chapter-title .wc-glitch{animation:wc-glitch-b 4.7s steps(1) infinite}
+@keyframes wc-glitch-a{0%,91.9%,94.1%,100%{transform:none}92%{transform:translate(2px,-1px)}93.2%{transform:translate(-2px,1px)}}
+@keyframes wc-glitch-b{0%,91.9%,94.1%,100%{opacity:0;transform:none}92%{opacity:.9;transform:translate(-4px,0)}93.2%{opacity:.9;transform:translate(4px,0)}}
+body.t-terminator .chapter-gloss{color:#e6e6e6;font-size:16px;max-width:62ch}
+body.t-terminator .slop-line{
+  font-family:var(--fm);font-weight:700;font-size:17px;line-height:1.5;color:#ffb000;
+  border-left:4px solid #ff4d42;background:#0b0b0b;padding:10px 14px;max-width:62ch;
+}
+body.t-terminator .double-rule{border-top:3px solid #ff4d42;border-bottom:1px solid #6a7076;opacity:1}
+
+/* stamps become flat HUD chips: no rotation, no star string */
+body.t-terminator .stamp{
+  background:#000;color:#ff4d42;border:2px solid #ff4d42;border-radius:0;
+  transform:none;font-family:var(--fm);letter-spacing:2px;
+}
+body.t-terminator .project-stamp .stamp::after{content:""}
+body.t-terminator .project-link a{color:#ff8a70;font-family:var(--fm);letter-spacing:1px}
+body.t-terminator a{color:var(--link)}
+body.t-terminator a:hover{color:#ffb000}
+
+/* pixel endoskull mount (SVG injected by wildclash-terminator.js) */
+.wc-endo{width:92px;height:auto;flex:none;image-rendering:pixelated}
+.wc-endo svg{display:block;width:100%;height:auto}
+.wc-head-flex{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.wc-head-flex .opener{flex:1;min-width:260px}
+
+/* ---------- screenshot plate: targeting frame ---------- */
+body.t-terminator .photo-frame{
+  border:2px solid #6a7076;border-radius:0;background:#000;box-shadow:8px 8px 0 rgba(255,77,66,.18);
+  overflow:visible;
+}
+body.t-terminator .photo-frame img{filter:contrast(1.06) saturate(.92)}
+body.t-terminator .photo-caption{
+  background:#000;color:#ffb000;border-top:1px solid #ff4d42;
+  font-family:var(--fm);font-size:11.5px;letter-spacing:1.5px;
+}
+/* corner brackets */
+.wc-brackets{position:absolute;inset:-9px;pointer-events:none;z-index:3}
+.wc-brackets i{position:absolute;width:26px;height:26px;border:3px solid #ff4d42}
+.wc-brackets i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}
+.wc-brackets i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+.wc-brackets i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}
+.wc-brackets i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+/* red scan sweep across the plate only */
+.wc-scanline{
+  position:absolute;left:0;right:0;top:0;height:3px;z-index:2;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#ff2a1e 18%,#ff2a1e 82%,transparent);
+  box-shadow:0 0 14px 3px rgba(255,42,30,.55);opacity:0;
+  animation:wc-sweep 7s linear infinite;
+}
+@keyframes wc-sweep{0%,72%{top:0;opacity:0}74%{opacity:1}94%{top:calc(100% - 3px);opacity:1}96%,100%{top:calc(100% - 3px);opacity:0}}
+
+/* ---------- index card -> TARGET DATA readout ---------- */
+body.t-terminator .index-card{
+  border:2px solid #6a7076;border-radius:0;background:#0b0b0b;box-shadow:6px 6px 0 rgba(255,77,66,.18);
+}
+body.t-terminator .index-card-head{
+  font-family:var(--fm);color:#000;background:#ff4d42;letter-spacing:2px;font-size:12.5px;
+  margin:-12px -14px 12px;padding:7px 12px;
+}
+body.t-terminator .index-card-rows dt{font-family:var(--fm);color:#ffb000;font-size:12px;min-width:96px}
+body.t-terminator .index-card-rows dd{font-family:var(--fm);font-size:14.5px;color:#f2f2f2}
+
+/* ---------- TARGETING COMPUTER (scanner widget) ---------- */
+.wc-scanner{
+  border:2px solid #ff4d42;background:#0b0b0b;margin:0 0 20px;padding:0;
+  box-shadow:8px 8px 0 rgba(255,77,66,.18);
+}
+.wc-scanner-head{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),#ff4d42;
+  color:#000;font-family:var(--fm);font-weight:700;letter-spacing:2px;
+  font-size:12.5px;padding:7px 12px;
+}
+.wc-scan-btn{
+  font-family:var(--fm);font-weight:700;letter-spacing:2px;font-size:12.5px;cursor:pointer;
+  background:#000;color:#ff4d42;border:2px solid #000;padding:6px 14px;
+}
+.wc-scan-btn:hover,.wc-scan-btn:focus-visible{background:#ffb000;color:#000}
+.wc-readout{
+  margin:0;padding:12px 14px;min-height:118px;white-space:pre-wrap;
+  font-family:var(--fm);font-size:14px;line-height:1.6;color:#ffb000;
+  background:
+    repeating-linear-gradient(0deg,rgba(255,176,0,.05) 0 2px,transparent 2px 4px),#050403;
+}
+.wc-readout .wc-r{color:#ff4d42}.wc-readout .wc-a{color:#ffb000}.wc-readout .wc-w{color:#f2f2f2}
+.wc-targets{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;border-top:1px solid #6a7076}
+.wc-target-btn{
+  font-family:var(--fm);font-size:12px;font-weight:700;letter-spacing:1.5px;cursor:pointer;
+  background:#000;color:#f2f2f2;border:1.5px solid #6a7076;padding:8px 12px;border-radius:0;
+}
+.wc-target-btn:hover{border-color:#ff4d42;color:#ff4d42}
+.wc-target-btn[aria-pressed="true"]{background:#ff4d42;color:#000;border-color:#ff4d42}
+/* lock-on flash on the targeted panel */
+@keyframes wc-lock{0%,100%{box-shadow:6px 6px 0 rgba(255,77,66,.18)}25%,75%{box-shadow:0 0 0 3px #ff2a1e,0 0 26px rgba(255,42,30,.55)}}
+body.t-terminator .tab-panel.wc-locked{animation:wc-lock .9s steps(2) 2;border-color:#ff2a1e}
+
+/* ---------- case panels: stacked TARGET FILEs, all visible ---------- */
+body.t-terminator .tab-list{display:none !important} /* de-tabbed by JS too; CSS is the belt to its braces */
+body.t-terminator .tab-panel{
+  display:block !important;border:2px solid #6a7076;border-radius:0;background:#0b0b0b;
+  box-shadow:6px 6px 0 rgba(255,77,66,.16);padding:0 18px 16px;margin:0 0 20px;
+}
+body.t-terminator .tab-panel p{font-size:16px;line-height:1.65;color:#f2f2f2;max-width:66ch;margin:0 0 10px}
+body.t-terminator .case-label{
+  font-family:var(--fm);font-weight:700;font-size:19px;letter-spacing:3px;color:#000;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px),linear-gradient(90deg,#ff4d42 0 62%,#8f0f08 62% 100%);
+  margin:0 -18px 14px;padding:9px 14px;
+}
+body.t-terminator .case-label::before{content:"▸ ";color:#000}
+.wc-threat{
+  font-family:var(--fm);font-size:12.5px;font-weight:700;letter-spacing:1.5px;color:#ffb000;
+  border:1px dashed #ffb000;background:#000;padding:7px 10px;margin:0 0 12px;text-transform:uppercase;
+}
+.wc-threat b{color:#ff4d42}
+
+/* ---------- case nav / footer ---------- */
+body.t-terminator .case-nav{border-top:3px solid #ff4d42}
+body.t-terminator .case-nav a{
+  border:1.5px solid #6a7076;border-radius:0;background:#000;color:#f2f2f2;
+  font-family:var(--fm);font-size:13px;letter-spacing:1px;padding:9px 14px;
+}
+body.t-terminator .case-nav a:hover{border-color:#ff4d42;color:#ff4d42}
+body.t-terminator .colophon{border-top:2px dashed #6a7076}
+body.t-terminator .colophon p{color:#c9c9c9;font-size:13.5px}
+body.t-terminator .link-label{font-family:var(--fm);color:#ffb000;font-size:11.5px}
+body.t-terminator .foot-nav{border-top:1px solid #6a7076}
+body.t-terminator .foot-nav a{color:#c9c9c9}
+body.t-terminator .foot-nav a:hover{color:#ff4d42}
+body.t-terminator .share-btn,body.t-terminator .share-copy{
+  border-radius:0;font-family:var(--fm);letter-spacing:1.5px;
+  background:#000;color:#ff4d42;border:1.5px solid #ff4d42;box-shadow:none;
+}
+body.t-terminator .share-row a{border-radius:0;font-family:var(--fm);color:#ff8a70;background:#000;border-color:#6a7076}
+
+/* ---------- pass3/kit chrome, re-skinned ---------- */
+body.t-terminator .p3-orbit{
+  background:#000;border:2px solid #ff4d42;color:#ff4d42;border-radius:0;
+  box-shadow:4px 4px 0 rgba(255,77,66,.3);
+}
+body.t-terminator .p3-orbit svg{fill:#ff4d42}
+body.t-terminator .p3-orbit svg circle{fill:#ffb000}
+body.t-terminator .p3-otp{background:#0b0b0b;border:2px solid #6a7076;border-radius:0}
+body.t-terminator .p3-otp-head{color:#ff4d42;font-family:var(--fm);letter-spacing:2px}
+body.t-terminator .p3-otp-list a{color:#ff8a70}
+body.t-terminator .p3-otp-list a.p3-otp-on{color:#ffb000;border-bottom-color:#ffb000}
+body.t-terminator .p3-tilt::after{display:none} /* no pointer glare over copy */
+body.t-terminator .to-top{border-radius:0;background:#000;color:#ff4d42;border:2px solid #ff4d42}
+body.t-terminator .scroll-progress{background:#ff4d42}
+/* NO POPUPS on WildClash, by standing rule: pill + veil are removed by JS;
+   this hides any straggler frame before the JS runs. */
+body.t-terminator .hire-pill,body.t-terminator .pop-veil{display:none !important}
+
+/* ---------- small screens ---------- */
+@media (max-width:640px){
+  .wc-endo{width:64px}
+  body.t-terminator .case-label{font-size:16px}
+  .wc-readout{font-size:13px;min-height:104px}
+  body.t-terminator .chapter-title{text-shadow:2px 2px 0 #c1170d}
+}
+
+/* ---------- reduced motion: static HUD, everything readable ---------- */
+@media (prefers-reduced-motion: reduce){
+  body.t-terminator .chapter-title,body.t-terminator .chapter-title .wc-glitch,
+  .wc-hudbar .wc-rec::before,.wc-scanline{animation:none !important}
+  body.t-terminator .chapter-title .wc-glitch{display:none}
+  .wc-scanline{display:none}
+}

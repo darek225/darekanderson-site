@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f1f1f1">
+<meta name="theme-color" content="#000000">
 <title>WildClash Arena: Darek Anderson</title>
 <meta name="description" content="WildClash Arena: an automated YouTube Shorts factory that publishes two videos a day, produced end to end without me. The case file: built, what broke, how it is judged, results.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/web2.css"><link rel="stylesheet" href="../assets/pass2.css"><link rel="stylesheet" href="../assets/pass3.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Silkscreen:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/web2.css"><link rel="stylesheet" href="../assets/pass2.css"><link rel="stylesheet" href="../assets/pass3.css"><link rel="stylesheet" href="../assets/wildclash-terminator.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Darek Anderson">
 <meta property="og:url" content="https://darekanderson-site.vercel.app/work/wildclash.html">
@@ -38,7 +38,7 @@
 }
 </script>
 </head>
-<body class="t-flash">
+<body class="t-flash t-terminator">
 <a class="skip-link" href="#main">Skip to content</a>
 
 <div class="page">
@@ -58,6 +58,8 @@
 
   <article class="project">
     <header class="project-head">
+      <div class="wc-hudbar" aria-hidden="true"><span>TERMINATOR VISION // TARGETING DISPLAY</span><span class="wc-mode">MODE: THREAT ASSESSMENT</span><span class="wc-rec">REC ● OPTICS ONLINE</span></div>
+      <div class="wc-head-flex">
       <div class="opener">
         <p class="entry-no">EXP-07</p>
         <h1 class="chapter-title">WildClash Arena</h1>
@@ -65,11 +67,15 @@
         <p class="slop-line">It's AI slop. It's dogshit. That's the point: you can literally make AI dogshit, I do 0 work, and it gets me views.</p>
         <div class="double-rule" aria-hidden="true"></div>
       </div>
+      <div class="wc-endo" aria-hidden="true"></div>
+      </div>
       <p class="project-stamp"><span class="stamp stamp-large">LIVE PIPELINE</span> <span class="stamp stamp-large">PROOF OF CONCEPT</span></p>
       <p class="project-link"><a href="https://www.youtube.com/@WildClashArenaHQ">youtube.com/@WildClashArenaHQ</a></p>
     </header>
 
     <figure class="photo-frame specimen-art">
+      <span class="wc-brackets" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="wc-scanline" aria-hidden="true"></span>
       <img src="../assets/screenshots/wildclash.jpg" alt="WildClash Arena YouTube channel page" width="1280" height="800" loading="eager">
       <figcaption class="photo-caption">PLATE 01, SCREENSHOT, YOUTUBE.COM/@WILDCLASHARENAHQ, OCT 2026</figcaption>
     </figure>
@@ -83,21 +89,37 @@
       </dl>
     </aside>
 
+    <section class="wc-scanner" aria-label="Targeting computer">
+      <div class="wc-scanner-head"><span>◎ TARGETING COMPUTER // THREAT ASSESSMENT</span><button class="wc-scan-btn" id="wc-scan-btn" type="button">▸ SCAN</button></div>
+      <div class="wc-readout" id="wc-readout" role="status">OPTICS ONLINE. SELECT A TARGET, OR HIT SCAN.</div>
+      <div class="wc-targets" role="group" aria-label="Targets">
+        <button class="wc-target-btn" type="button" aria-pressed="false">TARGET 01 // BUILD</button>
+        <button class="wc-target-btn" type="button" aria-pressed="false">TARGET 02 // BROKE</button>
+        <button class="wc-target-btn" type="button" aria-pressed="false">TARGET 03 // JUDGE</button>
+        <button class="wc-target-btn" type="button" aria-pressed="false">TARGET 04 // RESULTS</button>
+        <button class="wc-target-btn" type="button" aria-pressed="false">TARGET 05 // CHANNEL</button>
+      </div>
+    </section>
+
     <div class="case-tabs" data-tabs>
       <section class="tab-panel" id="panel-built">
         <h2 class="case-label">BUILT</h2>
+        <p class="wc-threat"><b>Threat assessment //</b> Fully automated — human input: zero — publish slots 09:00 + 17:00 ET</p>
         <p>A pipeline that writes scripts, sources footage, cuts to the beat, adds captions and sound, and publishes two Shorts a day at 09:00 and 17:00. An episode bank and a factory service keep the queue ahead of the publish slots.</p>
       </section>
       <section class="tab-panel" id="panel-broke">
         <h2 class="case-label">WHAT BROKE</h2>
+        <p class="wc-threat"><b>Damage report //</b> VM replaced — episodes killed mid-render — bank hit 0 of 3 — one publish slot lost</p>
         <p>The VM underneath it kept getting replaced, which killed episodes mid-render and wiped the systemd timers. One night the episode bank hit 0 of 3 and a publish slot was lost. Recovery is now a canonical reinstall script for the timers, and the bank refills ahead of schedule instead of just in time.</p>
       </section>
       <section class="tab-panel" id="panel-judge">
         <h2 class="case-label">HOW I JUDGE IT</h2>
+        <p class="wc-threat"><b>Surveillance //</b> Factory heartbeat monitored — watchdog wakes the operator only on a stale heartbeat or a low bank</p>
         <p>The factory heartbeat is the judge: every cycle writes a timestamped result, and a watchdog wakes me only when the heartbeat goes stale or the bank runs low. Comment checks run as a wake-only hook with a cheap model giving a logged second opinion; the deterministic gate stays in charge.</p>
       </section>
       <section class="tab-panel" id="panel-results">
         <h2 class="case-label">RESULTS</h2>
+        <p class="wc-threat"><b>Confirmed //</b> 51 subscribers — 37,569 views — factory 14 of 14 — bank 3 of 3 — zero escapes (Nov 16, 2026 review)</p>
         <p>The stock factory still produces and publishes on schedule. In November 2026 a Blender pilot (1,000 rats vs 1 lion, custom script and render) changed the direction: episodes are going custom on the inside, at the cadence the GPU allows, with the factory keeping the outside (queue, bank, QC, uploads) and the stock bank as backup.</p>
         <p>As of the Nov 16, 2026 weekly review: 51 subscribers, 37,569 views, factory 14 of 14, bank 3 of 3, zero escapes. Field note N&ordm; 32 has the record.</p>
       </section>
@@ -134,5 +156,6 @@
 </div><!-- /.page -->
 <script src="../assets/enhance.js" defer></script>
 <script src="../assets/kit.js" defer></script><script src="../assets/pass3.js" defer></script>
+<script src="../assets/wildclash-terminator.js" defer></script>
 </body>
 </html>
