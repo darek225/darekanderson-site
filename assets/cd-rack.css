@@ -313,6 +313,12 @@ body.cdr3d-full .foot { display: none; }
   box-shadow: 0 -14px 34px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.22), inset 0 -2px 0 rgba(0,0,0,.55);
 }
 .cdr3d-bar-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+/* the disc bank scrolls inside its slot instead of growing the bar */
+#cdr3d-album-btns {
+  display: flex; flex-wrap: wrap; gap: 5px; align-content: flex-start;
+  max-height: 116px; overflow-y: auto; padding: 2px 4px 4px 2px;
+  scrollbar-width: thin; scrollbar-color: #6b5a33 #17181a;
+}
 .cdr3d-bar-label {
   font-family: "Arial Black", Arial, sans-serif; font-size: 9.5px; letter-spacing: .26em; color: #c9ae74;
   margin-right: 2px; text-shadow: 0 1px 0 rgba(0,0,0,.8);

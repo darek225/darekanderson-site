@@ -378,7 +378,7 @@ async function init() {
     return g;
   }
   // scope-trace panel: an oscilloscope wave over a dot grid, amber on black
-  artPanel(2.7, 1.8, -3.1, 5.95, (ctx, w, h) => {
+  artPanel(2.1, 1.4, 1.95, 6.35, (ctx, w, h) => {
     ctx.fillStyle = "#0b0d0c"; ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = "rgba(150,255,200,0.13)";
     for (let x = 16; x < w; x += 24) for (let y = 16; y < h; y += 24) ctx.fillRect(x, y, 2, 2);
@@ -392,7 +392,7 @@ async function init() {
     ctx.stroke();
   });
   // horizon-arcs panel: concentric period arcs sinking into dark red-brown
-  artPanel(1.9, 2.5, 3.35, 5.75, (ctx, w, h) => {
+  artPanel(1.9, 2.5, 4.6, 5.6, (ctx, w, h) => {
     const g = ctx.createLinearGradient(0, 0, 0, h);
     g.addColorStop(0, "#160f0a"); g.addColorStop(1, "#241109");
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
