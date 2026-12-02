@@ -4,7 +4,7 @@
    Caps: desktop <=46 particles, mobile <=22. Reduced motion: nothing runs. */
 (function(){
 "use strict";
-if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+var REDUCE = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 var mode=null, b=document.body;
 if (b.classList.contains("t-gloss")) mode="bubbles";
 else if (b.classList.contains("t-imperial")) mode="ash";
@@ -91,6 +91,46 @@ function drawSoapBubble(p){
   }
   p.ph=ph+.0025; /* iridescence slowly travels */
 }
+/* Vista aurora / PS3 XMB ribbons (Pass 3 defect pass addition, Darek
+   21:53-21:54 ET, reference frame: redesign-previews/pass3/ambient-loop-
+   reference.png). Wide GLASSY ribbons arcing in smooth S-curves across the
+   cyan field, rainbow gradient ALONG their length (pink->orange->gold->
+   green->cyan->blue->purple), translucent, bright glassy top edge, darker
+   lower edge. Drawn on this canvas BEFORE the soap bubbles each tick, so
+   the layer order is: CSS azure gradient (body) -> ribbons (canvas) ->
+   bubbles (canvas) -> page content (z-index above the fixed canvas).
+   Cost: 3 bands x ~90 sine points, no gradients rebuilt per point (one
+   linear gradient per band per frame). Pauses with the tab (vis flag). */
+function drawRibbons(t){
+  var bands=[
+    {base:.24, amp:30, len:.0038, sp:.50, w:92, ph:0.0, alpha:.34},
+    {base:.46, amp:38, len:.0031, sp:-.38, w:66, ph:2.2, alpha:.30},
+    {base:.66, amp:26, len:.0046, sp:.28, w:48, ph:4.4, alpha:.25}
+  ];
+  var stops=[[0,"255,120,200"],[.18,"255,170,90"],[.36,"250,230,120"],[.52,"130,235,150"],[.68,"80,200,235"],[.84,"90,140,250"],[1,"190,110,240"]];
+  bands.forEach(function(bd){
+    var grad=ctx.createLinearGradient(0,0,W,0);
+    stops.forEach(function(s){ grad.addColorStop(s[0],"rgba("+s[1]+","+bd.alpha+")"); });
+    var step=18, pts=[], x, y, w;
+    for(x=-20;x<=W+20;x+=step){
+      y=bd.base*H + Math.sin(x*bd.len + t*bd.sp + bd.ph)*bd.amp
+                  + Math.sin(x*bd.len*2.7 + bd.ph*2 - t*bd.sp*.6)*bd.amp*.3;
+      w=bd.w*(0.78+0.22*Math.sin(x*.002+bd.ph+t*bd.sp*.4));
+      pts.push([x,y,w]);
+    }
+    ctx.beginPath();
+    pts.forEach(function(p,i){ if(i===0) ctx.moveTo(p[0],p[1]-p[2]/2); else ctx.lineTo(p[0],p[1]-p[2]/2); });
+    for(var i=pts.length-1;i>=0;i--){ ctx.lineTo(pts[i][0],pts[i][1]+pts[i][2]/2); }
+    ctx.closePath(); ctx.fillStyle=grad; ctx.fill();
+    /* glassy highlight along the top edge, shade along the bottom edge */
+    ctx.beginPath();
+    pts.forEach(function(p,i){ if(i===0) ctx.moveTo(p[0],p[1]-p[2]/2+3); else ctx.lineTo(p[0],p[1]-p[2]/2+3); });
+    ctx.strokeStyle="rgba(255,255,255,.35)"; ctx.lineWidth=5; ctx.stroke();
+    ctx.beginPath();
+    pts.forEach(function(p,i){ if(i===0) ctx.moveTo(p[0],p[1]+p[2]/2-3); else ctx.lineTo(p[0],p[1]+p[2]/2-3); });
+    ctx.strokeStyle="rgba(20,60,140,.16)"; ctx.lineWidth=6; ctx.stroke();
+  });
+}
 for(var i=0;i<CAP;i++) ps.push(spawn(true));
 window.addEventListener("pointermove",function(e){mouse.x=e.clientX;mouse.y=e.clientY;});
 window.addEventListener("pointerdown",function(e){
@@ -107,11 +147,12 @@ window.addEventListener("pointerdown",function(e){
 window.addEventListener("pointerup",function(){mouse.down=false;});
 /* drag bubbles: while pointer down near a bubble, it follows */
 var vis=true; document.addEventListener("visibilitychange",function(){vis=!document.hidden;});
-function tick(){
+function tick(ts){
   requestAnimationFrame(tick);
   if(!vis) return;
   warpBoost*=.96;
   ctx.clearRect(0,0,W,H);
+  if(mode==="bubbles") drawRibbons((ts||0)/1000); /* ribbons BEHIND the bubbles */
   ps.forEach(function(p,i){
     var dx=p.x-mouse.x, dy=p.y-mouse.y, d=Math.hypot(dx,dy)||1;
     if(mode==="bubbles"){
@@ -144,6 +185,18 @@ function tick(){
       ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.29);ctx.fill();
     }
   });
+}
+if(REDUCE){
+  /* Reduced motion: no animation anywhere. On the gloss home page, paint ONE
+     static frame — ribbons + soap bubbles — so the Vista composition is
+     still present without movement. Other modes stay canvas-free as before. */
+  if(mode==="bubbles"){
+    ctx.clearRect(0,0,W,H);
+    drawRibbons(4.2);
+    ps.forEach(function(p){ drawSoapBubble(p); });
+  }
+  window.__bgTest={mode:mode,static:true,count:function(){return ps.length;},positions:function(){return ps.slice(0,3).map(function(p){return [Math.round(p.x),Math.round(p.y)];});}};
+  return;
 }
 tick();
 /* test hook */ window.__bgTest={mode:mode,count:function(){return ps.length;},positions:function(){return ps.slice(0,3).map(function(p){return [Math.round(p.x),Math.round(p.y)];});}};

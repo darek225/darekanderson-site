@@ -53,8 +53,13 @@
   else document.body.insertBefore(mq, document.body.firstChild);
 
   /* ---------- popup system ---------- */
+  var popScrollY = null;
   function openPop(kind, head, big, bodyHtml, actions) {
     closePop();
+    /* Defect fix (2026-12-01): never let opening/focusing the modal move the
+       page. Capture scroll, focus with preventScroll, restore if it moved. */
+    var savedY = window.pageYOffset || 0;
+    popScrollY = savedY;
     var veil = document.createElement("div");
     veil.className = "pop-veil";
     var pop = document.createElement("div");
@@ -93,13 +98,20 @@
     veil.addEventListener("click", function (e) { if (e.target === veil) closePop(); });
     document.addEventListener("keydown", escClose);
     document.body.appendChild(veil);
-    x.focus();
+    try { x.focus({ preventScroll: true }); } catch (e) { x.focus(); }
+    if (Math.abs((window.pageYOffset || 0) - savedY) > 2) window.scrollTo(0, savedY);
   }
   function escClose(e) { if (e.key === "Escape") closePop(); }
   function closePop() {
     var v = document.querySelector(".pop-veil");
     if (v) v.remove();
     document.removeEventListener("keydown", escClose);
+    /* Dismissing must not scroll either: if focus removal moved the page,
+       put it back where the reader was. */
+    if (popScrollY !== null && Math.abs((window.pageYOffset || 0) - popScrollY) > 2) {
+      window.scrollTo(0, popScrollY);
+    }
+    popScrollY = null;
   }
 
   /* ---------- contact / hire-me popup (site-wide) ---------- */
