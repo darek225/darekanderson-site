@@ -450,7 +450,7 @@ if(tabs && tabs.length){
 }
 
 window.__plTest = {
-  passes: 200,
+  passes: 220,
   clockText: function(){ return plClockLast; },
   clockFormat: function(d){ return plClockText(d || new Date()); },
   shuffleWired: !!(reroll && grid),

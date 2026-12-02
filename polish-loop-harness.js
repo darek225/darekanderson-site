@@ -1,6 +1,6 @@
-/* POLISH LOOP harness — verifies batches 1-10 (passes 1-200):
+/* POLISH LOOP harness — verifies batches 1-11 (passes 1-220):
    - index.html loads polish-loop.css (after alive.css) + polish-loop.js
-   - CSS is well-formed (balanced braces) and carries all 200 pass blocks
+   - CSS is well-formed (balanced braces) and carries all 220 pass blocks
    - the reduced-motion block kills every polish-loop animation
    - polish-loop.js runs clean in a stub DOM: taskbar clock appears in
      XP format, reroll click wires the feedback classes, shadow vars
@@ -41,7 +41,7 @@ ok("index.html loads polish-loop.js", html.includes('src="assets/polish-loop.js"
 let depth = 0, minDepth = 0;
 for (const ch of css) { if (ch === "{") depth++; if (ch === "}") depth--; if (depth < minDepth) minDepth = depth; }
 ok("CSS braces balanced", depth === 0 && minDepth === 0, "depth=" + depth);
-for (let n = 1; n <= 200; n++) {
+for (let n = 1; n <= 220; n++) {
   ok("CSS carries PASS " + n + " block", new RegExp("PASS " + n + " \\u2014").test(css));
 }
 const rm = css.slice(css.lastIndexOf("prefers-reduced-motion:reduce"));
@@ -153,7 +153,7 @@ vm.runInContext(js, sandbox);
 const T = sandbox.window.__plTest;
 
 ok("polish-loop.js executes in stub DOM", !!T);
-ok("test hook reports 200 passes", T && T.passes === 200);
+ok("test hook reports 220 passes", T && T.passes === 220);
 ok("clock element appended to tray", tray.children.length === 1 && tray.children[0].className === "pl-clock");
 ok("clock text is XP format", /^\d{1,2}:\d{2} [AP]M$/.test(T.clockText()), T.clockText());
 /* batch 5: the clock is a split-node build (pass 83) */
@@ -291,6 +291,36 @@ ok("scrap press present (pass 199)", css.includes(".era-medieval .scrap:active")
 ok("skip link palette rim present (pass 200)", css.includes(".pl-skip:focus-visible"));
 ok("machines target blink killed under reduced motion", rm.includes(".era-source:target .readout .row .name::before"));
 ok("batch-10 transitions killed under reduced motion", rm.includes(".era-doors .door h3 a,.ah-menu a"));
+
+/* ---------- batch 11: state-pass spot checks (CSS-only batch) ---------- */
+ok("stat figure press azure present (pass 201)", css.includes(".stat:active b{color:#0b76c4"));
+ok("filing edge half bleed present (pass 202)", css.includes(":not(:has(h3 a:focus-visible))")
+  && css.includes("inset 3px 0 6px rgba(0,0,128,.22)"));
+ok("sonar arrival ping present (pass 203)", css.includes(".era-aero:target .tank-hint::after{animation:pl-sonar 2.6s ease-out 1}"));
+ok("sonar arrival ping killed under reduced motion", rm.includes(".era-aero:target .tank-hint::after"));
+ok("readout stagger wash present (pass 204)", css.includes(".era-source:target .readout .row{background:rgba(255,102,0,.05)")
+  && css.includes("transition-delay:0s,.35s"));
+ok("start pill slow return present (pass 205)", css.includes(".xp-start:not(:active)")
+  && css.includes("filter .5s ease"));
+ok("fallout button title pairing present (pass 206)", css.includes(".door:has(.btn:active) h3{color:#ffb000}"));
+ok("pin shadow tighten present (pass 207)", css.includes(".scrap:active::after")
+  && css.includes("box-shadow:0 1px 2px rgba(0,0,0,.5)"));
+ok("pin transition killed under reduced motion", rm.includes(".era-medieval .scrap::after"));
+ok("menu pre-glow present (pass 208)", css.includes(".ah-menu a:focus-visible"));
+ok("badge letters resting focus present (pass 209)", css.includes(".term:focus-within .fbadge{letter-spacing:.06em}"));
+ok("ARCADE press step present (pass 210)", css.includes('a[href$="arcade.html"]:active'));
+ok("marquee touch hold present (pass 211)", css.includes(".foot-badges.pl-marquee-on:active .pl-mtrack"));
+ok("hint tap inversion present (pass 212)", css.includes(".tank-wrap:active .tank-hint"));
+ok("card art press settle present (pass 213)", css.includes(".card:active a.art img"));
+ok("stamp press present (pass 214)", css.includes(".scrap:active .stamp")
+  && css.includes("rotate(0) scale(.94)"));
+ok("SECTION press glow present (pass 215)", css.includes(".era-doors .door:active .no"));
+ok("door tick breath hold present (pass 216)", css.includes(".era-fallout .door:active .no{animation-play-state:paused}"));
+ok("scroll cue press flash present (pass 217)", css.includes(".ah-scroll:active{filter:brightness(1.45)}"));
+ok("tray middle light present (pass 218)", css.includes(".xp-tray:hover .xp-tdot:nth-child(2)"));
+ok("tray middle transition killed under reduced motion", rm.includes("xp-tdot:nth-child(2)"));
+ok("ornament press turn present (pass 219)", css.includes("rotate(225deg)"));
+ok("skip link press present (pass 220)", css.includes(".pl-skip:active{transform:translateY(1px)}"));
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
