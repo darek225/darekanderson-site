@@ -1,7 +1,7 @@
 /* PASS 2 — layout divergence, new eras, brutalist + complex pages, real textures.
    Loaded after web2.css. Same body classes, reinterpreted per page.
    Textures are real files in assets/textures/ (SVG feTurbulence/halftone), not gradients alone. */
-:root{ --noise:url("textures/noise.svg"); --halftone:url("textures/halftone.svg"); --paper:url("textures/paper-grain.svg"); --metal:url("textures/brushed-metal.svg"); --concrete:url("textures/concrete.svg"); --fanfold:url("textures/fanfold.svg"); --kraft:url("textures/kraft.svg"); }
+:root{ --noise:url("textures/noise.svg"); --halftone:url("textures/halftone.svg"); --paper:url("textures/paper-grain.svg"); --metal:url("textures/brushed-metal.svg"); --concrete:url("textures/concrete.svg"); --fanfold:url("textures/fanfold.svg"); --kraft:url("textures/kraft.svg"); --oak:url("textures/oak.svg"); }
 #bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
 body>*:not(#bg-canvas){position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){ #bg-canvas{display:none} }
@@ -155,11 +155,59 @@ body.t-aero .index-card::after{content:"~ console";display:block;font-family:var
 @media(min-width:760px){ body.t-aero .tab-panel{margin-left:56px} body.t-aero .job-card{margin-right:56px} }
 body.t-aero .site-nav{background:#1f1f1f;border-bottom:2px solid #f60} body.t-aero .nav-brand{color:#fff}
 
-/* ===== 15. NEVERRETEACH t-catalog — AMIGA WORKBENCH: blue/orange, drawer grid ===== */
-body.t-catalog{--bg:#0055aa;--panel:#aab;--panel2:#99a;--ink:#000;--muted:#223;--accent:#f80;--line:#fff;--rad:0;background:#0055aa;background-image:var(--noise)}
-body.t-catalog .index-card{background:#aab;border:2px solid #fff;box-shadow:4px 4px 0 #000}
-@media(min-width:760px){ body.t-catalog .job-photos{display:grid;grid-template-columns:repeat(3,1fr)} body.t-catalog .index-card{margin:0 40px 18px} }
-body.t-catalog .chapter-title{color:#fff;text-shadow:2px 2px 0 #000}
+/* ===== 15. NEVERRETEACH t-catalog — LIBRARY CARD CATALOG: oak cabinet, drawer bank, typed cards ===== */
+body.t-catalog{background:#5d4023;background-image:var(--oak),linear-gradient(180deg,#6b4a29,#4e341b);background-size:300px,auto;background-blend-mode:soft-light,normal}
+/* the cabinet: an oak drawer bank the case file lives in */
+body.t-catalog .case-tabs{
+  background:linear-gradient(180deg,#77552f,#5f421f);
+  border:1px solid #3a2812;border-radius:6px;
+  box-shadow:inset 0 1px 0 rgba(255,235,190,.35),inset 0 0 0 4px rgba(58,40,18,.28),var(--shadow);
+  padding:14px;
+}
+/* drawer fronts: oak face, typed label card in a brass holder, brass pull */
+body.t-catalog .tab-list{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 14px}
+@media(min-width:620px){ body.t-catalog .tab-list{grid-template-columns:repeat(2,1fr)} }
+body.t-catalog .tab-btn{
+  position:relative;z-index:0;cursor:pointer;text-align:center;
+  font-family:var(--fm);font-size:14px;letter-spacing:2px;color:#2b1d05;
+  background:linear-gradient(180deg,#8a6538,#6f4e27);
+  border:1px solid #3a2812;border-radius:4px;padding:15px 10px 26px;
+  box-shadow:inset 0 1px 0 rgba(255,240,200,.45),inset 0 -3px 6px rgba(40,26,8,.45),2px 3px 0 rgba(30,19,4,.35);
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+body.t-catalog .tab-btn::before{
+  content:"";position:absolute;z-index:-1;left:50%;top:8px;transform:translateX(-50%);
+  width:min(80%,240px);height:30px;background:var(--panel);
+  border:1px solid #8a6d1f;border-radius:2px;
+  box-shadow:inset 0 0 0 2px rgba(200,164,60,.35),0 1px 2px rgba(40,26,8,.4);
+}
+body.t-catalog .tab-btn::after{
+  content:"";position:absolute;left:50%;bottom:7px;transform:translateX(-50%);
+  width:66px;height:11px;border-radius:6px;
+  background:linear-gradient(180deg,#e8cc77,#a87f2e);
+  border:1px solid #6e5518;
+  box-shadow:inset 0 1px 0 rgba(255,250,220,.8),0 2px 3px rgba(40,26,8,.5);
+}
+body.t-catalog .tab-btn:hover{transform:translateY(-1px)}
+/* the open drawer: pulled toward you, label stamped with the accent ink */
+body.t-catalog .tab-btn[aria-selected="true"]{
+  color:var(--accent);
+  background:linear-gradient(180deg,#7c5a2e,#654626);
+  transform:translateY(2px);
+  box-shadow:inset 0 3px 10px rgba(30,19,4,.55),inset 0 -1px 0 rgba(255,240,200,.25),0 1px 0 rgba(30,19,4,.3);
+}
+body.t-catalog .tab-btn[aria-selected="true"]::before{background:#fff6da;border-color:var(--accent)}
+body.t-catalog .tab-btn:focus-visible{outline:3px solid #e8c96a;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){ body.t-catalog .tab-btn{transition:none} }
+body.t-catalog .tab-panel{margin:0 0 12px}
+body.t-catalog .case-tabs .tab-panel:last-child{margin-bottom:0}
+@media(min-width:760px){ body.t-catalog .index-card{margin:0 40px 20px} }
+@media(max-width:640px){
+  body.t-catalog .case-tabs{padding:10px}
+  /* keep the project link and the card's stamp plate clear of the text */
+  body.t-catalog .project-link a{font-size:16px}
+  body.t-catalog .ix-stampcard{float:none;margin:0 0 8px auto}
+}
 
 /* ===== 16. WILDCLASH t-flash — layout only (no popups, no bg canvas) ===== */
 @media(min-width:860px){ body.t-flash .job-photos{grid-template-columns:repeat(3,1fr)} }

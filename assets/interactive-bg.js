@@ -7,7 +7,11 @@
    dynamic wave — dark silky flowing bands + suspended sparkle particles,
    hue family drifting over minutes — and the bubbles become FEWER,
    LARGER, SLOWER real soap bubbles (near-transparent bodies, thin-film
-   rim, double specular), lens kept only as a whisper at the rim. */
+   rim, double specular), lens kept only as a whisper at the rim.
+   BG XMB (Dec 2, AESTHETICS_MAP rec #8): like the real XMB, the room
+   also follows the visitor's calendar + clock — a month hue bias on an
+   annual wheel and a time-of-day exposure curve layered over the
+   360 s micro-cycle (see the XMB-AMBIENT block below). */
 (function(){
 "use strict";
 var REDUCE = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -90,11 +94,14 @@ function lensRings(magC,magE,count){
    in the light, twinkling and drifting almost imperceptibly. The whole
    palette is one hue family that migrates over ~6 minutes:
    indigo -> teal -> violet -> amber -> indigo. Everything (base glow,
-   wave, sparkles, bubble key light) derives from paletteAt(t), so the
+   wave, sparkles, bubble key light) derives from the palette, so the
    room changes mood as one organism, never a rainbow strobe.
+   BG XMB layer: renderScene resolves paletteXmbAt(t, date) — the
+   micro-cycle above, biased by month and exposed by time of day.
    ===================================================================== */
 var sceneCv=document.createElement("canvas"), sceneCtx=sceneCv.getContext("2d");
 var parX=0, parY=0, sparks=[];
+var xmbExposure=1; /* master exposure from paletteXmbAt, set per renderScene */
 /* palette keyframes: [cyclePos, waveHue, glowHue, sat%, waveLight%] */
 var PALETTE=[[0.00,233,258,72,62],[0.25,190,168,66,58],[0.50,268,292,70,60],[0.75,36,18,58,55],[1.00,233,258,72,62]];
 function hueLerp(a,b2,f){ var d=(b2-a)%360; if(d>180)d-=360; if(d<-180)d+=360; return (a+d*f+360)%360; }
@@ -106,6 +113,57 @@ function paletteAt(t){
   return { hW:hueLerp(A[1],B[1],f), hG:hueLerp(A[2],B[2],f),
            s:A[3]+(B[3]-A[3])*f, l:A[4]+(B[4]-A[4])*f };
 }
+/* XMB-AMBIENT-BEGIN — pure + Node-testable. The literal XMB ambient
+   state, layered over paletteAt()'s 360 s micro-cycle (which stays as
+   the fine shimmer). Two slow signals from the visitor's local clock:
+   (1) MONTH HUE BIAS — an annual wheel of hue offsets (degrees),
+   smoothstep-interpolated across each month so the palette never jumps
+   on the 1st: deep-winter indigo at the base, a spring teal-green lift,
+   brighter summer cyan-blue, an autumn plum deepening, back to winter.
+   The bias applies in full to cool hues but is damped toward the warm
+   (amber) anchor, so the micro-cycle's amber phase stays amber all
+   year instead of sliding to chartreuse or rose. (2) TIME-OF-DAY
+   EXPOSURE — a sinusoidal master exposure on the wave/glow only (page
+   text never touches it): floor 0.62 in deep night (03:30), ceiling
+   1.12 mid-afternoon, gentle dawn lift between; plus an evening
+   warmth bump (~19:30) that pulls the glow hue a few degrees toward
+   amber, clamped to a 10-degree shift. */
+var XMB_MONTH_BIAS=[2,8,-16,-30,-34,-24,-18,-10,8,22,16,6]; /* Jan..Dec */
+function xmbMonthBiasAt(d){
+  var m=d.getMonth(), dim=new Date(d.getFullYear(),m+1,0).getDate();
+  var frac=(d.getDate()-1+(d.getHours()+d.getMinutes()/60)/24)/dim;
+  var a=XMB_MONTH_BIAS[m], b=XMB_MONTH_BIAS[(m+1)%12], f=frac*frac*(3-2*frac);
+  return a+(b-a)*f;
+}
+function xmbBiasForHue(h,bias){
+  var dd=Math.abs(h-36)%360; if(dd>180)dd=360-dd; /* angular distance from the amber anchor */
+  var f=dd<=30?0.3:(dd>=90?1:0.3+0.7*(dd-30)/60);
+  return bias*f;
+}
+function xmbDayExposureAt(d){
+  var h=d.getHours()+d.getMinutes()/60+d.getSeconds()/3600;
+  return 0.87-0.25*Math.cos((h-3.5)*Math.PI/12); /* [0.62 @03:30 .. 1.12 @15:30] */
+}
+function xmbDayWarmthAt(d){
+  var h=d.getHours()+d.getMinutes()/60, dd=Math.abs(h-19.5);
+  if(dd>12)dd=24-dd;
+  return Math.exp(-(dd*dd)/(2*2.2*2.2)); /* gaussian bump centred 19:30 */
+}
+function ambientAt(d){
+  return { bias:xmbMonthBiasAt(d), exposure:xmbDayExposureAt(d), warmth:xmbDayWarmthAt(d) };
+}
+function paletteXmbAt(t,d){
+  var pal=paletteAt(t), amb=ambientAt(d);
+  var hW=pal.hW+xmbBiasForHue(pal.hW,amb.bias);
+  var hG=pal.hG+xmbBiasForHue(pal.hG,amb.bias*0.85);
+  var gd=(32-hG)%360; if(gd>180)gd-=360; if(gd<-180)gd+=360;
+  var shift=gd*0.14*amb.warmth; if(shift>10)shift=10; if(shift<-10)shift=-10;
+  hG+=shift; /* evening: glow leans a few degrees toward amber */
+  var lf=0.88+0.12*((amb.exposure-0.62)/0.5); /* lightness follows exposure, gently */
+  return { hW:((hW%360)+360)%360, hG:((hG%360)+360)%360, s:pal.s,
+           l:pal.l*lf, exposure:amb.exposure, bias:amb.bias, warmth:amb.warmth };
+}
+/* XMB-AMBIENT-END */
 function sizeScene(){
   sceneCv.width=W; sceneCv.height=H;
   sparks=[];
@@ -125,8 +183,8 @@ function drawBase(g,pal){
   g.fillStyle=lg; g.fillRect(0,0,W,H);
   /* the room's ambient glow, pooled behind the wave */
   var rg=g.createRadialGradient(W*.5,H*.47,0,W*.5,H*.47,Math.max(W,H)*.72);
-  rg.addColorStop(0,"hsla("+pal.hG+","+Math.round(pal.s*.8)+"%,26%,.34)");
-  rg.addColorStop(.55,"hsla("+pal.hG+","+Math.round(pal.s*.7)+"%,16%,.14)");
+  rg.addColorStop(0,"hsla("+pal.hG+","+Math.round(pal.s*.8)+"%,26%,"+(0.34*xmbExposure).toFixed(3)+")");
+  rg.addColorStop(.55,"hsla("+pal.hG+","+Math.round(pal.s*.7)+"%,16%,"+(0.14*xmbExposure).toFixed(3)+")");
   rg.addColorStop(1,"hsla("+pal.hG+",60%,10%,0)");
   g.fillStyle=rg; g.fillRect(0,0,W,H);
 }
@@ -164,9 +222,9 @@ function drawWaveBand(g,t,pal,bd){
 }
 function drawWave(g,t,pal){
   g.save(); g.globalCompositeOperation="screen";
-  drawWaveBand(g,t,pal,{base:.60, amp:30, len:.0026, sp:.045, th:190, ph:3.1, alpha:.16}); /* deep echo */
-  drawWaveBand(g,t,pal,{base:.50, amp:24, len:.0034, sp:-.036, th:120, ph:1.4, alpha:.22}); /* mid echo */
-  drawWaveBand(g,t,pal,{base:.435, amp:19, len:.0043, sp:.058, th:84, ph:0.0, alpha:.40});  /* the silk wave */
+  drawWaveBand(g,t,pal,{base:.60, amp:30, len:.0026, sp:.045, th:190, ph:3.1, alpha:.16*xmbExposure}); /* deep echo */
+  drawWaveBand(g,t,pal,{base:.50, amp:24, len:.0034, sp:-.036, th:120, ph:1.4, alpha:.22*xmbExposure}); /* mid echo */
+  drawWaveBand(g,t,pal,{base:.435, amp:19, len:.0043, sp:.058, th:84, ph:0.0, alpha:.40*xmbExposure});  /* the silk wave */
   g.restore();
 }
 function drawSparks(g,t,pal){
@@ -185,9 +243,14 @@ function drawSparks(g,t,pal){
     }
   }
 }
-function renderScene(t){
+function renderScene(t,date){
   if(sceneCv.width!==W||sceneCv.height!==H) sizeScene();
-  var pal=paletteAt(t);
+  /* XMB ambient state: month hue bias + time-of-day exposure from the
+     visitor's local clock, layered over the micro-cycle palette. The
+     reduced-motion static frame calls this same path, so it samples
+     the same month/time state. */
+  var pal=paletteXmbAt(t,date||new Date());
+  xmbExposure=pal.exposure;
   drawBase(sceneCtx,pal);
   drawWave(sceneCtx,t,pal);
   drawSparks(sceneCtx,t,pal);
@@ -358,9 +421,9 @@ if(REDUCE){
     var rs=ps.slice().sort(function(a,b){return a.z-b.z;});
     for(var ri=0;ri<rs.length;ri++) drawBubble(rs[ri],26);
   }
-  window.__bgTest={mode:mode,static:true,renderer:"wave-v2",lensProfile:lensProfile,lensRings:lensRings,paletteAt:paletteAt,count:function(){return ps.length;},positions:function(){return ps.slice(0,3).map(function(p){return [Math.round(p.x),Math.round(p.y)];});}};
+  window.__bgTest={mode:mode,static:true,renderer:"wave-v2",lensProfile:lensProfile,lensRings:lensRings,paletteAt:paletteAt,ambientAt:ambientAt,paletteXmbAt:paletteXmbAt,count:function(){return ps.length;},positions:function(){return ps.slice(0,3).map(function(p){return [Math.round(p.x),Math.round(p.y)];});}};
   return;
 }
 tick();
-/* test hook */ window.__bgTest={mode:mode,renderer:"wave-v2",lensProfile:lensProfile,lensRings:lensRings,paletteAt:paletteAt,count:function(){return ps.length;},positions:function(){return ps.slice(0,3).map(function(p){return [Math.round(p.x),Math.round(p.y)];});}};
+/* test hook */ window.__bgTest={mode:mode,renderer:"wave-v2",lensProfile:lensProfile,lensRings:lensRings,paletteAt:paletteAt,ambientAt:ambientAt,paletteXmbAt:paletteXmbAt,count:function(){return ps.length;},positions:function(){return ps.slice(0,3).map(function(p){return [Math.round(p.x),Math.round(p.y)];});}};
 })();
