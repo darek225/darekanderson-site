@@ -59,4 +59,4 @@ The caption bar under the tank in `index.html` still reads "8 FISH · FLAT SHADE
 
 ## Live verification
 
-<!-- filled after deploy -->
+Pushed to main `0297a3c` (tank commit `c744af0`). At **22:31 ET, Dec 1 2026**, production `https://www.darekanderson.me/assets/fishtank.js` returned HTTP 200 at **42,303 bytes — byte-size identical to the shipped file** — with the v2 header marker ("Fishtank v2 — Bass Pro / murky river aquarium") and 15 sim/species marker hits (`createSim` / `SCHOOL` / `catfish`). Harness + smoke both re-run green on the merged tree before pushing. Visual verdict (murk level, texture read at page scale) still needs eyes in a real browser — no screenshot path exists from this lane.
