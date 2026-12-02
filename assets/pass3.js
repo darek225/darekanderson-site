@@ -161,3 +161,68 @@ window.__p3Test={components:function(){return comps.slice();},log:function(){ret
   update();
   if (window.__p3Test) window.__p3Test.toTop=function(){ return !!document.querySelector(".to-top"); };
 })();
+
+/* ---------- 8. CORNER CHROME OVERLAP GUARD (home-polish, 2026-12-02) ----------
+   The fixed corner chrome (this badge bottom-left; .to-top + .hire-pill
+   bottom-right, injected by kit.js / section 7) paints over whatever text
+   scrolls beneath it — on the home page alone it covered the gloss kicker,
+   work-card pills, a section title, door text and the footer prompt at
+   ordinary scroll positions. Instead of per-page clearance hacks, detect
+   the collision itself: on scroll/resize (rAF-throttled) and on a slow
+   interval (layout shifts as fonts/bands settle), test each chrome rect
+   against the rects of text-bearing elements; on a real intersection add
+   .p3-chrome-clear (CSS fades the chrome to a ghost; .to-top also drops
+   pointer-events so it never eats a click meant for text). The chrome
+   stays fully visible everywhere it harms nothing. */
+(function(){
+  "use strict";
+  var SEL = ".p3-orbit, .to-top, .hire-pill";
+  var TEXT_SEL = "p, h1, h2, h3, h4, h5, li, td, th, .card, .door, .stat, .sec-title, .kicker, .prompt, .row, .note, .index-card, .job-card";
+  var chrome = [], cands = null, ticking = false;
+  function collect(){
+    chrome = Array.prototype.filter.call(document.querySelectorAll(SEL), function(e){
+      return e.parentElement === document.body;
+    });
+    cands = Array.prototype.filter.call(document.querySelectorAll(TEXT_SEL), function(e){
+      if (!e.textContent || !e.textContent.trim()) return false;
+      if (e.closest(SEL)) return false;
+      if (e.closest("[aria-hidden='true']")) return false;
+      if (e.closest(".kit-top, .site-nav, .pop-veil")) return false;
+      return true;
+    });
+  }
+  function hits(a, b){
+    return a.left < b.right - 2 && a.right > b.left + 2 && a.top < b.bottom - 2 && a.bottom > b.top + 2;
+  }
+  function check(){
+    ticking = false;
+    if (!cands) collect();
+    for (var i = 0; i < chrome.length; i++){
+      var c = chrome[i], cr = c.getBoundingClientRect(), hit = false;
+      if (cr.width > 0 && cr.bottom > 0 && cr.top < window.innerHeight){
+        for (var j = 0; j < cands.length; j++){
+          var r = cands[j].getBoundingClientRect();
+          if (r.bottom < cr.top - 4 || r.top > cr.bottom + 4) continue;
+          if (hits(r, cr)) { hit = true; break; }
+        }
+      }
+      c.classList.toggle("p3-chrome-clear", hit);
+    }
+  }
+  function schedule(){
+    if (ticking) return; ticking = true;
+    var ran = false;
+    function run(){ if (ran) return; ran = true; check(); }
+    window.requestAnimationFrame(run);
+    window.setTimeout(run, 150); /* busy pages can starve rAF; never wait on it alone */
+  }
+  collect();
+  check();
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", function(){ cands = null; schedule(); });
+  window.setInterval(function(){ cands = null; schedule(); }, 1500);
+  if (window.__p3Test) window.__p3Test.chromeGuard = function(){
+    return { chrome: chrome.length, candidates: cands ? cands.length : 0,
+      cleared: chrome.filter(function(c){ return c.classList.contains("p3-chrome-clear"); }).length };
+  };
+})();
