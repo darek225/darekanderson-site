@@ -106,4 +106,9 @@ pause unchanged; rAF throttles in background tabs as before.
 
 ## Live verification
 
-<!-- filled after merge + deploy -->
+Merged to main (`5dc96d6`) and pushed 2026-12-02. Fetched production
+`https://www.darekanderson.me/assets/interactive-bg.js` at 13:35 ET,
+2026-12-02: sha256 `235787ea16cc21ed477a9c79bf7c974baf6efe39a0b02b0f26e0f2677c92fe1e`,
+**byte-identical to the shipped local file**; new-renderer markers
+present in live bytes (`wave-v2`, `drawWaveBand`, `drawSparks` — 8 hits).
+The wave-v2 renderer is what production now serves.
