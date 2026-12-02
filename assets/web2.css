@@ -972,3 +972,19 @@ body.t-flash .case-nav a{
   border:1.5px solid var(--line);border-radius:6px;padding:6px 12px;background:#fff;font-size:13px;
 }
 body.t-flash .case-nav a:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ============ enhance.js injected components, themed ============ */
+.share-bar{margin:10px 0}
+.share-btn,.share-copy{display:inline-block;font:700 .72rem var(--fb);letter-spacing:.06em;color:#fff;background:linear-gradient(180deg,var(--btn1a),var(--btn1b));border:1px solid var(--line);border-radius:var(--rad);padding:7px 14px;cursor:pointer;box-shadow:var(--shadow-sm),inset 0 1px 0 rgba(255,255,255,.55);position:relative;overflow:hidden;text-decoration:none}
+.share-btn::after,.share-copy::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .45s ease}
+.share-btn:hover::after,.share-copy:hover::after{left:130%}
+.share-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.share-row a{font:700 .72rem var(--fb);color:var(--accent);background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:6px 12px;text-decoration:none}
+.note-share{margin-top:10px}
+.foot-share{margin:14px auto;text-align:center}
+.scroll-progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--btn1a),var(--btn2a),var(--btn3a));z-index:120;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.to-top{position:fixed;left:14px;bottom:14px;z-index:90;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:linear-gradient(180deg,var(--btn2a),var(--btn2b));color:#fff;font-size:1rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .3s ease,transform .2s ease}
+.to-top.visible{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+.tab-list{display:flex;gap:8px;flex-wrap:wrap}
+.is-entering{animation:w2-fadein .35s ease both}
