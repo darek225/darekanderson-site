@@ -102,4 +102,11 @@ LCD is #c9ff8f on #22350f (≈10.9:1).
 
 ## Live verification
 
-_(filled after merge + deploy)_
+Merged to main (`77db9f8`) and verified on production at **22:31 ET,
+2026-12-01**: `cds.html` 200 (5,161 B, byte-size identical to the shipped
+file), `assets/cds-data.json` 200 with `"albums": []` (the empty ship
+state), `assets/cd-rack.js` 200 (13,319 B), `assets/cd-rack.css` 200
+(11,995 B), and production `assets/kit.js` contains `addCdRackLink`
+(the CD RACK nav entry is live). No browser screenshot from this lane —
+subagents have no browser; the eyes-on check (disc shine, insert
+animation, empty-rack render) belongs to a visual pass in Darek's Chrome.
