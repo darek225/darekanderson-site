@@ -920,12 +920,18 @@ function glareWeights(){
   return out;
 }
 function backdropSet(p){
+  /* Lightness levels are part of the month-texture substitution:
+     the firmware's backdrop textures are full theme colours that
+     sit well above the tone curve's -1/16 black offset (wave light
+     medians ~0.03 only read over a mid-level backdrop). The site
+     palette supplies the hues; day levels are XMB-plausible
+     mid-tones, night stays near-black as on the console. */
   return {
-    dayTop:  hsl2rgb(p.hG, p.s*0.50, 6),
-    dayBot:  hsl2rgb(p.hG, p.s*0.62, 11),
-    nightTop:hsl2rgb(p.hG, p.s*0.45, 2.2),
-    nightBot:hsl2rgb(p.hG, p.s*0.55, 4.5),
-    glow:    hsl2rgb(p.hG, Math.min(90,p.s*0.9), 26)
+    dayTop:  hsl2rgb(p.hG, p.s*0.50, 30),
+    dayBot:  hsl2rgb(p.hG, p.s*0.62, 42),
+    nightTop:hsl2rgb(p.hG, p.s*0.45, 3),
+    nightBot:hsl2rgb(p.hG, p.s*0.55, 6),
+    glow:    hsl2rgb(p.hG, Math.min(90,p.s*0.9), 30)
   };
 }
 function backdropUniforms(pal,date){
