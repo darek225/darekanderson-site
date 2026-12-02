@@ -98,3 +98,11 @@ them — t-textbook is study-only.)
   teal (active nav) 7.78. All text pairs ≥ AA.
 - Content visibility is default: the skin is pure CSS over the
   existing markup; no JS gates anything on this page.
+- Live, Dec 2 14:02 ET: feature commit ec5bf8b is on origin/main;
+  production `assets/study-scholastic.css` fetched from
+  darekanderson.me is sha256-identical to the shipped file
+  (a2ddfe9b…), and production study.html (200) carries the
+  scholastic link, the new theme-color, and the updated colophon
+  clause. Landing raced several concurrent lane merges to main;
+  ancestry + hash checks above are the confirmation, not the
+  push output.
