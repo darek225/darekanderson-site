@@ -131,7 +131,26 @@
      Darek's word for the whole problem. The bridge dip (a fade)
      stays. Everything else from hero-regen stands: binary video
      visibility, queue depth 1, reach contact gating, stall
-     watchdog on spokes, per-base bridge stills. */
+     watchdog on spokes, per-base bridge stills.
+   Idle-likeness pass (Dec 2, Darek: of the resting idle, "it doesnt
+   look like me"): the provenance audit (IDLE_LIKENESS_REPORT.md)
+   proved the calm idle was the right family (real-photo base, not
+   wide2) but that the video generation re-renders his face well
+   away from the photo (shift-aligned face MAD 32 vs the photo;
+   the photo re-encode control is 3), lightens his hair, and swings
+   his lid aperture across the loop (heavy-lidded at the head,
+   wide-eyed and mouth-parted at the turn) — the "looking and
+   blinking" he saw. A regeneration from the photo base drifted the
+   same way (lightened eyes, desaturated grade, sculpted hair;
+   face MAD 30-41). So the resting state is now the PHOTOGRAPH
+   itself: #ah-still wears assets/photos/android-base-real.webp
+   (his real photo, framing-only edits) and is simply held — no
+   rest clip loads, nothing plays, nothing loops, no blink exists.
+   Motion happens only while a spoke plays; bridges fade the still
+   out over the spoke's neutral head and back in over its tail
+   through the unchanged bridge machinery. idle.mp4 stays in the
+   repo, unloaded at rest; SRC.idle / REST_SEQ keep the name
+   "idle" for the rest state and its new-base bookkeeping. */
 (function(){
 "use strict";
 var win=document.getElementById("ah-window"); if(!win) return;
@@ -172,10 +191,10 @@ var SRC={idle:"assets/video/hero-clips/idle.mp4","look-left":"assets/video/hero-
      blur-padded self-frame; boundaries measure 2.9-3.3 vs the new
      poster. Still wide2-base: look-up, smirk, laugh, stare, cock,
      nod, reach-poke (batch 2). See HERO_REGEN_REPORT.md. */
-/* hero-calm: REST_SEQ is a single segment. The hub IS idle.mp4,
-   looped natively by the element (its ping-pong joins are
-   frame-matched); there is no cycle to advance and nothing at rest
-   ever bridges. restIdx stays pinned at 0. */
+/* hero-calm: REST_SEQ is a single segment. restIdx stays pinned
+   at 0. Idle-likeness: the segment named "idle" is no longer a
+   clip at all — it is the poster photograph, held on #ah-still.
+   bridgeTo("idle") parks both videos and keeps the still up. */
 var REST_SEQ=["idle"];
 var restIdx=0, hubSeg="idle", curFile=SRC.idle;
 /* lastPokeEnd stamps the end of the most recent poke; ambient stays
@@ -190,7 +209,7 @@ var lastPokeEnd=0;
 var AMBIENT_MIN_MS=75000, AMBIENT_MAX_MS=150000;
 var POKE_NAMES=["poke-left","poke-right","poke-nose","poke-top"];
 var NEW_FILES={"idle.mp4":1,"look-left-pp.mp4":1,"look-right-pp.mp4":1,"poke-left.mp4":1,"poke-right.mp4":1,"poke-nose.mp4":1,"poke-top.mp4":1,"look-down.mp4":1};
-var STILLS={new:"assets/photos/android-neutral.jpg", old:"assets/photos/android-neutral-wide2.jpg"};
+var STILLS={new:"assets/photos/android-base-real.webp", old:"assets/photos/android-neutral-wide2.jpg"};
 function baseOfFile(f){ return NEW_FILES[(f||"").split("/").pop()] ? "new" : "old"; }
 function hubSegName(){
   /* hero-calm: the rest state is a single segment, always "idle" */
@@ -262,12 +281,14 @@ if(reduce||saveData){
   /* ambient light: one static sample from the poster frame, no tracking */
   setTimeout(sampleAmbient,700);
 } else {
-  var pr=vids[0].play(); if(pr&&pr.catch) pr.catch(function(){log.push("autoplay-blocked");});
-  /* hero-calm: the markup element IS the resting state. idle.mp4
-     is a ping-pong whose loop joins are frame-matched, so it loops
-     natively and seamlessly — no segment chain, no "ended" driver,
-     nothing at rest ever changes the picture. */
-  vids[0].loop=true;
+  /* idle-likeness: the resting state is the poster photograph,
+     held on #ah-still from the markup (class ah-on, src = the
+     real-photo base). No clip loads at rest, nothing plays,
+     nothing loops; the videos wake only for spokes, through the
+     bridge. The ambient sampler falls back to the still, so the
+     glass still takes the scene's light from the photograph. */
+  if(still) still.classList.add("ah-on");
+  vids[0].pause(); vids[0].classList.remove("ah-on");
   preload(function(){clipsReady=true; log.push("spokes-preloaded");});
   armAmbient();
   /* ambient light: sample the playing scene ~2fps while the hero is
@@ -424,10 +445,33 @@ function bridgeTo(name){
   var outEl=active(); if(outEl) outEl.pause();
   var reveal=function(){
     if(gen!==bridgeGen) return; /* superseded by a reach preemption */
+    if(name==="idle"){
+      /* idle-likeness: returning to rest loads NO clip. Both videos
+         park under the still (which faded in wearing the outgoing
+         clip's base, as always), the still swaps to the photograph
+         under the dip, and it STAYS up — the photograph is the
+         resting state. No watchdog, no "ended" handler: nothing is
+         playing, so nothing can stall. */
+      var fromR=active(), toR=idleEl();
+      if(fromR._spokeH){ fromR.removeEventListener("ended",fromR._spokeH); fromR._spokeH=null; }
+      if(watchdogTimer) clearTimeout(watchdogTimer);
+      fromR.pause(); fromR.classList.remove("ah-on");
+      toR.pause(); toR.classList.remove("ah-on");
+      if(still){ if(still.getAttribute("src")!==STILLS[inBase]) still.src=STILLS[inBase]; still.classList.add("ah-on"); }
+      current="idle"; curFile=inFile; busy=false; pstate=S_IDLE; hubSeg=segName;
+      log.push("play:idle(still)");
+      setTimeout(function(){
+        if(gen!==bridgeGen) return;
+        bridging=false;
+        if(bridgeNext){ var bn=bridgeNext; bridgeNext=null; bridgeTo(bn.name); }
+        else fireBuffered();
+      },470);
+      return;
+    }
     var from=active(), to=idleEl();
     if(from._spokeH){ from.removeEventListener("ended",from._spokeH); from._spokeH=null; }
     from.pause(); from.classList.remove("ah-on");
-    to.loop=(name==="idle"); /* hero-calm: only the hub loops (frame-matched ping-pong seam); spokes never loop */
+    to.loop=false; /* spokes never loop; the rest state is the still, not a clip */
     var start=function(){
       if(gen!==bridgeGen) return; /* superseded while loading */
       to.currentTime=0;
@@ -441,8 +485,8 @@ function bridgeTo(name){
       if(name==="reach-poke"&&reachStartHook){ var hk2=reachStartHook; reachStartHook=null; hk2(); }
       /* stall watchdog: no SPOKE may hold a pose past its own
          duration + 6s; a lost "ended" force-advances instead. The
-         hub needs neither watchdog nor "ended" handler: it loops
-         natively (hero-calm), and a loop has no end to lose. */
+         rest state needs neither watchdog nor "ended" handler:
+         it is a held photograph, not a playing clip. */
       if(watchdogTimer) clearTimeout(watchdogTimer);
       if(name!=="idle"){
         var wd=(typeof to.duration==="number"&&isFinite(to.duration)&&to.duration>0)?to.duration:3;

@@ -72,9 +72,9 @@ function buildWorld() {
   const els = {};
   const win = makeEl("div"); win._rect = WIN; els["ah-window"] = win;
   const screen = makeEl("div"); screen._rect = WIN; els["ah-screen"] = screen;
-  const va = makeEl("video"); va._src = "assets/video/hero-clips/idle.mp4"; va.readyState = 4; va.duration = 20; va._cls = "ah-vid ah-on"; va.classList = classList(va); els["ah-vid-a"] = va;
+  const va = makeEl("video"); va._cls = "ah-vid"; va.classList = classList(va); els["ah-vid-a"] = va;
   const vb = makeEl("video"); vb._cls = "ah-vid"; vb.classList = classList(vb); els["ah-vid-b"] = vb;
-  const still = makeEl("img"); els["ah-still"] = still;
+  const still = makeEl("img"); still._src = "assets/photos/android-base-real.webp"; still._cls = "ah-on"; still.classList = classList(still); els["ah-still"] = still;
   /* hero-ui: ah-status / ah-mode elements no longer exist in index.html;
      getElementById returns null for them, as in production */
   const line = makeEl("p"); els["ah-line"] = line;
@@ -148,7 +148,10 @@ eq(CALM.ambientMax, 150000, "calm: ambient spacing max is 150s");
 ok(CALM.gazeRot <= 0.8, "calm: gaze rotation capped at 0.8deg (got " + CALM.gazeRot + ")");
 ok(CALM.gazeTrans <= 2, "calm: gaze translate capped at 2px (got " + CALM.gazeTrans + ")");
 ok(CALM.gazeLerp <= 0.04, "calm: gaze lerp at most 0.04 (got " + CALM.gazeLerp + ")");
-eq(w.va.loop, true, "calm: hub video loops natively from init");
+eq(S().stillOn, true, "rest: the photograph is up from init (idle-likeness)");
+eq(S().playing, false, "rest: no video playing at rest (idle-likeness)");
+eq(S().stillSrc, "android-base-real.webp", "rest: still is the real-photo base (idle-likeness)");
+ok(!S().onA && !S().onB, "rest: both videos dark at rest (idle-likeness)");
 
 /* hero-ui ambient light: sampler guards + contrast clamp */
 ok(T.ambient && typeof T.ambient.clamp === "function", "ambient clamp exposed");
@@ -229,21 +232,22 @@ advance(FWD); eq(S().current, pick, "ambient plays via bridge");
 eq(T.ambientNow(), null, "ambient blocked while busy");
 endActive();
 
-/* hero-calm rest state: ONE segment, looping natively. The hub
-   never advances, never changes file, and an "ended" event on the
-   hub element changes nothing (no handler is attached; loop=true
-   means a real browser never fires it at rest). */
+/* idle-likeness rest state: the hub is a held photograph. No
+   video is on or playing, the still wears the real-photo base,
+   and an "ended" event on a parked video element changes
+   nothing (no handler is attached; nothing is playing). */
 eq(S().hubSeg, "idle", "rest: hub segment is idle");
-eq(S().src, "idle.mp4", "rest: idle file playing");
+eq(S().playing, false, "rest: no clip playing at rest");
+ok(!S().onA && !S().onB, "rest: both videos dark at rest");
 eq(S().restIdx, 0, "rest: cycle index pinned at 0");
-eq(S().stillSrc, "android-neutral.jpg", "rest: still wears new base on idle");
+eq(S().stillOn, true, "rest: the photograph is the resting layer");
+eq(S().stillSrc, "android-base-real.webp", "rest: still is the real-photo base");
 (function () { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; a.fire("ended"); })();
 advance(FWD);
-eq(S().hubSeg, "idle", "rest: hub 'ended' changes nothing (native loop)");
-eq(S().src, "idle.mp4", "rest: still the idle file after hub 'ended'");
+eq(S().hubSeg, "idle", "rest: a parked video's 'ended' changes nothing");
 eq(S().current, "idle", "rest: logical state stays idle in hub");
-eq(S().restIdx, 0, "rest: index still 0 after hub 'ended'");
-(function () { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; eq(a.loop, true, "rest: the active hub video has loop=true"); })();
+eq(S().restIdx, 0, "rest: index still 0 after stray 'ended'");
+eq(S().stillOn, true, "rest: photograph still up after stray 'ended'");
 
 /* aim table at full-bleed geometry */
 const expectZ = [1.36, 1.46, 1.57, 1.67, 1.78, 1.88, 1.98, 2.09];
@@ -318,20 +322,23 @@ eq(S().outPaused, true, "ghost: outgoing video stays paused after swap");
 endActive4();
 eq(S().current, "idle", "ghost: clean return to idle");
 
-/* REPLAY + CALM REST: a poke returns to the idle segment; the hub
-   has no cycle to resume (restIdx pinned at 0, the hub never leaves
-   idle.mp4, a hub "ended" is a no-op); ambient may not fire inside
-   the full 75s post-poke spacing window and re-arms after it */
+/* REPLAY + STILL REST: a poke returns to the idle segment; the
+   hub has no cycle to resume (restIdx pinned at 0, the rest state
+   is the held photograph, a parked video's "ended" is a no-op);
+   ambient may not fire inside the full 75s post-poke spacing
+   window and re-arms after it */
 T.poke("left"); advance(FWD);
 eq(S().current, "poke-left", "replay: poke plays from the hub");
 endActive4();
 eq(S().hubSeg, "idle", "replay: post-poke hub is the idle segment");
-eq(S().src, "idle.mp4", "replay: idle file playing after poke");
+eq(S().playing, false, "replay: no clip playing after poke (rest is the photograph)");
+ok(!S().onA && !S().onB, "replay: both videos dark after poke");
+eq(S().stillOn, true, "replay: photograph back up after poke");
 eq(S().restIdx, 0, "replay: no cycle index exists to advance");
 (function () { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; a.fire("ended"); })();
 advance(FWD);
-eq(S().hubSeg, "idle", "replay: hub 'ended' is a no-op (native loop)");
-eq(S().src, "idle.mp4", "replay: still idle.mp4 after hub 'ended'");
+eq(S().hubSeg, "idle", "replay: a parked video's 'ended' is a no-op");
+eq(S().stillOn, true, "replay: photograph still up after stray 'ended'");
 eq(S().restIdx, 0, "replay: index still pinned at 0");
 eq(T.ambientNow(), null, "replay: ambient disarmed inside the post-poke spacing window");
 advance(80000); /* spacing window lapses */
@@ -380,16 +387,16 @@ const clips = ["idle", "look-left-pp", "look-right-pp", "poke-left", "poke-right
 clips.forEach(c => ok(fs.existsSync(ROOT + "/assets/video/hero-clips/" + c + ".mp4"), "file exists " + c));
 function dur(f) { return parseFloat(cp.execSync("ffprobe -v error -show_entries format=duration -of csv=p=0 " + f).toString()); }
 clips.forEach(c => {
+  if (c === "idle") return; /* retired as the rest state (idle-likeness): the file stays in the repo, its duration is no longer a contract */
   const d = dur(ROOT + "/assets/video/hero-clips/" + c + ".mp4");
-  if (c === "idle") ok(d >= 5 && d <= 6.5, "idle calm loop ~5.6s ping-pong at 0.85x (hero-calm) (got " + d + ")");
-  else ok(d <= 3.55, "duration cap " + c + " (got " + d + ")");
+  ok(d <= 3.55, "duration cap " + c + " (got " + d + ")");
 });
-/* hero-calm: the rest state is the idle file ALONE, looping
-   natively. There is no cycle to measure any more; the loop's own
-   duration is the repeat period, and its ping-pong construction
-   makes the wrap frame-identical (seam MAD measured in
-   HERO_CALM_REPORT.md). */
-ok(dur(ROOT + "/assets/video/hero-clips/idle.mp4") >= 5, "rest: the single calm loop is >= 5s");
+/* idle-likeness: the rest state is the photograph itself, held on
+   #ah-still. There is no rest clip and no loop to measure; the
+   contract is that the resting layer's file IS the real-photo
+   base (asserted in the HTML/JS checks below) and that the file
+   exists. */
+ok(fs.existsSync(ROOT + "/assets/photos/android-base-real.webp"), "rest: the real-photo base exists (it is the resting layer)");
 const css = fs.readFileSync(ROOT + "/assets/pass3.css", "utf8");
 ok(css.includes("width:100vw"), "CSS: hero window 100vw full-bleed");
 ok(css.includes("max-width:none"), "CSS: pagew cap overridden");
@@ -415,6 +422,8 @@ ok(css.includes("z-index:5"), "CSS: overlays above video/still");
 ok(css.includes(".ah-tag-link"), "CSS: tagline link affordance");
 const html = fs.readFileSync(ROOT + "/index.html", "utf8");
 ok(html.includes('id="ah-still"'), "HTML: still img present");
+ok(html.includes('id="ah-still" class="ah-on" src="assets/photos/android-base-real.webp"'), "HTML: the photograph is the resting layer, up by default (idle-likeness)");
+ok(!html.includes('src="assets/video/hero-clips/idle.mp4"'), "HTML: markup loads no rest clip (idle-likeness)");
 ok(html.includes('id="ah-gaze"'), "HTML: gaze wrapper present");
 ok(html.includes("android-neutral.jpg"), "HTML: neutral poster used");
 ok(html.includes('class="ah-blend"'), "HTML: blend div present");
@@ -432,6 +441,7 @@ ok(js.includes("AMBIENT_MIN_MS+Math.random()*(AMBIENT_MAX_MS-AMBIENT_MIN_MS)"), 
 ok(!js.includes("glitchLoop"), "JS: the randomized glitch scheduler is gone (hero-calm)");
 ok(!js.includes("Math.random()<0.3"), "JS: no glitch rides bridge transitions (hero-calm)");
 ok(js.includes('REST_SEQ=["idle"]'), "JS: REST_SEQ is the single idle segment (hero-calm)");
+ok(js.includes('new:"assets/photos/android-base-real.webp"'), "JS: new-base bridge/rest still is the real-photo base (idle-likeness)");
 ok(js.includes("TAGLINE_LINES"), "JS: TAGLINE_LINES list present");
 ok(js.includes("armed robot dogs in Haiti"), "JS: seeded tagline present");
 ok(/TAGLINE_LINES\.length\)\{[^}]*display="none"/.test(js.replace(/\s+/g, " ")), "JS: empty list hides slot");
