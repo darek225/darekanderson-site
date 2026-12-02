@@ -111,4 +111,8 @@ One-line fixes if Darek wants them; not bundled in here.
   so every page that carries the corner chrome gets the fix, not just home.
 
 ## Live verification
-(pending — filled in after merge + production byte check)
+Dec 2, 2026, 13:53 ET (after merge to main, HEAD 8f440a3): production bytes
+at https://www.darekanderson.me are sha256-identical to the shipped files —
+`assets/pass3.js` 8b08eee6…, `assets/pass3.css` a37ae096…, `index.html`
+23c59ada…. The guard (§8 in pass3.js), HP1 fade rules and HP2 hero-sub rule
+are live.

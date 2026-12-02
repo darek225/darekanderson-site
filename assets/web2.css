@@ -919,26 +919,93 @@ body.t-aero .btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 6px 16px rgba(
 
 /* ---------- WORK: NEVERRETEACH — library card catalog ---------- */
 body.t-catalog{
-  --bg:#e9dfc2; --panel:#f7efce; --panel2:#f3e9c8; --ink:#2b2408; --muted:#6b5a34;
-  --accent:#7a2d1d; --accent2:#20509e; --line:#c9b98a; --link:#7a2d1d; --rad:3px; --pagew:840px;
+  --bg:#5d4023; --panel:#f8f1d8; --panel2:#f1e5c2; --ink:#2e2410; --muted:#6d5a33;
+  --accent:#7a2d1d; --accent2:#8a6d1f; --line:#c9b98a; --link:#7a2d1d; --rad:3px; --pagew:840px;
   --fd:'Special Elite',monospace; --fb:'Courier Prime',Courier,monospace; --fm:'Special Elite',monospace;
-  --btn1a:#a55a3a; --btn1b:#7a2d1d; --btn2a:#4a7db8; --btn2b:#20509e; --btn3a:#a55a3a; --btn3b:#7a2d1d;
-  --shadow:4px 4px 0 rgba(62,48,16,.25); --ghost:"WIKI";
+  --btn1a:#a55a3a; --btn1b:#7a2d1d; --btn2a:#c9a227; --btn2b:#8a6d1f; --btn3a:#a55a3a; --btn3b:#7a2d1d;
+  --shadow:4px 4px 0 rgba(30,19,4,.35); --ghost:"WIKI";
 }
-body.t-catalog .tab-panel,body.t-catalog .index-card{
+/* typed cards: ledger ruling (red margin line + blue rules) on card stock */
+body.t-catalog .tab-panel,body.t-catalog .index-card,body.t-catalog .ch-contact .chapter-body{
+  background-color:var(--panel);
   background-image:
-    linear-gradient(90deg,transparent 0 38px,rgba(200,40,40,.4) 38px 40px,transparent 40px),
-    repeating-linear-gradient(180deg,transparent 0 26px,rgba(32,80,158,.25) 26px 27px);
+    linear-gradient(90deg,transparent 0 38px,rgba(200,40,40,.38) 38px 40px,transparent 40px),
+    repeating-linear-gradient(180deg,transparent 0 26px,rgba(32,80,158,.22) 26px 27px);
 }
+body.t-catalog .index-card{
+  border:1px solid #b39b5e;border-radius:3px;position:relative;padding-bottom:26px;
+}
+/* the rod hole punched at the foot of the card */
+body.t-catalog .index-card::after{
+  content:"";position:absolute;left:50%;bottom:7px;transform:translateX(-50%);
+  width:15px;height:15px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 50% 42%,#2e1f08 0 5px,#a8873a 6px 7px,transparent 8px);
+}
+/* brass drawer-label holder, riveted */
 body.t-catalog .index-card-head{
-  background:linear-gradient(180deg,#d9b45c,#a87f2e);color:#2b1d05;text-align:center;
+  background:
+    radial-gradient(circle at 13px 50%,#6e5518 0 2.5px,rgba(255,246,200,.75) 3px,transparent 4.5px),
+    radial-gradient(circle at calc(100% - 13px) 50%,#6e5518 0 2.5px,rgba(255,246,200,.75) 3px,transparent 4.5px),
+    linear-gradient(180deg,#d9b45c,#a87f2e);
+  color:#2b1d05;text-align:center;
   padding:6px 10px;border-radius:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6);
   margin:-4px -4px 12px;border:1px solid #7a5f1e;
 }
+/* brass cabinet nameplate behind each opener, screwed at the corners */
+body.t-catalog .opener{
+  background:linear-gradient(180deg,#e6c56c,#cfa64a 55%,#b28a34);
+  border:1px solid #7a5f1e;border-radius:4px;padding:14px 16px 12px;position:relative;
+  box-shadow:inset 0 1px 0 rgba(255,250,220,.7),inset 0 -1px 0 rgba(90,64,10,.5),var(--shadow);
+}
+body.t-catalog .opener::before,body.t-catalog .opener::after{
+  content:"";position:absolute;top:7px;width:7px;height:7px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#f4e2a0,#8a6d1f 70%,#5f4a12);
+  box-shadow:inset 0 -1px 1px rgba(60,42,4,.8);
+}
+body.t-catalog .opener::before{left:7px}
+body.t-catalog .opener::after{right:7px}
+body.t-catalog .opener .entry-no{color:#6e2415}
+body.t-catalog .opener .chapter-title{color:#241703}
+body.t-catalog .opener .chapter-gloss{color:#241703}
+body.t-catalog .opener .double-rule{border-top-color:#7a2d1d;border-bottom-color:#7a2d1d}
 body.t-catalog .chapter-title{letter-spacing:1px}
 body.t-catalog .chapter-body p,body.t-catalog .tab-panel p{line-height:1.8}
 body.t-catalog .photo-frame{border:8px solid #f7efce;outline:1px solid var(--line)}
-body.t-catalog .stamp{border-radius:2px}
+/* rubber date-due stamp: double-ruled ink border, slightly worn fill */
+body.t-catalog .stamp{
+  border:3px double var(--accent);border-radius:3px;background:rgba(248,241,216,.72);
+  box-shadow:inset 0 0 6px rgba(122,45,29,.18);
+}
+body.t-catalog .project-stamp .stamp{background:var(--panel)}
+body.t-catalog .project-link a{color:#f0d488}
+/* subject headings typed at the top of each card */
+body.t-catalog .case-label{
+  letter-spacing:2.5px;border-bottom:2px solid rgba(200,40,40,.45);padding-bottom:5px;
+}
+/* call numbers in the top corner of each drawer card, keyed to the EXP-08 file */
+body.t-catalog .tab-panel{position:relative;padding-top:30px}
+body.t-catalog .tab-panel::before{
+  position:absolute;top:8px;right:12px;font-family:var(--fm);font-size:12px;
+  letter-spacing:1px;color:var(--muted);
+}
+body.t-catalog #panel-built::before{content:"EXP-08 · 1"}
+body.t-catalog #panel-broke::before{content:"EXP-08 · 2"}
+body.t-catalog #panel-judge::before{content:"EXP-08 · 3"}
+body.t-catalog #panel-results::before{content:"EXP-08 · 4"}
+/* the contact chapter files as a borrower's card */
+body.t-catalog .ch-contact .chapter-body{
+  border:1px solid #b39b5e;border-radius:3px;box-shadow:var(--shadow);
+  padding:16px 18px 12px;
+}
+/* cross-reference slip for the posts section */
+body.t-catalog .project-posts{
+  background:var(--panel);border:1px solid #b39b5e;border-radius:3px;
+  box-shadow:var(--shadow);padding:16px 18px;margin-top:2rem;
+}
+body.t-catalog .project-posts .pp-item{background:var(--panel2)}
+/* kit notice popup: white on deep brass (the shared btn2 gradient is too
+   light at its top stop for the base dark text) */
+body.t-catalog .pop--notice .pop-head{background:linear-gradient(180deg,#8a6d1f,#6e5518);color:#fff}
 
 /* ---------- WORK: WILDCLASH — 2007 video portal / Flash era ---------- */
 body.t-flash{
