@@ -2855,3 +2855,294 @@ untouched.
   10. Nav: SEARCH and CD RACK take pass 210's
       press step — the trio's press parity
       completes.
+
+## Batch 12 — passes 221–240 (2026-12-02)
+
+### Pass 221 — the stat figure half-lights for the tab
+- Before: the queue asked for pass 201's azure
+  at half strength on :focus-visible, but a
+  computed-style probe showed the figure already
+  rests at FULL azure (web2.css `.stat b` takes
+  `--accent` #0b76c4) — a half-strength color
+  would have dimmed it. The free channel was
+  text-shadow, untouched on the figure.
+- Change: on :focus-visible the figure takes a
+  half-strength azure halo (0 0 8px at .45), and
+  the figure's transition gains text-shadow .2s.
+- Why better: the tab stop reads as light, not a
+  color change — the pill's keyboard arrival
+  joins its press (201) without moving the ink.
+
+### Pass 222 — the sonar ping answers the feed press
+- Before: pass 62's ring belonged to hover; a
+  press-and-release killed a raw :active ping
+  ~100ms in, long before its 2.6s run finished.
+- Change: the press is taken on pointerdown
+  (polish-loop.js, pass 27's class pattern): the
+  class lands the full pl-sonar run on the hint,
+  and animationend takes the class back off.
+- Why better: every feed tap gets the arrival's
+  answer (203) at press length, not hover's.
+
+### Pass 223 — the filing edge takes the full bleed on the press
+- Before: pass 162's full bleed (12px at .45)
+  belonged to the direct tab, 202's half bleed
+  to resting focus; the press got 142's flat
+  edge only.
+- Change: on door :active the filing paragraph
+  takes the full bleed, its arrival on an .18s
+  box-shadow stated on the :active rule (pass
+  187's pattern); release keeps 183's .45s.
+- Why better: the press pulls the card fully,
+  like the tab does — the third arrival grades
+  the same edge.
+
+### Pass 224 — the readout values lift white in stagger on arrival
+- Before: pass 204 washes the rows orange on
+  :target; the values themselves rode the
+  resting #e8e8e8 through the wash.
+- Change: on band :target the values lift to
+  full white, staggered .07s steps behind the
+  wash (the delay lives only on :target, so the
+  lift leaves all at once).
+- Why better: the console reads as switching
+  on — wash first, then the numbers come up.
+
+### Pass 225 — the reticle corners warm to half amber for the tab
+- Before: the corners rested pip-green; pass
+  127's full #ffb000 belonged to the press.
+  A keyboard reader inside the door got no
+  pre-light at all.
+- Change: on door :focus-within (not :active)
+  all four corners take the amber at half
+  strength, on pass 187's border-color tempos.
+- Why better: the frame warms before the shot —
+  green rest, half amber tab, full amber press.
+
+### Pass 226 — the task caret blinks on arrival
+- Before: pass 63's caret exists only while
+  the type-on runs; an anchor arrival at the
+  XP band left the taskbar dark.
+- Change: while the band is :target the task
+  button carries the block caret, blinking on
+  pass 63's .8s steps tempo.
+- Why better: the taskbar wakes on arrival like
+  the machines console (185) — the band's own
+  glyph, on its own clock.
+
+### Pass 227 — the pin presses flat
+- Before: pass 207 seated the pin's twist on
+  hover (rotate(12deg) scale(1.1)); a press
+  rode the twist down unchanged.
+- Change: on scrap :active the seal goes flat
+  — rotate(0) scale(.95) — on 207's own
+  transition.
+- Why better: the wax is pressed home, joining
+  the stamp's press (214) in the same gesture.
+
+### Pass 228 — the tagline link takes the focus stair
+- Before: the queue asked for pass 208's
+  pre-glow at half strength, but pass 120
+  already glows the dialog links at 10px on
+  hover AND focus — a 3px focus would have
+  dimmed the keyboard below the mouse.
+- Change: :focus-visible is stated by name at
+  12px — the stair reads hover 10, focus 12,
+  press 16 (177).
+- Why better: the keyboard out-glow the mouse
+  on the plate that speaks, never under it.
+
+### Pass 229 — the colophon cycle wakes on the press
+- Before: passes 50/90/170 fire the palette
+  cycle on term hover, focus-within and the
+  named :focus-visible; the press itself
+  started nothing.
+- Change: while the term is :active the
+  colophon runs pl-colopal on the same 6s
+  hard steps.
+- Why better: a held tap on the terminal —
+  the touch reader's beat — wakes the palette
+  like every other arrival does.
+
+### Pass 230 — SEARCH and CD RACK take the press step
+- Before: pass 210 stepped ARCADE; the trio's
+  other two lights never pressed.
+- Change: SEARCH and CD RACK take the same
+  1px translateY step on :active, on pass
+  71's transform transition.
+- Why better: the nav trio's press parity is
+  complete — every light in the row answers
+  the finger.
+
+### Pass 231 — the drop cap fills while the screed holds focus
+- Before: pass 105 filled the drop cap on
+  hover and the named :focus-visible; a
+  mouse-set focus inside the screed (focus-
+  within without the flag) left it at ink.
+- Change: on screed :focus-within the cap
+  takes 105's fill — brick ground, cream
+  letter.
+- Why better: the cap grades by presence in
+  the article, not by how the focus arrived.
+
+### Pass 232 — the marquee holds while the footer is read
+- Before: pass 192 held the wide marquee on
+  term hover; the keyboard reader tabbing
+  the footer's links watched it keep sliding.
+- Change: at ≥1600px the track also pauses
+  while the term is :focus-within.
+- Why better: the tab gets the same still
+  footer the mouse gets — reading first.
+
+### Pass 233 — the SCROLL cue's ring takes the sampled light
+- Before: pass 160 moved the menu and dialog
+  anchors off pass 1's orange ring onto
+  --ah-edge, but its selector never covered
+  the cue — the third plate anchor still wore
+  orange. (Its text-shadow is not available:
+  pass 85's tick animation owns it.)
+- Change: the cue's :focus-visible ring takes
+  the sampled edge color, on pass 160's
+  channel. The body.t-gloss prefix is
+  load-bearing: pass 1's shorthand ring sits
+  at (0,2,2) and an unprefixed longhand loses.
+- Why better: all three plate anchors now
+  ring in the light the plate is wearing.
+
+### Pass 234 — the door tick holds its breath for the tab too
+- Before: pass 216 paused the chip's amber
+  pulse while the door is pressed; while
+  focus rested inside the door the pulse
+  kept breathing over the button's label.
+- Change: the pulse also pauses on door
+  :focus-within.
+- Why better: steady for the tab as it is
+  for the shot — the label reads still.
+
+### Pass 235 — the reticle takes its posts on arrival
+- Before: the corners stood in only for the
+  shot (49's hover, 127's press); an anchor
+  arrival at the fallout band left the frame
+  open.
+- Change: while the band is :target (and the
+  door is not pressed) all four corners stand
+  at their posts — opacity 1, offsets home.
+- Why better: arriving at the doors frames
+  the first card before any hand touches it.
+
+### Pass 236 — the hint takes the palette glow on arrival
+- Before: pass 184 lit the hint's text on
+  tank hover/focus; an anchor arrival at the
+  tank band lit nothing.
+- Change: while era-aero is :target the hint
+  wears pass 184's palette-fed glow (the
+  --plx-* light at half strength, 22px).
+- Why better: the feed invitation glows in
+  the room's current color when the page
+  arrives at the water.
+
+### Pass 237 — the ornament turns to the arrival angle
+- Before: the screed ornament turned on
+  hover (119's 45deg) and press (219's
+  225deg); arrival at the news band left
+  it at rest.
+- Change: while era-news is :target (and
+  the screed is not pressed) the ornament
+  turns to 135deg — the empty angle between
+  hover's and the press's.
+- Why better: every arrival at the screed
+  now has its own angle: 45, 135, 225.
+
+### Pass 238 — the entry numbers take the deep ink on arrival
+- Before: the entry numbers inked on hover
+  and tab (168/106); an anchor arrival at
+  the study band left them at rest.
+- Change: while era-medieval is :target the
+  numbers take pass 168's #5f2413.
+- Why better: the catalog's numbers read as
+  stamped when the page lands on the shelf.
+
+### Pass 239 — CONTACT steps under the press
+- Before: pass 240's halo (below) lit the
+  gold entry for hover and tab; its press
+  never moved — the one nav entry with a
+  ground of its own had no down beat.
+- Change: on :active CONTACT takes the 1px
+  translateY step, on the nav's transition.
+- Why better: the gold button presses like
+  a button — light above, step below.
+
+### Pass 240 — CONTACT wears a gold halo (capstone)
+- Before: the CONTACT entry is the nav's
+  one gold-ground entry (web2's gradient,
+  dark text); every other entry had a light
+  (27/208/210 family) and a press — it had
+  neither.
+- Change: on hover and :focus-visible the
+  entry takes a gold halo (0 0 9px at .8,
+  its own metal, not the azure family).
+- Why better: with 239, every nav entry now
+  has a light and a press; the capstone
+  closes the row the batch opened at 221 —
+  state parity, end to end.
+
+## Continuation state — after batch 12
+- Next pass number: 241.
+- Batch 12 verification: polish-loop harness
+  473/473 (240 pass blocks + batch-12 spot
+  checks + the ping wiring tests); clipv3
+  harness2 212/0 and harness3 44/0; tank
+  11/11; bg 61/61; home-polish 29/29 (no D3
+  flake this run). Every pass also verified
+  in a live headless-Chromium render (hash
+  arrivals, keyboard focus, held presses,
+  the ping hook) — three probe artifacts
+  were diagnosed and re-run rather than
+  chased: off-screen transition throttling,
+  the first-visit popup veil intercepting
+  presses, and frame starvation during idle
+  holds.
+- Found during batch 12, not fixed (pass
+  160's selector sits at (0,2,1) and loses
+  to pass 1's (0,2,2) shorthand ring, so the
+  menu/dialog rings still render orange in
+  production): queued first for batch 13.
+- Batch 13 candidate queue, ranked:
+  1. Hero plates: repair pass 160 — raise
+     its selector to the body.t-gloss prefix
+     (0,3,1) so the menu/dialog rings take
+     --ah-edge as designed (233's fix, proven).
+  2. Machines band: the readout LABELS take
+     the wash's orange at half strength on
+     :target — 224 lifted the values; the
+     labels still rest grey through it.
+  3. Gloss band: the stat figures light
+     together at quarter strength while any
+     stat holds focus (:focus-within), the
+     tabbed figure keeping 221's half — the
+     row answers as a row.
+  4. XP band: the Start button takes a
+     pressed inset on :active — the bevel
+     flip the taskbar's other buttons
+     already imply.
+  5. Fallout band: the chip's number text
+     takes the amber on band :target —
+     235 posted the corners; the numeral
+     still rests green.
+  6. Study band: the entry TITLES take
+     168's ink at half strength on band
+     :target, behind 238's numbers.
+  7. Footer: the term's prompt caret
+     blinks while the term is :focus-within
+     — 226's caret idiom, in the terminal.
+  8. Hero plates: the tagline plate's own
+     rim brightens while its link holds
+     focus (plate :focus-within) — 228's
+     stair gains its frame.
+  9. Nav: the text entries take a shared
+     hover light at half of 240's halo —
+     the gold stays CONTACT's alone.
+  10. Tank band: the wrap's rim holds the
+      palette light while the band is
+      :target — 236 lit the hint; the
+      water's frame keeps it.
