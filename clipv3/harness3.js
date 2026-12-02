@@ -66,9 +66,9 @@ function buildWorld() {
   const win = makeEl("div"); win._rect = WIN; els["ah-window"] = win;
   const screen = makeEl("div"); screen._rect = WIN; els["ah-screen"] = screen;
   const gaze = makeEl("div"); els["ah-gaze"] = gaze;
-  const va = makeEl("video"); va._src = "assets/video/hero-clips/idle.mp4"; va.readyState = 4; va.duration = 3; va._cls = "ah-vid ah-on"; va.classList = classList(va); els["ah-vid-a"] = va;
+  const va = makeEl("video"); va._cls = "ah-vid"; va.classList = classList(va); els["ah-vid-a"] = va;
   const vb = makeEl("video"); vb._cls = "ah-vid"; vb.classList = classList(vb); els["ah-vid-b"] = vb;
-  const still = makeEl("img"); els["ah-still"] = still;
+  const still = makeEl("img"); still._src = "assets/photos/android-base-real.webp"; still._cls = "ah-on"; still.classList = classList(still); els["ah-still"] = still;
   const line = makeEl("p"); els["ah-line"] = line;
   const dialog = makeEl("div"); dialog.style.display = "none";
   const work = makeEl("section"); els["work"] = work;
