@@ -64,10 +64,157 @@ if(tray){
   setInterval(tick, 20000);
 }
 
+/* ---------- PASSES 21 + 31: the wave palette reaches the page ----------
+   interactive-bg.js publishes its palette resolver on window.__bgTest;
+   its render tick uses the rAF timestamp (the performance clock), so
+   sampling paletteXmbAt with performance.now()/1000 lands on the same
+   hue the wave is wearing right now. The vars feed the bubble rims
+   (pass 21) and the gloss chrome glows (pass 31). Under reduced
+   motion the vars are set once and left alone. */
+var plPalOK = false;
+function plPalette(){
+  var hook = window.__bgTest;
+  if(!hook || typeof hook.paletteXmbAt !== "function") return;
+  var rootEl = document.documentElement;
+  if(!rootEl || !rootEl.style) return;
+  try{
+    var now = (typeof performance !== "undefined" && performance.now)
+      ? performance.now() / 1000 : Date.now() / 1000;
+    var pal = hook.paletteXmbAt(now, new Date());
+    rootEl.style.setProperty("--plx-hW", (+pal.hW).toFixed(1));
+    rootEl.style.setProperty("--plx-hG", (+pal.hG).toFixed(1));
+    rootEl.style.setProperty("--plx-s", (+pal.s).toFixed(1) + "%");
+    rootEl.style.setProperty("--plx-l", (+pal.l).toFixed(1) + "%");
+    plPalOK = true;
+  }catch(e){ /* decorative only: the CSS defaults carry the indigo family */ }
+}
+plPalette();
+if(!reduce) setInterval(plPalette, 4000);
+
+/* ---------- PASS 22: XP windows open when the filter re-flows ----------
+   The inline script in index.html owns the filtering; this only adds
+   the open-animation class on the same click, restarted per click. */
+var tabs = document.querySelectorAll(".era-xp .tab");
+var refilterWired = !!(grid && tabs && tabs.length && !reduce);
+if(refilterWired){
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      grid.classList.remove("pl-refilter");
+      void grid.offsetWidth;
+      grid.classList.add("pl-refilter");
+      setTimeout(function(){ grid.classList.remove("pl-refilter"); }, 800);
+    });
+  });
+}
+
+/* ---------- PASS 25: footer badges marquee, very wide only ----------
+   Badges are gathered into one track and the set cloned once, so the
+   -50% loop is seamless. Static under 1600px and reduced motion. */
+var badges = document.querySelector(".foot-badges");
+var marqueeBuilt = false;
+if(badges && !reduce && window.matchMedia
+    && window.matchMedia("(min-width:1600px)").matches){
+  var track = document.createElement("span");
+  track.className = "pl-mtrack";
+  while(badges.firstChild) track.appendChild(badges.firstChild);
+  Array.prototype.slice.call(track.children).forEach(function(k){
+    track.appendChild(k.cloneNode(true));
+  });
+  badges.appendChild(track);
+  badges.classList.add("pl-marquee-on");
+  marqueeBuilt = true;
+}
+
+/* ---------- one-shot entry triggers (passes 26, 27, 36, 38) ---------- */
+function plOnEnter(elm, thr, fn){
+  if(!elm || !("IntersectionObserver" in window)) return false;
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ io.disconnect(); fn(); } });
+  }, { threshold: thr });
+  io.observe(elm);
+  return true;
+}
+
+/* PASS 26: machines readout types its values on, once. Values end
+   byte-identical; a value with element children (the blink span) is
+   skipped so its markup survives untouched. */
+var readout = document.querySelector(".era-source .readout");
+var typeWired = false;
+if(readout && !reduce){
+  typeWired = plOnEnter(readout, .35, function(){
+    readout.querySelectorAll(".val").forEach(function(v, i){
+      if(v.children && v.children.length) return;
+      var full = v.textContent;
+      if(!full) return;
+      var row = v.parentNode;
+      setTimeout(function(){
+        if(row && row.classList) row.classList.add("pl-typing");
+        v.textContent = "";
+        var n = 0;
+        var iv = setInterval(function(){
+          n++;
+          v.textContent = full.slice(0, n);
+          if(n >= full.length){
+            clearInterval(iv);
+            if(row && row.classList) row.classList.remove("pl-typing");
+          }
+        }, 16);
+      }, i * 140);
+    });
+  });
+}
+
+/* PASS 27: tank hint ripple, once, 1s after the band first enters. */
+var hint = document.querySelector(".tank-hint");
+if(hint && !reduce){
+  plOnEnter(hint, .4, function(){
+    setTimeout(function(){ hint.classList.add("pl-ripple"); }, 1000);
+  });
+}
+
+/* PASS 36: brutal counters count up, once. Suffixes ride along and
+   the final frame is the shipped string, byte-identical. */
+function plCountText(full, f){
+  var m = /^(\d+)/.exec(full);
+  if(!m) return full;
+  return Math.round(parseInt(m[1], 10) * f) + full.slice(m[1].length);
+}
+var strip = document.querySelector(".era-brutal .counter-strip");
+if(strip && !reduce){
+  plOnEnter(strip, .4, function(){
+    strip.querySelectorAll(".cell b").forEach(function(b, i){
+      var full = b.textContent;
+      if(!/^(\d+)/.test(full)) return;
+      setTimeout(function(){
+        var t0 = null;
+        function step(ts){
+          if(!t0) t0 = ts;
+          var f = Math.min(1, (ts - t0) / 850);
+          var e = 1 - Math.pow(1 - f, 3);
+          b.textContent = plCountText(full, e);
+          if(f < 1) requestAnimationFrame(step); else b.textContent = full;
+        }
+        requestAnimationFrame(step);
+      }, i * 120);
+    });
+  });
+}
+
+/* PASS 38: footer terminal gets one light sweep on entry. */
+var term = document.querySelector(".era-teletext .term");
+if(term && !reduce){
+  plOnEnter(term, .3, function(){ term.classList.add("pl-lit"); });
+}
+
 window.__plTest = {
-  passes: 20,
+  passes: 40,
   clockText: function(){ return clockEl ? clockEl.textContent : null; },
   clockFormat: function(d){ return plClockText(d || new Date()); },
-  shuffleWired: !!(reroll && grid)
+  shuffleWired: !!(reroll && grid),
+  paletteApplied: function(){ return plPalOK; },
+  refilterWired: refilterWired,
+  marqueeBuilt: marqueeBuilt,
+  typeWired: typeWired,
+  countText: plCountText
 };
 })();

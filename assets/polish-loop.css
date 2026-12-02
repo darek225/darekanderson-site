@@ -183,6 +183,178 @@ body.t-gloss .era-teletext .fbadge:hover{transform:translateY(-2px);border-color
 .ah-menu-head::before{display:inline-block;animation:pl-diamond 14s linear infinite}
 @keyframes pl-diamond{to{transform:rotate(360deg)}}
 
+/* ===== PASS 21 — bubble rim light breathes with the wave =====
+   polish-loop.js publishes the background's live palette as
+   --plx-* vars (defaults here are the indigo family, matching the
+   pre-JS frame). The bubbles keep toys.js's inline body; this adds
+   the rim light the room is currently wearing. */
+:root{--plx-hW:233;--plx-hG:258;--plx-s:66%;--plx-l:58%}
+.dom-bubble{box-shadow:inset 0 0 14px hsl(var(--plx-hW) var(--plx-s) 78% / .38),
+  inset -5px -7px 12px hsl(var(--plx-hG) var(--plx-s) 62% / .20),
+  0 0 14px hsl(var(--plx-hW) var(--plx-s) 66% / .20);
+  transition:box-shadow .8s ease}
+
+/* ===== PASS 22 — XP windows open when the filter re-flows =====
+   translate/scale are independent properties, so the open never
+   fights the pass-3 tilt transform on the same cards. */
+#grid.pl-refilter .card{animation:pl-open .38s cubic-bezier(.2,.8,.3,1) both}
+#grid.pl-refilter .card:nth-child(2){animation-delay:.03s}
+#grid.pl-refilter .card:nth-child(3){animation-delay:.06s}
+#grid.pl-refilter .card:nth-child(4){animation-delay:.09s}
+#grid.pl-refilter .card:nth-child(5){animation-delay:.12s}
+#grid.pl-refilter .card:nth-child(6){animation-delay:.15s}
+#grid.pl-refilter .card:nth-child(7){animation-delay:.18s}
+#grid.pl-refilter .card:nth-child(8){animation-delay:.21s}
+#grid.pl-refilter .card:nth-child(9){animation-delay:.24s}
+#grid.pl-refilter .card:nth-child(10){animation-delay:.27s}
+#grid.pl-refilter .card:nth-child(11){animation-delay:.30s}
+@keyframes pl-open{from{opacity:.35;translate:0 10px;scale:.985}
+  to{opacity:1;translate:0 0;scale:1}}
+
+/* ===== PASS 23 — Fallout rivets glint in sequence =====
+   A ::after twin of the ::before rivet row, its dots clipped to a
+   travelling light gradient so the glint crosses dot by dot. */
+body.t-gloss .era-fallout .door::after{
+  content:"\25CF  \25CF  \25CF  \25CF";position:absolute;top:4px;right:9px;
+  font-size:8px;letter-spacing:5px;color:transparent;
+  background:linear-gradient(100deg,transparent 42%,#fff6d8 50%,transparent 58%);
+  background-size:280% 100%;background-position:110% 0;
+  -webkit-background-clip:text;background-clip:text;
+  animation:pl-rivet 7s ease-in-out infinite}
+body.t-gloss .era-fallout .doors .door:nth-child(2)::after{animation-delay:2.3s}
+body.t-gloss .era-fallout .doors .door:nth-child(3)::after{animation-delay:4.6s}
+@keyframes pl-rivet{0%,58%{background-position:110% 0}88%,100%{background-position:-30% 0}}
+
+/* ===== PASS 24 — news ornament diamond on the headline rule ===== */
+body.t-gloss .era-news .screed .big{position:relative}
+body.t-gloss .era-news .screed .big::after{content:"";position:absolute;
+  left:50%;bottom:-5px;width:9px;height:9px;
+  transform:translateX(-50%) rotate(45deg);
+  background:#f7f2e7;border:1px solid #222}
+
+/* ===== PASS 25 — footer badges marquee, very wide only =====
+   The track is built by polish-loop.js (badges gathered + cloned
+   once); under 1600px or reduced motion the DOM never changes. */
+@media(min-width:1600px){
+  .foot-badges.pl-marquee-on{overflow:hidden;flex-wrap:nowrap;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+  .pl-mtrack{display:inline-flex;gap:8px;padding-right:8px;flex:0 0 auto;
+    animation:pl-marquee 38s linear infinite}
+  .foot-badges.pl-marquee-on:hover .pl-mtrack{animation-play-state:paused}
+}
+@keyframes pl-marquee{to{transform:translateX(-50%)}}
+
+/* ===== PASS 26 — machines readout types on (JS in polish-loop.js) ===== */
+body.t-gloss .era-source .readout .row.pl-typing .val::after{
+  content:"\258C";margin-left:2px;color:#f60;
+  animation:pl-blink .8s steps(2,start) infinite}
+
+/* ===== PASS 27 — tank hint ripple, once (JS adds .pl-ripple) ===== */
+.tank-hint::after{content:"";position:absolute;inset:-1px;border-radius:999px;
+  border:2px solid rgba(240,250,255,.85);opacity:0;pointer-events:none}
+.tank-hint.pl-ripple::after{animation:pl-ripple 1.4s ease-out 1 both}
+@keyframes pl-ripple{0%{opacity:.85;transform:scale(1)}
+  100%{opacity:0;transform:scale(1.4,2)}}
+
+/* ===== PASS 28 — hero menu ticks travel, and answer the pointer ===== */
+.ah-menu a .ah-mi{transition:transform .18s ease;
+  animation:pl-tick 9.6s ease-in-out infinite}
+.ah-menu a:nth-child(2) .ah-mi{animation-delay:0s}
+.ah-menu a:nth-child(3) .ah-mi{animation-delay:.4s}
+.ah-menu a:nth-child(4) .ah-mi{animation-delay:.8s}
+.ah-menu a:nth-child(5) .ah-mi{animation-delay:1.2s}
+.ah-menu a:nth-child(6) .ah-mi{animation-delay:1.6s}
+.ah-menu a:nth-child(7) .ah-mi{animation-delay:2s}
+.ah-menu a:nth-child(8) .ah-mi{animation-delay:2.4s}
+.ah-menu a:nth-child(9) .ah-mi{animation-delay:2.8s}
+.ah-menu a:hover .ah-mi,.ah-menu a:focus-visible .ah-mi{transform:translateX(3px)}
+@keyframes pl-tick{0%,100%{text-shadow:0 0 0 transparent}
+  3%{text-shadow:0 0 12px var(--ah-edge,#7fd4ff)}
+  7%{text-shadow:0 0 0 transparent}}
+
+/* ===== PASS 29 — brutal counters: tabular figures, ruled ground ===== */
+body.t-gloss .era-brutal .cell b{font-variant-numeric:tabular-nums}
+body.t-gloss .era-brutal .cell{
+  background-image:repeating-linear-gradient(0deg,transparent 0 26px,rgba(0,0,0,.055) 26px 27px)}
+
+/* ===== PASS 30 — study stamps sit hand-stamped ===== */
+body.t-gloss .era-medieval .stamp{display:inline-block;position:relative;
+  transform:rotate(-3deg);border-radius:3px 6px 4px 7px/7px 4px 6px 3px}
+body.t-gloss .era-medieval .scraps .scrap:nth-child(even) .stamp{transform:rotate(2.4deg)}
+body.t-gloss .era-medieval .stamp::after{content:"";position:absolute;inset:0;
+  pointer-events:none;
+  background:repeating-linear-gradient(63deg,transparent 0 7px,rgba(122,31,31,.06) 7px 8px,transparent 8px 13px)}
+
+/* ===== PASS 31 — the wave palette reaches the gloss chrome =====
+   Same --plx-* vars as pass 21, spent on decoration only: the
+   burst aura, the stat hover glow, the scrollbar's light stop.
+   No text color moves. */
+body.t-gloss .burst{filter:drop-shadow(0 0 16px hsl(var(--plx-hW) var(--plx-s) var(--plx-l) / .38))}
+body.t-gloss .era-gloss .stat:hover{
+  box-shadow:inset 0 1px 0 #fff,inset 0 -10px 18px rgba(80,180,240,.25),
+  0 8px 20px rgba(10,90,160,.25),0 0 0 2px rgba(255,255,255,.55),
+  0 0 18px color-mix(in srgb,hsl(var(--plx-hW) var(--plx-s) 62%) 55%,transparent)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,
+  color-mix(in srgb,#55d6f5 68%,hsl(var(--plx-hW) var(--plx-s) 68%)),#0b76c4)}
+
+/* ===== PASS 32 — anchor jumps glide, and land clear ===== */
+html{scroll-behavior:smooth}
+body.t-gloss .era-band[id]{scroll-margin-top:16px}
+
+/* ===== PASS 33 — Win95 doors wake for keyboards too ===== */
+body.t-gloss .era-doors .door:focus-within{
+  box-shadow:10px 10px 0 rgba(0,0,0,.4)!important}
+body.t-gloss .era-doors .door:focus-within .no{filter:brightness(1.45) saturate(1.2)}
+body.t-gloss .era-doors .door:focus-within h3 a{background-size:100% 2px}
+
+/* ===== PASS 34 — the chosen XP tab rises ===== */
+body.t-gloss .era-xp .tab{transition:transform .15s ease,filter .15s ease}
+body.t-gloss .era-xp .tab[aria-pressed="true"]{
+  transform:translateY(-1px);filter:brightness(1.07)}
+
+/* ===== PASS 35 — machines readout grows dotted leaders ===== */
+body.t-gloss .era-source .readout .row::after{content:"";order:1;flex:1 1 24px;
+  border-bottom:2px dotted rgba(255,102,0,.35);margin-bottom:6px}
+body.t-gloss .era-source .readout .val{order:2}
+@media(max-width:640px){
+  body.t-gloss .era-source .readout .row::after{display:none}}
+
+/* ===== PASS 36 — brutal counters count up (JS in polish-loop.js) =====
+   No CSS state: the count is a JS reveal of the shipped figures. */
+
+/* ===== PASS 37 — XP title bars take a sheen sweep ===== */
+body.t-gloss .era-xp .xp-bar{position:relative;overflow:hidden}
+body.t-gloss .era-xp .xp-bar::after{content:"";position:absolute;top:0;left:-80%;
+  width:50%;height:100%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);
+  transform:skewX(-20deg);transition:left .55s ease}
+body.t-gloss .era-xp .card:hover .xp-bar::after{left:125%}
+
+/* ===== PASS 38 — footer terminal: one light sweep on entry ===== */
+body.t-gloss .era-teletext .term{position:relative;overflow:hidden}
+body.t-gloss .era-teletext .term::after{content:"";position:absolute;inset:0;
+  pointer-events:none;
+  background:linear-gradient(103deg,transparent 42%,rgba(140,210,255,.10) 50%,transparent 58%);
+  transform:translateX(-130%)}
+body.t-gloss .era-teletext .term.pl-lit::after{
+  animation:pl-sweep 1.7s ease .15s 1 both}
+@keyframes pl-sweep{to{transform:translateX(130%)}}
+
+/* ===== PASS 39 — the hero vignette breathes ===== */
+.ah-vig{animation:pl-vig 9s ease-in-out infinite alternate}
+@keyframes pl-vig{from{opacity:.94}to{opacity:1}}
+
+/* ===== PASS 40 — selection speaks each band's language ===== */
+body.t-gloss .era-doors ::selection{background:#000080;color:#fff}
+body.t-gloss .era-source ::selection{background:#f60;color:#000}
+body.t-gloss .era-xp ::selection{background:#2456b8;color:#fff}
+body.t-gloss .era-news ::selection{background:rgba(122,31,31,.92);color:#fff7ea}
+body.t-gloss .era-medieval ::selection{background:#7a5a28;color:#fdf6dd}
+body.t-gloss .era-fallout ::selection{background:#175c2a;color:#d8ffdd}
+body.t-gloss .era-brutal ::selection{background:#d40000;color:#fff}
+body.t-gloss .era-teletext ::selection{background:#00f;color:#ff0}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss .hero h1 .alt,.reroll.pl-spin,#grid.pl-shuffle .card,
@@ -190,10 +362,18 @@ body.t-gloss .era-teletext .fbadge:hover{transform:translateY(-2px);border-color
   body.t-gloss .era-teletext .term>p:first-of-type::after,
   .era-band.p3-inview .sec-head .sec-title,
   .era-band.p3-inview .sec-head .sec-note,
-  .ah-scroll,.ah-menu-head::before{animation:none!important}
+  .ah-scroll,.ah-menu-head::before,
+  #grid.pl-refilter .card,body.t-gloss .era-fallout .door::after,
+  .pl-mtrack,.ah-menu a .ah-mi,.ah-vig,
+  body.t-gloss .era-teletext .term.pl-lit::after,
+  .tank-hint.pl-ripple::after{animation:none!important}
+  html{scroll-behavior:auto}
   body.t-gloss .btn,body.t-gloss .reroll,
   body.t-gloss .era-gloss .stat::after,
   body.t-gloss .era-xp .card,body.t-gloss .era-xp .card a.art img,
   body.t-gloss .era-doors .door,body.t-gloss .era-medieval .scrap,
-  body.t-gloss .era-fallout .door{transition:none!important}
+  body.t-gloss .era-fallout .door,
+  .dom-bubble,.ah-menu a .ah-mi,
+  body.t-gloss .era-xp .xp-bar::after,
+  body.t-gloss .era-xp .tab{transition:none!important}
 }
