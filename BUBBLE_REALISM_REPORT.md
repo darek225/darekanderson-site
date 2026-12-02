@@ -78,4 +78,8 @@ and visibility pause unchanged.
 - **Live check:** see below (filled after deploy).
 
 ## Live verification
-<!-- LIVE-CHECK -->
+Pushed to main (`962f728`) and fetched production
+`https://www.darekanderson.me/assets/interactive-bg.js` at 22:17 ET,
+2026-12-01: HTTP 200, new renderer markers present in live bytes —
+`lens-v1` ×2, `drawLensBubble` ×3, `LENS-MATH-BEGIN` ×1. The lens renderer
+is what production now serves.
