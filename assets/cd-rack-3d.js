@@ -1,6 +1,11 @@
-/* THE CD RACK IN 3D (cd-3d pass, 2026-12-02).
+/* THE CD RACK IN 3D (cd-3d pass, 2026-12-02; round 2 same day).
+   Round 2: the scene is full-viewport (the room IS the page), the
+   crate became a tower rack, the window disc became a spectrum
+   visualizer fed by a Web Audio analyser, the volume knob turns
+   the way a real knob does, and the page UI wears the deck's own
+   hardware skin. See CD_3D_R2_REPORT.md.
    The whole page is one Three.js scene: a dim listening-room corner,
-   a crate of shiny discs on a credenza, and a big 80s/90s component
+   a tower rack of shiny discs on a credenza, and a big 80s/90s component
    CD player in the Kenwood/Fisher idiom (fictional badge: SOUNDWAVE
    KV-9000 — homage, no real trademarks). Discs are true 3D meshes
    you drag into the motorized tray. Playback reuses the exact same
@@ -17,12 +22,30 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 /*PURE-BEGIN*/
 const CD3D_PURE = {
-  slotX: function (i, count, spacing, cx) { return cx + (i - (count - 1) / 2) * spacing; },
+  // tower-rack slot layout: discs fill a grid bottom-row-first,
+  // columns centered on cx. Returns world-space slot position.
+  rackSlot: function (i, cols, cx, spacingX, baseY, rowH, z) {
+    const col = i % cols, row = Math.floor(i / cols);
+    return { x: cx + (col - (cols - 1) / 2) * spacingX, y: baseY + row * rowH, z: z };
+  },
   easeInOutCubic: function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; },
   easeOutCubic: function (t) { return 1 - Math.pow(1 - t, 3); },
   inDropZone: function (ax, ay, bx, by, r) { const dx = ax - bx, dy = ay - by; return dx * dx + dy * dy < r * r; },
-  angleFromVolume: function (v) { return -2.35 + Math.min(1, Math.max(0, v)) * 4.7; },
-  volumeFromAngle: function (a) { return Math.min(1, Math.max(0, (a + 2.35) / 4.7)); },
+  /* Volume knob, real-deck direction (round-2 fix: round 1 was
+     backwards). Knob angle is three.js rotation.z (CCW positive,
+     marker painted at local +Y). A real knob sits at MIN around
+     7 o'clock (marker lower-LEFT, +2.35 rad CCW) and MAX around
+     5 o'clock (marker lower-RIGHT, -2.35 rad); turning it
+     CLOCKWISE (angle decreasing) makes it louder. */
+  KNOB_MIN: -2.35, KNOB_MAX: 2.35,
+  angleFromVolume: function (v) { return 2.35 - Math.min(1, Math.max(0, v)) * 4.7; },
+  volumeFromAngle: function (a) { return Math.min(1, Math.max(0, (2.35 - a) / 4.7)); },
+  clampKnob: function (a) { return Math.min(2.35, Math.max(-2.35, a)); },
+  // vertical drag: pointer moving UP (y decreasing) turns the knob
+  // clockwise = louder, so the angle decreases
+  knobDragAngle: function (startAngle, startY, y) { return CD3D_PURE.clampKnob(startAngle + (y - startY) * 0.012); },
+  // wheel up (deltaY < 0) = louder = clockwise = angle decreases
+  knobWheelAngle: function (angle, deltaY) { return CD3D_PURE.clampKnob(angle + (deltaY < 0 ? -0.18 : 0.18)); },
   fmtTime: function (s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
 };
 /*PURE-END*/
@@ -59,7 +82,9 @@ async function init() {
   /* ---------------- constants ---------------- */
   const CONSOLE_TOP = 2.2;
   const PLAYER_POS = new THREE.Vector3(0.55, CONSOLE_TOP, -0.3);
-  const CRATE_POS = new THREE.Vector3(-3.55, CONSOLE_TOP, 0.05);
+  // the tower rack: 2-column grid standing on the credenza, left of
+  // the player. Slots fill bottom-row-first (see PURE rackSlot).
+  const RACK = { cols: 2, cx: -3.35, spacingX: 1.34, baseY: CONSOLE_TOP + 0.74, rowH: 1.30, z: 0.14 };
   const DISC_R = 0.6;
   const TRAY_OPEN_Z = 1.55;
   const SEAT_LOCAL = new THREE.Vector3(0.30, 0.115, 0.30); // in tray-group space
@@ -81,17 +106,21 @@ async function init() {
   scene.fog = new THREE.Fog(0x0d0a07, 16, 30);
 
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 60);
-  const camTarget = new THREE.Vector3(0, 3.2, 0);
-  const camBase = new THREE.Vector3(0, 4.3, 9.6);
+  const camTarget = new THREE.Vector3(-0.2, 3.2, 0);
+  const camBase = new THREE.Vector3(-0.2, 4.3, 9.6);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
   /* ---------------- lights ---------------- */
-  scene.add(new THREE.HemisphereLight(0x39496b, 0x1c130a, 0.68));
-  const fill = new THREE.DirectionalLight(0xbdd0ff, 0.85);
+  scene.add(new THREE.HemisphereLight(0x2e3c5c, 0x180f06, 0.5));
+  const fill = new THREE.DirectionalLight(0xbdd0ff, 0.5);
   fill.position.set(-6, 9, 8);
   scene.add(fill);
+  // cool rim from back-left: separates the black gear from the dark wall
+  const rim = new THREE.DirectionalLight(0x5a76b8, 0.85);
+  rim.position.set(-7, 6, -4);
+  scene.add(rim);
 
   const lampPos = new THREE.Vector3(4.55, CONSOLE_TOP, -1.15);
   const lampLight = new THREE.PointLight(0xffc37a, 26, 12, 2);
@@ -115,15 +144,68 @@ async function init() {
     t.anisotropy = 4;
     return t;
   }
-  const brushedTex = canvasTex(256, 256, (ctx, w, h) => {
+  const brushedTex = canvasTex(1024, 512, (ctx, w, h) => {
     ctx.fillStyle = "#c7cbd1"; ctx.fillRect(0, 0, w, h);
-    for (let i = 0; i < 2600; i++) {
+    // fine horizontal brush lines, the grain of a real faceplate
+    for (let i = 0; i < 9000; i++) {
       const y = Math.random() * h;
-      ctx.fillStyle = Math.random() < 0.5 ? "rgba(255,255,255,0.05)" : "rgba(20,24,30,0.05)";
+      ctx.fillStyle = Math.random() < 0.5 ? "rgba(255,255,255,0.055)" : "rgba(20,24,30,0.055)";
       ctx.fillRect(0, y, w, 1);
+    }
+    // a few longer polished streaks where hands have wiped it for 30 years
+    for (let i = 0; i < 260; i++) {
+      const y = Math.random() * h, x = Math.random() * w, len = 60 + Math.random() * 300;
+      ctx.fillStyle = "rgba(255,255,255," + (0.02 + Math.random() * 0.04) + ")";
+      ctx.fillRect(x, y, len, 1);
     }
   });
   brushedTex.wrapS = brushedTex.wrapT = THREE.RepeatWrapping;
+  // matching roughness variation: brushed metal never reflects evenly
+  const brushedRoughTex = canvasTex(512, 256, (ctx, w, h) => {
+    ctx.fillStyle = "#6e6e6e"; ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 5200; i++) {
+      const y = Math.random() * h, v = 84 + Math.floor(Math.random() * 70);
+      ctx.fillStyle = "rgb(" + v + "," + v + "," + v + ")";
+      ctx.fillRect(0, y, w, 1);
+    }
+  }, false);
+  brushedRoughTex.wrapS = brushedRoughTex.wrapT = THREE.RepeatWrapping;
+  // matte black chassis with lived-in edge wear and faint scratches
+  const chassisTex = canvasTex(512, 512, (ctx, w, h) => {
+    ctx.fillStyle = "#26282c"; ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2600; i++) {
+      ctx.fillStyle = "rgba(255,255,255," + Math.random() * 0.02 + ")";
+      ctx.fillRect(Math.random() * w, Math.random() * h, 1.6, 1.6);
+    }
+    ctx.strokeStyle = "rgba(210,215,222,0.10)"; ctx.lineWidth = 1;
+    for (let i = 0; i < 26; i++) {
+      ctx.beginPath();
+      const x = Math.random() * w, y = Math.random() * h;
+      ctx.moveTo(x, y); ctx.lineTo(x + 14 - Math.random() * 28, y + 3 - Math.random() * 6); ctx.stroke();
+    }
+    const eg = ctx.createLinearGradient(0, 0, 0, h);
+    eg.addColorStop(0, "rgba(225,230,238,0.10)"); eg.addColorStop(0.06, "rgba(225,230,238,0)");
+    eg.addColorStop(0.94, "rgba(0,0,0,0)"); eg.addColorStop(1, "rgba(0,0,0,0.22)");
+    ctx.fillStyle = eg; ctx.fillRect(0, 0, w, h);
+  });
+  chassisTex.wrapS = chassisTex.wrapT = THREE.RepeatWrapping;
+  // knurling for the volume knob rim: diamond crosshatch, used as bump
+  const knurlTex = canvasTex(128, 128, (ctx, w, h) => {
+    ctx.fillStyle = "#808080"; ctx.fillRect(0, 0, w, h);
+    ctx.lineWidth = 5;
+    for (let d = -h; d < w + h; d += 16) {
+      ctx.strokeStyle = "#b5b5b5";
+      ctx.beginPath(); ctx.moveTo(d, 0); ctx.lineTo(d + h, h); ctx.stroke();
+      ctx.strokeStyle = "#4a4a4a";
+      ctx.beginPath(); ctx.moveTo(d + 8, 0); ctx.lineTo(d + h + 8, h); ctx.stroke();
+      ctx.strokeStyle = "#b5b5b5";
+      ctx.beginPath(); ctx.moveTo(d + h, 0); ctx.lineTo(d, h); ctx.stroke();
+      ctx.strokeStyle = "#4a4a4a";
+      ctx.beginPath(); ctx.moveTo(d + h + 8, 0); ctx.lineTo(d + 8, h); ctx.stroke();
+    }
+  }, false);
+  knurlTex.wrapS = knurlTex.wrapT = THREE.RepeatWrapping;
+  knurlTex.repeat.set(18, 1);
   const woodTex = canvasTex(512, 256, (ctx, w, h) => {
     const g = ctx.createLinearGradient(0, 0, 0, h);
     g.addColorStop(0, "#5d4126"); g.addColorStop(0.5, "#4c331d"); g.addColorStop(1, "#3c2812");
@@ -151,13 +233,19 @@ async function init() {
   });
 
   /* ---------------- materials ---------------- */
-  const faceMat = new THREE.MeshStandardMaterial({ map: brushedTex, bumpMap: brushedTex, bumpScale: 0.6, metalness: 0.85, roughness: 0.38, envMapIntensity: 0.8 });
-  const chassisMat = new THREE.MeshStandardMaterial({ color: 0x24262a, metalness: 0.65, roughness: 0.52, envMapIntensity: 0.5 });
+  const faceMat = new THREE.MeshPhysicalMaterial({
+    map: brushedTex, bumpMap: brushedTex, bumpScale: 0.35, color: 0xc9ccd1,
+    roughnessMap: brushedRoughTex, roughness: 1.0,
+    metalness: 0.9, envMapIntensity: 0.9, anisotropy: 0.7, anisotropyRotation: Math.PI / 2
+  });
+  const chassisMat = new THREE.MeshStandardMaterial({ map: chassisTex, metalness: 0.55, roughness: 0.58, envMapIntensity: 0.5 });
   const darkMetal = new THREE.MeshStandardMaterial({ color: 0x35373c, metalness: 0.8, roughness: 0.42, envMapIntensity: 0.6 });
   const blackPlastic = new THREE.MeshStandardMaterial({ color: 0x141518, metalness: 0.25, roughness: 0.62, envMapIntensity: 0.3 });
-  const buttonMat = new THREE.MeshStandardMaterial({ map: brushedTex, metalness: 0.9, roughness: 0.3, envMapIntensity: 0.8 });
-  const woodMat = new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.72, metalness: 0.05, envMapIntensity: 0.25 });
-  const crateWoodMat = new THREE.MeshStandardMaterial({ color: 0x8a6a42, roughness: 0.85, metalness: 0.02, envMapIntensity: 0.2 });
+  // transport buttons are rubber, not metal: the contrast against the
+  // brushed faceplate is what makes the deck read as hardware
+  const buttonMat = new THREE.MeshStandardMaterial({ color: 0x1d1e21, metalness: 0.15, roughness: 0.82, envMapIntensity: 0.35 });
+  const knobSideMat = new THREE.MeshStandardMaterial({ color: 0x3a3c41, metalness: 0.85, roughness: 0.38, bumpMap: knurlTex, bumpScale: 1.4, envMapIntensity: 0.7 });
+  const woodMat = new THREE.MeshStandardMaterial({ map: woodTex, color: 0xcbb59a, roughness: 0.72, metalness: 0.05, envMapIntensity: 0.25 });
 
   function box(w, h, d, mat, x, y, z, parent, shadow) {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
@@ -214,12 +302,12 @@ async function init() {
   const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 10), new THREE.MeshStandardMaterial({ color: 0xffe6bb, emissive: 0xffc37a, emissiveIntensity: 3.2 }));
   bulb.position.y = 2.28; lamp.add(bulb);
 
-  // dust motes drifting in the lamplight
-  const DUST = 130;
+  // dust motes drifting through the whole room's light
+  const DUST = 170;
   const dustPos = new Float32Array(DUST * 3);
   const dustBase = [];
   for (let i = 0; i < DUST; i++) {
-    const bx = 1.2 + Math.random() * 3.6, by = CONSOLE_TOP + 0.3 + Math.random() * 2.4, bz = -1.4 + Math.random() * 2.6;
+    const bx = -4.6 + Math.random() * 9.6, by = CONSOLE_TOP + 0.2 + Math.random() * 3.4, bz = -1.6 + Math.random() * 4.2;
     dustBase.push([bx, by, bz, Math.random() * Math.PI * 2]);
     dustPos.set([bx, by, bz], i * 3);
   }
@@ -227,6 +315,89 @@ async function init() {
   dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
   const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: 0xffdf9e, size: 0.022, transparent: true, opacity: 0.5, depthWrite: false }));
   scene.add(dust);
+
+  /* ---- room dressing: rug, tower speakers, abstract art panels ----
+     Period listening-room furniture. The art is abstract on purpose:
+     no band art, no logos, just the shapes that era put on walls. */
+  const rugTex = canvasTex(512, 256, (ctx, w, h) => {
+    ctx.fillStyle = "#3d1f16"; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "rgba(216,164,91,0.5)"; ctx.lineWidth = 5; ctx.strokeRect(14, 14, w - 28, h - 28);
+    ctx.strokeStyle = "rgba(140,52,32,0.8)"; ctx.lineWidth = 12; ctx.strokeRect(30, 30, w - 60, h - 60);
+    ctx.strokeStyle = "rgba(216,164,91,0.3)"; ctx.lineWidth = 2; ctx.strokeRect(48, 48, w - 96, h - 96);
+    for (let i = 0; i < 5200; i++) {
+      ctx.fillStyle = "rgba(0,0,0," + Math.random() * 0.12 + ")";
+      ctx.fillRect(Math.random() * w, Math.random() * h, 1.6, 1.6);
+    }
+  });
+  rugTex.wrapS = rugTex.wrapT = THREE.RepeatWrapping;
+  const rug = new THREE.Mesh(new THREE.PlaneGeometry(13.5, 6.4), new THREE.MeshStandardMaterial({ map: rugTex, roughness: 0.96, metalness: 0 }));
+  rug.rotation.x = -Math.PI / 2;
+  rug.rotation.z = Math.PI / 2;
+  rug.position.set(0, 0.012, 0.6);
+  rug.receiveShadow = true;
+  scene.add(rug);
+
+  function towerSpeaker(x) {
+    const g = new THREE.Group();
+    g.position.set(x, 0, 0.7);
+    scene.add(g);
+    rbox(1.15, 3.6, 1.05, 0.03, blackPlastic, 0, 1.8, 0, g);
+    const driverMat = new THREE.MeshStandardMaterial({ color: 0x2b2b30, roughness: 0.55, metalness: 0.3 });
+    const coneMat = new THREE.MeshStandardMaterial({ color: 0x17171a, roughness: 0.8, metalness: 0.1 });
+    [[0.36, 0.95], [0.20, 1.95], [0.10, 2.75]].forEach(([r, y]) => {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.028, 8, 28), driverMat);
+      ring.position.set(0, y, 0.53);
+      g.add(ring);
+      const cone = new THREE.Mesh(new THREE.CircleGeometry(r, 28), coneMat);
+      cone.position.set(0, y, 0.525);
+      g.add(cone);
+    });
+    return g;
+  }
+  towerSpeaker(-5.85);
+  towerSpeaker(5.85);
+
+  function artPanel(w, h, x, y, draw) {
+    const t = canvasTex(512, Math.round(512 * h / w), draw);
+    const g = new THREE.Group();
+    g.position.set(x, y, -3.52);
+    scene.add(g);
+    box(w + 0.14, h + 0.14, 0.07, darkMetal, 0, 0, 0, g);
+    const art = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+      new THREE.MeshStandardMaterial({ map: t, roughness: 0.85, metalness: 0.05, envMapIntensity: 0.2 }));
+    art.position.z = 0.045;
+    g.add(art);
+    return g;
+  }
+  // scope-trace panel: an oscilloscope wave over a dot grid, amber on black
+  artPanel(2.7, 1.8, -3.1, 5.95, (ctx, w, h) => {
+    ctx.fillStyle = "#0b0d0c"; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = "rgba(150,255,200,0.13)";
+    for (let x = 16; x < w; x += 24) for (let y = 16; y < h; y += 24) ctx.fillRect(x, y, 2, 2);
+    ctx.strokeStyle = "#ffb300"; ctx.lineWidth = 5;
+    ctx.shadowColor = "#ff9d00"; ctx.shadowBlur = 14;
+    ctx.beginPath();
+    for (let x = 0; x <= w; x += 4) {
+      const y = h / 2 + Math.sin(x * 0.021) * h * 0.16 * Math.sin(x * 0.0035 + 1.2) + Math.sin(x * 0.11) * 4;
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  });
+  // horizon-arcs panel: concentric period arcs sinking into dark red-brown
+  artPanel(1.9, 2.5, 3.35, 5.75, (ctx, w, h) => {
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, "#160f0a"); g.addColorStop(1, "#241109");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    const cols = ["#ffb300", "#e2701d", "#a83a1e", "#6e2418"];
+    cols.forEach((c, i) => {
+      ctx.strokeStyle = c; ctx.lineWidth = 13 - i * 2;
+      ctx.beginPath();
+      ctx.arc(w / 2, h * 0.94, 60 + i * 52, Math.PI, Math.PI * 2);
+      ctx.stroke();
+    });
+    ctx.fillStyle = "rgba(0,0,0,0.35)";
+    for (let y = h * 0.52; y < h; y += 9) ctx.fillRect(0, y, w, 3);
+  });
 
   /* ================= THE PLAYER (SOUNDWAVE KV-9000) ================= */
   const playerGroup = new THREE.Group();
@@ -365,7 +536,7 @@ async function init() {
   box(0.045, 0.50, 0.03, blackPlastic, -0.318, 0.73, 1.665, playerGroup, false);
   box(0.045, 0.50, 0.03, blackPlastic, 1.818, 0.73, 1.665, playerGroup, false);
   const windowGlass = new THREE.Mesh(new THREE.PlaneGeometry(2.10, 0.42),
-    new THREE.MeshPhysicalMaterial({ color: 0x11151a, transparent: true, opacity: 0.42, roughness: 0.06, metalness: 0, clearcoat: 1, envMapIntensity: 1.4 }));
+    new THREE.MeshPhysicalMaterial({ color: 0x11151a, transparent: true, opacity: 0.34, roughness: 0.04, metalness: 0, clearcoat: 1, envMapIntensity: 1.7 }));
   windowGlass.position.set(0.75, 0.73, 1.668);
   playerGroup.add(windowGlass);
 
@@ -392,7 +563,7 @@ async function init() {
   function glyphPlane(symbol, label) {
     const t = canvasTex(128, 64, (ctx, w, h) => {
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = "#1d1f24"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillStyle = "#d7dae0"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.font = "900 27px Arial, sans-serif";
       ctx.fillText(label, w / 2, h / 2 + 1);
     });
@@ -418,7 +589,7 @@ async function init() {
   const knobGroup = new THREE.Group();
   knobGroup.position.set(1.80, 0.23, 1.66);
   playerGroup.add(knobGroup);
-  const knobMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.155, 0.155, 0.10, 36), darkMetal);
+  const knobMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.155, 0.155, 0.10, 36), [knobSideMat, darkMetal, darkMetal]);
   knobMesh.rotation.x = Math.PI / 2;
   knobMesh.castShadow = true;
   knobMesh.userData.action = "knob";
@@ -458,7 +629,6 @@ async function init() {
 
   /* ================= DISCS ================= */
   const discGeo = new THREE.CylinderGeometry(DISC_R, DISC_R, 0.04, 72);
-  const winDiscGeo = new THREE.CylinderGeometry(0.57, 0.57, 0.04, 72);
   const edgeMat = new THREE.MeshStandardMaterial({ color: 0xd8dce2, roughness: 0.22, metalness: 0.9, envMapIntensity: 1.1 });
   const hubGeo = new THREE.TorusGeometry(0.095, 0.017, 10, 32);
   const hubMat = new THREE.MeshStandardMaterial({ color: 0xb9bec7, roughness: 0.35, metalness: 0.85 });
@@ -592,30 +762,59 @@ async function init() {
 
   const discs = albums.map((album, i) => makeDisc(album, i));
 
-  // the disc you see spinning behind the smoked window
-  const windowDisc = makeDisc({ artist: "", album: "", year: "", artwork: null }, -1, winDiscGeo);
-  windowDisc.root.position.set(0.75, 0.68, 1.40);
-  windowDisc.root.rotation.x = Math.PI / 2;
-  windowDisc.root.visible = false;
-  playerGroup.add(windowDisc.root);
+  /* ---- the window is a spectrum analyzer now (round 2) ----
+     A fluorescent segmented-bar display behind the smoked glass,
+     driven by a Web Audio AnalyserNode on the actual preview
+     audio (see the audio-graph block below). Segmented rows in
+     the classic receiver palette: green, amber, red, with peak
+     caps that hang and fall. */
+  const VIZ_BARS = 28, VIZ_SEGS = 14;
+  const vizCanvas = document.createElement("canvas");
+  vizCanvas.width = 512; vizCanvas.height = 112;
+  const vctx = vizCanvas.getContext("2d");
+  const vizTex = new THREE.CanvasTexture(vizCanvas);
+  vizTex.colorSpace = THREE.SRGBColorSpace;
+  const vizPlane = new THREE.Mesh(new THREE.PlaneGeometry(1.98, 0.40),
+    new THREE.MeshBasicMaterial({ map: vizTex }));
+  vizPlane.position.set(0.75, 0.73, 1.46);
+  playerGroup.add(vizPlane);
+  const vizPeaks = new Float32Array(VIZ_BARS);
+  const vizSim = new Float32Array(VIZ_BARS);
+  let vizMode = "idle"; // "live" (analyser) | "sim" (state-driven) | "idle"
 
-  /* ---- crate of discs ---- */
-  const crate = new THREE.Group();
-  crate.position.copy(CRATE_POS);
-  scene.add(crate);
-  box(2.35, 0.07, 1.35, crateWoodMat, 0, 0.035, 0, crate);
-  box(2.35, 0.85, 0.06, crateWoodMat, 0, 0.46, -0.645, crate);
-  box(0.06, 0.5, 1.35, crateWoodMat, -1.145, 0.28, 0, crate);
-  box(0.06, 0.5, 1.35, crateWoodMat, 1.145, 0.28, 0, crate);
-  box(2.35, 0.22, 0.05, crateWoodMat, 0, 0.14, 0.65, crate);
-  box(2.35, 0.05, 0.05, crateWoodMat, 0, 0.86, -0.645, crate);
+  /* ---- the tower rack (round 2: a real rack, not a crate) ----
+     A 90s CD tower standing on the credenza: black-metal frame,
+     wood side panels, a back panel, a shelf ledge and front stop
+     per slot. Discs stand upright in individual slots, labels
+     out, each with its own slight lean, like a rack that gets
+     used. Slots fill bottom-row-first across two columns. */
+  const rack = new THREE.Group();
+  rack.position.set(RACK.cx, CONSOLE_TOP, RACK.z - 0.12);
+  scene.add(rack);
+  const rackRows = Math.max(1, Math.ceil(discs.length / RACK.cols));
+  const rackH = 0.30 + rackRows * RACK.rowH + 0.42;
+  const rackW = RACK.spacingX + DISC_R * 2 + 0.34;
+  box(0.08, rackH, 1.30, woodMat, -(rackW / 2 - 0.04), rackH / 2, 0, rack);          // left cheek
+  box(0.08, rackH, 1.30, woodMat, rackW / 2 - 0.04, rackH / 2, 0, rack);            // right cheek
+  box(0.05, rackH - 0.2, 1.24, darkMetal, 0, rackH / 2, 0, rack);                   // center divider
+  box(rackW, rackH, 0.06, blackPlastic, 0, rackH / 2, -0.62, rack);                 // back panel
+  box(rackW + 0.10, 0.10, 1.40, darkMetal, 0, rackH + 0.03, 0, rack);               // top cap
+  box(rackW + 0.10, 0.14, 1.40, darkMetal, 0, 0.07, 0, rack);                       // plinth
+  for (let r = 0; r < rackRows; r++) {
+    const shelfY = 0.14 + r * RACK.rowH;
+    box(rackW - 0.10, 0.055, 1.26, darkMetal, 0, shelfY, 0, rack);                  // shelf ledge
+    for (let c = 0; c < RACK.cols; c++) {
+      const sx = (c - (RACK.cols - 1) / 2) * RACK.spacingX;
+      box(0.60, 0.05, 0.05, darkMetal, sx, shelfY + 0.05, 0.60, rack);              // front stop per slot
+    }
+  }
 
-  const leanBase = THREE.MathUtils.degToRad(76);
+  const leanBase = THREE.MathUtils.degToRad(80);
   discs.forEach((d, i) => {
-    const x = P.slotX(i, discs.length, 0.315, CRATE_POS.x);
-    d.slotPos = new THREE.Vector3(x, CONSOLE_TOP + 0.60, -0.03);
+    const s = P.rackSlot(i, RACK.cols, RACK.cx, RACK.spacingX, RACK.baseY, RACK.rowH, RACK.z);
+    d.slotPos = new THREE.Vector3(s.x, s.y, s.z);
     const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(
-      leanBase + (i % 3 - 1) * 0.012, (i % 2 ? 1 : -1) * 0.03, (i % 3 - 1) * 0.028));
+      leanBase + (i % 3 - 1) * 0.016, (i % 2 ? 1 : -1) * 0.028, (i % 3 - 1) * 0.024));
     d.slotQuat = q;
     d.root.position.copy(d.slotPos);
     d.root.quaternion.copy(q);
@@ -623,7 +822,7 @@ async function init() {
     clickables.push(d.mesh);
   });
 
-  /* ---- jewel cases leaning by the lamp ---- */
+  /* ---- jewel cases stacked flat on the credenza, right of the deck ---- */
   const jewelCols = ["#28418c", "#7a1f1f", "#1f5c46"];
   jewelCols.forEach((col, i) => {
     const t = canvasTex(128, 128, (ctx, w, h) => {
@@ -633,10 +832,10 @@ async function init() {
       ctx.fillStyle = "rgba(255,255,255,0.5)";
       for (let r = 0; r < 6; r++) ctx.fillRect(12, 44 + r * 11, w - 24 - Math.random() * 30, 4);
     });
-    const m = new THREE.Mesh(new THREE.BoxGeometry(1.24, 1.24, 0.11),
+    const m = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.11, 1.24),
       new THREE.MeshStandardMaterial({ map: t, roughness: 0.35, metalness: 0.1, envMapIntensity: 0.5 }));
-    m.position.set(3.45 + i * 0.16, CONSOLE_TOP + 0.60, 0.95 - i * 0.05);
-    m.rotation.set(-0.13, -0.35 + i * 0.05, 0);
+    m.position.set(3.30 + i * 0.03, CONSOLE_TOP + 0.06 + i * 0.115, 1.15 - i * 0.02);
+    m.rotation.y = (i - 1) * 0.09;
     m.castShadow = true; m.receiveShadow = true;
     scene.add(m);
   });
@@ -672,6 +871,11 @@ async function init() {
 
   /* ================= player core + audio ================= */
   const audio = $("cdr-audio");
+  /* CORS mode from the start: Apple preview audio serves
+     Access-Control-Allow-Origin: * (verified by header probe),
+     so the element can feed a Web Audio analyser without going
+     silent. Must be set before the first src load. */
+  audio.crossOrigin = "anonymous";
   audio.volume = volume;
   const adapter = {
     load: function (url) { audio.src = url; audio.load(); },
@@ -706,6 +910,105 @@ async function init() {
   });
   audio.addEventListener("ended", () => player.trackEnded());
 
+  /* ================= spectrum visualizer: audio graph =================
+     The element is routed through an AnalyserNode lazily, on the
+     first user gesture (an AudioContext created inside a gesture
+     starts running; one created cold would sit suspended and mute
+     the element, whose only output path is then the graph).
+     Honesty guard: if the analyser reads digital silence while
+     audio is verifiably playing (e.g. a future CORS change taints
+     the source), the display switches to a state-driven pattern
+     instead of pretending to be a spectrum. That mode is named
+     "sim" here and disclosed in CD_3D_R2_REPORT.md. */
+  let actx = null, analyser = null, freqData = null, vizSilentSince = 0;
+  function ensureAudioGraph() {
+    if (actx) { if (actx.state === "suspended") actx.resume(); return; }
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      actx = new AC();
+      const srcNode = actx.createMediaElementSource(audio);
+      analyser = actx.createAnalyser();
+      analyser.fftSize = 256;
+      analyser.smoothingTimeConstant = 0.72;
+      srcNode.connect(analyser);
+      analyser.connect(actx.destination);
+      freqData = new Uint8Array(analyser.frequencyBinCount);
+      vizMode = "live";
+    } catch (e) { actx = null; analyser = null; vizMode = "sim"; }
+  }
+  ["pointerdown", "keydown"].forEach((ev) =>
+    document.addEventListener(ev, ensureAudioGraph, { capture: true }));
+  audio.addEventListener("play", ensureAudioGraph);
+
+  const VIZ_ROW_COLORS = [];
+  for (let s = 0; s < VIZ_SEGS; s++) VIZ_ROW_COLORS.push(s < 9 ? "#2eff8f" : s < 12 ? "#ffc93c" : "#ff5340");
+  function drawViz(dt, now) {
+    const playing = !dispState.standby && dispState.status === "PLAYING" && !audio.paused;
+    const paused = !dispState.standby && dispState.album && dispState.status === "PAUSED";
+    const levels = new Float32Array(VIZ_BARS);
+    if (playing && vizMode === "live" && analyser) {
+      analyser.getByteFrequencyData(freqData);
+      let sum = 0;
+      for (let i = 0; i < VIZ_BARS; i++) {
+        const f = i / (VIZ_BARS - 1);
+        const b0 = 2 + Math.floor(Math.pow(f, 1.55) * freqData.length * 0.72);
+        const b1 = Math.max(b0 + 1, 2 + Math.floor(Math.pow((i + 1) / (VIZ_BARS - 1), 1.55) * freqData.length * 0.72));
+        let mx = 0;
+        for (let b = b0; b < b1 && b < freqData.length; b++) if (freqData[b] > mx) mx = freqData[b];
+        levels[i] = mx / 255;
+        sum += levels[i];
+      }
+      if (sum < 0.004) {
+        if (!vizSilentSince) vizSilentSince = now;
+        else if (now - vizSilentSince > 2) vizMode = "sim"; // tainted source: stop faking it
+      } else vizSilentSince = 0;
+    }
+    if (!playing || vizMode !== "live") {
+      // idle + sim: calm state-driven field. Paused decays to a low
+      // hold; stopped/standby breathes at one or two segments; sim
+      // (playing but no trustworthy spectrum) walks smoothly with
+      // the track's progress so it still answers the music's shape.
+      const seed = (dispState.trackIndex + 1) * 7.13;
+      const amp = vizMode === "sim" && playing ? 0.75 : paused ? 0.16 : 0.07;
+      for (let i = 0; i < VIZ_BARS; i++) {
+        const target = amp * Math.max(0.04,
+          0.55 + 0.45 * Math.sin(now * 0.9 + i * 0.62 + seed) * Math.sin(now * 0.37 + i * 0.21 - seed));
+        vizSim[i] += (target - vizSim[i]) * Math.min(1, dt * (vizMode === "sim" && playing ? 7 : 2.2));
+        levels[i] = vizSim[i];
+      }
+    }
+    // paint segmented bars + peak caps
+    const w = vizCanvas.width, h = vizCanvas.height;
+    vctx.fillStyle = dispState.standby ? "#04070a" : "#050a07";
+    vctx.fillRect(0, 0, w, h);
+    const bw = w / VIZ_BARS, segH = (h - 8) / VIZ_SEGS;
+    for (let i = 0; i < VIZ_BARS; i++) {
+      const v = Math.min(1, levels[i]);
+      vizPeaks[i] = Math.max(v, vizPeaks[i] - dt * 0.28);
+      const lit = Math.round(v * VIZ_SEGS);
+      const peakSeg = Math.round(vizPeaks[i] * VIZ_SEGS);
+      for (let s = 0; s < VIZ_SEGS; s++) {
+        const y = h - 4 - (s + 1) * segH + 1;
+        if (s < lit) {
+          vctx.fillStyle = VIZ_ROW_COLORS[s];
+          vctx.globalAlpha = dispState.standby ? 0.25 : 0.95;
+          vctx.fillRect(i * bw + 2, y, bw - 4, segH - 2);
+        } else if (s === peakSeg - 1 && peakSeg > lit && !dispState.standby) {
+          vctx.fillStyle = "#ffe9b0";
+          vctx.globalAlpha = 0.9;
+          vctx.fillRect(i * bw + 2, y, bw - 4, segH - 2);
+        } else {
+          vctx.fillStyle = "rgba(120,255,190,0.07)";
+          vctx.globalAlpha = 1;
+          vctx.fillRect(i * bw + 2, y, bw - 4, segH - 2);
+        }
+      }
+    }
+    vctx.globalAlpha = 1;
+    vizTex.needsUpdate = true;
+  }
+
   /* ================= tray + load/eject flows ================= */
   function setTray(open) {
     if (trayAnim || trayOpen === open) return Promise.resolve();
@@ -723,9 +1026,6 @@ async function init() {
     loadedDisc = disc;
     disc.state = "loaded";
     disc.root.visible = false;
-    windowDisc.labelMat.map = disc.labelTex;
-    windowDisc.labelMat.needsUpdate = true;
-    windowDisc.root.visible = true;
     player.insert(disc.album, startTrack || 0);
     if (autoplay) player.play();
     selectAlbum(disc.index, true);
@@ -736,7 +1036,6 @@ async function init() {
     if (!disc) return;
     loadedDisc = null;
     player.eject();
-    windowDisc.root.visible = false;
     disc.root.visible = true;
     if (!trayOpen) await setTray(true);
     scene.attach(disc.root);
@@ -934,7 +1233,7 @@ async function init() {
     parTarget.x = ((e.clientX - r.left) / r.width) * 2 - 1;
     parTarget.y = ((e.clientY - r.top) / r.height) * 2 - 1;
     if (knobDrag) {
-      const ang = THREE.MathUtils.clamp(knobDrag.angle + (knobDrag.y - e.clientY) * 0.012, -2.35, 2.35);
+      const ang = P.knobDragAngle(knobDrag.angle, knobDrag.y, e.clientY);
       knobGroup.rotation.z = ang;
       volume = P.volumeFromAngle(ang);
       audio.volume = volume;
@@ -988,7 +1287,7 @@ async function init() {
     const hit = pick(e.clientX, e.clientY);
     if (hit && hit.object.userData.action === "knob") {
       e.preventDefault();
-      const ang = THREE.MathUtils.clamp(knobGroup.rotation.z + (e.deltaY < 0 ? 0.18 : -0.18), -2.35, 2.35);
+      const ang = P.knobWheelAngle(knobGroup.rotation.z, e.deltaY);
       knobGroup.rotation.z = ang;
       volume = P.volumeFromAngle(ang);
       audio.volume = volume;
@@ -1019,10 +1318,10 @@ async function init() {
     const tH = tV * camera.aspect;
     // portrait canvases crop the room sides cinematically (player stays
     // whole) instead of shrinking the whole scene to fit the width;
-    // desktop fits the full room width, crate edge to lamp
-    const hw = camera.aspect < 1.15 ? Math.max(2.6, 4.95 * camera.aspect / 1.15) : 4.95;
-    const dist = Math.min(15.5, Math.max(hw / tH, 2.5 / tV));
-    camBase.set(0, camTarget.y + 1.1, dist);
+    // desktop fits the full room: rack edge to lamp, floor to rack top
+    const hw = camera.aspect < 1.15 ? Math.max(2.6, 5.0 * camera.aspect / 1.15) : 5.0;
+    const dist = Math.min(17.5, Math.max(hw / tH, 3.95 / tV));
+    camBase.set(camTarget.x, camTarget.y + 1.1, dist);
     camera.updateProjectionMatrix();
   }
   new ResizeObserver(frameCamera).observe(mount);
@@ -1033,7 +1332,7 @@ async function init() {
 
   const clock = new THREE.Clock();
   const _e = new THREE.Euler(), _q = new THREE.Quaternion();
-  let elapsed = 0;
+  let elapsed = 0, vizTimer = 1;
   function loop() {
     requestAnimationFrame(loop);
     const dt = Math.min(0.05, clock.getDelta());
@@ -1058,11 +1357,8 @@ async function init() {
       d.root.quaternion.slerp(_q, 1 - Math.exp(-dt * 7));
       mount.style.cursor = "grabbing";
     }
-    const targetSpin = (!dispState.standby && dispState.status === "PLAYING") ? 6.5 : 0;
-    windowDisc.spinSpeed += (targetSpin - windowDisc.spinSpeed) * (1 - Math.exp(-dt * 1.8));
-    if (windowDisc.root.visible && windowDisc.spinSpeed > 0.01) {
-      windowDisc.spinner.rotation.y -= windowDisc.spinSpeed * dt;
-    }
+    vizTimer += dt;
+    if (vizTimer >= 1 / 30) { drawViz(vizTimer, elapsed); vizTimer = 0; }
     const pos = dustGeo.attributes.position;
     for (let i = 0; i < DUST; i++) {
       const b = dustBase[i];
@@ -1077,6 +1373,6 @@ async function init() {
 
   renderUI(player.snapshot());
   if (veil) veil.classList.add("is-off");
-  if (veilText && !albums.length) veilText.textContent = "THE CRATE IS EMPTY — ALBUMS GO HERE";
+  if (veilText && !albums.length) veilText.textContent = "THE RACK IS EMPTY — ALBUMS GO HERE";
   return true;
 }

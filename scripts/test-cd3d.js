@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-/* CD 3D PURE-HELPER HARNESS (cd-3d pass).
+/* CD 3D PURE-HELPER HARNESS (cd-3d pass; round 2 extended).
    Extracts the /*PURE-BEGIN*\/ ... /*PURE-END*\/ block from
-   assets/cd-rack-3d.js (layout/drop-zone/volume math that uses no
-   THREE or DOM) and exercises it directly.
+   assets/cd-rack-3d.js (rack layout/drop-zone/knob math that uses
+   no THREE or DOM) and exercises it directly.
    Run: node scripts/test-cd3d.js */
 "use strict";
 const fs = require("fs");
@@ -25,12 +25,12 @@ function near(name, got, want, eps) {
 
 const P = CD3D_PURE;
 
-// crate slot layout: 6 discs, spacing 0.315, centered on -3.55
-eq("slot 0 x", P.slotX(0, 6, 0.315, -3.55), -3.55 + (0 - 2.5) * 0.315);
-eq("slot 5 x", P.slotX(5, 6, 0.315, -3.55), -3.55 + (5 - 2.5) * 0.315);
-near("slots symmetric around crate center", (P.slotX(0, 6, 0.315, -3.55) + P.slotX(5, 6, 0.315, -3.55)) / 2, -3.55);
-near("adjacent slot spacing", P.slotX(3, 6, 0.315, 0) - P.slotX(2, 6, 0.315, 0), 0.315);
-eq("single disc centered", P.slotX(0, 1, 0.315, 2), 2);
+// tower-rack slot layout: 2 columns, bottom row first, centered on cx
+eq("rack slot 0 (bottom-left)", P.rackSlot(0, 2, -3.35, 1.34, 2.94, 1.30, 0.14), { x: -3.35 - 0.67, y: 2.94, z: 0.14 });
+eq("rack slot 1 (bottom-right)", P.rackSlot(1, 2, -3.35, 1.34, 2.94, 1.30, 0.14), { x: -3.35 + 0.67, y: 2.94, z: 0.14 });
+eq("rack slot 2 (row 2 left)", P.rackSlot(2, 2, -3.35, 1.34, 2.94, 1.30, 0.14), { x: -3.35 - 0.67, y: 2.94 + 1.30, z: 0.14 });
+eq("rack slot 5 (top-right)", P.rackSlot(5, 2, -3.35, 1.34, 2.94, 1.30, 0.14), { x: -3.35 + 0.67, y: 2.94 + 2.60, z: 0.14 });
+eq("rack single column centered", P.rackSlot(0, 1, -3.35, 1.34, 2.94, 1.30, 0.14).x, -3.35);
 
 // easing endpoints + midpoint shape
 eq("easeInOutCubic(0)", P.easeInOutCubic(0), 0);
@@ -45,13 +45,28 @@ eq("zone: inside near edge", P.inDropZone(0.1, 0.2, 0.4, 0.2, 0.34), true);
 eq("zone: outside", P.inDropZone(-0.8, 0.2, 0.4, 0.2, 0.34), false);
 eq("zone: diagonal outside", P.inDropZone(0, 0, 0.25, 0.25, 0.34), false);
 
-// volume knob mapping: -2.35..+2.35 rad <-> 0..1, clamped
-near("angle at vol 0", P.angleFromVolume(0), -2.35);
-near("angle at vol 1", P.angleFromVolume(1), 2.35);
-near("angle at vol 0.8 (default)", P.angleFromVolume(0.8), 1.41);
+// volume knob, REAL direction (round-2 fix): min at +2.35 rad
+// (marker lower-left, ~7 o'clock), max at -2.35 (lower-right,
+// ~5 o'clock); clockwise (angle down) = louder
+near("angle at vol 0 (min, marker lower-left)", P.angleFromVolume(0), 2.35);
+near("angle at vol 1 (max, marker lower-right)", P.angleFromVolume(1), -2.35);
+near("angle at vol 0.8 (default)", P.angleFromVolume(0.8), -1.41);
 near("volume roundtrip", P.volumeFromAngle(P.angleFromVolume(0.37)), 0.37);
-eq("volume clamps low", P.volumeFromAngle(-9), 0);
-eq("volume clamps high", P.volumeFromAngle(9), 1);
+eq("volume clamps: past min angle is 0", P.volumeFromAngle(9), 0);
+eq("volume clamps: past max angle is 1", P.volumeFromAngle(-9), 1);
+
+// knob drag direction pinned: drag UP must get louder
+near("drag up 100px from center", P.knobDragAngle(0, 200, 100), -1.2);
+eq("drag up increases volume", P.volumeFromAngle(P.knobDragAngle(0.5, 300, 180)) > P.volumeFromAngle(0.5), true);
+eq("drag down decreases volume", P.volumeFromAngle(P.knobDragAngle(0.5, 300, 420)) < P.volumeFromAngle(0.5), true);
+eq("drag clamps at max", P.knobDragAngle(-2.3, 300, 0), -2.35);
+eq("drag clamps at min", P.knobDragAngle(2.3, 0, 300), 2.35);
+
+// knob wheel direction pinned: wheel UP must get louder
+near("wheel up step", P.knobWheelAngle(0, -120), -0.18);
+near("wheel down step", P.knobWheelAngle(0, 120), 0.18);
+eq("wheel up increases volume", P.volumeFromAngle(P.knobWheelAngle(0.4, -120)) > P.volumeFromAngle(0.4), true);
+eq("wheel clamps at max", P.knobWheelAngle(-2.3, -120), -2.35);
 
 // time formatting for the display panel
 eq("fmt 0", P.fmtTime(0), "0:00");

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The CD Rack: Darek Anderson</title>
-<meta name="description" content="A listening-room corner in 3D: a crate of shiny CDs and a big 80s/90s component CD player. Drag a disc into the tray, press play: 30-second previews, real tracklists, real album art.">
+<meta name="description" content="A listening-room corner in 3D: a tower rack of shiny CDs and a big 80s/90s component CD player. Drag a disc into the tray, press play: 30-second previews, real tracklists, real album art.">
 <link rel="stylesheet" href="assets/web2.css"><link rel="stylesheet" href="assets/pass2.css"><link rel="stylesheet" href="assets/pass3.css"><link rel="stylesheet" href="assets/cd-rack.css">
 <script type="importmap">
 { "imports": {
@@ -30,7 +30,7 @@
   <div class="opener">
     <p class="entry-no">THE COLLECTION</p>
     <h1 class="chapter-title">The CD Rack</h1>
-    <p class="chapter-gloss">A corner of the listening room, in 3D. Drag a shiny disc out of the crate and drop it in the big player, or just click one. Every disc carries its real album art and tracklist; the player spins up 30-second previews of each track.</p>
+    <p class="chapter-gloss">A corner of the listening room, in 3D. Drag a shiny disc out of the rack and drop it in the big player, or just click one. Every disc carries its real album art and tracklist; the player spins up 30-second previews of each track.</p>
   </div>
 
   <!-- ============ 3D SCENE (primary experience) ============ -->
@@ -39,20 +39,25 @@
       <div class="cdr3d-mount" id="cdr3d-mount" tabindex="0" role="application"
            aria-label="3D listening room. Use the album buttons below the scene, or focus here and use left and right arrow keys to pick a disc, Enter to load it."></div>
       <div class="cdr3d-veil" id="cdr3d-veil"><span id="cdr3d-veil-text">WARMING UP THE AMP…</span></div>
+      <div class="cdr3d-vignette" aria-hidden="true"></div>
+      <div class="cdr3d-grain" aria-hidden="true"></div>
       <p class="cdr3d-hint" id="cdr3d-hint">Drag a disc into the player &middot; click a disc to load it &middot; drag the volume knob</p>
-      <div class="cdr3d-nowplaying" id="cdr3d-nowplaying" hidden>
-        <span class="cdr3d-np-dot" aria-hidden="true"></span><span id="cdr3d-np-text"></span>
-      </div>
     </div>
     <aside class="cdr3d-side" aria-label="Album details">
       <h2 class="cdr-h" id="cdr3d-side-h">NOW IN THE ROOM</h2>
       <div class="cdr3d-side-art"><img id="cdr3d-side-img" alt="" width="300" height="300" loading="lazy"></div>
       <h3 class="cdr3d-side-title" id="cdr3d-side-album">Pick a disc</h3>
-      <p class="cdr3d-side-meta" id="cdr3d-side-meta">Six albums in the crate. Drag one into the tray, or click it.</p>
+      <p class="cdr3d-side-meta" id="cdr3d-side-meta">Six albums in the rack. Drag one into the tray, or click it.</p>
       <p class="cdr-info-note" id="cdr3d-side-note" hidden></p>
       <ol class="cdr-tracks" id="cdr3d-tracks"></ol>
     </aside>
     <div class="cdr3d-bar" aria-label="CD player controls">
+      <div class="cdr3d-lcd" role="status" aria-live="polite">
+        <div class="cdr3d-nowplaying" id="cdr3d-nowplaying" hidden>
+          <span class="cdr3d-np-dot" aria-hidden="true"></span><span id="cdr3d-np-text"></span>
+        </div>
+        <span class="cdr3d-lcd-idle" id="cdr3d-lcd-idle">SOUNDWAVE KV-9000 &middot; READY</span>
+      </div>
       <div class="cdr3d-bar-group" role="group" aria-label="Albums">
         <span class="cdr3d-bar-label">DISCS</span>
         <span id="cdr3d-album-btns"></span>
@@ -151,6 +156,7 @@
     function fallback() {
       if (fellBack) return;
       fellBack = true;
+      document.body.classList.remove("cdr3d-full");
       var s3 = document.getElementById("cdr3d-stage");
       if (s3) s3.hidden = true;
       if (window.__CDStartFallback) window.__CDStartFallback();
@@ -163,6 +169,7 @@
       .then(function (ok) {
         clearTimeout(timer);
         if (!ok) fallback();
+        else document.body.classList.add("cdr3d-full");
       })
       .catch(function () { clearTimeout(timer); fallback(); });
   }

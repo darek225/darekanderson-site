@@ -208,23 +208,30 @@ body.t-chrome .page { background: transparent; }
 }
 
 /* ================================================================
-   CD RACK 3D (cd-3d pass, 2026-12-02).
-   The whole stage is one Three.js scene: a listening-room corner,
-   a crate of discs, and a big Kenwood/Fisher-era component player
-   (fictional badge: SOUNDWAVE KV-9000). The 2D player above stays
-   as the no-WebGL / reduced-motion fallback. Overlay panels are
-   HTML so text stays crisp and keyboard-operable.
+   CD RACK 3D (cd-3d pass 2026-12-02; round 2 same day).
+   ROUND 2: no box. When the 3D scene boots, the body gets
+   .cdr3d-full and the stage goes fixed full-viewport: the room
+   IS the page. The album panel and the control bar stop being
+   web UI and become hardware: a brushed dark-metal deck bar
+   with chunky physical buttons and an inset LCD readout, and a
+   smoked metal-glass program panel floating in the room.
+   The 2D player above stays as the fallback.
    ================================================================ */
+body.cdr3d-full { overflow: hidden; }
+body.cdr3d-full .opener,
+body.cdr3d-full .foot { display: none; }
+
 .cdr3d-stage {
-  display: grid; grid-template-columns: minmax(0, 1fr) 264px;
-  gap: 0; margin: 26px 0 8px; border-radius: 14px; overflow: hidden;
-  border: 1px solid #4a4238;
-  background: #171310;
-  box-shadow: 0 24px 50px rgba(20, 15, 8, .45), inset 0 1px 0 rgba(255, 235, 200, .12);
+  /* max-width/margin must be reset explicitly: web2.css's global
+     section{max-width:var(--pagew);margin:0 auto} otherwise clamps
+     this fixed full-viewport stage to a centered 1180px column */
+  position: fixed; inset: 0; z-index: 40;
+  max-width: none; margin: 0; padding: 0;
+  background: #0d0a07;
 }
-.cdr3d-view { position: relative; min-width: 0; background: #100d0a; }
+.cdr3d-view { position: absolute; inset: 0; background: #100d0a; }
 .cdr3d-mount {
-  height: min(74vh, 680px); min-height: 400px; width: 100%;
+  position: absolute; inset: 0; width: 100%; height: 100%;
   touch-action: none; cursor: default; outline-offset: -3px;
 }
 .cdr3d-mount canvas { display: block; width: 100%; height: 100%; }
@@ -233,78 +240,158 @@ body.t-chrome .page { background: transparent; }
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
   background: radial-gradient(ellipse at 50% 42%, #241c14, #0d0a07 75%);
   color: #e8cf9f; font-family: "Courier New", monospace; font-size: 13px; letter-spacing: .3em;
-  transition: opacity .6s ease; z-index: 3; text-align: center; padding: 0 16px;
+  transition: opacity .6s ease; z-index: 6; text-align: center; padding: 0 16px;
 }
 .cdr3d-veil.is-off { opacity: 0; pointer-events: none; }
+.cdr3d-vignette {
+  position: absolute; inset: 0; pointer-events: none; z-index: 2;
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 40%, rgba(0,0,0,0) 52%, rgba(0,0,0,.52) 100%),
+    linear-gradient(180deg, rgba(0,0,0,.34) 0, rgba(0,0,0,0) 12%, rgba(0,0,0,0) 88%, rgba(0,0,0,.4) 100%);
+}
+.cdr3d-grain {
+  position: absolute; inset: -60px; pointer-events: none; z-index: 2; opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: cdr3d-grain 1.1s steps(3) infinite;
+}
+@keyframes cdr3d-grain {
+  0% { transform: translate(0, 0); }
+  33% { transform: translate(-22px, 14px); }
+  66% { transform: translate(16px, -20px); }
+  100% { transform: translate(0, 0); }
+}
 .cdr3d-hint {
-  position: absolute; left: 12px; bottom: 10px; margin: 0; z-index: 2;
+  position: absolute; left: 14px; bottom: 104px; margin: 0; z-index: 3;
   font-size: 11.5px; letter-spacing: .06em; color: #f3e5c3;
   background: rgba(12, 9, 6, .62); padding: 5px 9px; border-radius: 6px;
   border: 1px solid rgba(255, 220, 160, .25); pointer-events: none;
 }
-.cdr3d-nowplaying {
-  position: absolute; left: 12px; top: 10px; z-index: 2; display: flex; align-items: center; gap: 8px;
-  font-family: "Courier New", monospace; font-size: 12px; letter-spacing: .08em; color: #aef3d8;
-  background: rgba(8, 14, 11, .66); padding: 6px 10px; border-radius: 6px;
-  border: 1px solid rgba(110, 255, 190, .3); max-width: calc(100% - 24px);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.cdr3d-np-dot {
-  flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: #57ff9a;
-  box-shadow: 0 0 8px #57ff9a; animation: cdr3d-pulse 1.6s ease-in-out infinite;
-}
-@keyframes cdr3d-pulse { 50% { opacity: .35; } }
 
+/* ---------- program panel: the deck's smoked-glass side display ---------- */
 .cdr3d-side {
-  background: linear-gradient(180deg, #221b13, #171209);
-  color: #eadfc6; padding: 16px 16px 12px; overflow-y: auto;
-  max-height: calc(min(74vh, 680px) + 0px); border-left: 1px solid rgba(255, 225, 170, .14);
+  position: absolute; top: 84px; right: 14px; bottom: 116px; width: 292px; z-index: 4;
+  overflow-y: auto; overscroll-behavior: contain;
+  color: #eadfc6; padding: 16px 16px 12px; border-radius: 10px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.014) 0 1px, rgba(0,0,0,0) 1px 3px),
+    linear-gradient(180deg, rgba(43,45,50,.93), rgba(20,21,24,.95));
+  border: 1px solid #55585e;
+  box-shadow: 0 22px 44px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.6);
+  backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px);
 }
-.cdr3d-side .cdr-h { color: #d8c491; text-shadow: none; }
+.cdr3d-side .cdr-h {
+  color: #d8c491; text-shadow: none; margin-top: 0;
+  font-family: "Arial Black", Arial, sans-serif; font-size: 11px; letter-spacing: .26em;
+  border-bottom: 1px solid rgba(255, 225, 170, .18); padding-bottom: 9px;
+}
 .cdr3d-side-art img {
-  width: 100%; height: auto; display: block; border-radius: 6px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, .55); margin-bottom: 10px; background: #0d0a07;
+  width: 100%; height: auto; display: block; border-radius: 4px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255,255,255,.1); margin-bottom: 10px; background: #0d0a07;
 }
 .cdr3d-side-art img[src=""], .cdr3d-side-art img:not([src]) { display: none; }
 .cdr3d-side-title { margin: 0 0 3px; font-size: 19px; line-height: 1.25; color: #f6ecd2; }
 .cdr3d-side-meta { margin: 0 0 10px; font-size: 12.5px; color: #bfae8b; line-height: 1.5; }
 .cdr3d-side .cdr-info-note { background: #2b2413; color: #f0e3bb; border-left-color: #ffb300; }
 .cdr3d-side .cdr-tracks { color: #e6d9ba; padding-left: 20px; }
-.cdr3d-side .cdr-tracks li { cursor: pointer; }
-.cdr3d-side .cdr-tracks li:hover { background: rgba(255, 220, 150, .1); }
-.cdr3d-side .cdr-tracks li.is-playing { background: #123324; color: #aef3c0; }
+.cdr3d-side .cdr-tracks li {
+  cursor: pointer; border-bottom: 1px solid rgba(255, 235, 190, .07);
+  font-family: "Courier New", monospace; font-size: 13.5px;
+}
+.cdr3d-side .cdr-tracks li:hover { background: rgba(255, 220, 150, .09); }
+.cdr3d-side .cdr-tracks li.is-playing { background: #0a1f13; color: #8dffce; box-shadow: inset 2px 0 0 #2bff9d; }
 .cdr3d-side .cdr-tracks li.is-loaded { color: #ffe9a8; }
 
+/* ---------- the deck bar: brushed metal, chunky buttons, inset LCD ---------- */
 .cdr3d-bar {
-  grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
-  padding: 12px 14px; background: linear-gradient(180deg, #2b2115, #1c150c);
-  border-top: 1px solid rgba(255, 225, 170, .16);
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 5;
+  display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center;
+  padding: 13px 16px 15px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.02) 0 1px, rgba(0,0,0,0) 1px 3px),
+    linear-gradient(180deg, #3b3e43 0%, #2a2c30 46%, #1d1e21 54%, #232428 100%);
+  border-top: 1px solid #5a5e64;
+  box-shadow: 0 -14px 34px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.22), inset 0 -2px 0 rgba(0,0,0,.55);
 }
-.cdr3d-bar-group { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.cdr3d-bar-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .cdr3d-bar-label {
   font-family: "Arial Black", Arial, sans-serif; font-size: 9.5px; letter-spacing: .26em; color: #c9ae74;
-  margin-right: 2px;
+  margin-right: 2px; text-shadow: 0 1px 0 rgba(0,0,0,.8);
 }
-.cdr3d-bar .cdr-btn { flex: 0 0 auto; min-height: 44px; padding: 4px 13px; font-size: 14px; }
+.cdr3d-bar .cdr-btn {
+  flex: 0 0 auto; min-height: 46px; padding: 5px 15px; font-size: 15px;
+  color: #ece7da; border: 1px solid #0e0f11; border-radius: 7px;
+  background: linear-gradient(180deg, #54575d 0%, #3a3c40 48%, #2b2c2f 52%, #333539 100%);
+  box-shadow: 0 3px 0 #0c0d0f, 0 6px 10px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.28), inset 0 -1px 0 rgba(0,0,0,.5);
+  text-shadow: 0 1px 1px rgba(0,0,0,.75);
+}
+.cdr3d-bar .cdr-btn span { color: #b9bdc4; }
+.cdr3d-bar .cdr-btn:hover { filter: brightness(1.14); }
+.cdr3d-bar .cdr-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #0c0d0f, 0 3px 6px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.2), inset 0 2px 6px rgba(0,0,0,.45);
+}
+.cdr3d-bar .cdr-btn--play {
+  background: linear-gradient(180deg, #ffd968 0%, #f5b81e 48%, #d18d00 52%, #eda812 100%);
+  border-color: #4a3200; color: #2a1c00;
+  box-shadow: 0 3px 0 #4a3200, 0 6px 10px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(90,55,0,.5);
+  text-shadow: 0 1px 0 rgba(255,240,200,.6);
+}
+.cdr3d-bar .cdr-btn--play span { color: #5c3f00; }
+.cdr3d-bar .cdr-btn--play:active { box-shadow: 0 1px 0 #4a3200, 0 3px 6px rgba(0,0,0,.5), inset 0 2px 6px rgba(90,55,0,.4); }
+
+/* the LCD readout, inset into the bar like part of the deck */
+.cdr3d-lcd {
+  flex: 1 1 240px; min-width: 210px; max-width: 430px;
+  display: flex; align-items: center; gap: 8px;
+  min-height: 46px; padding: 7px 12px; border-radius: 5px;
+  background: linear-gradient(180deg, #06110b, #08170f);
+  border: 1px solid #0a0c0a;
+  box-shadow: inset 0 2px 9px rgba(0,0,0,.9), inset 0 0 22px rgba(43,255,157,.06), 0 1px 0 rgba(255,255,255,.13);
+  font-family: "Courier New", monospace; font-size: 12.5px; letter-spacing: .07em; color: #8dffce;
+}
+.cdr3d-lcd-idle { color: rgba(141,255,206,.55); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cdr3d-nowplaying {
+  display: flex; align-items: center; gap: 8px; min-width: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  text-shadow: 0 0 7px rgba(43,255,157,.55);
+}
+.cdr3d-nowplaying[hidden] { display: none !important; }
+.cdr3d-nowplaying[hidden] + .cdr3d-lcd-idle { display: block; }
+.cdr3d-lcd:has(.cdr3d-nowplaying:not([hidden])) .cdr3d-lcd-idle { display: none; }
+.cdr3d-np-dot {
+  flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: #57ff9a;
+  box-shadow: 0 0 8px #57ff9a; animation: cdr3d-pulse 1.6s ease-in-out infinite;
+}
+@keyframes cdr3d-pulse { 50% { opacity: .35; } }
+
 .cdr3d-album-btn {
-  appearance: none; cursor: pointer; border-radius: 8px; padding: 6px 10px;
-  border: 1px solid #6b5a38; color: #f3e5c3; font-family: Arial, sans-serif; font-size: 12px; font-weight: 700;
-  background: linear-gradient(180deg, #4a3a20, #2e2412);
-  box-shadow: 0 2px 0 #191204, inset 0 1px 0 rgba(255, 235, 190, .35);
-  max-width: 190px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  appearance: none; cursor: pointer; border-radius: 6px; padding: 6px 11px 6px 14px;
+  border: 1px solid #101114; color: #f3e5c3; font-family: Arial, sans-serif; font-size: 12px; font-weight: 700;
+  background: linear-gradient(180deg, #3f3a30, #2a251b);
+  box-shadow: 0 3px 0 #0d0b06, 0 5px 8px rgba(0,0,0,.45), inset 0 1px 0 rgba(255, 235, 190, .22), inset 3px 0 0 #6b5a38;
+  max-width: 190px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left;
 }
-.cdr3d-album-btn:hover { filter: brightness(1.18); }
+.cdr3d-album-btn:hover { filter: brightness(1.2); }
 .cdr3d-album-btn:focus-visible { outline: 3px solid #ffb300; outline-offset: 2px; }
-.cdr3d-album-btn[aria-pressed="true"] { background: linear-gradient(180deg, #ffb300, #c77f00); color: #241a02; border-color: #8a6100; }
+.cdr3d-album-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #0d0b06, inset 0 1px 0 rgba(255,235,190,.18), inset 3px 0 0 #6b5a38; }
+.cdr3d-album-btn[aria-pressed="true"] {
+  background: linear-gradient(180deg, #57451a, #3a2d0e); color: #ffe1a0; border-color: #0d0b06;
+  box-shadow: 0 3px 0 #0d0b06, 0 0 14px rgba(255, 179, 0, .28), inset 0 1px 0 rgba(255,235,190,.3), inset 3px 0 0 #ffb300;
+}
 .cdr3d-album-btn .cdr3d-album-btn-artist { display: block; font-size: 9.5px; font-weight: 400; letter-spacing: .08em; opacity: .75; text-transform: uppercase; }
-.cdr3d-bar-note { flex: 1 1 100%; margin: 0; font-size: 11.5px; color: #a68f5f; }
+.cdr3d-bar-note { flex: 1 1 100%; margin: 0; font-size: 11.5px; color: #9a917e; }
 
 @media (max-width: 900px) {
-  .cdr3d-stage { grid-template-columns: 1fr; }
-  .cdr3d-mount { height: 62vh; min-height: 340px; }
-  .cdr3d-side { max-height: none; border-left: 0; border-top: 1px solid rgba(255, 225, 170, .14); }
+  .cdr3d-side {
+    top: auto; left: 10px; right: 10px; bottom: 158px; width: auto; max-height: 32vh;
+  }
+  .cdr3d-hint { display: none; }
+  .cdr3d-bar { gap: 8px 12px; padding: 10px 10px 12px; }
+  .cdr3d-lcd { flex-basis: 100%; max-width: none; order: -1; min-height: 38px; }
+  .cdr3d-bar-note { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cdr3d-np-dot { animation: none; }
   .cdr3d-veil { transition: none; }
+  .cdr3d-grain { animation: none; }
 }
