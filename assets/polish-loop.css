@@ -1734,6 +1734,196 @@ body.t-gloss .era-medieval .scrap:active{transform:rotate(0) translateY(-1px);
   0 0 0 2px hsl(var(--plx-hW) var(--plx-s) 74% / .8),
   0 0 24px hsl(var(--plx-hW) var(--plx-s) var(--plx-l) / .45)}
 
+/* ===== PASS 201 — the stat figure takes the azure on the press =====
+   Pass 182 lit the pill's hint through the press; the
+   figure itself rode the resting ink down. On :active
+   it takes pass 1's azure (#0b76c4, 4.9:1 on the
+   pill's light glass) for the beat of the press. */
+body.t-gloss .era-gloss .stat b{transition:color .16s ease}
+body.t-gloss .era-gloss .stat:active b{color:#0b76c4}
+
+/* ===== PASS 202 — the filing edge bleeds at half depth off the title =====
+   Pass 162's full bleed belongs to the direct tab
+   (the title itself :focus-visible). Focus resting
+   in the door without that flag — a mouse-set focus
+   on the title — takes the same bleed at half
+   depth: 6px at .22 against 162's 12px at .45.
+   Pass 183's :focus-within tempo carries it. */
+body.t-gloss .era-doors .door:focus-within:not(:has(h3 a:focus-visible)) p:last-of-type{
+  box-shadow:inset 3px 0 0 #000080,inset 3px 0 6px rgba(0,0,128,.22)}
+
+/* ===== PASS 203 — the sonar ring fires once on arrival =====
+   Pass 62's ring repeats while the wrap is hovered;
+   arriving at the tank by anchor (#tank as :target,
+   the SCROLL cue's path) now pings it once, joining
+   pass 196's lit pools. One iteration, same
+   keyframes; while the band is the target the
+   arrival ping owns the channel over 62's repeat. */
+.era-aero:target .tank-hint::after{animation:pl-sonar 2.6s ease-out 1}
+
+/* ===== PASS 204 — the readout rows wash in stagger on arrival =====
+   Pass 194's wash was hover's, one row at a time.
+   On :target arrival (passes 88/185's wake) all
+   six rows take the same 5% wash in stagger — the
+   delay lives on the :target state, so the wash
+   arrives in sequence and leaves all at once.
+   background-color only; pass 68's box-shadow
+   trail is untouched. */
+body.t-gloss .era-source:target .readout .row{background:rgba(255,102,0,.05);
+  transition:box-shadow 1.1s ease,background-color .35s ease}
+body.t-gloss .era-source:target .readout .row:nth-child(2){transition-delay:0s,.07s}
+body.t-gloss .era-source:target .readout .row:nth-child(3){transition-delay:0s,.14s}
+body.t-gloss .era-source:target .readout .row:nth-child(4){transition-delay:0s,.21s}
+body.t-gloss .era-source:target .readout .row:nth-child(5){transition-delay:0s,.28s}
+body.t-gloss .era-source:target .readout .row:nth-child(6){transition-delay:0s,.35s}
+
+/* ===== PASS 205 — the Start pill's light returns slowly =====
+   Pass 166's asymmetry, on the pill: the press
+   (pass 191) falls at pass 43's even .18s, but the
+   resting pill now carries a .5s filter return —
+   the brightness comes home slower than it fell.
+   The transition lives on the state you leave, so
+   the .pl-dip's light settles at the same tempo. */
+body.t-gloss .era-xp .xp-start:not(:active){
+  transition:transform .18s ease,filter .5s ease}
+
+/* ===== PASS 206 — the Fallout title answers its own button =====
+   Pass 198 keys the amber on the door's :active;
+   the pairing is now stated for the door's own
+   button via :has, so the title confirms in amber
+   whenever the button is the pressed element —
+   including engines where a keyboard-activated
+   button does not propagate :active to ancestors.
+   Pass 167's color transition carries it. */
+body.t-gloss .era-fallout .door:has(.btn:active) h3{color:#ffb000}
+
+/* ===== PASS 207 — the pin's shadow tightens as the paper gives =====
+   Pass 199 presses the paper; the pin (pass3's
+   seal, resting shadow 0 2px 6px) floated at hover
+   depth through the press. Its shadow now
+   tightens to 0 1px 2px while the scrap is
+   :active — the pin driven home. box-shadow joins
+   pass 14's ::after transition. */
+body.t-gloss .era-medieval .scrap::after{
+  transition:transform .35s ease,box-shadow .2s ease}
+body.t-gloss .era-medieval .scrap:active::after{
+  box-shadow:0 1px 2px rgba(0,0,0,.5),inset 0 1px 2px rgba(255,255,255,.4)}
+
+/* ===== PASS 208 — menu rows pre-glow for the keyboard =====
+   Pass 197's press glow is 12px of --ah-edge; the
+   tab's arrival now pre-glows at half strength
+   (6px) on :focus-visible, so the row is lit
+   before the press lands. Pass 197's text-shadow
+   transition carries both. Plates only. */
+.ah-menu a:focus-visible{text-shadow:0 0 6px var(--ah-edge,#7fd4ff)}
+
+/* ===== PASS 209 — the badge letters open for resting focus =====
+   Pass 190 opened the letters on :focus-visible;
+   a mouse-down tab resting in the term
+   (focus-within without the visible flag) now
+   opens them too, on pass 137's transition — the
+   footer's type answers every kind of arrival,
+   like the menu ticks (pass 189). */
+body.t-gloss .era-teletext .term:focus-within .fbadge{letter-spacing:.06em}
+
+/* ===== PASS 210 — the ARCADE entry takes its press step =====
+   The nav trio's lights were complete (52/173/181)
+   but ARCADE never pressed: its neon owns
+   text-shadow (animation), so the step rides
+   transform — 1px down on :active, on pass 71's
+   transform transition. */
+.kit-top a[href$="arcade.html"]:active{transform:translateY(1px)}
+
+/* ===== PASS 211 — the marquee holds still under a held touch =====
+   Pass 25 pauses the track on hover; a touch
+   reader has no hover. While the badge strip is
+   :active (a held touch), the track now pauses
+   the same way, inside pass 25's 1600px gate. */
+@media(min-width:1600px){
+  .foot-badges.pl-marquee-on:active .pl-mtrack{animation-play-state:paused}}
+
+/* ===== PASS 212 — the hint inverts for the tap too =====
+   Pass 144's inversion was hover's; the tap that
+   feeds the fish (a touch press on the wrap) now
+   inverts the pill for its beat — same ground,
+   same foam, on pass 144's transition list as
+   re-stated by pass 164. The palette glow (184)
+   stays hover's; the tap is too brief to light. */
+.tank-wrap:active .tank-hint{background:rgba(11,95,134,.92);color:#eafffb}
+
+/* ===== PASS 213 — the card art settles under the press =====
+   The art zooms to 1.05 for the hand and the tab
+   (passes 8/57/138) and held the full zoom
+   through the click. While the card is :active
+   the art settles partway home — 1.02, the
+   grade eased with it — on pass 8's transitions. */
+body.t-gloss .era-xp .card:active a.art img{transform:scale(1.02);
+  filter:saturate(1.05) contrast(1.01)}
+
+/* ===== PASS 214 — the stamp presses with the paper =====
+   Pass 199 gives the paper; the stamp on it
+   (passes 30/89, straightened by the reading
+   states) now presses too: scale .94 at the
+   straightened angle while the scrap is :active.
+   The even-scrap twin is stated outright, as
+   pass 89 states its twins. */
+body.t-gloss .era-medieval .scrap:active .stamp{transform:rotate(0) scale(.94)}
+body.t-gloss .era-medieval .scraps .scrap:nth-child(even):active .stamp{
+  transform:rotate(0) scale(.94)}
+
+/* ===== PASS 215 — the SECTION bar's glow deepens on the press =====
+   Pass 180 lit the bar's letters at 6px/.55 for
+   the hover and the tab; under the door's press
+   the glow deepens to 10px/.8 for the beat. Pass
+   180's text-shadow transition carries it. */
+body.t-gloss .era-doors .door:active .no{
+  text-shadow:0 0 10px rgba(255,255,255,.8)}
+
+/* ===== PASS 216 — the door tick holds its breath on the shot =====
+   Pass 65's amber pulse cycles the door chips;
+   while a door is pressed — its reticle closing
+   (178), its title amber (198) — the chip's
+   pulse pauses, so the confirmation reads steady
+   instead of breathing through the shot. */
+body.t-gloss .era-fallout .door:active .no{animation-play-state:paused}
+
+/* ===== PASS 217 — the SCROLL cue flashes on the press =====
+   The cue bobs and glows on its own clocks (the
+   animations own transform and shadow). The
+   press now answers on the free channel: a
+   brightness flash on :active, gone on release —
+   the down beat before pass 32's glide takes
+   the page. */
+.ah-scroll:active{filter:brightness(1.45)}
+
+/* ===== PASS 218 — the tray's middle light answers the pointer =====
+   The tray's three dots: the first flickers
+   (pass 56), the last breathes (pass 78), the
+   middle sat inert. On tray hover it now lights
+   — filter, the channel its siblings' opacity
+   animations leave free. */
+body.t-gloss .era-xp .xp-tray .xp-tdot:nth-child(2){transition:filter .2s ease}
+body.t-gloss .era-xp .xp-tray:hover .xp-tdot:nth-child(2){filter:brightness(1.6)}
+
+/* ===== PASS 219 — the ornament finishes its turn under the press =====
+   The diamond quarter-turns for the hand and the
+   tab (passes 114/143, to 135deg); while the
+   screed is pressed it turns a quarter further,
+   to 225deg — the ornament completes its
+   half-turn on the same beat the drop cap stamps
+   (pass 171). Pass 114's transition carries it. */
+body.t-gloss .era-news .screed:active .big::after{
+  transform:translateX(-50%) rotate(225deg)}
+
+/* ===== PASS 220 — the first tab stop presses too (capstone) =====
+   Pass 200 gave the skip link the room's rim as
+   it reveals; the press itself still landed
+   flat. While revealed and pressed it now
+   settles 1px — the keyboard journey's first
+   surface carries the same press physics the
+   pointer's surfaces got in passes 5/155/191. */
+.pl-skip:active{transform:translateY(1px)}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss .hero h1 .alt,.reroll.pl-spin,#grid.pl-shuffle .card,
@@ -1754,6 +1944,7 @@ body.t-gloss .era-medieval .scrap:active{transform:rotate(0) translateY(-1px);
   .kit-top a[href$="arcade.html"],
   body.t-gloss .era-xp .xp-tray .xp-tdot:first-child,
   .tank-wrap:hover .tank-hint::after,
+  .era-aero:target .tank-hint::after,
   body.t-gloss .era-xp .xp-task.pl-typing::after,
   body.t-gloss .era-news .screed .big.pl-hsettle,
   body.t-gloss .era-fallout .door .no,
@@ -1785,6 +1976,7 @@ body.t-gloss .era-medieval .scrap:active{transform:rotate(0) translateY(-1px);
   body.t-gloss .era-xp .xp-bar::after,
   body.t-gloss .era-xp .tab,
   body.t-gloss .era-xp .xp-start,.pl-skip,
+  body.t-gloss .era-xp .xp-tray .xp-tdot:nth-child(2),
   body.t-gloss .era-news .screed .btn,
   body.t-gloss .era-xp .card .open,
   body.t-gloss .era-teletext .colophon,
@@ -1796,6 +1988,7 @@ body.t-gloss .era-medieval .scrap:active{transform:rotate(0) translateY(-1px);
   .tank-wrap,.kit-top nav a,.tank-hint,
   body.t-gloss .era-gloss .stat,
   body.t-gloss .era-medieval .scrap h3,
+  body.t-gloss .era-medieval .scrap::after,
   body.t-gloss .era-medieval .btn,
   body.t-gloss .era-source .readout,
   body.t-gloss .era-source .readout .row,
