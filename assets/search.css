@@ -1,0 +1,86 @@
+/* Search page (nav-search pass). Era-neutral gloss chrome; all sizing is
+   fluid so it holds at mobile widths — no fixed-width rows, results wrap. */
+.search-box { margin: 1.5rem 0 1rem; }
+.search-label {
+  display: block;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+.search-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.search-input {
+  flex: 1 1 16rem;
+  min-width: 0;
+  font: inherit;
+  font-size: 1.05rem;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid var(--line, #7aa7c7);
+  border-radius: var(--rad, 10px);
+  background: var(--panel, #fff);
+  color: var(--ink, #12303f);
+}
+.search-input:focus-visible {
+  outline: 3px solid var(--accent, #0b76c4);
+  outline-offset: 2px;
+}
+.search-btn {
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.7rem 1.2rem;
+  border: 2px solid var(--line, #7aa7c7);
+  border-radius: var(--rad, 10px);
+  background: var(--accent, #0b76c4);
+  color: #fff;
+  cursor: pointer;
+}
+.search-btn:focus-visible {
+  outline: 3px solid var(--accent, #0b76c4);
+  outline-offset: 2px;
+}
+.search-status { min-height: 1.4em; color: var(--muted, inherit); }
+.search-results {
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+.sr-item {
+  border: 1px solid var(--line, #7aa7c7);
+  background: var(--panel, #fff);
+  border-radius: var(--rad, 10px);
+  padding: 0.85rem 1rem 0.95rem;
+}
+.sr-item.sr-active {
+  outline: 3px solid var(--accent, #0b76c4);
+  outline-offset: 1px;
+}
+.sr-kind {
+  margin: 0 0 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--accent, #0b76c4);
+}
+.sr-crumb { margin: 0 0 0.2rem; font-size: 0.82rem; color: var(--muted, inherit); }
+.sr-title { margin: 0 0 0.3rem; font-size: 1.15rem; line-height: 1.3; }
+.sr-title a { color: var(--link, var(--accent, #0b76c4)); }
+.sr-excerpt { margin: 0; line-height: 1.55; }
+.sr-proj { margin: 0.35rem 0 0; font-size: 0.85rem; font-weight: 700; }
+.sr-item mark {
+  background: #ffe58a;
+  color: #1c1c1c;
+  padding: 0 1px;
+  border-radius: 2px;
+}
+.search-hint { font-size: 0.88rem; color: var(--muted, inherit); }
+@media (max-width: 560px) {
+  .search-row { flex-direction: column; }
+  .search-btn { width: 100%; }
+  .sr-item { padding: 0.75rem 0.8rem 0.85rem; }
+}
