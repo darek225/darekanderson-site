@@ -439,28 +439,247 @@ surfaces that landed after batch 1 (WebGL wave, calmed hero).
   accent; the era fiction survives the most OS-level gesture
   there is.
 
+## Batch 3 — passes 41–60 (2026-12-02)
+
+### Pass 41 — The burst badge pools its light
+- Before: the starburst badge spun over the gloss hero with
+  pass 31's static palette aura; nothing pooled beneath it, so
+  the one floating object in the band cast no light.
+- Change: the badge's filter stack gains a downward palette
+  pool under the aura, breathing on the badge's own 3s bob
+  cadence. The pool lives in the filter because the badge
+  itself spins — a child reflection would orbit it.
+- Why better: the star now sits in the room's light like the
+  bubbles and the chrome do; gloss band, wave and badge agree.
+
+### Pass 42 — The tagline plate's edge light pulses
+- Before: the hero's tagline plate (.ah-dialog) wore a tick
+  strip along its bottom edge frozen at 55% opacity — the
+  plate's one light, switched off.
+- Change: the strip breathes to full brightness once per 12s
+  cycle and settles back, pass 28's tick treatment in
+  miniature. Plate chrome only; the player is untouched.
+- Why better: the calm hero's furniture has a heartbeat slow
+  enough to match it — alive at 12 seconds, not busy at 2.
+
+### Pass 43 — The Start pill answers the ALL filter
+- Before: the XP taskbar's Start pill was the strip's one
+  button-shaped object that never answered anything; choosing
+  a filter moved windows but not the furniture.
+- Change: polish JS hooks the filter tabs; choosing ALL dips
+  the Start pill 2px with a brightness step for a beat (the
+  strip is aria-hidden decoration; the real tabs keep their
+  own pass-34 rise).
+- Why better: cause and effect reach the taskbar — the room
+  acknowledges the reset the way XP's Start answered a click.
+
+### Pass 44 — A glint crosses the Win95 title bars
+- Before: pass 11 woke the doors' title bars on hover
+  (brightness + shadow), but at rest the SECTION numbers sat
+  in flat navy gradient, the stillest text in their band.
+- Change: a skewed light band sweeps each title bar on an 8s
+  cycle, staggered 2.6s per door — pass 23's rivet glint,
+  translated to Win95. Transform-only, clipped by the bar.
+- Why better: the doors band gets its ambient motion at the
+  same whisper level as the Fallout rivets across the page.
+
+### Pass 45 — The console report line types on
+- Before: pass 26 typed the readout's values, but the
+  console's own footer line ("~ console: 6 systems
+  reporting", a ::after in pass3) simply appeared with the
+  panel — the one line that should type, didn't.
+- Change: when the readout's type-on fires, polish JS adds
+  .pl-typed and the ::after reveals left-to-right in 26
+  steps via clip-path. The content string is never touched;
+  only its reveal is animated.
+- Why better: the console finishes its own boot sequence —
+  values first, then the report line signs in underneath.
+
+### Pass 46 — News buttons press like letterpress
+- Before: the screed's buttons took pass 5's generic press
+  (lift, dip, shadow collapse) — glass physics on a
+  letterpress page.
+- Change: band-scoped press: a paper highlight in the type
+  at rest, and on :active the button sinks 2px into an
+  ink-brown inset with a brightness/saturation step down —
+  ink pressed into stock, not glass pushed in.
+- Why better: the press now belongs to the broadsheet's
+  material system; your finger feels paper, not aqua.
+
+### Pass 47 — The caustic pool drifts
+- Before: pass 18 laid one caustic pool on the tank's
+  surface, centred and frozen; real water light wanders.
+- Change: a second, offset pool on the band itself
+  crossfades against the first over an 11s alternate cycle
+  (opacities 1↔.45 and 0↔.85, half a cycle out of phase),
+  both screen-blended, both above the canvas and below the
+  hint. fishtank.js untouched.
+- Why better: the light on the water now travels the way
+  light on water does — the tank reads as a place, not a
+  photograph of one.
+
+### Pass 48 — Study entry numbers settle
+- Before: the scraps' entry numbers (THE BOOK / ESSAYS)
+  arrived with the pinned paper (pass 14) but the type on
+  them was set in stone from the first frame.
+- Change: on first entry each scrap's entry number settles:
+  letterspacing relaxes from .3em to its natural measure as
+  it fades/rises in, once, via an IntersectionObserver class.
+  No-JS and pre-entry states render the shipped type.
+- Why better: the cataloguing feels done by hand — the
+  label is placed, then settles onto the card.
+
+### Pass 49 — Fallout doors grow targeting corners
+- Before: pass 15 lit the hovered door (phosphor wash,
+  amber button glow) but nothing framed it; Pip-Boy
+  targeting is brackets, not washes.
+- Change: four phosphor corner brackets (carried on the
+  door's .no and .btn pseudo-elements, anchored to the
+  door) fade/slide in on hover and :focus-within, locking
+  onto the corners from 3px out.
+- Why better: the chosen door is acquired, not just lit —
+  the band's fiction completes on the one door you're on,
+  mouse or keyboard alike.
+
+### Pass 50 — The colophon takes the teletext block
+- Before: the colophon line sat under the terminal in the
+  same quiet grey as it arrived, the page's last line in
+  its plainest dress.
+- Change: hovering (or keyboard-focusing within) the term
+  throws the colophon into a Ceefax block — blue ground,
+  yellow type, the block bled 6px sideways by shadow.
+- Why better: the sign-off gets the teletext treatment the
+  band promises; the page ends in its own accent.
+
+### Pass 51 — The wave's light rims the gloss band
+- Before: the gloss hero began at a hard edge under the
+  android window; the WebGL wave behind everything never
+  touched the band it lights.
+- Change: the band's top edge takes an inset rim light and
+  a shallow downward wash mixed from the live --plx-*
+  palette (pass 21's feed), transitioning as the hue
+  migrates every few seconds.
+- Why better: the hero window and the band below it are in
+  the same room now — the seam between them carries light.
+
+### Pass 52 — The Arcade entry wears neon in the nav
+- Before: ARCADE joined the shared nav (arcade pass) in the
+  same dress as every other link; the cabinet page's door
+  was the quietest one in the strip.
+- Change: home-scoped (polish CSS loads only here): the
+  ARCADE link carries a magenta/cyan chromatic fringe with
+  a slow neon swell. Text-shadow only — the link's own
+  color, and its contrast, never move.
+- Why better: the newest room advertises itself in its own
+  light, at the one doorway every page shares.
+
+### Pass 53 — Scroll depth rules the section heads
+- Before: the five titled bands read as five separate
+  posters; nothing on the page measured how far into one
+  you were.
+- Change: polish JS tracks each band's scroll-through
+  progress (viewport-centre fraction, rAF-throttled) into a
+  --plprog var; a 2px rule under each section head fills
+  left-to-right in that band's own accent. Reduced motion
+  (or no JS) leaves full, static rules.
+- Why better: the scroll itself becomes a progress story —
+  each machine reports how much of it you've read.
+
+### Pass 54 — A skip link for the keyboard journey
+- Before: a keyboard visitor's first Tab landed wherever
+  the shared chrome put it, with the whole hero to cross
+  before the work.
+- Change: polish JS builds one gloss pill, "Skip to
+  content", parked above the viewport and revealed on
+  :focus-visible, jumping to THE WORK. Functional chrome,
+  like pass 10's clock — no page copy is added to the
+  document's content.
+- Why better: the keyboard journey starts with the same
+  courtesy the pointer gets from the menu: a way straight
+  to the work.
+
+### Pass 55 — Focus rings speak each band's language
+- Before: pass 40 gave selection per-band colors, but the
+  focus ring stayed pass 1's accent orange in every band —
+  loud on silver Win95, wrong on phosphor.
+- Change: per-band :focus-visible outline colors — navy on
+  the doors, console orange, broadsheet brick, study
+  brown, phosphor green, Ceefax yellow — same 3px ring,
+  local accent.
+- Why better: the keyboard's cursor keeps the era fiction
+  too, and stays visible against each band's own ground.
+
+### Pass 56 — The XP tray has a hard-drive light
+- Before: the taskbar tray's three dots were static glass
+  beads; real trays blink.
+- Change: the first dot becomes an activity light —
+  irregular blink clusters (double-blink, pause, single) on
+  a 3.7s loop, opacity only. The tray is aria-hidden
+  decoration; the clock beside it keeps real time.
+- Why better: the strip's fiction completes — something in
+  the machine is working, quietly, the whole visit.
+
+### Pass 57 — XP windows answer the keyboard
+- Before: passes 8/9/37 gave the work cards their hover
+  life (art zoom, caption glow, title-bar sheen) — all of
+  it pointer-only; a keyboard visitor tabbing the grid got
+  still windows.
+- Change: every one of those treatments mirrored under
+  :focus-within, so the focused card wakes exactly like the
+  hovered one.
+- Why better: the grid's feedback stops depending on the
+  input device; focus is a first-class way to browse it.
+
+### Pass 58 — Machines leaders light when read
+- Before: pass 35 stretched dotted leaders between name
+  and value, but hovering a row lit only the name (pass
+  12); the leader — the line your eye travels — stayed dim.
+- Change: on row hover the leader's dots deepen to full
+  console orange and the value lifts to white.
+- Why better: the whole read path lights, name to value,
+  the way a menu cursor lights the line it's on.
+
+### Pass 59 — OPEN THE FILE steps toward the click
+- Before: each work card's OPEN THE FILE link sat still
+  while everything around it (art, title bar, shadow)
+  reacted to hover.
+- Change: the link becomes an inline-block and steps 4px
+  toward its own >> on card hover and focus-within.
+- Why better: the card's call to action joins its motion
+  system — the way out of the card leans toward you.
+
+### Pass 60 — Footer rows get Ceefax label colors
+- Before: the terminal's five contact labels (EMAIL,
+  LINKEDIN, GITHUB, X, RSS) all wore the same accent
+  color, a monochrome index in a teletext band.
+- Change: the labels take the Ceefax palette in rotation —
+  cyan, yellow, magenta, green, white — each still AA on
+  the term's black.
+- Why better: the index reads like a teletext contents
+  page, color-coded the way Ceefax coded its sections.
+
 ## Continuation state
 
-- Next pass number: **41**
-- Batch 3 candidate queue (ranked):
-  1. Gloss band: the burst badge's bob gains a palette-hued
-     reflection on the hero surface beneath it (a soft ellipse
-     that follows the pass-31 aura).
-  2. Hero plates: tagline plate gets the pass-28 tick treatment
-     in miniature (its edge light pulses once per ambient cycle).
-  3. XP band: taskbar Start pill gets a pressed-state dip when
-     the filter "ALL" is chosen (the strip's one button answers).
-  4. Doors (Win95): door numbers get the pass-23 rivet treatment
-     — a glint sweep across "SECTION n" on the same stagger.
-  5. Machines band: the console's own "::after" report line gets
-     a type-on too (pass 26's engine, pseudo-element edition).
-  6. News band: the screed's buttons get letterpress press
-     physics (deeper than pass 5: ink sinks on :active).
-  7. Tank band: caustic pool (pass 18) drifts — a second pool
-     crossfades against the first so the light wanders the water.
-  8. Study band: scrap entry numbers ("THE BOOK" / "ESSAYS")
-     get letterspaced small-caps settling on first entry.
-  9. Fallout band: door hover raises a corner bracket glow
-     (targeting-reticle corners) on the focused door only.
-  10. Footer: colophon line gets the teletext block treatment on
-      hover of the term (line highlights as one block).
+- Next pass number: **61**
+- Batch 4 candidate queue (ranked):
+  1. Gloss band: RE-ROLL's shadow deepens on the hero
+     surface while the grid cascade (pass 4) runs.
+  2. Tank band: the hint pill grows a soft sonar ring when
+     the wrap itself is hovered (pointer over water).
+  3. XP band: the taskbar's task button types its text on
+     when the band first enters (pass 26 engine, tray
+     edition).
+  4. News band: the screed headline's letterspacing settles
+     on first entry (pass 48's settle, broadsheet weight).
+  5. Fallout band: the door number chips (.no) take a
+     pass-28-style amber tick pulse.
+  6. Footer: the marquee's edge fades (pass 25) tint toward
+     the live palette vars.
+  7. Study band: scrap titles grow the pass-11 underline
+     draw on hover.
+  8. Machines band: the hovered row's left border (pass 12
+     family) trails a fading glow as the pointer leaves.
+  9. Hero plates: the menu plate's bottom edge takes the
+     pass-42 tick pulse (the tagline's sibling).
+  10. Brutal band: counter labels tick-flash once as their
+      count-up (pass 36) completes.
