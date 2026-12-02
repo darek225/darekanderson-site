@@ -1,0 +1,154 @@
+/* PASS 2 — layout divergence, new eras, brutalist + complex pages, real textures.
+   Loaded after web2.css. Same body classes, reinterpreted per page.
+   Textures are real files in assets/textures/ (SVG feTurbulence/halftone), not gradients alone. */
+:root{ --noise:url("textures/noise.svg"); --halftone:url("textures/halftone.svg"); --paper:url("textures/paper-grain.svg"); --metal:url("textures/brushed-metal.svg"); --concrete:url("textures/concrete.svg"); --fanfold:url("textures/fanfold.svg"); --kraft:url("textures/kraft.svg"); }
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+body>*:not(#bg-canvas){position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){ #bg-canvas{display:none} }
+
+/* ===== 1. HOME t-gloss — COMPLEX/MAXIMALIST: staggered offset grid, diagonal band ===== */
+body.t-gloss{background-image:var(--noise),linear-gradient(180deg,#8fd4ff,#eaf7ff 720px,#fff 1300px);background-blend-mode:overlay}
+body.t-gloss .grid{grid-auto-flow:dense}
+@media(min-width:860px){
+ body.t-gloss .grid .card:nth-child(3n+2){transform:translateY(22px)}
+ body.t-gloss .grid .card:nth-child(4n){transform:rotate(.6deg)}
+ body.t-gloss .doors .door:nth-child(2){transform:translateY(18px)}
+ body.t-gloss .video-band{transform:rotate(-1.1deg) scale(1.02)}
+ body.t-gloss .hero-photo{transform:rotate(1.6deg) translateY(10px)}
+ body.t-gloss .readout{columns:2;column-gap:28px}
+}
+body.t-gloss .sec-title::after{content:"";display:block;height:8px;background-image:var(--halftone);background-size:12px;opacity:.25;margin-top:4px}
+
+/* ===== 2. RESUME t-paper — 1970s MAINFRAME FANFOLD: 80-col narrow, tractor holes ===== */
+body.t-paper{background-image:var(--fanfold),var(--paper);background-size:auto,300px;background-repeat:repeat-y,repeat;background-position:center top,0 0;--pagew:760px}
+body.t-paper .page{border-left:14px dotted rgba(90,80,60,.35);border-right:14px dotted rgba(90,80,60,.35);padding-left:26px;padding-right:26px}
+@media(min-width:860px){ body.t-paper .skills-list{columns:2} body.t-paper .job{margin-left:34px} body.t-paper .job:nth-of-type(even){margin-left:0;margin-right:34px} }
+
+/* ===== 3. STORY t-scrap — GEOCITIES/MySPACE: tiled kraft, offset alternating frames ===== */
+body.t-scrap{background-image:var(--kraft),radial-gradient(rgba(122,84,40,.13) 1.5px,transparent 1.6px)}
+@media(min-width:700px){
+ body.t-scrap .photo-frame{width:72%}
+ body.t-scrap .photo-frame:nth-of-type(even){margin-left:28%;transform:rotate(1.4deg)}
+ body.t-scrap .story-block{width:86%} body.t-scrap .story-block:nth-of-type(even){margin-left:14%}
+}
+body.t-scrap .contents-spread::after{content:"BEST VIEWED AT 800x600";display:block;font-family:var(--fm);font-size:13px;color:var(--accent);margin-top:8px}
+
+/* ===== 4. STUDY t-textbook — BRUTALIST #1 (Swiss/raw): exposed grid, huge type, no gloss ===== */
+body.t-textbook{--bg:#fff;--panel:#fff;--panel2:#fff;--ink:#000;--muted:#000;--accent:#f00;--accent2:#000;--line:#000;--link:#00e;--rad:0;--shadow:none;--fd:Arial,Helvetica,sans-serif;--fb:Arial,Helvetica,sans-serif;--fm:'IBM Plex Mono',monospace;background-image:none}
+body.t-textbook *{box-shadow:none!important;border-radius:0!important}
+body.t-textbook .chapter-title{font-size:clamp(52px,12vw,110px);text-transform:uppercase;border-bottom:8px solid #000;letter-spacing:-2px}
+body.t-textbook .study-entry{display:grid;grid-template-columns:170px 1fr;border:3px solid #000;margin-bottom:-3px;padding:0}
+body.t-textbook .study-head{border-right:3px solid #000;padding:10px;flex-direction:column;align-items:flex-start}
+body.t-textbook .study-entry p{padding:10px}
+body.t-textbook .scrap{border:3px solid #000} body.t-textbook .btn{background:#000;color:#fff}
+body.t-textbook .subhead{background:#000;color:#fff;display:block;padding:4px 8px}
+
+/* ===== 5. NOTES t-forum — TELETEXT/CEEFAX: black, blocky, 40-col mosaic ===== */
+body.t-forum{--bg:#000;--panel:#000;--panel2:#111;--ink:#fff;--muted:#0ff;--accent:#ff0;--accent2:#f0f;--line:#00f;--link:#0f0;--rad:0;--shadow:none;--fd:'VT323',monospace;--fb:'VT323',monospace;--fm:'VT323',monospace;background:#000;font-size:19px}
+body.t-forum .note,body.t-forum .highlight-entry{border:4px double var(--line);background:#000;color:#fff}
+body.t-forum .chapter-title{color:#ff0;text-transform:uppercase}
+body.t-forum .site-nav{background:#00f;border-bottom:4px solid #ff0} body.t-forum .nav-brand{color:#fff}
+body.t-forum .note-title a{color:#0ff}
+
+/* ===== 6. ANDOLA t-skeuo — leather + CONSTRUCTIVIST poster accents, masonry photos ===== */
+body.t-skeuo{background-image:var(--noise),radial-gradient(rgba(0,0,0,.35) 1px,transparent 1.4px);background-blend-mode:overlay}
+body.t-skeuo .chapter-title{font-family:'Oswald',sans-serif;text-transform:uppercase;transform:rotate(-1deg)}
+body.t-skeuo .job-photos{columns:2;column-gap:10px;display:block} body.t-skeuo .job-photos .photo-frame{break-inside:avoid;margin-bottom:10px}
+body.t-skeuo .job-card:nth-of-type(even){margin-left:44px} body.t-skeuo .tab-panel{background-image:var(--metal)}
+
+/* ===== 7. BACKSEAT t-y2k — MAC OS 9 PLATINUM: sidebar tab layout, platinum gray ===== */
+body.t-y2k{--bg:#ddd;--panel:#eee;--panel2:#e4e4e4;--ink:#000;--muted:#555;--accent:#339;--line:#999;--rad:0;--fd:'Charcoal','Work Sans',sans-serif;--fb:Geneva,Tahoma,sans-serif;--fm:'Work Sans',sans-serif;background-image:var(--noise);background-blend-mode:overlay}
+@media(min-width:760px){
+ body.t-y2k .case-tabs{display:flex;gap:0} body.t-y2k .tab-list{flex-direction:column;min-width:170px;border-right:2px solid #999}
+ body.t-y2k .tab-panel{flex:1;margin-left:-2px}
+}
+body.t-y2k .chapter-title{background:none;color:#000;-webkit-text-fill-color:#000;filter:none;text-shadow:2px 2px 0 #fff}
+
+/* ===== 8. BOOKVERA t-news — NEWSPAPER: true 2-column body ===== */
+@media(min-width:760px){ body.t-news .chapter-body{columns:2;column-gap:34px;column-rule:1px solid var(--line)} body.t-news .chapter-body p{break-inside:avoid} }
+body.t-news{background-image:var(--paper)}
+
+/* ===== 9. CTS t-xp — WINDOWS 95 DESKTOP (replaces Luna): teal, gray windows, offset stack — COMPLEX #1 ===== */
+body.t-xp{--bg:#008080;--panel:#c0c0c0;--panel2:#d4d0c8;--ink:#000;--muted:#444;--accent:#000080;--line:#808080;background-image:var(--noise);background-blend-mode:overlay}
+body.t-xp .chapter-title{font-family:'Silkscreen',Tahoma,sans-serif;color:#fff}
+body.t-xp .tab-panel,body.t-xp .index-card,body.t-xp .job-card{border:2px outset #fff;border-radius:0;background:#c0c0c0;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
+body.t-xp .case-label,body.t-xp .index-card-head{background:linear-gradient(90deg,#000080,#1084d0);font-family:'Silkscreen',Tahoma,sans-serif;border-radius:0}
+@media(min-width:760px){ body.t-xp .index-card{margin-right:64px} body.t-xp .tab-panel{margin-left:48px} body.t-xp .job-card:nth-of-type(even){margin-left:80px;margin-right:-20px} }
+body.t-xp .site-nav{background:#c0c0c0;border-top:2px outset #fff} body.t-xp .nav-brand{color:#000} body.t-xp .nav-link{color:#000;background:#c0c0c0;border:2px outset #fff;border-radius:0}
+
+/* ===== 10. CONTINUOUS-AI t-aqua — NeXTSTEP: right dock tab bar, square bevels ===== */
+body.t-aqua{--bg:#555;--panel:#aaa;--panel2:#999;--ink:#000;--muted:#222;--accent:#000;--line:#333;--rad:0;--fd:'Space Grotesk',Helvetica,sans-serif;--fb:Helvetica,Arial,sans-serif;--fm:'IBM Plex Mono',monospace;background-image:var(--concrete)}
+@media(min-width:760px){ body.t-aqua .case-tabs{display:flex;flex-direction:row-reverse;gap:0} body.t-aqua .tab-list{flex-direction:column;min-width:64px} body.t-aqua .tab-panel{flex:1} }
+body.t-aqua .tab-panel,body.t-aqua .index-card{border:2px outset #ccc;box-shadow:5px 5px 0 rgba(0,0,0,.4)}
+
+/* ===== 11. DEAL-SNIPERS t-wiki — DOS/CGA BRUTALIST #2: full-bleed, mono, harsh ===== */
+body.t-wiki{--bg:#000;--panel:#000;--panel2:#000;--ink:#0f0;--muted:#0aa;--accent:#f0f;--accent2:#ff0;--line:#0f0;--link:#0ff;--rad:0;--shadow:none;--pagew:100%;--fd:'VT323',monospace;--fb:'IBM Plex Mono',monospace;--fm:'VT323',monospace;background:#000}
+body.t-wiki *{border-radius:0!important;box-shadow:none!important}
+body.t-wiki .chapter-title{color:#0f0;font-size:clamp(44px,9vw,88px);border-bottom:4px double #0f0}
+body.t-wiki .tab-panel,body.t-wiki .index-card{border:2px solid #0f0;background:#000;color:#0f0}
+body.t-wiki .page{padding:0 8px} body.t-wiki .case-label{color:#f0f} body.t-wiki .case-label::after{content:"[EDIT.EXE]"}
+
+/* ===== 12. DOWSER t-medieval — parchment + real grain (embers bg via JS) ===== */
+body.t-medieval{background-image:var(--paper),radial-gradient(ellipse at 50% 0%,#f3e5bd,#e6d3a3)}
+@media(min-width:760px){ body.t-medieval .index-card{margin:0 52px 18px} body.t-medieval .chapter-body{max-width:60ch;margin:0 auto} }
+
+/* ===== 13. FRONTIER t-imperial — FALLOUT 1/2: Pip-Boy CRT, riveted panels, stat blocks ===== */
+body.t-imperial{--bg:#0a120a;--panel:#142114;--panel2:#1a2b1a;--ink:#7dff8a;--muted:#4caf5e;--accent:#ffb000;--accent2:#7dff8a;--line:#3a5f3a;--link:#ffb000;--rad:2px;--fd:'IBM Plex Mono',monospace;--fb:'IBM Plex Mono',monospace;--fm:'IBM Plex Mono',monospace;background:#0a120a;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 4px),var(--noise)}
+body.t-imperial .chapter-title{color:#7dff8a;text-shadow:0 0 12px rgba(125,255,138,.65);text-transform:uppercase}
+body.t-imperial .tab-panel,body.t-imperial .index-card,body.t-imperial .job-card{background:#101c10;border:3px solid #3a5f3a;outline:2px solid #060a06;box-shadow:inset 0 0 34px rgba(0,0,0,.75);color:#7dff8a;position:relative}
+body.t-imperial .index-card::before,body.t-imperial .tab-panel::before{content:"● ● ● ●";position:absolute;top:4px;right:8px;color:#ffb000;font-size:9px;letter-spacing:6px}
+body.t-imperial .stamp{border-color:#ffb000;color:#ffb000;background:#241a00;border-radius:0;transform:rotate(-3deg)}
+body.t-imperial .site-nav{background:#142114;border-bottom:3px solid #3a5f3a} body.t-imperial .nav-brand{color:#ffb000}
+body.t-imperial .index-card-rows dt{color:#ffb000} body.t-imperial .index-card-rows dd::before{content:"▸ "}
+@media(min-width:760px){ body.t-imperial .index-card{margin-right:70px} body.t-imperial .tab-panel{margin-left:38px} }
+
+/* ===== 14. MUSE-PC t-aero — SOURCE ENGINE: gray/orange menu, console, Hammer grid ===== */
+body.t-aero{--bg:#2b2b2b;--panel:#3d3d3d;--panel2:#333;--ink:#e8e8e8;--muted:#aaa;--accent:#f60;--accent2:#f60;--line:#555;--link:#ffa040;--rad:0;--fd:'Work Sans',Verdana,sans-serif;--fb:Verdana,Geneva,sans-serif;--fm:'IBM Plex Mono',monospace;background:#2b2b2b;background-image:linear-gradient(rgba(255,102,0,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,102,0,.06) 1px,transparent 1px);background-size:32px 32px}
+body.t-aero .chapter-title{color:#fff;font-weight:300;letter-spacing:0} body.t-aero .chapter-title::after{content:"";display:block;height:6px;background:#f60;margin-top:10px;width:38%}
+body.t-aero .tab-panel,body.t-aero .index-card{background:#3d3d3d;border:1px solid #555;border-left:5px solid #f60;box-shadow:8px 8px 0 rgba(0,0,0,.35);color:#e8e8e8}
+body.t-aero .index-card-head{color:#f60} body.t-aero .index-card-rows dt{color:#f60}
+body.t-aero .index-card::after{content:"~ console";display:block;font-family:var(--fm);font-size:10px;color:#888;margin-top:10px;border-top:1px solid #555;padding-top:6px}
+@media(min-width:760px){ body.t-aero .tab-panel{margin-left:56px} body.t-aero .job-card{margin-right:56px} }
+body.t-aero .site-nav{background:#1f1f1f;border-bottom:2px solid #f60} body.t-aero .nav-brand{color:#fff}
+
+/* ===== 15. NEVERRETEACH t-catalog — AMIGA WORKBENCH: blue/orange, drawer grid ===== */
+body.t-catalog{--bg:#0055aa;--panel:#aab;--panel2:#99a;--ink:#000;--muted:#223;--accent:#f80;--line:#fff;--rad:0;background:#0055aa;background-image:var(--noise)}
+body.t-catalog .index-card{background:#aab;border:2px solid #fff;box-shadow:4px 4px 0 #000}
+@media(min-width:760px){ body.t-catalog .job-photos{display:grid;grid-template-columns:repeat(3,1fr)} body.t-catalog .index-card{margin:0 40px 18px} }
+body.t-catalog .chapter-title{color:#fff;text-shadow:2px 2px 0 #000}
+
+/* ===== 16. WILDCLASH t-flash — layout only (no popups, no bg canvas) ===== */
+@media(min-width:860px){ body.t-flash .job-photos{grid-template-columns:repeat(3,1fr)} }
+body.t-flash{background-image:var(--halftone);background-size:24px}
+
+/* ===== extra elements (criterion D): side stat blocks + pull rules on work pages ===== */
+.work-extra{font-family:var(--fm);font-size:11px;border:2px solid var(--line);padding:8px 10px;margin:0 0 14px;background:var(--panel2);color:var(--ink)}
+.work-extra b{color:var(--accent)}
+
+/* ===== mobile safety: kill offsets/transforms that could overflow ===== */
+@media(max-width:640px){
+ body.t-gloss .grid .card,body.t-gloss .doors .door,body.t-gloss .video-band,body.t-gloss .hero-photo{transform:none}
+ body.t-xp .job-card,body.t-skeuo .job-card,body.t-imperial .index-card{margin-left:0;margin-right:0}
+ body.t-textbook .study-entry{grid-template-columns:1fr} body.t-textbook .study-head{border-right:0;border-bottom:3px solid #000}
+ body.t-paper .page{border:0;padding-left:14px;padding-right:14px}
+}
+
+/* ===== ANDROID HERO (criterion 14) ===== */
+#android-hero{position:relative;min-height:100vh;background:linear-gradient(180deg,#f4f7fa,#dfe9f2);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:84px 14px 30px}
+#ah-bg{position:absolute;inset:0;background:radial-gradient(600px 380px at 50% 34%,rgba(90,170,255,.22),transparent 70%),repeating-linear-gradient(90deg,transparent 0 79px,rgba(30,90,160,.06) 79px 80px)}
+#ah-stage{position:relative;width:min(520px,88vw)}
+#ah-face{position:relative;will-change:transform}
+#ah-face img{width:100%;height:auto;border-radius:50% 50% 46% 46%/42% 42% 58% 58%;box-shadow:0 30px 70px rgba(20,50,90,.3)}
+.ah-ring{position:absolute;inset:-4%;border:1.5px solid rgba(40,130,230,.5);border-radius:50%;pointer-events:none}
+.ah-lid{position:absolute;width:13%;height:7%;background:linear-gradient(180deg,#e8c39a,#d9a878);border-radius:50%;transform:scaleY(0);transform-origin:top;transition:transform .07s}
+#ah-lid-l{left:21%;top:41%} #ah-lid-r{left:51%;top:41%}
+#ah-mouth{position:absolute;left:39%;top:53.5%;width:16%;height:3.4%;background:rgba(120,50,40,.55);border-radius:50%;opacity:0}
+.ah-hud{position:absolute;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2px;color:#2b6cb0;z-index:3}
+.ah-hud-tl{left:16px;top:76px}.ah-hud-tr{right:16px;top:76px}
+.ah-dialog{position:relative;z-index:3;margin-top:22px;text-align:center;max-width:640px}
+#ah-line{font-size:clamp(20px,4vw,30px);font-weight:300;color:#12303f;min-height:1.4em}
+.ah-choices a{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:1px;color:#0b76c4;text-decoration:none;margin:0 8px}
+@media(prefers-reduced-motion:reduce){#ah-face,#ah-bg{transform:none!important}}
+
+.ah-ripple{position:absolute;width:14px;height:14px;margin:-7px;border:2px solid rgba(40,130,230,.8);border-radius:50%;animation:ah-rip .6s ease-out forwards;pointer-events:none;z-index:4}
+@keyframes ah-rip{to{transform:scale(5);opacity:0}}
