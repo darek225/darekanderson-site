@@ -191,3 +191,22 @@ pressed/ring/fade-in/parallax CSS present; no ah-duck remnants.
 ## 9. Live verification
 
 (appended after deploy)
+
+Verified 2026-12-01 22:11 ET (after merge fa5942d pushed to origin/main,
+Vercel auto-deploy):
+- Live `assets/android-hero.js` contains the v3 player (8 reach-poke refs,
+  computeAim, ambient scheduler).
+- All 11 played files serve HTTP 200 at the exact local byte sizes:
+  idle 476499, look-left-pp 182920, look-right-pp 140970, poke-left 230230,
+  poke-right 260520, poke-nose 241653, poke-top 206480, look-down 174661,
+  look-up 146497, smirk 206842, reach-poke 260992.
+- sha256 of live reach-poke.mp4 = 9b28b10d98f6a037... == local encode;
+  live poke-top.mp4 = 1546f94cde71e6a0... == local encode.
+- Live home page references hero-clips/idle.mp4; live pass3.css contains
+  .ah-press-ring, p3pagein and --aimpx (4 marker matches).
+
+Notes: `main` was checked out in another agent's worktree
+(darekanderson-site-wt/defectfix), so the merge was done in a detached
+worktree and pushed as HEAD:main (55f8851 -> fa5942d). The hero screenshot
+limitation from Pass 3 still applies (no working browser capture in this
+environment); interaction evidence is the 79-check Node harness above.
