@@ -108,7 +108,30 @@
      longer silently dead); further clicks still drop. Reach never
      buffers and still preempts — it now also cancels an in-flight
      bridge instead of queueing behind it, and navigation is gated
-     on the contact timestamp, not on a click-relative fallback. */
+     on the contact timestamp, not on a click-relative fallback.
+   Hero-calm pass (Dec 2, Darek: "too animated, always moving around
+   like crazy — not calm like Detroit: Become Human"; "it should
+   just be like me chilling for the most part"):
+   - REST = ONE SEGMENT. The 22s rest cycle is deleted: chaining a
+     new pose every ~5s WAS the "always moving" machine. idle.mp4
+     was rebuilt from the longest clean span of the real-base idle
+     raw (f140-f196: eyes open, head level, pose drift <= 2.7 MAD),
+     ping-ponged so both loop joins are frame-matched, slowed to
+     0.85x (~5.6s loop), and the hub element loops it NATIVELY — at
+     rest there are no bridges, no segment changes, no events at
+     all. Full record: HERO_CALM_REPORT.md (clipv3/build_calm.py).
+   - AMBIENT IS RARE: one event per 75-150s (was 20-40s), never
+     back-to-back, look-class at most once per window, and after a
+     poke ambient stays disarmed for the full 75s minimum window.
+   - GAZE IS A WHISPER: rotate <= 0.8deg, translate <= 2px, lerp
+     0.04, a centre dead zone, decay to zero after 300ms of pointer
+     stillness, and no gaze layer at all on touch devices.
+   - GLITCHES OFF: the 9-20s plate slice-jitter loop and the glitch
+     that rode ~30% of transitions are removed — "glitched" was
+     Darek's word for the whole problem. The bridge dip (a fade)
+     stays. Everything else from hero-regen stands: binary video
+     visibility, queue depth 1, reach contact gating, stall
+     watchdog on spokes, per-base bridge stills. */
 (function(){
 "use strict";
 var win=document.getElementById("ah-window"); if(!win) return;
@@ -118,12 +141,12 @@ var screen=document.getElementById("ah-screen"),
 if(!vids[0]) return;
 var SRC={idle:"assets/video/hero-clips/idle.mp4","look-left":"assets/video/hero-clips/look-left-pp.mp4","look-right":"assets/video/hero-clips/look-right-pp.mp4","poke-left":"assets/video/hero-clips/poke-left.mp4","poke-right":"assets/video/hero-clips/poke-right.mp4","poke-nose":"assets/video/hero-clips/poke-nose.mp4","poke-top":"assets/video/hero-clips/poke-top.mp4","look-down":"assets/video/hero-clips/look-down.mp4","look-up":"assets/video/hero-clips/look-up.mp4",smirk:"assets/video/hero-clips/smirk.mp4","reach-poke":"assets/video/hero-clips/reach-poke.mp4",laugh:"assets/video/hero-clips/laugh.mp4",stare:"assets/video/hero-clips/stare.mp4",cock:"assets/video/hero-clips/cock.mp4",nod:"assets/video/hero-clips/nod.mp4"};
 /* ================= HERO-CUTS PASS (Dec 2) =================
-   - REST CYCLE: the hub is no longer one 3s loop. Logical "idle"
-     chains calm segments (REST_SEQ) through the poster bridge:
-     idle -> look-down -> idle -> look-up -> look-left -> look-right,
-     ~23s before the sequence repeats. Segments never loop; each
-     segment's "ended" advances the cycle. A spoke interrupts the
-     current segment and finishSpoke re-enters the cycle at it.
+   - REST CYCLE (SUPERSEDED by hero-calm, below): the hub chained
+     segments (REST_SEQ) through the poster bridge, ~23s before the
+     sequence repeated. Darek's verdict was that the chain itself
+     read as constant motion, so hero-calm collapsed it to the
+     single idle segment, natively looped. The per-base stills and
+     ping-pong constructions from this pass still stand.
    - RE-ANCHORED BASE: idle.mp4 and look-left-pp.mp4 were regenerated
      from a still rebuilt out of Darek's real photo (the wide2 AI
      still had drifted: darker sculpted hair, chiseled jaw). The
@@ -149,26 +172,34 @@ var SRC={idle:"assets/video/hero-clips/idle.mp4","look-left":"assets/video/hero-
      blur-padded self-frame; boundaries measure 2.9-3.3 vs the new
      poster. Still wide2-base: look-up, smirk, laugh, stare, cock,
      nod, reach-poke (batch 2). See HERO_REGEN_REPORT.md. */
-var REST_SEQ=["idle","look-down","idle","look-up","look-left","look-right"];
+/* hero-calm: REST_SEQ is a single segment. The hub IS idle.mp4,
+   looped natively by the element (its ping-pong joins are
+   frame-matched); there is no cycle to advance and nothing at rest
+   ever bridges. restIdx stays pinned at 0. */
+var REST_SEQ=["idle"];
 var restIdx=0, hubSeg="idle", curFile=SRC.idle;
-/* hero-regen: post-poke quiet window. After a poke ends, the hub
-   serves ONLY the plain idle segment (hubSegName) and ambient sits
-   out, for POST_POKE_QUIET_MS — a reaction can never chain into a
-   rest-cycle look segment (the "look-up after every click" replay). */
-var lastPokeEnd=0, POST_POKE_QUIET_MS=10000;
+/* lastPokeEnd stamps the end of the most recent poke; ambient stays
+   disarmed for AMBIENT_MIN_MS after it (see fireAmbient) — a
+   reaction can never chain into an ambient event. */
+var lastPokeEnd=0;
+/* hero-calm ambient spacing, declared HERE (above the init branch)
+   on purpose: armAmbient() runs during initial execution, and a
+   var assignment further down the file would still be undefined
+   at that point — the init arm's delay came out NaN before this
+   move (self-healed by the first blocked fire, but sloppy). */
+var AMBIENT_MIN_MS=75000, AMBIENT_MAX_MS=150000;
 var POKE_NAMES=["poke-left","poke-right","poke-nose","poke-top"];
 var NEW_FILES={"idle.mp4":1,"look-left-pp.mp4":1,"look-right-pp.mp4":1,"poke-left.mp4":1,"poke-right.mp4":1,"poke-nose.mp4":1,"poke-top.mp4":1,"look-down.mp4":1};
 var STILLS={new:"assets/photos/android-neutral.jpg", old:"assets/photos/android-neutral-wide2.jpg"};
 function baseOfFile(f){ return NEW_FILES[(f||"").split("/").pop()] ? "new" : "old"; }
 function hubSegName(){
-  if(Date.now()-lastPokeEnd<POST_POKE_QUIET_MS) return "idle";
+  /* hero-calm: the rest state is a single segment, always "idle" */
   return REST_SEQ[restIdx%REST_SEQ.length];
 }
 function hubFile(){ return SRC[hubSegName()]; }
 function advanceRest(){
-  /* the cycle only advances outside the post-poke quiet window;
-     inside it the hub simply re-serves the idle segment */
-  if(Date.now()-lastPokeEnd>=POST_POKE_QUIET_MS) restIdx++;
+  /* legacy entry point, kept for the test surface: the hub loops
+     natively now, so nothing calls this in the live player */
   bridgeTo("idle");
 }
 if(typeof Image!=="undefined") [STILLS.new,STILLS.old].forEach(function(s){ var im=new Image(); im.src=s; });
@@ -205,6 +236,7 @@ function active(){return vids[cur];} function idleEl(){return vids[1-cur];}
 window.__androidTest={
   state:function(){return {current:current,busy:busy,pending:pending,queued:queued,bridging:bridging,pstate:pstate,spokesStarted:spokesStarted,dropped:droppedReqs,stillOn:!!(still&&still.classList.contains("ah-on")),onA:!!(vids[0]&&vids[0].classList.contains("ah-on")),onB:!!(vids[1]&&vids[1].classList.contains("ah-on")),outPaused:!!(vids[1-cur]&&vids[1-cur].paused),lastAmbient:lastAmbient,lastPokeEnd:lastPokeEnd,reach:{startedAt:reachStartedAt,contactAt:reachContactAt,ended:reachEnded},aim:{x:aimTgt.x,y:aimTgt.y,z:aimTgt.z,on:aimOn},playing:!active().paused,src:(active().currentSrc||"").split("/").pop(),restIdx:restIdx,hubSeg:hubSeg,stillSrc:still?String(still.getAttribute("src")||"").split("/").pop():""};},
   rest:function(){return {idx:restIdx,seg:hubSeg,seq:REST_SEQ.slice()};},
+  calm:function(){return {seq:REST_SEQ.slice(),ambientMin:AMBIENT_MIN_MS,ambientMax:AMBIENT_MAX_MS,gazeRot:GAZE_ROT,gazeTrans:GAZE_TRANS,gazeLerp:GAZE_LERP,gazeDead:GAZE_DEAD,gazeStillMs:GAZE_STILL_MS};},
   log:function(){return log.slice();},
   poke:function(zone){ return requestSpoke(zone==="left"?"poke-left":zone==="right"?"poke-right":zone==="top"?"poke-top":"poke-nose", true); },
   look:function(dir){ return requestSpoke(dir==="left"?"look-left":"look-right", false); },
@@ -231,11 +263,11 @@ if(reduce||saveData){
   setTimeout(sampleAmbient,700);
 } else {
   var pr=vids[0].play(); if(pr&&pr.catch) pr.catch(function(){log.push("autoplay-blocked");});
-  /* the markup element loops idle.mp4 natively; the rest cycle owns
-     it now: kill the native loop and join the cycle on "ended" */
-  vids[0].loop=false;
-  var h0=function(){ vids[0].removeEventListener("ended",h0); if(vids[0]._spokeH===h0) vids[0]._spokeH=null; advanceRest(); };
-  vids[0]._spokeH=h0; vids[0].addEventListener("ended",h0);
+  /* hero-calm: the markup element IS the resting state. idle.mp4
+     is a ping-pong whose loop joins are frame-matched, so it loops
+     natively and seamlessly — no segment chain, no "ended" driver,
+     nothing at rest ever changes the picture. */
+  vids[0].loop=true;
   preload(function(){clipsReady=true; log.push("spokes-preloaded");});
   armAmbient();
   /* ambient light: sample the playing scene ~2fps while the hero is
@@ -356,7 +388,8 @@ function sampleAmbient(){
    clip's neutral first frames. The swap itself is never seen. A dip
    (blur 2px + brightness 1.04 on #ah-screen, peaking mid-transition)
    hides the pose micro-jump between two generations of the same
-   neutral frame. Occasionally a <=120ms micro-glitch rides along.
+   neutral frame. (Hero-calm removed the micro-glitch that used to
+   ride ~30% of transitions.)
    HERO-REGEN: video visibility is BINARY (the .ah-vid opacity
    transition is gone in pass3.css). The outgoing clip is frozen the
    moment a bridge starts and cut off under the opaque still; the
@@ -384,7 +417,7 @@ function bridgeTo(name){
     screen.classList.add("ah-dip");
     setTimeout(function(){ screen.classList.remove("ah-dip"); }, crossBase?900:300);
   }
-  if(!reduce && Math.random()<0.3) setTimeout(function(){ glitchOnce(110); },430);
+  /* hero-calm: no glitch rides a transition any more (removed) */
   /* freeze the outgoing frame NOW: the still dissolving over a still-
      moving posed head smears into a ghost double-head; over a frozen
      frame the same dissolve reads clean */
@@ -394,7 +427,7 @@ function bridgeTo(name){
     var from=active(), to=idleEl();
     if(from._spokeH){ from.removeEventListener("ended",from._spokeH); from._spokeH=null; }
     from.pause(); from.classList.remove("ah-on");
-    to.loop=false; /* nothing loops any more: the hub chains segments */
+    to.loop=(name==="idle"); /* hero-calm: only the hub loops (frame-matched ping-pong seam); spokes never loop */
     var start=function(){
       if(gen!==bridgeGen) return; /* superseded while loading */
       to.currentTime=0;
@@ -406,20 +439,19 @@ function bridgeTo(name){
       else if(pstate!==S_REACH) pstate=S_SPOKE;
       log.push("play:"+name+(name==="idle"?("("+hubSeg+")"):""));
       if(name==="reach-poke"&&reachStartHook){ var hk2=reachStartHook; reachStartHook=null; hk2(); }
-      /* stall watchdog: nothing may hold a pose past its own
-         duration + 6s; a lost "ended" force-advances instead */
+      /* stall watchdog: no SPOKE may hold a pose past its own
+         duration + 6s; a lost "ended" force-advances instead. The
+         hub needs neither watchdog nor "ended" handler: it loops
+         natively (hero-calm), and a loop has no end to lose. */
       if(watchdogTimer) clearTimeout(watchdogTimer);
-      var wd=(typeof to.duration==="number"&&isFinite(to.duration)&&to.duration>0)?to.duration:3;
-      watchdogTimer=setTimeout(function(){
-        log.push("watchdog:"+name);
-        if(name==="idle") advanceRest(); else finishSpoke();
-      }, Math.round((wd+6)*1000));
       if(name!=="idle"){
+        var wd=(typeof to.duration==="number"&&isFinite(to.duration)&&to.duration>0)?to.duration:3;
+        watchdogTimer=setTimeout(function(){
+          log.push("watchdog:"+name);
+          finishSpoke();
+        }, Math.round((wd+6)*1000));
         var h=function(){ to.removeEventListener("ended",h); if(to._spokeH===h) to._spokeH=null; if(watchdogTimer) clearTimeout(watchdogTimer); finishSpoke(); };
         to._spokeH=h; to.addEventListener("ended",h);
-      } else {
-        var hh=function(){ to.removeEventListener("ended",hh); if(to._spokeH===hh) to._spokeH=null; if(watchdogTimer) clearTimeout(watchdogTimer); advanceRest(); };
-        to._spokeH=hh; to.addEventListener("ended",hh);
       }
       if(still){ if(still.getAttribute("src")!==STILLS[inBase]) still.src=STILLS[inBase]; still.classList.remove("ah-on"); }
       setTimeout(function(){
@@ -607,25 +639,39 @@ Array.prototype.forEach.call(menuLinks,function(a){
    or reach, and sits out a cooldown after any spoke ends. */
 var AMBIENT=[["look-down",3],["look-up",3],["smirk",3],["stare",2],["cock",2],["nod",2],["laugh",1]],
     lastAmbient=null, ambientTimer=null, AMBIENT_COOLDOWN_MS=5000;
+/* hero-calm: ambient is RARE — one event per 75-150s window, and
+   look-class events (look-down / look-up) come at most once per
+   window: when the last event was a look, the next pick excludes
+   the whole look class. Between events: pure idle.
+   (AMBIENT_MIN_MS / AMBIENT_MAX_MS are declared near the top of
+   the file — armAmbient runs during init, before this section.) */
+var LOOK_CLASS={"look-down":1,"look-up":1};
 function armAmbient(){
   if(reduce||saveData) return;
   if(ambientTimer) clearTimeout(ambientTimer);
-  ambientTimer=setTimeout(fireAmbient, 20000+Math.random()*20000); /* ~20-40s */
+  /* the handle is nulled by the callback itself when the timer
+     genuinely fires — fireAmbient must NOT null it on entry: a
+     manual/blocked call would orphan the pending timer and a
+     second, unspaced timer would be armed alongside it */
+  ambientTimer=setTimeout(function(){ ambientTimer=null; fireAmbient(); }, AMBIENT_MIN_MS+Math.random()*(AMBIENT_MAX_MS-AMBIENT_MIN_MS));
 }
 function pickAmbient(){
-  var pool=AMBIENT.filter(function(x){return x[0]!==lastAmbient;});
+  var lastWasLook=!!LOOK_CLASS[lastAmbient];
+  var pool=AMBIENT.filter(function(x){ return x[0]!==lastAmbient && !(lastWasLook&&LOOK_CLASS[x[0]]); });
   var tot=0, i; for(i=0;i<pool.length;i++) tot+=pool[i][1];
   var r=Math.random()*tot;
   for(i=0;i<pool.length;i++){ r-=pool[i][1]; if(r<=0) return pool[i][0]; }
   return pool[pool.length-1][0];
 }
 function fireAmbient(){
-  ambientTimer=null;
+  /* ambientTimer is managed by armAmbient / the timer callback /
+     requestSpoke — never nulled here (see armAmbient) */
   if(pstate!==S_IDLE||current!=="idle"||busy||bridging||document.hidden) return null;
   if(Date.now()-lastSpokeEnd<AMBIENT_COOLDOWN_MS){ armAmbient(); return null; }
-  /* hero-regen: ambient also sits out the full post-poke quiet
-     window — nothing may chain behind a reaction */
-  if(Date.now()-lastPokeEnd<POST_POKE_QUIET_MS){ armAmbient(); return null; }
+  /* hero-calm: after a poke, ambient stays disarmed for the FULL
+     spacing window (AMBIENT_MIN_MS) — nothing may chain behind a
+     reaction, and finishSpoke's re-arm starts a fresh window */
+  if(Date.now()-lastPokeEnd<AMBIENT_MIN_MS){ armAmbient(); return null; }
   var pick=pickAmbient();
   lastAmbient=pick;
   requestSpoke(pick,false);   /* enters via the poster bridge */
@@ -702,20 +748,29 @@ function ripple(x,y){
 }
 var tx=0,ty=0,cx=0,cy=0,lastMove=Date.now();
 /* smooth gaze: lerped wrapper transform on the video/still stack.
-   rotateY/rotateX <= 2.5deg, translate <= 6px, lerp 0.08/frame toward
-   the cursor; the target is forced to zero while aiming / reaching so
-   the reach-poke geometry stays exact. */
+   HERO-CALM: the gain is cut to a whisper — rotateY/rotateX
+   <= 0.8deg, translate <= 2px, lerp 0.04/frame. A centre dead zone
+   (|t| < 0.15) reads as zero, and once the pointer has been still
+   for 300ms the target decays to zero: he does not track a frozen
+   cursor or tremble with hand jitter. Touch devices get no gaze
+   layer at all (coarse pointer, or a touch pointermove). The
+   target is still forced to zero while aiming / reaching so the
+   reach-poke geometry stays exact. */
+var GAZE_ROT=0.8, GAZE_TRANS=2, GAZE_LERP=0.04, GAZE_DEAD=0.15, GAZE_STILL_MS=300;
+var coarsePointer=!!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
 var gazeEl=document.getElementById("ah-gaze"), gz={x:0,y:0};
 window.addEventListener("pointermove",function(e){
+  if(coarsePointer || (e&&e.pointerType==="touch")) return; /* no gaze on touch */
   tx=(e.clientX/window.innerWidth-.5)*2; ty=(e.clientY/window.innerHeight-.5)*2; lastMove=Date.now();
 });
 function frameStep(){
   evalZone();
   cx+=(tx-cx)*.045; cy+=(ty-cy)*.045;
   var aimingNow=aimAnim||Math.abs(aimCur.x)>0.4||Math.abs(aimCur.y)>0.4||Math.abs(aimCur.z-BASE_SCALE)>0.004;
-  var gtx2=(aimingNow||pstate===S_REACH)?0:tx, gty2=(aimingNow||pstate===S_REACH)?0:ty;
-  gz.x+=(gtx2-gz.x)*.08; gz.y+=(gty2-gz.y)*.08;
-  if(gazeEl) gazeEl.style.transform="rotateY("+(gz.x*2.5).toFixed(3)+"deg) rotateX("+(-gz.y*2.5).toFixed(3)+"deg) translate3d("+(gz.x*6).toFixed(2)+"px,"+(gz.y*6).toFixed(2)+"px,0)";
+  var gazeOff=aimingNow||pstate===S_REACH||coarsePointer||(Date.now()-lastMove>GAZE_STILL_MS);
+  var gtx2=gazeOff?0:(Math.abs(tx)<GAZE_DEAD?0:tx), gty2=gazeOff?0:(Math.abs(ty)<GAZE_DEAD?0:ty);
+  gz.x+=(gtx2-gz.x)*GAZE_LERP; gz.y+=(gty2-gz.y)*GAZE_LERP;
+  if(gazeEl) gazeEl.style.transform="rotateY("+(gz.x*GAZE_ROT).toFixed(3)+"deg) rotateX("+(-gz.y*GAZE_ROT).toFixed(3)+"deg) translate3d("+(gz.x*GAZE_TRANS).toFixed(2)+"px,"+(gz.y*GAZE_TRANS).toFixed(2)+"px,0)";
   if(screen){
     var aiming=aimAnim||Math.abs(aimCur.x)>0.4||Math.abs(aimCur.y)>0.4||Math.abs(aimCur.z-BASE_SCALE)>0.004;
     if(aiming){
@@ -739,7 +794,7 @@ function frameStep(){
     } else {
       aimOn=false;
       screen.style.transition="";
-      screen.style.transform="translate("+(cx*10)+"px,"+(cy*7)+"px) rotate("+(cx*.7)+"deg) scale(1.05)";
+      screen.style.transform="translate("+(cx*3)+"px,"+(cy*2)+"px) rotate("+(cx*.2)+"deg) scale(1.05)"; /* hero-calm: screen follow cut to a drift (was 10px/7px/0.7deg) */
       if(win&&win.style){ win.style.setProperty("--aimpx","0px"); win.style.setProperty("--aimpy","0px"); }
     }
   }
@@ -750,13 +805,14 @@ function frameStep(){
   }
 }
 if(!reduce)(function loop(){ frameStep(); requestAnimationFrame(loop); })();
-/* ---------- subtle digital glitches on the hero windows ----------
-   Every 9-20s (randomized), ONE window (menu or tagline plate) gets a
-   120-180ms micro-glitch: a 1-2px horizontal slice jitter, a faint
-   RGB fringe on its edges, a brief brightness flicker — then clean.
-   Never during a reach (never near the contact moment), never when
-   the tab is hidden or the hero off-screen, OFF under reduced motion.
-   bridgeTo also rides one onto ~30% of transitions at <=120ms. */
+/* ---------- digital glitches on the hero windows: REMOVED ----------
+   Hero-calm deleted the randomized plate glitch (a 120-180ms slice
+   jitter + RGB fringe on one window every 9-20s) and the glitch
+   that rode ~30% of bridge transitions. "Glitched" was Darek's
+   word for the whole problem; the face and its windows now stay
+   clean. glitchOnce() survives ONLY as the __androidTest.glitch
+   hook (with its reach suppression intact) — nothing in the live
+   player calls it. */
 var glitchEls=[];
 (function collectGlitch(){
   var m=document.querySelector(".ah-menu"); if(m) glitchEls.push(m);
@@ -776,12 +832,7 @@ function glitchOnce(dur){
   log.push("glitch:"+(dur||150));
   return true;
 }
-(function glitchLoop(){
-  if(reduce||saveData) return;
-  setTimeout(function tick(){
-    if(!document.hidden&&heroVisible) glitchOnce(120+Math.floor(Math.random()*61));
-    setTimeout(tick, 9000+Math.random()*11000);
-  }, 9000+Math.random()*11000);
-})();
+/* hero-calm: the randomized glitch scheduler that used to live
+   here is deleted outright — no timer, no loop, no rides. */
 log.push("init:player");
 })();

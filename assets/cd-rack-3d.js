@@ -115,6 +115,7 @@ async function init() {
 
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 60);
   const camTarget = new THREE.Vector3(-0.2, 3.8, 0);
+  const lookTarget = camTarget.clone(); // frameCamera shifts this on narrow portrait
   const camBase = new THREE.Vector3(-0.2, 4.9, 9.6);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -1466,7 +1467,33 @@ async function init() {
   function frameCamera() {
     const w = mount.clientWidth, h = mount.clientHeight;
     if (!w || !h) return;
-    renderer.setSize(w, h, false);
+    /* MOBILE PASS narrow portrait (canvas aspect < 0.75) keeps its
+       own composition, composed with the visible-rect fit below:
+       fit the console span (rack edge to player edge) on the raw
+       canvas, no view offset, gentler pixel ratio for phone GPUs.
+       (Their pass measured the old frame cropping the tower's left
+       disc column off-frame on phones.) Wider canvases fall
+       through to the visible-rect solver. */
+    if (w / h < 0.75) {
+      camera.clearViewOffset();
+      camera.fov = 38;
+      camera.aspect = w / h;
+      const ntV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      const ntH = ntV * camera.aspect;
+      const ndist = Math.min(23, Math.max(3.35 / ntH, 4.55 / ntV));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.setSize(w, h, false);
+      camTarget.set(-0.2, 3.8, 0);
+      camBase.set(-0.85, camTarget.y + 1.1, ndist);
+      lookTarget.set(-0.85, camTarget.y, 0);
+      camera.position.copy(camBase);
+      camera.lookAt(lookTarget);
+      camera.updateProjectionMatrix();
+      camera.updateMatrixWorld();
+      lastVis = { x: 0, y: 0, w, h };
+      return;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     /* ---- the unoccluded rectangle, in canvas pixels ---- */
     const mR = mount.getBoundingClientRect();
     let vL = 0, vT = 0, vR = w, vB = h;
@@ -1563,8 +1590,10 @@ async function init() {
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
     camTarget.set(fitCx, fitCy, 0);
+    lookTarget.set(fitCx, fitCy, 0);
     camBase.set(fitCx, fitCy + 1.1, chosen.d);
   }
+
   new ResizeObserver(frameCamera).observe(mount);
   const barEl0 = stage.querySelector(".cdr3d-bar");
   const sideEl0 = stage.querySelector(".cdr3d-side");
@@ -1592,7 +1621,7 @@ async function init() {
     par.x += (parTarget.x - par.x) * (1 - Math.exp(-dt * 3));
     par.y += (parTarget.y - par.y) * (1 - Math.exp(-dt * 3));
     camera.position.set(camBase.x + par.x * 0.55, camBase.y - par.y * 0.32, camBase.z);
-    camera.lookAt(camTarget);
+    camera.lookAt(lookTarget);
     if (hoverXY && !drag && !knobDrag) {
       const hit = pick(hoverXY.x, hoverXY.y);
       mount.style.cursor = hit ? (hit.object.userData.discIndex !== undefined ? "grab" : "pointer") : "default";
