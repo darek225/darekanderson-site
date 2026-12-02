@@ -219,6 +219,12 @@ body.t-textbook .drawer-quote .drawer-attrib{
   letter-spacing:.22em;color:var(--accent);
 }
 body.t-textbook .drawer-attrib a{color:var(--accent)}
+body.t-textbook .drawer-quote.excerpt{margin-top:14px;border-top:1px dotted var(--line);padding-top:12px}
+body.t-textbook .drawer-quote.excerpt p{font-style:normal}
+body.t-textbook .drawer-quote.excerpt .excerpt-label{
+  font-family:var(--fm);font-size:11px;font-weight:700;font-style:normal;
+  letter-spacing:.22em;color:var(--accent2);margin:0 0 8px;
+}
 
 /* cross-reference slips (drawers + the field-notes log) */
 body.t-textbook .xref-list{list-style:none;margin:0;padding:0}
