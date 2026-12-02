@@ -69,6 +69,12 @@ function buildWorld() {
   const va = makeEl("video"); va._cls = "ah-vid"; va.classList = classList(va); els["ah-vid-a"] = va;
   const vb = makeEl("video"); vb._cls = "ah-vid"; vb.classList = classList(vb); els["ah-vid-b"] = vb;
   const still = makeEl("img"); still._src = "assets/photos/android-base-real.webp"; still._cls = "ah-on"; still.classList = classList(still); els["ah-still"] = still;
+  /* still-life: the living stack mirrors the shipped markup */
+  const life = makeEl("div"); els["ah-life"] = life;
+  const lifeBg = makeEl("img"); lifeBg._src = "assets/photos/android-backdrop.webp"; els["ah-life-bg"] = lifeBg;
+  const lifeSubj = makeEl("div"); els["ah-life-subj"] = lifeSubj;
+  const lifeBreath = makeEl("div"); els["ah-life-breath"] = lifeBreath;
+  const lifeGlow = makeEl("div"); els["ah-life-glow"] = lifeGlow;
   const line = makeEl("p"); els["ah-line"] = line;
   const dialog = makeEl("div"); dialog.style.display = "none";
   const work = makeEl("section"); els["work"] = work;
