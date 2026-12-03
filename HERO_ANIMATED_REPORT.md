@@ -1,146 +1,201 @@
-# HERO ANIMATED REPORT — generation missed the bar again; nothing shipped
+# HERO ANIMATED REPORT — hover reactions removed and shipped; the animated idle missed the bar in every generation, so the rest stays the photograph
 
-Branch `hero-animated` (worktree `heroanim`), built on origin/main
-`e4d2a5c`. Direction: Darek, Dec 2 18:43 ET — "just make me animated
-like the detroit become human thing but remember the issues we had
-before and try to make them as seamless as possible."
+Branch `hero-animated` (worktree `heroanim`). Direction: Darek,
+Dec 2 18:43 ET — "just make me animated like the detroit become
+human thing but remember the issues we had before and try to make
+them as seamless as possible"; amended 18:58 ET (no hover
+reactions, conscious idle, ambient family stays, pokes untouched,
+reconcile the still-life layer); amended again 19:01 ET (an idle
+FAMILY, not one loop — at least 3 variants, shuffled, seamless
+idle-to-idle joins, variety from construction allowed).
 
-**Outcome, plainly: no candidate cleared the likeness bar, so per
-the ship rule nothing shipped.** One generation completed and was
-rejected on the numbers and the frames (§2). The next attempt was
-refused by the generation tool itself; it was not retried, not
-reworded, and not routed around (§3). The rest state is unchanged:
-the photograph + the still-life layer, exactly as shipped by the
-idle-likeness and still-life lanes. No player file was touched —
-this lane's diff is the report, the audit evidence, and the
-preserved raw, nothing else.
+**Outcome, plainly, in two halves:**
 
-## 1. The grader — calibrated, with one honest caveat
+1. **The hover removal SHIPPED.** Every cursor-driven reaction is
+   out of the player: the gaze-follow transform, the zone-entry
+   look clips, the cursor screen-drift. Clicks and taps are the
+   only pointer input that makes him react. The ambient family,
+   the poke set, the reach flow, the glass sheen and the ambient
+   light sampler are untouched in behaviour.
+2. **The animated idle did NOT ship — no generation cleared the
+   likeness bar, so the idle family has zero variants.** Four
+   generations from the real-photo base have now been completed
+   and graded across this lane and its predecessor (anim1, anim3,
+   anim4 here; regen1 before), plus the shipped idle's own raw
+   before them. Every one redraws his face at 2–3× the bar's
+   ceiling. Construction cannot rescue them (sub-spans inherit
+   the redraw — §5). The rest state remains the photograph +
+   still-life layer, with the life layer reconciled to the gaze's
+   retirement (its parallax is retired; its breathing stays).
 
-The idle-likeness lane's exact face-MAD script was never committed,
-and its published numbers (control 2.96 / shipped idle f0 32.14 /
-regen1 29.9–40.9) do not reproduce under any single crop/resample/
-shift variant I tried (sweeps preserved in `heroanim-audit/
-sweep.py`, `sweep2.py`, `sweep3.py` — thirteen variants; the
-ordering always matched, the magnitudes never did). So this lane
-graded with its own fixed metric, calibrated against the same three
-knowns, thresholds set so both known failures fail and the control
-passes with room. Grader: `heroanim-audit/grade.py`. All measures
-in 1248×704 space against `android-base-real.webp`:
+## 1. The grader (unchanged from round 1)
 
-- **G2 face MAD** — interior-face crop (0.44, 0.28, 0.575, 0.52),
-  native res, no shift (framing error counts), every 10 frames.
-  Bar: mean ≤ 10, max ≤ 13. Calibration: control 3.85 · shipped
-  idle (failure) mean 15.52 / max 22.04 · regen1 (failure) mean
-  26.54 / max 30.12 · shipped spoke poke-nose f0 4.98 (the site's
-  boundary class).
-- **G3 eyes dark brown** — a visual gate, deliberately: numeric
-  iris samplers do not separate iris colour at this resolution
-  (pupil/lash/sclera swamp every patch mean I tried; probes in the
-  lane record). Eye strips (x .42–.60, y .30–.40, 4× NEAREST) are
-  read against the photo's strip. The photo reads dark brown;
-  regen1 reads pale blue-grey — unmistakable side by side
-  (`heroanim-audit/eyes-photo.png` vs `eyes-regen1.png`).
-- **G4 warm grade / hair** — hair patch (0.41, 0.14, 0.47, 0.22):
-  photo (99, 77, 66), R−B = +33. Bar: R−B ≥ 18 on sampled frames.
-  Regen1 reads ≈ 0 (achromatic) → fail; shipped idle ≈ +37 → pass.
-- **G5 lid aperture flat except genuine blinks** — iris-dark
-  fraction series (band x .435–.565, y .325–.385, gray < 80).
-  Non-blink frames must sit within [0.82, 1.18] × median; blink
-  runs (series < 0.60 × median) ≤ 8 frames. Shipped idle: range
-  [0.74, 1.05] → fail (the slow lid swing Darek saw). Regen1:
-  [0.66, 1.18] → fail. Control: flat → pass.
-- **G1 first frame ≈ photo** — full-frame MAD (156×88 gray) of the
-  built clip's head ≤ 3.3 (the shipped spoke class, 2.84–3.28
-  after alignment). Applies to a build; on raws it is reported
-  only (raws read 7.4–8.9 before the k≈0.96 alignment step).
+The idle-likeness lane's exact face-MAD script was never
+committed and its numbers do not reproduce under any variant
+tried (sweeps in `heroanim-audit/sweep*.py`). This lane grades
+with its own fixed metric (`heroanim-audit/grade.py`), calibrated
+so both known failures fail and the re-encode control passes:
+**G2** interior-face MAD (native res, no shift, every 10 frames;
+bar mean ≤ 10, max ≤ 13; control 3.85, shipped-idle failure
+15.52/22.04, regen1 failure 26.54/30.12) · **G3** eyes dark brown,
+a visual gate (eye strips read against the photo's; numeric iris
+samplers provably cannot separate iris colour at this
+resolution) · **G4** hair patch warm (photo R−B = +33; bar ≥ 18)
+· **G5** lid aperture flat except genuine blinks (non-blink
+frames within [0.82, 1.18] × median; blink runs ≤ 8 frames) ·
+**G1** built-head full-frame MAD ≤ 3.3 (advisory on raws).
 
-Calibration verdict: control passes all gates; both known failures
-fail G2 + G5, and regen1 also fails G4. The gates discriminate the
-way the bar intends.
+## 2. Round 1 generations (reported at the time, still true)
 
-## 2. Candidate 1 — completed, graded, rejected
+- **anim1** (statue-still prompt): face MAD mean 22.88 / max
+  26.81 — FAIL G2; lid range [0.78, 1.12] — FAIL G5; frames show
+  the standard redraw (airbrushed skin, tighter curls, narrower
+  face). Rejected.
+- **anim2** (stricter prompt): refused by the generation tool's
+  integrity check. Not retried, not reworded, not routed around.
 
-`assets/video/clips-real/media-generation-idle-anim1-0-c796693f-*.mp4`
-(1248×704, 24fps, 240 frames), generated from
-`android-base-real.webp` with the brief's prompt discipline
-(Detroit android at rest, breathing + blinks only, dark brown eyes,
-warm grade, locked-off camera, nothing on the face).
+## 3. Amendment 1 — the hover removal (shipped)
 
-| gate | result | evidence |
-|---|---|---|
-| G2 face MAD | **FAIL** — mean 22.88, max 26.81 (bar ≤10 / ≤13) | every sampled frame 18.9–26.8; no span of this generation is close |
-| G3 eyes | pass at the reads taken | f0 strip: dark irises under heavy lids (`anim1-eyes-f0` series) |
-| G4 hair | pass, marginally | R−B +19…+32, but f0 hair reads lighter/greyer than the photo: (112, 98, 93) vs (99, 77, 66) |
-| G5 lid | **FAIL** — non-blink range [0.78, 1.12] × median | aperture wanders; an eye closure sits mid-clip (f100 strip: eyes fully closed, `anim1-eyes-f100.png`) |
-| G1 (raw, advisory) | fullMAD f0 7.38 | in the raw family range; alignment was never the blocker |
+Darek: "hovering my mouse around shouldnt make me react only
+clicks." Deleted from `assets/android-hero.js`:
 
-Frames first, per the standing method: the f0 face crop
-(`heroanim-audit/anim1-contact.png`, photo left / candidate right)
-shows the same redraw as every generation before it — skin
-airbrushed smooth, curls tighter and more sculpted, the face
-narrower, the brow heavier. It is a similar man, not him. **Rejected
-— not a span problem; no cut of this raw clears G2, so no loop was
-built and no boundary work was done.**
+- The **zone-entry look triggers**: the `#ah-window` pointermove
+  listener that computed the hover zone, `evalZone()`, and the
+  zone/cooldown state. Look clips (look-left/right) now play only
+  when the ambient scheduler or the test surface asks.
+- The **gaze-follow transform**: the `GAZE_*` constants, the
+  lerped `gz` state, the stillness decay and dead zone, and the
+  per-frame transform write on `#ah-gaze`. The wrapper is never
+  transformed again; `__androidTest.gaze()` and the gaze fields
+  on `__androidTest.calm()` are removed from the test surface.
+- The **cursor screen-drift**: `#ah-screen`'s non-aim transform
+  is now the static framing `scale(1.05)` only. The click-driven
+  aim tween (reach-poke geometry) is untouched.
 
-## 3. Candidate 2 — refused by the tool; generation stopped
+Untouched, as ordered: pointerdown pokes via `zoneOf` (the poke
+set was "good as-is" — no clip rebuilt, nothing re-timed), menu
+reach-poke, the ambient family on the calm schedule (75–150s,
+never back-to-back, post-poke disarm, laugh rarest — the weights
+table is byte-identical), the glass sheen (the smoothed cursor
+state now feeds ONLY `--sheen-x/--sheen-y` — chrome, not him),
+and the ambient light sampler (reads the scene, not the cursor).
 
-The second attempt (a stricter stillness/identity-preservation
-prompt, same base photo) was refused by the generation tool's
-integrity check. Per the standing rule from the idle-likeness lane —
-his real photo into this generator has hit this before — the
-refusal was not retried, not reworded, and not routed around.
-Budget accounting: 6 generations authorized; 1 completed, 1
-refused, 4 unspent and now closed. The pattern across four
-independent attempts today and earlier (idle-real2, regen1, anim1,
-plus two refusals) is consistent: this generator redraws his face
-at ~2–7× the bar's face-MAD ceiling, and no prompt variation tried
-has changed that.
+**Still-life reconciliation (item 5):** the life stack's parallax
+was driven by the same gaze state, so the parallax is retired
+with it — `lifePar` stays {0,0}, the subject/backdrop transform
+writes are gone, and the layers sit at zero offset, where the
+composite IS the photograph. The stack's time-driven parts
+(breathing 1.000→1.008 on 8s, the light drift) remain its rest
+life while the photograph is the rest state, and its bridge
+discipline is unchanged (every bridge still calls setLife(false)
+first; harness2 still asserts amplitude < 0.1 while a spoke
+plays). Had a video idle passed, the stack's rest role would
+have ended entirely; in the photo-rest world that actually
+shipped, breathing-only is the honest remainder. life-smoke's
+assertions (breath transform moves; composite MAD < 0.6) are
+unaffected — zero offset is its best case.
 
-## 4. What shipped
+**Harness re-contract (enumerated, nothing weakened silently):**
+- harness2: the three calm gaze-cap assertions → assertions that
+  the gaze fields are retired from the calm surface; the life
+  parallax bound (≤3px/2px) → parX/parY exactly 0 (retired); a
+  new hover-inert block (pointer sweeps across every former zone
+  start no spoke, rest undisturbed); the world-4 cheek scenario
+  now stages its look via the test surface instead of hover (the
+  buffer mechanism it proves is unchanged; labels updated); the
+  life statics now assert the gaze machinery's absence from the
+  source (`gz.`, `function evalZone`, `GAZE_ROT`, `zoneCand` all
+  absent) and the retirement note's presence.
+- harness3: the GAZE section (11 assertions: lerp bounds, caps,
+  dead zone, stillness decay) and the ZONE ENTRY section (6
+  assertions: entry fire, cooldown, re-entry) are replaced by a
+  HOVER-INERT section (gaze hook retired; 40-point sweeps on both
+  listener surfaces start nothing, transform nothing, error
+  nothing; the sheen vars DO track — chrome) and a CLICK-ONLY
+  section (entering the far-left zone fires nothing; the click
+  at the same coords pokes). Net count 44 → 39: the delta is the
+  retired sections' assertions, replaced one-for-one in intent
+  (the old sections proved the gaze followed well; the new ones
+  prove it cannot follow at all).
 
-Nothing. `index.html`, `assets/android-hero.js`, `assets/pass3.css`
-and every clip are byte-identical to origin/main — the merge adds
-only this report, `heroanim-audit/` (grader, sweeps, frame
-evidence), and the preserved candidate raw + its tool sidecars in
-`assets/video/clips-real/` (the regen1 precedent: failed raws are
-kept as evidence). The resting face on darekanderson.me remains
-the photograph with the still-life layer over it; spokes, pokes,
-ambient spacing (75–150s), and the bridge machinery are untouched.
-Loop/boundary work is moot — there was no passing candidate to
-build a loop from.
+## 4. Amendment-round generations — conscious, then calm
 
-## 5. Verification
+- **anim3** (conscious prompt: breathing, blinks, small gaze
+  shifts): the model performed. Face MAD mean 26.05 / max 29.08 —
+  FAIL G2; full-frame MAD climbs 5.01 → 23.13 across the clip
+  (the framing itself drifts away from the photo); lid series
+  chaotic ([0.60, 1.57] × median, 47 sub-threshold frames with no
+  clean blink runs) — FAIL G5. Frames (`anim3-face-f180.png`):
+  a younger-looking redraw, freckle field multiplied, hard fade,
+  mouth parted. Rejected.
+- **anim4** (calm prompt: breathing, one blink, micro-drift
+  only): face MAD mean 24.30 / max 29.66 — FAIL G2; hair greys
+  at f80/f180 (R−B +16 < 18) — FAIL G4; lid range [0.75, 1.15],
+  no blink at all — FAIL G5. Rejected.
 
-- `clipv3/harness3.js` **44 / 0** · `polish-loop-harness.js`
-  **556 / 0** · `bg-harness.js` **61 / 0** · `tank-harness.js`
-  **11 / 11** — all green on this tree.
-- `clipv3/harness2.js` **225 PASS / 8 FAIL** — and A/B-proven
-  pre-existing: a pristine origin/main worktree in the same
-  session produced the identical 225/8. All 8 failures are the
-  tagline assertions left stale by the tagline-removal lane
-  (harness2 still expects the seeded "They're deploying armed
-  robot dogs in Haiti" line + href that Darek had removed;
-  TAGLINE_LINES is now empty and the slot correctly hides). This
-  lane did not touch the tagline or the harness contract; the
-  honest fix (re-contract those assertions to the empty-list
-  behaviour) belongs to a follow-up and is flagged here, not
-  silently absorbed.
-- Live verification: see the ship record below — production
-  `assets/android-hero.js` and `index.html` hashes match the
-  pre-lane main exactly (they are unchanged files), and this
-  report serves from production.
+**Every completed generation from the real-photo base, face MAD
+mean under this lane's grader (bar ≤ 10):**
 
-## 6. The standing conclusion, updated
+| generation | prompt register | face MAD mean | verdict |
+|---|---|---|---|
+| idle-real2 (shipped idle's raw, best span) | — | 15.52 | fail (its lane) |
+| regen1 | pinned stillness | 26.54 | fail |
+| anim1 | statue | 22.88 | fail |
+| anim3 | conscious | 26.05 | fail |
+| anim4 | calm | 24.30 | fail |
 
-Four generations from the real-photo base have now been graded
-against the bar (idle-real2, regen1, anim1, and the shipped idle
-built from idle-real2): all redraw the face well past the ceiling,
-and two further attempts were refused by the tool outright. The
-bar has not moved and should not — it is the difference between
-him and a similar man. Until a generator can hold a real face at
-low-teens face MAD with flat lids, the photograph is the rest
-state, and it cannot drift. If Darek wants motion at rest again,
-the honest remaining routes are the ones from the idle-likeness
-report: a different generator, or accepting a redrawn face —
-his call, not a grading change.
+Prompt register moves the score by ±20%. The gap to the bar is
+130%+. That is a structural property of the generator — it
+re-renders the face from its own prior on every attempt — not a
+wording problem, and per the standing failure-diagnosis rule
+generation stopped there: **3 generations completed this lane,
+1 refused, 2 of the budget unspent and closed.**
+
+## 5. Amendment 2 — the idle family: zero variants, honestly
+
+The family target (≥3 variants, shuffled, seamless joins) was
+never reachable, because a variant is a trim of a PASSING raw
+and no raw passes. Construction multiplies variety, not
+likeness: every sub-span of every candidate inherits its raw's
+redraw (anim1's best sampled frame is 18.89; anim4's is 18.60;
+the bar is a span MEAN ≤ 10 with max ≤ 13). The least-bad
+material in existence, the shipped idle's f140–f196 span,
+measures 15.52 mean in this grader — it already failed its own
+lane's bar and was retired for exactly that. Padding the family
+with any of this would ship faces Darek has already rejected.
+**Variants shipped: 0 of 3.** If a future generator holds a real
+face under the bar, the family construction is ready to build:
+distinct blink/gaze sub-spans, ping-pong + forward builds,
+min-diff matched joins, shuffled chaining in the bridge
+machinery — all of it downstream of one passing raw.
+
+## 6. Verification (merged tree)
+
+- `clipv3/harness3.js` **39 / 0** — fully green, including the
+  new hover-inert and click-only contracts and the unchanged
+  ambient weights/look-class/cooldown world.
+- `clipv3/harness2.js` **230 PASS / 8 FAIL** — the 8 failures
+  are the pre-existing stale tagline assertions, A/B-proven
+  identical on a pristine origin/main worktree (225/8 there;
+  the +5 delta here is this lane's net-new assertions, all
+  passing). They belong to the tagline-removal lane's leftover
+  contract (TAGLINE_LINES is empty at Darek's order; harness2
+  still expects the removed seeded line) and are flagged for a
+  follow-up, not absorbed here.
+- `polish-loop-harness.js` **556 / 0** · `bg-harness.js`
+  **61 / 0** · `tank-harness.js` **11 / 11**.
+- The poke/ambient/reach behaviour contracts all pass unchanged
+  (harness2 worlds 1–4: bridges, queue depth 1, buffered cheek
+  click, reach preemption + contact gating, ghost rules).
+
+## 7. What the visitor gets
+
+A hero who ignores the mouse completely until it clicks: no
+gaze tracking, no look on hover, no drift — the photograph,
+breathing almost imperceptibly, under glass that still rakes
+light with the cursor. Clicks poke where clicked; the menu
+reach still lands the fingertip on the item; every 75–150s an
+ambient move from the existing family plays and settles back.
+The animated Detroit idle remains unshipped for the reason it
+has failed four times: the generator will not hold his face,
+and the bar — his bar — does not move.

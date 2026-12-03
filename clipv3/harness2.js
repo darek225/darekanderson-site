@@ -151,9 +151,11 @@ eq(CALM.seq.length, 1, "calm: rest state is exactly one segment");
 eq(CALM.seq[0], "idle", "calm: the one rest segment is idle");
 eq(CALM.ambientMin, 75000, "calm: ambient spacing min is 75s");
 eq(CALM.ambientMax, 150000, "calm: ambient spacing max is 150s");
-ok(CALM.gazeRot <= 0.8, "calm: gaze rotation capped at 0.8deg (got " + CALM.gazeRot + ")");
-ok(CALM.gazeTrans <= 2, "calm: gaze translate capped at 2px (got " + CALM.gazeTrans + ")");
-ok(CALM.gazeLerp <= 0.04, "calm: gaze lerp at most 0.04 (got " + CALM.gazeLerp + ")");
+/* hero-animated: the gaze is retired — the calm surface no longer
+   reports gaze fields (behavioral hover-inert block below) */
+eq(CALM.gazeRot, undefined, "calm: gaze rotation field retired from the test surface (hero-animated)");
+eq(CALM.gazeTrans, undefined, "calm: gaze translate field retired (hero-animated)");
+eq(CALM.gazeLerp, undefined, "calm: gaze lerp field retired (hero-animated)");
 eq(S().stillOn, true, "rest: the photograph is up from init (idle-likeness)");
 eq(S().playing, false, "rest: no video playing at rest (idle-likeness)");
 eq(S().stillSrc, "android-base-real.webp", "rest: still is the real-photo base (idle-likeness)");
@@ -169,7 +171,19 @@ eq(T.life().on, true, "life: stack visible at rest from init");
 T.step(120);
 ok(T.life().amp > 0.9, "life: amplitude eases to ~1 at rest (got " + T.life().amp + ")");
 ok(T.life().breath >= 0 && T.life().breath <= 1, "life: breath phase within [0,1] (got " + T.life().breath + ")");
-ok(Math.abs(T.life().parX) <= 3.01 && Math.abs(T.life().parY) <= 2.01, "life: parallax bounded at 3px/2px (got " + T.life().parX + "/" + T.life().parY + ")");
+eq(T.life().parX, 0, "life: parallax retired with the gaze — subject offset is zero (hero-animated)");
+eq(T.life().parY, 0, "life: parallax retired with the gaze — backdrop offset is zero (hero-animated)");
+
+/* hero-animated hover-inert: pointer movement over any part of the
+   window — including every former look zone — starts nothing.
+   Only clicks react (the zone block further down proves clicks). */
+w.win.fire("pointermove", { target: { closest: () => null }, clientX: 100, clientY: 400 });
+w.win.fire("pointermove", { target: { closest: () => null }, clientX: 1200, clientY: 60 });
+w.win.fire("pointermove", { target: { closest: () => null }, clientX: 640, clientY: 790 });
+T.step(30);
+eq(S().current, "idle", "hover: pointer sweeps across every former zone start no look");
+eq(S().spokesStarted, 0, "hover: no spoke of any kind from pointer movement");
+eq(T.life().on, true, "hover: the resting stack is undisturbed by pointer movement");
 
 /* hero-ui ambient light: sampler guards + contrast clamp */
 ok(T.ambient && typeof T.ambient.clamp === "function", "ambient clamp exposed");
@@ -373,10 +387,13 @@ eq(S().current, pick4, "replay: ambient plays after the window");
 endActive4();
 eq(S().current, "idle", "replay: back to the calm hub after ambient");
 
-/* LEFT CHEEK: a click landing during a hover-look buffers and the
-   poke plays when the look ends (the dead-cheek watch scenario) */
+/* LEFT CHEEK: a click landing during a playing look buffers and the
+   poke plays when the look ends (the dead-cheek watch scenario).
+   Hero-animated: hover no longer starts the look, so the scenario
+   stages it through the test surface; the buffer mechanism it
+   proves is unchanged. */
 T.look("left"); advance(FWD);
-eq(S().current, "look-left", "cheek: hover-look playing");
+eq(S().current, "look-left", "cheek: look playing (staged via the test surface)");
 pd4(563, 400); /* screen-left cheek coords */
 eq(S().queued, "poke-left", "cheek: click during the look buffers as poke-left");
 eq(S().current, "look-left", "cheek: look finishes first");
@@ -471,8 +488,9 @@ ok(/TAGLINE_LINES\.length\)\{[^}]*display="none"/.test(js.replace(/\s+/g, " ")),
 ok(fs.existsSync(ROOT + "/assets/photos/android-neutral.jpg"), "poster file exists");
 /* still-life statics: the layer files exist, the markup carries the
    stack inside #ah-gaze, the CSS carries the layer rules, and the
-   JS carries the life module with its bounds (3px/2px parallax,
-   1.008 breath ceiling, 8s breath). */
+   JS carries the life module (1.008 breath ceiling, 8s breath;
+   the gaze-driven parallax is retired at zero offset,
+   hero-animated). */
 ok(fs.existsSync(ROOT + "/assets/photos/android-backdrop.webp"), "life: backdrop plate exists");
 ok(fs.existsSync(ROOT + "/assets/photos/android-subject.webp"), "life: subject cutout exists");
 ok(html.includes('id="ah-life"'), "HTML: living stack present");
@@ -482,7 +500,8 @@ ok(css.includes("#ah-life"), "CSS: living stack rule");
 ok(css.includes("#ah-life-breath"), "CSS: breath layer rule (low origin)");
 ok(js.includes("function setLife") && js.includes("function lifeStep"), "JS: life module present");
 ok(js.includes("0.008*lifeAmp"), "JS: breath ceiling is 1.008");
-ok(js.includes("gz.x*3*lifeAmp") && js.includes("gz.y*2*lifeAmp"), "JS: parallax bounded at 3px/2px off the gaze state");
+ok(!js.includes("gz.") && !js.includes("function evalZone") && !js.includes("GAZE_ROT") && !js.includes("zoneCand"), "JS: gaze state, zone-entry eval and gaze constants are deleted (hero-animated)");
+ok(js.includes("lifePar stays {0,0}"), "JS: life parallax retired at zero offset (hero-animated)");
 ok(js.includes("setLife(false)") && js.includes("setLife(true)"), "JS: bridges drop the stack, rest restores it");
 
 console.log("PASS " + PASS + " FAIL " + FAIL);
