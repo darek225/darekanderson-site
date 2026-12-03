@@ -773,5 +773,32 @@ ok("entry number glows for the keyboard (pass 480)", css.includes(".pip-entry:fo
 ok("batch-24 transitions die under reduced motion", rm.includes(".era-fallout .pip-pane-title,")
   && rm.includes(".cdf-prog,body.t-gloss .cdf-prog-fill,"));
 
+/* ---------- batch 25: deck press family + device hover + stat keyboard restorations ---------- */
+ok("deck state word glows on deck hover (pass 481)", css.includes(".cdf-deck:hover .cdf-state{text-shadow:0 0 7px rgba(11,118,196,.5)}")
+  && css.includes(".cdf-state{transition:text-shadow .15s ease}"));
+ok("deck state word burns at the press (pass 482)", css.includes(".cdf-deck:active .cdf-state{text-shadow:0 0 11px rgba(11,118,196,.8)}"));
+ok("deck time line takes the press (pass 483)", css.includes(".cdf-deck:active .cdf-time{color:rgba(238,241,246,.95)}"));
+ok("deck artist line takes the press (pass 484)", css.includes(".cdf-deck:active .cdf-sub{color:rgba(238,241,246,1)}"));
+ok("deck progress fill burns at the press (pass 485)", css.includes(".cdf-deck:active .cdf-prog-fill{box-shadow:0 0 12px rgba(11,118,196,.85)}"));
+ok("readout number wakes on device hover (pass 486)", css.includes(".pip-device:hover .pip-readout:not(:hover) .pip-readout-no{text-shadow:0 0 7px rgba(255,176,0,.6)}"));
+ok("readout name tracks on device hover (pass 487)", css.includes(".pip-readout:not(:hover) .pip-readout-name{letter-spacing:1.3px}"));
+ok("readout text brightens on device hover (pass 488)", css.includes(".pip-device:hover .pip-readout-text{color:#c9f5cd}"));
+ok("status count glows on device hover (pass 489)", css.includes(".pip-device:hover:not(:active) .pip-sb-count{text-shadow:0 0 6px rgba(125,255,138,.45)}"));
+ok("stat figure keyboard glow restored (pass 490)", css.includes(".stats .stat:focus-visible:not(:active) b{text-shadow:0 0 8px rgba(11,118,196,.45)}"));
+ok("stat label tracks for the keyboard (pass 491)", css.includes(".stats .stat:focus-visible:not(:active) span:not(.src){letter-spacing:2.2px}"));
+ok("stat pill keyboard glow restored (pass 492)", css.includes(".stats .stat:focus-visible:not(:active){")
+  && css.includes("0 0 18px color-mix(in srgb,hsl(var(--plx-hW) var(--plx-s) 62%) 55%,transparent)"));
+ok("session title deepens at the box press (pass 493)", css.includes("#pip-pane-data:active .pip-session-title{text-shadow:0 0 10px rgba(125,255,138,.65)}"));
+ok("stamp grain takes the press (pass 494)", css.includes(".scrap:active .stamp::after{")
+  && css.includes("rgba(122,31,31,.22) 7px 8px"));
+ok("scrap body ink takes the press (pass 495)", css.includes(".scrap:active p:last-of-type{color:#040c13}"));
+ok("machines note takes the press (pass 496)", css.includes(".era-source:active .sec-note{color:#fff}"));
+ok("counter figure glows under the hand (pass 497)", css.includes(".cell:hover b{text-shadow:0 0 6px rgba(255,59,48,.35)}")
+  && css.includes(".cell b{transition:text-shadow .2s ease}"));
+ok("counter figure burns at the press (pass 498)", css.includes(".cell:active b{text-shadow:0 0 10px rgba(255,59,48,.55)}"));
+ok("screed headline tracks under the hand (pass 499)", css.includes(".screed:hover:not(:active) .big{letter-spacing:1.3px}"));
+ok("row name tracks under the hand (pass 500)", css.includes(".pip-row:hover:not(:active) .pip-row-name{letter-spacing:1.3px}"));
+ok("batch-25 transitions die under reduced motion", rm.includes(".cdf-state,body.t-gloss .era-brutal .cell b,"));
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
