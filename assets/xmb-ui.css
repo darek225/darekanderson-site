@@ -23,11 +23,14 @@
    - generous negative space: the rotating starburst badge has no
      XMB analogue and is hidden on the gloss band.
 
-   This file loads AFTER polish-loop.css on index.html and overrides
-   by cascade; no other lane's file is edited. Where a polish pass
-   owned an effect on an element de-plated here (scroll-cue press
-   flash / focus pre-light), the effect is re-stated in XMB terms
-   below so nothing silently dies.
+   PARTIAL REVERT (Dec 2, later — Darek): the header restyle that
+   used to live here (de-plated floating bar, hairline rule, hidden
+   header clock) is REMOVED at his word: "revert it back to what it
+   originally was." The top bar is the original pill header again
+   (web2/pass3 cascade), themed per section by
+   assets/section-header.css. What stays in this file: the XMB hero
+   clock, the hero menu column, the tagline/scroll-cue treatment,
+   the marquee type, and the gloss band headings.
    ===================================================================== */
 
 body.t-gloss{
@@ -35,50 +38,12 @@ body.t-gloss{
   --xmb-shadow:0 1px 3px rgba(3,12,26,.65),0 0 16px rgba(3,12,26,.30);
 }
 
-/* ---------- the bar: cross-media row floating over the wave ---------- */
-body.t-gloss .kit-top{
-  background:linear-gradient(180deg,rgba(4,10,20,.34),rgba(4,10,20,0));
-  border-bottom:0;border-radius:0;box-shadow:none;
-  backdrop-filter:none;-webkit-backdrop-filter:none;
-  max-width:none;margin:0;padding:20px 38px 18px;
-}
-/* the faint rule + glow under the bar */
-body.t-gloss .kit-top::after{
-  content:"";position:absolute;left:38px;right:38px;bottom:6px;height:1px;pointer-events:none;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.42) 18%,rgba(255,255,255,.42) 82%,transparent);
-  box-shadow:0 0 8px rgba(255,255,255,.18);
-}
-body.t-gloss .kit-mark{
-  background:transparent;box-shadow:none;color:#fff;
-  font-family:var(--xmb-font);font-weight:300;font-size:23px;letter-spacing:.04em;
-  padding:2px 4px;text-shadow:var(--xmb-shadow);
-}
-body.t-gloss .kit-word{
-  font-family:var(--xmb-font);font-weight:300;font-size:17px;letter-spacing:.08em;
-  color:#fff;text-shadow:var(--xmb-shadow);
-}
-body.t-gloss .kit-word small{color:rgba(255,255,255,.62);font-size:11px;letter-spacing:.08em}
-body.t-gloss .kit-top nav{gap:20px}
-body.t-gloss .kit-top nav a{
-  font-family:var(--xmb-font);font-weight:300;font-size:15px;letter-spacing:.05em;
-  color:rgba(255,255,255,.84);background:transparent;border-color:transparent;
-  padding:8px 5px;text-shadow:var(--xmb-shadow);
-}
-body.t-gloss .kit-top nav a .p3-glyph{font-size:14px;opacity:.85}
-body.t-gloss .kit-top nav a:hover,body.t-gloss .kit-top nav a:focus-visible{
-  color:#fff;transform:none;
-  text-shadow:var(--xmb-shadow),0 0 14px rgba(255,255,255,.45);
-}
-/* the selected category: full white, enlarged, glowing — the XMB tell */
-body.t-gloss .kit-top nav a.p3-active{
-  background:transparent;border-color:transparent;color:#fff;
-  transform:scale(1.14);
-  text-shadow:var(--xmb-shadow),0 0 16px rgba(255,255,255,.55);
-}
-body.t-gloss .kit-top nav a.hot{background:transparent;color:rgba(255,255,255,.84)}
-body.t-gloss .kit-top nav a.hot:hover,body.t-gloss .kit-top nav a.hot:focus-visible{color:#fff}
-/* one clock only: the XMB readout in the screen corner (xmb-ui.js) */
-body.t-gloss .kit-top .p3-clock{display:none}
+/* ---------- the bar: REVERTED (Dec 2, Darek) ----------
+   The XMB cross-media restyle of .kit-top (floating items, hairline
+   rule, enlarged glowing selected item, hidden .p3-clock) is removed.
+   The header renders with its original pill treatment from
+   web2.css/pass3.css (+ polish-loop accents), and
+   assets/section-header.css swaps per-section themes over it. */
 
 /* ---------- the status marquee, in the same type ---------- */
 body.t-gloss .kit-marquee{
@@ -170,21 +135,8 @@ body.t-gloss .era-gloss .hero-sub{
 /* the rotating starburst badge has no XMB analogue: negative space wins */
 body.t-gloss .era-gloss .burst{display:none}
 
-/* ---------- mid widths: compress the bar before it can clip ---------- */
-@media(max-width:1150px){
-  body.t-gloss .kit-top nav{gap:14px}
-  body.t-gloss .kit-top nav a{font-size:14px}
-  body.t-gloss .kit-word{font-size:16px}
-  body.t-gloss .kit-word small{display:none}
-}
-
 /* ---------- portrait / small screens ---------- */
 @media(max-width:700px){
-  body.t-gloss .kit-top{padding:14px 16px 12px}
-  body.t-gloss .kit-top::after{left:16px;right:16px}
-  body.t-gloss .kit-top nav{gap:14px}
-  body.t-gloss .kit-top nav a{font-size:14px;padding:10px 8px;min-height:44px}
-  body.t-gloss .kit-mark{font-size:21px}
   #xmb-clock{top:12px;right:14px;font-size:12.5px}
   body.t-gloss .ah-menu a{font-size:14.5px;padding:5px 6px}
   body.t-gloss .ah-menu-head{font-size:14px;padding-bottom:7px}
