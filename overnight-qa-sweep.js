@@ -35,12 +35,13 @@ const server = http.createServer((req, res) => {
   });
 });
 
-const PAGES = ["index.html", "arcade.html", "businesses.html", "cds.html", "contact.html",
+const PAGES = (process.env.QA_PAGES ? process.env.QA_PAGES.split(",") : ["index.html", "arcade.html", "businesses.html", "cds.html", "contact.html",
   "editor.html", "news.html", "notes.html", "resume.html", "search.html", "story.html",
   "study.html", "updates.html",
   "work/andola.html", "work/backseat.html", "work/bookvera.html", "work/carolina-trade-sites.html",
   "work/continuous-ai.html", "work/deal-snipers.html", "work/dowser.html", "work/frontier.html",
-  "work/muse-pc.html", "work/neverreteach.html", "work/wildclash.html"];
+  "work/muse-pc.html", "work/neverreteach.html", "work/wildclash.html"]);
+//__PAGES_ANCHOR__
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const defects = [];
@@ -139,7 +140,7 @@ function defect(page, kind, detail) {
   }
 
   /* ---- D. Tab-walk on interactive pages ---- */
-  for (const pg of ["index.html", "contact.html", "arcade.html", "search.html", "notes.html"]) {
+  for (const pg of ["index.html", "contact.html", "arcade.html", "search.html", "notes.html"].filter(p => PAGES.includes(p))) {
     const page = await browser.newPage();
     await page.setViewport({ width: 1280, height: 900 });
     const errs = [];

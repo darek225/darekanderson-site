@@ -94,11 +94,28 @@ Xbox contact, garage story, warped study, arcade WildClash, CD room)
 were swept like everything else — no defects found in them; fixes-only
 fence held, no redesigns, polish-loop files untouched.
 
+## Merge addendum (same night)
+
+While this lane ran, a parallel SEO lane landed the same class of fixes
+on main — the canonical host swap, the robots sitemap line, a rebuilt
+sitemap, and fuller meta descriptions for businesses/news/updates —
+plus canonical link tags on 23 pages (flag #1 below is therefore already
+resolved). The merge took main's versions of all 18 contested files;
+the audit after resolving: **zero vercel.app references remain anywhere,
+all three section pages carry descriptions (main's fuller texts won),
+wildclash's og block is intact on the correct host, and main's sitemap
+covers 22 URLs** — it excludes search.html, which is standard practice
+for internal search pages, so that difference from this lane's 23-URL
+version was accepted. This lane's batch-1 commit stands in history as
+the same fixes made independently; everything else in this report
+(CSS cleanup, harness re-contract, sweep, suites) merged cleanly.
+The merged tree was then re-verified: static link crawl clean and the
+full sweep re-run in three chunks — **0 defects on all 24 pages**.
+
 ## Flags for Darek (not fixed — his call or another lane's)
 
-1. **No canonical link tag on any page.** Mechanical, but it touches
-   every page head; left untouched so it doesn't collide with the SEO
-   lane's plan.
+1. **No canonical link tag on any page.** — RESOLVED by the parallel
+   SEO lane during the merge (canonicals now on 23 pages); see addendum.
 2. **og:image missing on 9 public pages** (index, arcade, businesses,
    cds, contact, news, search, study, updates). assets/og/ holds only
    the 14 page-specific images; the home page has no OG image at all.
