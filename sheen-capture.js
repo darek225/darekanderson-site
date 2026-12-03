@@ -110,11 +110,11 @@ const readDoor = (doorSel) => evalJs(`(() => {
   await send("CSS.forcePseudoState", { nodeId: d2b, forcedPseudoClasses: [] });
 
   /* ---- keyboard: focus SECTION 1's link, settle, then read ---- */
-  await evalJs(`document.querySelector(".era-doors .doors .door:nth-child(1) h3 a").focus()`);
+  await evalJs(`document.querySelector(".era-doors .doors .door:nth-child(1) h2 a").focus()`);
   await sleep(700);
   result.doorsFocus = await evalJs(`(() => {
     const d1 = document.querySelector(".era-doors .doors .door:nth-child(1)");
-    const no = d1.querySelector(".no"), link = d1.querySelector("h3 a");
+    const no = d1.querySelector(".no"), link = d1.querySelector("h2 a");
     const csD = getComputedStyle(d1), csN = getComputedStyle(no), csL = getComputedStyle(link);
     return { activeIsLink: document.activeElement === link, focusWithin: d1.matches(":focus-within"), focusVisible: link.matches(":focus-visible"),
       doorBoxShadow: csD.boxShadow, barFilter: csN.filter, barTextShadow: csN.textShadow,
@@ -129,7 +129,7 @@ const readDoor = (doorSel) => evalJs(`(() => {
   await sleep(700);
   result.falloutHover = await evalJs(`(() => {
     const d = document.querySelector(".era-fallout .doors .door:nth-child(1)");
-    const csD = getComputedStyle(d), csA = getComputedStyle(d, "::after"), csH = getComputedStyle(d.querySelector("h3"));
+    const csD = getComputedStyle(d), csA = getComputedStyle(d, "::after"), csH = getComputedStyle(d.querySelector("h2"));
     return { hover: d.matches(":hover"), doorBoxShadow: csD.boxShadow, doorFilter: csD.filter, h3TextShadow: csH.textShadow,
       sheenContent: csA.content, sheenAnimation: csA.animationName, sheenBackground: csA.backgroundImage.slice(0, 50) };
   })()`);

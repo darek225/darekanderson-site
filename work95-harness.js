@@ -81,7 +81,7 @@ const FILTER_TEST = `(async () => {
   return res;
 })()`;
 const FOCUS_TEST = `(() => {
-  const link = document.querySelector(".era-doors .door h3 a");
+  const link = document.querySelector(".era-doors .door h2 a");
   link.focus(); const s = getComputedStyle(link);
   return { outlineStyle: s.outlineStyle, outlineWidth: s.outlineWidth };
 })()`;
