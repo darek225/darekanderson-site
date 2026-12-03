@@ -6196,6 +6196,275 @@ body.t-gloss .era-xp .card:active .line{color:#061a24}
 body.t-gloss .era-xp .card h3 a{transition:color .15s ease,text-shadow .15s ease}
 body.t-gloss .era-xp .card:active h3 a{color:#0a5fa8!important;text-shadow:0 0 6px rgba(11,118,196,.35)}
 
+/* ===== PASS 541 — the entry number tracks out under the scrap press =====
+   Queue head, batch 28. The number's press
+   family closed long ago — the brick ink
+   (316) and the rust glow (the shadow pass
+   at 4977) — and the batch-27 diag read it
+   as flat because that read caught the
+   transitions at progress 0; settled reads
+   (batch-28 census) prove both land. The
+   one channel still flat at the press was
+   the tracking: 1.5px at rest, at hover and
+   under the hand. Under the press the
+   filing mark spreads a step, the digits
+   opening as the card is pushed. The clock
+   restate adds letter-spacing to the
+   number's colour/shadow pair. */
+body.t-gloss .era-medieval .entry-no{transition:color .25s ease,text-shadow .2s ease,letter-spacing .2s ease}
+body.t-gloss .era-medieval .scrap:active .entry-no{letter-spacing:2.3px}
+
+/* ===== PASS 542 — the fallout title tracks out at the band press =====
+   Queue head, batch 28. The heading's glow
+   steps on hover and again at the press
+   (528/529) while its tracking held .5px
+   in every state (batch-28 census) — the
+   one flat channel the heading had left.
+   At the press the sign spreads a step,
+   the letters opening as the glow peaks.
+   The clock restate adds letter-spacing
+   to pass 528's shadow clock. */
+body.t-gloss .era-fallout .sec-title{transition:text-shadow .2s ease,letter-spacing .22s ease}
+body.t-gloss .era-fallout:active .sec-title{letter-spacing:1.15px}
+
+/* ===== PASS 543 — the fallout note tracks out at the band press =====
+   The note's ink and glow step at the
+   press (526/527) while its tracking held
+   normal in every state (batch-28 census).
+   The caption spreads with its heading —
+   a smaller step on the smaller line, the
+   whole head opening under the hand. The
+   clock restate adds letter-spacing to
+   pass 526's pair. */
+body.t-gloss .era-fallout .sec-note{transition:color .18s ease,text-shadow .2s ease,letter-spacing .2s ease}
+body.t-gloss .era-fallout:active .sec-note{letter-spacing:.5px}
+
+/* ===== PASS 544 — the machines title burns deeper at the band press =====
+   The console title takes its white glow
+   on band hover (the pass at 5720) and
+   read it back unchanged at the press
+   (batch-28 census) — the head of the
+   readout stopping one step short. At
+   the press the glow deepens past the
+   hover's, the sign hottest while the
+   hand is down. Pass 5720's shadow
+   clock carries it. */
+body.t-gloss .era-source:active .sec-title{text-shadow:0 0 16px rgba(255,255,255,.55)}
+
+/* ===== PASS 545 — the machines title tracks out at the band press =====
+   The same head's tracking held .5px in
+   every state (batch-28 census). At the
+   press the letters spread with the
+   glow's deepening (544) — the console's
+   name opening as it burns. The clock
+   restate adds letter-spacing beside
+   pass 5720's shadow clock. */
+body.t-gloss .era-source .sec-title{transition:text-shadow .18s ease,letter-spacing .18s ease}
+body.t-gloss .era-source:active .sec-title{letter-spacing:.95px}
+
+/* ===== PASS 546 — the machines note glows at the band press =====
+   The note's ink walks to full white at
+   the press (the pass at 5578) over a
+   shadow channel that stayed none in
+   every state (batch-28 census). The
+   caption takes a faint halo as its ink
+   peaks — light behind the brightest
+   step. The clock restate adds
+   text-shadow to the note's colour
+   clock (5012). */
+body.t-gloss .era-source .sec-note{transition:color .15s ease,text-shadow .18s ease}
+body.t-gloss .era-source:active .sec-note{text-shadow:0 0 9px rgba(255,255,255,.4)}
+
+/* ===== PASS 547 — the news title letterpresses at the band press =====
+   Bench decision, batch 28: the headline's
+   shadow channel was none in every state
+   (batch-27 queue, batch-28 census), and
+   a print register does want the step.
+   At the band press — where the ink has
+   deepened and the tracking stepped
+   (532, re-proven under a verified press
+   in diag28) — the name takes a pale
+   letterpress line under the glyphs, the
+   type pressed into the page. The clock
+   restate adds text-shadow to pass 531's
+   pair. */
+body.t-gloss .era-news .sec-title{transition:color .18s ease,letter-spacing .2s ease,text-shadow .18s ease}
+body.t-gloss .era-news:active .sec-title{text-shadow:0 1px 0 rgba(255,255,255,.55)}
+
+/* ===== PASS 548 — the work title's drop shadow deepens at the band press =====
+   The title's tracking walks out on hover
+   and again at the press (507/508) over a
+   drop shadow that never moved — 1px 1px
+   2px navy in every state (batch-28
+   census). At the press the shadow drops
+   a step with the letters, the name
+   sitting heavier on its glass. The
+   clock restate adds text-shadow to
+   pass 507's tracking clock. */
+body.t-gloss .era-xp .sec-title{transition:letter-spacing .18s ease,text-shadow .18s ease}
+body.t-gloss .era-xp:active .sec-title{text-shadow:1px 2px 4px rgba(0,20,80,.95)}
+
+/* ===== PASS 549 — the study title tracks out at the band press =====
+   The study head's halo deepens on hover
+   and burns at the press (509/510) while
+   its tracking held .5px in every state
+   (batch-28 census) — the same last flat
+   channel its fallout sibling closed in
+   542. At the press the letters spread
+   as the halo peaks. The clock restate
+   adds letter-spacing to pass 509's
+   shadow clock. */
+body.t-gloss .era-medieval .sec-title{transition:text-shadow .18s ease,letter-spacing .18s ease}
+body.t-gloss .era-medieval:active .sec-title{letter-spacing:1.05px}
+
+/* ===== PASS 550 — the hero sub-line grounds at the band press =====
+   The sub-line was flat in every state —
+   white, no shadow, .24px tracking
+   (batch-28 census) — body copy under a
+   kicker that brightens and burns
+   (521/522). At the band press it takes
+   the kicker's register at body weight:
+   a grounding shade under the glyphs and
+   the same pale-blue burn, softer, the
+   whole hero head answering the hand.
+   Fresh shadow clock. */
+body.t-gloss .era-gloss .hero-sub{transition:text-shadow .2s ease}
+body.t-gloss .era-gloss:active .hero-sub{text-shadow:0 1px 3px rgba(3,12,26,.5),0 0 16px rgba(140,210,255,.25)}
+
+/* ===== PASS 551 — the card's index tracks out on card hover =====
+   The index figure glows at the card
+   press (514) and sat at rest through
+   the hover — colour, shadow and 1.5px
+   tracking identical in both reads
+   (batch-28 census), while the badge
+   beside it lifts for the hand. On card
+   hover the index spreads a step, the
+   file number opening as the reader
+   arrives. Pass 514's tracking clock
+   carries it. */
+body.t-gloss .era-xp .card:hover .idx{letter-spacing:1.95px}
+
+/* ===== PASS 552 — the card's badge inks deeper at the card press =====
+   The badge lifts for the hand and its
+   shadow deepens at the press (515)
+   while its green ink held rgb(29,122,53)
+   in every state (batch-28 census). At
+   the press the ink deepens with the
+   shadow — the stamp on the file pressed
+   as the file is pushed. The clock
+   restate adds colour to pass 3884's
+   transform/shadow pair. */
+body.t-gloss .era-xp .card .badge{transition:transform .18s ease,box-shadow .18s ease,color .18s ease}
+body.t-gloss .era-xp .card:active .badge{color:#135c26}
+
+/* ===== PASS 553 — the teletext prompt tracks out at the terminal press =====
+   The prompt flips and glows for the
+   hand at the terminal (the pass-17
+   family) and burns at its own press
+   (517), but a press elsewhere in the
+   terminal read its hover state back
+   unchanged (batch-28 census) and its
+   tracking held normal throughout. At
+   the terminal's press the prompt
+   spreads a step — the cursor line
+   opening while the hand is on the
+   glass. The clock restate adds
+   letter-spacing to pass 517's shadow
+   clock. */
+body.t-gloss .era-teletext .prompt{transition:text-shadow .15s ease,letter-spacing .18s ease}
+body.t-gloss .era-teletext .term:active .prompt{letter-spacing:.04em}
+
+/* ===== PASS 554 — the stamp's ring deepens under the scrap press =====
+   The stamp straightens for the hand and
+   its inset ring pools in (89/201), then
+   read its hover state back under the
+   press (batch-28 census) — the seal
+   stopping one step short of the gesture
+   that flattens everything else on the
+   card. At the press the ring doubles
+   down: the border line hotter, the
+   bleed pool wider. Pass 1069's
+   box-shadow clock carries it. */
+body.t-gloss .era-medieval .scrap:active .stamp{box-shadow:inset 0 0 0 1px rgba(122,31,31,.5),inset 0 0 18px rgba(122,31,31,.28)}
+
+/* ===== PASS 555 — the pip entry's head glows on entry hover =====
+   The entry's number answers hover and
+   press (the passes at 4472/4888) while
+   its head line sat flat through both —
+   colour, shadow and tracking identical
+   at rest and under the hand (batch-28
+   census; the entry's press could not be
+   made :active through the device glass
+   in diag28, so the family is built on
+   the hover, the gesture the probe can
+   prove). On entry hover the head takes
+   the screen's green glow. Fresh clock. */
+body.t-gloss .era-fallout .pip-entry-head{transition:text-shadow .15s ease}
+body.t-gloss .era-fallout .pip-entry:hover .pip-entry-head{text-shadow:0 0 8px rgba(125,255,138,.55)}
+
+/* ===== PASS 556 — the pip entry's call brightens on entry hover =====
+   The entry's call line sat at its pale
+   green through rest and hover alike
+   (batch-28 census). On entry hover the
+   ink brightens a step toward the
+   readout's lit green — the invitation
+   warming as the reader reaches the
+   row. Fresh colour clock. */
+body.t-gloss .era-fallout .pip-entry-cta{transition:color .15s ease}
+body.t-gloss .era-fallout .pip-entry:hover .pip-entry-cta{color:#d0ffd6}
+
+/* ===== PASS 557 — the study note tracks out at the band press =====
+   The note's halo deepens at the press
+   (534) over tracking that held normal
+   in every state (diag28). The caption
+   spreads a step with its halo — the
+   study head's two lines opening
+   together under the hand (549). The
+   clock restate adds letter-spacing to
+   pass 512's shadow clock. */
+body.t-gloss .era-medieval .sec-note{transition:text-shadow .18s ease,letter-spacing .18s ease}
+body.t-gloss .era-medieval:active .sec-note{letter-spacing:.35px}
+
+/* ===== PASS 558 — the work note tracks out at the band press =====
+   The work note's halo deepens at the
+   press (535) over tracking that held
+   normal in every state (diag28). The
+   caption spreads a step as its halo
+   peaks, matching its study sibling
+   (557). The clock restate adds
+   letter-spacing to pass 513's shadow
+   clock. */
+body.t-gloss .era-xp .sec-note{transition:text-shadow .18s ease,letter-spacing .18s ease}
+body.t-gloss .era-xp:active .sec-note{letter-spacing:.3px}
+
+/* ===== PASS 559 — the news call answers the keyboard =====
+   The gloss calls took their keyboard
+   states in 523/524; the news band's
+   yellow call read byte-identical at
+   :focus-visible under real keyboard
+   modality (diag28b — the first diag's
+   mouse-modality read was the artifact).
+   The call lifts a step and its drop
+   shadow deepens, the letterpress line
+   restated verbatim under a warm glow —
+   the print register's answer to the
+   tab. Fresh clocks. */
+body.t-gloss .era-news .btn-yellow{transition:transform .16s ease,box-shadow .16s ease,text-shadow .2s ease}
+body.t-gloss .era-news .btn-yellow:focus-visible{transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 18px rgba(18,48,63,.28);text-shadow:0 1px 0 rgba(255,250,235,.45),0 0 14px rgba(255,190,60,.5)}
+
+/* ===== PASS 560 — the news ghost answers the keyboard =====
+   The ghost call read as flat as its
+   yellow sibling at :focus-visible
+   (diag28b) — no shadow at rest, none
+   for the keyboard. It takes a soft
+   double ring in the band's own ink and
+   a pale lift in its letterpress line —
+   the quiet call marking the tab's
+   arrival without raising its voice.
+   Fresh clocks. */
+body.t-gloss .era-news .btn-ghost{transition:box-shadow .16s ease,text-shadow .2s ease}
+body.t-gloss .era-news .btn-ghost:focus-visible{box-shadow:0 0 0 2px rgba(18,48,63,.35),0 0 14px rgba(18,48,63,.18);text-shadow:0 1px 0 rgba(255,250,235,.45),0 0 10px rgba(255,255,255,.5)}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
@@ -6338,4 +6607,6 @@ body.t-gloss .era-xp .card:active h3 a{color:#0a5fa8!important;text-shadow:0 0 6
   body.t-gloss .era-gloss .kicker,body.t-gloss .era-source .readout .blink,
   body.t-gloss .era-fallout .sec-title,body.t-gloss .era-fallout .sec-note,
   body.t-gloss .era-news .sec-title,body.t-gloss .era-xp .card .line{transition:none!important}
+  body.t-gloss .era-gloss .hero-sub,body.t-gloss .era-fallout .pip-entry-cta,
+  body.t-gloss .era-news .btn-yellow,body.t-gloss .era-news .btn-ghost{transition:none!important}
 }

@@ -867,5 +867,35 @@ ok("card title burns at the card press (pass 540)", css.includes(".era-xp .card:
   && css.includes(".era-xp .card h3 a{transition:color .15s ease,text-shadow .15s ease}"));
 ok("batch-27 transitions die under reduced motion", rm.includes("body.t-gloss .era-news .sec-title,body.t-gloss .era-xp .card .line{transition:none!important}"));
 
+/* ---------- batch 28: entry-no/fallout tracking + machines head + letterpress + hero-sub + idx/badge + prompt + stamp + pip entry + note tracking + news keyboard ---------- */
+ok("entry number tracks out at the scrap press (pass 541)", css.includes(".era-medieval .scrap:active .entry-no{letter-spacing:2.3px}")
+  && css.includes(".era-medieval .entry-no{transition:color .25s ease,text-shadow .2s ease,letter-spacing .2s ease}"));
+ok("fallout title tracks out at the band press (pass 542)", css.includes(".era-fallout:active .sec-title{letter-spacing:1.15px}")
+  && css.includes(".era-fallout .sec-title{transition:text-shadow .2s ease,letter-spacing .22s ease}"));
+ok("fallout note tracks out at the band press (pass 543)", css.includes(".era-fallout:active .sec-note{letter-spacing:.5px}"));
+ok("machines title burns deeper at the band press (pass 544)", css.includes(".era-source:active .sec-title{text-shadow:0 0 16px rgba(255,255,255,.55)}"));
+ok("machines title tracks out at the band press (pass 545)", css.includes(".era-source:active .sec-title{letter-spacing:.95px}")
+  && css.includes(".era-source .sec-title{transition:text-shadow .18s ease,letter-spacing .18s ease}"));
+ok("machines note glows at the band press (pass 546)", css.includes(".era-source:active .sec-note{text-shadow:0 0 9px rgba(255,255,255,.4)}"));
+ok("news title letterpresses at the band press (pass 547)", css.includes(".era-news:active .sec-title{text-shadow:0 1px 0 rgba(255,255,255,.55)}")
+  && css.includes(".era-news .sec-title{transition:color .18s ease,letter-spacing .2s ease,text-shadow .18s ease}"));
+ok("work title drop shadow deepens at the band press (pass 548)", css.includes(".era-xp:active .sec-title{text-shadow:1px 2px 4px rgba(0,20,80,.95)}"));
+ok("study title tracks out at the band press (pass 549)", css.includes(".era-medieval:active .sec-title{letter-spacing:1.05px}"));
+ok("hero sub-line grounds at the band press (pass 550)", css.includes(".era-gloss:active .hero-sub{text-shadow:0 1px 3px rgba(3,12,26,.5),0 0 16px rgba(140,210,255,.25)}")
+  && css.includes(".era-gloss .hero-sub{transition:text-shadow .2s ease}"));
+ok("card index tracks out on card hover (pass 551)", css.includes(".era-xp .card:hover .idx{letter-spacing:1.95px}"));
+ok("card badge inks deeper at the card press (pass 552)", css.includes(".era-xp .card:active .badge{color:#135c26}"));
+ok("teletext prompt tracks out at the terminal press (pass 553)", css.includes(".era-teletext .term:active .prompt{letter-spacing:.04em}")
+  && css.includes(".era-teletext .prompt{transition:text-shadow .15s ease,letter-spacing .18s ease}"));
+ok("stamp ring deepens at the scrap press (pass 554)", css.includes(".era-medieval .scrap:active .stamp{box-shadow:inset 0 0 0 1px rgba(122,31,31,.5),inset 0 0 18px rgba(122,31,31,.28)}"));
+ok("pip entry head glows on entry hover (pass 555)", css.includes(".era-fallout .pip-entry:hover .pip-entry-head{text-shadow:0 0 8px rgba(125,255,138,.55)}"));
+ok("pip entry call brightens on entry hover (pass 556)", css.includes(".era-fallout .pip-entry:hover .pip-entry-cta{color:#d0ffd6}"));
+ok("study note tracks out at the band press (pass 557)", css.includes(".era-medieval:active .sec-note{letter-spacing:.35px}"));
+ok("work note tracks out at the band press (pass 558)", css.includes(".era-xp:active .sec-note{letter-spacing:.3px}"));
+ok("news call answers the keyboard (pass 559)", css.includes(".era-news .btn-yellow:focus-visible{transform:translateY(-1px);")
+  && css.includes("0 0 14px rgba(255,190,60,.5)"));
+ok("news ghost answers the keyboard (pass 560)", css.includes(".era-news .btn-ghost:focus-visible{box-shadow:0 0 0 2px rgba(18,48,63,.35),0 0 14px rgba(18,48,63,.18)"));
+ok("batch-28 transitions die under reduced motion", rm.includes("body.t-gloss .era-gloss .hero-sub,body.t-gloss .era-fallout .pip-entry-cta,"));
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
