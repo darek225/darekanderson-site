@@ -242,9 +242,6 @@ footer{scroll-margin-top:70px}
 .job-proof{border:2px dashed var(--accent);background:var(--panel2);border-radius:8px;padding:10px 12px}
 .contact-list{list-style:none;margin:10px 0;padding:0;display:grid;gap:7px}
 .link-label{font-family:var(--fm);font-size:10px;font-weight:800;color:var(--accent);margin-right:8px;letter-spacing:.5px}
-.colophon{border-top:2px dashed var(--line);padding-top:10px;margin-top:16px}
-.colophon p{color:var(--muted);font-size:12.5px}
-.colophon-stamp{margin:0 0 6px}
 .foot-nav{display:flex;gap:14px;flex-wrap:wrap;padding:14px 0 4px;border-top:1px solid var(--line);margin-top:14px}
 .foot-nav a{color:var(--muted);font-size:13px;text-decoration:none}
 .foot-nav a:hover{color:var(--accent)}
@@ -508,7 +505,7 @@ footer{scroll-margin-top:70px}
   .kit-top,.kit-marquee,.hire-pill,.site-nav,.pop-veil,.print-btn,.foot-nav,.burst{display:none !important}
   .page{max-width:none}
   .chapter-title,.hero-name,.job-head h3,.edu-item h3,.resume-section>h2,.row-name,.timeline-title{color:#000}
-  .chapter-gloss,.job-dates,.colophon p,.job ul,.job p,.skills-list,.chapter-body p{color:#222}
+  .chapter-gloss,.job-dates,.job ul,.job p,.skills-list,.chapter-body p{color:#222}
   .index-card,.tab-panel,.skills-list,.contact-block,.contents-spread,.study-entry,.note,.viz,.term,.door,.card,.stat{background:#fff;border-color:#999;color:#000;box-shadow:none}
   a{color:#000}
 }
@@ -599,7 +596,6 @@ body.t-scrap .timeline-entry::before{
 }
 body.t-scrap .stamp{font-size:14px}
 body.t-scrap .btn,body.t-scrap .cta-btn{border-radius:24px}
-body.t-scrap .colophon{border-top-style:solid}
 
 /* ---------- STUDY: textbook / LMS ---------- */
 body.t-textbook{
@@ -749,7 +745,6 @@ body.t-xp .index-card-rows dt{color:#5a5648}
 body.t-xp .photo-frame{border:2px solid #fff;border-radius:4px}
 body.t-xp .photo-frame img{filter:contrast(1.05)}
 body.t-xp .case-nav a{color:#fff}
-body.t-xp .colophon p{color:#d6e6f7}
 body.t-xp .foot-nav a{color:#d6e6f7}
 body.t-xp .kit-marquee{background:#245edb;color:#fff;border-bottom-color:#1941a5}
 body.t-xp .kit-marquee b{color:#ffd94d}
@@ -847,7 +842,6 @@ body.t-aero .tab-panel,body.t-aero .index-card,body.t-aero .job-card,body.t-aero
 body.t-aero .photo-frame{border:1px solid rgba(255,255,255,.55)}
 body.t-aero .stamp{background:rgba(255,255,255,.75);border-radius:12px}
 body.t-aero .case-nav a{color:#dcebf5}
-body.t-aero .colophon p{color:#9db8cc}
 body.t-aero .foot-nav a{color:#9db8cc}
 body.t-aero .kit-marquee{background:rgba(10,20,30,.55);color:#dcebf5;border-bottom-color:rgba(255,255,255,.25)}
 body.t-aero .btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 6px 16px rgba(0,0,0,.4)}

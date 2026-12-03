@@ -680,7 +680,7 @@ body.t-catalog .index-card{background-image:linear-gradient(90deg,transparent 0 
    dark body backgrounds (found by tracing which elements actually consume
    the failing var pairs — .colophon p and .foot-nav a are var(--muted),
    .case-nav a is var(--ink), all placed on the raw body background). --- */
-body.t-aqua .colophon p,body.t-aqua .foot-nav a{color:#e8e8e8}
+body.t-aqua .foot-nav a{color:#e8e8e8}
 body.t-aqua .case-nav a{color:#f0f0f0}
 body.t-catalog .foot-nav a{color:#e6d3a3}
 body.t-catalog .case-nav a{color:#f3e9c8}
