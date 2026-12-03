@@ -618,6 +618,34 @@ ok("terminal links light with labels (pass 378)", css.includes(".era-teletext .t
 ok("contact arrival holds the link glow (pass 379)", css.includes(".era-teletext:target .term li a"));
 ok("mini-deck buttons press (pass 380)", css.includes(".cdf-btn:active")
   && css.includes("filter:brightness(1.18)"));
+ok("quick-view button wakes on hover (pass 381)", css.includes(".era-xp .card .qv:hover")
+  && css.includes("box-shadow:0 4px 10px rgba(10,50,90,.25)"));
+ok("quick-view button presses (pass 382)", css.includes(".era-xp .card .qv:active")
+  && css.includes("transform:translateY(1px);filter:brightness(.96)"));
+ok("quick-view button rises for the keyboard (pass 383)", css.includes(".era-xp .card .qv:focus-visible"));
+ok("card title answers hover (pass 384)", css.includes(".era-xp .card:hover h3 a")
+  && css.includes("color:#0b76c4!important;text-decoration:underline"));
+ok("card title presses deep (pass 385)", css.includes(".era-xp .card h3 a:active{color:#08306b!important}"));
+ok("door button presses in its own face (pass 386)", css.includes(".era-fallout .door .btn:active{filter:brightness(1.16)}"));
+ok("door heading blooms with its door (pass 387)", css.includes(".era-fallout .door:hover h3")
+  && css.includes("0 0 24px rgba(125,255,138,.6)"));
+ok("study button presses into the wax (pass 388)", css.includes(".era-medieval .btn:active{filter:sepia(.38) brightness(.97)}"));
+ok("call buttons glow on hover (pass 389)", css.includes(".pip-entry-cta .btn:hover{filter:brightness(1.13)}"));
+ok("call buttons press brighter (pass 390)", css.includes(".pip-entry-cta .btn:active{filter:brightness(1.22)}"));
+ok("call buttons glow for the keyboard (pass 391)", css.includes(".pip-entry-cta .btn:focus-visible{filter:brightness(1.13)}"));
+ok("deck cover wakes with the deck (pass 392)", css.includes(".cdf-deck:hover .cdf-art")
+  && css.includes("filter:brightness(1.09)"));
+ok("mini-deck itself wakes (pass 393)", css.includes(".cdf-deck:focus-within{filter:brightness(1.05)}"));
+ok("deck close lights up (pass 394)", css.includes(".cdf-close:hover{color:rgba(238,241,246,1)}"));
+ok("readout names track out (pass 395)", css.includes(".readout .row:hover .name{letter-spacing:1.1px}"));
+ok("readout cursor goes solid (pass 396)", css.includes(".readout:hover .blink")
+  && css.includes("animation-play-state:paused;opacity:1"));
+ok("gloss calls press dim (pass 397)", css.includes(".era-gloss .btn:active{filter:brightness(.9)}"));
+ok("door title underline takes the press (pass 398)", css.includes(".era-doors .door h2 a:active{background-size:100% 3px}"));
+ok("deck transport glows for the keyboard (pass 399)", css.includes(".cdf-btn:focus-visible{filter:brightness(1.16)}"));
+ok("open line deepens for the keyboard (pass 400)", css.includes(".card .open:focus-visible{color:#1c5417}"));
+ok("batch-20 transitions die under reduced motion", rm.includes(".era-xp .card .qv")
+  && rm.includes(".cdf-deck") && rm.includes(".pip-entry-cta .btn"));
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

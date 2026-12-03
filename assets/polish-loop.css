@@ -4045,6 +4045,264 @@ body.t-gloss .era-teletext:target .term li a{
 body.t-gloss .cdf-btn{transition:transform .12s ease,filter .12s ease}
 body.t-gloss .cdf-btn:active{transform:translateY(1px);filter:brightness(1.18)}
 
+/* ===== PASS 381 — the quick-view button wakes =====
+   The card's QV button answers hover only in
+   paint (web2 turns its border and ink accent)
+   while its face stays flat: no lift, no light,
+   no shadow in any state (batch-20 census B:
+   rest == hover == active on transform, filter
+   and shadow). On hover it rises 1px, brightens
+   and takes a drop shadow — a Luna button waking
+   under the pointer. The base re-state gives it
+   its clocks, carrying the owner's colour change
+   on the same clock. */
+body.t-gloss .era-xp .card .qv{transition:transform .15s ease,filter .15s ease,box-shadow .15s ease,border-color .15s ease,color .15s ease}
+body.t-gloss .era-xp .card .qv:hover{
+  transform:translateY(-1px);filter:brightness(1.05);
+  box-shadow:0 4px 10px rgba(10,50,90,.25)}
+
+/* ===== PASS 382 — the quick-view button presses =====
+   Pass 381's press: the woken button steps down
+   1px, dims under the finger and drops its
+   shadow — contact, in the same Luna language
+   as the caption buttons' press. */
+body.t-gloss .era-xp .card .qv:active{
+  transform:translateY(1px);filter:brightness(.96);
+  box-shadow:none}
+
+/* ===== PASS 383 — the quick-view button rises for the keyboard =====
+   Pass 381's twin under :focus-visible: the
+   generic orange ring already lands here, but
+   the button itself stayed flat for keyboard
+   users (batch-20 census C: fv true, transform
+   and filter at rest values). It takes the
+   hover's rise and brightening, so the keyboard
+   arrival reads the same as the pointer's. */
+body.t-gloss .era-xp .card .qv:focus-visible{
+  transform:translateY(-1px);filter:brightness(1.05)}
+
+/* ===== PASS 384 — the card's title answers =====
+   The XP card's name in its body (h3 a) is the
+   one card element hover never touches: colour
+   flat, no underline, while the window-bar name
+   blooms (pass 365) and the slug tracks out
+   (pass 363). On card hover — and on
+   :focus-within, the keyboard's way in — the
+   title takes the link blue and grows a 2px
+   underline, the file's name reading live while
+   its card is. The base re-state gives the ink
+   its clock. (The blue carries !important:
+   pass3 locks the resting ink at #0b3fa0 with
+   !important — its line 417 — so a plain
+   declaration can never answer it.) */
+body.t-gloss .era-xp .card h3 a{transition:color .15s ease}
+body.t-gloss .era-xp .card:hover h3 a,
+body.t-gloss .era-xp .card:focus-within h3 a{
+  color:#0b76c4!important;text-decoration:underline;
+  text-decoration-thickness:2px;text-underline-offset:3px}
+
+/* ===== PASS 385 — the card's title presses =====
+   Pass 384's press: while the title link itself
+   is held, the blue deepens to the dark navy of
+   the resting ink's family — the press reads in
+   the title before the page turns. */
+body.t-gloss .era-xp .card h3 a:active{color:#08306b!important}
+
+/* ===== PASS 386 — the door's button presses in its own face =====
+   The fallout door steps as a whole on press
+   (pass at 844) and its corners flare, but the
+   door's own button face carries no press of
+   its own. On :active the button
+   brightens in its own face. The base re-state
+   keeps pass 136's shadow clock and adds the
+   filter clock beside it. (Proof note: the
+   doors live in the ITEMS pane — hidden until
+   the tab wakes — so the batch-20 census reads
+   of them were of 0×0 hidden instances; this
+   pass is proven on the visible door, ITEMS
+   tab live, rest read taken first.) */
+body.t-gloss .era-fallout .door .btn{transition:box-shadow .2s ease,filter .15s ease}
+body.t-gloss .era-fallout .door .btn:active{filter:brightness(1.16)}
+
+/* ===== PASS 387 — the door's heading blooms with its door =====
+   The fallout door's h3 carries the CRT
+   chromatic fringe and a resting green bloom.
+   On door hover — and :focus-within — the
+   green pair of the bloom deepens (7px/.75 and
+   19px/.42 step to 9px/.95 and 24px/.6), the
+   fringe untouched: the heading's tube warms
+   while its door is being read. The base
+   re-state keeps pass 1425's clocks and adds
+   the text-shadow clock. (Proven on the
+   visible ITEMS-pane door — see pass 386's
+   proof note.) */
+body.t-gloss .era-fallout .door h3{transition:background-size .3s ease,color .3s ease,text-shadow .18s ease}
+body.t-gloss .era-fallout .door:hover h3,
+body.t-gloss .era-fallout .door:focus-within h3{
+  text-shadow:-0.7px 0 0 rgba(255,45,85,.45),0.7px 0 0 rgba(45,255,230,.36),0 0 9px rgba(125,255,138,.95),0 0 24px rgba(125,255,138,.6)}
+
+/* ===== PASS 388 — the study button presses into the wax =====
+   Pass 113's sepia warm-up is the medieval
+   button's whole vocabulary: the press read is
+   the hover read with only the base transform
+   step (batch-20 census A: filter identical at
+   hover and :active, hygiene-proven alive 3/3).
+   On :active the sepia deepens .18 → .38 and
+   the brightness settles under 1 — the seal
+   pressed into the wax, not just warmed over
+   it. The base re-state keeps pass 5's clocks
+   and adds the filter clock. */
+body.t-gloss .era-medieval .btn{transition:transform .16s ease,box-shadow .16s ease,filter .15s ease}
+body.t-gloss .era-medieval .btn:active{filter:sepia(.38) brightness(.97)}
+
+/* ===== PASS 389 — the DATA pane's call buttons glow =====
+   The Pip-Boy's entry call buttons (BOOK A
+   CALL / EMAIL ME in the DATA log) get only the
+   generic .btn lift from pass 5 — inside the
+   device they never take the phosphor language
+   everything around them speaks (batch-20
+   census C, DATA pane live: filter flat in all
+   three states). On hover they brighten in
+   device green terms. The base re-state keeps
+   pass 5's clocks and adds the filter clock. */
+body.t-gloss .era-fallout .pip-entry-cta .btn{transition:transform .16s ease,box-shadow .16s ease,filter .15s ease}
+body.t-gloss .era-fallout .pip-entry-cta .btn:hover{filter:brightness(1.13)}
+
+/* ===== PASS 390 — the call buttons press brighter =====
+   Pass 389's press: the base 2px step lands,
+   and the phosphor pushes past the hover —
+   brightness 1.13 → 1.22 while held, the
+   button flaring as it fires. */
+body.t-gloss .era-fallout .pip-entry-cta .btn:active{filter:brightness(1.22)}
+
+/* ===== PASS 391 — the call buttons glow for the keyboard =====
+   Pass 389's twin under :focus-visible: the
+   keyboard arrival inside the device takes the
+   same brightening as the hover, so tabbing
+   onto BOOK A CALL reads lit before it fires. */
+body.t-gloss .era-fallout .pip-entry-cta .btn:focus-visible{filter:brightness(1.13)}
+
+/* ===== PASS 392 — the deck's cover wakes with the deck =====
+   The CD-follows mini-deck's cover art sits
+   flat through the deck's hover (batch-20
+   census C, seeded deck: transform, filter and
+   shadow all at rest under the pointer). On
+   deck hover the sleeve brightens and takes a
+   small drop shadow — the record being handled.
+   The base re-state gives the art its clocks. */
+body.t-gloss .cdf-art{transition:filter .18s ease,box-shadow .18s ease}
+body.t-gloss .cdf-deck:hover .cdf-art{
+  filter:brightness(1.09);
+  box-shadow:0 4px 14px rgba(0,0,0,.45)}
+
+/* ===== PASS 393 — the mini-deck itself wakes =====
+   The deck as a whole answers nothing: its
+   shadow and light hold flat under hover
+   (batch-20 census D). On hover — and on
+   :focus-within, when the keyboard is working
+   its transport — the whole player brightens
+   a step, a floating deck acknowledging the
+   hand over it. The base re-state gives it
+   the filter clock (cd-follows sets none). */
+body.t-gloss .cdf-deck{transition:filter .2s ease}
+body.t-gloss .cdf-deck:hover,
+body.t-gloss .cdf-deck:focus-within{filter:brightness(1.05)}
+
+/* ===== PASS 394 — the deck's close lights up =====
+   The mini-deck's ✕ sits at .65 white in every
+   state (batch-20 census D: hover changed only
+   its background wash; the glyph never
+   answered). On hover the glyph takes full
+   white — the one button whose job is leaving
+   reads reachable before it is pressed. */
+body.t-gloss .cdf-close:hover{color:rgba(238,241,246,1)}
+
+/* ===== PASS 395 — the readout's names track out =====
+   The machines readout's row names glow on
+   hover (pass at 110) but hold their .4px
+   letterspacing through it (batch-20 census
+   A: .4px at rest and at hover) while the
+   row's leader dots stretch between name and
+   value. On row hover the name tracks out to
+   1.1px, opening up like a console menu line
+   taking focus. The base re-state keeps pass
+   109's text-shadow clock and adds the
+   letterspacing clock beside it. (The
+   :focus-within twin stays STATED — the rows
+   still carry no focusable descendants.) */
+body.t-gloss .era-source .readout .row .name{transition:text-shadow .15s ease,letter-spacing .18s ease}
+body.t-gloss .era-source .readout .row:hover .name{letter-spacing:1.1px}
+
+/* ===== PASS 396 — the readout's cursor goes solid =====
+   The FIELD NOTES row's block cursor blinks
+   its 1.1s cycle (web2's w2-blink) whether or
+   not anyone is reading the panel. On readout
+   hover the blink pauses and the block holds
+   solid — a terminal cursor steadying while
+   its screen has the reader, the way a focused
+   console stops blinking. Opacity is stated
+   with the pause so the held frame is the lit
+   one, never the dark half of the cycle — and
+   it carries !important, because the blink's
+   own keyframes outrank a plain declaration
+   (batch-20 proof: paused at opacity 0 until
+   the !important landed). */
+body.t-gloss .era-source .readout:hover .blink{
+  animation-play-state:paused;opacity:1!important}
+
+/* ===== PASS 397 — the gloss calls press dim =====
+   The hero's call buttons (COMBINE RESOURCES /
+   WORK WITH ME) step down 2px on press by
+   pass 5, in flat light — the press reads in
+   position only (batch-20 census B, topmost
+   verified: filter none in every state). On
+   :active they dim a step as they step, the
+   push landing in the face as well as the
+   footing. Scoped to the gloss band so the
+   other bands' buttons keep their own press
+   languages. The base re-state keeps pass 5's
+   clocks and adds the filter clock. */
+body.t-gloss .era-gloss .btn{transition:transform .16s ease,box-shadow .16s ease,filter .15s ease}
+body.t-gloss .era-gloss .btn:active{filter:brightness(.9)}
+
+/* ===== PASS 398 — the door title's underline takes the press =====
+   The section doors' title links grow their
+   navy underline to full width on hover (pass
+   104) and hold it at 2px through the press —
+   hover and :active read identical (batch-20
+   census D). While held, the underline thickens
+   to 3px on its existing background-size clock:
+   the press lands in the rule under the word. */
+body.t-gloss .era-doors .door h2 a:active{background-size:100% 3px}
+
+/* ===== PASS 399 — the deck's transport glows for the keyboard =====
+   The mini-deck's buttons brighten on hover
+   (cd-follows) and press harder (pass 380),
+   but under :focus-visible they wear only the
+   generic orange ring, face flat (batch-20
+   census E: fv true, filter at rest). They
+   take a brightening of their own, so the
+   keyboard's place on the transport reads in
+   the deck's light, not just the ring. Pass
+   380's re-state already carries the filter
+   clock. */
+body.t-gloss .cdf-btn:focus-visible{filter:brightness(1.16)}
+
+/* ===== PASS 400 — the file's OPEN line deepens for the keyboard =====
+   The card's OPEN THE FILE line slides on
+   card hover and focus-within (pass at 517)
+   but its ink never answers the keyboard: a
+   tabbed-to OPEN wears the generic ring at
+   its resting green (batch-20 census D: fv
+   true, colour at rest). Under :focus-visible
+   the green deepens #256b1e → #1c5417 — darker
+   on the card's white, higher contrast, the
+   line reading chosen. The base re-state
+   keeps pass 517's transform clock and adds
+   the colour clock. */
+body.t-gloss .era-xp .card .open{transition:transform .2s ease,color .15s ease}
+body.t-gloss .era-xp .card .open:focus-visible{color:#1c5417}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
@@ -4117,6 +4375,11 @@ body.t-gloss .cdf-btn:active{transform:translateY(1px);filter:brightness(1.18)}
   body.t-gloss .era-medieval .scrap h3,
   body.t-gloss .era-medieval .scrap::after,
   body.t-gloss .era-medieval .btn,
+  body.t-gloss .era-xp .card .qv,
+  body.t-gloss .cdf-art,.cdf-deck,body.t-gloss .cdf-btn,
+  body.t-gloss .era-fallout .pip-entry-cta .btn,
+  body.t-gloss .era-xp .card h3 a,
+  body.t-gloss .era-xp .card .open,
   body.t-gloss .era-source .readout,
   body.t-gloss .era-source .readout .row,
   body.t-gloss .era-fallout .door .btn,
