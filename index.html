@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/web2.css"><link rel="stylesheet" href="assets/pass2.css"><link rel="stylesheet" href="assets/pass3.css"><link rel="stylesheet" href="assets/alive.css"><link rel="stylesheet" href="assets/polish-loop.css"><link rel="stylesheet" href="assets/xmb-ui.css">
+<link rel="stylesheet" href="assets/web2.css"><link rel="stylesheet" href="assets/pass2.css"><link rel="stylesheet" href="assets/pass3.css"><link rel="stylesheet" href="assets/alive.css"><link rel="stylesheet" href="assets/polish-loop.css"><link rel="stylesheet" href="assets/xmb-ui.css"><link rel="stylesheet" href="assets/tank-window.css">
 <link rel="alternate" type="application/rss+xml" title="Darek Anderson: Field Notes" href="notes.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Darek Anderson">
@@ -48,7 +48,7 @@
    <a href="notes.html"><span class="ah-mi">05</span>NOTES</a>
    <a href="story.html"><span class="ah-mi">06</span>STORY</a>
    <a href="resume.html"><span class="ah-mi">07</span>RESUME</a>
-   <a href="#" data-contact><span class="ah-mi">08</span>CONTACT</a>
+   <a href="contact.html"><span class="ah-mi">08</span>CONTACT</a>
   </nav>
   <div class="ah-dialog" style="display:none"><p id="ah-line"></p></div>
   <a class="ah-scroll" href="#machines">SCROLL &#9660;</a>
@@ -79,9 +79,9 @@
 <!-- ON THE MACHINES: system readout -->
 <!-- THE TANK: open-water pond/river band — no labels, no frame, feathers into the page -->
 <section class="era-band era-aero" id="tank" aria-label="The tank">
-  <div class="tank-wrap"><canvas id="tank-canvas" width="960" height="430" aria-label="Animated low-poly 3D fishtank, built into the page"></canvas><p class="tank-hint">click the water to feed them</p></div>
+  <div class="tank-wrap"><div class="tank-frame" aria-hidden="true"><i class="tank-rivets"></i></div><i class="tank-glass" aria-hidden="true"></i><canvas id="tank-canvas" width="960" height="430" aria-label="Animated low-poly 3D fishtank, built into the page"></canvas><p class="tank-hint">click the water to feed them</p></div>
 </section>
-<!-- SECTION DOORS --><section class="era-band era-doors"><div class="doors"><div class="door"><p class="no">SECTION 1</p><h3><a href="news.html">News</a></h3><p>Personal writing only.</p></div><div class="door"><p class="no">SECTION 2</p><h3><a href="updates.html">Project Updates</a></h3><p>Software projects and what they are doing.</p></div><div class="door"><p class="no">SECTION 3</p><h3><a href="businesses.html">Businesses</a></h3><p>The operating businesses.</p></div></div></section><section class="era-band era-source" id="machines" aria-labelledby="machines-title">
+<!-- SECTION DOORS --><section class="era-band era-doors"><div class="doors"><div class="door"><p class="no"><i class="w95-ico w95-ico-news" aria-hidden="true"></i>SECTION 1<span class="w95-btns" aria-hidden="true"><i class="w95-b w95-min"></i><i class="w95-b w95-max"></i><i class="w95-b w95-close"></i></span></p><h3><a href="news.html">News</a></h3><p>Personal writing only.</p></div><div class="door"><p class="no"><i class="w95-ico w95-ico-updates" aria-hidden="true"></i>SECTION 2<span class="w95-btns" aria-hidden="true"><i class="w95-b w95-min"></i><i class="w95-b w95-max"></i><i class="w95-b w95-close"></i></span></p><h3><a href="updates.html">Project Updates</a></h3><p>Software projects and what they are doing.</p></div><div class="door"><p class="no"><i class="w95-ico w95-ico-biz" aria-hidden="true"></i>SECTION 3<span class="w95-btns" aria-hidden="true"><i class="w95-b w95-min"></i><i class="w95-b w95-max"></i><i class="w95-b w95-close"></i></span></p><h3><a href="businesses.html">Businesses</a></h3><p>The operating businesses.</p></div></div></section><section class="era-band era-source" id="machines" aria-labelledby="machines-title">
   <div class="sec-head">
     <h2 class="sec-title" id="machines-title">ON THE MACHINES</h2>
     <p class="sec-note">What the systems are doing right now.</p>
