@@ -674,5 +674,40 @@ ok("batch-21 transitions die under reduced motion", rm.includes(".era-fallout .p
   && rm.includes(".era-fallout .pip-session-row,")
   && rm.includes("body.t-gloss .era-xp .xp-tray{transition:none!important}"));
 
+/* ---------- batch 22: ITEMS census + swap flash + press family ---------- */
+ok("readout screen flashes on a swap (pass 421)", css.includes("@keyframes pl-swapflash")
+  && css.includes(".pip-readout.pl-swap{animation:pl-swapflash .45s ease-out}"));
+ok("swap flash dies under reduced motion (pass 421)", rm.includes(".pip-readout.pl-swap,"));
+ok("swapped-in text settles (pass 422)", css.includes("@keyframes pl-swapsettle")
+  && css.includes(".pip-readout.pl-swap .pip-readout-text:not([hidden])"));
+ok("row number deepens at press (pass 423)", css.includes(".pip-row:active .pip-row-no{text-shadow:0 0 10px rgba(255,176,0,.8)}"));
+ok("row name tracks out at press (pass 424)", css.includes(".pip-row:active .pip-row-name{letter-spacing:1.5px}"));
+ok("door record text brightens on door hover (pass 425)", css.includes(".pip-detail .door:hover p{color:#c9f5cd!important}"));
+ok("door record text blooms at press (pass 426)", css.includes(".pip-detail .door:active p")
+  && css.includes("0 0 9px rgba(125,255,138,.5)"));
+ok("door number wakes with its door (pass 427)", css.includes(".pip-detail .door:hover .no")
+  && css.includes("0 0 11px rgba(255,176,0,.9)"));
+ok("door number burns at press (pass 428)", css.includes(".pip-detail .door:active .no")
+  && css.includes("0 0 14px rgba(255,176,0,.95)"));
+ok("door ground takes the press (pass 429)", css.includes(".pip-detail .door:active{")
+  && css.includes("0 0 18px rgba(125,255,138,.4)!important"));
+ok("log entry takes the press (pass 430)", css.includes(".pip-entry:active{background:rgba(125,255,138,.13)}"));
+ok("log entry head blooms at press (pass 431)", css.includes(".pip-entry:active .pip-entry-head{text-shadow:0 0 7px rgba(255,176,0,.55)}"));
+ok("status selection glows on device hover (pass 432)", css.includes(".pip-device:hover .pip-sb-sel{text-shadow:0 0 6px rgba(255,176,0,.5)}"));
+ok("status selection name tracks on device hover (pass 433)", css.includes(".pip-device:hover .pip-sb-sel-name{letter-spacing:2.1px}"));
+ok("readout head burns at press (pass 434)", css.includes(".pip-readout:active .pip-readout-head{text-shadow:0 0 11px rgba(255,176,0,.75)}"));
+ok("readout rim takes the press (pass 435)", css.includes(".pip-readout:active{box-shadow:inset 0 0 26px rgba(0,0,0,.65),0 0 18px rgba(125,255,138,.26)}"));
+ok("readout text blooms at press (pass 436)", css.includes(".pip-readout:active .pip-readout-text{text-shadow:0 0 6px rgba(125,255,138,.45)}"));
+ok("machines value glows on row hover (pass 437)", css.includes(".readout .row:hover .val{text-shadow:0 0 7px rgba(255,255,255,.45)}"));
+ok("open line deepens under the hand (pass 438)", css.includes(".card .open:hover{color:#1c5417}"));
+ok("door record text brightens for the keyboard (pass 439)", css.includes(".pip-detail .door:focus-within p{color:#c9f5cd!important}"));
+ok("door heading burns at press (pass 440)", css.includes(".pip-detail .door:active h3")
+  && css.includes("0 0 30px rgba(125,255,138,.75)"));
+ok("batch-22 transitions die under reduced motion", rm.includes(".pip-detail .door p,")
+  && rm.includes(".pip-sb-sel-name,") && rm.includes(".pip-entry-head,"));
+ok("swap observer wired in polish-loop.js (passes 421/422)", js.includes("MutationObserver")
+  && js.includes("pl-swap"));
+ok("swap flash unwired in stub DOM (graceful)", T.swapWired === false);
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

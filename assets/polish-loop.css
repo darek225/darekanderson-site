@@ -4546,6 +4546,270 @@ body.t-gloss .era-fallout .pip-device:hover .pip-sb-clock{text-shadow:0 0 7px rg
    415's clock carries it. */
 body.t-gloss .era-fallout .pip-tab:active{text-shadow:0 0 10px rgba(125,255,138,.7)}
 
+/* ===== PASS 421 — the readout screen flashes on a swap =====
+   A door selection swaps the readout's
+   paragraph instantly — the screen gave no
+   sign the picture changed (batch-22 census:
+   opacity, filter and shadow static across
+   a live swap, sampled mid-change and
+   after). polish-loop.js watches the
+   readout texts' hidden flags and lands a
+   .pl-swap class on the box for real
+   changes only; the screen answers with one
+   short brightness flash, a CRT re-draw.
+   The class is never added under reduced
+   motion (the JS guard) and the animation
+   is killed in the RM block regardless. */
+body.t-gloss .era-fallout .pip-readout.pl-swap{animation:pl-swapflash .45s ease-out}
+@keyframes pl-swapflash{from{filter:brightness(1.25)}to{filter:brightness(1)}}
+
+/* ===== PASS 422 — the swapped-in text settles =====
+   Pass 421's flash is the screen's; the new
+   paragraph and the head above it ride the
+   same class with a redraw settle of their
+   own — they land bright and soft and
+   resolve to their resting ink inside the
+   flash's clock. Resting states are
+   untouched: the animation exists only
+   while .pl-swap does. */
+body.t-gloss .era-fallout .pip-readout.pl-swap .pip-readout-text:not([hidden]),
+body.t-gloss .era-fallout .pip-readout.pl-swap .pip-readout-head{animation:pl-swapsettle .45s ease-out}
+@keyframes pl-swapsettle{from{opacity:.25;filter:brightness(1.6)}to{opacity:1;filter:brightness(1)}}
+
+/* ===== PASS 423 — the row's number deepens at the press =====
+   A hovered row's number glows (pass 405),
+   but the press read it back unchanged
+   (batch-22 census, both panes: 7px at .55
+   at hover and at press alike) — the push
+   did not land in the numeral. At :active
+   the glow deepens: the number you are
+   pushing burns hotter than the one you
+   are merely over. Pass 405's clock
+   carries it. */
+body.t-gloss .era-fallout .pip-row:active .pip-row-no{text-shadow:0 0 10px rgba(255,176,0,.8)}
+
+/* ===== PASS 424 — the row's name tracks out at the press =====
+   The name tracks out on hover (pass 406,
+   .5px to 1.1px) and the press left it
+   there (batch-22 census, both panes). At
+   :active it tracks one step further — the
+   list's stepped register speaking at the
+   push as well as the pass-over. Pass
+   406's clock carries it. */
+body.t-gloss .era-fallout .pip-row:active .pip-row-name{letter-spacing:1.5px}
+
+/* ===== PASS 425 — the door record's text brightens under the hand =====
+   The ITEMS door record's paragraphs sat
+   at their resting #a9e8ae in every state
+   (batch-22 census: rest, door hover and
+   press identical) while the card around
+   them woke (pass 15's ground, 387's
+   heading). On door hover the ink steps up
+   to #c9f5cd, the readout's lit ink (pass
+   402) — the record you are over reads
+   first. The base re-state adds the
+   colour and shadow clocks. The colour
+   carries !important: pass3 locks the
+   door ink at #a9e8ae!important, and the
+   first proof read the hover back at the
+   locked ink until the lock was answered
+   in kind (the pass-384 precedent). */
+body.t-gloss .era-fallout .pip-detail .door p{transition:color .15s ease,text-shadow .15s ease}
+body.t-gloss .era-fallout .pip-detail .door:hover p{color:#c9f5cd!important}
+
+/* ===== PASS 426 — the door record's text blooms at the press =====
+   The press left the record's ink exactly
+   at its hover read (batch-22 census). At
+   :active the paragraphs take a phosphor
+   bloom behind the ink — pass3's CRT
+   fringe restated untouched, a green glow
+   layer appended — so pushing on the
+   record lights the words being pushed.
+   Pass 425's clocks carry it. */
+body.t-gloss .era-fallout .pip-detail .door:active p{
+  text-shadow:-.45px 0 rgba(255,45,85,.32),.45px 0 rgba(45,255,230,.26),
+  0 0 4px rgba(125,255,138,.32),0 0 9px rgba(125,255,138,.5)}
+
+/* ===== PASS 427 — the door's number wakes with its door =====
+   The record's DOOR numeral wears pass3's
+   fringe and a resting amber glow in every
+   state (batch-22 census: hover and press
+   read back the resting composite
+   exactly). On door hover the fringe
+   stands untouched and the glow layer
+   strengthens — the numeral keys up with
+   its card the way the heading does (pass
+   387). The base re-state adds the clock. */
+body.t-gloss .era-fallout .pip-detail .door .no{transition:text-shadow .15s ease}
+body.t-gloss .era-fallout .pip-detail .door:hover .no{
+  text-shadow:-.5px 0 rgba(255,45,85,.4),.5px 0 rgba(45,255,230,.3),
+  0 0 11px rgba(255,176,0,.9)}
+
+/* ===== PASS 428 — the door's number burns at the press =====
+   Pass 427's numeral at the push: the
+   press read back the hover composite
+   unchanged (batch-22 census), so the
+   glow layer strengthens once more at
+   :active — the fringe untouched, the
+   amber at its hottest while the hand is
+   down. Pass 427's clock carries it. */
+body.t-gloss .era-fallout .pip-detail .door:active .no{
+  text-shadow:-.5px 0 rgba(255,45,85,.4),.5px 0 rgba(45,255,230,.3),
+  0 0 14px rgba(255,176,0,.95)}
+
+/* ===== PASS 429 — the door record's ground takes the press =====
+   The record's ground wakes on hover
+   (pass 15: green wash in, phosphor rim
+   out) and the press read it back
+   unchanged (batch-22 census) — the card
+   did not feel pushed. At :active the
+   wash and the well hold and the outer
+   rim strengthens: pass 15's composite
+   restated with its rim raised,
+   !important answering !important. Pass
+   15's box-shadow clock carries it. */
+body.t-gloss .era-fallout .pip-detail .door:active{
+  box-shadow:inset 0 0 44px rgba(46,120,46,.4),inset 0 0 30px rgba(0,0,0,.7),
+  0 0 18px rgba(125,255,138,.4)!important}
+
+/* ===== PASS 430 — the log entry takes the press =====
+   A DATA entry washes on hover (pass 412)
+   and the press read the wash back
+   unchanged (batch-22 census: .05 at
+   hover and at press) — the session rows
+   deepen at the push (pass 411) but the
+   log's own entries did not. At :active
+   the wash deepens to .13. The entry's
+   own background clock (pipboy.css)
+   carries it. */
+body.t-gloss .era-fallout .pip-entry:active{background:rgba(125,255,138,.13)}
+
+/* ===== PASS 431 — the log entry's head blooms at the press =====
+   The entry's head goes amber on hover
+   (pass 371) and the press left the
+   colour standing alone (batch-22
+   census). At :active the head takes the
+   amber bloom the row numbers wear — the
+   title of the entry you are pushing
+   lights, not just colours. The base
+   re-state adds the clock. */
+body.t-gloss .era-fallout .pip-entry-head{transition:text-shadow .15s ease}
+body.t-gloss .era-fallout .pip-entry:active .pip-entry-head{text-shadow:0 0 7px rgba(255,176,0,.55)}
+
+/* ===== PASS 432 — the status selection glows on device hover =====
+   The status bar wakes cell by cell on
+   device hover — name (408), count (409),
+   clock (419) — but the selection cell,
+   the bar's readout of where you stand,
+   stayed dark (batch-22 census:
+   text-shadow none across the cell and
+   both its spans, focus outside the
+   device). It now takes for the hand the
+   amber bloom pass 369 gives it for the
+   keyboard; the spans inherit it. The
+   base re-state adds the clock. */
+body.t-gloss .era-fallout .pip-sb-sel{transition:text-shadow .15s ease}
+body.t-gloss .era-fallout .pip-device:hover .pip-sb-sel{text-shadow:0 0 6px rgba(255,176,0,.5)}
+
+/* ===== PASS 433 — the status selection's name tracks on device hover =====
+   The count tracks out on device hover
+   (pass 409: 1.5px to 2.1px) while the
+   selection's name — the same 1.5px at
+   rest (batch-22 census) — held still.
+   It takes the count's step on the same
+   hover, the bar's two readouts breathing
+   together. The base re-state adds the
+   clock. */
+body.t-gloss .era-fallout .pip-sb-sel-name{transition:letter-spacing .15s ease}
+body.t-gloss .era-fallout .pip-device:hover .pip-sb-sel-name{letter-spacing:2.1px}
+
+/* ===== PASS 434 — the readout's head burns at the press =====
+   The readout's head glows under the hand
+   (pass 401) and the press read the glow
+   back unchanged (batch-22 census). At
+   :active on the readout the head's amber
+   deepens — the screen's title line takes
+   the push the way its rows do (pass
+   423). Pass 401's clock carries it. The
+   rule is scoped through the pane's ID
+   because pass 403's keyboard glow is
+   ID-level: the first proof read the
+   press back at 403's 8px whenever the
+   pane held focus, the ID masking a
+   class-level rule. */
+body.t-gloss .era-fallout #pip-pane-stat .pip-readout:active .pip-readout-head{text-shadow:0 0 11px rgba(255,176,0,.75)}
+
+/* ===== PASS 435 — the readout's rim takes the press =====
+   The readout's rim wakes on hover (pass
+   417) and the press left it there
+   (batch-22 census). At :active the well
+   holds and the rim strengthens — pass
+   417's composite restated with its outer
+   light raised, the screen's frame
+   answering the push. */
+body.t-gloss .era-fallout .pip-readout:active{box-shadow:inset 0 0 26px rgba(0,0,0,.65),0 0 18px rgba(125,255,138,.26)}
+
+/* ===== PASS 436 — the readout's text blooms at the press =====
+   The readout's ink brightens under the
+   hand (pass 402) with no shadow in any
+   state (batch-22 census). At :active the
+   paragraph takes a soft phosphor bloom —
+   the words themselves carry the press,
+   not just their frame (435) and head
+   (434). The base re-state extends pass
+   402's clock to the shadow. */
+body.t-gloss .era-fallout .pip-readout-text{transition:color .15s ease,text-shadow .15s ease}
+body.t-gloss .era-fallout .pip-readout:active .pip-readout-text{text-shadow:0 0 6px rgba(125,255,138,.45)}
+
+/* ===== PASS 437 — the machines value glows on row hover =====
+   The console readout's rows answer the
+   hand in their names (pass 395) and
+   their figures turn white at the press
+   (the owner's rule), but on hover the
+   value sat flat — #e8e8e8, no shadow
+   (batch-22 census). It takes a soft
+   white glow on row hover, the figure
+   lighting before the push. The value's
+   own clock (census: colour and
+   text-shadow at .2s) carries it. */
+body.t-gloss .era-source .readout .row:hover .val{text-shadow:0 0 7px rgba(255,255,255,.45)}
+
+/* ===== PASS 438 — the file's OPEN line deepens under the hand =====
+   The work card's OPEN line deepens for
+   the keyboard (pass 400) but the hand
+   read it back at its resting green
+   (batch-22 census: #256b1e at rest and
+   on hover alike). Hover takes the
+   keyboard's deepened ink — mouse and
+   keys land the file's call in the same
+   register. Pass 400's colour clock
+   carries it. */
+body.t-gloss .era-xp .card .open:hover{color:#1c5417}
+
+/* ===== PASS 439 — the door record's text brightens for the keyboard =====
+   Pass 425's brightening, for the
+   keyboard: the record's only stop is
+   its call button, and tabbing to it
+   left the record's ink at rest. Under
+   the door's :focus-within the
+   paragraphs take the hover's lit ink —
+   the record you have tabbed into reads
+   first. Pass 425's clock carries it. */
+body.t-gloss .era-fallout .pip-detail .door:focus-within p{color:#c9f5cd!important}
+
+/* ===== PASS 440 — the door's heading burns at the press =====
+   The record's heading blooms on hover
+   (pass 387) and the press read the
+   bloom back unchanged (batch-22
+   census). At :active the fringe stands
+   untouched and both glow layers
+   strengthen — the heading burns
+   hottest while the hand is down on its
+   card. */
+body.t-gloss .era-fallout .pip-detail .door:active h3{
+  text-shadow:-.7px 0 rgba(255,45,85,.45),.7px 0 rgba(45,255,230,.36),
+  0 0 12px rgba(125,255,138,1),0 0 30px rgba(125,255,138,.75)}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
@@ -4589,6 +4853,9 @@ body.t-gloss .era-fallout .pip-tab:active{text-shadow:0 0 10px rgba(125,255,138,
   body.t-gloss .era-source .readout .row:focus-within .name::before,
   body.t-gloss .era-source:target .readout .row .name::before,
   .tank-wrap .tank-hint.pl-ping::after,
+  body.t-gloss .era-fallout .pip-readout.pl-swap,
+  body.t-gloss .era-fallout .pip-readout.pl-swap .pip-readout-text,
+  body.t-gloss .era-fallout .pip-readout.pl-swap .pip-readout-head,
   body.t-gloss .era-xp:target .xp-task::after,
   body.t-gloss .era-teletext .term:active .colophon,
   body.t-gloss .era-brutal.p3-inview .cell span,
@@ -4656,5 +4923,10 @@ body.t-gloss .era-fallout .pip-tab:active{text-shadow:0 0 10px rgba(125,255,138,
   body.t-gloss .era-fallout .pip-entry,
   body.t-gloss .era-fallout .pip-entry p,
   body.t-gloss .era-fallout .pip-entry-no,
+  body.t-gloss .era-fallout .pip-detail .door p,
+  body.t-gloss .era-fallout .pip-detail .door .no,
+  body.t-gloss .era-fallout .pip-sb-sel,
+  body.t-gloss .era-fallout .pip-sb-sel-name,
+  body.t-gloss .era-fallout .pip-entry-head,
   body.t-gloss .era-xp .xp-tray{transition:none!important}
 }

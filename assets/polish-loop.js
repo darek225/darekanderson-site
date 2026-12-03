@@ -468,8 +468,46 @@ if(tabs && tabs.length){
   chosenWired = true;
 }
 
+/* ---------- PASSES 421 + 422: the readout flashes on a swap ----------
+   pipboy.js swaps the readout's paragraph by toggling the hidden
+   flags on .pip-readout-text (and rewrites the head's spans). This
+   only watches those flags: when the visible paragraph actually
+   changes, the readout box takes .pl-swap for one CSS flash +
+   settle (passes 421/422). The first observed change is the
+   owner's own init selection, seeded silently — the flash belongs
+   to the visitor's swaps, not to page load. Re-selecting the
+   standing door changes no flag, so it cannot flash. pipboy.js is
+   never touched; under reduced motion nothing is wired. */
+var pipReadout = document.querySelector(".pip-readout");
+var pipTexts = document.querySelectorAll(".pip-readout-text");
+var swapWired = false;
+if(pipReadout && pipTexts && pipTexts.length && !reduce
+    && typeof MutationObserver === "function"){
+  var pipVisible = -1, pipSeeded = false, pipSwapTimer = 0;
+  var pipVisibleIdx = function(){
+    for(var i = 0; i < pipTexts.length; i++) if(!pipTexts[i].hidden) return i;
+    return -1;
+  };
+  var pipSwapObs = new MutationObserver(function(){
+    var idx = pipVisibleIdx();
+    if(!pipSeeded){ pipSeeded = true; pipVisible = idx; return; }
+    if(idx < 0 || idx === pipVisible) return;
+    pipVisible = idx;
+    pipReadout.classList.remove("pl-swap");
+    void pipReadout.offsetWidth;
+    pipReadout.classList.add("pl-swap");
+    if(pipSwapTimer) clearTimeout(pipSwapTimer);
+    pipSwapTimer = setTimeout(function(){ pipReadout.classList.remove("pl-swap"); }, 650);
+  });
+  pipTexts.forEach(function(t){
+    pipSwapObs.observe(t, { attributes: true, attributeFilter: ["hidden"] });
+  });
+  swapWired = true;
+}
+
 window.__plTest = {
   passes: 340,
+  swapWired: swapWired,
   clockText: function(){ return plClockLast; },
   clockFormat: function(d){ return plClockText(d || new Date()); },
   shuffleWired: !!(reroll && grid),
