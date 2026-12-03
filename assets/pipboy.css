@@ -1,0 +1,160 @@
+/* =====================================================================
+   PIP-BOY UI (Dec 2): the Fallout band stops being a web page inside a
+   CRT costume and becomes the device interface — a STAT / ITEMS / DATA
+   tab row, list menus with a moving selection bar, detail readouts and
+   a persistent bottom status bar. Content is the band's own doors,
+   redistributed; no facts added. The CRT screen stack (scanlines,
+   grille, vignette, roll bar) lives in pass3.css and is untouched.
+
+   Degradation contract: every rule that hides or restacks content is
+   gated on .pip-on, a class pipboy.js adds only when it actually runs.
+   No JS = all panes stacked, all doors in their original grid, the log
+   at natural height: the band exactly as usable as before this file.
+   ===================================================================== */
+
+.era-fallout .pip-device{
+  position:relative;
+  border:3px solid #3a5f3a;
+  background:#0a120a;
+  box-shadow:inset 0 0 46px rgba(0,0,0,.78), 0 0 0 2px #060d06, 0 6px 24px rgba(0,0,0,.45);
+  padding:14px 16px 12px;
+  margin-top:6px;
+}
+/* bezel rivets: four corner bolts drawn into the frame */
+.era-fallout .pip-device::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(circle 4px at 12px 12px,#8fd996 1px,#3a5f3a 2px,#060d06 4px,transparent 5px),
+    radial-gradient(circle 4px at calc(100% - 12px) 12px,#8fd996 1px,#3a5f3a 2px,#060d06 4px,transparent 5px),
+    radial-gradient(circle 4px at 12px calc(100% - 12px),#8fd996 1px,#3a5f3a 2px,#060d06 4px,transparent 5px),
+    radial-gradient(circle 4px at calc(100% - 12px) calc(100% - 12px),#8fd996 1px,#3a5f3a 2px,#060d06 4px,transparent 5px);
+}
+
+/* ---------- tab row: STAT / ITEMS / DATA ---------- */
+.era-fallout .pip-tabs{
+  display:flex;gap:4px;flex-wrap:wrap;
+  border-bottom:2px solid #3a5f3a;
+  padding:0 2px;
+}
+.era-fallout .pip-tab{
+  appearance:none;-webkit-appearance:none;
+  font:inherit;font-size:17px;letter-spacing:3px;text-transform:uppercase;
+  color:#63d573;background:transparent;
+  border:2px solid transparent;border-bottom:0;
+  padding:11px 22px 9px;min-height:44px;cursor:pointer;
+  position:relative;top:2px;
+}
+.era-fallout .pip-tab:hover{color:#7dff8a}
+.era-fallout .pip-tab[aria-selected="true"]{
+  color:#7dff8a;background:#0d180d;
+  border-color:#3a5f3a;
+  box-shadow:inset 0 -3px 0 #7dff8a, inset 0 0 18px rgba(0,0,0,.6);
+  text-shadow:0 0 9px rgba(125,255,138,.65);
+}
+.era-fallout .pip-tab:focus-visible,
+.era-fallout .pip-row:focus-visible{
+  outline:2px solid #ffb000;outline-offset:2px;
+}
+
+/* ---------- panes ---------- */
+.era-fallout .pip-pane{padding:16px 4px 4px}
+.era-fallout .pip-pane:focus-visible{outline:2px solid #ffb000;outline-offset:-2px}
+.era-fallout .pip-device.pip-on .pip-pane[hidden]{display:none}
+.era-fallout .pip-pane-title{
+  font-size:13px;letter-spacing:4px;color:#63d573;font-weight:400;
+  border-bottom:1px dashed #3a5f3a;padding-bottom:7px;margin:0 0 13px;
+  text-transform:uppercase;
+}
+
+/* ---------- list menus + selection bar ---------- */
+.era-fallout .pip-list{
+  list-style:none;margin:0;padding:0;
+  border:2px solid #3a5f3a;background:#0d180d;
+}
+.era-fallout .pip-row{
+  display:flex;align-items:center;gap:14px;
+  padding:10px 12px;min-height:44px;cursor:pointer;
+  color:#7dff8a;border-bottom:1px solid rgba(58,95,58,.45);
+}
+.era-fallout .pip-row:last-child{border-bottom:0}
+.era-fallout .pip-row::before{
+  content:"";flex:0 0 14px;text-align:center;color:#0a120a;font-size:12px;
+}
+.era-fallout .pip-row-no{color:#ffb000;letter-spacing:1px;flex:0 0 auto}
+.era-fallout .pip-row-name{letter-spacing:.5px}
+.era-fallout .pip-row:hover{background:rgba(125,255,138,.08)}
+.era-fallout .pip-row[aria-selected="true"]{
+  background:#7dff8a;color:#0a120a;
+  box-shadow:inset 0 0 0 1px #0a120a;
+}
+.era-fallout .pip-row[aria-selected="true"]::before{content:"\25B8"}
+.era-fallout .pip-row[aria-selected="true"] .pip-row-no{color:#0a120a}
+
+/* ---------- STAT readout ---------- */
+.era-fallout .pip-readout{
+  border:2px solid #3a5f3a;background:#0d180d;
+  padding:13px 16px 11px;margin-top:14px;
+  box-shadow:inset 0 0 26px rgba(0,0,0,.65);
+}
+.era-fallout .pip-readout-head{
+  color:#ffb000;letter-spacing:1px;margin:0 0 8px;text-transform:uppercase;
+}
+.era-fallout .pip-readout-text{color:#a9e8ae;margin:0;line-height:1.55}
+.era-fallout .pip-device.pip-on .pip-readout-text[hidden]{display:none}
+
+/* ---------- ITEMS layout: list + the original door card as the record ---------- */
+.era-fallout .pip-items-layout{display:grid;gap:16px}
+@media (min-width:860px){
+  .era-fallout .pip-items-layout{grid-template-columns:minmax(250px,5fr) 7fr;align-items:start}
+}
+.era-fallout .pip-device.pip-on .pip-detail{display:block}
+.era-fallout .pip-device.pip-on .pip-detail .door{transform:none;margin:0}
+.era-fallout .pip-device.pip-on .pip-detail .door[hidden]{display:none}
+
+/* ---------- DATA log ---------- */
+.era-fallout .pip-device.pip-on .pip-log{
+  border:2px solid #3a5f3a;background:#0d180d;
+  max-height:430px;overflow:auto;padding:4px 16px;
+  scrollbar-color:#3a5f3a #0d180d;
+}
+.era-fallout .pip-entry{padding:12px 0 14px;border-bottom:1px dashed #3a5f3a}
+.era-fallout .pip-entry:last-child{border-bottom:0}
+.era-fallout .pip-entry-head{
+  color:#7dff8a;font-weight:400;letter-spacing:1px;margin:0 0 8px;
+  text-transform:uppercase;font-size:15px;
+}
+.era-fallout .pip-entry-no{color:#ffb000}
+.era-fallout .pip-entry p{color:#a9e8ae;line-height:1.55;margin:0 0 9px}
+.era-fallout .pip-entry p:last-child{margin-bottom:0}
+.era-fallout .pip-entry-cta .btn{margin:2px 8px 2px 0}
+
+/* ---------- bottom status bar ---------- */
+.era-fallout .pip-statusbar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;
+  border-top:2px solid #3a5f3a;margin-top:16px;padding-top:10px;
+  font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:#7dff8a;
+}
+.era-fallout .pip-sb-cell{padding:2px 14px;border-left:1px solid #3a5f3a}
+.era-fallout .pip-sb-cell:first-child{border-left:0;padding-left:0}
+.era-fallout .pip-sb-name{color:#ffb000}
+.era-fallout .pip-sb-sel{color:#a9e8ae}
+.era-fallout .pip-sb-clock{margin-left:auto;color:#63d573;border-left:1px solid #3a5f3a}
+
+/* ---------- motion: state changes are quick mechanical steps ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .era-fallout .pip-row{transition:background .12s steps(2,end),color .12s steps(2,end)}
+  .era-fallout .pip-tab{transition:color .12s steps(2,end)}
+}
+@media (prefers-reduced-motion:reduce){
+  .era-fallout .pip-row,.era-fallout .pip-tab{transition:none}
+}
+
+/* ---------- small screens: the device scales, tabs stay tappable ---------- */
+@media (max-width:640px){
+  .era-fallout .pip-device{padding:10px 9px 9px}
+  .era-fallout .pip-tab{font-size:14px;letter-spacing:2px;padding:11px 13px 9px}
+  .era-fallout .pip-pane{padding:13px 1px 2px}
+  .era-fallout .pip-row{gap:10px;padding:10px 9px}
+  .era-fallout .pip-sb-cell{padding:2px 9px}
+  .era-fallout .pip-sb-clock{margin-left:0}
+}
