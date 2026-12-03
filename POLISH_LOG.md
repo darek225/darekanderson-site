@@ -5131,3 +5131,264 @@ d1a/d1b) and AFTER (d2/d3/d4):
      390px widths, real mouse sweeps,
      press feel, the w95 caption faces in
      his real browser.
+
+## Batch 19 — passes 361–380
+
+Head of the batch: batch 18's three-item queue,
+in order, then the SEO heading retag the SEO
+lane assigned to this program, then this
+batch's own finds. The batch opened on the
+post-overnight tree (cmd-k, cd-follows,
+hero-memory, basement, notes-restyle, SEO, QA
+all merged forward first; HEAD == origin/main
+at 4890628 before any edit). Method: a
+five-part BEFORE census against the new home
+page (census19 a-e, rig at
+~/workspace/.plprobe19) killed candidates
+before any CSS was written; every surviving
+pass carries a BEFORE read showing the
+untreated state and an AFTER read showing the
+declared value in production computed styles.
+
+Queue verdicts:
+1. Pass 92's press-shadow split — DIAGNOSED,
+   REPAIRED, PROVEN. The CDP matched-styles
+   dump mid-press names pass 92's own :active
+   6px declaration as the cascade winner
+   (polish-loop.css, the pass 92 block): the
+   cascade was never wrong. A wall-clock
+   sampling series under a held press shows
+   the mechanism: the transform settles at
+   (2,2) by t=501ms while the box-shadow is
+   still mid-flight at 6.506px, settling at
+   6px at t=616ms. Pass 92's own transition
+   clocks are mismatched (box-shadow .2s vs
+   transform .12s), so under frame-starved
+   sampling the two properties desynchronize
+   and any single sample can catch the shadow
+   at a value belonging to neither state —
+   batch 18's "10px state value" was a sample
+   inside that window. Repair, inside the
+   pass 92 block: the :active rule now carries
+   transition:box-shadow .12s ease,transform
+   .12s ease, so the press-in lands as one
+   gesture; release still runs the base rule's
+   clocks (the shadow reopens over .2s).
+   Post-repair series: no split sample exists;
+   both properties land in the same sample
+   (t=1293: shadow 6px + transform (2,2)).
+2. Machines readout focusables — LEDGER
+   ONLY, no polish-side fix, per the brief.
+   Re-verified on the new tree: the readout
+   (.era-source .readout) is six p.row
+   elements (span.name + span.val) with ZERO
+   focusable descendants, so no :focus-within
+   inside it can ever fire. Precise markup
+   need, for the band's owner: give each row
+   a focusable descendant. Recommended: wrap
+   each row's contents in an anchor to that
+   system's own existing case page —
+   WILDCLASH ARENA -> work/wildclash.html,
+   DEAL SNIPERS -> work/deal-snipers.html,
+   ANDOLA -> work/andola.html, CONTINUOUS AI
+   -> work/continuous-ai.html, MUSE PC ->
+   work/muse-pc.html, FIELD NOTES ->
+   notes.html. Minimal alternative:
+   tabindex="0" on each p.row. Row links
+   change click behaviour (the rows are inert
+   today), which is why the choice is the
+   owner's, not this program's. Until the
+   markup lands, the :focus-within twins
+   (277/301 family and any blink focus hold)
+   stay STATED, and batch 18's "pass 762"
+   premise stays void.
+3. Pass 287 — stays CLOSED. TAGLINE_LINES is
+   still empty by Darek's order; not reopened.
+
+The retag (SEO lane's index item): the three
+era-doors headings are h2 now (index.html;
+News / Project Updates / Businesses — the
+fallout pip-detail door h3s stay h3, they sit
+under the h2 THREE DOORS). Fourteen polish
+selector lines moved h3 a -> h2 a with them,
+and a replication block in polish-loop.css
+re-states, once, the four declarations the
+headings and anchors used to receive from
+element selectors in sheets this program does
+not own (web2's door heading block, pass3's
+Tahoma family + anchor colour/underline +
+dotted focus outline, the sheen-fix sheet's
+:active filter kill — placed after pass 193's
+rule so the tie still goes to the kill, as
+the later-loaded sheet used to win it).
+Proof: a before/after census of ~45 computed
+properties x rest/hover/focus-visible/active
+x all three headings and anchors — identical
+except three diffs, all explained (one probe
+hover artifact, re-proven clean by a verified
+:hover spot read; one probe state flag; one
+transition mid-flight sample). Fallout
+tooling updated with it (polish-loop-harness
+check strings, work95-harness selector,
+sheen-capture selectors). Ledgered for a
+coordinated cleanup by their owners: the now
+dead h3 selectors at web2.css:451,
+pass3.css:390/391/964 and
+section-sheen-fix.css:43 — they match nothing
+on index.html anymore and were left untouched
+per file ownership. The study.html h1->h3
+skip is NOT home-scoped: ledgered plan —
+retag the book/essay entry titles in
+study.html and move the element selectors in
+that page's own sheets; it belongs to the
+study lane's ownership, not this batch.
+
+Own finds — the census killed, with BEFORE
+reads showing the state already treated:
+the gloss re-roll button in all three states
+(hover rim, inset press, orange focus ring
+all live), the stat's b on hover, the work
+card's rubber stamp on card hover (it rides
+the card tilt geometrically; a transform of
+its own would fight the tilt), the scrap
+entry number on scrap hover (already inks
+brick), the screed ghost's press (full ink
+triple + inset), the hero scroll cue's hover,
+the w95 door icon on door hover, the XP
+taskbar task's hover, the screed headline on
+screed press, the scrap h3 on scrap press,
+the fallout door button's hover (amber glow
+already), all three band buttons'
+:focus-visible (the batch-14 filter family),
+the card art's :focus-within grade, the XP
+caption buttons' press, the pip row number
+and name on row hover, the selected row at
+#doors (already full selected green), the
+device at #doors (arrival glow already in
+its shadow), the medieval button's hover
+(covered on paper at line 969 — but note the
+anomaly below), the pip tab's :focus-visible
+(pipboy.css's 2px outline). One false
+premise caught mid-batch: the first pass 373
+(selected tab holds lit at #doors) was
+written on a contaminated census read — the
+census clicked the ITEMS tab before reading,
+deselecting STAT; a fresh-arrival probe
+shows pipboy.css:48 already lands the
+selected tab lit green with its bloom. The
+pass was replaced before shipping with the
+status-bar selection's arrival hold, proven
+on a clean fresh-arrival BEFORE read. One
+probe artifact of my own: pass 361's first
+AFTER read failed because the stats sit
+below the fold at load and the mouse aimed
+off-viewport; scroll-first, the read is
+clean (hover verified in the same read).
+One anomaly ledgered, not acted on: the
+medieval .btn hover read filter:none in
+census19e despite the line-969 hover rule —
+suspect a probe overlap (the button's point
+under a neighbouring element); the rule
+exists and its :focus-visible twin read
+correctly in census19c. Batch 20 to verify
+with a hygiene read.
+
+- 361 PROVEN — stat hover: .src
+  rgba(255,255,255,.55) to rgb(11,118,196).
+  The selector carries .stats: the
+  section-header skin re-states the caption
+  at equal weight from a later sheet.
+- 362 PROVEN — stat :focus-visible (real
+  tab walk, :focus-visible matched): .src
+  to rgb(11,118,196). Lands the declaration
+  the shadowed pass at 1132 always aimed.
+- 363 PROVEN — card hover and
+  :focus-within: .idx letter-spacing .5px
+  to 1.5px.
+- 364 PROVEN — card hover and
+  :focus-within: .badge transform to
+  translateY(-2px), box-shadow to
+  rgba(0,16,64,.45) 0 4px 8px.
+- 365 PROVEN — card hover and
+  :focus-within: .xp-name text-shadow gains
+  rgba(255,255,255,.4) 0 0 7px, navy drop
+  kept.
+- 366 PROVEN — pip tab press (:active
+  verified): background rgba(125,255,138,.14),
+  color rgb(125,255,138), bloom
+  rgba(125,255,138,.5) 0 0 6px. BEFORE:
+  press read identical to hover.
+- 367 PROVEN — pip row press: wash
+  rgba(125,255,138,.08) to .2.
+- 368 PROVEN — pane :focus-within:
+  .pip-pane-title rgb(99,213,115) to
+  rgb(125,255,138) + bloom.
+- 369 PROVEN — device :focus-within:
+  .pip-sb-sel text-shadow none to
+  rgba(255,176,0,.5) 0 0 6px.
+- 370 PROVEN — device :focus-within:
+  .pip-sb-clock rgb(99,213,115) to
+  rgb(125,255,138).
+- 371 PROVEN — log entry hover (real DATA
+  tab click): .pip-entry-head
+  rgb(125,255,138) to rgb(255,176,0).
+- 372 PROVEN — session entries carry
+  animation pl-sessionstep; reduced-motion
+  emulation reads animation-name none (kill
+  entry in the RM block).
+- 373 PROVEN — fresh #doors arrival:
+  .pip-sb-sel text-shadow none to
+  rgba(255,176,0,.5) 0 0 6px.
+- 374 PROVEN — brutal cell press: figure
+  rgb(255,255,255) to rgb(255,59,48).
+  BEFORE: press read identical to hover.
+- 375 PROVEN — brutal cell press: transform
+  to translateY(1px); the base re-state
+  carries the shadow clock from line 1098
+  forward with the colour + transform clocks.
+- 376 PROVEN — terminal hover: .prompt
+  text-shadow none to rgba(0,255,0,.45)
+  0 0 7px.
+- 377 PROVEN — #contact arrival: .prompt
+  holds the same glow.
+- 378 PROVEN — line hover: the anchor takes
+  rgba(0,255,0,.45) 0 0 7px, joining pass
+  356's label glow. BEFORE: anchor flat
+  while the label glowed.
+- 379 PROVEN — #contact arrival: the
+  anchors hold the glow.
+- 380 PROVEN — seeded mini-deck on home:
+  .cdf-btn press transform to
+  translateY(1px), filter brightness(1.1)
+  to brightness(1.18).
+
+## Continuation state — after batch 19
+- Next pass number: 381.
+- Suites on the merged tree at ship:
+  polish-loop 717/0 (696 base + 21 new
+  checks for 361-380 incl. the 372 RM kill),
+  harness2 242/0 (empty-tagline contract
+  holds), harness3 41/0, home-polish 29/29,
+  bg 61/61, tank 11/11, work95 29/0.
+- Batch 20 candidate queue, ranked:
+  1. The machines readout twins (277/301 +
+     a blink focus hold) become provable
+     only if the band's owner lands the
+     ledgered markup (row anchors or
+     tabindex); check the DOM first.
+  2. The medieval .btn hover anomaly:
+     hygiene re-read (mouse parked, element
+     topmost at its point) to separate probe
+     overlap from a real shadowed rule.
+  3. Pass 287 reopens only if Darek
+     repopulates TAGLINE_LINES.
+  4. Dead-selector coordinated cleanup
+     (web2.css:451, pass3.css:390/391/964,
+     section-sheen-fix.css:43) — with those
+     sheets' owners, not from polish files.
+  5. The study.html heading skip — the
+     study lane's retag, plan ledgered in
+     this batch.
+  6. Lived checks remain Darek's: true
+     390px widths, real mouse sweeps, press
+     feel, deck behaviour on the live site.
