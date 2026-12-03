@@ -94,7 +94,21 @@ shipped captures.
   at 6.20:1; scores #fff 20.38:1; blue #57b6ff 9.26:1; amber 11.12:1;
   sublabels #c9c9c9 12.31:1; gloss on its new #050505 card 16.33:1.
   Body copy unchanged at 17.58:1. All ≥ 4.5:1.
-- **Regression:** `clipv3/harness3.js` 39/0 PASS on the final tree.
+- **Regression:** `clipv3/harness3.js` 39/0 PASS on the lane tree;
+  41/0 PASS on the merged tree (the clip-family merge added two checks).
+
+## Live proof
+
+Feature commit `35e04fd`, pushed to main as merge `d446654`. First
+verification round: production stayed byte-identical to the parent
+commit (`4f60ac0`) through 10 polls over ~6 minutes — the Vercel git
+webhook missed the push, the same failure three other lanes hit the
+same night. An empty darek225 re-trigger commit (`69c0f3b`, merged
+forward over the xbox-fidelity lane to main `14bff01`) fired the build;
+on the first poll after it, production `work/wildclash.html`,
+`assets/wildclash-terminator.css`, and `assets/wildclash-terminator.js`
+all hashed sha256-identical to the shipped files (Python requests,
+`www.darekanderson.me`).
 - **Captures** (`wc-arcade-captures/`, tool: `wc-arcade-capture.js`):
   `desktop-full.png`, `desktop-hero.png`, `mobile-390.png`,
   `nojs-hero.png`, `facts.json` — reviewed against the dossier mapping:
