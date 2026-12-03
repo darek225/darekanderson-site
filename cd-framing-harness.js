@@ -101,7 +101,7 @@ async function evalJs(expr) {
       const proj = {};
       for (const [k, b] of Object.entries(boxes)) proj[k] = T.projectBox(b);
       return { stage: { x: sr.x, y: sr.y, w: sr.width, h: sr.height }, canvas: { x: cr.x, y: cr.y, w: cr.width, h: cr.height },
-        vis, proj, deckC: T.boxCenterPx(T.fitBoxes.deck),
+        vis, proj, deckC: T.boxCenterPx(T.fitBoxes.deck), plain: T.boxes(),
         cam: { fov: T.camera.fov, z: T.camera.position.z, y: T.camera.position.y } };
     })()`);
     ok(m.stage.x === 0 && m.stage.y === 0 && m.stage.w === W && m.stage.h === H, "stage is full-viewport (got " + [m.stage.x, m.stage.y, m.stage.w, m.stage.h].join(",") + ")");
@@ -115,9 +115,24 @@ async function evalJs(expr) {
       "deck centre inside the visible rect (got " + m.deckC.px.toFixed(0) + "," + m.deckC.py.toFixed(0) + ")");
     ok(m.vis.x === 0 && m.vis.w === W && m.vis.h >= H - 130,
       "visible rect is the full canvas below the nav only (got x" + m.vis.x + " y" + m.vis.y + " " + m.vis.w + "x" + m.vis.h + ")");
+    /* CD-R3 geometry: the panel (moved right) must clear every
+       piece of furniture; the new stack must stand on the floor
+       and OUTSIDE the credenza (the old towers were inside it) */
+    const ov = (a, b) => a.min.x < b.max.x && a.max.x > b.min.x && a.min.y < b.max.y && a.max.y > b.min.y && a.min.z < b.max.z && a.max.z > b.min.z;
+    for (const [nm, b] of [["deck", m.plain.deck], ["lamp", m.plain.lamp], ["tower", m.plain.tower], ["left main", m.plain.speakers[0]], ["right main", m.plain.speakers[1]], ["sub", m.plain.sub]])
+      ok(!ov(m.plain.panel, b), "panel box clears the " + nm);
+    ok(Math.abs(m.plain.speakers[0].min.y) < 0.05 && Math.abs(m.plain.speakers[1].min.y) < 0.05,
+      "both mains stand on the floor (min.y " + m.plain.speakers[0].min.y.toFixed(2) + "/" + m.plain.speakers[1].min.y.toFixed(2) + ")");
+    ok(!ov(m.plain.speakers[0], m.plain.credenza) && !ov(m.plain.speakers[1], m.plain.credenza),
+      "mains clear the credenza (not inside the table)");
+    ok(Math.abs(m.plain.sub.min.y) < 0.05, "sub stands on the floor (min.y " + m.plain.sub.min.y.toFixed(2) + ")");
+    ok(!ov(m.plain.library, m.plain.credenza), "library hutch rests on the credenza top (no volume intersection)");
 
     if (W === 1438) {
       console.log("== panel interactions @1438x848");
+      const roomShot = await send("Page.captureScreenshot", { format: "png" });
+      fs.writeFileSync("/tmp/cd-r3-room-1438.png", Buffer.from(roomShot.data, "base64"));
+      console.log("  screenshot: /tmp/cd-r3-room-1438.png (room with the R3 stack)");
       const P0 = await evalJs("({v: window.__cdr3dTest.panel.textureVersion(), page: window.__cdr3dTest.panel.page(), mode: window.__cdr3dTest.panel.mode()})");
       ok(P0.v >= 1 && P0.page === "tracks" && P0.mode === "room", "panel booted on TRACKS in room mode (v" + P0.v + ")");
       // switch to LIBRARY via its tab button UV
@@ -135,6 +150,10 @@ async function evalJs(expr) {
       // the tab click also starts the focus flight; let it finish, then fly back
       for (let i = 0; i < 20; i++) { await new Promise(r2 => setTimeout(r2, 500)); if (await evalJs("window.__cdr3dTest.panel.mode()") === "panel") break; }
       ok(await evalJs("window.__cdr3dTest.panel.mode()") === "panel", "panel click flies the camera to face the panel");
+      await new Promise(r2 => setTimeout(r2, 700));
+      const panelShot = await send("Page.captureScreenshot", { format: "png" });
+      fs.writeFileSync("/tmp/cd-r3-panel-1438.png", Buffer.from(panelShot.data, "base64"));
+      console.log("  screenshot: /tmp/cd-r3-panel-1438.png (focused panel, legibility proof)");
       const vBefore = await evalJs("window.__cdr3dTest.panel.textureVersion()");
       // load the first library album by clicking its row
       const rowId = await evalJs("window.__cdr3dTest.panel.hitIds().find(id => id.indexOf('album:') === 0) || ''");
@@ -167,6 +186,49 @@ async function evalJs(expr) {
       for (let i = 0; i < 20; i++) { await new Promise(r2 => setTimeout(r2, 500)); if (await evalJs("window.__cdr3dTest.panel.mode()") === "panel") break; }
       ok(await evalJs("window.__cdr3dTest.panel.mode()") === "panel", "panel background click focuses the camera");
       await evalJs("window.__cdr3dTest.panel.unfocus()");
+      for (let i = 0; i < 20; i++) { await new Promise(r2 => setTimeout(r2, 500)); if (await evalJs("window.__cdr3dTest.panel.mode()") === "room") break; }
+
+      console.log("== speaker cones @1438x848 (CD-R3)");
+      const coneRest = await evalJs("window.__cdr3dTest.cones.state()");
+      ok(coneRest.every(d => Math.abs(d.z) < 0.005), "cones rest on their baffles with no drive (" + coneRest.map(d => d.kind + ":" + d.z.toFixed(3)).join(" ") + ")");
+      await evalJs("window.__cdr3dTest.cones.drive(1, 1, 1)");
+      await new Promise(r2 => setTimeout(r2, 1100));
+      const coneOn = await evalJs("window.__cdr3dTest.cones.state()");
+      const coneShot = await send("Page.captureScreenshot", { format: "png" });
+      fs.writeFileSync("/tmp/cd-r3-cones-on.png", Buffer.from(coneShot.data, "base64"));
+      console.log("  screenshot: /tmp/cd-r3-cones-on.png (cones driven)");
+      const dzOf = (kind) => Math.max(...coneOn.filter(d => d.kind === kind).map((d, i) => d.z - coneRest.filter(x => x.kind === kind)[i].z));
+      const dzSub = dzOf("sub"), dzWoofer = dzOf("woofer"), dzMid = dzOf("mid");
+      ok(dzSub > 0.08, "sub cone travels on drive (" + dzSub.toFixed(3) + " of 0.16 max)");
+      ok(dzWoofer > 0.04 && dzWoofer < dzSub, "woofer cone travels, less than the sub (" + dzWoofer.toFixed(3) + " of 0.10 max)");
+      ok(dzMid > 0.003 && dzMid < dzWoofer, "mid cone travels, least of all (" + dzMid.toFixed(3) + " of 0.04 max)");
+      await evalJs("window.__cdr3dTest.cones.drive(0, 0, 0)");
+      /* poll for the settle: the loop clamps dt at 0.05/frame, so
+         under SwiftShader's few-fps the release takes longer in
+         wall-clock than the 1.2s a real GPU needs — wait for the
+         state, not a fixed delay */
+      let coneOff = await evalJs("window.__cdr3dTest.cones.state()");
+      for (let i = 0; i < 40 && !coneOff.every(d => Math.abs(d.z) < 0.02); i++) { await new Promise(r2 => setTimeout(r2, 500)); coneOff = await evalJs("window.__cdr3dTest.cones.state()"); }
+      ok(coneOff.every(d => Math.abs(d.z) < 0.02), "cones settle back to rest when the drive stops");
+
+      console.log("== library @1438x848 (CD-R3)");
+      ok(await evalJs("window.__cdr3dTest.library.count()") === 26, "library shelves all 26 albums as covers");
+      await evalJs("window.__cdr3dTest.library.open()");
+      for (let i = 0; i < 24; i++) { await new Promise(r2 => setTimeout(r2, 500)); if (await evalJs("window.__cdr3dTest.library.mode()") === "library") break; }
+      ok(await evalJs("window.__cdr3dTest.library.mode()") === "library", "library camera flight lands on the bookcase");
+      await new Promise(r2 => setTimeout(r2, 700));
+      const libShot = await send("Page.captureScreenshot", { format: "png" });
+      fs.writeFileSync("/tmp/cd-r3-library-1438.png", Buffer.from(libShot.data, "base64"));
+      console.log("  screenshot: /tmp/cd-r3-library-1438.png (library open, 26 covers)");
+      const covers = await evalJs("window.__cdr3dTest.library.covers()");
+      const loadedNow = await evalJs("window.__cdr3dTest.library.loadedIndex()");
+      const pickIdx = covers[covers.length - 1] === loadedNow ? covers[0] : covers[covers.length - 1];
+      await evalJs("window.__cdr3dTest.library.clickCover(" + pickIdx + ")");
+      let libLoaded = -1;
+      for (let i = 0; i < 60 && libLoaded !== pickIdx; i++) { await new Promise(r2 => setTimeout(r2, 500)); libLoaded = await evalJs("window.__cdr3dTest.library.loadedIndex()"); }
+      ok(libLoaded === pickIdx, "cover click loads its album into the deck (album " + pickIdx + ")");
+      for (let i = 0; i < 24; i++) { await new Promise(r2 => setTimeout(r2, 500)); if (await evalJs("window.__cdr3dTest.library.mode()") === "room") break; }
+      ok(await evalJs("window.__cdr3dTest.library.mode()") === "room", "cover click flies the camera back to the room");
     }
     if (W === 1438) {
       const shot = await send("Page.captureScreenshot", { format: "png" });
