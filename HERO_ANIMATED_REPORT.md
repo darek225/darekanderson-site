@@ -199,3 +199,23 @@ ambient move from the existing family plays and settles back.
 The animated Detroit idle remains unshipped for the reason it
 has failed four times: the generator will not hold his face,
 and the bar — his bar — does not move.
+
+## 8. Ship record
+
+Lane commits `a4748d2` (round 1) and `0acd3ec` (amendment round),
+authored as darek225, merged forward over the advancing
+origin/main (XMB UI lane) and pushed to main as `4b47f94`
+(round 1) and `fac6072` (amendment round). **Live verification,
+Dec 2 2026, ~19:2x ET:** production `assets/android-hero.js`
+sha256 `c02a3e4adc34cb9d…` is byte-identical to the shipped
+merged tree — the gaze/zone/drift machinery is gone from the
+served player (the served file contains no `function evalZone`,
+no `GAZE_ROT`, and carries the `lifePar stays {0,0}` retirement
+note) — and this report serves from production in its amended
+form. One deploy note: the `fac6072` push produced no Vercel
+build (the newest deployment stayed the pre-push one for ~15
+minutes; files unique to the push 404'd); an empty darek225
+commit (`0d948e7`) re-triggered the integration and the
+deployment went Ready and live on the next check. Harness
+numbers in §6 were re-run on the merged tree before the push
+(harness2 230/8, harness3 39/0).

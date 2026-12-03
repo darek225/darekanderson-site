@@ -178,7 +178,7 @@ for (const p of PROJECTS) {
 /* ---------------- search index ---------------- */
 const PAGES = [
   "index.html", "news.html", "updates.html", "businesses.html", "notes.html",
-  "story.html", "study.html", "resume.html",
+  "story.html", "study.html", "resume.html", "contact.html",
   ...PROJECTS.map(p => p.page),
 ];
 function pageTitle(html) {
