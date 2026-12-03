@@ -5740,3 +5740,188 @@ no new animations were introduced this batch.
   7. Lived checks remain Darek's: true 390px
      widths, real mouse sweeps, press feel,
      deck behaviour on the live site.
+
+## Batch 22 — passes 421–440
+
+Census (rig ~/workspace/.plprobe22, census22 a/b/c/c2):
+the ITEMS pane woken by a verified tab click (door
+636x348, batch-20's figure) and read at rest, hover
+and press; STAT/ITEMS row no/name press reads; the
+swap sampled live across a real selection change;
+plus an outside bench. Census A's first run was
+contaminated and is NOT evidence: reads taken
+against a smooth scroll still in flight (the tab
+click landed at stale coordinates, the pane never
+woke, hover reads came back flat while press reads
+taken after the scroll settled were true). Census B
+re-took every read with the scroll slept out, the
+rect re-read, and elementFromPoint verifying the
+cursor before any value was trusted. Queue verdicts:
+
+- ITEMS census — DONE, and it carried the batch:
+  the door record's paragraphs were flat in every
+  state (#a9e8ae at rest, hover and press), the
+  door .no flat at its resting fringe composite,
+  the door ground press-flat beyond pass 15's
+  hover, the row no/name press-flat beyond their
+  hover treatments (both panes), the DATA entry
+  press-flat beyond pass 412's wash.
+- Swap flash — DESIGNED AND SHIPPED (passes
+  421/422): the BEFORE sample showed a live swap
+  changing nothing measurable (opacity 1, filter
+  none, animation none, shadow static, +130ms
+  identical). polish-loop.js observes the readout
+  texts' hidden flags only; the first observed
+  change is pipboy's init selection and is seeded
+  silently, a re-select of the standing door
+  changes no flag and cannot flash, and the whole
+  hook is unwired under reduced motion.
+- Machines readout twins + scraps' :focus-within
+  families: STILL GATED (ledger-check only; the
+  batch-19 markup specs stand for the owners).
+- Pass 287 stays CLOSED (tagline list empty by
+  Darek's order).
+- Dead-selector cleanup + study retag: other
+  owners' (ledger-check only). web2.css:451 is
+  ALIVE — excluded.
+- Census kills (already treated, BEFORE reads on
+  file): news ghost-button hover (colour + filter
+  move), brutal cell figure on cell hover (inks
+  red), medieval stamp on scrap hover (straightens
+  from its resting tilt), teletext fbadge hover
+  (lifts 2px), era-doors door press (the sheen
+  pop), pane title at press (its press read is
+  pass 368's focus-within state — mousedown
+  focuses the pane), machines value colour at row
+  press (turns white, owner's rule).
+
+Proof-phase findings (diagnosed before repair):
+- Passes 425/439 first read back at the resting
+  ink: pass3.css:459 locks the door ink with
+  color:#a9e8ae!important. Repaired by answering
+  the lock in kind (!important at higher
+  specificity, the pass-384 precedent) and
+  re-proven, rest state restored after blur.
+- Pass 434 first read back at pass 403's 8px:
+  403's keyboard glow is scoped through the pane
+  ID, and an ID-level rule masks a class-level
+  press rule whenever the pane holds focus.
+  Repaired by scoping 434 through the same ID
+  (+:active outranks :focus-within there) and
+  re-proven with the pane deliberately focused;
+  on release the head settles back to 403.
+
+Passes:
+- 421 PROVEN — the readout screen flashes on a
+  swap: .pl-swap lands on a real selection change
+  only, box animation pl-swapflash, class gone
+  after the settle; no flash at load, none on a
+  re-select, none under reduced motion.
+- 422 PROVEN — the swapped-in text settles:
+  pl-swapsettle on the visible paragraph and the
+  head; sampled opacity dips to .25 (the
+  keyframe's own from-value) mid-swap.
+- 423 PROVEN — row no at press (both panes):
+  text-shadow 7px/.55 to 0 0 10px
+  rgba(255,176,0,.8).
+- 424 PROVEN — row name at press (both panes):
+  letter-spacing 1.1px to 1.5px.
+- 425 PROVEN — door text on door hover: colour
+  #a9e8ae to #c9f5cd (!important, see findings).
+- 426 PROVEN — door text at press: pass3 fringe
+  restated + 0 0 9px rgba(125,255,138,.5)
+  appended.
+- 427 PROVEN — door .no on door hover: fringe
+  restated, glow layer to 0 0 11px
+  rgba(255,176,0,.9).
+- 428 PROVEN — door .no at press: glow layer to
+  0 0 14px rgba(255,176,0,.95).
+- 429 PROVEN — door ground at press: pass 15's
+  composite restated, outer rim .22 to .4
+  (!important answering !important).
+- 430 PROVEN — DATA entry at press: background
+  .05 to rgba(125,255,138,.13).
+- 431 PROVEN — entry head at press: text-shadow
+  none to 0 0 7px rgba(255,176,0,.55).
+- 432 PROVEN — status selection on device hover
+  (focus outside the device): text-shadow none
+  to 0 0 6px rgba(255,176,0,.5); both spans
+  inherit it (read on the no span).
+- 433 PROVEN — selection name on device hover:
+  letter-spacing 1.5px to 2.1px (pass 409's
+  step, the count's twin).
+- 434 PROVEN — readout head at press: text-shadow
+  8px/.55 to 0 0 11px rgba(255,176,0,.75)
+  (ID-scoped, see findings).
+- 435 PROVEN — readout box at press: pass 417's
+  composite restated, rim .14 to
+  rgba(125,255,138,.26) at 18px.
+- 436 PROVEN — readout text at press:
+  text-shadow none to 0 0 6px
+  rgba(125,255,138,.45).
+- 437 PROVEN — machines value on row hover:
+  text-shadow none to 0 0 7px
+  rgba(255,255,255,.45).
+- 438 PROVEN — XP OPEN line on hover: colour
+  #256b1e to #1c5417 (pass 400's ink, for the
+  hand as well as the keyboard).
+- 439 PROVEN — door text under door
+  :focus-within: colour to #c9f5cd (!important,
+  see findings); rest restored after blur.
+- 440 PROVEN — door h3 at press: 387's fringe
+  composite restated, glow layers to
+  0 0 12px rgba(125,255,138,1) +
+  0 0 30px rgba(125,255,138,.75).
+
+Reduced motion: the swap hook is never wired
+(the JS reduce guard) and .pip-readout.pl-swap
++ its text/head children joined the RM
+animation kill list; the batch's five new
+transition clocks (.pip-detail .door p,
+.pip-detail .door .no, .pip-sb-sel,
+.pip-sb-sel-name, .pip-entry-head) joined the
+RM transition kill list.
+
+## Continuation state — after batch 22
+- Next pass number: 441.
+- Suites on the merged tree at ship:
+  polish-loop 783/0 (759 base + 24 new checks
+  for 421-440 incl. the RM entries and the
+  stub-DOM swap grace), harness2 242/0
+  (empty-tagline contract holds), harness3
+  41/0, home-polish 29/29, bg 61/61, tank
+  11/11, work95 29/0.
+- Batch 23 candidate queue, ranked:
+  1. Session-row ink: the DATA session rows'
+     colour was flat #a9e8ae at rest, hover
+     and press (census C2) while their ground
+     took 410/411 — the ink brighten (to
+     #c9f5cd on hover) is censused and ready;
+     its clock re-state must preserve the
+     owner's background steps clock.
+  2. Machines readout twins (277/301 + blink
+     focus hold) and the scraps' :focus-within
+     families — still gated on owner markup
+     (row anchors/tabindex; a focusable per
+     scrap). Check the DOMs first; ledgered
+     specs stand.
+  3. Pass 287 reopens only if Darek
+     repopulates TAGLINE_LINES.
+  4. Dead-selector coordinated cleanup
+     (pass3.css:390/391/964,
+     section-sheen-fix.css:43) — with those
+     sheets' owners, not from polish files.
+     web2.css:451 is alive (fallout door
+     headings) — do not let a cleanup pass
+     sweep it.
+  5. The study.html heading retag — the
+     study lane's, plan ledgered in batch 19.
+  6. The readout head's no/name spans at
+     press (434 took the head as a block; the
+     spans' own press reads are uncensused),
+     and the status bar's selection spans at
+     device press — census before treating.
+  7. Lived checks remain Darek's: true 390px
+     widths, real mouse sweeps, press feel,
+     the swap flash's feel on a real click,
+     live deck behaviour.
