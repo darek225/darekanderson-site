@@ -52,8 +52,8 @@ Every offending rule lives in polish-loop.css; none in pass3.css, xmb-ui.css, se
 
 ## Ship record
 
-Branch `sheen-fix`: recovered-WIP commit `82a1018`, merge of origin/main `fa3337f` (conflict resolved as above), then this report + captures. Merged to main and pushed; production bytes live-verified (see below).
+Branch `sheen-fix`: recovered-WIP commit `82a1018`, merge of origin/main `fa3337f` (conflict resolved as above), report + captures commit, pushed to main at `c067438` (ls-remote confirmed).
 
 ## Live proof
 
-_(filled at ship time)_
+Dec 2, ~22:3x ET, minutes after the push (no lag this time): production `assets/section-sheen-fix.css` returns 200 with sha256 `e1492d62c34a…` (2,297 bytes), byte-identical to the shipped file; production `/` serves the stylesheet link, positioned after `polish-loop.css` in the chain.
