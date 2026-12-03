@@ -1,0 +1,116 @@
+{
+  "scrollW": 390,
+  "innerW": 390,
+  "docOverflow": 0,
+  "resultCount": 20,
+  "statusText": "20 results for “dowser”.",
+  "rects": {
+    "h1": {
+      "x": 14,
+      "y": 88.4375,
+      "width": 362,
+      "height": 38
+    },
+    "gloss": {
+      "x": 14,
+      "y": 134.4375,
+      "width": 362,
+      "height": 69.75
+    },
+    "label": {
+      "x": 14,
+      "y": 228.1875,
+      "width": 362,
+      "height": 23.25
+    },
+    "input": {
+      "x": 14,
+      "y": 259.4375,
+      "width": 362,
+      "height": 256
+    },
+    "btn": {
+      "x": 14,
+      "y": 523.4375,
+      "width": 362,
+      "height": 49.625
+    },
+    "status": {
+      "x": 14,
+      "y": 588.0625,
+      "width": 362,
+      "height": 23.25
+    },
+    "hint": {
+      "x": 14,
+      "y": 5138.46875,
+      "width": 362,
+      "height": 65.4375
+    },
+    "firstTitle": {
+      "x": 27.796875,
+      "y": 684.875,
+      "width": 334.40625,
+      "height": 23.921875
+    },
+    "firstExcerpt": {
+      "x": 27.796875,
+      "y": 713.59375,
+      "width": 334.40625,
+      "height": 116.25
+    },
+    "firstKind": {
+      "x": 27.796875,
+      "y": 640.3125,
+      "width": 334.40625,
+      "height": 17.84375
+    },
+    "firstCard": {
+      "x": 14,
+      "y": 627.3125,
+      "width": 362,
+      "height": 217.125
+    },
+    "navBrand": {
+      "x": 12,
+      "y": 18,
+      "width": 145.375,
+      "height": 44
+    },
+    "navLink": {
+      "x": 12,
+      "y": 68,
+      "width": 65.203125,
+      "height": 44
+    }
+  },
+  "styles": {
+    "body": {
+      "background-color": "rgb(11, 110, 194)",
+      "font-family": "Verdana, Geneva, Tahoma, sans-serif"
+    },
+    "input": {
+      "color": "rgb(18, 48, 63)",
+      "background-color": "rgb(255, 255, 255)"
+    },
+    "title": {
+      "color": "rgb(11, 95, 165)"
+    },
+    "excerpt": {
+      "color": "rgb(18, 48, 63)"
+    },
+    "kind": {
+      "color": "rgb(11, 118, 196)"
+    },
+    "status": {
+      "color": "rgb(82, 109, 125)"
+    },
+    "hint": {
+      "color": "rgb(82, 109, 125)"
+    },
+    "h1": {
+      "color": "rgb(18, 48, 63)",
+      "font-size": "38px"
+    }
+  }
+}

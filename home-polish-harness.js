@@ -114,17 +114,39 @@ const sleep = ms => new Promise(r2 => setTimeout(r2, ms));
     [".era-gloss .kicker", ".p3-orbit", "badge over // EST. 2026 kicker"],
     ["#work .card .badge", ".p3-orbit", "badge over ANDOLA card pill"],
     ["#study .sec-title", ".p3-orbit", "badge over FROM THE STUDY title"],
-    ["#doors .door--fund p", ".p3-orbit", "badge over DOOR I text"],
+    ["#doors .pip-row", ".p3-orbit", "badge over DOOR I row", "window.__pipTest && __pipTest.tab(0)"],
     ["footer .prompt", ".p3-orbit", "badge over footer terminal prompt"],
-    ["#doors .door--aud p", ".hire-pill", "HIRE ME over DOOR III text"],
-    ["#doors .door--aud p", ".to-top", "TOP over DOOR III text"]
+    ["#doors .door--aud p", ".hire-pill", "HIRE ME over DOOR III text", "window.__pipTest && (__pipTest.tab(1), __pipTest.select(2))"],
+    ["#doors .door--aud", ".to-top", "TOP over DOOR III card", "window.__pipTest && (__pipTest.tab(1), __pipTest.select(2))"]
   ];
-  for (const [tsel, csel, label] of cases) {
+  for (const [tsel, csel, label, setup] of cases) {
+    /* Pip-Boy UI (Dec 2): the door cards now live in the device's ITEMS
+       pane, hidden until their door is selected — a hidden card has no
+       geometry to put under the chrome. Cases with a setup step drive
+       the device (via its own test hook) to the state where the target
+       is on screen; the assertions are unchanged.
+       Two cases also changed TARGET, on measured geometry: the device
+       insets the door cards, so DOOR I's card text no longer reaches
+       the left orbit badge (card column starts x=567; badge ends x=84)
+       — that scenario moved to the band's full-width STAT list rows
+       (x 80..1184), which reach the badge and are guard candidates
+       themselves (li). The TOP case now targets the DOOR III CARD
+       (.door, itself a guard candidate): its text paragraph stops at
+       x=1169, 13px short of the TOP button (left=1182), and the list
+       row's 1184 only ties the guard's strict >2px inset rule — the
+       card's own box (right=1186) clears it. The HIRE case keeps the
+       DOOR III paragraph: the wider hire pill (left=1147) overlaps
+       it by 22px. */
+    if (setup) await evalJs(`(() => { ${setup}; return true; })()`);
     const res = await evalJs(`(() => new Promise(done => {
       const t = document.querySelector("${tsel}"), c = document.querySelector("${csel}");
       if (!t || !c) { done({ missing: true }); return; }
       const cr = c.getBoundingClientRect();
-      window.scrollBy(0, t.getBoundingClientRect().top - cr.top);
+      /* instant, not the page's smooth scrollBy: in this frame-starved
+         sandbox the animated scroll can take seconds to commit, and the
+         poll below measures the settled state — same reasoning as the
+         frozen transitions in the release check at the bottom. */
+      window.scrollTo({ top: window.scrollY + t.getBoundingClientRect().top - cr.top, behavior: "instant" });
       /* poll: headless frames/transition can lag; the settled state is what counts */
       let waited = 0;
       const iv = setInterval(() => {
@@ -132,7 +154,12 @@ const sleep = ms => new Promise(r2 => setTimeout(r2, ms));
         const tr = t.getBoundingClientRect(), cr2 = c.getBoundingClientRect();
         const inter = tr.left < cr2.right && tr.right > cr2.left && tr.top < cr2.bottom && tr.bottom > cr2.top;
         const op = parseFloat(getComputedStyle(c).opacity);
-        if ((c.classList.contains("p3-chrome-clear") && op <= 0.15) || waited >= 3000) {
+        /* exit on clear only once THIS target is the one under the chrome:
+           the guard clears for any of its 50+ candidate texts, and during
+           the (possibly animated) scroll other text can clear the chrome
+           before this target arrives — exiting then made the geometry
+           sanity read a mid-scroll frame (Pip-Boy layout exposed the race). */
+        if ((c.classList.contains("p3-chrome-clear") && op <= 0.15 && inter) || waited >= 3000) {
           clearInterval(iv);
           done({ inter, opacity: getComputedStyle(c).opacity, cleared: c.classList.contains("p3-chrome-clear"), waited });
         }
