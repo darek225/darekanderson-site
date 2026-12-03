@@ -19,12 +19,12 @@
   "title": {
     "rect": {
       "x": 40,
-      "y": 477.59375,
+      "y": 302.15625,
       "width": 310,
       "height": 39.890625,
-      "top": 477.59375,
+      "top": 302.15625,
       "right": 350,
-      "bottom": 517.484375,
+      "bottom": 342.046875,
       "left": 40
     },
     "font-family": "Oswald, Arial, sans-serif",
@@ -35,12 +35,12 @@
   "gloss": {
     "rect": {
       "x": 40,
-      "y": 529.484375,
+      "y": 354.046875,
       "width": 310,
       "height": 89.75,
-      "top": 529.484375,
+      "top": 354.046875,
       "right": 350,
-      "bottom": 619.234375,
+      "bottom": 443.796875,
       "left": 40
     },
     "font-family": "\"PT Serif\", Georgia, serif",
@@ -50,12 +50,12 @@
   "screen": {
     "rect": {
       "x": 38,
-      "y": 667.234375,
+      "y": 512.796875,
       "width": 314,
       "height": 406.828125,
-      "top": 667.234375,
+      "top": 512.796875,
       "right": 352,
-      "bottom": 1074.0625,
+      "bottom": 919.625,
       "left": 38
     },
     "background-color": "rgba(0, 0, 0, 0)",
@@ -66,12 +66,12 @@
   "unitCase": {
     "rect": {
       "x": 12,
-      "y": 406.15625,
+      "y": 238.71875,
       "width": 366,
-      "height": 724.90625,
-      "top": 406.15625,
+      "height": 737.90625,
+      "top": 238.71875,
       "right": 378,
-      "bottom": 1131.0625,
+      "bottom": 976.625,
       "left": 12
     },
     "background-image": "linear-gradient(rgb(220, 210, 176), rgb(207, 196, 165) 55%, rgb(194, 180, 140))",
@@ -83,12 +83,12 @@
   "lampIndex": {
     "rect": {
       "x": 36,
-      "y": 1104.0625,
+      "y": 949.625,
       "width": 13,
       "height": 13,
-      "top": 1104.0625,
+      "top": 949.625,
       "right": 49,
-      "bottom": 1117.0625,
+      "bottom": 962.625,
       "left": 36
     },
     "animation-name": "fm-lamp"
@@ -109,12 +109,12 @@
   "rollbar": {
     "rect": {
       "x": 38,
-      "y": 1467.19580078125,
+      "y": 1332.19580078125,
       "width": 314,
       "height": 140,
-      "top": 1467.19580078125,
+      "top": 1332.19580078125,
       "right": 352,
-      "bottom": 1607.19580078125,
+      "bottom": 1472.19580078125,
       "left": 38
     },
     "animation-name": "fm-roll",
@@ -123,12 +123,12 @@
   "contentsName": {
     "rect": {
       "x": 76.921875,
-      "y": 741.625,
+      "y": 587.1875,
       "width": 164.171875,
       "height": 25.90625,
-      "top": 741.625,
+      "top": 587.1875,
       "right": 241.09375,
-      "bottom": 767.53125,
+      "bottom": 613.09375,
       "left": 76.921875
     },
     "font-family": "Monofonto, \"Share Tech Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
@@ -229,12 +229,12 @@
   "footerBand": {
     "rect": {
       "x": 12,
-      "y": 1463.9375,
+      "y": 1002.625,
       "width": 366,
-      "height": 734.0625,
-      "top": 1463.9375,
+      "height": 730.0625,
+      "top": 1002.625,
       "right": 378,
-      "bottom": 2198,
+      "bottom": 1732.6875,
       "left": 12
     },
     "background-color": "rgb(29, 78, 137)",
@@ -243,12 +243,12 @@
   "footNavLink": {
     "rect": {
       "x": 32,
-      "y": 2047.75,
+      "y": 1582.4375,
       "width": 63.734375,
       "height": 42.625,
-      "top": 2047.75,
+      "top": 1582.4375,
       "right": 95.734375,
-      "bottom": 2090.375,
+      "bottom": 1625.0625,
       "left": 32
     },
     "color": "rgb(58, 51, 42)",
@@ -257,12 +257,12 @@
   "contactTitle": {
     "rect": {
       "x": 32,
-      "y": 1524.375,
+      "y": 1059.0625,
       "width": 326,
       "height": 35.6875,
-      "top": 1524.375,
+      "top": 1059.0625,
       "right": 358,
-      "bottom": 1560.0625,
+      "bottom": 1094.75,
       "left": 32
     },
     "font-family": "Oswald, Arial, sans-serif",
