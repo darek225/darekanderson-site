@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/web2.css"><link rel="stylesheet" href="assets/pass2.css"><link rel="stylesheet" href="assets/pass3.css"><link rel="stylesheet" href="assets/alive.css"><link rel="stylesheet" href="assets/imagery2.css"><link rel="stylesheet" href="assets/story-album.css">
+<link rel="stylesheet" href="assets/web2.css"><link rel="stylesheet" href="assets/pass2.css"><link rel="stylesheet" href="assets/pass3.css"><link rel="stylesheet" href="assets/alive.css"><link rel="stylesheet" href="assets/imagery2.css"><link rel="stylesheet" href="assets/story-album.css"><link rel="stylesheet" href="assets/story-garage.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Darek Anderson">
 <meta property="og:url" content="https://darekanderson-site.vercel.app/story.html">
@@ -54,18 +54,61 @@
     </nav>
   </header>
 
+  <!-- THE GARAGE: one dingy room. The pinboard wall carries every sheet
+       from the old album page, word for word; the bench below it holds
+       the toolbox, and the landscaper's keepsake lives in its drawer. -->
+  <div class="garage" id="garage">
+
+    <div class="gr-light" aria-hidden="true">
+      <div class="gr-cord"></div>
+      <div class="gr-socket"></div>
+      <div class="gr-bulb"></div>
+      <div class="gr-glow"></div>
+      <div class="gr-cone"></div>
+      <div class="gr-shade"></div>
+      <div class="gr-dust"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+    <button class="gr-chain" id="gr-chain" type="button" aria-pressed="false" aria-label="Pull chain: switch the shop light between bright and dim">
+      <span class="gr-chain-line" aria-hidden="true"></span>
+      <span class="gr-chain-tag" aria-hidden="true">PULL</span>
+    </button>
+
+    <div class="gr-decor gr-shelf" aria-hidden="true">
+      <div class="gr-can gr-can-a"></div>
+      <div class="gr-can gr-can-b"></div>
+      <div class="gr-jar"></div>
+      <div class="gr-plank"></div>
+    </div>
+    <div class="gr-decor gr-crates" aria-hidden="true">
+      <div class="gr-crate gr-crate-a"></div>
+      <div class="gr-crate gr-crate-b"></div>
+    </div>
+
+    <!-- tools hang on their own pegboard strip on the wall, right of the board -->
+    <div class="gr-tools" aria-hidden="true">
+      <svg class="tool tool-hammer" viewBox="0 0 60 120" focusable="false"><defs><linearGradient id="gm-h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f979c"/><stop offset=".45" stop-color="#d7dde0"/><stop offset=".55" stop-color="#aeb6ba"/><stop offset="1" stop-color="#5c6265"/></linearGradient><linearGradient id="gw-h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a4a26"/><stop offset=".5" stop-color="#b07a3f"/><stop offset="1" stop-color="#5e3719"/></linearGradient></defs><path d="M28 4 q2 6 4 0" fill="none" stroke="#3c3f41" stroke-width="2.4"/><rect x="26.4" y="34" width="7" height="80" rx="3" fill="url(#gw-h)" stroke="#40260f" stroke-width="1"/><path d="M8 14 q-3 10 3 15 l7 4 -2 -8 q14 -6 28 0 l-2 8 7 -4 q6 -5 3 -15 q-4 -7 -13 -4 q-9 2 -18 0 q-9 -3 -13 4z" fill="url(#gm-h)" stroke="#33373a" stroke-width="1.2"/><rect x="24" y="28" width="12" height="10" rx="2" fill="url(#gm-h)" stroke="#33373a" stroke-width="1"/></svg>
+      <svg class="tool tool-wrench" viewBox="0 0 50 130" focusable="false"><defs><linearGradient id="gm-w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d8489"/><stop offset=".5" stop-color="#cfd6da"/><stop offset="1" stop-color="#565b5e"/></linearGradient></defs><path d="M23 4 q2 6 4 0" fill="none" stroke="#3c3f41" stroke-width="2.4"/><path d="M33 12 a13 13 0 1 0 6 18 l-8 -3 -1 -9z" fill="url(#gm-w)" stroke="#33373a" stroke-width="1.2"/><path d="M24 38 q-3 34 1 62 q1 14 5 16 q4 -2 5 -16 q4 -28 -1 -62 q-5 -4 -10 0z" fill="url(#gm-w)" stroke="#33373a" stroke-width="1.2"/></svg>
+      <svg class="tool tool-driver" viewBox="0 0 40 130" focusable="false"><defs><linearGradient id="gm-d" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f979c"/><stop offset=".5" stop-color="#d7dde0"/><stop offset="1" stop-color="#5c6265"/></linearGradient><linearGradient id="gh-d" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8e2f1d"/><stop offset=".5" stop-color="#c8502f"/><stop offset="1" stop-color="#6e2013"/></linearGradient></defs><path d="M18 4 q2 6 4 0" fill="none" stroke="#3c3f41" stroke-width="2.4"/><rect x="17" y="12" width="6" height="52" fill="url(#gm-d)" stroke="#33373a" stroke-width=".8"/><path d="M20 62 l4 6 h-8z" fill="#45494c"/><path d="M11 74 q0 -6 9 -6 t9 6 l2 34 q0 14 -11 14 t-11 -14z" fill="url(#gh-d)" stroke="#4d1509" stroke-width="1"/><path d="M15 76 l1 40 M20 75 l0 42 M25 76 l-1 40" stroke="rgba(0,0,0,.28)" stroke-width="1.6"/></svg>
+      <svg class="tool tool-pliers" viewBox="0 0 60 120" focusable="false"><defs><linearGradient id="gm-p" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f979c"/><stop offset=".5" stop-color="#d7dde0"/><stop offset="1" stop-color="#5c6265"/></linearGradient></defs><path d="M28 4 q2 6 4 0" fill="none" stroke="#3c3f41" stroke-width="2.4"/><path d="M24 12 l7 2 -2 16 -6 2z M36 12 l-7 2 2 16 6 2z" fill="url(#gm-p)" stroke="#33373a" stroke-width="1"/><circle cx="30" cy="38" r="6.5" fill="url(#gm-p)" stroke="#33373a" stroke-width="1"/><path d="M26 42 q-8 34 -13 62 q-1 8 4 9 q5 0 7 -8 l6 -52z M34 42 q8 34 13 62 q1 8 -4 9 q-5 0 -7 -8 l-6 -52z" fill="#37414a" stroke="#1d2329" stroke-width="1"/></svg>
+      <svg class="tool tool-saw" viewBox="0 0 200 90" focusable="false"><defs><linearGradient id="gm-s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d1d5"/><stop offset=".6" stop-color="#9aa3a8"/><stop offset="1" stop-color="#6d7478"/></linearGradient><linearGradient id="gw-s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a4a26"/><stop offset=".5" stop-color="#b07a3f"/><stop offset="1" stop-color="#5e3719"/></linearGradient></defs><path d="M8 6 q4 4 6 0" fill="none" stroke="#3c3f41" stroke-width="2.4"/><path d="M14 14 L150 10 L148 44 L138 40 L134 46 L128 40 L122 46 L116 40 L110 46 L104 40 L98 46 L92 40 L86 46 L80 40 L74 46 L68 40 L62 46 L56 40 L50 46 L44 40 L38 46 L32 40 L26 46 L20 40 L14 44z" fill="url(#gm-s)" stroke="#4a5054" stroke-width="1"/><path d="M150 8 q26 -2 30 14 q3 14 -6 24 q-8 9 -22 6 l-4 -16 q10 -2 12 -10 q2 -9 -10 -10z M158 20 q-6 8 -2 16 q3 6 10 4 q6 -8 2 -16 q-4 -6 -10 -4z" fill="url(#gw-s)" stroke="#40260f" stroke-width="1.2"/></svg>
+    </div>
+
   <main id="main">
 
   <!-- THE RESEARCHER -->
   <section class="chapter ch-researcher" aria-labelledby="story-title">
-    <div class="opener">
-      <p class="entry-no">THE RESEARCHER</p>
-      <h1 class="chapter-title" id="story-title">The Researcher</h1>
-      <p class="chapter-gloss">The maker behind the logbook.</p>
-      <div class="double-rule" aria-hidden="true"></div>
-    </div>
+    <div class="board">
+    <div class="sheet sheet-title" style="--rot:-.4deg">
+      <div class="opener">
+        <p class="entry-no">THE RESEARCHER</p>
+        <h1 class="chapter-title" id="story-title">The Researcher</h1>
+        <p class="chapter-gloss">The maker behind the logbook.</p>
+        <div class="double-rule" aria-hidden="true"></div>
+      </div>
       <svg class="ix-doodle" width="120" height="34" viewBox="0 0 120 34" aria-hidden="true" focusable="false"><path d="M6 22 Q 34 4 62 18 T 114 12" fill="none" stroke="#8a5a2b" stroke-width="2.4" stroke-linecap="round"/><path d="M104 6 L 115 11 L 106 20" fill="none" stroke="#8a5a2b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 6 l 2.2 4.4 4.8.7 -3.5 3.4.8 4.8 -4.3-2.3 -4.3 2.3.8-4.8 -3.5-3.4 4.8-.7 Z" fill="#e9b949" stroke="#8a5a2b" stroke-width="1.4" stroke-linejoin="round"/></svg>
-<nav class="contents-spread" aria-label="Contents">
+    </div>
+
+<nav class="contents-spread sheet sheet-contents" style="--rot:.7deg" aria-label="Contents">
     <div class="contents-head">
       <h2>Contents</h2>
       <p class="contents-note">NOW FIRST &middot; THEN THE BACKSTORY &middot; THE STUDY</p>
@@ -80,30 +123,30 @@
     </ul>
   </nav>
     <div class="chapter-body">
-      <figure class="photo-frame photo-frame-researcher">
+      <figure class="photo-frame photo-frame-researcher board-photo">
         <img src="assets/photos/researcher-darek.jpg" alt="Darek with friends on a red pickup truck at a mountain overlook" width="1120" height="840" loading="eager" fetchpriority="high">
         <figcaption class="photo-caption">PLATE 01, DAREK WITH FRIENDS ON A RED PICKUP TRUCK AT A MOUNTAIN OVERLOOK</figcaption>
         <p class="plate-actions"><button class="plate-btn" type="button" data-plate-view>VIEW</button></p>
       </figure>
 
-      <div class="story-block" id="right-now">
+      <div class="story-block sheet" id="right-now" style="--rot:-1deg">
         <p class="entry-no">RIGHT NOW</p>
         <p>I&rsquo;m at CPCC, switching into the AI degree. I&rsquo;m working on all my apps and growing the landscape business. Other than that I keep things simple: time with my friends.</p>
       </div>
 
-      <div class="story-block" id="how-i-work">
+      <div class="story-block sheet" id="how-i-work" style="--rot:.8deg">
         <p class="entry-no">HOW I WORK</p>
         <p>AI is the builder. I am the one who decides what gets built and whether it is any good.</p>
         <p>AI lets me be the dreamer instead of getting stuck being the builder.</p>
         <p>I move fast on the ones worth building.</p>
       </div>
 
-      <div class="story-block" id="off-the-clock">
+      <div class="story-block sheet" id="off-the-clock" style="--rot:-.6deg">
         <p class="entry-no">OFF THE CLOCK</p>
         <p>I keep things simple. Outside the work, most of my time goes to my friends. I drive a 1988 Chevy S10, and I am usually looking at trucks, project cars, tools, or sound systems I do not need.</p>
       </div>
 
-      <p class="entry-no" id="backstory">THE BACKSTORY</p>
+      <p class="entry-no board-label" id="backstory">THE BACKSTORY</p>
       <nav class="stop-nav" aria-label="Backstory stops">
         <button class="stop-chip" type="button" data-stop="tl-landscaper" aria-label="Stop 1: The landscaper">1</button>
         <button class="stop-chip" type="button" data-stop="tl-band" aria-label="Stop 2: The band">2</button>
@@ -113,20 +156,14 @@
         <button class="stop-chip" type="button" data-stop="tl-ai" aria-label="Stop 6: Coding with AI">6</button>
       </nav>
       <ol class="timeline">
-        <li class="timeline-entry" id="tl-landscaper">
+        <li class="timeline-entry sheet" id="tl-landscaper" style="--rot:-1.1deg">
           <p class="timeline-date">AGE 16</p>
           <h2 class="timeline-title">The landscaper</h2>
           <p>Working with my hands came first: landscaping jobs, done myself, years before any of the software existed.</p>
           <p class="keepsake-row"><button class="keepsake-btn" type="button" aria-expanded="true" aria-controls="keep-landscaper">DETAILS <span class="keep-mark" aria-hidden="true">+</span></button></p>
-          <div class="keepsake" id="keep-landscaper">
-            <p class="keep-line">Owner, Andola Landscape Services &middot; Nov 2025 to present &middot; Matthews, NC</p>
-            <ul class="keep-xref">
-              <li><a href="work/andola.html"><span class="kx-name">Andola</span></a></li>
-              <li><a href="notes.html#note-bought-out-partner"><span class="kx-name">Bought out my partner</span> <span class="kx-date">OCT 15, 2026</span></a></li>
-            </ul>
-          </div>
+          <p class="keep-note">The case file is in the toolbox drawer on the bench below.</p>
         </li>
-        <li class="timeline-entry" id="tl-band">
+        <li class="timeline-entry sheet" id="tl-band" style="--rot:.9deg">
           <p class="timeline-date">2020–2024</p>
           <h2 class="timeline-title">The band</h2>
           <p>Played in a band through school. The first thing I built was with other people, on stage.</p>
@@ -141,7 +178,7 @@
             </ul>
           </div>
         </li>
-        <li class="timeline-entry" id="tl-swim">
+        <li class="timeline-entry sheet" id="tl-swim" style="--rot:-.8deg">
           <p class="timeline-date">HIGH SCHOOL</p>
           <h2 class="timeline-title">Swim captain</h2>
           <p>Swim team captain.</p>
@@ -155,7 +192,7 @@
             </ul>
           </div>
         </li>
-        <li class="timeline-entry" id="tl-met">
+        <li class="timeline-entry sheet" id="tl-met" style="--rot:1deg">
           <p class="timeline-date">UNC CHARLOTTE</p>
           <h2 class="timeline-title">ME to MET</h2>
           <p>I started in Mechanical Engineering, switched to Mechanical Engineering Technology at UNC Charlotte because I wanted a hands-on, tangible education, and learn by building the thing, not modeling it.</p>
@@ -167,7 +204,7 @@
             </ul>
           </div>
         </li>
-        <li class="timeline-entry" id="tl-cpcc">
+        <li class="timeline-entry sheet" id="tl-cpcc" style="--rot:-.9deg">
           <p class="timeline-date">CPCC, NOW</p>
           <h2 class="timeline-title">CPCC, AI degree</h2>
           <p>I am at Central Piedmont Community College now, switching into the AI degree. I am aiming at the AI industry.</p>
@@ -179,11 +216,11 @@
             </ul>
           </div>
         </li>
-        <li class="timeline-entry" id="tl-ai">
+        <li class="timeline-entry sheet" id="tl-ai" style="--rot:.7deg">
           <p class="timeline-date">AUG 2026</p>
           <h2 class="timeline-title">Coding with AI</h2>
           <p>I started coding with AI in August 2026. I had used AI a ton since it came out, and used it a lot for Andola; one of my first real uses was making invoice templates. About two months in, this logbook is the result: one operating business and seven software systems, most of them running without me.</p>
-          <figure class="photo-frame timeline-photo">
+          <figure class="photo-frame timeline-photo board-photo">
             <img src="assets/photos/hero-darek.jpg" alt="Darek Anderson standing in front of red rock desert formations" width="840" height="1120" loading="lazy">
             <figcaption class="photo-caption">Darek Anderson standing in front of red rock desert formations</figcaption>
             <p class="plate-actions"><button class="plate-btn" type="button" data-plate-view>VIEW</button></p>
@@ -199,28 +236,60 @@
         </li>
       </ol>
 
-      <div class="thesis-card">
+      <div class="thesis-card sheet" style="--rot:-.5deg">
       <p>The thread through all of it: having the capability to design and build any system or solution with simply a thought is the largest advancement in human productivity. That&rsquo;s the real utility I&rsquo;m testing: how much one person can do when building stops being the bottleneck. I believe advancement never truly regresses once an idea is brought into the world.</p>
       </div>
-      <p>CPCC: switching into the AI degree.</p>
-      <p class="resume-line"><a class="cta-btn cta-btn-inline" href="resume.html">Read the resume</a></p>
+      <div class="sheet sheet-tail" style="--rot:.5deg">
+        <p>CPCC: switching into the AI degree.</p>
+        <p class="resume-line"><a class="cta-btn cta-btn-inline" href="resume.html">Read the resume</a></p>
+      </div>
     </div>
+    </div><!-- /.board -->
   </section>
+
+  <!-- THE BENCH: the landscaper's case file lives in the toolbox drawer -->
+  <div class="bench" aria-label="Workbench">    <div class="bench-top" aria-hidden="true"></div>
+    <div class="toolbox" id="toolbox">
+      <button class="toolbox-lid" id="toolbox-lid" type="button" aria-expanded="true" aria-controls="keep-landscaper">
+        <span class="toolbox-handle" aria-hidden="true"></span>
+        <span class="toolbox-latch" aria-hidden="true"></span>
+        <span class="toolbox-name">TOOLBOX &middot; DETAILS</span>
+        <span class="toolbox-latch" aria-hidden="true"></span>
+      </button>
+      <div class="toolbox-drawer" id="toolbox-drawer">
+        <div class="keepsake" id="keep-landscaper">
+          <p class="keep-line">Owner, Andola Landscape Services &middot; Nov 2025 to present &middot; Matthews, NC</p>
+          <ul class="keep-xref">
+            <li><a href="work/andola.html"><span class="kx-name">Andola</span></a></li>
+            <li><a href="notes.html#note-bought-out-partner"><span class="kx-name">Bought out my partner</span> <span class="kx-date">OCT 15, 2026</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="bench-props" aria-hidden="true">
+      <div class="gr-oilcan"></div>
+      <div class="gr-rag"></div>
+      <div class="gr-mug"></div>
+    </div>
+    <div class="bench-legs" aria-hidden="true"></div>
+  </div>
 
   <!-- FROM THE STUDY (restored from the v4 logbook's Study chapter) -->
   <section class="chapter ch-study" aria-labelledby="study-title">
-    <div class="opener">
-      <p class="entry-no">N&ordm; 04</p>
-      <h2 class="chapter-title" id="study-title">From The Study</h2>
-      <p class="chapter-gloss">What I&rsquo;m thinking. Realm names provisional.</p>
-      <div class="double-rule" aria-hidden="true"></div>
+    <div class="sheet sheet-study-head" style="--rot:-.4deg">
+      <div class="opener">
+        <p class="entry-no">N&ordm; 04</p>
+        <h2 class="chapter-title" id="study-title">From The Study</h2>
+        <p class="chapter-gloss">What I&rsquo;m thinking. Realm names provisional.</p>
+        <div class="double-rule" aria-hidden="true"></div>
+      </div>
     </div>
-    <div class="chapter-body">
-      <div class="study-entry">
+    <div class="study-sheets">
+      <div class="study-entry sheet" style="--rot:.8deg">
         <p class="study-head"><span class="row-name">Universal Schematic</span> <span class="stamp">BOOK IN PROGRESS</span> <span class="stamp">IN PROGRESS</span></p>
         <p>A book about my AI thesis and systems thinking. A draft exists; the language is being revised.</p>
               </div>
-      <div class="study-entry">
+      <div class="study-entry sheet" style="--rot:.7deg">
         <p class="study-head"><span class="row-name">Essays and discourse</span> <span class="stamp">ONGOING</span></p>
         <p>Longer writing on the ideas in The Hypothesis: what AI is actually good for, found empirically. Published here as field notes grow into essays.</p>
       </div>
@@ -230,13 +299,13 @@
   </main>
 
   <footer class="chapter ch-contact" id="contact" aria-labelledby="contact-title">
-    <div class="opener">
-      <p class="entry-no">CONTACT</p>
-      <h2 class="chapter-title" id="contact-title">Contact</h2>
-      <p class="chapter-gloss">Get in touch.</p>
-      <div class="double-rule" aria-hidden="true"></div>
-    </div>
-    <div class="chapter-body">
+    <div class="sheet sheet-contact" style="--rot:-.3deg">
+      <div class="opener">
+        <p class="entry-no">CONTACT</p>
+        <h2 class="chapter-title" id="contact-title">Contact</h2>
+        <p class="chapter-gloss">Get in touch.</p>
+        <div class="double-rule" aria-hidden="true"></div>
+      </div>
       <p>Darek Anderson, Matthews, North Carolina.</p>
       <ul class="contact-list">
         <li><span class="link-label">Email:</span> <a href="mailto:darek.m.anderson@gmail.com">darek.m.anderson@gmail.com</a></li>
@@ -246,12 +315,15 @@
         <li><span class="link-label">X:</span> <a href="https://x.com/Darek_225">@Darek_225</a></li>
       </ul>
     </div>
-  
+
     <nav class="foot-nav" aria-label="Site"><a href="index.html">Home</a><a href="index.html#work">Work</a><a href="notes.html">Notes</a><a href="study.html">Study</a><a href="story.html">Story</a><a href="resume.html">Resume</a><a href="#">Back to top</a></nav>
   </footer>
 
+  <div class="gr-floor" aria-hidden="true"></div>
+  </div><!-- /.garage -->
+
 </div><!-- /.page -->
 <script src="assets/enhance.js" defer></script>
-<script src="assets/kit.js" defer></script><script src="assets/pass3.js" defer></script><script src="assets/alive.js" defer></script><script src="assets/story.js" defer></script>
+<script src="assets/kit.js" defer></script><script src="assets/pass3.js" defer></script><script src="assets/alive.js" defer></script><script src="assets/story.js" defer></script><script src="assets/story-garage.js" defer></script>
 <script src="assets/toys.js"></script></body>
 </html>
