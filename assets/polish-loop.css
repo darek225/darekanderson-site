@@ -3320,6 +3320,282 @@ body.t-gloss .era-xp ::selection{
 body.t-gloss .era-source ::selection{
   background:#f60; color:#000}
 
+/* ===== PASS 321 — the footer badge presses in =====
+   The teletext badge lifts for the hand (pass
+   17's family: translateY(-2px), yellow border,
+   the inverted block) but a press changed
+   nothing — proven twice with :active verified:
+   the press computed byte-identical to the
+   hover. The badge now dips back to the glass
+   and takes an inset shade, the press the rest
+   of the footer already speaks. Its transition
+   list grows the shadow channel so the dip
+   lands as one motion. */
+body.t-gloss .era-teletext .fbadge{transition:transform .16s ease,
+  border-color .16s ease,box-shadow .16s ease}
+body.t-gloss .era-teletext .fbadge:active{
+  transform:translateY(0);
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.45)}
+
+/* ===== PASS 322 — the screed warms on landing =====
+   Arriving at #notes flashes the title (pass
+   232's targetflash) and settles the headline,
+   but the paper block itself computed its exact
+   rest shadow at the hash — proven flat against
+   its no-hash read, twice. On :target the
+   screed keeps its rest shadow and gains the
+   band's brick as a hairline ring and a low
+   warmth, joining the landing the title already
+   announces. */
+body.t-gloss .era-news:target .screed{
+  box-shadow:0 4px 14px rgba(18,48,63,.18),
+  0 0 0 1px rgba(122,31,31,.35),
+  0 0 24px rgba(122,31,31,.18)}
+
+/* ===== PASS 323 — the Fallout door rims on landing =====
+   The doors' headings step phosphor on :target
+   (pass 251) while the door block itself stayed
+   at its rest inset — proven flat in the
+   arrival basket. The door now takes a phosphor
+   rim and a low outer glow for the landing,
+   restating its inset so the CRT depth keeps
+   its shape. The declaration carries !important
+   because pass3 locks the rest shadow with
+   !important (its line 456) — the first version
+   of this pass shipped without it and the
+   arrival read proved it dead on contact; the
+   repair follows pass 262's precedent. */
+body.t-gloss .era-fallout:target .door{
+  box-shadow:inset 0 0 30px rgba(0,0,0,.7),
+  0 0 0 1px rgba(125,255,138,.4),
+  0 0 18px rgba(125,255,138,.15)!important}
+
+/* ===== PASS 324 — the Pip-Boy frame notices the hand =====
+   The device frame had no polish rule of its
+   own at all — the band's other surfaces answer
+   hover, press and landing, the big glass sat
+   inert under the hand. On hover the frame
+   keeps its full factory stack and adds a
+   whisper of phosphor outside the glass. Pass
+   325's landing light is written after this
+   block and outranks it when both hold. */
+body.t-gloss .era-fallout .pip-device:hover{
+  box-shadow:0 0 46px rgba(0,0,0,.78) inset,
+  0 0 0 2px #060d06,0 6px 24px rgba(0,0,0,.45),
+  0 0 14px rgba(125,255,138,.1)}
+
+/* ===== PASS 325 — the Pip-Boy frame lights on landing =====
+   The arrival twin of 324, at landing strength:
+   arriving at #doors, the device frame takes
+   the fuller phosphor spill while the doors
+   rim (323) and the headings step around it.
+   The factory stack is restated verbatim; only
+   the spill is new. */
+body.t-gloss .era-fallout:target .pip-device{
+  box-shadow:0 0 46px rgba(0,0,0,.78) inset,
+  0 0 0 2px #060d06,0 6px 24px rgba(0,0,0,.45),
+  0 0 22px rgba(125,255,138,.16)}
+
+/* ===== PASS 326 — the screed lifts for the hand =====
+   The study scraps lift their paper on hover
+   (pass 12's family); the news screed — the
+   page's other great paper block — answered a
+   hover with nothing at all: transform and
+   shadow proven identical to rest. The screed
+   now rises 2px on a deepened shadow, in its
+   own broadsheet register (no rotation — a
+   newspaper does not tilt). Its transition is
+   stated here; no earlier sheet gives it one. */
+body.t-gloss .era-news .screed{transition:box-shadow .2s ease,
+  transform .2s ease}
+body.t-gloss .era-news .screed:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 26px rgba(18,48,63,.26)}
+
+/* ===== PASS 327 — the screed lifts for the keyboard =====
+   The focus twin of 326: tabbing into the
+   screed's buttons raises the same paper by the
+   same measure, so the keyboard reader gets the
+   lift the hand gets. :focus-within only — the
+   block carries real links, so the state can
+   always fire. */
+body.t-gloss .era-news .screed:focus-within{
+  transform:translateY(-2px);
+  box-shadow:0 10px 26px rgba(18,48,63,.26)}
+
+/* ===== PASS 328 — the work card lifts for the keyboard =====
+   A work card lifts for the hand (web2's
+   translateY(-4px) rotate(-.3deg)) and its
+   OPEN step answers focus (pass 291's family),
+   but the card's own body never rose for the
+   keyboard: no :focus-within self rule exists
+   in any sheet — grep-proven. The lift is
+   restated verbatim on :focus-within, so
+   tabbing into a card raises the card the hand
+   raises. */
+body.t-gloss .era-xp .card:focus-within{
+  transform:translateY(-4px) rotate(-.3deg)}
+
+/* ===== PASS 329 — the ticker rests under the hand =====
+   The kit marquee scrolls its track (w2-marquee)
+   straight through the reader's pointer —
+   proven running at rest and under a verified
+   hover alike. The track now pauses while the
+   hand is on the strip, the oldest courtesy a
+   ticker can pay. The marquee is aria-hidden
+   decoration; nothing but the motion changes. */
+.kit-marquee:hover .kit-marquee-track{
+  animation-play-state:paused}
+
+/* ===== PASS 330 — the close caption presses like its row =====
+   Pass 298 dipped the plain caption buttons
+   (min, max) to brightness(.9) on press and
+   deliberately left the close button out; the
+   close button's press instead re-reads its
+   hover brighten (proven: brightness(1.25)
+   under a held press) — the one button in the
+   row that pushes back when pushed. It now
+   takes the row's dip. */
+body.t-gloss .era-xp .xp-b.xp-close:active{
+  filter:brightness(.92)}
+
+/* ===== PASS 331 — the console cursor holds on landing =====
+   This slot first held a :focus-visible light
+   for the XP task button — killed in proofing:
+   the taskbar is an aria-hidden replica and
+   the task is a span, so the state can never
+   fire (the machines twins' lesson, queue item
+   2). The slot goes to a state that fires
+   daily: the readout's blinking block at
+   #machines. The tray colon holds on landing
+   (309); the console cursor blinked through
+   every arrival. It now holds solid at the
+   hash, grep-proven absent from all sheets
+   before. */
+body.t-gloss .era-source:target .readout .blink{
+  animation:none; opacity:1}
+
+/* ===== PASS 332 — the gloss band selects in its own blue =====
+   The selection set closed at 320 claimed
+   every chromatic band — but the gloss band
+   itself, the hero's own ground, had no
+   ::selection rule in any sheet (grep-proven):
+   selecting the headline blocked in browser
+   blue over the Detroit glass. The band now
+   selects in the site's own link blue, the
+   colour its source lines ink (pass 1547's
+   #0b76c4), white text on top. */
+body.t-gloss .era-gloss ::selection{
+  background:#0b76c4; color:#fff}
+
+/* ===== PASS 333 — the door's button pre-lights for the keyboard =====
+   This slot first restated the Win95 door's
+   grown shadow on :focus-within — killed in
+   proofing: pass 33 already owns that exact
+   declaration (!important, line 306), and a
+   batch does not recount an old pass. The
+   slot goes to the one keyboard light the
+   Fallout doors still lacked: pass 339 gives
+   the door's button a half glow when the hand
+   hovers the door; with focus inside the door
+   the button now takes the same half glow, so
+   the keyboard's eye finds the action too.
+   The brackets (pass 292's family) frame it.
+   !important against pass3's lock on this
+   button's shadow (its line 841). */
+body.t-gloss .era-fallout .door:focus-within .btn{
+  box-shadow:0 0 8px rgba(255,176,0,.3)!important}
+
+/* ===== PASS 334 — the door's button warms on landing =====
+   This slot first restated pass 137's amber
+   bloom on the button's :focus-visible —
+   killed in proofing: pass 154 already owns
+   that exact declaration, and a batch does
+   not recount an old pass. The slot goes to
+   the one door state still dark: the landing.
+   At #doors the headings step phosphor (251),
+   the door rims (323) and the chip holds
+   (pass 216's family), while the button sat
+   at its rest glow. It now warms one step —
+   the bloom widens and deepens, the inset
+   restated — for the length of the stay.
+   !important against pass3's lock on this
+   button's shadow (its line 841), and the
+   declaration is written after pass 333's so
+   the landing wins while both states hold. */
+body.t-gloss .era-fallout:target .door .btn{
+  box-shadow:0 0 16px rgba(255,176,0,.38),
+  inset 0 0 8px rgba(255,176,0,.12)!important}
+
+/* ===== PASS 335 — the screed headline inks for the hand =====
+   The scrap's title inks on hover (311); the
+   screed's headline — the news band's biggest
+   type — kept its navy under a hovered screed
+   (proven: rgb(18,48,63), the rest colour, at
+   a settled hover). The headline now steps to
+   the band's brick #7a1f1f while the screed is
+   hovered, its diamond already turning (pass
+   115's family). A colour transition is stated
+   here; the headline had none. */
+body.t-gloss .era-news .screed .big{transition:color .25s ease}
+body.t-gloss .era-news .screed:hover .big{color:#7a1f1f}
+
+/* ===== PASS 336 — the console cursor holds while you read =====
+   The machines readout ends its FIELD NOTES
+   row with a blinking block (web2's w2-blink).
+   The tray colon steadies for the hand and the
+   landing (309/310); the console cursor blinked
+   on through the row you were reading. On row
+   hover the block now holds solid — same
+   courtesy, second console. */
+body.t-gloss .era-source .readout .row:hover .blink{
+  animation:none; opacity:1}
+
+/* ===== PASS 337 — the stat lifts for the keyboard =====
+   A gloss stat lifts 3px for the hand (the
+   section-header XMB treatment) and takes its
+   full glow on :focus-visible (pass 943's
+   block) — but the glow lands without the lift:
+   that block sets shadow only. The lift is
+   restated on :focus-visible, guarded off
+   :active so the press (pass 1316's dip) keeps
+   the last word while both hold. */
+body.t-gloss .era-gloss .stat:focus-visible:not(:active){
+  transform:translateY(-3px)}
+
+/* ===== PASS 338 — the screed's button pre-lights =====
+   The start pill pre-lights for the approaching
+   pointer and keyboard (296/315); inside the
+   screed, the button waited dark until the hand
+   was on it. While the screed is hovered, its
+   button now takes a half-step brightness —
+   the approach light, at approach strength —
+   standing down the moment the hand or a press
+   is on the button itself. */
+body.t-gloss .era-news .screed:hover .btn:not(:hover):not(:active){
+  filter:brightness(1.05)}
+
+/* ===== PASS 339 — the door's button pre-lights =====
+   The Fallout twin of 338: hovering a door
+   brings its button to a half glow (8px at
+   .30, against the full 14px at .55 of pass
+   137's own hover), so the eye finds the
+   action before the hand commits. !important
+   against pass3's lock on this button's
+   shadow (its line 841) — the first proof
+   read the rest stack under a verified door
+   hover, and the fix follows passes 323/333. */
+body.t-gloss .era-fallout .door:hover .btn:not(:hover):not(:active){
+  box-shadow:0 0 8px rgba(255,176,0,.3)!important}
+
+/* ===== PASS 340 — the screed headline inks for the keyboard =====
+   The closing twin of 335: with focus inside
+   the screed, the headline takes the same
+   brick step the hover gives it, so the
+   keyboard reader's eye lands on the same
+   warmed headline. Three hundred and forty. */
+body.t-gloss .era-news .screed:focus-within .big{color:#7a1f1f}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss .hero h1 .alt,.reroll.pl-spin,#grid.pl-shuffle .card,
