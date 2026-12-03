@@ -48,7 +48,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const waitNav = (page, ms) => page.waitForFunction(
   () => location.pathname.endsWith("basement.html"), { timeout: ms || 30000 })
   .then(() => true).catch(() => false);
-const BASE = "http://127.0.0.1:8947";
+const BASE = "http://127.0.0.1:8963";
 
 async function typeCmd(page, selector, cmd) {
   await page.evaluate((sel, c) => {
@@ -62,7 +62,7 @@ async function typeCmd(page, selector, cmd) {
 const consoleOut = (page, sel) => page.evaluate(s => document.querySelector(s).textContent, sel);
 
 (async () => {
-  await new Promise(r => server.listen(8947, r));
+  await new Promise(r => server.listen(8963, r));
   const browser = await puppeteer.launch({ executablePath: CHROME, args: ["--no-sandbox"] });
   const page = await browser.newPage();
   await page.setViewport({ width: 1280, height: 900 });
