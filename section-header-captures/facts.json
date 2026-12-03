@@ -1,0 +1,455 @@
+{
+  "themes": {
+    "top": {
+      "theme": "detroit",
+      "hookSections": [
+        "detroit",
+        "ps3",
+        "aero",
+        "win95",
+        "source",
+        "xp",
+        "news",
+        "study",
+        "fallout",
+        "brutal",
+        "teletext"
+      ],
+      "topClass": "kit-top sh-detroit",
+      "barBg": "linear-gradient(rgba(11, 24, 40, 0.78), rgba(7, 16, 28, 0.68))",
+      "barBgColor": "rgba(0, 0, 0, 0)",
+      "barRadius": "4px",
+      "barBorder": "1px solid rgba(159, 208, 255, 0.3)",
+      "linkColor": "rgb(255, 255, 255)",
+      "linkBg": "none",
+      "linkBgColor": "rgba(159, 208, 255, 0.2)",
+      "linkFont": "\"SCE-PS3 Rodin LATIN\", Rodin, Frutiger, \"Myriad Pro\", \"Source Sans 3\", \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+      "wordColor": {
+        "color": "rgb(234, 244, 252)"
+      },
+      "clockDisplay": {
+        "display": "block"
+      },
+      "docOverflow": -15,
+      "expected": "detroit",
+      "settledAs": "detroit"
+    },
+    "gloss": {
+      "theme": "ps3",
+      "hookSections": [
+        "detroit",
+        "ps3",
+        "aero",
+        "win95",
+        "source",
+        "xp",
+        "news",
+        "study",
+        "fallout",
+        "brutal",
+        "teletext"
+      ],
+      "topClass": "kit-top sh-ps3",
+      "barBg": "none",
+      "barBgColor": "rgba(0, 0, 0, 0)",
+      "barRadius": "999px",
+      "barBorder": "0px none rgba(159, 208, 255, 0.3)",
+      "linkColor": "rgb(255, 255, 255)",
+      "linkBg": "none",
+      "linkBgColor": "rgba(159, 208, 255, 0.2)",
+      "linkFont": "Verdana, Geneva, sans-serif",
+      "wordColor": {
+        "color": "rgb(234, 244, 252)"
+      },
+      "clockDisplay": {
+        "display": "block"
+      },
+      "docOverflow": -15,
+      "expected": "ps3",
+      "settledAs": "ps3"
+    },
+    "tank": {
+      "theme": "aero",
+      "hookSections": [
+        "detroit",
+        "ps3",
+        "aero",
+        "win95",
+        "source",
+        "xp",
+        "news",
+        "study",
+        "fallout",
+        "brutal",
+        "teletext"
+      ],
+      "topClass": "kit-top sh-aero",
+      "barBg": "linear-gradient(rgba(255, 255, 255, 0.92), rgba(178, 228, 250, 0.78))",
+      "barBgColor": "rgb(255, 255, 255)",
+      "barRadius": "999px",
+      "barBorder": "1px solid rgb(18, 48, 63)",
+      "linkColor": "rgb(255, 255, 255)",
+      "linkBg": "none",
+      "linkBgColor": "rgb(11, 118, 196)",
+      "linkFont": "Verdana, Geneva, sans-serif",
+      "wordColor": {
+        "color": "rgb(18, 48, 63)"
+      },
+      "clockDisplay": {
+        "display": "block"
+      },
+      "docOverflow": -15,
+      "expected": "aero",
+      "settledAs": "aero"
+    },
+    "doors95": {
+      "theme": "win95",
+      "hookSections": [
+        "detroit",
+        "ps3",
+        "aero",
+        "win95",
+        "source",
+        "xp",
+        "news",
+        "study",
+        "fallout",
+        "brutal",
+        "teletext"
+      ],
+      "topClass": "kit-top sh-win95",
+      "barBg": "none",
+      "barBgColor": "rgba(0, 0, 0, 0)",
+      "barRadius": "0px",
+      "barBorder": "2px outset rgba(255, 255, 255, 0.95)",
+      "linkColor": "rgb(255, 255, 255)",
+      "linkBg": "none",
+      "linkBgColor": "rgb(11, 95, 134)",
+      "linkFont": "Tahoma, Verdana, sans-serif",
+      "wordColor": {
+        "color": "rgb(7, 74, 107)"
+      },
+      "clockDisplay": {
+        "display": "block"
+      },
+      "docOverflow": -15,
+      "expected": "win95",
+      "settledAs": "win95"
+    },
+    "machines": {
+      "theme": "source",
+      "hookSections": [
+        "detroit",
+        "ps3",
+        "aero",
+        "win95",
+        "source",
+        "xp",
+        "news",
+        "study",
+        "fallout",
+        "brutal",
+        "teletext"
+      ],
+      "topClass": "kit-top sh-source",
+      "barBg": "none",
+      "barBgColor": "rgb(192, 192, 192)",
+      "barRadius": "4px",
+      "barBorder": "1px solid rgb(255, 255, 255)",
+      "linkColor": "rgb(0, 0, 0)",
+      "linkBg": "none",
+      "linkBgColor": "rgb(192, 192, 192)",
+      "linkFont": "Verdana, Geneva, sans-serif",
+      "wordColor": {
+        "color": "rgb(0, 0, 0)"
+      },
+      "clockDisplay": {
+        "display": "block"
+      },
+      "docOverflow": -15,
+      "expected": "source",
+      "settledAs": "source"
+    },
+    "work": {
+      "theme": "xp",
+      "hookSections": [
+        "detroit",
+        "ps3",
+        "aero",
+        "win95",
+        "source",
+        "xp",
+        "news",
+        "study",
+        "fallout",
+        "brutal",
+        "teletext"
+      ],
+      "topClass": "kit-top sh-xp",
+      "barBg": "linear-gradient(rgb(36, 86, 184), rgb(18, 63, 143))",
+      "barBgColor": "rgba(16, 16, 16, 0.94)",
+      "barRadius": "12px",
+      "barBorder": "2px solid rgb(90, 90, 90)",
+      "linkColor": "rgb(255, 255, 255)",
+      "linkBg": "linear-gradient(rgb(124, 180, 94), rgb(78, 148, 47))",
+      "linkBgColor": "rgb(255, 102, 0)",
+      "linkFont": "Tahoma, Verdana, sans-serif",
+      "wordColor": {
+        "color": "rgb(255, 255, 255)"
+      },
+      "clockDisplay": {
+        "display": "block"
+      },
+      "docOverflow": -15,
+      "expected": "xp",
+      "settledAs": "xp"
+    },
+    "notes": {
+      "theme": "news",
+      "hookSections": [
+        "detroit",
+        "ps3",
+        "aero",
+        "win95",
+        "source",
+        "xp",
+        "news",
+        "study",
+        "fallout",
+        "brutal",
+        "teletext"
+      ],
+      "topClass": "kit-top sh-news",
+      "barBg": "none",
+      "barBgColor": "rgba(0, 0, 0, 0)",
+      "barRadius": "0px",
+      "barBorder": "6px solid rgb(10, 42, 102)",
+      "linkColor": "rgb(255, 255, 255)",
+      "linkBg": "none",
+      "linkBgColor": "rgba(0, 0, 0, 0)",
+      "linkFont": "Georgia, \"Times New Roman\", serif",
+      "wordColor": {
+        "color": "rgb(255, 255, 255)"
+      },
+      "clockDisplay": {
+        "display": "block"
+      },
+      "docOverflow": -15,
+      "expected": "news",
+      "settledAs": "news"
+    },
+    "study": {
+      "theme": "study",
+      "hookSections": [
+        "detroit",
+        "ps3",
+        "aero",
+        "win95",
+        "source",
+        "xp",
+        "news",
+        "study",
+        "fallout",
+        "brutal",
+        "teletext"
+      ],
+      "topClass": "kit-top sh-study",
+      "barBg": "none",
+      "barBgColor": "rgb(247, 242, 231)",
+      "barRadius": "2px",
+      "barBorder": "3px double rgb(34, 34, 34)",
+      "linkColor": "rgb(247, 242, 231)",
+      "linkBg": "none",
+      "linkBgColor": "rgb(34, 34, 34)",
+      "linkFont": "Georgia, \"Times New Roman\", serif",
+      "wordColor": {
+        "color": "rgb(25, 23, 19)"
+      },
+      "clockDisplay": {
+        "display": "block"
+      },
+      "docOverflow": -15,
+      "expected": "study",
+      "settledAs": "study"
+    },
+    "fallout": {
+      "theme": "fallout",
+      "hookSections": [
+        "detroit",
+        "ps3",
+        "aero",
+        "win95",
+        "source",
+        "xp",
+        "news",
+        "study",
+        "fallout",
+        "brutal",
+        "teletext"
+      ],
+      "topClass": "kit-top sh-fallout",
+      "barBg": "none",
+      "barBgColor": "rgb(255, 253, 245)",
+      "barRadius": "2px",
+      "barBorder": "2px solid rgb(122, 90, 40)",
+      "linkColor": "rgb(255, 253, 245)",
+      "linkBg": "none",
+      "linkBgColor": "rgb(29, 92, 80)",
+      "linkFont": "\"Share Tech Mono\", monospace",
+      "wordColor": {
+        "color": "rgb(74, 47, 22)"
+      },
+      "clockDisplay": {
+        "display": "block"
+      },
+      "docOverflow": -15,
+      "expected": "fallout",
+      "settledAs": "fallout"
+    },
+    "brutal": {
+      "theme": "brutal",
+      "hookSections": [
+        "detroit",
+        "ps3",
+        "aero",
+        "win95",
+        "source",
+        "xp",
+        "news",
+        "study",
+        "fallout",
+        "brutal",
+        "teletext"
+      ],
+      "topClass": "kit-top sh-brutal",
+      "barBg": "none",
+      "barBgColor": "rgba(6, 14, 6, 0.96)",
+      "barRadius": "0px",
+      "barBorder": "3px solid rgb(58, 95, 58)",
+      "linkColor": "rgb(255, 176, 0)",
+      "linkBg": "none",
+      "linkBgColor": "rgb(20, 40, 15)",
+      "linkFont": "Arial, Helvetica, sans-serif",
+      "wordColor": {
+        "color": "rgb(125, 255, 138)"
+      },
+      "clockDisplay": {
+        "display": "block"
+      },
+      "docOverflow": -15,
+      "expected": "brutal",
+      "settledAs": "brutal"
+    },
+    "contact": {
+      "theme": "brutal",
+      "hookSections": [
+        "detroit",
+        "ps3",
+        "aero",
+        "win95",
+        "source",
+        "xp",
+        "news",
+        "study",
+        "fallout",
+        "brutal",
+        "teletext"
+      ],
+      "topClass": "kit-top sh-brutal",
+      "barBg": "none",
+      "barBgColor": "rgb(255, 255, 255)",
+      "barRadius": "0px",
+      "barBorder": "3px solid rgb(0, 0, 0)",
+      "linkColor": "rgb(255, 255, 255)",
+      "linkBg": "none",
+      "linkBgColor": "rgb(0, 0, 0)",
+      "linkFont": "Arial, Helvetica, sans-serif",
+      "wordColor": {
+        "color": "rgb(0, 0, 0)"
+      },
+      "clockDisplay": {
+        "display": "block"
+      },
+      "docOverflow": -15,
+      "expected": "teletext",
+      "settledAs": "brutal"
+    }
+  },
+  "contrast": {
+    "top": 4.81,
+    "gloss": 1.1,
+    "tank": 4.77,
+    "doors95": 7.01,
+    "machines": 11.54,
+    "work": 2.94,
+    "notes": 1,
+    "study": 14.25,
+    "fallout": 7.64,
+    "brutal": 8.55,
+    "contact": 21
+  },
+  "pills": {
+    "btn": {
+      "background-color": "rgba(0, 0, 0, 0)",
+      "background-image": "none",
+      "color": "rgba(255, 255, 255, 0.88)",
+      "font-family": "\"SCE-PS3 Rodin LATIN\", Rodin, Frutiger, \"Myriad Pro\", \"Source Sans 3\", \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+      "font-weight": "300",
+      "border-top-width": "0px",
+      "box-shadow": "none"
+    },
+    "btnBefore": {
+      "background-color": "rgba(255, 255, 255, 0.88)",
+      "width": "21px",
+      "height": "21px"
+    },
+    "btnBeforeMask": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000",
+    "rerollBeforeMask": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000",
+    "stat": {
+      "background-color": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "border-top-width": "0px",
+      "box-shadow": "none"
+    },
+    "statB": {
+      "color": "rgb(255, 255, 255)",
+      "font-family": "\"SCE-PS3 Rodin LATIN\", Rodin, Frutiger, \"Myriad Pro\", \"Source Sans 3\", \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+      "font-size": "26px"
+    },
+    "statSpan": {
+      "color": "rgba(255, 255, 255, 0.88)",
+      "font-family": "\"SCE-PS3 Rodin LATIN\", Rodin, Frutiger, \"Myriad Pro\", \"Source Sans 3\", \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif"
+    },
+    "statBeforeMask": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000",
+    "wildBeforeMask": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000"
+  },
+  "portrait": [
+    {
+      "name": "portrait-top",
+      "theme": "detroit",
+      "overflow": 0
+    },
+    {
+      "name": "portrait-gloss",
+      "theme": "ps3",
+      "overflow": 0
+    },
+    {
+      "name": "portrait-work",
+      "theme": "xp",
+      "overflow": 0
+    }
+  ],
+  "reducedMotion": {
+    "theme": "detroit",
+    "transitionProperty": "none",
+    "transitionDuration": "0s"
+  },
+  "stripped": {
+    "hasHook": false,
+    "topClass": "kit-top",
+    "theme": null,
+    "barRadius": "999px",
+    "barBgColor": "rgb(255, 255, 255)"
+  }
+}

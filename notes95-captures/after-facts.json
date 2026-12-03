@@ -1,0 +1,51 @@
+{
+  "bgTest": {
+    "mode": "starfield",
+    "count": 150
+  },
+  "overflowX": -16,
+  "filterBtn": {
+    "bg": "rgb(192, 192, 192)",
+    "color": "rgb(0, 0, 0)",
+    "shadow": "rgb(255, 255, 255) -1px -1px 0px 0px inset, rgb(10, 10, 10) 1px 1px 0px 0px inset, rgb(223, 223, 223) -2px -2px 0px 0px inset, rgb(128, 128, 128) 2px 2px 0px 0px inset",
+    "border": "rgb(0, 0, 0)/0px",
+    "font": "VT323, monospace"
+  },
+  "filterBtnPressed": {
+    "bg": "rgb(192, 192, 192)",
+    "color": "rgb(0, 0, 0)",
+    "shadow": "rgb(255, 255, 255) -1px -1px 0px 0px inset, rgb(10, 10, 10) 1px 1px 0px 0px inset, rgb(223, 223, 223) -2px -2px 0px 0px inset, rgb(128, 128, 128) 2px 2px 0px 0px inset"
+  },
+  "taskbar": {
+    "h": 34
+  },
+  "clock": "12:44 AM",
+  "behindTitle": {
+    "maxLum255": 0,
+    "p999Lum255": 0,
+    "meanLum255": 0
+  },
+  "behindNote": {
+    "maxLum255": 0,
+    "p999Lum255": 0,
+    "meanLum255": 0
+  },
+  "titleVsBrightestStar": 19.56,
+  "titleVsP999": 19.56,
+  "noteTextVsBrightestStar": 21,
+  "noteTextVsP999": 21,
+  "silverContrast": 11.54,
+  "afterFilterClick": {
+    "visible": 16,
+    "total": 37,
+    "status": "Showing 16 notes tagged #ai."
+  },
+  "startMenu": {
+    "hidden": false,
+    "items": 6
+  },
+  "mobile": {
+    "overflowX": 0,
+    "taskbarH": 48
+  }
+}
