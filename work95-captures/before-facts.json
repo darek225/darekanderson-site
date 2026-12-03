@@ -1,0 +1,167 @@
+{
+ "desktop": {
+  "facts": {
+   "docScrollW": 1425,
+   "winW": 1440,
+   "doorCount": 3,
+   "doorBoxes": [
+    {
+     "w": 372,
+     "h": 149
+    },
+    {
+     "w": 372,
+     "h": 149
+    },
+    {
+     "w": 372,
+     "h": 149
+    }
+   ],
+   "doorNoAfter": "\"_  □ ✕\"",
+   "tabs": [
+    {
+     "f": "all",
+     "pressed": "true"
+    },
+    {
+     "f": "business",
+     "pressed": "false"
+    },
+    {
+     "f": "software",
+     "pressed": "false"
+    },
+    {
+     "f": "live",
+     "pressed": "false"
+    }
+   ],
+   "cardTotal": 11,
+   "clockText": "NO-CLOCK",
+   "taskbar": {
+    "w": 1180,
+    "parts": [
+     {
+      "s": ".xp-start",
+      "l": 0,
+      "r": 140,
+      "w": 140
+     },
+     {
+      "s": ".xp-task",
+      "l": 152,
+      "r": 322,
+      "w": 169
+     },
+     {
+      "s": ".xp-tray",
+      "l": 1104,
+      "r": 1180,
+      "w": 76
+     }
+    ]
+   }
+  },
+  "filters": {
+   "all": {
+    "visible": 11,
+    "pressed": "true"
+   },
+   "business": {
+    "visible": 2,
+    "pressed": "true"
+   },
+   "software": {
+    "visible": 7,
+    "pressed": "true"
+   },
+   "live": {
+    "visible": 2,
+    "pressed": "true"
+   }
+  },
+  "focus": {
+   "doorLinkFocus": {
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(0, 0, 128)"
+   },
+   "tabFocus": {
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(255, 138, 0)"
+   },
+   "openFocus": {
+    "outlineStyle": "solid",
+    "outlineWidth": "3px",
+    "outlineColor": "rgb(255, 138, 0)"
+   }
+  }
+ },
+ "mobile": {
+  "facts": {
+   "docScrollW": 390,
+   "winW": 390,
+   "doorCount": 3,
+   "doorBoxes": [
+    {
+     "w": 362,
+     "h": 149
+    },
+    {
+     "w": 362,
+     "h": 149
+    },
+    {
+     "w": 362,
+     "h": 149
+    }
+   ],
+   "doorNoAfter": "\"_  □ ✕\"",
+   "tabs": [
+    {
+     "f": "all",
+     "pressed": "true"
+    },
+    {
+     "f": "business",
+     "pressed": "false"
+    },
+    {
+     "f": "software",
+     "pressed": "false"
+    },
+    {
+     "f": "live",
+     "pressed": "false"
+    }
+   ],
+   "cardTotal": 11,
+   "clockText": "12:42 AM",
+   "taskbar": {
+    "w": 390,
+    "parts": [
+     {
+      "s": ".xp-start",
+      "l": 0,
+      "r": 117,
+      "w": 117
+     },
+     {
+      "s": ".xp-task",
+      "l": 129,
+      "r": 269,
+      "w": 140
+     },
+     {
+      "s": ".xp-tray",
+      "l": 269,
+      "r": 390,
+      "w": 121
+     }
+    ]
+   }
+  }
+ }
+}
