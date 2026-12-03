@@ -220,6 +220,7 @@ w = buildWorld(); T = loadPlayer(w); S = () => T.state();
 advance(4600); /* preload */
 eq(T.ambientNow(), null, "ambient: disarmed early (post-poke spacing window from the epoch)");
 advance(80000); /* t=84600: past the 75s disarm + the 5s cooldown baseline */
+for (let i = 0; i < 4 && S().bridging; i++) advance(1200); /* clip-family: settle any in-flight bridge (rotation / timer-fired ambient) */
 let p1;
 if (S().current !== "idle") { p1 = S().current; } /* the ambient timer fired one itself */
 else { p1 = T.ambientNow(); advance(FWD); }
@@ -237,14 +238,14 @@ endActive();
    WHOLE look class sits out (max one look per window) --- */
 let laugh = 0; const N = 4000, counts = {};
 const excluded = S().lastAmbient; /* = p2, the last-played clip */
-const LOOKS = ["look-down", "look-up"];
+const LOOKS = ["look-down", "look-up", "look-left", "look-right"]; /* clip-family: the look class is all four looks */
 const classExcluded = LOOKS.includes(excluded) ? LOOKS : [];
 for (let i = 0; i < N; i++) { const p = T.pickAmbient(); counts[p] = (counts[p] || 0) + 1; if (p === "laugh") laugh++; }
 eq(counts[excluded] || 0, 0, "ambient weights: last-played clip excluded from picks");
 classExcluded.filter(k => k !== excluded).forEach(k => eq(counts[k] || 0, 0, "ambient look-class: " + k + " also excluded after a look (" + excluded + ")"));
 ok(laugh / N <= 0.2, "ambient weights: laugh share <= 1/5 (got " + (laugh / N).toFixed(3) + ")");
 ok(excluded === "laugh" || laugh > 0, "ambient weights: laugh does occur (unless it is the excluded last-played clip)");
-["look-down", "look-up", "smirk", "stare", "cock", "nod"].filter(k => k !== excluded && !classExcluded.includes(k)).forEach(k => ok(counts[k] > laugh, "ambient weights: " + k + " commoner than laugh"));
+["look-down", "look-up", "look-left", "look-right", "smirk", "stare", "cock", "nod"].filter(k => k !== excluded && !classExcluded.includes(k)).forEach(k => ok(counts[k] > laugh, "ambient weights: " + k + " commoner than laugh"));
 
 console.log("PASS " + PASS + " FAIL " + FAIL);
 process.exit(FAIL ? 1 : 0);

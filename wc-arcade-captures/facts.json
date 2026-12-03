@@ -1,0 +1,53 @@
+{
+  "desktop": {
+    "scrollW": 1265,
+    "innerW": 1280,
+    "overflow": -15,
+    "popupsDom": 0,
+    "testSurface": {
+      "panels": true,
+      "popups": 0,
+      "reticle": true,
+      "targets": 5
+    },
+    "hudPresent": true,
+    "hudText": "1UPSCORE037569 WILDCLASH ARENA HI-SCOREVIEWS037569",
+    "hudBottomText": "GUNPOWERTWO SHORTS A DAY INSERT COIN CREDIT00",
+    "reticleParked": {
+      "left": "308px",
+      "top": "284.594px"
+    },
+    "aimClass": false,
+    "energyBars": 2,
+    "vsBadge": true,
+    "stageLabels": [
+      [
+        "\"STAGE 1 ▸ \"",
+        "\"STAGE 2 ▸ \"",
+        "\"STAGE 3 ▸ \"",
+        "\"STAGE 4 ▸ \""
+      ]
+    ],
+    "readoutFont": "Silkscreen, \"Archivo Black\", Arial, sans-serif",
+    "readoutText": "TARGET LOCK: RESULTS"
+  },
+  "retAfter": {
+    "left": "",
+    "top": ""
+  },
+  "f390": {
+    "scrollW": 390,
+    "innerW": 390,
+    "overflow": 0,
+    "popups": 0
+  },
+  "nojs": {
+    "panels": 4,
+    "panelsVisible": 4,
+    "hudPresent": true,
+    "coinVisible": "1",
+    "readout": "OPTICS ONLINE. SELECT A TARGET, OR HIT SCAN.",
+    "bodyTextLen": 3713,
+    "overflow": -15
+  }
+}
