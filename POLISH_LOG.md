@@ -5097,8 +5097,17 @@ d1a/d1b) and AFTER (d2/d3/d4):
 
 ## Continuation state — after batch 18
 - Next pass number: 361.
-- Suites on the merged tree at ship: (filled
-  in the batch report at ship time).
+- Suites on the merged tree at ship:
+  polish-loop 696/0 (676 base + 20 new
+  presence checks for 341-360), harness2
+  242/0 (235 baseline + 7 from the CD-
+  follows merge; the empty-tagline contract
+  holds), harness3 41/0 (39 + 2 same
+  source), home-polish 29/29, bg 61/61,
+  tank 11/11 — all clean on the first run.
+  The batch merged origin/main forward
+  (CD-follows + overnight-QA landed
+  mid-batch) with no conflicts.
 - Batch 19 candidate queue, ranked:
   1. Pass 92's press-shadow split: a CDP
      matched-styles dump mid-press to name
