@@ -1,0 +1,90 @@
+{
+  "scrollW": 1280,
+  "innerW": 1280,
+  "docOverflow": 0,
+  "resultCount": 0,
+  "statusText": "No results for “zzzzqqq”. Try a project name (Dowser, Bookvera) or a single word.",
+  "rects": {
+    "h1": {
+      "x": 105,
+      "y": 226.59375,
+      "width": 1070,
+      "height": 64
+    },
+    "gloss": {
+      "x": 105,
+      "y": 298.59375,
+      "width": 517.21875,
+      "height": 46.5
+    },
+    "label": {
+      "x": 105,
+      "y": 369.09375,
+      "width": 1070,
+      "height": 25.28125
+    },
+    "input": {
+      "x": 113.1875,
+      "y": 410.5625,
+      "width": 924.984375,
+      "height": 46.953125
+    },
+    "btn": {
+      "x": 1045.359375,
+      "y": 410.5625,
+      "width": 121.453125,
+      "height": 46.953125
+    },
+    "status": {
+      "x": 105,
+      "y": 480.703125,
+      "width": 1070,
+      "height": 23.25
+    },
+    "hint": {
+      "x": 105,
+      "y": 535.953125,
+      "width": 1070,
+      "height": 21.8125
+    },
+    "firstTitle": null,
+    "firstExcerpt": null,
+    "firstKind": null,
+    "firstCard": null,
+    "navBrand": {
+      "x": 62.1875,
+      "y": 41.453125,
+      "width": 164.390625,
+      "height": 32.546875
+    },
+    "navLink": {
+      "x": 401.375,
+      "y": 41.4375,
+      "width": 67.203125,
+      "height": 32.59375
+    }
+  },
+  "styles": {
+    "body": {
+      "background-color": "rgba(0, 0, 0, 0)",
+      "font-family": "\"Segoe UI\", Frutiger, \"Frutiger LT Std\", \"Myriad Pro\", \"Helvetica Neue\", Helvetica, Arial, sans-serif"
+    },
+    "input": {
+      "color": "rgb(6, 42, 68)",
+      "background-color": "rgba(0, 0, 0, 0)"
+    },
+    "title": null,
+    "excerpt": null,
+    "kind": null,
+    "status": {
+      "color": "rgb(13, 58, 88)"
+    },
+    "hint": {
+      "color": "rgb(46, 84, 110)"
+    },
+    "h1": {
+      "color": "rgb(6, 42, 68)",
+      "font-size": "64px"
+    }
+  }
+}

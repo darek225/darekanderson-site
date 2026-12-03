@@ -1,0 +1,133 @@
+{
+  "h1": {
+    "rect": {
+      "x": 105,
+      "y": 226.59375,
+      "width": 1070,
+      "height": 64
+    },
+    "color": "rgb(6, 42, 68)",
+    "fontSize": "64px",
+    "fontWeight": "700"
+  },
+  "gloss": {
+    "rect": {
+      "x": 105,
+      "y": 298.59375,
+      "width": 517.21875,
+      "height": 46.5
+    },
+    "color": "rgb(13, 58, 88)",
+    "fontSize": "15px",
+    "fontWeight": "400"
+  },
+  "entryNo": {
+    "rect": {
+      "x": 105,
+      "y": 188.40625,
+      "width": 132.046875,
+      "height": 30.1875
+    },
+    "color": "rgb(6, 42, 68)",
+    "fontSize": "12px",
+    "fontWeight": "700"
+  },
+  "label": {
+    "rect": {
+      "x": 105,
+      "y": 369.09375,
+      "width": 1070,
+      "height": 25.28125
+    },
+    "color": "rgb(6, 42, 68)",
+    "fontSize": "16.32px",
+    "fontWeight": "700"
+  },
+  "input": {
+    "rect": {
+      "x": 113.1875,
+      "y": 410.5625,
+      "width": 924.984375,
+      "height": 46.953125
+    },
+    "color": "rgb(6, 42, 68)",
+    "fontSize": "17.92px",
+    "fontWeight": "400"
+  },
+  "btn": {
+    "rect": {
+      "x": 1045.359375,
+      "y": 410.5625,
+      "width": 121.453125,
+      "height": 46.953125
+    },
+    "color": "rgb(255, 255, 255)",
+    "fontSize": "15px",
+    "fontWeight": "700",
+    "textRect": {
+      "x": 1070.359375,
+      "y": 425.40625,
+      "width": 71.453125,
+      "height": 17
+    }
+  },
+  "status": {
+    "rect": {
+      "x": 105,
+      "y": 480.703125,
+      "width": 1070,
+      "height": 23.25
+    },
+    "color": "rgb(13, 58, 88)",
+    "fontSize": "15px",
+    "fontWeight": "400"
+  },
+  "hint": {
+    "rect": {
+      "x": 105,
+      "y": 535.953125,
+      "width": 1070,
+      "height": 21.8125
+    },
+    "color": "rgb(46, 84, 110)",
+    "fontSize": "14.08px",
+    "fontWeight": "400"
+  },
+  "kind": null,
+  "crumb": null,
+  "title": null,
+  "excerpt": null,
+  "proj": null,
+  "navBrand": {
+    "rect": {
+      "x": 62.1875,
+      "y": 41.453125,
+      "width": 164.390625,
+      "height": 32.546875
+    },
+    "color": "rgb(6, 42, 68)",
+    "fontSize": "21px",
+    "fontWeight": "800"
+  },
+  "navLink": {
+    "rect": {
+      "x": 401.375,
+      "y": 41.4375,
+      "width": 67.203125,
+      "height": 32.59375
+    },
+    "color": "rgb(13, 58, 88)",
+    "fontSize": "12px",
+    "fontWeight": "700"
+  },
+  "marquee": {
+    "rect": {
+      "x": 64,
+      "y": 100.21875,
+      "width": 1152,
+      "height": 29.59375
+    },
+    "color": "rgb(255, 255, 255)",
+    "bColor": "rgb(255, 233, 138)"
+  }
+}

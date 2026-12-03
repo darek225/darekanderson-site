@@ -5,10 +5,77 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Search: Darek Anderson</title>
 <meta name="description" content="Search every page and field note on darekanderson.me.">
-<link rel="stylesheet" href="assets/web2.css"><link rel="stylesheet" href="assets/pass2.css"><link rel="stylesheet" href="assets/pass3.css"><link rel="stylesheet" href="assets/search.css">
+<link rel="stylesheet" href="assets/web2.css"><link rel="stylesheet" href="assets/pass2.css"><link rel="stylesheet" href="assets/pass3.css"><link rel="stylesheet" href="assets/search.css"><link rel="stylesheet" href="assets/search-aqua.css">
 </head>
 <body class="t-gloss">
 <a class="skip-link" href="#main">Skip to content</a>
+<!-- Frutiger Aqua world: decorative depth layers (deep reef/fish, light
+     rays, mid orbs, caustics, rising bubbles). Pure HTML/CSS so the world
+     is fully painted with no JS; search-aqua.js only adds parallax. -->
+<div class="aqua-world" aria-hidden="true">
+  <div class="aqua-layer aqua-deep" data-depth="3">
+    <svg class="aqua-deep-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <defs>
+        <radialGradient id="aq-sun" cx="50%" cy="0%" r="75%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity=".55"/>
+          <stop offset="55%" stop-color="#ffffff" stop-opacity=".12"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="aq-haze" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity=".14"/>
+          <stop offset="45%" stop-color="#ffffff" stop-opacity="0"/>
+          <stop offset="100%" stop-color="#03384e" stop-opacity=".22"/>
+        </linearGradient>
+        <symbol id="aq-fish" viewBox="-22 0 122 60">
+          <path d="M18 30 L0 11 C7 21 7 39 0 49 Z"/>
+          <path d="M16 30 C30 12 52 5 70 13 C82 18 88 24 98 30 C88 36 82 42 70 47 C52 55 30 48 16 30 Z"/>
+          <path d="M47 11 C53 3 63 0 70 3 C64 6 58 9 53 14 Z" opacity=".65"/>
+        </symbol>
+      </defs>
+      <ellipse cx="720" cy="-40" rx="820" ry="330" fill="url(#aq-sun)"/>
+      <g fill="#074b61">
+        <use href="#aq-fish" x="1005" y="285" width="128" height="64" opacity=".48"/>
+        <use href="#aq-fish" x="1150" y="385" width="76" height="38" opacity=".38"/>
+        <use href="#aq-fish" x="205" y="455" width="92" height="46" opacity=".32" transform="translate(297,0) scale(-1,1)"/>
+        <use href="#aq-fish" x="168" y="205" width="30" height="15" opacity=".30"/>
+        <use href="#aq-fish" x="212" y="228" width="24" height="12" opacity=".26"/>
+        <use href="#aq-fish" x="255" y="198" width="34" height="17" opacity=".30"/>
+        <use href="#aq-fish" x="300" y="232" width="22" height="11" opacity=".24"/>
+        <use href="#aq-fish" x="338" y="212" width="28" height="14" opacity=".27"/>
+      </g>
+      <g fill="none" stroke="#053f52" stroke-linecap="round" opacity=".5">
+        <path d="M118 900 C98 818 150 778 126 696 C110 638 150 596 136 532" stroke-width="10"/>
+        <path d="M262 900 C246 838 282 800 264 736" stroke-width="7"/>
+        <path d="M1300 900 C1284 826 1330 786 1308 706 C1294 652 1328 612 1318 556" stroke-width="9"/>
+        <path d="M1392 900 C1380 846 1408 812 1394 756" stroke-width="6"/>
+      </g>
+      <path d="M0 758 C240 688 420 730 720 700 C1020 672 1240 716 1440 678 L1440 900 L0 900 Z" fill="#0a6a80" opacity=".45"/>
+      <path d="M0 822 C260 770 520 808 820 782 C1100 760 1300 802 1440 776 L1440 900 L0 900 Z" fill="#064a5e" opacity=".55"/>
+      <rect x="0" y="0" width="1440" height="900" fill="url(#aq-haze)"/>
+    </svg>
+  </div>
+  <div class="aqua-layer aqua-rays" data-depth="7"><i></i></div>
+  <div class="aqua-layer aqua-mid" data-depth="10"><i class="aq-orb aq-orb-1"></i><i class="aq-orb aq-orb-2"></i><i class="aq-orb aq-orb-3"></i></div>
+  <div class="aqua-layer aqua-caustics" data-depth="5"><i></i></div>
+  <div class="aqua-layer aqua-bubbles" data-depth="14">
+    <span class="aq-b" style="--x:6%;--y:58%;--s:20px;--t:26s;--dl:-7s"></span>
+    <span class="aq-b" style="--x:13%;--y:82%;--s:11px;--t:20s;--dl:-13s"></span>
+    <span class="aq-b" style="--x:21%;--y:36%;--s:30px;--t:31s;--dl:-21s"></span>
+    <span class="aq-b" style="--x:30%;--y:70%;--s:9px;--t:18s;--dl:-4s"></span>
+    <span class="aq-b" style="--x:38%;--y:90%;--s:16px;--t:23s;--dl:-16s"></span>
+    <span class="aq-b" style="--x:47%;--y:48%;--s:12px;--t:21s;--dl:-9s"></span>
+    <span class="aq-b" style="--x:55%;--y:78%;--s:26px;--t:29s;--dl:-25s"></span>
+    <span class="aq-b" style="--x:63%;--y:30%;--s:10px;--t:19s;--dl:-11s"></span>
+    <span class="aq-b" style="--x:70%;--y:64%;--s:18px;--t:25s;--dl:-3s"></span>
+    <span class="aq-b" style="--x:77%;--y:88%;--s:8px;--t:17s;--dl:-14s"></span>
+    <span class="aq-b" style="--x:83%;--y:44%;--s:34px;--t:33s;--dl:-27s"></span>
+    <span class="aq-b" style="--x:89%;--y:72%;--s:13px;--t:22s;--dl:-6s"></span>
+    <span class="aq-b" style="--x:94%;--y:54%;--s:22px;--t:27s;--dl:-18s"></span>
+    <span class="aq-b" style="--x:26%;--y:94%;--s:14px;--t:24s;--dl:-10s"></span>
+    <span class="aq-b" style="--x:58%;--y:96%;--s:9px;--t:18s;--dl:-15s"></span>
+    <span class="aq-b" style="--x:97%;--y:88%;--s:15px;--t:23s;--dl:-20s"></span>
+  </div>
+</div>
 <div class="page">
 <header class="site-nav">
   <a class="nav-brand" href="index.html">Darek Anderson</a>
@@ -41,7 +108,17 @@
   <nav class="foot-nav" aria-label="Site"><a href="index.html">Home</a><a href="index.html#work">Work</a><a href="notes.html">Notes</a><a href="study.html">Study</a><a href="story.html">Story</a><a href="resume.html">Resume</a><a href="#">Back to top</a></nav>
 </footer>
 </div>
+<!-- Front glass: a few large bubbles and clinging droplets drifting in
+     front of the panel, like looking through aquarium glass. -->
+<div class="aqua-front" data-depth="20" aria-hidden="true">
+  <span class="aq-b aq-b-front" style="--x:4%;--y:74%;--s:64px;--t:44s;--dl:-19s"></span>
+  <span class="aq-b aq-b-front" style="--x:90%;--y:62%;--s:84px;--t:52s;--dl:-33s"></span>
+  <span class="aq-b aq-b-front" style="--x:80%;--y:86%;--s:42px;--t:38s;--dl:-8s"></span>
+  <span class="aq-drop" style="--x:7.5%;--y:13%;--s:17px"></span>
+  <span class="aq-drop" style="--x:93%;--y:21%;--s:12px"></span>
+</div>
 <script src="assets/kit.js" defer></script><script src="assets/pass3.js" defer></script>
 <script src="assets/search.js" defer></script>
+<script src="assets/search-aqua.js" defer></script>
 </body>
 </html>
