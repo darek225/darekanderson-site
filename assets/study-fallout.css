@@ -44,6 +44,45 @@ body.t-textbook{
   background-size:26px 26px,26px 26px;
   background-position:0 0,13px 13px;
 }
+/* ---------- bleed seals (bug pass, Dec 3) ----------
+   Shared sheets and shared scripts reach this page carrying
+   furniture the design never specced. Each seal names its source;
+   all are page-layer only — no shared file is edited. */
+body.t-textbook #bg-canvas{display:none}
+/* The shared XMB wave canvas: study.html loads no background script
+   today, and this page's ground is the paper spread — if a shared
+   loader ever adds the canvas here, it does not paint. */
+body.t-textbook .kit-marquee,
+body.t-textbook .p3-secindex,
+body.t-textbook .p3-otp{display:none}
+/* kit.js's status ticker line and pass3.js's SECTIONS / ON THIS PAGE
+   panels are site chrome injected into the middle of the spread.
+   The terminal's own CONTENTS is this page's index; nothing is lost. */
+body.t-textbook .site-nav .nav-search,
+body.t-textbook .site-nav .nav-cds,
+body.t-textbook .site-nav .nav-arcade,
+body.t-textbook .site-nav .cmdk-trigger,
+body.t-textbook .site-nav .p3-clock,
+body.t-textbook .site-nav .p3-progress,
+body.t-textbook .site-nav .p3-glyph{display:none}
+/* The binder strip carries the page's five shipped links (plan
+   §5.1). kit.js appends SEARCH / CD RACK / ARCADE links and the
+   Cmd+K trigger; pass3.js appends a clock chip, a scroll-progress
+   line and per-link glyphs. Together they stretched the strip to
+   three rows (188px at desktop, 294px at 390px). The features are
+   untouched — Cmd+K still opens the palette from the keyboard. */
+body.t-textbook .entry-no{background:transparent; padding:0}
+/* web2.css's LMS-era .entry-no chip (accent fill, white text,
+   4px 10px padding) painted a vault-blue band behind every kicker
+   on this page — dark case-ink text on the blue in the opener
+   (about 2.2:1), a blue chip behind the phosphor screen kickers.
+   Each context's own rule below re-states the padding it needs. */
+body.t-textbook .screen .entry-no::after,
+body.t-textbook .ch-contact .entry-no::after{content:none}
+/* alive.css stamps a small accent square after every .entry-no;
+   on the screen kickers it survived as a vault-blue block after
+   the phosphor text. The opener's rivet dots are its own rules. */
+
 body.t-textbook ::selection{background:var(--fm-amber); color:#140f04}
 body.t-textbook a:focus-visible,
 body.t-textbook button:focus-visible{outline:2.5px solid var(--fm-vault); outline-offset:2px}
@@ -102,7 +141,12 @@ body.t-textbook .nav-link{
   display:inline-flex; align-items:center; min-height:40px; padding:6px 4px;
   font-family:var(--fm-cond); font-weight:700; font-size:13.5px;
   letter-spacing:.14em; text-transform:uppercase; color:var(--fm-caseink);
-  text-decoration:none; border-bottom:3px solid transparent;
+  text-decoration:none;
+  /* web2.css's base .nav-link is a pill (panel fill, full border,
+     20px radius) — the binder strip's links are engraved labels on
+     the strip (plan §5.1), not buttons. Reset the pill away. */
+  background:none; border:0; border-radius:0;
+  border-bottom:3px solid transparent;
 }
 body.t-textbook .nav-link::before{ /* the link's lamp */
   content:""; width:9px; height:9px; margin-right:8px; flex:none;
@@ -111,7 +155,19 @@ body.t-textbook .nav-link::before{ /* the link's lamp */
   box-shadow:inset 0 -1px 2px rgba(0,0,0,.35)!important;
 }
 body.t-textbook .nav-link:hover{color:#221d15}
-body.t-textbook .nav-link.active{border-bottom-color:var(--fm-amber); color:#221d15}
+body.t-textbook .nav-link.active{
+  /* web2.css's generic .nav-link.active paints the old LMS theme's
+     blue button gradient (--btn1a/--btn1b #4a7de0 -> #1d4ed8) behind
+     the current link. The strip announces state with the lit lamp
+     and the amber underline only. */
+  background:none;
+  border-bottom-color:var(--fm-amber); color:#221d15;
+}
+body.t-textbook .site-nav .nav-link.p3-active{outline:none}
+/* pass3.css outlines the current link (.p3-active) in --accent —
+   on this page a vault-blue box drawn around the STUDY label, one
+   more foreign line in the strip. Same seal as the gradient above:
+   lamp + amber underline carry the state. */
 body.t-textbook .nav-link.active::before{ /* STUDY lamp: lit amber (M2) */
   background:radial-gradient(circle at 40% 40%,#ffe1a8,var(--fm-amber) 62%,#b57a1e);
   box-shadow:0 0 9px rgba(255,182,65,.85),inset 0 -1px 2px rgba(0,0,0,.25)!important;
@@ -179,6 +235,8 @@ body.t-textbook .unit .chapter-gloss{
   font-size:15.5px; line-height:1.5; padding:9px 18px; text-align:center;
 }
 body.t-textbook .unit .double-rule{ /* the dimension rule */
+  display:block; /* web2.css's t-textbook rule sets .double-rule to
+     display:none — the plan §5.2 dimension rule never rendered. */
   position:relative; height:0; max-width:520px; margin:16px auto 2px;
   border-top:2px solid var(--fm-caseink);
 }
@@ -438,7 +496,7 @@ body.t-textbook .study-empty{
 
 /* ---------- FIG. 1: the book, dimensioned (on screen) ---------- */
 body.t-textbook .fig{margin:0}
-body.t-textbook .fig-book{position:relative; margin:32px 42px 10px 50px}
+body.t-textbook .fig-book{position:relative; margin:32px 10px 10px}
 body.t-textbook .fig-tag{position:absolute; top:-15px; left:-10px; z-index:4; margin:0}
 body.t-textbook .fig-tag::before{
   display:inline-block; padding:4px 10px;
@@ -447,25 +505,32 @@ body.t-textbook .fig-tag::before{
 }
 body.t-textbook .fig-book .fig-tag::before{content:"FIG. 1"}
 body.t-textbook .fig-photo .fig-tag::before{content:"FIG. 2"}
-body.t-textbook .fig-book::before{ /* top dimension line: 150 */
-  content:"150 · PLATE UNITS"; position:absolute; top:-26px; left:0; right:0;
+/* The dimension lines hang on .book-wrap, the box that is exactly
+   the book (150 x 210): as shipped they were drawn on the whole
+   figure, so the "150" line spanned ~656px of stage and the "210"
+   line ~294px of figure height — both measuring the stage, not the
+   object (bug pass 2). */
+body.t-textbook .book-wrap{position:relative}
+body.t-textbook .book-wrap::before{ /* top dimension line: spans the book's 150 */
+  content:"150 · PLATE UNITS"; position:absolute; top:-34px; left:0; right:0; height:22px;
   text-align:center; font-family:var(--fm-cond); font-weight:500; font-size:11px;
-  letter-spacing:.2em; color:var(--fm-phos-dim);
+  letter-spacing:.14em; color:var(--fm-phos-dim);
   background:
-    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) left center/calc(50% - 74px) 1px no-repeat,
-    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) right center/calc(50% - 74px) 1px no-repeat,
-    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) left center/1px 7px no-repeat,
-    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) right center/1px 7px no-repeat;
+    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) left bottom/100% 1px no-repeat,
+    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) left bottom/1px 7px no-repeat,
+    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) right bottom/1px 7px no-repeat;
 }
-body.t-textbook .fig-book::after{ /* left dimension line: 210 */
+body.t-textbook .book-wrap::after{ /* left dimension line: spans the book's 210 */
   content:"210"; position:absolute; left:-40px; top:0; bottom:0; width:14px;
-  display:flex; align-items:center; justify-content:center;
+  display:flex; align-items:center; justify-content:flex-end; padding-bottom:26px;
+  /* The value rides the line's lower stretch: centered, it would sit
+     behind the SPINE callout chip (.book3d::before, top:46%). */
   writing-mode:vertical-rl; transform:rotate(180deg);
   font-family:var(--fm-cond); font-weight:500; font-size:11px;
   letter-spacing:.2em; color:var(--fm-phos-dim);
   background:
-    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) center top/1px calc(50% - 18px) no-repeat,
-    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) center bottom/1px calc(50% - 18px) no-repeat;
+    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) center top/1px calc(100% - 48px) no-repeat,
+    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) center bottom/1px 22px no-repeat;
 }
 body.t-textbook .book-stage{
   position:relative; overflow:hidden;
@@ -545,7 +610,12 @@ body.t-textbook .photo-frame{
   box-shadow:inset 0 0 30px rgba(0,0,0,.4)!important;
   padding:12px 12px 0; overflow:visible;
 }
-body.t-textbook .fig-photo::before{ /* top dimension line: 1120 */
+/* The FIG. 2 dimension lines hang on .fig-imgwrap, the box that is
+   exactly the photo: as shipped they spanned the whole figure, so
+   the height line ran ~112px past the photo it measures, down
+   alongside the caption and the plate button (bug pass 2). */
+body.t-textbook .fig-imgwrap{position:relative}
+body.t-textbook .fig-imgwrap::before{ /* top dimension line: 1120 */
   content:"1120 · PX"; position:absolute; top:-26px; left:0; right:0;
   text-align:center; font-family:var(--fm-cond); font-weight:500; font-size:11px;
   letter-spacing:.2em; color:var(--fm-phos-dim);
@@ -555,7 +625,7 @@ body.t-textbook .fig-photo::before{ /* top dimension line: 1120 */
     linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) left center/1px 7px no-repeat,
     linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) right center/1px 7px no-repeat;
 }
-body.t-textbook .fig-photo::after{ /* left dimension line: 840 */
+body.t-textbook .fig-imgwrap::after{ /* left dimension line: 840 */
   content:"840 · PX"; position:absolute; left:-36px; top:0; bottom:0; width:14px;
   display:flex; align-items:center; justify-content:center;
   writing-mode:vertical-rl; transform:rotate(180deg);
@@ -715,10 +785,10 @@ body.t-textbook .foot-nav a:hover{background:var(--fm-cream)}
   /* dimension callouts collapse: numerals move into the FIG. tag line */
   body.t-textbook .fig-book{margin:30px 6px 10px}
   body.t-textbook .fig-photo{margin:32px 6px 18px}
-  body.t-textbook .fig-book::before,
-  body.t-textbook .fig-book::after,
-  body.t-textbook .fig-photo::before,
-  body.t-textbook .fig-photo::after,
+  body.t-textbook .book-wrap::before,
+  body.t-textbook .book-wrap::after,
+  body.t-textbook .fig-imgwrap::before,
+  body.t-textbook .fig-imgwrap::after,
   body.t-textbook .book-stage::after,
   body.t-textbook .book3d::before{display:none}
   body.t-textbook .fig-tag{position:static; margin:0 0 10px}
