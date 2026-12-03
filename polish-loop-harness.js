@@ -283,7 +283,7 @@ ok("menu tick focus-within present (pass 189)", css.includes(".ah-menu:focus-wit
 ok("badge letters keyboard present (pass 190)", css.includes(".term:has(a:focus-visible) .fbadge"));
 ok("start pill press present (pass 191)", css.includes(".xp-start:active"));
 ok("open link press step present (pass 192)", css.includes(".card:active .open{transform:translateX(6px)"));
-ok("door title press present (pass 193)", css.includes(".door h3 a:active{filter:brightness(1.3)"));
+ok("door title press present (pass 193)", css.includes(".door h2 a:active{filter:brightness(1.3)"));
 ok("machines row wash present (pass 194)", css.includes(".readout .row:hover{background:rgba(255,102,0,.05)"));
 ok("study button focus warmth present (pass 195)", css.includes(".era-medieval .btn:focus-visible"));
 ok("tank target light present (pass 196)", css.includes(".era-aero:target .tank-wrap::before"));
@@ -292,11 +292,11 @@ ok("fallout title amber press present (pass 198)", css.includes(".era-fallout .d
 ok("scrap press present (pass 199)", css.includes(".era-medieval .scrap:active"));
 ok("skip link palette rim present (pass 200)", css.includes(".pl-skip:focus-visible"));
 ok("machines target blink killed under reduced motion", rm.includes(".era-source:target .readout .row .name::before"));
-ok("batch-10 transitions killed under reduced motion", rm.includes(".era-doors .door h3 a,.ah-menu a"));
+ok("batch-10 transitions killed under reduced motion", rm.includes(".era-doors .door h2 a,.ah-menu a"));
 
 /* ---------- batch 11: state-pass spot checks (CSS-only batch) ---------- */
 ok("stat figure press azure present (pass 201)", css.includes(".stat:active b{color:#0b76c4"));
-ok("filing edge half bleed present (pass 202)", css.includes(":not(:has(h3 a:focus-visible))")
+ok("filing edge half bleed present (pass 202)", css.includes(":not(:has(h2 a:focus-visible))")
   && css.includes("inset 3px 0 6px rgba(0,0,128,.22)"));
 ok("sonar arrival ping present (pass 203)", css.includes(".era-aero:target .tank-hint::after{animation:pl-sonar 2.6s ease-out 1}"));
 ok("sonar arrival ping killed under reduced motion", rm.includes(".era-aero:target .tank-hint::after"));
@@ -442,7 +442,7 @@ ok("stat press sheen hold present (pass 283)", css.includes(".era-gloss .stat:ac
 ok("readout half wash present (pass 284)", css.includes(".era-source:hover:not(:target) .readout .row:not(:hover)")
   && css.includes(".era-source:focus-within:not(:target) .readout .row:not(:hover)")
   && css.includes("background:rgba(255,102,0,.025)"));
-ok("door title bar press present (pass 285)", css.includes(".era-doors .door:active h3 a")
+ok("door title bar press present (pass 285)", css.includes(".era-doors .door:active h2 a")
   && css.includes("background-color:#000080;color:#fff!important}"));
 ok("tray first dot arrival hold present (pass 286)", css.includes(".era-xp:target .xp-tray .xp-tdot:first-child")
   && css.includes("animation:none;opacity:1}"));
@@ -587,6 +587,37 @@ ok("record chip glows on door press (pass 359)", css.includes(".era-fallout .doo
   && css.includes("box-shadow:0 0 16px rgba(255,176,0,.45)"));
 ok("console cursor holds on press (pass 360)", css.includes(".era-source .readout:active .blink")
   && css.includes("animation-play-state:paused"));
+ok("source line lights on stat hover (pass 361)", css.includes(".stats .stat:hover .src")
+  && css.includes(".stats .stat:hover .src{color:#0b76c4}"));
+ok("source line lights for the keyboard (pass 362)", css.includes(".stats .stat:focus-visible .src{color:#0b76c4}"));
+ok("card index slug breathes (pass 363)", css.includes(".era-xp .card:hover .idx")
+  && css.includes("letter-spacing:1.5px"));
+ok("card badge lifts (pass 364)", css.includes(".era-xp .card:hover .badge")
+  && css.includes("box-shadow:0 4px 8px rgba(0,16,64,.45)"));
+ok("card title lights (pass 365)", css.includes(".era-xp .card:hover .xp-name")
+  && css.includes("text-shadow:0 0 7px rgba(255,255,255,.4)"));
+ok("pip tab presses lit (pass 366)", css.includes(".era-fallout .pip-tab:active")
+  && css.includes("background:rgba(125,255,138,.14)"));
+ok("pip row press deepens (pass 367)", css.includes(".era-fallout .pip-row:active{background:rgba(125,255,138,.2)}"));
+ok("pane title wakes with its pane (pass 368)", css.includes(".pip-pane:focus-within .pip-pane-title")
+  && css.includes("color:#7dff8a;text-shadow:0 0 6px rgba(125,255,138,.45)"));
+ok("status selection glows under focus (pass 369)", css.includes(".pip-device:focus-within .pip-sb-sel")
+  && css.includes("text-shadow:0 0 6px rgba(255,176,0,.5)"));
+ok("status clock wakes under focus (pass 370)", css.includes(".pip-device:focus-within .pip-sb-clock{color:#7dff8a}"));
+ok("log entry head goes amber (pass 371)", css.includes(".pip-entry:hover .pip-entry-head{color:#ffb000}"));
+ok("session log steps in (pass 372)", css.includes("@keyframes pl-sessionstep")
+  && css.includes("#pip-session-list li{animation:pl-sessionstep .32s steps(3,end) both}"));
+ok("session step-in dies under reduced motion (pass 372)", rm.includes("#pip-session-list li"));
+ok("doors arrival lights the standing selection (pass 373)", css.includes(".era-fallout:target .pip-sb-sel"));
+ok("pressed cell figure inks red (pass 374)", css.includes(".era-brutal .cell:active b{color:#ff3b30}"));
+ok("pressed cell steps down (pass 375)", css.includes(".era-brutal .cell:active{transform:translateY(1px)}"));
+ok("prompt glows on terminal hover (pass 376)", css.includes(".era-teletext .term:hover .prompt")
+  && css.includes("text-shadow:0 0 7px rgba(0,255,0,.45)"));
+ok("contact arrival holds the prompt glow (pass 377)", css.includes(".era-teletext:target .term .prompt"));
+ok("terminal links light with labels (pass 378)", css.includes(".era-teletext .term li:hover a"));
+ok("contact arrival holds the link glow (pass 379)", css.includes(".era-teletext:target .term li a"));
+ok("mini-deck buttons press (pass 380)", css.includes(".cdf-btn:active")
+  && css.includes("filter:brightness(1.18)"));
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

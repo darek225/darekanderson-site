@@ -98,10 +98,10 @@ body.t-gloss .era-doors .door:hover{
   box-shadow:10px 10px 0 rgba(0,0,0,.4)!important}
 body.t-gloss .era-doors .door .no{transition:filter .2s ease}
 body.t-gloss .era-doors .door:hover .no{filter:brightness(1.45) saturate(1.2)}
-body.t-gloss .era-doors .door h3 a{
+body.t-gloss .era-doors .door h2 a{
   background:linear-gradient(currentColor,currentColor) left bottom/0% 2px no-repeat;
   transition:background-size .25s ease}
-body.t-gloss .era-doors .door:hover h3 a{background-size:100% 2px}
+body.t-gloss .era-doors .door:hover h2 a{background-size:100% 2px}
 
 /* ===== PASS 12 — Source readout: console light ===== */
 body.t-gloss .era-source .readout{
@@ -306,7 +306,7 @@ body.t-gloss .era-band[id]{scroll-margin-top:16px}
 body.t-gloss .era-doors .door:focus-within{
   box-shadow:10px 10px 0 rgba(0,0,0,.4)!important}
 body.t-gloss .era-doors .door:focus-within .no{filter:brightness(1.45) saturate(1.2)}
-body.t-gloss .era-doors .door:focus-within h3 a{background-size:100% 2px}
+body.t-gloss .era-doors .door:focus-within h2 a{background-size:100% 2px}
 
 /* ===== PASS 34 — the chosen XP tab rises ===== */
 body.t-gloss .era-xp .tab{transition:transform .15s ease,filter .15s ease}
@@ -800,9 +800,21 @@ body.t-gloss .era-teletext .term:focus-within .colophon{
 /* ===== PASS 92 — Win95 doors press into the desk =====
    Pass 11's transition re-stated with transform; on :active
    the door steps 2px toward its shadow and the shadow
-   closes from 10px to 6px. */
+   closes from 10px to 6px.
+   Batch-19 repair (diagnosed, not guessed): the press read
+   as a split — step landed, shadow still at the 10px state
+   value. A CDP matched-styles dump mid-press names this
+   rule's 6px as the cascade winner, and a wall-clock sample
+   series shows both properties settling at their declared
+   values; the split was the rule's own mismatched clocks
+   (box-shadow .2s against transform .12s) desynchronising
+   under frame-starved sampling. The :active rule now carries
+   its own transition at the transform's .12s, so the press-in
+   lands as one gesture; the release still runs the base
+   rule's clocks (the shadow reopens over .2s). */
 body.t-gloss .era-doors .door{transition:box-shadow .2s ease,transform .12s ease}
 body.t-gloss .era-doors .door:active{transform:translate(2px,2px);
+  transition:box-shadow .12s ease,transform .12s ease;
   box-shadow:6px 6px 0 rgba(0,0,0,.4)!important}
 
 /* ===== PASS 93 — XP caption buttons answer individually ===== */
@@ -874,10 +886,10 @@ body.t-gloss .era-source .readout .row:focus-within .name::before{
    pass3 sets the links in title-bar navy as bare text; on
    hover/keyboard the link inverts into the bar itself.
    Pass 11's transition re-stated with color + background. */
-body.t-gloss .era-doors .door h3 a{
+body.t-gloss .era-doors .door h2 a{
   transition:background-size .25s ease,background-color .2s ease,color .2s ease}
-body.t-gloss .era-doors .door h3 a:hover,
-body.t-gloss .era-doors .door h3 a:focus-visible{
+body.t-gloss .era-doors .door h2 a:hover,
+body.t-gloss .era-doors .door h2 a:focus-visible{
   background-color:#000080;color:#fff!important}
 
 /* ===== PASS 104 — the task button presses (JS hook in polish-loop.js) ===== */
@@ -1133,7 +1145,7 @@ body.t-gloss .era-source .readout .row:hover::after{border-bottom-color:rgba(255
    the title links are focusable, and focus-within now
    draws the same rule — the parity passes 67/107
    already keep in their bands. */
-body.t-gloss .era-doors .door:focus-within h3 a{background-size:100% 2px}
+body.t-gloss .era-doors .door:focus-within h2 a{background-size:100% 2px}
 
 /* ===== PASS 135 — the news ghost inks in for the keyboard =====
    Pass 77 inked the ghost button on hover only; it is
@@ -1368,7 +1380,7 @@ body.t-gloss .era-gloss .reroll:not(.pl-casting):active{
    door's title itself is :focus-visible — the direct
    tab — the edge gains a soft bleed into the card.
    Pass 142's box-shadow transition carries it. */
-body.t-gloss .era-doors .door:has(h3 a:focus-visible) p:last-of-type{
+body.t-gloss .era-doors .door:has(h2 a:focus-visible) p:last-of-type{
   box-shadow:inset 3px 0 0 #000080,inset 3px 0 12px rgba(0,0,128,.45)}
 
 /* ===== PASS 163 — the ghost button takes a press =====
@@ -1560,7 +1572,7 @@ body.t-gloss .era-doors .door p:last-of-type{
 body.t-gloss .era-doors .door:hover p:last-of-type,
 body.t-gloss .era-doors .door:focus-within p:last-of-type{
   transition:padding-left .25s ease,text-indent .25s ease,box-shadow .25s ease}
-body.t-gloss .era-doors .door:has(h3 a:focus-visible) p:last-of-type{
+body.t-gloss .era-doors .door:has(h2 a:focus-visible) p:last-of-type{
   transition:padding-left .25s ease,text-indent .25s ease,box-shadow .18s ease}
 
 /* ===== PASS 184 — the hint's glow warms with the room =====
@@ -1664,9 +1676,9 @@ body.t-gloss .era-xp .card:active .open{transform:translateX(6px)}
    hover/focus; on :active the bar brightens a
    step — the title bar answers the click.
    Filter joins pass 103's transition list. */
-body.t-gloss .era-doors .door h3 a{
+body.t-gloss .era-doors .door h2 a{
   transition:background-size .25s ease,background-color .2s ease,color .2s ease,filter .15s ease}
-body.t-gloss .era-doors .door h3 a:active{filter:brightness(1.3)}
+body.t-gloss .era-doors .door h2 a:active{filter:brightness(1.3)}
 
 /* ===== PASS 194 — the machines row takes a wash =====
    A read row lit its name, caret, leaders, value
@@ -1749,7 +1761,7 @@ body.t-gloss .era-gloss .stat:active b{color:#0b76c4}
    on the title — takes the same bleed at half
    depth: 6px at .22 against 162's 12px at .45.
    Pass 183's :focus-within tempo carries it. */
-body.t-gloss .era-doors .door:focus-within:not(:has(h3 a:focus-visible)) p:last-of-type{
+body.t-gloss .era-doors .door:focus-within:not(:has(h2 a:focus-visible)) p:last-of-type{
   box-shadow:inset 3px 0 0 #000080,inset 3px 0 6px rgba(0,0,128,.22)}
 
 /* ===== PASS 203 — the sonar ring fires once on arrival =====
@@ -2809,7 +2821,7 @@ body.t-gloss .era-source:focus-within:not(:target) .readout .row:not(:hover){
    color/background transitions carry it; the
    white is !important on pass 262's pattern,
    over pass3's navy lock at (0,4,3). */
-body.t-gloss .era-doors .door:active h3 a{
+body.t-gloss .era-doors .door:active h2 a{
   background-color:#000080;color:#fff!important}
 
 /* ===== PASS 286 — the tray's first dot holds its light on arrival =====
@@ -3799,8 +3811,243 @@ body.t-gloss .era-fallout .door:active .no{
 body.t-gloss .era-source .readout:active .blink{
   animation-play-state:paused}
 
+/* ===== BATCH 19 — the doors headings retag h3 -> h2 (SEO) =====
+   The SEO lane flagged the index heading skip (h1 -> h3 at the
+   section doors). The three door headings are h2 now; every
+   polish selector moved with them (h3 a -> h2 a above). The
+   declarations the headings and their anchors used to receive
+   from element selectors in sheets this program does not own
+   are re-stated here, once, so the retag changes no computed
+   style (proven by a full before/after census in the batch 19
+   report): web2's .door h3 block (weight/size/margin), pass3's
+   Tahoma family, pass3's anchor colour + underline and its
+   dotted focus outline, and the sheen-fix sheet's :active
+   filter kill (which cancels pass 193's press brightness;
+   stated after that rule so the tie goes to the kill, exactly
+   as the later-loaded sheen-fix sheet used to win it). The
+   dead h3 selectors left behind in web2/pass3/section-sheen-fix
+   are ledgered in the batch 19 report for a coordinated
+   cleanup; they match nothing on this page now. */
+body.t-gloss .era-doors .door h2{font-family:Tahoma,Verdana,sans-serif;
+  font-weight:900;font-size:24px;margin:0 0 8px}
+body.t-gloss .era-doors .door h2 a{color:#000080!important;
+  text-decoration:underline}
+body.t-gloss .era-doors .door h2 a:focus-visible{
+  outline:1px dotted #000;outline-offset:3px}
+body.t-gloss .era-doors .door h2 a:active{filter:none}
+
+/* ===== PASS 361 — the source line lights on the stat's hover =====
+   The stat pill lifts on hover (the section-header
+   skin's -3px) while its "TAP FOR SOURCE" caption
+   stays at the resting .55 white — the one part of
+   the pill that does not answer. It takes the link
+   blue the caption itself turns on :active
+   (pass at 1559), so hover promises what the press
+   already delivers. The selector carries .stats:
+   the section-header skin re-states the caption
+   at (0,5,1) from a later sheet, and only the
+   fuller chain wins it. */
+body.t-gloss .era-gloss .stats .stat:hover .src{color:#0b76c4}
+
+/* ===== PASS 362 — the source line lights for the keyboard =====
+   Pass 361's twin: the stat is a button, and its
+   :focus-visible lift (pass 337) leaves the caption
+   dim the same way hover did. Same blue, same
+   reasoning — the keyboard arrival reads lit too.
+   An earlier pass (at 1132) already aimed this
+   exact declaration at :focus-visible and lost it
+   to the section-header skin's later, equal-weight
+   re-statement; the .stats chain here is what
+   finally lands it. */
+body.t-gloss .era-gloss .stats .stat:focus-visible .src{color:#0b76c4}
+
+/* ===== PASS 363 — the card's index slug breathes =====
+   The XP card answers hover with its tilt, art
+   grade and taskbar (passes 12/92/93) while the
+   "EXP 01 / FIELD SYSTEM" slug sits at its resting
+   .5px letterspacing through all of it. On card
+   hover — and on :focus-within, the keyboard's way
+   into the same card — the slug tracks out to
+   1.5px, the index opening up as the card wakes.
+   The base re-state gives the slug its clock. */
+body.t-gloss .era-xp .card .idx{transition:letter-spacing .18s ease}
+body.t-gloss .era-xp .card:hover .idx,
+body.t-gloss .era-xp .card:focus-within .idx{letter-spacing:1.5px}
+
+/* ===== PASS 364 — the card's badge lifts off the art =====
+   The corner badge rides the card's tilt as flat
+   paint (passes 92/317 grade and straighten it)
+   but never lifts on its own. On card hover and
+   focus-within it rises 2px and takes a drop
+   shadow, a sticker peeling a breath off the
+   glass while the card is being read. */
+body.t-gloss .era-xp .card .badge{transition:transform .18s ease,box-shadow .18s ease}
+body.t-gloss .era-xp .card:hover .badge,
+body.t-gloss .era-xp .card:focus-within .badge{
+  transform:translateY(-2px);
+  box-shadow:0 4px 8px rgba(0,16,64,.45)}
+
+/* ===== PASS 365 — the card's title lights =====
+   The Luna title bar's name holds its resting
+   1px navy drop through the card's whole hover
+   life. On hover and focus-within it takes a lit
+   step — a soft white bloom behind the letters,
+   the drop kept — the window's title reading
+   active while its card is. */
+body.t-gloss .era-xp .card .xp-name{transition:text-shadow .18s ease}
+body.t-gloss .era-xp .card:hover .xp-name,
+body.t-gloss .era-xp .card:focus-within .xp-name{
+  text-shadow:0 0 7px rgba(255,255,255,.4),1px 1px 1px rgba(0,16,64,.9)}
+
+/* ===== PASS 366 — the Pip-Boy tab presses =====
+   The device tabs brighten on hover (pipboy.css)
+   but a press reads exactly like the hover — no
+   contact. :active takes the selected wash and a
+   phosphor bloom on the label: the tab you are
+   pushing lights like the tab that is on. */
+body.t-gloss .era-fallout .pip-tab:active{
+  background:rgba(125,255,138,.14);color:#7dff8a;
+  text-shadow:0 0 6px rgba(125,255,138,.5)}
+
+/* ===== PASS 367 — the Pip-Boy row presses deeper =====
+   A row's hover wash (.08 green) is also its press
+   read — the list feels unbothered by the push.
+   :active deepens the wash to .2, the row taking
+   the press the way the selected row takes the
+   cursor, one step short of selected. */
+body.t-gloss .era-fallout .pip-row:active{background:rgba(125,255,138,.2)}
+
+/* ===== PASS 368 — the pane title wakes with its pane =====
+   Each pane carries a dim-green title ("FIELD
+   SYSTEMS", "SESSION LOG") that never changes
+   while its pane holds the device's focus. Under
+   :focus-within the title takes the lit green and
+   a bloom — the pane you are inside announces
+   itself at its own header. */
+body.t-gloss .era-fallout .pip-pane:focus-within .pip-pane-title{
+  color:#7dff8a;text-shadow:0 0 6px rgba(125,255,138,.45)}
+
+/* ===== PASS 369 — the status bar's selection glows =====
+   The status bar's selection cell is the device's
+   readout of where you are; when the device holds
+   focus it sits at its resting pale green. Under
+   :focus-within it takes an amber bloom — the
+   Fallout amber of the row numbers — lit, not
+   recolored: the cell you are standing on glows. */
+body.t-gloss .era-fallout .pip-device:focus-within .pip-sb-sel{
+  text-shadow:0 0 6px rgba(255,176,0,.5)}
+
+/* ===== PASS 370 — the status bar's clock wakes =====
+   Pass 369's twin cell: the bar's clock rides at
+   the dim green while the device holds focus.
+   Under :focus-within it steps to the lit green,
+   the whole bar reading awake together. */
+body.t-gloss .era-fallout .pip-device:focus-within .pip-sb-clock{color:#7dff8a}
+
+/* ===== PASS 371 — the log entry's head goes amber =====
+   A DATA log entry brightens as a block on hover
+   (pipboy.css) but its head — the entry's own
+   title line — stays the flat lit green. On entry
+   hover the head takes the device amber, the
+   title keyed like the row numbers and the door
+   buttons' glow elsewhere in the device. */
+body.t-gloss .era-fallout .pip-entry:hover .pip-entry-head{color:#ffb000}
+
+/* ===== PASS 372 — the session log steps in =====
+   The DATA pane's session entries (your real trail
+   through the site, hero-memory lane) render
+   statically — a log that is simply there. They
+   now arrive the way the tube writes: a stepped
+   fade-and-settle, three chunky frames, each entry
+   keyed in when the log is opened. Killed under
+   reduced motion below. */
+@keyframes pl-sessionstep{
+  from{opacity:0;transform:translateX(-6px)}
+  to{opacity:1;transform:none}}
+body.t-gloss #pip-session-list li{animation:pl-sessionstep .32s steps(3,end) both}
+
+/* ===== PASS 373 — the doors arrival lights the standing selection =====
+   The band's arrival family (passes 323-325) rims
+   the doors and the device, and pipboy.css already
+   lands the selected tab lit — but the status
+   bar's selection cell, the device's own readout
+   of where you stand, arrives at its resting pale
+   green with no light on it. At :target it takes
+   the amber bloom pass 369 gives it under focus:
+   the bar arrives announcing the selection. */
+body.t-gloss .era-fallout:target .pip-sb-sel{
+  text-shadow:0 0 6px rgba(255,176,0,.5)}
+
+/* ===== PASS 374 — the pressed cell's figure inks red =====
+   The brutal cell inverts on hover (pass at 144)
+   and its figure sits white through the press —
+   :active reads exactly like :hover. The press
+   inks the figure in the band's own red, the
+   accent its third cell already wears on hover:
+   the number you are pushing turns warning red. */
+body.t-gloss .era-brutal .cell:active b{color:#ff3b30}
+
+/* ===== PASS 375 — the pressed cell steps down =====
+   Pass 374's contact twin: the cell itself takes
+   the universal 1px press step while :active, so
+   the push lands in the hand as well as the eye.
+   The base re-state carries every clock the cell
+   already runs on — the colour clocks from the
+   hover pass and the shadow clock from the strip
+   sweep — and adds the transform clock. */
+body.t-gloss .era-brutal .cell{transition:background-color .18s ease,color .18s ease,box-shadow .3s ease,transform .12s ease}
+body.t-gloss .era-brutal .cell:active{transform:translateY(1px)}
+
+/* ===== PASS 376 — the prompt glows on the terminal's hover =====
+   The contact terminal's prompt yellows on the
+   term's hover (its base skin) but stays flat —
+   no phosphor. It takes the label glow pass 356
+   gives the line heads, green at .45: the prompt
+   blooms with the same tube light as its lines. */
+body.t-gloss .era-teletext .term:hover .prompt{
+  text-shadow:0 0 7px rgba(0,255,0,.45)}
+
+/* ===== PASS 377 — the contact arrival holds the prompt's glow =====
+   Pass 376's arrival hold, in the 344-354 idiom:
+   at #contact the prompt sits white and flat
+   (its :target skin) until touched. It holds the
+   phosphor glow on arrival, the terminal reading
+   powered from the moment the doors open on it. */
+body.t-gloss .era-teletext:target .term .prompt{
+  text-shadow:0 0 7px rgba(0,255,0,.45)}
+
+/* ===== PASS 378 — the terminal's links light with their labels =====
+   Pass 356 glows a line's label on hover while
+   the link beside it — the line's actual payload —
+   stays flat white. On li hover the anchor takes
+   the same green phosphor glow: the whole line
+   lights, label and link together. */
+body.t-gloss .era-teletext .term li:hover a{
+  text-shadow:0 0 7px rgba(0,255,0,.45)}
+
+/* ===== PASS 379 — the contact arrival holds the links' glow =====
+   Pass 378's arrival hold: at #contact the labels
+   already sit lit (their :target skin reads the
+   cyan bloom) while the links land flat. They
+   hold the green phosphor glow on arrival, the
+   terminal's lines arriving lit end to end. */
+body.t-gloss .era-teletext:target .term li a{
+  text-shadow:0 0 7px rgba(0,255,0,.45)}
+
+/* ===== PASS 380 — the mini-deck's buttons press =====
+   The CD player that follows you (cd-follows lane)
+   brightens its buttons on hover and stops there —
+   a press reads like the hover, no contact. On
+   the home page's deck the buttons take the 1px
+   step and a brightness push on :active, the
+   transport answering the push. The base re-state
+   gives the buttons their clocks. */
+body.t-gloss .cdf-btn{transition:transform .12s ease,filter .12s ease}
+body.t-gloss .cdf-btn:active{transform:translateY(1px);filter:brightness(1.18)}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
+  body.t-gloss #pip-session-list li,
   body.t-gloss .hero h1 .alt,.reroll.pl-spin,#grid.pl-shuffle .card,
   body.t-gloss .era-fallout::before,
   body.t-gloss .era-teletext .term>p:first-of-type::after,
@@ -3881,7 +4128,7 @@ body.t-gloss .era-source .readout:active .blink{
   body.t-gloss .era-xp .xp-b{transition:none!important}
   body.t-gloss .era-source .readout .val,.ah-dialog::after,.ah-dialog a,
   body.t-gloss .era-doors .door .no{transition:none!important}
-  body.t-gloss .era-doors .door h3 a,.ah-menu a,
+  body.t-gloss .era-doors .door h2 a,.ah-menu a,
   body.t-gloss .era-fallout .door h3,body.t-gloss .era-gloss .stat .src,
   body.t-gloss .era-gloss .stat b,
   .tank-wrap::before,.era-aero::before{transition:none!important}
