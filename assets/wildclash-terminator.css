@@ -1,6 +1,9 @@
 /* WILDCLASH — TERMINATOR VISION (page-specific, loads last on work/wildclash.html only)
-   T-800 targeting HUD as a 90s game: red-on-black readouts, chrome accents,
-   scanlines, chunky pixel type, targeting brackets, dithered limited palette.
+   Round 3 aesthetic: CASSETTE FUTURISM in its low-res 2D strand — 16-bit
+   pixel art of a machine world (pillars, cable tendrils, machinery) with
+   red machine-vision readouts kept as UI accent only. Rounds 1–2 built
+   the HUD chrome below: red-on-black readouts, chrome accents, scanlines,
+   chunky pixel type, targeting brackets, dithered limited palette.
    READABILITY CONTRACT: body copy always sits on solid #0b0b0b panels,
    #f2f2f2 text (17.6:1), 16px/1.65. All animation lives in the chrome —
    header, frames, HUD widgets — never behind paragraphs. */
@@ -18,9 +21,9 @@ body.t-terminator{
   --shadow:0 0 0 1px #000, 6px 6px 0 rgba(255,77,66,.22);
   background:#000;
   background-image:
-    radial-gradient(900px 480px at 50% -120px,rgba(255,30,18,.14),transparent 70%),
-    linear-gradient(rgba(255,77,66,.045) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,77,66,.045) 1px,transparent 1px);
+    radial-gradient(900px 480px at 50% -120px,rgba(255,30,18,.10),transparent 70%),
+    linear-gradient(rgba(122,130,140,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(122,130,140,.05) 1px,transparent 1px);
   background-size:auto,44px 44px,44px 44px;
   color:var(--ink); font-size:16px;
 }
@@ -266,10 +269,10 @@ body.t-terminator .hire-pill,body.t-terminator .pop-veil{display:none !important
 /* dithered checker worked into the page margins (body field) */
 body.t-terminator{
   background-image:
-    radial-gradient(900px 480px at 50% -120px,rgba(255,30,18,.14),transparent 70%),
-    conic-gradient(rgba(255,77,66,.05) 25%,transparent 0 50%,rgba(255,77,66,.05) 0 75%,transparent 0),
-    linear-gradient(rgba(255,77,66,.045) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,77,66,.045) 1px,transparent 1px);
+    radial-gradient(900px 480px at 50% -120px,rgba(255,30,18,.10),transparent 70%),
+    conic-gradient(rgba(154,162,173,.05) 25%,transparent 0 50%,rgba(154,162,173,.05) 0 75%,transparent 0),
+    linear-gradient(rgba(122,130,140,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(122,130,140,.05) 1px,transparent 1px);
   background-size:auto,8px 8px,44px 44px,44px 44px;
 }
 
@@ -296,24 +299,9 @@ body.t-terminator{
   animation:wc-bob 2.3s steps(2) infinite;
 }
 
-/* ---------- hero skull plate ---------- */
-.wc-hero-art{max-width:430px;margin:6px auto 22px}
-.wc-art-wrap{position:relative;line-height:0}
-.wc-art-wrap img{width:100%;height:auto;display:block}
-.wc-eye{
-  position:absolute;width:11%;aspect-ratio:1;border-radius:50%;pointer-events:none;
-  transform:translate(-50%,-50%);mix-blend-mode:screen;
-  background:radial-gradient(circle,#fff 0 7%,#ff5147 26%,rgba(255,42,30,.55) 48%,transparent 70%);
-  animation:wc-eye-pulse 5s linear infinite;
-}
-.wc-eye-l{left:37.8%;top:44.7%}
-.wc-eye-r{left:66.6%;top:44.7%}
-@keyframes wc-eye-pulse{
-  0%,88%,96%,100%{opacity:1}
-  46%{opacity:.55}
-  91%{opacity:.08} /* the blink */
-  93.5%{opacity:.9}
-}
+/* ---------- hero plate (round 3: the machine hall, pixel art) ---------- */
+.wc-hero-art{max-width:620px;margin:6px auto 22px}
+.wc-hero-art img{width:100%;height:auto;display:block}
 /* banner + detail plates */
 .wc-banner-art{margin:0 0 22px}
 .wc-banner-art img{width:100%;height:auto;display:block}
@@ -414,8 +402,51 @@ body.t-terminator .tab-panel{position:relative}
 
 /* ---------- round 2 reduced motion: every new animation freezes ---------- */
 @media (prefers-reduced-motion: reduce){
-  .wc-stars i,.wc-sprite-bot,.wc-sprite-skull-strip,.wc-eye,.wc-ticker-track,
+  .wc-stars i,.wc-sprite-bot,.wc-sprite-skull-strip,.wc-ticker-track,
   .wc-divider,.wc-divider.hazard,.wc-newburst,.wc-cursor{animation:none !important}
-  .wc-eye{opacity:.85}
   .wc-ticker-track{transform:none}
+}
+
+/* =====================================================================
+   ROUND 3 — CASSETTE FUTURISM, LOW-RES 2D STRAND (the redesign)
+   The airbrushed homage plates are out. The world is now 16-bit pixel
+   art of a machine factory: pillars, cable tendrils, machinery, dark
+   depths (assets/img/pixel-*.webp, true NEAREST pixel grids). Red
+   survives only as machine-vision UI accent. The starstrips and their
+   floating pixel sprites stay by Darek's direct word (Dec 2, 19:25).
+   ===================================================================== */
+
+/* pixel plates stay crisp when the browser scales them */
+body.t-terminator .photo-frame img.wc-pixel{image-rendering:pixelated}
+
+/* riveted girder pillars in the page margins (wide screens only, where
+   the margins are empty field): two 30px beam columns built from
+   background layers — rivet dot + segment seam + beam shading, tiled
+   every 96px down both edges. Decoration only; no text sits on them. */
+@media (min-width:1280px){
+  body.t-terminator{
+    background-image:
+      radial-gradient(circle at 15px 14px,#484f5a 3px,#131519 4.5px,transparent 6px),
+      linear-gradient(180deg,transparent 0 91px,rgba(0,0,0,.9) 91px 96px),
+      linear-gradient(90deg,#050506,#1d2129 38%,#2e343f 52%,#15181e 78%,#040405),
+      radial-gradient(circle at 15px 14px,#484f5a 3px,#131519 4.5px,transparent 6px),
+      linear-gradient(180deg,transparent 0 91px,rgba(0,0,0,.9) 91px 96px),
+      linear-gradient(270deg,#050506,#1d2129 38%,#2e343f 52%,#15181e 78%,#040405),
+      radial-gradient(900px 480px at 50% -120px,rgba(255,30,18,.10),transparent 70%),
+      conic-gradient(rgba(154,162,173,.05) 25%,transparent 0 50%,rgba(154,162,173,.05) 0 75%,transparent 0),
+      linear-gradient(rgba(122,130,140,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(122,130,140,.05) 1px,transparent 1px);
+    background-size:
+      30px 96px,30px 96px,30px 100%,
+      30px 96px,30px 96px,30px 100%,
+      auto,8px 8px,44px 44px,44px 44px;
+    background-position:
+      14px 0,14px 0,14px 0,
+      calc(100% - 14px) 0,calc(100% - 14px) 0,calc(100% - 14px) 0,
+      0 0,0 0,0 0,0 0;
+    background-repeat:
+      repeat-y,repeat-y,no-repeat,
+      repeat-y,repeat-y,no-repeat,
+      no-repeat,repeat,repeat,repeat;
+  }
 }

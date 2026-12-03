@@ -1,0 +1,163 @@
+{
+  "scrollW": 390,
+  "innerW": 390,
+  "docOverflow": 0,
+  "fontsReady": "loaded",
+  "shrikhandLoaded": true,
+  "title": {
+    "rect": {
+      "x": 36,
+      "y": 47.78125,
+      "width": 318,
+      "height": 84,
+      "top": 47.78125,
+      "right": 354,
+      "bottom": 131.78125,
+      "left": 36
+    },
+    "font-family": "Shrikhand, \"PT Serif\", Georgia, serif",
+    "font-size": "40px",
+    "color": "rgb(255, 106, 169)",
+    "-webkit-text-fill-color": "rgba(0, 0, 0, 0)"
+  },
+  "gloss": {
+    "rect": {
+      "x": 36,
+      "y": 143.78125,
+      "width": 318,
+      "height": 80.15625,
+      "top": 143.78125,
+      "right": 354,
+      "bottom": 223.9375,
+      "left": 36
+    },
+    "color": "rgb(246, 236, 212)",
+    "font-family": "\"PT Serif\", Georgia, \"Times New Roman\", serif"
+  },
+  "openerNo": {
+    "rect": {
+      "x": 36,
+      "y": 14.15625,
+      "width": 318,
+      "height": 19.625,
+      "top": 14.15625,
+      "right": 354,
+      "bottom": 33.78125,
+      "left": 36
+    },
+    "color": "rgb(246, 236, 212)"
+  },
+  "bookH3": {
+    "rect": {
+      "x": 37,
+      "y": 730.703125,
+      "width": 316,
+      "height": 100.375,
+      "top": 730.703125,
+      "right": 353,
+      "bottom": 831.078125,
+      "left": 37
+    },
+    "font-family": "Shrikhand, \"PT Serif\", Georgia, serif",
+    "color": "rgb(19, 28, 82)",
+    "background-image": "repeating-conic-gradient(from -90deg at 50% 118%, rgb(247, 200, 221) 0deg, rgb(247, 200, 221) 10deg, rgb(246, 236, 212) 10deg, rgb(246, 236, 212) 20deg)"
+  },
+  "essaysH3": {
+    "rect": {
+      "x": 37,
+      "y": 1136.359375,
+      "width": 316,
+      "height": 31.046875,
+      "top": 1136.359375,
+      "right": 353,
+      "bottom": 1167.40625,
+      "left": 37
+    },
+    "font-family": "Shrikhand, \"PT Serif\", Georgia, serif",
+    "color": "rgb(176, 19, 104)"
+  },
+  "bodyP": {
+    "rect": {
+      "x": 15,
+      "y": 1086.546875,
+      "width": 360,
+      "height": 35.8125,
+      "top": 1086.546875,
+      "right": 375,
+      "bottom": 1122.359375,
+      "left": 15
+    },
+    "font-family": "\"Libre Franklin\", Arial, sans-serif",
+    "color": "rgb(246, 236, 212)"
+  },
+  "caption": {
+    "rect": {
+      "x": 52,
+      "y": 1927.046875,
+      "width": 286,
+      "height": 79.875,
+      "top": 1927.046875,
+      "right": 338,
+      "bottom": 2006.921875,
+      "left": 52
+    },
+    "color": "rgb(92, 74, 114)",
+    "font-size": "11.5px"
+  },
+  "navActive": {
+    "rect": {
+      "x": 212.03125,
+      "y": 70,
+      "width": 71.46875,
+      "height": 44,
+      "top": 70,
+      "right": 283.5,
+      "bottom": 114,
+      "left": 212.03125
+    },
+    "color": "rgb(255, 255, 255)",
+    "background-color": "rgb(176, 19, 104)"
+  },
+  "consultBtn": {
+    "rect": {
+      "x": 37,
+      "y": 996.546875,
+      "width": 206.28125,
+      "height": 44,
+      "top": 996.546875,
+      "right": 243.28125,
+      "bottom": 1040.546875,
+      "left": 37
+    },
+    "color": "rgb(23, 69, 110)",
+    "border-top-color": "rgb(23, 69, 110)"
+  },
+  "drawerHiddenOnLoad": true,
+  "scrapTransform": {
+    "rect": {
+      "x": 13,
+      "y": 678.890625,
+      "width": 364,
+      "height": 379.65625,
+      "top": 678.890625,
+      "right": 377,
+      "bottom": 1058.546875,
+      "left": 13
+    },
+    "transform": "none"
+  },
+  "subhead": {
+    "rect": {
+      "x": 13,
+      "y": 2179.921875,
+      "width": 364,
+      "height": 73.25,
+      "top": 2179.921875,
+      "right": 377,
+      "bottom": 2253.171875,
+      "left": 13
+    },
+    "font-family": "Shrikhand, \"PT Serif\", Georgia, serif",
+    "color": "rgb(19, 28, 82)"
+  }
+}

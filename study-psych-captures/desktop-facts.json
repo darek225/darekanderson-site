@@ -1,0 +1,163 @@
+{
+  "scrollW": 1265,
+  "innerW": 1280,
+  "docOverflow": -15,
+  "fontsReady": "loaded",
+  "shrikhandLoaded": true,
+  "title": {
+    "rect": {
+      "x": 186.5,
+      "y": 262.78125,
+      "width": 892,
+      "height": 65.09375,
+      "top": 262.78125,
+      "right": 1078.5,
+      "bottom": 327.875,
+      "left": 186.5
+    },
+    "font-family": "Shrikhand, \"PT Serif\", Georgia, serif",
+    "font-size": "62px",
+    "color": "rgb(255, 106, 169)",
+    "-webkit-text-fill-color": "rgba(0, 0, 0, 0)"
+  },
+  "gloss": {
+    "rect": {
+      "x": 390.40625,
+      "y": 339.875,
+      "width": 484.171875,
+      "height": 53.4375,
+      "top": 339.875,
+      "right": 874.578125,
+      "bottom": 393.3125,
+      "left": 390.40625
+    },
+    "color": "rgb(246, 236, 212)",
+    "font-family": "\"PT Serif\", Georgia, \"Times New Roman\", serif"
+  },
+  "openerNo": {
+    "rect": {
+      "x": 186.5,
+      "y": 229.15625,
+      "width": 892,
+      "height": 19.625,
+      "top": 229.15625,
+      "right": 1078.5,
+      "bottom": 248.78125,
+      "left": 186.5
+    },
+    "color": "rgb(246, 236, 212)"
+  },
+  "bookH3": {
+    "rect": {
+      "x": 186.89263916015625,
+      "y": 912.281005859375,
+      "width": 890.4348754882812,
+      "height": 90.0494384765625,
+      "top": 912.281005859375,
+      "right": 1077.3275146484375,
+      "bottom": 1002.3304443359375,
+      "left": 186.89263916015625
+    },
+    "font-family": "Shrikhand, \"PT Serif\", Georgia, serif",
+    "color": "rgb(19, 28, 82)",
+    "background-image": "repeating-conic-gradient(from -90deg at 50% 118%, rgb(247, 200, 221) 0deg, rgb(247, 200, 221) 10deg, rgb(246, 236, 212) 10deg, rgb(246, 236, 212) 20deg)"
+  },
+  "essaysH3": {
+    "rect": {
+      "x": 187.86837768554688,
+      "y": 1275.8458251953125,
+      "width": 890.173095703125,
+      "height": 36.4830322265625,
+      "top": 1275.8458251953125,
+      "right": 1078.0414733886719,
+      "bottom": 1312.328857421875,
+      "left": 187.86837768554688
+    },
+    "font-family": "Shrikhand, \"PT Serif\", Georgia, serif",
+    "color": "rgb(176, 19, 104)"
+  },
+  "bodyP": {
+    "rect": {
+      "x": 166.1439666748047,
+      "y": 1225.89990234375,
+      "width": 934.2012329101562,
+      "height": 41.517333984375,
+      "top": 1225.89990234375,
+      "right": 1100.345199584961,
+      "bottom": 1267.417236328125,
+      "left": 166.1439666748047
+    },
+    "font-family": "\"Libre Franklin\", Arial, sans-serif",
+    "color": "rgb(246, 236, 212)"
+  },
+  "caption": {
+    "rect": {
+      "x": 203.97647094726562,
+      "y": 2390.99560546875,
+      "width": 860.1778564453125,
+      "height": 46.376953125,
+      "top": 2390.99560546875,
+      "right": 1064.1543273925781,
+      "bottom": 2437.37255859375,
+      "left": 203.97647094726562
+    },
+    "color": "rgb(92, 74, 114)",
+    "font-size": "11.5px"
+  },
+  "navActive": {
+    "rect": {
+      "x": 481.3125,
+      "y": 20,
+      "width": 75.46875,
+      "height": 44,
+      "top": 20,
+      "right": 556.78125,
+      "bottom": 64,
+      "left": 481.3125
+    },
+    "color": "rgb(255, 255, 255)",
+    "background-color": "rgb(176, 19, 104)"
+  },
+  "consultBtn": {
+    "rect": {
+      "x": 188.06622314453125,
+      "y": 1139.9984130859375,
+      "width": 206.5087890625,
+      "height": 45.0794677734375,
+      "top": 1139.9984130859375,
+      "right": 394.57501220703125,
+      "bottom": 1185.077880859375,
+      "left": 188.06622314453125
+    },
+    "color": "rgb(23, 69, 110)",
+    "border-top-color": "rgb(23, 69, 110)"
+  },
+  "drawerHiddenOnLoad": true,
+  "scrapTransform": {
+    "rect": {
+      "x": 162.62167358398438,
+      "y": 860.343505859375,
+      "width": 939.756591796875,
+      "height": 342.85986328125,
+      "top": 860.343505859375,
+      "right": 1102.3782653808594,
+      "bottom": 1203.203369140625,
+      "left": 162.62167358398438
+    },
+    "transform": "matrix(0.999986, -0.00523596, 0.00523596, 0.999986, 0, 0)"
+  },
+  "subhead": {
+    "rect": {
+      "x": 163.5,
+      "y": 2608.5,
+      "width": 938,
+      "height": 73.25,
+      "top": 2608.5,
+      "right": 1101.5,
+      "bottom": 2681.75,
+      "left": 163.5
+    },
+    "font-family": "Shrikhand, \"PT Serif\", Georgia, serif",
+    "color": "rgb(19, 28, 82)"
+  }
+}

@@ -1,0 +1,192 @@
+/* CONTACT // ORIGINAL XBOX DASHBOARD (contact-xbox lane, 2026-12-02).
+   The 2001 dashboard language: a black tech void, one translucent
+   green sphere living in the background, large light menu entries,
+   the selected entry lit green, memory-unit style detail panels.
+   No boot intro, by Darek's order: the page opens on the dashboard.
+   Palette contrast-checked (WCAG ratios in CONTACT_XBOX_REPORT.md):
+   every text color clears AA on its effective background. */
+
+body.t-xbox {
+  --xb-ink: #eaf7e6;
+  --xb-value: #c9e7c0;
+  --xb-green: #8fce84;
+  --xb-bright: #b6ff9e;
+  --xb-note: #a9c4a4;
+  --xb-panel: rgba(8, 34, 16, 0.78);
+  --xb-line: rgba(120, 220, 110, 0.34);
+  background: #020503;
+  color: var(--xb-ink);
+}
+
+/* ---------- the space: orb, cells, grid (ambient, static) ---------- */
+.xb-space {
+  position: fixed; inset: 0; z-index: 0; overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 82% -10%, rgba(38, 110, 40, 0.28), rgba(2, 5, 3, 0) 55%),
+    radial-gradient(90% 70% at 8% 108%, rgba(20, 70, 26, 0.22), rgba(2, 5, 3, 0) 60%),
+    #020503;
+}
+.xb-orb {
+  position: absolute; width: 62vmin; height: 62vmin; border-radius: 50%;
+  right: -14vmin; top: -16vmin;
+  background:
+    radial-gradient(circle at 34% 30%, rgba(190, 255, 170, 0.5), rgba(120, 230, 110, 0.16) 34%, rgba(30, 120, 40, 0.1) 58%, rgba(10, 50, 18, 0.05) 74%, rgba(0, 0, 0, 0) 78%);
+  box-shadow: inset -3vmin -4vmin 9vmin rgba(0, 20, 4, 0.55), inset 1.5vmin 2vmin 6vmin rgba(190, 255, 170, 0.14);
+}
+.xb-orb-cells {
+  position: absolute; width: 62vmin; height: 62vmin; border-radius: 50%;
+  right: -14vmin; top: -16vmin; opacity: 0.5;
+  background:
+    radial-gradient(circle at 58% 52%, rgba(160, 255, 150, 0.2) 0 7%, rgba(0, 0, 0, 0) 12%),
+    radial-gradient(circle at 40% 64%, rgba(140, 240, 130, 0.16) 0 5%, rgba(0, 0, 0, 0) 10%),
+    radial-gradient(circle at 66% 34%, rgba(170, 255, 160, 0.14) 0 4%, rgba(0, 0, 0, 0) 9%),
+    radial-gradient(circle at 48% 42%, rgba(120, 220, 110, 0.12) 0 9%, rgba(0, 0, 0, 0) 15%);
+}
+.xb-grid {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(rgba(110, 210, 100, 0.05) 1px, rgba(0, 0, 0, 0) 1px),
+    linear-gradient(90deg, rgba(110, 210, 100, 0.05) 1px, rgba(0, 0, 0, 0) 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(90% 80% at 50% 30%, #000 30%, rgba(0, 0, 0, 0) 100%);
+          mask-image: radial-gradient(90% 80% at 50% 30%, #000 30%, rgba(0, 0, 0, 0) 100%);
+}
+body.t-xbox .page { position: relative; z-index: 1; }
+
+/* ---------- shared nav, dashboard colors ---------- */
+body.t-xbox .site-nav {
+  background: linear-gradient(180deg, rgba(10, 38, 16, 0.88), rgba(4, 18, 8, 0.88));
+  border-bottom: 1px solid var(--xb-line);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+}
+body.t-xbox .nav-brand { color: var(--xb-ink); }
+body.t-xbox .nav-link {
+  background: rgba(16, 52, 22, 0.55); color: var(--xb-value);
+  border-color: rgba(120, 220, 110, 0.3);
+}
+body.t-xbox .nav-link:hover { border-color: var(--xb-green); color: var(--xb-bright); }
+body.t-xbox .nav-link.active {
+  background: linear-gradient(180deg, #3f9e35, #1d6b1c); color: #fff;
+  border-color: rgba(190, 255, 170, 0.55);
+  box-shadow: 0 0 14px rgba(110, 230, 90, 0.4);
+}
+body.t-xbox .p3-clock { color: var(--xb-green); }
+body.t-xbox .skip-link { background: #1d6b1c; color: #fff; }
+
+/* ---------- dashboard ---------- */
+.xb-dash {
+  max-width: 880px; margin: 0 auto; padding: 44px 20px 30px;
+  font-family: "Segoe UI", "Trebuchet MS", Verdana, sans-serif;
+}
+.xb-kicker {
+  margin: 0 0 6px; font-size: 13px; font-weight: 700;
+  letter-spacing: 0.42em; text-transform: uppercase; color: var(--xb-green);
+}
+.xb-title {
+  margin: 0 0 10px; font-size: clamp(40px, 7vw, 64px); line-height: 1.02;
+  font-weight: 300; letter-spacing: 0.04em; color: var(--xb-ink);
+  text-shadow: 0 0 26px rgba(110, 230, 90, 0.28);
+}
+.xb-lede { margin: 0 0 30px; max-width: 56ch; font-size: 17px; line-height: 1.55; color: var(--xb-value); }
+
+/* ---------- menu entries ---------- */
+.xb-menu { display: block; margin: 0 0 22px; }
+.xb-item {
+  display: flex; align-items: center; gap: 16px;
+  padding: 15px 18px; margin: 0 0 8px;
+  text-decoration: none; color: var(--xb-value);
+  background: linear-gradient(180deg, rgba(14, 46, 20, 0.55), rgba(7, 26, 11, 0.55));
+  border: 1px solid rgba(120, 220, 110, 0.2);
+  border-left: 4px solid rgba(120, 220, 110, 0.25);
+  transition: background 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+.xb-item:hover { border-color: rgba(150, 240, 130, 0.5); }
+.xb-item:focus-visible { outline: 2px solid var(--xb-bright); outline-offset: 2px; }
+.xb-slot {
+  flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; color: #0a1a0a;
+  background: radial-gradient(circle at 34% 30%, #c8ffb4, #8ce66e 55%, #4d9c38);
+  box-shadow: inset 0 -3px 6px rgba(10, 40, 8, 0.45), 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+.xb-item-main { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.xb-item-name {
+  font-size: 25px; font-weight: 300; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--xb-ink); line-height: 1.1;
+}
+.xb-item-value { font-size: 14.5px; color: var(--xb-note); overflow-wrap: anywhere; }
+.xb-go { margin-left: auto; font-size: 30px; line-height: 1; color: var(--xb-green); opacity: 0.55; }
+
+/* the selected entry: the era's green highlight */
+.xb-item.xb-sel {
+  background: linear-gradient(180deg, rgba(66, 165, 58, 0.42), rgba(30, 100, 30, 0.42));
+  border-color: rgba(170, 255, 150, 0.6);
+  border-left-color: var(--xb-bright);
+  box-shadow: 0 0 22px rgba(110, 230, 90, 0.3), inset 0 0 18px rgba(140, 255, 120, 0.1);
+}
+.xb-item.xb-sel .xb-item-name { color: #fff; text-shadow: 0 0 14px rgba(170, 255, 150, 0.65); }
+.xb-item.xb-sel .xb-item-value { color: var(--xb-value); }
+.xb-item.xb-sel .xb-go { opacity: 1; color: var(--xb-bright); }
+
+/* ---------- detail panels (memory-unit language) ---------- */
+.xb-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 0 20px; }
+.xb-panel {
+  background: var(--xb-panel);
+  border: 1px solid var(--xb-line);
+  box-shadow: inset 0 0 24px rgba(30, 120, 40, 0.12), 0 8px 26px rgba(0, 0, 0, 0.45);
+  padding: 16px 18px 18px;
+}
+.xb-panel-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--xb-line);
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase;
+}
+.xb-panel-tag { color: var(--xb-green); }
+.xb-panel-slot { color: var(--xb-note); letter-spacing: 0.14em; }
+.xb-detail-name { margin: 0; font-size: 22px; font-weight: 300; letter-spacing: 0.08em; text-transform: uppercase; color: var(--xb-ink); }
+.xb-detail-value { margin: 2px 0 6px; font-size: 15.5px; color: var(--xb-bright); overflow-wrap: anywhere; }
+.xb-detail-note { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--xb-note); }
+.xb-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 2px 0 12px; }
+.xb-btn {
+  display: inline-block; padding: 10px 18px; text-decoration: none;
+  font-size: 14px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--xb-bright);
+  background: linear-gradient(180deg, rgba(30, 90, 34, 0.6), rgba(14, 48, 18, 0.6));
+  border: 1px solid rgba(150, 240, 130, 0.45);
+  transition: box-shadow 120ms ease, background 120ms ease;
+}
+.xb-btn:hover { box-shadow: 0 0 16px rgba(110, 230, 90, 0.4); }
+.xb-btn:focus-visible { outline: 2px solid var(--xb-bright); outline-offset: 2px; }
+.xb-btn-primary {
+  color: #07160a; background: linear-gradient(180deg, #9df07e, #55b83c);
+  border-color: rgba(220, 255, 200, 0.7);
+}
+
+/* ---------- status bar ---------- */
+.xb-statusbar {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  margin: 0; padding-top: 14px; border-top: 1px solid var(--xb-line);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--xb-green);
+}
+.xb-status-sep { color: var(--xb-note); }
+
+/* ---------- footer ---------- */
+body.t-xbox .foot { border-top: 1px solid var(--xb-line); }
+body.t-xbox .foot-nav a { color: var(--xb-value); }
+body.t-xbox .foot-nav a:hover { color: var(--xb-bright); }
+
+/* ---------- small screens ---------- */
+@media (max-width: 640px) {
+  .xb-dash { padding: 30px 14px 22px; }
+  .xb-panels { grid-template-columns: 1fr; }
+  .xb-item { padding: 13px 14px; gap: 12px; }
+  .xb-item-name { font-size: 21px; }
+  .xb-item-value { font-size: 13.5px; }
+  .xb-orb, .xb-orb-cells { width: 84vmin; height: 84vmin; right: -34vmin; top: -30vmin; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xb-item, .xb-btn { transition: none; }
+}

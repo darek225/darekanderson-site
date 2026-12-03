@@ -65,9 +65,22 @@ function spawn(any){
   if(mode==="embers"){p.r=R(1,2.6);p.v=R(.3,1);p.dx=R(-.2,.2);p.a=R(.3,.9);}
   if(mode==="dust"){p.r=R(.8,2.2);p.v=R(.05,.25);p.dx=R(-.15,.15);p.a=R(.15,.5);}
   if(mode==="teletext"){p.r=18;p.v=0;p.a=R(.05,.22);p.c=["#00f","#f0f","#0ff","#ff0"][Math.floor(R(0,4))];p.x=Math.floor(p.x/18)*18;p.y=Math.floor((any?R(0,H):p.y)/18)*18;}
-  if(mode==="starfield"){ /* Win98 warp starfield: x,y in [-1,1], z depth */
-    p.x=R(-1,1); p.y=R(-1,1); p.z=R(.08,1); p.tw=R(0,6.28);
-    p.c=["#ffffff","#ffffff","#ffffff","#cfe8ff","#ffe9a8","#ffc7ec"][Math.floor(R(0,6))];
+  if(mode==="starfield"){ /* NOTES 95 (Dec 2): layered starfield — three
+    depth classes sharing the warp projection. Far (55%): tiny, dim,
+    no twinkle, barely approaches. Mid (32%): moderate, ~40% twinkle
+    slowly. Near (13%): biggest, all twinkle slowly, ~18% of them are
+    the sparkle class that throws a rare cross at twinkle peak. Layer
+    speed + pointer-parallax factors give true depth separation at a
+    calm pace (far traverse takes minutes, near ~20 s). */
+    var lr=Math.random();
+    p.ly = lr<.55?0 : (lr<.87?1 : 2);
+    p.x=R(-1,1); p.y=R(-1,1);
+    p.z = p.ly===0? R(.55,1) : (p.ly===1? R(.30,.85) : R(.10,.55));
+    p.tw=R(0,6.28);
+    p.twr = p.ly===0? 0 : (p.ly===1? (Math.random()<.4? R(.004,.010):0) : R(.006,.014));
+    p.spark = (p.ly===2 && Math.random()<.18);
+    p.c = p.ly===0? ["#ffffff","#dfe9f5","#cfe8ff","#ffffff"][Math.floor(R(0,4))]
+                  : ["#ffffff","#ffffff","#ffffff","#cfe8ff","#ffe9a8","#ffc7ec"][Math.floor(R(0,6))];
   }
   return p;
 }
@@ -702,18 +715,39 @@ function tick(ts){
   ps.forEach(function(p,i){
     var dx=p.x-mouse.x, dy=p.y-mouse.y, d=Math.hypot(dx,dy)||1;
     if(mode==="starfield"){
-      /* warp: z decreases, project from a center that parallaxes to the pointer */
-      p.z-=(0.0016+warpBoost*0.012)*(0.4+p.z);
-      if(p.z<.06||Math.abs(p.x/p.z)>1.3||Math.abs(p.y/p.z)>1.3){ ps[i]=spawn(true); ps[i].z=1; return; }
-      var cxp=W/2+(mouse.x-W/2)*.04, cyp=H/2+(mouse.y-H/2)*.04;
+      /* layered warp: per-layer approach speed + parallax centre, so
+         the depth classes separate like the period screensaver's
+         fly-through, at a calm pace. Click warp burst still applies
+         on top of the base speed for every layer. */
+      var spF = p.ly===0?.10 : (p.ly===1?.30 : .70);
+      p.z-=(0.00055*spF+warpBoost*0.012)*(0.4+p.z);
+      if(p.z<.06||Math.abs(p.x/p.z)>1.3||Math.abs(p.y/p.z)>1.3){ ps[i]=spawn(true); ps[i].z = ps[i].ly===2? R(.75,1) : 1; return; }
+      var par = p.ly===0?.012 : (p.ly===1?.03 : .06);
+      var cxp=W/2+(mouse.x-W/2)*par, cyp=H/2+(mouse.y-H/2)*par;
       var sx=cxp+(p.x/p.z)*W*.5, sy=cyp+(p.y/p.z)*H*.5;
-      var sz=(1-p.z)*2.6+.4, tw=.55+.45*Math.sin(p.tw+=.09);
-      if(warpBoost>0.01){ /* streaks while warping */
-        ctx.strokeStyle=p.c; ctx.globalAlpha=.5*tw;
+      var sz=(1-p.z)*2.6+.4;
+      if(p.ly===0&&sz>1.3)sz=1.3; if(p.ly===1&&sz>2.1)sz=2.1;
+      var twf=1;
+      if(p.twr>0){ p.tw+=p.twr; twf=.72+.28*Math.sin(p.tw); }
+      var ceil = p.ly===0?.55 : (p.ly===1?.82 : 1);
+      var al=ceil*twf*(0.35+0.65*(1-p.z));
+      if(warpBoost>0.01&&p.ly>=1){ /* streaks while warping: mid + near only */
+        ctx.strokeStyle=p.c; ctx.globalAlpha=.5*al;
         ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx-(p.x)*sz*7,sy-(p.y)*sz*7);ctx.stroke();ctx.globalAlpha=1;
       }
-      ctx.fillStyle=p.c; ctx.globalAlpha=Math.min(1,tw*(1.15-p.z));
+      ctx.fillStyle=p.c; ctx.globalAlpha=Math.min(1,al);
       ctx.fillRect(sx-sz/2,sy-sz/2,sz,sz); ctx.globalAlpha=1;
+      if(p.spark&&p.twr>0){ /* rare cross sparkle at the twinkle peak */
+        var sk=Math.sin(p.tw);
+        if(sk>.90){
+          var L=sz*3.4;
+          ctx.strokeStyle=p.c; ctx.globalAlpha=Math.min(.85,(sk-.90)*7); ctx.lineWidth=1;
+          ctx.beginPath();
+          ctx.moveTo(sx-L,sy); ctx.lineTo(sx+L,sy);
+          ctx.moveTo(sx,sy-L); ctx.lineTo(sx,sy+L);
+          ctx.stroke(); ctx.globalAlpha=1;
+        }
+      }
     } else if(mode==="teletext"){
       if(d<70) p.a=Math.min(.6,p.a+.05); else if(p.a>.22) p.a-=.002;
       ctx.fillStyle=p.c; ctx.globalAlpha=p.a; ctx.fillRect(p.x,p.y,16,16); ctx.globalAlpha=1;
