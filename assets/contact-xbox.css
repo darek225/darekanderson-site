@@ -50,18 +50,28 @@ body.t-xbox > #xb-space {
   position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%;
 }
 .xb-orb-css {
+  /* Sized to the GL disc (0.86 of the wrap) and graded to the sampled
+     dash profile (XBOX_REACTOR_REPORT.md): broad #f9ff6d plateau,
+     falloff through mid-green, near-void at the edge, glow outside. */
+  inset: 7%; width: auto; height: auto;
   background:
     radial-gradient(circle at 58% 60%, rgba(190, 255, 150, 0.28) 0 8%, rgba(0, 0, 0, 0) 15%),
     radial-gradient(circle at 38% 66%, rgba(170, 250, 150, 0.2) 0 6%, rgba(0, 0, 0, 0) 12%),
     radial-gradient(circle at 68% 36%, rgba(180, 255, 160, 0.18) 0 5%, rgba(0, 0, 0, 0) 11%),
-    radial-gradient(circle at 42% 40%, #f9ff6d 0%, #b7e34e 26%, #5ca534 58%, #2c6414 82%, #123f08 100%);
-  box-shadow: inset -3vmin -4vmin 9vmin rgba(0, 24, 2, 0.5), inset 1.5vmin 2vmin 6vmin rgba(220, 255, 190, 0.22), 0 0 9vmin rgba(90, 180, 50, 0.3);
+    /* Stop positions are pre-divided by ~1.7: a radial-gradient's
+       percentages run along the ray to the farthest corner, not the
+       disc radius, so radius-true stops would land ~1.7x too late. */
+    radial-gradient(circle at 44% 36%, #f9ff6d 0%, #f9ff6d 6%, #dce84e 18%, #a3c91f 31%, #4d8a1c 42%, #1c500c 51%, #092a04 59%, #092a04 100%);
+  box-shadow: inset -3vmin -4vmin 9vmin rgba(0, 24, 2, 0.5), inset 1.5vmin 2vmin 6vmin rgba(220, 255, 190, 0.22), 0 0 11vmin rgba(105, 195, 55, 0.36);
   transition: opacity 300ms ease;
 }
 .xb-gl-live .xb-orb-css { opacity: 0; }
 .xb-orb-gl { display: block; }
 .xb-rings {
-  position: absolute; inset: -9%; width: 118%; height: 118%;
+  /* Sized so the arcs ride at ~1.1 disc radii now that the GL disc
+     renders at 0.86 of the wrap (reactor fix; was inset -9% when the
+     disc filled the wrap). */
+  position: absolute; inset: 1.5%; width: 97%; height: 97%;
   animation: xb-spin 90s linear infinite;
 }
 .xb-x {

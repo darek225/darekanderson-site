@@ -1,7 +1,13 @@
-/* CONTACT // XBOX DASHBOARD reactor orb (xbox-fidelity lane, 2026-12-03).
-   The dash's translucent green sphere, rebuilt as a fragment-shader
-   orb: a yellow-green core burning inside green glass, voronoi cells
-   churning slowly in the volume, a fresnel rim and one specular kiss.
+/* CONTACT // XBOX DASHBOARD reactor orb (xbox-fidelity lane, 2026-12-03;
+   reactor fix, xbox-reactor lane, 2026-12-03). The dash's translucent
+   green sphere, rebuilt as a fragment-shader orb, re-tuned against
+   pixel samples of genuine dash captures (XBOX_REACTOR_REPORT.md):
+   a broad yellow-green core plateau (half-max at ~0.66 of the disc)
+   burning inside DARK translucent glass — the shell falls to near-void
+   at the edge, there is no bright rim ring — with small cellular
+   bubbles clustered near the shell, a soft halo hugging the disc, and
+   one specular kiss. The disc renders at 0.86 of the canvas so the
+   halo has room; the X and rings are sized to the disc, not the box.
    Ambient background only (aria-hidden, pointer-events none) — the
    page never depends on it. Fallbacks, in order: reduced motion gets
    one still frame; no WebGL leaves the CSS orb underneath untouched. */
@@ -15,9 +21,13 @@
 
   var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   var gl = null;
+  // premultipliedAlpha:false is load-bearing: with the default the
+  // compositor treats the shader's straight RGB as premultiplied and
+  // the translucent shell/halo render ~1/alpha too bright (the v1
+  // orb's uniform lime wash and the first halo's hard ring were this).
   try {
-    gl = canvas.getContext("webgl", { alpha: true, antialias: true, powerPreference: "low-power" }) ||
-         canvas.getContext("experimental-webgl", { alpha: true });
+    gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: false, antialias: true, powerPreference: "low-power" }) ||
+         canvas.getContext("experimental-webgl", { alpha: true, premultipliedAlpha: false });
   } catch (e) { gl = null; }
   if (!gl) return; // CSS orb stays: mode "css"
 
@@ -47,36 +57,52 @@
     "float fbm(vec2 p){ float v = 0.0; float a = 0.5; for(int k = 0; k < 4; k++){ v += a * noise(p); p *= 2.03; a *= 0.5; } return v; }",
     "void main(){",
     "  vec2 uv = (gl_FragCoord.xy * 2.0 - u_res) / min(u_res.x, u_res.y);",
-    "  float r2 = dot(uv, uv);",
-    "  if(r2 > 1.06){ gl_FragColor = vec4(0.0); return; }",
-    "  float z = sqrt(max(0.0, 1.0 - r2));",
-    "  vec3 n = normalize(vec3(uv, z));",
+    "  vec2 p = uv / 0.86;", // disc space: the sphere's edge is |p| = 1
+    "  float r = length(p);",
+    "  float pulse = 0.94 + 0.06 * sin(u_time * 0.45);",
+    "  if(r > 1.24){ gl_FragColor = vec4(0.0); return; }",
+    "  vec3 coreDir = normalize(vec3(-0.30, 0.32, 0.90));",
+    "  if(r >= 1.0){", // halo: a soft lift hugging the disc, gone by ~1.15
+    "    float h = exp(-(r - 1.0) * 10.0);",
+    "    float facing = 0.72 + 0.5 * max(dot(p / r, coreDir.xy), 0.0);",
+    "    float fade = smoothstep(1.0, 0.93, length(uv));", // never clip at the canvas edge
+    "    vec3 haloCol = mix(vec3(0.13, 0.38, 0.04), vec3(0.45, 0.68, 0.14), h);",
+    "    gl_FragColor = vec4(haloCol, h * 0.27 * facing * pulse * fade);",
+    "    return;",
+    "  }",
+    "  float z = sqrt(max(0.0, 1.0 - r * r));",
+    "  vec3 n = normalize(vec3(p, z));",
     "  vec3 v = vec3(0.0, 0.0, 1.0);",
     "  float t = u_time * 0.05;",
     "  float ca = cos(t * 0.7); float sa = sin(t * 0.7);",
     "  vec3 np = n; np.xy = mat2(ca, -sa, sa, ca) * np.xy;",
     "  float cid;",
-    "  float edge = voronoi(np.xy * 2.7 + np.z * 1.1 + vec2(t * 0.6, -t * 0.4), cid);",
+    "  float edge = voronoi(np.xy * 6.0 + np.z * 2.2 + vec2(t * 0.45, -t * 0.3), cid);",
     "  float cells = smoothstep(0.0, 0.85, edge);",
-    "  float cellglow = pow(1.0 - cells, 1.5) * (0.2 + 0.5 * cid);",
+    "  float cellMask = smoothstep(0.35, 0.9, r);", // bubbles live near the shell
+    "  float cellglow = pow(1.0 - cells, 1.5) * (0.2 + 0.5 * cid) * cellMask;",
     "  float cloud = fbm(np.xy * 3.0 + vec2(u_time * 0.03, u_time * 0.017) + np.z * 1.5);",
-    "  vec3 coreDir = normalize(vec3(-0.28, 0.18, 0.75));",
-    "  float core = pow(max(dot(n, coreDir), 0.0), 2.4);",
-    "  float center = smoothstep(1.0, 0.0, r2);",
-    "  vec3 deep = vec3(0.043, 0.20, 0.016);",
-    "  vec3 shell = vec3(0.36, 0.647, 0.204);",
+    "  float facing = max(dot(n, coreDir), 0.0);",
+    "  float core = pow(facing, 1.5);",
+    "  float bound = smoothstep(0.68, 0.88, r + 0.12 * (1.0 - facing));",
+    "  float coreAmt = clamp(core * 1.25 * pulse, 0.0, 1.0) * (1.0 - bound * 0.88);",
+    "  vec3 deep = vec3(0.030, 0.145, 0.012);",
+    "  vec3 shell = vec3(0.10, 0.32, 0.035);",
     "  vec3 rimc = vec3(0.631, 0.765, 0.059);",
     "  vec3 corec = vec3(0.976, 1.0, 0.427);",
-    "  vec3 col = mix(deep, shell, cloud * 0.85 + cells * 0.2);",
-    "  col += cellglow * vec3(0.25, 0.45, 0.08);",
-    "  col = mix(col, corec, core * 0.85 * center + core * 0.25);",
+    "  vec3 col = mix(deep, shell, cloud * 0.45 + cells * 0.15);",
+    "  col *= 1.0 - 0.22 * (1.0 - cells) * cellMask;", // cell hearts a touch darker at the rim
+    "  col += cellglow * vec3(0.18, 0.31, 0.05);",
+    "  col = mix(col, corec * (0.90 + 0.18 * cloud), coreAmt);",
+    "  float rim = smoothstep(0.78, 1.0, r);",
+    "  col = mix(col, vec3(0.020, 0.10, 0.008), rim * 0.65);", // the edge goes dark, not bright
     "  float fres = pow(1.0 - max(dot(n, v), 0.0), 2.0);",
-    "  col += rimc * fres * 0.55;",
+    "  col += rimc * fres * 0.10;", // a whisper of sheen, never a ring
     "  vec3 L = normalize(vec3(-0.4, 0.6, 0.8));",
-    "  float spec = pow(max(dot(reflect(-L, n), v), 0.0), 48.0);",
-    "  col += vec3(0.75, 1.0, 0.6) * spec * 0.5;",
-    "  float alpha = clamp(0.62 + fres * 0.38 + core * 0.3, 0.0, 1.0);",
-    "  float mask = smoothstep(1.0, 0.985, sqrt(r2));",
+    "  float spec = pow(max(dot(reflect(-L, n), v), 0.0), 60.0);",
+    "  col += vec3(0.75, 1.0, 0.6) * spec * 0.35;",
+    "  float alpha = clamp(0.42 + coreAmt * 0.58 + rim * 0.08, 0.0, 1.0);",
+    "  float mask = smoothstep(1.0, 0.995, r);",
     "  gl_FragColor = vec4(col, alpha * mask);",
     "}"
   ].join("\n");
