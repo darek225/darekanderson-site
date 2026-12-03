@@ -709,5 +709,37 @@ ok("swap observer wired in polish-loop.js (passes 421/422)", js.includes("Mutati
   && js.includes("pl-swap"));
 ok("swap flash unwired in stub DOM (graceful)", T.swapWired === false);
 
+/* ---------- batch 23: session ink + press spans + bench ---------- */
+ok("session row ink brightens on hover (pass 441)", css.includes(".pip-session-row:hover{color:#c9f5cd}")
+  && css.includes(".pip-session-row{transition:background-color .12s steps(2,end),color .15s ease}"));
+ok("session row ink glows at press (pass 442)", css.includes(".pip-session-row:active{color:#c9f5cd;text-shadow:0 0 7px rgba(125,255,138,.5)}")
+  && css.includes("color .15s ease,text-shadow .15s ease}"));
+ok("session title wakes under the hand (pass 443)", css.includes(".pip-session-title:hover{color:#7dff8a;text-shadow:0 0 6px rgba(125,255,138,.45)}"));
+ok("session box rim wakes on hover (pass 444)", css.includes(".pip-session:hover{border-color:#4c7a4c;box-shadow:0 0 14px rgba(125,255,138,.12)}"));
+ok("entry text blooms at press (pass 445)", css.includes(".pip-entry:active p:not(.pip-entry-cta){text-shadow:0 0 6px rgba(125,255,138,.45)}"));
+ok("entry number burns at press (pass 446)", css.includes(".pip-entry:active .pip-entry-no{text-shadow:0 0 11px rgba(255,176,0,.8)}"));
+ok("readout number burns at press (pass 447)", css.includes(".pip-readout:active .pip-readout-no{text-shadow:0 0 14px rgba(255,176,0,.95)}"));
+ok("readout name tracks at press (pass 448)", css.includes(".pip-readout:active .pip-readout-name{letter-spacing:1.6px}"));
+ok("status count glows at device press (pass 449)", css.includes(".pip-device:active .pip-sb-count{text-shadow:0 0 7px rgba(125,255,138,.5)}"));
+ok("status selection number deepens at device press (pass 450)", css.includes(".pip-device:active .pip-sb-sel-no{text-shadow:0 0 10px rgba(255,176,0,.8)}"));
+ok("status selection name tracks further at device press (pass 451)", css.includes(".pip-device:active .pip-sb-sel-name{letter-spacing:2.5px}"));
+ok("scrap body ink deepens on scrap hover (pass 452)", css.includes(".scrap:hover p:last-of-type{color:#081a26}"));
+ok("scrap number glows at press (pass 453)", css.includes(".scrap:active .entry-no{text-shadow:0 0 10px rgba(146,64,14,.6)}"));
+ok("cell label tracks out on hover (pass 454)", css.includes(".cell:hover span{letter-spacing:2.4px}"));
+ok("cell label brightens on hover (pass 455)", css.includes(".cell:hover span{color:#9db8c9}"));
+ok("machines note wakes on band hover (pass 456)", css.includes(".era-source:hover .sec-note{color:#e8e8e8}"));
+ok("machines readout rim warms at press (pass 457)", css.includes(".readout:active{box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 0 42px rgba(0,0,0,.5),0 0 30px rgba(255,102,0,.32)}"));
+ok("stat label tracks out on hover (pass 458)", css.includes(".stat:hover span:not(.src){letter-spacing:2.2px}"));
+ok("deck secondary line brightens on deck hover (pass 459)", css.includes(".cdf-deck:hover .cdf-sub{color:rgba(238,241,246,.88)}")
+  && css.includes(".cdf-deck:hover .cdf-time{color:rgba(238,241,246,.8)}"));
+ok("screed body ink deepens on screed hover (pass 460)", css.includes(".screed:hover p:not(.big){color:#081a26}"));
+ok("batch-23 transitions die under reduced motion", rm.includes(".era-fallout .pip-session-title,")
+  && rm.includes(".era-fallout .pip-readout-name,")
+  && rm.includes(".era-fallout .pip-sb-sel-no,")
+  && rm.includes(".era-medieval .entry-no,")
+  && rm.includes(".era-brutal .cell span,")
+  && rm.includes(".era-source .sec-note,")
+  && rm.includes(".cdf-sub,body.t-gloss .cdf-time,"));
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
