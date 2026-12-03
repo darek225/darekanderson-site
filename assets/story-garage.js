@@ -45,7 +45,7 @@
   if (!reduced && fine) {
     var glow = garage.querySelector(".gr-glow");
     var cone = garage.querySelector(".gr-cone");
-    var decors = garage.querySelectorAll(".gr-decor, .gr-tools");
+    var decors = garage.querySelectorAll(".gr-decor:not(.gr-crates), .gr-tools");
     var ticking = false, px = 0, py = 0;
     function apply() {
       ticking = false;
