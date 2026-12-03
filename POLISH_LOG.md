@@ -5392,3 +5392,206 @@ with a hygiene read.
   6. Lived checks remain Darek's: true
      390px widths, real mouse sweeps, press
      feel, deck behaviour on the live site.
+
+## Batch 20 — passes 381–400
+
+Head of the batch: batch 19's queue in order
+(machines readout markup, medieval .btn hover
+anomaly, dead-h3 ledger check), then this
+batch's own finds. The batch opened on the
+batch-19 tip (HEAD == origin/main at 6453588
+before any edit; the merge was a no-op).
+Method: five-part BEFORE census (census20
+a–e, rig at ~/workspace/.plprobe20) with
+pumped, settled sampling throughout — rAF×3
+plus transition wait after every input, the
+batch-18 lesson applied batch-wide. Census
+kills (already treated, BEFORE reads on
+file): readout row hover family, screed
+ghost hover/press/FV, XP tab press, fallout
+door press (pass 844), scrap hover/press,
+brutal cell hover, news buttons (46 family),
+gloss .btn hover (pass 5, census A's flat
+read was an unscrolled artifact — topmost-
+verified alive in census B), pip device
+hover glow, screed block hover, card art FV,
+xp caption presses, card .open press,
+term link FV (pass at 156), doors
+:focus-within family.
+
+Queue verdicts:
+1. Machines readout markup — UNCHANGED,
+   STAYS LEDGERED. Re-verified on this tree:
+   .era-source .readout still holds six
+   <p class="row"> (span.name + span.val)
+   with zero focusable descendants (probe
+   count 0 of 6 rows). Pass 762's premise
+   stays void; twins 277/301 stay STATED.
+   The markup spec stands as ledgered in
+   batch 19 (anchor per row to its case
+   page, or tabindex) — the band owner's
+   call, not re-proven as a pass.
+2. Medieval .btn hover anomaly — PROBE
+   ARTIFACT, pass 113 ALIVE. Hygiene re-read
+   with pumped, settled sampling, element
+   topmost at its centre point: hover reads
+   filter sepia(0.18) brightness(1.04) with
+   :hover true, 3/3 tries. Batch 19's
+   filter:none census read was an unpumped
+   sample. No defect, no repair. (The press
+   state WAS flat behind the hover — that
+   became pass 388.)
+3. Dead h3 selectors — LEDGER CHECK ONLY,
+   one correction to batch 19's ledger.
+   Probe counts on the home page:
+   .era-doors .door h3 = 0 and
+   .era-doors .door h3 a = 0 — pass3.css:390,
+   pass3.css:391 and section-sheen-fix.css:43
+   confirmed DEAD (they match nothing since
+   the doors retag). But web2.css:451
+   (.door h3, generic) is NOT dead: the same
+   probe counts .doors .door h3 = 3 — it
+   styles the three FALLOUT door headings,
+   whose doors share the .door class.
+   Batch 19's ledger grouped it with the
+   dead; corrected here. No file edited —
+   cleanup stays with those sheets' owners.
+   study.html's h1→h3 skip re-ledgered
+   (h1 at line 67, next headings h3 at 87/
+   159/177; the study lane's retag).
+
+Proof-phase findings (diagnosed, repaired
+in-batch):
+- Passes 384/385 lost their colour to
+  pass3.css:417 (.era-xp .card .body h3 a
+  colour #0b3fa0 !important) — the underline
+  landed, the ink never moved. Both colour
+  declarations now carry !important at
+  higher specificity; re-proven.
+- Passes 386/387 were first proven against
+  0×0 HIDDEN instances: the fallout doors
+  live in the ITEMS pane (display:none
+  until the tab wakes), so census and the
+  first AFTER probe were reading doors that
+  are not on screen. Re-proven on the
+  visible door (ITEMS tab live, 636×348,
+  rest reads taken first): btn rest filter
+  none → press brightness(1.16); h3 rest
+  bloom 7px/.75 + 19px/.42 → hover 9px/.95
+  + 24px/.6.
+- Pass 396's opacity:1 lost to the blink's
+  own keyframes (a paused animation's
+  current frame outranks a plain
+  declaration; first proof read paused at
+  opacity 0). The declaration now carries
+  !important; re-proven paused at opacity 1.
+- Three AFTER assertions for 381–383 were
+  written against translate strings while
+  computed transform reports a matrix; the
+  got values were correct in the first run
+  and the assertions were fixed to match
+  (", -1)" / ", 1)").
+
+Ledger note (new): the medieval scraps'
+:focus-within rules (stamp and h3 families)
+share the machines void — census A counts
+zero links/focusables inside .scrap, so
+those twins can never fire either. Stated
+here for the record; the markup choice is
+the study band owner's, as with the readout.
+
+Passes:
+- 381 PROVEN — QV hover: transform none to
+  translateY(-1px), filter none to
+  brightness(1.05), shadow none to
+  0 4px 10px rgba(10,50,90,.25). BEFORE:
+  flat on all three (web2's colour/border
+  hover untouched).
+- 382 PROVEN — QV press: translateY(1px),
+  brightness(.96), shadow none.
+- 383 PROVEN — QV :focus-visible (keyboard
+  modality, fv true): translateY(-1px),
+  brightness(1.05) over the generic ring.
+- 384 PROVEN — card title on card hover and
+  :focus-within: colour #0b3fa0 to #0b76c4
+  (!important vs pass3:417), underline 2px
+  grows in.
+- 385 PROVEN — title press: #0b76c4 to
+  #08306b (!important).
+- 386 PROVEN — fallout door btn press:
+  filter none to brightness(1.16), visible
+  ITEMS-pane door.
+- 387 PROVEN — door h3 on door hover:
+  text-shadow green pair 7px/.75 + 19px/.42
+  to 9px/.95 + 24px/.6, fringe identical.
+- 388 PROVEN — medieval btn press: filter
+  sepia(.18) brightness(1.04) (the hover
+  read) to sepia(.38) brightness(.97).
+- 389 PROVEN — pip entry CTA hover (DATA
+  pane live): filter none to
+  brightness(1.13).
+- 390 PROVEN — CTA press: brightness(1.22).
+- 391 PROVEN — CTA :focus-visible (fv
+  true): brightness(1.13).
+- 392 PROVEN — deck hover, .cdf-art:
+  filter none to brightness(1.09), shadow
+  none to 0 4px 14px rgba(0,0,0,.45).
+- 393 PROVEN — .cdf-deck hover and
+  :focus-within: filter none to
+  brightness(1.05).
+- 394 PROVEN — .cdf-close hover: colour
+  rgba(238,241,246,.65) to rgb(238,241,246).
+- 395 PROVEN — readout row hover, .name
+  letter-spacing .4px to 1.1px (the
+  :focus-within twin stays STATED, queue
+  item 1).
+- 396 PROVEN — readout hover, .blink:
+  animation-play-state running to paused,
+  held opacity 1 (!important vs the
+  keyframes).
+- 397 PROVEN — gloss .btn press: filter
+  none to brightness(.9) (topmost-verified
+  element; transform step is pass 5's).
+- 398 PROVEN — door h2 a press:
+  background-size 100% 2px to 100% 3px.
+- 399 PROVEN — .cdf-btn :focus-visible
+  (fv true): filter none to
+  brightness(1.16).
+- 400 PROVEN — card .open :focus-visible
+  (fv true): colour #256b1e to #1c5417.
+
+## Continuation state — after batch 20
+- Next pass number: 401.
+- Suites on the merged tree at ship:
+  polish-loop 738/0 (717 base + 21 new
+  checks for 381-400 incl. the RM kill
+  entry), harness2 242/0 (empty-tagline
+  contract holds), harness3 41/0,
+  home-polish 29/29, bg 61/61, tank 11/11,
+  work95 29/0.
+- Batch 21 candidate queue, ranked:
+  1. Machines readout twins (277/301 +
+     blink focus hold) and the scraps'
+     :focus-within families — all gated on
+     owner markup (row anchors/tabindex;
+     a focusable in each scrap). Check the
+     DOMs first; ledgered specs stand.
+  2. Pass 287 reopens only if Darek
+     repopulates TAGLINE_LINES.
+  3. Dead-selector coordinated cleanup
+     (pass3.css:390/391/964,
+     section-sheen-fix.css:43) — with those
+     sheets' owners, not from polish files.
+     web2.css:451 is alive (fallout door
+     headings) — do not let a cleanup pass
+     sweep it.
+  4. The study.html heading retag — the
+     study lane's, plan ledgered in batch
+     19.
+  5. Fallout door states on the STAT pane's
+     readout paragraphs (data-readout) —
+     untested surface; census before
+     treating.
+  6. Lived checks remain Darek's: true
+     390px widths, real mouse sweeps, press
+     feel, deck behaviour on the live site.
