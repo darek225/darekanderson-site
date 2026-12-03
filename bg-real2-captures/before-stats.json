@@ -1,0 +1,50 @@
+{
+  "day-1280x720": {
+    "renderer": "wave-faithful",
+    "alive": 1969,
+    "draws": 30,
+    "frameMs": 3915.5,
+    "version": "bg-faithful-2",
+    "errors": []
+  },
+  "night-1280x720": {
+    "renderer": "wave-faithful",
+    "alive": 2006,
+    "draws": 30,
+    "frameMs": 2378.44,
+    "version": "bg-faithful-2",
+    "errors": []
+  },
+  "higure-1280x720": {
+    "renderer": "wave-faithful",
+    "alive": 2017,
+    "draws": 30,
+    "frameMs": 1339.28,
+    "version": "bg-faithful-2",
+    "errors": []
+  },
+  "day-1920x1080": {
+    "renderer": "wave-faithful",
+    "alive": 2003,
+    "draws": 30,
+    "frameMs": 3647.08,
+    "version": "bg-faithful-2",
+    "errors": []
+  },
+  "night-1920x1080": {
+    "renderer": "wave-faithful",
+    "alive": 2031,
+    "draws": 30,
+    "frameMs": 7412.48,
+    "version": "bg-faithful-2",
+    "errors": []
+  },
+  "higure-1920x1080": {
+    "renderer": "wave-faithful",
+    "alive": 2043,
+    "draws": 30,
+    "frameMs": 6928.8,
+    "version": "bg-faithful-2",
+    "errors": []
+  }
+}
