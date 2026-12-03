@@ -118,6 +118,11 @@ in the dossier beat it within that constraint.
 
 ## Live proof
 
-(Recorded after push — see the merge commit. Production bytes for
-story.html, assets/story-garage.css and assets/story-garage.js
-verified sha256-identical to the shipped files via Python requests.)
+Pushed to main at `a6d9ee7` (feature `cda3744`). The Vercel webhook
+missed the push (production kept serving the round-1 bytes through
+10 polls / ~9 min); an empty darek225 re-trigger commit (`71e09c2`)
+landed the deploy, and production matched on the first poll after:
+
+- `story.html` — production sha256 == shipped (Python requests)
+- `assets/story-garage.css` — production sha256 == shipped
+- `assets/story-garage.js` — production sha256 == shipped
