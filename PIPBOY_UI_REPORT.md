@@ -49,4 +49,4 @@ The Frontier project's page wears the same Pip-Boy screen without the device UI 
 
 ## Live proof
 
-See the ship addendum below the signature line of this report's commit: production `assets/pipboy.css` / `assets/pipboy.js` sha256 compared against the merged tree, and production `/` greps for the `pip-device` markup.
+Verified Dec 2 (ET evening) after the push landed (main at `43ba268`, the pipboy-ui ship merge): production `assets/pipboy.css` sha256 `d930957e4cbd91009494c46c1ef894036ce61448e21b464f0518f6436ee436ed` and `assets/pipboy.js` sha256 `580664f4d5bd6e3177903762dd60697a1ddbc285ada33910c72df1f70484713c` — both byte-identical to the merged tree; production `/` serves the `pip-device` markup and the `assets/pipboy.css` link. As with every visual lane, Darek's lived verdict on the real site is the final gate.
