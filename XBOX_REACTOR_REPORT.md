@@ -129,5 +129,8 @@ The fidelity capture set was also refreshed by the smoke run.
 
 ## Live proof
 
-_(filled after push: production sha256 of the two changed assets vs
-the merged tree, via Python requests.)_
+Dec 3, 2026, after the push to main (`b096055`): production serves all
+three files **byte-identical** to the merged tree on the first poll
+(Python requests, sha256): `assets/contact-xbox-orb.js`
+`6b109c6529cb…`, `assets/contact-xbox.css` `5886aa11b25c…`,
+`contact.html` `2334e8f64c4d…` (unchanged by this lane, as required).
