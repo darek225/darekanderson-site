@@ -141,7 +141,12 @@ body.t-textbook .nav-link{
   display:inline-flex; align-items:center; min-height:40px; padding:6px 4px;
   font-family:var(--fm-cond); font-weight:700; font-size:13.5px;
   letter-spacing:.14em; text-transform:uppercase; color:var(--fm-caseink);
-  text-decoration:none; border-bottom:3px solid transparent;
+  text-decoration:none;
+  /* web2.css's base .nav-link is a pill (panel fill, full border,
+     20px radius) — the binder strip's links are engraved labels on
+     the strip (plan §5.1), not buttons. Reset the pill away. */
+  background:none; border:0; border-radius:0;
+  border-bottom:3px solid transparent;
 }
 body.t-textbook .nav-link::before{ /* the link's lamp */
   content:""; width:9px; height:9px; margin-right:8px; flex:none;
@@ -150,7 +155,14 @@ body.t-textbook .nav-link::before{ /* the link's lamp */
   box-shadow:inset 0 -1px 2px rgba(0,0,0,.35)!important;
 }
 body.t-textbook .nav-link:hover{color:#221d15}
-body.t-textbook .nav-link.active{border-bottom-color:var(--fm-amber); color:#221d15}
+body.t-textbook .nav-link.active{
+  /* web2.css's generic .nav-link.active paints the old LMS theme's
+     blue button gradient (--btn1a/--btn1b #4a7de0 -> #1d4ed8) behind
+     the current link. The strip announces state with the lit lamp
+     and the amber underline only. */
+  background:none;
+  border-bottom-color:var(--fm-amber); color:#221d15;
+}
 body.t-textbook .nav-link.active::before{ /* STUDY lamp: lit amber (M2) */
   background:radial-gradient(circle at 40% 40%,#ffe1a8,var(--fm-amber) 62%,#b57a1e);
   box-shadow:0 0 9px rgba(255,182,65,.85),inset 0 -1px 2px rgba(0,0,0,.25)!important;
