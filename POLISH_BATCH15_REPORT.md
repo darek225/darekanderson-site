@@ -1,9 +1,9 @@
 # POLISH BATCH 15 REPORT — passes 281–300
 
-Status: SHIPPED TO MAIN (d7bc92a, plus re-trigger 77a20b6).
-Live-byte verification: PENDING — production still serves the
-batch-14 assets as of Dec 2, 20:28 ET (see Live proof). Everything
-else in this report is verified.
+Status: SHIPPED TO MAIN (d7bc92a, plus re-trigger 77a20b6) and
+LIVE-VERIFIED Dec 2, 20:30 ET — production serves both shipped
+files byte-identically (see Live proof; the deploy lagged ~25
+minutes behind the push, so earlier checks read pending).
 
 ## Recovered-state audit
 
@@ -127,7 +127,7 @@ Post-fix, on the batch-15 tree:
   conflicts in polish files; polish-loop.css/.js hashes were
   unchanged by every merge.
 
-## Live proof — PENDING (deploy lag, not a code state)
+## Live proof — CONFIRMED Dec 2, 20:30 ET
 
 - Pushed: main at d7bc92a (batch), then 77a20b6 (empty re-trigger
   commit, tonight's own precedent after a missed webhook).
@@ -135,18 +135,18 @@ Post-fix, on the batch-15 tree:
   `7cb00fcbf93f3c7ddc9c3baabb6231036ca19d51145c7b0b62d410b45df19a0e`,
   polish-loop.js sha256
   `6d0ca5eed45189c7390e2c191deca51277e45b07d0482828b3a49477914cca6f`.
-- Production as of Dec 2, 20:28 ET (last check): still serving
-  batch-14 bytes — css `4ae92e00541f…`, js `f6d63ac24542…`,
-  zero "PASS 300" markers; the production index also predates
-  the section-header merge, so production is several main
+- Production checks at 20:05–20:28 ET still served batch-14
+  bytes (css `4ae92e00541f…`, js `f6d63ac24542…`) — the deploy
+  lagged the push by ~25 minutes, with production several main
   commits behind across lanes, not just this batch.
-- The Vercel MCP connector cannot inspect deployment state:
-  it returns a team-scope 403 requiring `authorize_team_access`
-  approval from Darek.
-- To confirm when the deploy lands, one command:
-  `curl -sL https://www.darekanderson.me/assets/polish-loop.css | sha256sum`
-  must print the shipped css hash above. This report does not
-  claim batch 15 live until those bytes confirm it.
+- Confirmed at 20:30 ET: production polish-loop.css hashes to
+  the shipped `7cb00fcb…` and contains the PASS 300 block;
+  production polish-loop.js hashes to the shipped `6d0ca5ee…`.
+  Batch 15 is live, byte-identical.
+- Note for future lanes: the Vercel MCP connector cannot
+  inspect deployment state — it returns a team-scope 403
+  requiring `authorize_team_access` approval from Darek.
+  Byte checks against production remain the working proof.
 
 ## Continuation
 
