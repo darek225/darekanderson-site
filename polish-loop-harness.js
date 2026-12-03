@@ -1,6 +1,6 @@
-/* POLISH LOOP harness — verifies batches 1-14 (passes 1-280):
+/* POLISH LOOP harness — verifies batches 1-15 (passes 1-300):
    - index.html loads polish-loop.css (after alive.css) + polish-loop.js
-   - CSS is well-formed (balanced braces) and carries all 280 pass blocks
+   - CSS is well-formed (balanced braces) and carries all 300 pass blocks
    - the reduced-motion block kills every polish-loop animation
    - polish-loop.js runs clean in a stub DOM: taskbar clock appears in
      XP format, reroll click wires the feedback classes, shadow vars
@@ -41,7 +41,7 @@ ok("index.html loads polish-loop.js", html.includes('src="assets/polish-loop.js"
 let depth = 0, minDepth = 0;
 for (const ch of css) { if (ch === "{") depth++; if (ch === "}") depth--; if (depth < minDepth) minDepth = depth; }
 ok("CSS braces balanced", depth === 0 && minDepth === 0, "depth=" + depth);
-for (let n = 1; n <= 280; n++) {
+for (let n = 1; n <= 300; n++) {
   ok("CSS carries PASS " + n + " block", new RegExp("PASS " + n + " \\u2014").test(css));
 }
 const rm = css.slice(css.lastIndexOf("prefers-reduced-motion:reduce"));
@@ -73,7 +73,7 @@ ok("headline settle disabled under reduced motion", rm.includes(".big.pl-hsettle
 ok("door tick pulse disabled under reduced motion", rm.includes(".era-fallout .door .no"));
 ok("menu plate pulse disabled under reduced motion", rm.includes(".ah-menu::before"));
 ok("label tick-flash disabled under reduced motion", rm.includes(".cell.pl-ticked span"));
-ok("tray breathe disabled under reduced motion", rm.includes(".xp-tdot:last-child"));
+ok("tray breathe disabled under reduced motion", rm.includes(".xp-tdot:last-of-type"));
 ok("kicker cursor disabled under reduced motion", rm.includes(".hero .kicker::after"));
 ok("clock colon disabled under reduced motion", rm.includes(".pl-clock .pl-colon"));
 ok("masthead ruledraw disabled under reduced motion", rm.includes(".sec-head.pl-ruledraw::before"));
@@ -155,7 +155,7 @@ vm.runInContext(js, sandbox);
 const T = sandbox.window.__plTest;
 
 ok("polish-loop.js executes in stub DOM", !!T);
-ok("test hook reports 280 passes", T && T.passes === 280);
+ok("test hook reports 300 passes", T && T.passes === 300);
 ok("clock element appended to tray", tray.children.length === 1 && tray.children[0].className === "pl-clock");
 ok("clock text is XP format", /^\d{1,2}:\d{2} [AP]M$/.test(T.clockText()), T.clockText());
 /* batch 5: the clock is a split-node build (pass 83) */
@@ -432,6 +432,40 @@ ok("drop cap arrival fill present (pass 279)", css.includes(".era-news:target .s
   && css.includes("background-color:rgba(122,31,31,.92)"));
 ok("colophon arrival cycle present (pass 280)", css.includes(".era-teletext:target .term .colophon"));
 ok("colophon arrival cycle killed under reduced motion", rm.includes(".era-teletext:target .term .colophon"));
+
+/* ---------- batch 15: repairs + state-parity spot checks ---------- */
+ok("stamp straighten repair present (pass 281)", css.includes(".scrap:focus-within .stamp,\nbody.t-gloss .era-medieval .scraps .scrap:nth-child(even):hover .stamp")
+  && css.includes("animation:none;transform:rotate(0)}"));
+ok("stamp press repair present (pass 282)", css.includes(".era-medieval .scrap:active .stamp,\nbody.t-gloss .era-medieval .scraps .scrap:nth-child(even):active .stamp")
+  && css.includes("animation:none;transform:rotate(0) scale(.94)}"));
+ok("stat press sheen hold present (pass 283)", css.includes(".era-gloss .stat:active::after{left:23%}"));
+ok("readout half wash present (pass 284)", css.includes(".era-source:hover:not(:target) .readout .row:not(:hover)")
+  && css.includes(".era-source:focus-within:not(:target) .readout .row:not(:hover)")
+  && css.includes("background:rgba(255,102,0,.025)"));
+ok("door title bar press present (pass 285)", css.includes(".era-doors .door:active h3 a")
+  && css.includes("background-color:#000080;color:#fff!important}"));
+ok("tray first dot arrival hold present (pass 286)", css.includes(".era-xp:target .xp-tray .xp-tdot:first-child")
+  && css.includes("animation:none;opacity:1}"));
+ok("dialog plate hover rim present (pass 287)", css.includes(".ah-dialog:hover:not(:focus-within)"));
+ok("news solid button states present (pass 288)", css.includes(".era-news .screed .btn:hover:not(:active)")
+  && css.includes(".era-news .screed .btn:focus-visible:not(:active)"));
+ok("teletext label arrival glow present (pass 289)", css.includes(".era-teletext:target .term li b")
+  && css.includes("text-shadow:0 0 7px currentColor"));
+ok("brutal figure held red present (pass 290)", css.includes(".era-brutal .cell:hover b{color:#ff3b30}")
+  && css.includes(".era-brutal .cell b{transition:color .18s ease}"));
+ok("card open step present (pass 291)", css.includes(".era-xp .card .open:hover")
+  && css.includes(".era-xp .card .open:focus-visible{transform:translateX(2px)}"));
+ok("chip pulse hover hold present (pass 292)", css.includes(".era-fallout .door:hover .no{animation-play-state:paused}"));
+ok("tray last dot arrival hold present (pass 293)", css.includes(".era-xp:target .xp-tray .xp-tdot:last-of-type"));
+ok("pin hover step present (pass 294)", css.includes(".scrap:hover:not(:active)::after")
+  && css.includes("box-shadow:0 2px 4px rgba(0,0,0,.45)"));
+ok("teletext row press wash present (pass 295)", css.includes(".era-teletext .term li:active{background:rgba(0,0,255,.4)}"));
+ok("start pill band pre-light present (pass 296)", css.includes(".era-xp:hover .xp-start:not(:active)"));
+ok("badge hand opening present (pass 297)", css.includes(".era-teletext .term:hover .fbadge{letter-spacing:.06em}"));
+ok("plain caption press dip present (pass 298)", css.includes(".xp-b:not(.xp-close):active{filter:brightness(.9)}"));
+ok("tank wrap press rim present (pass 299)", css.includes(".era-aero .tank-wrap:active")
+  && css.includes("0 0 13px hsl(var(--plx-hW)"));
+ok("start pill arrival light present (pass 300)", css.includes(".era-xp:target .xp-start:not(:active)"));
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
