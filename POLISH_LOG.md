@@ -4201,3 +4201,359 @@ fixed it, and shipped the batch whole.
      (the :target read contradicted itself
      across rounds); confirm or repair it with
      the same full-browser pass as item 1.
+
+## Batch 16 — passes 301–320
+
+Head of the batch: batch 15's four-item queue, in
+order. Method upgrade first: this batch proves in
+a FULL Chromium (headless=new) with REAL mouse
+state (Input.dispatchMouseEvent), rAF-pumped
+settling and double samples — the instrument
+batch 15 asked for. Two shell lessons recorded:
+CSS.forcePseudoState does not work in this
+environment at all, and the kit's first-visit
+veil re-shows itself in the shell after dismissal
+(synthetic clicks and even a display:none are
+undone by the kit's own JS within a scroll or
+two), so probes hold it down with a
+MutationObserver — the state a real reader
+reaches by closing it once. Verdicts: pass 283
+BROKEN (repaired as 304), pass 294 CONFIRMED
+WORKING (its hover shadow and transform read
+exactly as written once the veil is held down;
+no repair taken), pass 277 restated (301), pass
+250 repaired (302) with a second death found
+beside it (299, repaired as 303).
+
+Queue item 3 — the :last-child sweep. Every
+selector in all nine home sheets (523 cores,
+disk-parsed with a comment/string-safe scanner)
+was tested against the live post-JS DOM, and the
+JS mutations inventoried (polish's skip link and
+pagelight, pass3's hire pill / orbit / to-top,
+the kit veil, the marquee's badge clones, the
+tray clock). Verdict: NO new instance of the
+293/63 class anywhere. polish-loop.css holds no
+live :last-child selector at all. The tray
+:last-of-type rules land on their intended dots
+(the clock is a <span> among <i> dots — batch
+15's fix is exactly right), and the badge
+nth-child(4n+k) rules phase-match originals and
+clones alike (4 originals ≡ 0 mod 4). Foreign
+:last-child selectors, all landing on their
+intended elements today, listed not fixed:
+web2 .readout .row:last-child [6/6], web2
+.counter-strip .cell:last-child [4/4], pass3
+.era-brutal .cell:last-child [4/4], pipboy
+.pip-row:last-child [3/3 in both lists],
+.pip-entry:last-child [3/3], .pip-entry
+p:last-child [4/4 and 3/3 across entries].
+
+Death ledger — recorded, NOT repaired, because
+the targets were removed by Darek's direct
+orders through other lanes: every polish pass
+aimed at .colophon (passes 50, 90, 170, 229,
+280 — the element is gone site-wide, 0
+occurrences in index.html), and pass 21's
+.dom-bubble half (the background bubbles were
+deleted Dec 2; the pass's gloss half lives).
+Pass 294's :focus-within twin can never fire
+(no scrap holds a focusable descendant) — it
+stands as a stated twin under the same
+convention batch 15 blessed for 284, its living
+hover half proven above.
+
+Suite note: bg-harness flaked once this batch
+(60/1, the GL-stub fallback check) and passed
+61/61 on the immediate re-run with no change;
+recorded as a flake, not a regression.
+
+### Pass 301 — REPAIR: the readout's half rim gains a carrier that can fire (pass 277)
+- Before: pass 277's rim sat behind
+  .era-source:focus-within; the band holds zero
+  focusable descendants (counted live), so the
+  rim could never fire. Proven in the browser:
+  pointer in the band, readout unhovered —
+  shadow was the two insets only.
+- Change: 277's declarations restated verbatim
+  on pass 284's proven carrier — band :hover,
+  band not :target, readout not :hover. The
+  original rule stays as the stated twin.
+- Why better: proven after — under the same
+  conditions the readout computes the full
+  stack ending 0 0 26px rgba(255,102,0,.09),
+  stable across two settled samples. Pass 80's
+  hover rim and 252's arrival rim keep their
+  ground (disjoint carriers).
+
+### Pass 302 — REPAIR: the arrival light moves onto the tank's window (pass 250)
+- Before: pass 250 lit the wrap's own shadow on
+  #tank arrival; the tank-window lane's
+  #tank.tank-wrap{box-shadow:none} (1,1,0)
+  outranks it — proven: under :target the wrap
+  computes none while --plx-hW runs live. The
+  neutralization is Darek's no-halo order, so
+  the halo stays dead.
+- Change: the arrival light moves onto the
+  physical window: the frame's catch-light
+  takes the palette tint at .55, the glass
+  sheen lifts (.12→.20), the rivets brighten
+  (1.35). Rest shadows restated verbatim.
+- Why better: proven after — at #tank the frame
+  inset computes the resolved tint at .55
+  (rgba(56,69,222,.55) at read time; the hue
+  rides the live wave), glass and rivets at
+  their stated values. First read in the
+  starved shell caught the transition's first
+  frame; settled reads are unambiguous.
+
+### Pass 303 — REPAIR: the press light moves onto the frame (pass 299)
+- Before: pass 299 answered the tap on the same
+  neutralized wrap shadow — proven none under a
+  real press. Batch 15's matched-styles proof
+  showed the declaration present; presence is
+  not winning, and (0,4,1) never beats (1,1,0).
+- Change: the tap lands on the frame's
+  catch-light at .70, a step above 302's
+  landing .55, at (0,5,1) so it reads over the
+  arrival while both apply.
+- Why better: proven after — under a held press
+  at #tank the frame inset computes the tint at
+  .70 (rgba(90,51,218,.70)).
+
+### Pass 304 — REPAIR: the press hold arms itself against the sibling sweep (pass 283)
+- Before: proven dead, mechanism named. The
+  stat is a <button>: a real press focuses it,
+  the band holds :focus-within, and pass 256's
+  sibling sweep (0,5,2) outranks 283's :active
+  (0,4,2). Clean record: hover left 220.281px
+  (135%); press — :active true, :focus-within
+  true — left still 220.281px, never 23%.
+- Change: the hold restated on the armed
+  carrier: band :focus-within + pill :active +
+  :not(:focus-visible), (0,6,2). 283's rule
+  stands beneath for any press without focus.
+- Why better: proven after — under the same
+  real press the sheen computes 37.5156px =
+  23% of the pill, stable across two samples.
+  Keyboard traversal keeps 256's design (a
+  focused pill is :focus-visible, excluded).
+
+### Pass 305 — REPAIR: the scroll cue's brightnesses were dead (passes 217/260/261)
+- Before: passes 217/261 (press, 1.45) and 260
+  (tab, 1.25) declared filter brightnesses that
+  pass 22's pl-glow animation has overridden
+  since it landed — animations outrank static
+  declarations (the 89/214 class). Proven: at
+  rest the cue's filter is the glow's animated
+  drop-shadow, never a brightness.
+- Change: the three states retire the glow
+  only — bob and pass 85's cue pulse restated
+  verbatim, as 260/261 restated the list — and
+  the set completes: hover takes the tab's
+  1.25. The hover rule carries the body.t-gloss
+  prefix because xmb-ui.css holds a
+  body.t-gloss .ah-scroll{filter:none} (0,2,1)
+  that a matched-styles dump proved sovereign
+  over any (0,2,0) filter the moment the glow
+  retires.
+- Why better: proven after — press computes
+  brightness(1.45) with the animation list cut
+  to bob + pulse; hover computes
+  brightness(1.25). The :focus-visible rule is
+  the identical construction; this shell cannot
+  raise :focus-visible synthetically, so its
+  proof rides the shared mechanism (batch 17
+  queue keeps a real-browser tab-walk).
+
+### Pass 306 — the task button answers the hand
+- Before: the XP task button had no state
+  answers of its own in any sheet (grep-verified
+  across all nine) while the start pill, tray
+  dots and clock all reply to the hand. At rest
+  and under band hover its filter read none.
+- Change: on hover it takes a Luna lighten,
+  brightness(1.18), with a .2s filter ease.
+- Why better: proven after — hover computes
+  brightness(1.18) with :hover true.
+
+### Pass 307 — the task button presses
+- Before: the press half of 306 was missing;
+  the button sat at hover strength under the
+  finger.
+- Change: :active dips it to brightness(.92),
+  Luna's depressed task button.
+- Why better: proven after — a held press
+  computes brightness(0.92) with :active true.
+
+### Pass 308 — the task button holds its pressed look on landing
+- Before: at #work the task button computed
+  filter none and its single rest inset — the
+  one taskbar element not answering the arrival
+  its own window owns.
+- Change: while the band is :target the button
+  takes brightness(1.12) over a deepened inset
+  (0 2px 5px rgba(0,24,72,.5)), the rest inset
+  restated beneath it.
+- Why better: proven after — at #work both
+  values compute exactly as stated, joining the
+  tray dots' arrival holds (286/293).
+
+### Pass 309 — the tray clock's colon holds on landing
+- Before: at #work the colon's animation still
+  read pl-blink (sampled opacity 0 mid-blink)
+  while its neighbouring dots held (286/293).
+- Change: on :target the colon takes
+  animation:none at opacity 1.
+- Why better: proven after — animationName none,
+  opacity 1 at two samples 1.3s apart (a live
+  blink would have flipped between them).
+
+### Pass 310 — the tray clock's colon steadies for the hand
+- Before: hovering the tray stilled nothing;
+  the colon blinked under the reader's hand.
+- Change: 309's declarations on the tray-hover
+  carrier — the approach twin.
+- Why better: proven after — under tray hover
+  the colon computes animation none, opacity 1.
+
+### Pass 311 — the entry title inks for the hand
+- Before: a scrap's hover lifts paper, stamp
+  and pin, but the title — bare text in the h3,
+  no anchor (markup-checked) — kept pass 3's
+  #4a2f16 under the hand (proven rgb(74,47,22)).
+- Change: on scrap hover the h3 takes the deep
+  brick #7c2d12 (AA on the parchment, ~8.9:1);
+  pass 1262's standing color transition carries
+  it. The rubricated first letter keeps its own
+  colour by design.
+- Why better: proven after — hover computes
+  rgb(124,45,18).
+
+### Pass 312 — the entry title inks deeper under the press
+- Before: the press half of 311 was missing on
+  the 275/282 stair.
+- Change: scrap :active deepens the title to
+  #5f2108.
+- Why better: proven after — a held press
+  computes rgb(95,33,8).
+
+### Pass 313 — the tank window catches the light for the hand
+- Before: hovering the tank lit only the hint;
+  the frame computed its exact rest shadow
+  (proven) — the window did not notice the hand
+  that was about to feed.
+- Change: 302's arrival light at half strength
+  on wrap hover — frame tint .30, glass .16,
+  rivets 1.18 — :not(:active) keeping 303's
+  press sovereign.
+- Why better: proven after — hover computes the
+  frame inset at the resolved .30 tint
+  (rgba(49,111,214,.30)), glass and rivets at
+  their stated values.
+
+### Pass 314 — the teletext prompt flips on landing
+- Before: at #contact the prompt computed its
+  rest blue rgb(11,118,196) while the footer's
+  labels glowed (289) and badges opened (272)
+  for the same landing.
+- Change: the prompt takes pass 17's flip
+  (color:inherit) on the band's :target
+  carrier, mirroring its hover/focus rule.
+- Why better: proven after — at #contact the
+  prompt computes rgb(255,255,255), the flipped
+  line colour of its <p>. (The hover comparison
+  read in the starved shell caught the line's
+  colour-cycle animation mid-phase; the
+  :target value is the flip's own inherit, read
+  directly.)
+
+### Pass 315 — the start pill pre-lights for the keyboard
+- Before: pass 296 pre-lights the pill for the
+  pointer; tabbing into the band lit nothing —
+  no :focus-within rule touched the pill in
+  any sheet (grep-verified), so the keyboard's
+  approach went unanswered.
+- Change: while the band holds :focus-within
+  (and is not :target) the pill takes
+  brightness(1.08) saturate(1.08) — under the
+  pointer's approach and the landing's hold.
+- Why better: proven after — with focus in the
+  band and no :target, the pill computes
+  brightness(1.08) saturate(1.08). (The first
+  read caught the pill's standing .18s filter
+  transition at progress 0 — identity values —
+  in the starved shell; pumped settling lands
+  it. The matched-styles dump confirms the
+  pass's rule is the only filter declaration
+  in the pill's cascade in that state.)
+
+### Pass 316 — the entry number presses with its card
+- Before: on a scrap press, pin, stamp, paper
+  and (312) title all answer; the entry number
+  sat at rest through the gesture.
+- Change: scrap :active takes the number to
+  the brick #7c2d12.
+- Why better: proven after — under a held press
+  the number computes rgb(124,45,18), its rest
+  colour read in the same session's control.
+
+### Pass 317 — Fallout selection
+- Change: text selected in the Pip-Boy band
+  blocks in terminal amber #ffb000 on #0a0f0a.
+- Why better: the gloss and medieval bands took
+  era-true selections in earlier batches; the
+  chromatic bands were left on browser blue.
+  Proven: the band's ::selection computes
+  rgb(255,176,0).
+
+### Pass 318 — teletext selection
+- Change: selection in the Ceefax band blocks
+  in broadcast yellow #ffff00 on black.
+- Why better: proven — ::selection computes
+  rgb(255,255,0).
+
+### Pass 319 — XP selection
+- Change: selection in the work band takes
+  Luna's highlight blue #316ac5 with white text
+  (~5.7:1).
+- Why better: proven — ::selection computes
+  rgb(49,106,197).
+
+### Pass 320 — machines selection (capstone)
+- Change: selection in the machines band blocks
+  in the console's signal orange #f60 on black.
+- Why better: proven — ::selection computes
+  rgb(255,102,0). The selection set is closed:
+  every chromatic band on the page now selects
+  in its own colours. Three hundred and twenty.
+
+## Continuation state — after batch 16
+- Next pass number: 321.
+- Suites on the merged tree at ship: polish-loop
+  636/0, harness2 235/0 (the empty-tagline
+  contract holds), harness3 39/0, tank 11/11,
+  bg 61/61 (one flake re-run clean, see the
+  suite note), home-polish 29/29.
+- Batch 17 candidate queue, ranked:
+  1. Real-browser tab-walk proof of pass 305's
+     :focus-visible half (the shell cannot raise
+     :focus-visible synthetically; hover and
+     press halves are proven, the construction
+     is identical).
+  2. The kit veil re-shows itself in the
+     headless shell after dismissal — flagged
+     for the kit lane; Darek's real-browser use
+     is the standing counter-evidence, and no
+     polish file can fix it.
+  3. Machines-band :focus-within twins (the
+     readout rows' keyboard halves) remain
+     stated, unfirable until the band gains a
+     control; revisit if it ever does.
+  4. Brutal and news bands still select in
+     browser default (mostly figures and labels,
+     little running text); revisit if their copy
+     grows.
+  5. Lived checks remain Darek's: true 390px
+     widths, real mouse sweeps, the press feel
+     of 303/304/307 on his machine.
