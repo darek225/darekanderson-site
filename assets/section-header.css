@@ -14,7 +14,9 @@
                      clean light type he praised in the XMB main menu
         sh-ps3       the gloss band — NO rules: the original pills,
                      exactly what he asked for over the PS3 section
-        sh-aero      the tank — Frutiger Aero glass
+        sh-tank      the tank room — dark indigo wall, steel rules,
+                     water-teal accents (the tank left the gloss
+                     family when it got its own room, Dec 2 23:15)
         sh-win95     the section doors — Windows 95 (that band IS
                      Win95: teal desktop, gray windows, navy bars)
         sh-source    on the machines — Source-engine menu (dark,
@@ -113,26 +115,33 @@ html.sh-ready .kit-top .p3-clock{
 }
 .kit-top.sh-detroit .p3-clock{color:#9fd0ff;border-color:rgba(159,208,255,.35)}
 
-/* ----- sh-aero: the tank — Frutiger Aero glass ----- */
-.kit-top.sh-aero{
-  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(178,228,250,.78));
-  border:1.5px solid rgba(255,255,255,.95);
-  box-shadow:inset 0 1px 0 #fff,inset 0 -12px 22px rgba(80,180,240,.22),0 10px 26px rgba(10,90,160,.30);
+/* ----- sh-tank: the tank room — dark indigo wall, steel rules,
+   water-teal accents. The tank's own theme since it left the
+   gloss band: the bar wears the room the window is set into
+   (frame steel #4a5a76 -> #2c3648, wall #171c33, the water's
+   teal for the live item). Text pairs all clear 7:1 on the bar. ----- */
+.kit-top.sh-tank{
+  background:linear-gradient(180deg,rgba(23,28,51,.96),rgba(11,14,28,.96));
+  border:1px solid #46536e;
+  box-shadow:0 12px 26px rgba(2,4,12,.55),inset 0 1px 0 rgba(201,215,236,.25);
 }
-.kit-top.sh-aero .kit-mark{background:linear-gradient(180deg,#4fc3f7,#0288d1);color:#fff}
-.kit-top.sh-aero .kit-word{color:#074a6b}
-.kit-top.sh-aero .kit-word small{color:#0288d1}
-.kit-top.sh-aero nav a{
-  background-color:rgba(255,255,255,.65);border-color:rgba(255,255,255,.9);color:#074a6b;
+.kit-top.sh-tank .kit-mark{
+  background:linear-gradient(180deg,#4a5a76,#2c3648);color:#dce8f8;
+  border:1px solid #5a6c8e;box-shadow:none;
 }
-.kit-top.sh-aero nav a:hover,.kit-top.sh-aero nav a:focus-visible{
-  color:#0b5f86;text-shadow:0 0 9px rgba(255,255,255,.8);
+.kit-top.sh-tank .kit-word{color:#e6edfa}
+.kit-top.sh-tank .kit-word small{color:#7fd4c8}
+.kit-top.sh-tank nav a{
+  background-color:rgba(70,83,110,.28);border-color:rgba(160,178,214,.35);color:#dbe6f7;
 }
-.kit-top.sh-aero nav a.p3-active{background-color:#0b5f86;color:#fff;border-color:#0b5f86}
-.kit-top.sh-aero nav a.hot{
+.kit-top.sh-tank nav a:hover,.kit-top.sh-tank nav a:focus-visible{
+  color:#fff;border-color:rgba(220,232,250,.7);text-shadow:0 0 9px rgba(127,212,200,.45);
+}
+.kit-top.sh-tank nav a.p3-active{background-color:#14524a;border-color:#7fd4c8;color:#eafffb}
+.kit-top.sh-tank nav a.hot{
   background:linear-gradient(180deg,#ffd76e,#ffb52e);color:#221a00;border-color:rgba(0,0,0,.18);
 }
-.kit-top.sh-aero .p3-clock{color:#074a6b;border-color:rgba(7,74,107,.35)}
+.kit-top.sh-tank .p3-clock{color:#aebadd;border-color:rgba(160,178,214,.4)}
 
 /* ----- sh-win95: the section doors — gray windows, navy title bars,
    outset bevels, Tahoma ----- */

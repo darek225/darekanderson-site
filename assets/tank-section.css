@@ -1,0 +1,75 @@
+/* ===== TANK SECTION — the tank leaves the PS3 band (Darek, Dec 2
+   23:15 ET: "the fish tank should be separate from the ps3") =====
+
+   Until now #tank wore the era-aero band paint: a light Frutiger
+   Aero gradient (#bfe6f7 -> #e8f8ff) as its --bandbg. That made the
+   separation fail twice over:
+
+   1. A gradient cannot be a box-shadow colour, so .era-band's
+      full-bleed trick (box-shadow: 0 0 0 100vmax var(--bandbg))
+      was invalid for this band and silently dropped — computed
+      box-shadow on #tank read "none" while the solid-colour bands
+      (doors, xp, news) bled edge to edge. The tank column stopped
+      at its ~1180px box and the fixed XMB wave canvas showed on
+      BOTH SIDES of the band, top to bottom (proven in the before
+      capture: pixels beside the frame sample #0d102c / #090916,
+      the wave room, not the band paint).
+   2. The band above it (the gloss hero) is transparent by design,
+      so the wave ran continuously from the PS3 section straight
+      through the tank's surroundings — one room, no break.
+
+   The fix gives the tank a room of its own: a dark wall the window
+   is set into, in the palette the tank-window lane sampled from
+   the shipped page (room left #111430, right #262a40, far corners
+   #050713), taken down into a wall treatment:
+
+   - --bandbg becomes the wall's SOLID base tone, so the bleed
+     shadow paints again and the wave is covered edge to edge for
+     the whole height of the band. The wave still runs behind the
+     gloss band above and the rest of the page; it no longer runs
+     behind or beside the tank.
+   - The wall itself is layered gradients on the section box: a
+     deep indigo-charcoal fall from a lit top to a dark base, the
+     murk-green light the water casts on the wall around the
+     window, and a faint cool room light from above.
+   - A 1px lit top edge where the wall meets the wave room above,
+     and a shadow gathering at the wall's base (::after, sized to
+     sit in the bottom padding, clear of the frame's lower rail).
+   - Deeper padding (42/46px, 34/38 on small screens) so the wall
+     reads as a place around the window, not a rim.
+
+   Everything is scoped to #tank. fishtank.js untouched; the frame,
+   glass and rivets stay exactly as tank-window.css built them;
+   the hint keeps Darek's words. The section keeps its era-aero
+   class purely as a cascade hook: the polish program's tank
+   passes are keyed to it (caustic pools 18/47/84/125, hint
+   arrival 236, frame lights 302/303) and every one of them still
+   matches and fires — none of their selectors touch the section's
+   background, padding or --bandbg, which are the only channels
+   taken here (ID specificity wins those channels outright). */
+
+#tank{
+  --bandbg:#0a0d1a;
+  padding-top:42px;
+  padding-bottom:46px;
+  background-color:#0a0d1a;
+  background-image:
+    /* the water's light, cast on the wall around the window */
+    radial-gradient(62% 68% at 50% 46%,rgba(96,168,148,.17),rgba(96,168,148,0) 70%),
+    /* cool room light from above */
+    radial-gradient(130% 62% at 50% -12%,rgba(126,148,214,.12),rgba(126,148,214,0) 60%),
+    /* the wall: lit at the top, gathering dark at the base */
+    linear-gradient(180deg,#1b2038 0%,#12162a 46%,#0a0d1a 100%);
+  border-top:1px solid rgba(168,188,236,.15);
+}
+@media(max-width:700px){
+  #tank{padding-top:34px;padding-bottom:38px}
+}
+
+/* shadow gathering at the base of the wall. The frame's lower
+   rail ends 28px above the section's bottom edge (46px padding
+   minus the 16px rail overhang; 33px at the 11px small-screen
+   rail), so a 20px strip here never touches the window. */
+#tank::after{content:"";position:absolute;left:0;right:0;bottom:0;height:20px;
+  z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(2,4,10,0),rgba(2,4,10,.5))}
