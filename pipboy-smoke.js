@@ -13,6 +13,10 @@ const OUT = path.join(ROOT, "pipboy-captures");
 fs.mkdirSync(OUT, { recursive: true });
 const MIME = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml", ".mp4": "video/mp4", ".xml": "text/xml", ".txt": "text/plain", ".ico": "image/x-icon" };
 
+/* the sandbox wrapper requires the profile dir to exist BEFORE spawn;
+   it used to persist between runs, and a cleaned /tmp made every run
+   exit silently — create it here, before the spawn below */
+fs.mkdirSync("/tmp/chr-pip", { recursive: true });
 const child = spawn("/opt/hatch/bin/hatch-chromium-sandbox",
   ["/opt/meta-chromium/chrome", "--headless=new", "--disable-gpu", "--no-proxy-server",
    "--remote-debugging-pipe", "--user-data-dir=/tmp/chr-pip"],
@@ -54,9 +58,21 @@ async function key(k, code, vk) {
   await sleep(120);
 }
 async function clickEl(sel) {
-  const rect = await evalJs(`(() => { const el = document.querySelector(${JSON.stringify(sel)}); if (!el) return null; el.scrollIntoView({block:"center"}); const b = el.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; })()`);
+  /* instant-center + rect-stability poll before clicking: the smooth
+     scrollIntoView races the frame-starved compositor and a click at
+     stale coordinates lands on whatever is passing by (intermittent
+     "click row 0" failure, 2 of 3 runs) */
+  await evalJs(`(() => { const el = document.querySelector(${JSON.stringify(sel)}); if (!el) return false; const y = el.getBoundingClientRect().top + window.scrollY - window.innerHeight / 2 + el.getBoundingClientRect().height / 2; window.scrollTo({ top: y, behavior: "instant" }); return true; })()`);
+  let rect = null, prev = "";
+  for (let i = 0; i < 10; i++) {
+    await sleep(200);
+    rect = await evalJs(`(() => { const el = document.querySelector(${JSON.stringify(sel)}); if (!el) return null; const b = el.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; })()`);
+    if (!rect) break;
+    const key = Math.round(rect.x) + "," + Math.round(rect.y);
+    if (key === prev) break;
+    prev = key;
+  }
   if (!rect) throw new Error("no element " + sel);
-  await sleep(150);
   await send("Input.dispatchMouseEvent", { type: "mousePressed", x: rect.x, y: rect.y, button: "left", clickCount: 1 });
   await send("Input.dispatchMouseEvent", { type: "mouseReleased", x: rect.x, y: rect.y, button: "left", clickCount: 1 });
   await sleep(200);
@@ -64,6 +80,19 @@ async function clickEl(sel) {
 async function shot(name) {
   const s = await send("Page.captureScreenshot", { format: "png" });
   fs.writeFileSync(path.join(OUT, name), Buffer.from(s.data, "base64"));
+}
+/* instant jump for captures: the page's smooth scrollIntoView races the
+   frame-starved sandbox compositor and shots land at the page top.
+   Re-jump until the target's rect actually settles near the top —
+   layout shifts (pane collapse, hero media) can move it after a jump. */
+async function jumpTo(sel) {
+  for (let i = 0; i < 6; i++) {
+    const top = await evalJs(`(() => { const el = document.querySelector(${JSON.stringify(sel)}); const y = el.getBoundingClientRect().top + window.scrollY - 60; window.scrollTo({ top: y, behavior: "instant" }); return el.getBoundingClientRect().top; })()`);
+    await sleep(500);
+    const now = await evalJs(`document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect().top`);
+    if (Math.abs(now - 60) < 140) break;
+  }
+  await sleep(400);
 }
 const state = () => evalJs(`window.__pipTest ? window.__pipTest.state() : null`);
 
@@ -96,6 +125,7 @@ const state = () => evalJs(`window.__pipTest ? window.__pipTest.state() : null`)
   ok("status clock is set", st && /\d{2}\.\d{2}\.\d{4} \d{2}:\d{2}/.test(st.clock), st && st.clock);
   const panes0 = await evalJs(`["pip-pane-stat","pip-pane-items","pip-pane-data"].map(id => !document.getElementById(id).hidden)`);
   ok("only STAT pane visible", JSON.stringify(panes0) === "[true,false,false]", JSON.stringify(panes0));
+  await jumpTo("#pip-device");
   await shot("01-stat.png");
 
   /* --- keyboard walk in the STAT list --- */
@@ -160,7 +190,11 @@ const state = () => evalJs(`window.__pipTest ? window.__pipTest.state() : null`)
   /* --- no-JS degradation: scripts disabled, everything stacked --- */
   await send("Emulation.setScriptExecutionDisabled", { value: true });
   await send("Page.navigate", { url: "http://site.local/index.html" });
-  await sleep(1500);
+  for (let i = 0; i < 40; i++) {
+    const there = await evalJs(`!!document.getElementById("pip-device")`).catch(() => false);
+    if (there) break; await sleep(500);
+  }
+  await sleep(500);
   const nojs = await evalJs(`(() => ({
     on: document.getElementById("pip-device").classList.contains("pip-on"),
     panesHidden: ["pip-pane-stat","pip-pane-items","pip-pane-data"].map(id => document.getElementById(id).hidden),
@@ -186,6 +220,7 @@ const state = () => evalJs(`window.__pipTest ? window.__pipTest.state() : null`)
   ok("390px: no horizontal overflow", mob.overflow <= 0, "overflow=" + mob.overflow);
   ok("390px: tab target >= 44px", mob.tabH >= 43.5, "tabH=" + mob.tabH);
   ok("390px: row target >= 44px", mob.rowH >= 43.5, "rowH=" + mob.rowH);
+  await jumpTo("#pip-device");
   await shot("05-portrait.png");
 
   /* --- reduced motion: clock set once, no transitions on rows --- */
