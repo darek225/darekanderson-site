@@ -49,4 +49,9 @@ Also now-dead, in files outside this lane's edit scope (harmless, match nothing)
 
 ## Live proof
 
-See the ship record appended below the commit list in this file's commit: production fetches of /, /study.html, and /news.html grepped for "colophon" after the merge deploy.
+Shipped as `b0e1607` + merge `c669566` (both darek225-authored), pushed to main and confirmed by ls-remote. Vercel lagged ~13 minutes behind the push (fresh fetches at 00:27–00:33 UTC still served the previous deployment; the parent chat's other lanes hit the same queue that night). Fresh production fetches at 00:38–00:41 UTC confirm the new deployment:
+
+- **news.html**: the CLASSIFIEDS colophon line is gone — the extracted page now ends at "Field Notes — Read the notes" (14 lines vs 16 with the colophon).
+- **notes.html**: full-text find for "Colophon" returns zero matches across all 1,114 extracted lines.
+- **index.html (home)**: full-text find for "COLOPHON" returns zero matches.
+- The page-text extractor does not surface the footer blocks on index/notes/study, so the chapter footers' production state rests on the same landed deployment (proven by news.html above) plus the local rendered-DOM scan in Verification; Darek's lived read is the final gate, as with all visual lanes.
