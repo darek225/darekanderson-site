@@ -488,7 +488,7 @@ ok(/TAGLINE_LINES\.length\)\{[^}]*display="none"/.test(js.replace(/\s+/g, " ")),
 ok(fs.existsSync(ROOT + "/assets/photos/android-neutral.jpg"), "poster file exists");
 /* still-life statics: the layer files exist, the markup carries the
    stack inside #ah-gaze, the CSS carries the layer rules, and the
-   JS carries the life module (1.008 breath ceiling, 8s breath;
+   JS carries the life module (1.020 breath ceiling, 8s breath;
    the gaze-driven parallax is retired at zero offset,
    hero-animated). */
 ok(fs.existsSync(ROOT + "/assets/photos/android-backdrop.webp"), "life: backdrop plate exists");
@@ -499,7 +499,7 @@ ok(html.includes('src="assets/photos/android-subject.webp"'), "HTML: subject lay
 ok(css.includes("#ah-life"), "CSS: living stack rule");
 ok(css.includes("#ah-life-breath"), "CSS: breath layer rule (low origin)");
 ok(js.includes("function setLife") && js.includes("function lifeStep"), "JS: life module present");
-ok(js.includes("0.008*lifeAmp"), "JS: breath ceiling is 1.008");
+ok(js.includes("0.02*lifeAmp"), "JS: breath ceiling is 1.020 (hero-life strengthened)");
 ok(!js.includes("gz.") && !js.includes("function evalZone") && !js.includes("GAZE_ROT") && !js.includes("zoneCand"), "JS: gaze state, zone-entry eval and gaze constants are deleted (hero-animated)");
 ok(js.includes("lifePar stays {0,0}"), "JS: life parallax retired at zero offset (hero-animated)");
 ok(js.includes("setLife(false)") && js.includes("setLife(true)"), "JS: bridges drop the stack, rest restores it");

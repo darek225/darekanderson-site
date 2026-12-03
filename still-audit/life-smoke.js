@@ -82,6 +82,17 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     amp: window.__androidTest.life().amp
   }));
   check("breath: transform moves between samples", s1.breathT !== s2.breathT, s1.breathT + " -> " + s2.breathT);
+  /* hero-life: the breath is stronger now (1.020 ceiling), so the
+     fidelity shot below is gated to the breath TROUGH (phase ~0,
+     b ~ 0), where the composite must again be the photograph
+     itself. The check's intent is unchanged: at zero breath the
+     stack distorts nothing. */
+  for (let i = 0; i < 40; i++) {
+    const ph = await page.evaluate(() => Date.now() % 8000);
+    if (ph < 600) break;
+    await sleep(300);
+  }
+  await page.evaluate(() => window.__androidTest.step(2));
   const shotB = await page.screenshot({ type: "png" });
   fs.writeFileSync(path.join(__dirname, "rest-life-on.png"), shotB);
   /* force the stack off: the photograph underneath must be the same image */
@@ -97,7 +108,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     "b=np.asarray(Image.open(sys.argv[2]).convert('L').resize((156,88)),dtype=np.float32)\n" +
     "print(round(float(np.mean(np.abs(a-b))),3))\" " +
     path.join(__dirname, "rest-life-on.png") + " " + path.join(__dirname, "rest-life-off.png")).toString().trim();
-  check("composite == photograph (screenshot MAD < 0.6)", parseFloat(mad) < 0.6, "MAD " + mad);
+  check("composite == photograph at breath trough (screenshot MAD < 0.6)", parseFloat(mad) < 0.6, "MAD " + mad);
   /* poke: the stack must leave, then return at rest */
   await page.evaluate(() => { document.getElementById("ah-life").style.transition = ""; });
   const poke = await page.evaluate(() => {

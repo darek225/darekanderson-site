@@ -182,10 +182,19 @@ var screen=document.getElementById("ah-screen"),
    #ah-life re-composites the photograph from a backdrop plate and a
    subject cutout (split offline; at zero offset the composite IS the
    photograph, recomposite MAD 0.14 at 156x88). At rest it fades in
-   over #ah-still and carries motion at the edge of perception: it
-   breathes 1.000->1.008 on an 8s ease about a low origin (the
-   chest), with a matching ~1px rise, and a slow screen-blend glow
-   drifts the light by ~1-2%. (The original build also drifted the
+   over #ah-still and carries the rest life: it breathes
+   1.000->1.020 on an 8s ease about a low origin (the chest), with
+   a matching ~3.5px rise, and a screen-blend glow drifts the
+   light on a 23s cycle with a breath-synced lift (opacity
+   0.01->0.11, a ~3-5% light swing). (Hero-life, Dec 2: the
+   original 1.008 / ~1px / ~1-2% amplitudes were measured LIVE in
+   production — the layer was animating exactly as designed, but
+   at trough->peak the face region moved MAD 2.26 against a 0.43
+   same-phase control, below the threshold where a viewer reads
+   it as life; Darek: "my face was still." The amplitudes above
+   are the strengthened values; the mechanism — one rigid subject
+   layer scaling about the chest, no warp, no redraw — is
+   unchanged. See HERO_LIFE_REPORT.md.) (The original build also drifted the
    subject a few px against the backdrop on the gaze state;
    hero-animated retired the gaze, and the parallax with it — the
    layers now sit at zero offset permanently.) Every bridge calls
@@ -219,12 +228,12 @@ function lifeStep(){
   if(!atRest && lifeAmp<0.002) lifeAmp=0;
   var b=(Math.sin((now%8000)/8000*Math.PI*2-Math.PI/2)+1)/2; /* 0..1, 8s breath */
   lifeBreathV=b;
-  if(lifeBreath) lifeBreath.style.transform="translateY("+(-1.2*lifeAmp*b).toFixed(2)+"px) scale("+(1+0.008*lifeAmp*b).toFixed(4)+")";
+  if(lifeBreath) lifeBreath.style.transform="translateY("+(-3.5*lifeAmp*b).toFixed(2)+"px) scale("+(1+0.02*lifeAmp*b).toFixed(4)+")";
   /* hero-animated: the gaze-driven parallax is retired (the layers
      sit at zero offset; lifePar stays {0,0} so the test surface
      keeps reporting the truth). Breathing + glow above are
      time-driven and remain the stack's rest life. */
-  if(lifeGlow) lifeGlow.style.opacity=(lifeAmp*(0.03+0.02*Math.sin(now/23000*Math.PI*2))).toFixed(3);
+  if(lifeGlow) lifeGlow.style.opacity=(lifeAmp*(0.045+0.035*Math.sin(now/23000*Math.PI*2)+0.03*b)).toFixed(3);
 }
 if(!vids[0]) return;
 var SRC={idle:"assets/video/hero-clips/idle.mp4","look-left":"assets/video/hero-clips/look-left-pp.mp4","look-right":"assets/video/hero-clips/look-right-pp.mp4","poke-left":"assets/video/hero-clips/poke-left.mp4","poke-right":"assets/video/hero-clips/poke-right.mp4","poke-nose":"assets/video/hero-clips/poke-nose.mp4","poke-top":"assets/video/hero-clips/poke-top.mp4","look-down":"assets/video/hero-clips/look-down.mp4","look-up":"assets/video/hero-clips/look-up.mp4",smirk:"assets/video/hero-clips/smirk.mp4","reach-poke":"assets/video/hero-clips/reach-poke.mp4",laugh:"assets/video/hero-clips/laugh.mp4",stare:"assets/video/hero-clips/stare.mp4",cock:"assets/video/hero-clips/cock.mp4",nod:"assets/video/hero-clips/nod.mp4"};
