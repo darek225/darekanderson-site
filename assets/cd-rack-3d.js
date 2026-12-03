@@ -23,7 +23,14 @@
    it). Boot is also instrumented: init() reports milestones on
    window.__cdrBoot.stage so the cds.html watchdog can name the
    step a stalled boot died on, and the data fetch is abort-timed
-   so it can never hang the boot again (see CD_PANEL_REPORT.md). */
+   so it can never hang the boot again (see CD_PANEL_REPORT.md).
+   CD-R3 pass (2026-12-02, later still): the panel texture is
+   2048-class and the stand moved right, clear of the deck; the
+   tower speakers became an 80s veneer stack (15" sub + mains
+   with 10" woofers) whose exposed cones pump from the same
+   analyser as the window visualizer; and the rack's frame now
+   opens a full-collection library bookcase in the room (see
+   CD_ROOM_R3_REPORT.md). */
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -360,24 +367,130 @@ async function init() {
   rug.receiveShadow = true;
   scene.add(rug);
 
-  function towerSpeaker(x) {
+  /* ---- the speaker stack (CD-R3) ----
+     Darek's lived notes: the old towers were sunk into the
+     credenza sides (their inner edges overlapped its volume),
+     and he asked for a real 80s stack — Pioneer/Kenwood-era
+     wood-veneer cabinets, exposed drivers, a 15" sub and 10"
+     woofers, cones that pump with the music. The mains stand
+     on the FLOOR flanking the credenza with clear air between
+     (asserted in the harness); the sub is one big floor
+     cabinet centred in front of the credenza. Driver cones
+     are separate moving groups driven from the SAME analyser
+     that feeds the window visualizer (see drawViz + the loop):
+     low-band energy moves the sub most, the 10" woofers less,
+     the mids least; silence or the state-driven fallback
+     leaves every cone at rest — they never fake-pump. */
+  const veneerTex = canvasTex(512, 512, (ctx, w, h) => {
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, "#77522e"); g.addColorStop(0.5, "#654324"); g.addColorStop(1, "#54371d");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 210; i++) {
+      ctx.strokeStyle = "rgba(30,16,4," + (0.05 + Math.random() * 0.13) + ")";
+      ctx.lineWidth = 0.6 + Math.random() * 2.2;
+      ctx.beginPath();
+      const y = Math.random() * h;
+      ctx.moveTo(0, y);
+      ctx.bezierCurveTo(w * 0.3, y + 5 - Math.random() * 10, w * 0.7, y + 5 - Math.random() * 10, w, y);
+      ctx.stroke();
+    }
+    for (let i = 0; i < 46; i++) {
+      ctx.strokeStyle = "rgba(255,214,150," + (0.03 + Math.random() * 0.05) + ")";
+      ctx.lineWidth = 0.8 + Math.random() * 1.4;
+      ctx.beginPath();
+      const y = Math.random() * h;
+      ctx.moveTo(0, y); ctx.lineTo(w, y + 3 - Math.random() * 6); ctx.stroke();
+    }
+    for (let i = 0; i < 5; i++) { // a few darker knots, sparingly
+      const x = Math.random() * w, y = Math.random() * h;
+      const rg = ctx.createRadialGradient(x, y, 1, x, y, 9 + Math.random() * 10);
+      rg.addColorStop(0, "rgba(24,12,2,0.5)"); rg.addColorStop(1, "rgba(24,12,2,0)");
+      ctx.fillStyle = rg; ctx.fillRect(x - 20, y - 20, 40, 40);
+    }
+  });
+  veneerTex.wrapS = veneerTex.wrapT = THREE.RepeatWrapping;
+  const veneerMat = new THREE.MeshStandardMaterial({ map: veneerTex, roughness: 0.48, metalness: 0.05, envMapIntensity: 0.4 });
+  const baffleMat = new THREE.MeshStandardMaterial({ color: 0x17130e, roughness: 0.85, metalness: 0.05 });
+  const silverMat = new THREE.MeshStandardMaterial({ color: 0xd6d9de, metalness: 1, roughness: 0.3, envMapIntensity: 0.9 });
+  const surroundMat = new THREE.MeshStandardMaterial({ color: 0x0b0b0d, roughness: 0.92, metalness: 0 });
+  const coneMat = new THREE.MeshStandardMaterial({ color: 0x232327, roughness: 0.85, metalness: 0.05, side: THREE.DoubleSide });
+  const capMat = new THREE.MeshStandardMaterial({ color: 0x2e2e33, roughness: 0.6, metalness: 0.2 });
+
+  const drivers = []; // { cone, baseZ, kind, exc } — cone groups the loop pumps
+  const bandDrive = { sub: 0, woofer: 0, mid: 0, tSub: 0, tWoofer: 0, tMid: 0 };
+  let coneTestHold = 0; // harness hook window: hold driven targets against drawViz
+  function makeDriver(r, kind, exc) {
+    const g = new THREE.Group();
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(r, Math.max(0.03, r * 0.07), 10, 44), silverMat);
+    ring.castShadow = true;
+    g.add(ring);
+    const surround = new THREE.Mesh(new THREE.TorusGeometry(r * 0.9, r * 0.13, 10, 44), surroundMat);
+    surround.position.z = 0.01;
+    g.add(surround);
+    const cone = new THREE.Group();
+    const depth = r * 0.55;
+    const coneMesh = new THREE.Mesh(new THREE.ConeGeometry(r * 0.9, depth, 44, 1, true), coneMat);
+    coneMesh.rotation.x = -Math.PI / 2; // apex into the cabinet, rim toward the room
+    coneMesh.position.z = -depth / 2 + 0.02;
+    coneMesh.castShadow = true;
+    cone.add(coneMesh);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(r * 0.34, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), capMat);
+    cap.rotation.x = Math.PI / 2;
+    cap.position.z = -depth + 0.03;
+    cone.add(cap);
+    g.add(cone);
+    drivers.push({ cone, baseZ: 0, kind, exc });
+    return g;
+  }
+  function badgePlate(lines, w) {
+    const t = canvasTex(256, 64, (ctx, cw, ch) => {
+      ctx.fillStyle = "#c9ccd2"; ctx.fillRect(0, 0, cw, ch);
+      ctx.fillStyle = "#26221a"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = "900 25px Arial, sans-serif";
+      ctx.fillText(lines[0], cw / 2, lines[1] ? 21 : ch / 2 + 1);
+      if (lines[1]) { ctx.font = "700 17px Arial, sans-serif"; ctx.fillText(lines[1], cw / 2, 45); }
+    });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w / 4),
+      new THREE.MeshStandardMaterial({ map: t, metalness: 0.7, roughness: 0.35, envMapIntensity: 0.7 }));
+    return m;
+  }
+  function speakerMain(x) {
     const g = new THREE.Group();
     g.position.set(x, 0, 0.7);
     scene.add(g);
-    rbox(1.15, 3.6, 1.05, 0.03, blackPlastic, 0, 1.8, 0, g);
-    const driverMat = new THREE.MeshStandardMaterial({ color: 0x2b2b30, roughness: 0.55, metalness: 0.3 });
-    const coneMat = new THREE.MeshStandardMaterial({ color: 0x17171a, roughness: 0.8, metalness: 0.1 });
-    [[0.36, 0.95], [0.20, 1.95], [0.10, 2.75]].forEach(([r, y]) => {
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.028, 8, 28), driverMat);
-      ring.position.set(0, y, 0.53);
-      g.add(ring);
-      const cone = new THREE.Mesh(new THREE.CircleGeometry(r, 28), coneMat);
-      cone.position.set(0, y, 0.525);
-      g.add(cone);
-    });
+    rbox(1.7, 3.5, 1.25, 0.04, veneerMat, 0, 1.75, 0, g);
+    box(1.56, 3.36, 0.05, baffleMat, 0, 1.75, 0.63, g, false); // front baffle
+    const woofer = makeDriver(0.56, "woofer", 0.10);
+    woofer.position.set(0, 1.02, 0.66); g.add(woofer);
+    const mid = makeDriver(0.20, "mid", 0.04);
+    mid.position.set(0, 2.12, 0.66); g.add(mid);
+    // tweeter: silver ring + dome, static (tweeters don't pump)
+    const twRing = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.024, 8, 28), silverMat);
+    twRing.position.set(0, 2.78, 0.66); g.add(twRing);
+    const twDome = new THREE.Mesh(new THREE.SphereGeometry(0.062, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), capMat);
+    twDome.rotation.x = Math.PI / 2; twDome.position.set(0, 2.78, 0.65); g.add(twDome);
+    const badge = badgePlate(["SOUNDWAVE", "SW-10 · 3-WAY"], 0.62);
+    badge.position.set(0, 0.30, 0.66); g.add(badge);
     return g;
   }
-  const speakers = [towerSpeaker(-5.85), towerSpeaker(5.85)];
+  const speakers = [speakerMain(-6.7), speakerMain(6.7)];
+
+  /* the 15" sub: one wide floor cabinet in front of the
+     credenza, driver facing the room. Foreground dressing —
+     deliberately OUT of the camera fit union (documented in
+     CD_ROOM_R3_REPORT.md); the fit boxes still expose it so
+     the harness can assert it stands on the floor. */
+  const subGroup = new THREE.Group();
+  subGroup.position.set(0, 0, 2.9);
+  scene.add(subGroup);
+  rbox(2.7, 1.75, 1.55, 0.04, veneerMat, 0, 0.875, 0, subGroup);
+  box(2.56, 1.61, 0.05, baffleMat, 0, 0.875, 0.78, subGroup, false);
+  const subDriver = makeDriver(0.78, "sub", 0.16);
+  subDriver.position.set(0, 0.92, 0.81);
+  subGroup.add(subDriver);
+  const subBadge = badgePlate(["SOUNDWAVE", "SW-15 · SUBWOOFER"], 0.7);
+  subBadge.position.set(0, 0.22, 0.81);
+  subGroup.add(subBadge);
 
   function artPanel(w, h, x, y, draw) {
     const t = canvasTex(512, Math.round(512 * h / w), draw);
@@ -829,12 +942,28 @@ async function init() {
   const rackRows = RACK.rows;
   const rackH = 0.30 + rackRows * RACK.rowH + 0.42;
   const rackW = RACK.spacingX + DISC_R * 2 + 0.34;
-  box(0.08, rackH, 1.30, woodMat, -(rackW / 2 - 0.04), rackH / 2, 0, rack);          // left cheek
-  box(0.08, rackH, 1.30, woodMat, rackW / 2 - 0.04, rackH / 2, 0, rack);            // right cheek
-  box(0.05, rackH - 0.2, 1.24, darkMetal, 0, rackH / 2, 0, rack);                   // center divider
+  /* CD-R3: the rack's frame is the library door — clicking a
+     cheek, the divider, the top cap or the plinth (or the
+     LIBRARY plaque) flies the camera to the full-collection
+     bookcase. The discs themselves keep their own clicks. */
+  const rackFrameParts = [];
+  rackFrameParts.push(box(0.08, rackH, 1.30, woodMat, -(rackW / 2 - 0.04), rackH / 2, 0, rack));          // left cheek
+  rackFrameParts.push(box(0.08, rackH, 1.30, woodMat, rackW / 2 - 0.04, rackH / 2, 0, rack));            // right cheek
+  rackFrameParts.push(box(0.05, rackH - 0.2, 1.24, darkMetal, 0, rackH / 2, 0, rack));                   // center divider
   box(rackW, rackH, 0.06, blackPlastic, 0, rackH / 2, -0.62, rack);                 // back panel
-  box(rackW + 0.10, 0.10, 1.40, darkMetal, 0, rackH + 0.03, 0, rack);               // top cap
-  box(rackW + 0.10, 0.14, 1.40, darkMetal, 0, 0.07, 0, rack);                       // plinth
+  rackFrameParts.push(box(rackW + 0.10, 0.10, 1.40, darkMetal, 0, rackH + 0.03, 0, rack));               // top cap
+  rackFrameParts.push(box(rackW + 0.10, 0.14, 1.40, darkMetal, 0, 0.07, 0, rack));                       // plinth
+  rackFrameParts.forEach((m) => { m.userData.library = true; clickables.push(m); });
+  const libPlaque = textPlane(1.5, 0.115, (ctx, w, h) => {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#ffb300"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "900 40px Arial, sans-serif";
+    ctx.fillText("LIBRARY — ALL " + albums.length + " ALBUMS", w / 2, h / 2 + 1);
+  });
+  libPlaque.position.set(0, 0.07, 0.705);
+  libPlaque.userData.library = true;
+  rack.add(libPlaque);
+  clickables.push(libPlaque);
   for (let r = 0; r < rackRows; r++) {
     const shelfY = 0.14 + r * RACK.rowH;
     box(rackW - 0.10, 0.055, 1.26, darkMetal, 0, shelfY, 0, rack);                  // shelf ledge
@@ -934,9 +1063,20 @@ async function init() {
      camera in to face it, and the ROOM button (or a click on
      empty room, or Esc) flies back. State mirrors CDRackCore
      snapshots, same as the DOM UI did. */
-  const PANEL_W = 1024, PANEL_H = 672;
+  /* CD-R3: the canvas texture is now rendered at PANEL_SCALE x
+     the logical layout size — at 1024x672 the panel's text was
+     mush at the focused camera distance ("can't read anything").
+     All layout, fonts and hit-testing stay in logical 1024x672
+     coordinates; drawPanel() applies the scale transform, and
+     the texture carries the renderer's max anisotropy so the
+     face stays crisp at glancing angles too. */
+  const PANEL_W = 1024, PANEL_H = 672, PANEL_SCALE = 2;
   const panelGroup = new THREE.Group();
-  panelGroup.position.set(3.42, CONSOLE_TOP, 0.55);
+  /* CD-R3: the stand moved right (3.42 -> 4.28): the screen's
+     lower-left corner used to clip into the deck's top-right.
+     At 4.28 the panel's bounding box clears the deck, the lamp,
+     the tower and both speaker stacks (asserted in the harness). */
+  panelGroup.position.set(4.28, CONSOLE_TOP, 0.55);
   scene.add(panelGroup);
   const panelPole = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1.66, 12), darkMetal);
   panelPole.position.y = 0.83; panelPole.castShadow = true; panelGroup.add(panelPole);
@@ -949,11 +1089,12 @@ async function init() {
   panelGroup.add(panelTilt);
   rbox(3.06, 2.04, 0.07, 0.03, chassisMat, 0, 0, 0, panelTilt);
   const panelCanvas = document.createElement("canvas");
-  panelCanvas.width = PANEL_W; panelCanvas.height = PANEL_H;
+  panelCanvas.width = PANEL_W * PANEL_SCALE;
+  panelCanvas.height = PANEL_H * PANEL_SCALE;
   const pctx = panelCanvas.getContext("2d");
   const panelTex = new THREE.CanvasTexture(panelCanvas);
   panelTex.colorSpace = THREE.SRGBColorSpace;
-  panelTex.anisotropy = 8;
+  panelTex.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy());
   const panelMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.94, 1.93),
     new THREE.MeshBasicMaterial({ map: panelTex }));
   panelMesh.position.z = 0.045;
@@ -1026,6 +1167,7 @@ async function init() {
 
   function drawPanel() {
     panelHits = [];
+    pctx.setTransform(PANEL_SCALE, 0, 0, PANEL_SCALE, 0, 0); // CD-R3: logical -> texture pixels
     const snap = player.snapshot();
     const W = PANEL_W, M = 28, IW = W - M * 2;
     // smoked metal-glass body, echoing the deleted DOM side panel
@@ -1374,6 +1516,7 @@ async function init() {
     const playing = !dispState.standby && dispState.status === "PLAYING" && !audio.paused;
     const paused = !dispState.standby && dispState.album && dispState.status === "PAUSED";
     const levels = new Float32Array(VIZ_BARS);
+    let ltSub = 0, ltWoofer = 0, ltMid = 0; // CD-R3 cone-drive targets (live spectrum only)
     if (playing && vizMode === "live" && analyser) {
       analyser.getByteFrequencyData(freqData);
       let sum = 0;
@@ -1386,6 +1529,10 @@ async function init() {
         levels[i] = mx / 255;
         sum += levels[i];
       }
+      // CD-R3: band energies for the speaker cones, taken from
+      // the same levels the bars draw — one analyser, one truth.
+      const bandAvg = (a, b) => { let s = 0; for (let i = a; i < b; i++) s += levels[i]; return s / (b - a); };
+      ltSub = bandAvg(0, 3); ltWoofer = bandAvg(2, 7); ltMid = bandAvg(6, 12);
       if (sum < 0.004) {
         if (!vizSilentSince) vizSilentSince = now;
         else if (now - vizSilentSince > 2) vizMode = "sim"; // tainted source: stop faking it
@@ -1405,6 +1552,11 @@ async function init() {
         levels[i] = vizSim[i];
       }
     }
+    // CD-R3: publish cone targets — zero unless the spectrum is
+    // live and playing, so the cones rest on silence, on pause,
+    // and under the state-driven fallback (never fake-pumped).
+    // coneTestHold lets the harness hold a driven state steady.
+    if (coneTestHold <= 0) { bandDrive.tSub = ltSub; bandDrive.tWoofer = ltWoofer; bandDrive.tMid = ltMid; }
     // paint segmented bars + peak caps
     const w = vizCanvas.width, h = vizCanvas.height;
     vctx.fillStyle = dispState.standby ? "#04070a" : "#050a07";
@@ -1576,6 +1728,136 @@ async function init() {
     drawPanel();
   }
 
+  /* ================= THE LIBRARY (CD-R3) =================
+     The tower shows 8 discs; the whole collection lives in a
+     hutch on the credenza behind the deck — every album from
+     cds-data.json as a cover on a shelf. Clicking the rack's
+     frame or its LIBRARY plaque flies the camera over; a cover
+     click loads that album through the exact paths the panel's
+     library rows use (tower flight if shelved, direct load if
+     not, eject if loaded) and flies back to the room. The
+     panel's LIBRARY page is unchanged — Darek praised it as
+     the simple UI; this is the visual one. The hutch is
+     fitted by the room solver's corner list (not the fit
+     union — see the framing section) and also has its own
+     camera. See CD_ROOM_R3_REPORT.md. */
+  const libraryGroup = new THREE.Group();
+  /* a hutch on the credenza's back edge, centred behind the
+     deck. Placement took three tries (documented in the R3
+     report): a left-wall bookcase — straight or corner-angled —
+     always loses some bottom covers behind the 3.5-tall left
+     main from any camera in the room. The hutch's shelves all
+     sit above the credenza, and every sight line from its
+     camera passes over the deck, so all 26 covers are visible
+     and clickable. It is fitted by the room solver's corner
+     list below: unlike the sub it must always be in frame,
+     but union membership would raise the fit centre and push
+     the sub out of the bottom of the frame. The 5mm lift keeps its base clear of the credenza
+     box by a hair the intersection assertion can measure. */
+  libraryGroup.position.set(0, CONSOLE_TOP + 0.005, -1.55);
+  scene.add(libraryGroup);
+  const LIB = { w: 3.6, h: 6.4, d: 1.1, cols: 5, rows: 6 };
+  const libPitch = (LIB.h - 0.55) / LIB.rows;
+  box(0.09, LIB.h, LIB.d, veneerMat, -(LIB.w / 2 - 0.045), LIB.h / 2, 0, libraryGroup);
+  box(0.09, LIB.h, LIB.d, veneerMat, LIB.w / 2 - 0.045, LIB.h / 2, 0, libraryGroup);
+  box(LIB.w, 0.09, LIB.d, veneerMat, 0, LIB.h - 0.045, 0, libraryGroup);
+  box(LIB.w, 0.16, LIB.d, veneerMat, 0, 0.08, 0, libraryGroup);
+  box(LIB.w, LIB.h, 0.05, blackPlastic, 0, LIB.h / 2, -LIB.d / 2 + 0.025, libraryGroup);
+  for (let r = 0; r < LIB.rows; r++)
+    box(LIB.w - 0.18, 0.05, LIB.d - 0.12, veneerMat, 0, 0.32 + r * libPitch, 0.02, libraryGroup);
+  const libBadge = badgePlate(["THE LIBRARY", "ALL " + albums.length + " ALBUMS"], 0.9);
+  libBadge.position.set(0, LIB.h - 0.32, LIB.d / 2 + 0.01);
+  libraryGroup.add(libBadge);
+
+  function paintCover(ctx, album, img) {
+    const S = 256;
+    if (img) {
+      const sc = Math.max(S / img.width, S / img.height);
+      ctx.drawImage(img, (S - img.width * sc) / 2, (S - img.height * sc) / 2, img.width * sc, img.height * sc);
+      return;
+    }
+    let hh = 0; const gs = String(album.genre || "Other");
+    for (let i = 0; i < gs.length; i++) hh = (hh * 31 + gs.charCodeAt(i)) % 360;
+    const g = ctx.createLinearGradient(0, 0, S, S);
+    g.addColorStop(0, "hsl(" + hh + ",42%,30%)"); g.addColorStop(1, "hsl(" + ((hh + 40) % 360) + ",48%,16%)");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
+    ctx.fillStyle = "rgba(255,255,255,0.85)";
+    ctx.fillRect(18, 20, S - 36, 7);
+    ctx.fillStyle = "#f2e9d4"; ctx.textAlign = "center";
+    const words = String(album.album || "").toUpperCase().split(" ");
+    let line = "", lines = [];
+    words.forEach((wd) => { if ((line + " " + wd).trim().length > 12) { lines.push(line.trim()); line = wd; } else line += " " + wd; });
+    if (line.trim()) lines.push(line.trim());
+    ctx.font = "900 30px Arial, sans-serif";
+    lines.slice(0, 4).forEach((ln, i) => ctx.fillText(ln, S / 2, 92 + i * 36));
+    ctx.font = "700 19px Arial, sans-serif"; ctx.fillStyle = "rgba(242,233,212,0.8)";
+    ctx.fillText(String(album.artist || "").toUpperCase().slice(0, 22), S / 2, 216);
+    ctx.font = "400 16px Arial, sans-serif";
+    ctx.fillText(String(album.year || ""), S / 2, 240);
+  }
+  function makeCoverTexture(album) {
+    const c = document.createElement("canvas");
+    c.width = c.height = 256;
+    const ctx = c.getContext("2d");
+    paintCover(ctx, album, null);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 8;
+    if (album.artwork) {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => { paintCover(ctx, album, img); tex.needsUpdate = true; };
+      img.onerror = () => { /* procedural cover stays */ };
+      img.src = album.artwork;
+    }
+    return tex;
+  }
+  const coverMeshes = [];
+  const coverSpineMat = new THREE.MeshStandardMaterial({ color: 0x1a1a1e, roughness: 0.6, metalness: 0.1 });
+  albums.forEach((album, i) => {
+    const col = i % LIB.cols, row = Math.floor(i / LIB.cols); // bottom shelf first, like the tower
+    const coverMat = new THREE.MeshStandardMaterial({ map: makeCoverTexture(album), roughness: 0.45, metalness: 0.08, envMapIntensity: 0.4 });
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.60, 0.60, 0.05),
+      [coverSpineMat, coverSpineMat, coverSpineMat, coverSpineMat, coverMat, coverSpineMat]);
+    m.position.set((col - (LIB.cols - 1) / 2) * 0.665, 0.345 + row * libPitch + 0.30, LIB.d / 2 - 0.30);
+    m.castShadow = true;
+    m.userData.albumIndex = i;
+    libraryGroup.add(m);
+    clickables.push(m);
+    coverMeshes.push(m);
+  });
+  // a ROOM plaque on the bookcase: the way back, in the scene
+  const libRoomPlaque = textPlane(1.1, 0.13, (ctx, w, h) => {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#ffb300"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "900 42px Arial, sans-serif";
+    ctx.fillText("◂ ROOM VIEW", w / 2, h / 2 + 1);
+  });
+  libRoomPlaque.position.set(0, 0.24, LIB.d / 2 + 0.01);
+  libRoomPlaque.userData.room = true;
+  libraryGroup.add(libRoomPlaque);
+  clickables.push(libRoomPlaque);
+
+  const libCamPos = new THREE.Vector3(), libCamTg = new THREE.Vector3();
+  function focusLibrary() {
+    if (camMode === "library" || (camAnim && camAnim.toMode === "library")) return;
+    libCamTg.copy(libraryGroup.localToWorld(new THREE.Vector3(0, LIB.h / 2 + 0.1, LIB.d / 2)));
+    const tanH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    const dist = Math.max((LIB.h / 2 + 0.5) / tanH, (LIB.w / 2 + 0.5) / (tanH * camera.aspect)) + 0.6;
+    const n = new THREE.Vector3(0, 0, 1).applyQuaternion(libraryGroup.quaternion);
+    libCamPos.copy(libCamTg).addScaledVector(n, dist);
+    libCamPos.y += 0.25;
+    camAnim = { t: 0, dur: 1.0, fromPos: camera.position.clone(), toPos: libCamPos.clone(), fromTg: curTg.clone(), toTg: libCamTg.clone(), toMode: "library", voFrom: camMode === "room" ? lastVO : null, voTo: null };
+  }
+  function runCoverAction(idx) {
+    const d = discs[idx];
+    selectAlbum(idx);
+    if (loadedDisc && loadedDisc.index === idx) ejectFlow();
+    else if (d && d.state === "rack") insertFlow(d, 0, false);
+    else loadAlbumDirect(idx, 0, false);
+    unfocusPanel(); // back to the room to watch it load
+  }
+
   /* ================= pointer interaction: drag, click, knob ================= */
   const raycaster = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
@@ -1667,8 +1949,11 @@ async function init() {
     if (downInfo && downInfo.hit && performance.now() - downInfo.t < 500) {
       const obj = downInfo.hit.object;
       if (obj === panelMesh && downInfo.hit.uv) handlePanelHit(downInfo.hit.uv);
+      else if (obj.userData.library) focusLibrary();
+      else if (obj.userData.room) unfocusPanel();
+      else if (obj.userData.albumIndex !== undefined) runCoverAction(obj.userData.albumIndex);
       else if (obj.userData.action && obj.userData.action !== "knob") doAction(obj.userData.action, obj);
-    } else if (downInfo && !downInfo.hit && camMode === "panel" && performance.now() - downInfo.t < 500) {
+    } else if (downInfo && !downInfo.hit && (camMode === "panel" || camMode === "library") && performance.now() - downInfo.t < 500) {
       unfocusPanel(); // a tap on empty room flies the camera back
     }
     downInfo = null;
@@ -1735,6 +2020,15 @@ async function init() {
     fitBoxes.lamp = new THREE.Box3().setFromObject(lamp);
     fitBoxes.panel = new THREE.Box3().setFromObject(panelGroup);
     fitBoxes.speakers = speakers.map((s) => new THREE.Box3().setFromObject(s));
+    /* CD-R3: the sub stays OUT of fitUnion (foreground
+       dressing) and is exposed only for the harness's
+       placement assertions. The library hutch is fitted via
+       the corner list in frameCamera but kept OUT of the
+       union: union membership would raise the fit centre and
+       push the foreground sub out of the bottom of the frame
+       (see CD_ROOM_R3_REPORT.md). */
+    fitBoxes.sub = new THREE.Box3().setFromObject(subGroup);
+    fitBoxes.library = new THREE.Box3().setFromObject(libraryGroup);
   }
   const fitUnion = new THREE.Box3();
   [fitBoxes.deck, fitBoxes.tower, fitBoxes.credenza, fitBoxes.lamp, fitBoxes.panel, ...fitBoxes.speakers]
@@ -1762,7 +2056,7 @@ async function init() {
        through to the visible-rect solver. */
     if (w / h < 0.75) {
       lastVO = null;
-      if ((camMode === "room" || camMode === "panel") && !camAnim) camera.clearViewOffset();
+      if ((camMode !== "room") && !camAnim) camera.clearViewOffset();
       camera.fov = 38;
       camera.aspect = w / h;
       const ntV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
@@ -1783,6 +2077,14 @@ async function init() {
       return;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    /* CD-R3: the landscape path never called setSize — the
+       renderer kept its constructor's 300x150 default buffer
+       and CSS stretched it across the whole stage, so the room
+       (and the panel texture, however large) rendered soft at
+       any viewport. That, more than the old 1024 panel canvas,
+       is why the panel could not be read. Size the buffer to
+       the mount like the portrait path already does. */
+    renderer.setSize(w, h, false);
     /* ---- the unoccluded rectangle, in canvas pixels ---- */
     const mR = mount.getBoundingClientRect();
     let vL = 0, vT = 0, vR = w, vB = h;
@@ -1822,6 +2124,7 @@ async function init() {
     boxCorners(fitBoxes.credenza, portrait ? "y" : "xy", corners);
     boxCorners(fitBoxes.lamp, portrait ? "y" : "xy", corners);
     boxCorners(fitBoxes.panel, portrait ? "y" : "xy", corners);
+    boxCorners(fitBoxes.library, portrait ? "y" : "xy", corners);
     fitBoxes.speakers.forEach((b) => boxCorners(b, portrait ? "y" : "xy", corners));
     // crop bounds in NDC, shrunk 4% as parallax/rounding guard
     const nx0 = (vis.x / w) * 2 - 1, nx1 = ((vis.x + vis.w) / w) * 2 - 1;
@@ -1861,8 +2164,8 @@ async function init() {
       camera.position.set(fitCx, fitCy + 1.1, chosen.d);
       camera.lookAt(fitCx, fitCy, 0);
       camera.setViewOffset(VW, VH, VOX, VOY, w, h);
-    } else if (camMode === "panel" && !camAnim) {
-      camera.clearViewOffset(); // undo the solver's scratch offset; the panel frames unshifted
+    } else if (camMode !== "room" && !camAnim) {
+      camera.clearViewOffset(); // undo the solver's scratch offset; panel/library frame unshifted
     }
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
@@ -1915,10 +2218,11 @@ async function init() {
       }
       if (camAnim.t >= camAnim.dur) {
         camMode = camAnim.toMode; camAnim = null;
-        if (camMode === "panel") camera.clearViewOffset();
-        else frameCamera();
+        if (camMode === "room") frameCamera();
+        else camera.clearViewOffset(); // panel + library frame unshifted
       }
     } else if (camMode === "panel") { anchorPos = panelCamPos; anchorTg = panelCamTg; parAmt = 0.12; }
+    else if (camMode === "library") { anchorPos = libCamPos; anchorTg = libCamTg; parAmt = 0.12; }
     camera.position.set(anchorPos.x + par.x * 0.55 * parAmt, anchorPos.y - par.y * 0.32 * parAmt, anchorPos.z);
     curTg.copy(anchorTg);
     camera.lookAt(anchorTg);
@@ -1943,6 +2247,20 @@ async function init() {
     }
     vizTimer += dt;
     if (vizTimer >= 1 / 30) { drawViz(vizTimer, elapsed); vizTimer = 0; }
+    /* CD-R3: speaker cones pump with the music — fast attack,
+       slower release, like a real driver's suspension. The
+       drive values come only from the live analyser path in
+       drawViz; at rest every target is 0 and the cones settle
+       exactly on their baffles. */
+    if (coneTestHold > 0) coneTestHold -= dt;
+    for (const [cur, tgt] of [["sub", "tSub"], ["woofer", "tWoofer"], ["mid", "tMid"]]) {
+      const c = bandDrive[cur], t = bandDrive[tgt];
+      bandDrive[cur] = c + (t - c) * (1 - Math.exp(-dt * (t > c ? 20 : 6.5)));
+    }
+    for (const d of drivers) {
+      const e = d.kind === "sub" ? bandDrive.sub : d.kind === "woofer" ? bandDrive.woofer : bandDrive.mid;
+      d.cone.position.z = d.baseZ + e * d.exc;
+    }
     const pos = dustGeo.attributes.position;
     for (let i = 0; i < DUST; i++) {
       const b = dustBase[i];
@@ -1964,6 +2282,31 @@ async function init() {
     camera, scene, fitBoxes,
     visibleRect: () => ({ ...lastVis }),
     frameCamera,
+    /* CD-R3: plain copies of every fit box for geometry
+       assertions (panel clearance, speaker/sub placement) */
+    boxes: () => {
+      const plain = (b) => ({ min: { x: b.min.x, y: b.min.y, z: b.min.z }, max: { x: b.max.x, y: b.max.y, z: b.max.z } });
+      const o = {};
+      for (const [k, b] of Object.entries(fitBoxes)) o[k] = Array.isArray(b) ? b.map(plain) : plain(b);
+      return o;
+    },
+    /* CD-R3: cone-drive proof — drive() holds band targets
+       against drawViz for a couple of seconds so the harness
+       can watch the cones travel; state() reads real positions */
+    cones: {
+      drive: (s, w2, m) => { bandDrive.tSub = s; bandDrive.tWoofer = w2; bandDrive.tMid = m; coneTestHold = 2.5; },
+      state: () => drivers.map((d) => ({ kind: d.kind, z: d.cone.position.z })),
+      band: () => ({ sub: bandDrive.sub, woofer: bandDrive.woofer, mid: bandDrive.mid })
+    },
+    library: {
+      mode: () => camMode,
+      open: () => focusLibrary(),
+      close: () => unfocusPanel(),
+      count: () => coverMeshes.length,
+      covers: () => coverMeshes.map((m) => m.userData.albumIndex),
+      clickCover: (idx) => runCoverAction(idx),
+      loadedIndex: () => (loadedDisc ? loadedDisc.index : -1)
+    },
     panel: {
       page: () => panelPage,
       mode: () => camMode,

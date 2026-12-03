@@ -1,0 +1,43 @@
+/* ===== SECTION SHEEN FIX (Darek, Dec 2 19:17 ET) =====
+   The home page's SECTION 1 / 2 / 3 cards (News / Project Updates /
+   Businesses, the Win95 .era-doors band) picked up gloss-era effects
+   from polish-loop passes: a white glint sweeping the SECTION title
+   bars and white glow / brightness bloom on hover. Sheen and glow are
+   not era-correct for Windows 95. This file removes exactly those,
+   scoped to .era-doors only, and keeps what he likes: the hover pop
+   (hard offset shadow, polish pass 11/33) and the press step
+   (pass 92). It loads after polish-loop.css and mirrors its
+   selectors, so the cascade order decides. polish-loop.css itself
+   is untouched (the polish program owns it); the passes overridden
+   here are listed in SHEEN_FIX_REPORT.md for later absorption.
+   Every other band keeps its own era effects (the gloss cards keep
+   their sheen — it is era-correct there). */
+
+/* PASS 44 — the glint: a skewed white gradient sweeping the SECTION
+   title bar on an infinite 8s animation. Gone: no pseudo, no sweep. */
+body.t-gloss .era-doors .door .no::before{content:none}
+
+/* PASS 11 / 33 — the title bar bloomed on hover / focus-within
+   (filter:brightness(1.45) saturate(1.2)). Era-correct Win95 title
+   bars do not brighten; the bar stays its flat navy gradient. */
+body.t-gloss .era-doors .door:hover .no,
+body.t-gloss .era-doors .door:focus-within .no{filter:none}
+
+/* PASS 180 — white text glow on the bar at hover / focus-within
+   (text-shadow:0 0 6px rgba(255,255,255,.55)). Gone. */
+body.t-gloss .era-doors .door:hover .no,
+body.t-gloss .era-doors .door:focus-within .no{text-shadow:none}
+
+/* PASS 271 — the same white glow standing on the bar whenever the
+   band is in view (.p3-inview). Gone. */
+body.t-gloss .era-doors.p3-inview .door:not(:active) .no{text-shadow:none}
+
+/* PASS 215 — the deeper white glow on press
+   (text-shadow:0 0 10px rgba(255,255,255,.8)). The press feedback
+   that stays is pass 92's step into the shadow. */
+body.t-gloss .era-doors .door:active .no{text-shadow:none}
+
+/* PASS 193 — brightness bloom on the title link at press
+   (filter:brightness(1.3)). Gone; the link's navy inversion
+   (pass 103) is the era-correct response and is untouched. */
+body.t-gloss .era-doors .door h3 a:active{filter:none}
