@@ -195,7 +195,16 @@
    look-up keeps its wide2-base build behind the per-base bridge
    still — the family's weakest slot, flagged in the report.
    Clicks/pokes are byte-for-byte the shipped behaviour (Darek:
-   "pretty good as is"). */
+   "pretty good as is").
+   Hero-memory pass (Dec 3, Darek-approved overnight edit): the
+   android REMEMBERS the visitor — client-side only. A localStorage
+   record counts home visits; on a RETURN visit the first ambient
+   cycle shifts (short-end delay, look-weighted pick — a glance
+   that reads as recognition), then the scheduler is exactly the
+   shipped one. First visits and storage-less visits are byte-for-
+   byte the shipped behaviour. Nothing is displayed: no counter,
+   no copy — it is felt, not shown. Full record:
+   HERO_MEMORY_REPORT.md. */
 (function(){
 "use strict";
 var win=document.getElementById("ah-window"); if(!win) return;
@@ -369,6 +378,30 @@ var bridging=false, bridgeNext=null, bridgeGen=0, watchdogTimer=null;
    at that point — the init arm's delay came out NaN before this
    move (self-healed by the first blocked fire, but sloppy). */
 var AMBIENT_MIN_MS=75000, AMBIENT_MAX_MS=150000;
+/* ================= HERO-MEMORY PASS (Dec 3) =================
+   The visit record, declared and resolved HERE (above the init
+   branch, same trap as AMBIENT_MIN_MS): armAmbient runs during
+   initial execution, so the flags must already hold their values.
+   The record is localStorage "ah-visits" = {n, last}: n counts
+   home-page visits (this load included), last is the visit date.
+   RETURN visit = n>=2. Any failure — no localStorage, a throw on
+   access (blocked storage), a corrupt record — resolves to a
+   first visit, and a first visit is exactly the shipped player.
+   memFirstCycle is the one-shot modifier the scheduler below
+   consults: while it stands, the first ambient arm draws from the
+   short end of the calm range and the first pick is weighted
+   toward the look family; fireAmbient clears it on the first
+   successful pick, after which nothing in this block has any
+   effect for the rest of the session. */
+var visitCount=1, returnVisit=false, memFirstCycle=false;
+try{
+  var ahRec=null;
+  try{ ahRec=JSON.parse(window.localStorage.getItem("ah-visits")||"null"); }catch(e0){ ahRec=null; }
+  if(ahRec && typeof ahRec.n==="number" && isFinite(ahRec.n) && ahRec.n>=1) visitCount=Math.floor(ahRec.n)+1;
+  returnVisit=visitCount>=2;
+  memFirstCycle=returnVisit;
+  window.localStorage.setItem("ah-visits", JSON.stringify({n:visitCount,last:new Date().toISOString().slice(0,10)}));
+}catch(e){ visitCount=1; returnVisit=false; memFirstCycle=false; }
 var POKE_NAMES=["poke-left","poke-right","poke-nose","poke-top"];
 var NEW_FILES={"idle.mp4":1,"idle-b.mp4":1,"idle-c.mp4":1,"look-left-pp.mp4":1,"look-right-pp.mp4":1,"poke-left.mp4":1,"poke-right.mp4":1,"poke-nose.mp4":1,"poke-top.mp4":1,"look-down.mp4":1};
 var STILLS={new:"assets/photos/android-base-real.webp", old:"assets/photos/android-neutral-wide2.jpg"};
@@ -417,6 +450,7 @@ window.__androidTest={
   state:function(){return {current:current,busy:busy,pending:pending,queued:queued,bridging:bridging,pstate:pstate,spokesStarted:spokesStarted,dropped:droppedReqs,stillOn:!!(still&&still.classList.contains("ah-on")),onA:!!(vids[0]&&vids[0].classList.contains("ah-on")),onB:!!(vids[1]&&vids[1].classList.contains("ah-on")),outPaused:!!(vids[1-cur]&&vids[1-cur].paused),lastAmbient:lastAmbient,lastPokeEnd:lastPokeEnd,reach:{startedAt:reachStartedAt,contactAt:reachContactAt,ended:reachEnded},aim:{x:aimTgt.x,y:aimTgt.y,z:aimTgt.z,on:aimOn},playing:!active().paused,src:(active().currentSrc||"").split("/").pop(),restIdx:restIdx,hubSeg:hubSeg,stillSrc:still?String(still.getAttribute("src")||"").split("/").pop():""};},
   rest:function(){return {idx:restIdx,seg:hubSeg,seq:REST_SEQ.slice()};},
   calm:function(){return {seq:REST_SEQ.slice(),ambientMin:AMBIENT_MIN_MS,ambientMax:AMBIENT_MAX_MS};},
+  memory:function(){return {visits:visitCount,returning:returnVisit,firstCycle:memFirstCycle};},
   log:function(){return log.slice();},
   poke:function(zone){ return requestSpoke(zone==="left"?"poke-left":zone==="right"?"poke-right":zone==="top"?"poke-top":"poke-nose", true); },
   look:function(dir){ return requestSpoke(dir==="left"?"look-left":dir==="up"?"look-up":dir==="down"?"look-down":"look-right", false); },
@@ -897,14 +931,30 @@ function armAmbient(){
      genuinely fires — fireAmbient must NOT null it on entry: a
      manual/blocked call would orphan the pending timer and a
      second, unspaced timer would be armed alongside it */
-  ambientTimer=setTimeout(function(){ ambientTimer=null; fireAmbient(); }, AMBIENT_MIN_MS+Math.random()*(AMBIENT_MAX_MS-AMBIENT_MIN_MS));
+  /* hero-memory: while a return visit's first cycle is pending,
+     the delay draws from the SHORT END of the same calm window
+     (the lower quarter of the span: 75s to ~94s). The shipped
+     full-window draw is untouched and resumes the moment the
+     first event fires (fireAmbient clears memFirstCycle). */
+  var delay=memFirstCycle
+    ? AMBIENT_MIN_MS+Math.random()*(AMBIENT_MAX_MS-AMBIENT_MIN_MS)*0.25
+    : AMBIENT_MIN_MS+Math.random()*(AMBIENT_MAX_MS-AMBIENT_MIN_MS);
+  ambientTimer=setTimeout(function(){ ambientTimer=null; fireAmbient(); }, delay);
 }
+/* hero-memory: the return-visit first-cycle look weight. While
+   memFirstCycle stands, look-family entries weigh this many times
+   their table weight, so the first ambient event of a return visit
+   is very likely a glance (the look-down in the class reads as the
+   nod). Inert whenever memFirstCycle is false — first visits pick
+   with exactly the shipped weights. */
+var MEM_LOOK_BOOST=4;
 function pickAmbient(){
   var lastWasLook=!!LOOK_CLASS[lastAmbient];
   var pool=AMBIENT.filter(function(x){ return x[0]!==lastAmbient && !(lastWasLook&&LOOK_CLASS[x[0]]); });
-  var tot=0, i; for(i=0;i<pool.length;i++) tot+=pool[i][1];
+  function wOf(x){ return x[1]*(memFirstCycle&&LOOK_CLASS[x[0]]?MEM_LOOK_BOOST:1); }
+  var tot=0, i; for(i=0;i<pool.length;i++) tot+=wOf(pool[i]);
   var r=Math.random()*tot;
-  for(i=0;i<pool.length;i++){ r-=pool[i][1]; if(r<=0) return pool[i][0]; }
+  for(i=0;i<pool.length;i++){ r-=wOf(pool[i]); if(r<=0) return pool[i][0]; }
   return pool[pool.length-1][0];
 }
 function fireAmbient(){
@@ -917,6 +967,9 @@ function fireAmbient(){
      reaction, and finishSpoke's re-arm starts a fresh window */
   if(Date.now()-lastPokeEnd<AMBIENT_MIN_MS){ armAmbient(); return null; }
   var pick=pickAmbient();
+  /* hero-memory: the first successful pick ends the return-visit
+     first cycle — from here the scheduler is the shipped one. */
+  if(memFirstCycle){ memFirstCycle=false; log.push("memory:first-cycle-done"); }
   lastAmbient=pick;
   requestSpoke(pick,false);   /* enters via the poster bridge */
   log.push("ambient:"+pick);

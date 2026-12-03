@@ -56,3 +56,7 @@ All five skins exercised in the smoke on their real pages. Pages without a mappi
 - `assets/kit.js` (+16 lines, loader only)
 - `scripts/build-nav-search.js` (+21 lines: 3 pages, album entries)
 - `assets/search-index.json` (regenerated, 233 entries)
+
+## Live verification
+
+Pushed to main at `60952fb` (after merging two concurrent lane landings forward — the SEO overnight lane and the notes-restyle lane; index and kit loader re-verified intact after each merge, and the index regenerated once so the SEO lane's new meta descriptions flow into palette excerpts). Production verification via Python requests: polls 0–8 served the previous build (cmd-k.js/css 404, old kit.js/index hashes), poll 9 (~10 min after push, the evening's normal Vercel lag; no re-trigger commit needed) returned **sha256-identical bytes for all five shipped files**: assets/cmd-k.js, assets/cmd-k.css, assets/kit.js, assets/search-index.json, CMDK_REPORT.md.
