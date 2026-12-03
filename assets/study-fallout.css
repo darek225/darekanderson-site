@@ -522,13 +522,15 @@ body.t-textbook .book-wrap::before{ /* top dimension line: spans the book's 150 
 }
 body.t-textbook .book-wrap::after{ /* left dimension line: spans the book's 210 */
   content:"210"; position:absolute; left:-40px; top:0; bottom:0; width:14px;
-  display:flex; align-items:center; justify-content:center;
+  display:flex; align-items:center; justify-content:flex-end; padding-bottom:26px;
+  /* The value rides the line's lower stretch: centered, it would sit
+     behind the SPINE callout chip (.book3d::before, top:46%). */
   writing-mode:vertical-rl; transform:rotate(180deg);
   font-family:var(--fm-cond); font-weight:500; font-size:11px;
   letter-spacing:.2em; color:var(--fm-phos-dim);
   background:
-    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) center top/1px calc(50% - 18px) no-repeat,
-    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) center bottom/1px calc(50% - 18px) no-repeat;
+    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) center top/1px calc(100% - 48px) no-repeat,
+    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) center bottom/1px 22px no-repeat;
 }
 body.t-textbook .book-stage{
   position:relative; overflow:hidden;
