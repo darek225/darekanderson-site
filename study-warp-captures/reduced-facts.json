@@ -1,0 +1,10 @@
+{
+  "scrapTransform": "none",
+  "drawerAnim": "none",
+  "titleFilter": "none",
+  "titleAnim": "none",
+  "bookAnim": "none",
+  "bookTilt": "matrix3d(0.956305, 0, 0.292372, 0, -0.0153016, 0.99863, 0.0500491, 0, -0.291971, -0.052336, 0.954994, 0, 0, 0, 0, 1)",
+  "liquidAnim": "none",
+  "rvOpacity": "1"
+}

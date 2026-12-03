@@ -176,11 +176,19 @@ for (const p of PROJECTS) {
 }
 
 /* ---------------- search index ---------------- */
+/* Unlisted pages stay out of the index by construction: PAGES is an
+   allowlist, and EXCLUDED_PAGES is a hard guard on top of it. basement.html
+   is a hidden page (reached only through the developer console toy); it must
+   never be indexed, listed, or swept in by a future edit to PAGES. */
+const EXCLUDED_PAGES = new Set(["basement.html"]);
 const PAGES = [
   "index.html", "news.html", "updates.html", "businesses.html", "notes.html",
   "story.html", "study.html", "resume.html", "contact.html",
+  /* cmd-k pass: the CD rack, arcade, and search pages are real pages too;
+     the command palette (and search) should be able to jump to them. */
+  "cds.html", "arcade.html", "search.html",
   ...PROJECTS.map(p => p.page),
-];
+].filter(p => !EXCLUDED_PAGES.has(p));
 function pageTitle(html) {
   const t = (html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "";
   return stripTags(t);
@@ -225,6 +233,24 @@ for (const n of notes) {
     u: "notes.html#" + n.id, x: excerpt(n.text, 180), b: n.text.slice(0, 1500),
     p: n.projects.map(s => bySlug[s].name),
   });
+}
+/* CD albums (cmd-k pass): one entry per album from the same data file the
+   CD room itself renders (assets/cds-data.json, built by build-cds.js).
+   The palette jumps to the CD room; there is no per-album deep link. */
+{
+  const cdsFile = path.join(ROOT, "assets/cds-data.json");
+  if (fs.existsSync(cdsFile)) {
+    const cds = JSON.parse(read("assets/cds-data.json"));
+    for (const a of cds.albums || []) {
+      const tracks = (a.tracks || []).length;
+      entries.push({
+        k: "Album", t: a.album, h: a.artist + (a.year ? " · " + a.year : ""),
+        u: "cds.html",
+        x: (a.genre || "") + (tracks ? " · " + tracks + " tracks · 30-second previews" : ""),
+        b: (a.artist + " " + a.album + " " + (a.genre || "") + " " + (a.genreRaw || "") + " " + (a.note || "")).slice(0, 1200),
+      });
+    }
+  }
 }
 write("assets/search-index.json", JSON.stringify({ generated: "scripts/build-nav-search.js", entries }, null, 0) + "\n");
 

@@ -5,8 +5,15 @@
    no network / file access of its own), then asserts COMPUTED styles
    and hit-test geometry — never just reads the CSS.
    Run: node visual-fix-harness.js   (exit 0 = all assertions pass)
-   Defects covered: 1 hero plate glass, 2 hero hit-test stack,
-   3 imagery floats, 4 badge/clearance/centre-stripe, 5 tank label. */
+   Defects covered: 1 hero menu de-plated (XMB), 2 hero hit-test stack,
+   3 imagery floats, 4 badge/clearance/centre-stripe, 5 tank label.
+   RE-CONTRACTED 2026-12-03 (overnight QA): D1 originally asserted the
+   pre-XMB navy glass plate on .ah-menu; the XMB UI lane deliberately
+   de-plated the hero menu into a sub-item column, so D1 now locks the
+   shipped design (no plate background, no backdrop filter) instead.
+   D5 originally asserted the tank sec-note line; Tank V3 removed both
+   tank label bars by design (the hint is the tank's only text), so D5
+   now asserts the hint-only contract. */
 "use strict";
 const fs = require("fs"), path = require("path");
 const { spawn } = require("child_process");
@@ -73,11 +80,8 @@ async function evalJs(expr) {
     ["#ah-vid-a", "#ah-vid-b", "#ah-still", ".ah-vig", ".ah-blend"].forEach(s => { const el = document.querySelector(s); layers[s] = el ? getComputedStyle(el).pointerEvents : "missing"; });
     return { bgImage: cs.backgroundImage, backdropFilter: cs.backdropFilter, layers };
   })()`);
-  const navy = hero.bgImage.match(/linear-gradient\(155deg, rgba\(10, 26, 44, ([\d.]+)\), rgba\(4, 13, 24, ([\d.]+)\) 55%, rgba\(6, 19, 34, ([\d.]+)\)\)/);
-  ok(!!navy, "D1 menu plate navy gradient present in computed background");
-  if (navy) { const a = [+navy[1], +navy[2], +navy[3]]; ok(a.every(v => v >= .30 && v <= .42), "D1 navy stop alphas in [.30,.42] (got " + a.join(",") + ") — genuinely the light glass, not the old .44-.50"); }
-  ok(/\/ 0\.1\)/.test(hero.bgImage), "D1 tint wash alpha is 0.10 in computed background");
-  ok(hero.backdropFilter.includes("blur(10px)") && hero.backdropFilter.includes("brightness(0.55)"), "D1 backdrop-filter is blur(10px) + brightness(0.55) (got " + hero.backdropFilter + ")");
+  ok(hero.bgImage === "none", "D1 menu de-plated: no background image on .ah-menu (got " + hero.bgImage + ")");
+  ok(hero.backdropFilter === "none", "D1 menu de-plated: no backdrop-filter on .ah-menu (got " + hero.backdropFilter + ")");
   for (const [sel, pe] of Object.entries(hero.layers)) ok(pe === "none", "D2 " + sel + " pointer-events:none (got " + pe + ")");
   const hit = await evalJs(`(() => new Promise(res => {
     const x = document.querySelector(".pop-x"); if (x) x.click();
@@ -153,8 +157,9 @@ async function evalJs(expr) {
 
   /* ---------- DEFECT 5: tank label ---------- */
   const idx = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  ok(idx.includes("Low-poly, textured, always swimming"), "D5 tank sec-note reads 'Low-poly, textured, always swimming'");
+  ok(!idx.includes("Low-poly, textured, always swimming"), "D5 old tank sec-note line is gone (Tank V3 removed the label bars)");
   ok(!idx.includes("flat-shaded, always swimming"), "D5 stale 'flat-shaded' tank line is gone");
+  ok(idx.includes("click the water to feed them"), "D5 tank hint is present (the tank's only label, per Tank V3)");
 
   console.log("\nvisual-fix harness: " + pass + " pass, " + fail + " fail");
   if (failures.length) console.log("failures: " + failures.join(" | "));

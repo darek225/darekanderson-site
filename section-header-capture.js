@@ -123,7 +123,7 @@ const PILL_FACTS = `(() => {
 const SECTIONS = [
   ["top", "window.scrollTo(0,0)", "detroit"],
   ["gloss", "document.querySelector('.hero.era-gloss').scrollIntoView()", "ps3"],
-  ["tank", "document.querySelector('#tank').scrollIntoView()", "aero"],
+  ["tank", "document.querySelector('#tank').scrollIntoView()", "tank"],
   ["doors95", "document.querySelector('.era-doors').scrollIntoView()", "win95"],
   ["machines", "document.querySelector('#machines').scrollIntoView()", "source"],
   ["work", "document.querySelector('#work').scrollIntoView()", "xp"],

@@ -171,7 +171,40 @@
    offset, where the composite IS the photograph); the stack's
    time-driven breathing and light drift remain its rest life
    while the photograph is the rest state. Full record:
-   HERO_ANIMATED_REPORT.md. */
+   HERO_ANIMATED_REPORT.md.
+   Clip-family pass (Dec 3, Darek: "there should be multiple clips
+   of the idle, and there should be a look up look down look left
+   look right that are smooth and built in"): the rest state is an
+   IDLE FAMILY on video again — three near-neutral idle clips built
+   from the best-scoring generated material of both likeness rounds
+   (ranked inventory in CLIP_FAMILY_REPORT.md; every one still
+   grades above the old ≤10 bar — Darek directed building from the
+   best available anyway, and the grading is reported, not hidden).
+   The hub plays one family segment (ping-pong build, natively
+   looped), and every 30-50s rotates to a different variant through
+   the poster bridge, shuffled, never the same variant twice in a
+   row. The photograph + still-life stack remain the poster, the
+   reduced-motion / data-saver rest, and the fallback: if a family
+   clip errors, the player parks back to the held photograph for
+   the rest of the session. ALL FOUR looks (up / down / left /
+   right) are in the ambient family now — the look class is four
+   clips, still at most one look per ambient window, still on the
+   calm 75-150s schedule, never cursor-driven. A fresh real-base
+   look-up generation was refused by the generation tool in this
+   lane (not retried, per the standing refusal practice), so
+   look-up keeps its wide2-base build behind the per-base bridge
+   still — the family's weakest slot, flagged in the report.
+   Clicks/pokes are byte-for-byte the shipped behaviour (Darek:
+   "pretty good as is").
+   Hero-memory pass (Dec 3, Darek-approved overnight edit): the
+   android REMEMBERS the visitor — client-side only. A localStorage
+   record counts home visits; on a RETURN visit the first ambient
+   cycle shifts (short-end delay, look-weighted pick — a glance
+   that reads as recognition), then the scheduler is exactly the
+   shipped one. First visits and storage-less visits are byte-for-
+   byte the shipped behaviour. Nothing is displayed: no counter,
+   no copy — it is felt, not shown. Full record:
+   HERO_MEMORY_REPORT.md. */
 (function(){
 "use strict";
 var win=document.getElementById("ah-window"); if(!win) return;
@@ -182,10 +215,19 @@ var screen=document.getElementById("ah-screen"),
    #ah-life re-composites the photograph from a backdrop plate and a
    subject cutout (split offline; at zero offset the composite IS the
    photograph, recomposite MAD 0.14 at 156x88). At rest it fades in
-   over #ah-still and carries motion at the edge of perception: it
-   breathes 1.000->1.008 on an 8s ease about a low origin (the
-   chest), with a matching ~1px rise, and a slow screen-blend glow
-   drifts the light by ~1-2%. (The original build also drifted the
+   over #ah-still and carries the rest life: it breathes
+   1.000->1.020 on an 8s ease about a low origin (the chest), with
+   a matching ~3.5px rise, and a screen-blend glow drifts the
+   light on a 23s cycle with a breath-synced lift (opacity
+   0.01->0.11, a ~3-5% light swing). (Hero-life, Dec 2: the
+   original 1.008 / ~1px / ~1-2% amplitudes were measured LIVE in
+   production — the layer was animating exactly as designed, but
+   at trough->peak the face region moved MAD 2.26 against a 0.43
+   same-phase control, below the threshold where a viewer reads
+   it as life; Darek: "my face was still." The amplitudes above
+   are the strengthened values; the mechanism — one rigid subject
+   layer scaling about the chest, no warp, no redraw — is
+   unchanged. See HERO_LIFE_REPORT.md.) (The original build also drifted the
    subject a few px against the backdrop on the gaze state;
    hero-animated retired the gaze, and the parallax with it — the
    layers now sit at zero offset permanently.) Every bridge calls
@@ -219,15 +261,15 @@ function lifeStep(){
   if(!atRest && lifeAmp<0.002) lifeAmp=0;
   var b=(Math.sin((now%8000)/8000*Math.PI*2-Math.PI/2)+1)/2; /* 0..1, 8s breath */
   lifeBreathV=b;
-  if(lifeBreath) lifeBreath.style.transform="translateY("+(-1.2*lifeAmp*b).toFixed(2)+"px) scale("+(1+0.008*lifeAmp*b).toFixed(4)+")";
+  if(lifeBreath) lifeBreath.style.transform="translateY("+(-3.5*lifeAmp*b).toFixed(2)+"px) scale("+(1+0.02*lifeAmp*b).toFixed(4)+")";
   /* hero-animated: the gaze-driven parallax is retired (the layers
      sit at zero offset; lifePar stays {0,0} so the test surface
      keeps reporting the truth). Breathing + glow above are
      time-driven and remain the stack's rest life. */
-  if(lifeGlow) lifeGlow.style.opacity=(lifeAmp*(0.03+0.02*Math.sin(now/23000*Math.PI*2))).toFixed(3);
+  if(lifeGlow) lifeGlow.style.opacity=(lifeAmp*(0.045+0.035*Math.sin(now/23000*Math.PI*2)+0.03*b)).toFixed(3);
 }
 if(!vids[0]) return;
-var SRC={idle:"assets/video/hero-clips/idle.mp4","look-left":"assets/video/hero-clips/look-left-pp.mp4","look-right":"assets/video/hero-clips/look-right-pp.mp4","poke-left":"assets/video/hero-clips/poke-left.mp4","poke-right":"assets/video/hero-clips/poke-right.mp4","poke-nose":"assets/video/hero-clips/poke-nose.mp4","poke-top":"assets/video/hero-clips/poke-top.mp4","look-down":"assets/video/hero-clips/look-down.mp4","look-up":"assets/video/hero-clips/look-up.mp4",smirk:"assets/video/hero-clips/smirk.mp4","reach-poke":"assets/video/hero-clips/reach-poke.mp4",laugh:"assets/video/hero-clips/laugh.mp4",stare:"assets/video/hero-clips/stare.mp4",cock:"assets/video/hero-clips/cock.mp4",nod:"assets/video/hero-clips/nod.mp4"};
+var SRC={idle:"assets/video/hero-clips/idle.mp4","idle-b":"assets/video/hero-clips/idle-b.mp4","idle-c":"assets/video/hero-clips/idle-c.mp4","look-left":"assets/video/hero-clips/look-left-pp.mp4","look-right":"assets/video/hero-clips/look-right-pp.mp4","poke-left":"assets/video/hero-clips/poke-left.mp4","poke-right":"assets/video/hero-clips/poke-right.mp4","poke-nose":"assets/video/hero-clips/poke-nose.mp4","poke-top":"assets/video/hero-clips/poke-top.mp4","look-down":"assets/video/hero-clips/look-down.mp4","look-up":"assets/video/hero-clips/look-up.mp4",smirk:"assets/video/hero-clips/smirk.mp4","reach-poke":"assets/video/hero-clips/reach-poke.mp4",laugh:"assets/video/hero-clips/laugh.mp4",stare:"assets/video/hero-clips/stare.mp4",cock:"assets/video/hero-clips/cock.mp4",nod:"assets/video/hero-clips/nod.mp4"};
 /* ================= HERO-CUTS PASS (Dec 2) =================
    - REST CYCLE (SUPERSEDED by hero-calm, below): the hub chained
      segments (REST_SEQ) through the poster bridge, ~23s before the
@@ -260,24 +302,108 @@ var SRC={idle:"assets/video/hero-clips/idle.mp4","look-left":"assets/video/hero-
      blur-padded self-frame; boundaries measure 2.9-3.3 vs the new
      poster. Still wide2-base: look-up, smirk, laugh, stare, cock,
      nod, reach-poke (batch 2). See HERO_REGEN_REPORT.md. */
-/* hero-calm: REST_SEQ is a single segment. restIdx stays pinned
-   at 0. Idle-likeness: the segment named "idle" is no longer a
-   clip at all — it is the poster photograph, held on #ah-still.
-   bridgeTo("idle") parks both videos and keeps the still up. */
-var REST_SEQ=["idle"];
+/* hero-calm: REST_SEQ was a single segment, and idle-likeness then
+   made that segment the poster photograph itself, held on
+   #ah-still (no clip at rest). CLIP-FAMILY (Dec 3) supersedes the
+   rest-state half of both: REST_SEQ is the idle FAMILY — three
+   near-neutral idle clips (see the header note) — and the hub
+   plays them on video again, rotating variant every 30-50s
+   through the poster bridge, never the same variant twice in a
+   row. bridgeTo("idle") plays the current segment when the family
+   is enabled; when it is not (reduced motion / data-saver, or a
+   family clip has errored) bridgeTo("idle") parks both videos
+   and keeps the still up — the photograph stays the fallback
+   rest, exactly as idle-likeness left it. */
+var REST_SEQ=["idle","idle-b","idle-c"];
 var restIdx=0, hubSeg="idle", curFile=SRC.idle;
+/* clip-family: rotation + fallback state. REST_ROTATE_* is the
+   variant dwell: long enough that rotation reads as variety, not
+   as the old rest cycle's churn (segments also loop natively
+   between rotations — a ping-pong loop point is frame-identical,
+   so the only visible joins are the bridged rotations). */
+var REST_ROTATE_MIN_MS=30000, REST_ROTATE_MAX_MS=50000;
+var restTimer=null, familyBroken=false;
+function familyEnabled(){ return !reduce && !saveData && !familyBroken; }
+function nextRestIdx(){
+  if(REST_SEQ.length<2) return restIdx;
+  var n=restIdx;
+  while(n===restIdx) n=Math.floor(Math.random()*REST_SEQ.length);
+  return n;
+}
+function clearRestRotation(){ if(restTimer){ clearTimeout(restTimer); restTimer=null; } }
+function armRestRotation(){
+  clearRestRotation();
+  if(!familyEnabled()) return;
+  restTimer=setTimeout(function(){
+    restTimer=null;
+    if(pstate!==S_IDLE || current!=="idle" || bridging || document.hidden){ armRestRotation(); return; }
+    restIdx=nextRestIdx();
+    bridgeTo("idle");
+    log.push("family:rotate->"+REST_SEQ[restIdx]);
+  }, REST_ROTATE_MIN_MS+Math.random()*(REST_ROTATE_MAX_MS-REST_ROTATE_MIN_MS));
+}
+/* a family clip failed to load/play: park to the held photograph
+   for the rest of the session (the idle-likeness rest). The
+   still-life stack comes back with it via setLife(true). */
+function hubClipFailed(){
+  if(familyBroken) return;
+  familyBroken=true;
+  clearRestRotation();
+  bridgeGen++; bridging=false; bridgeNext=null;
+  if(watchdogTimer) clearTimeout(watchdogTimer);
+  for(var i=0;i<2;i++){
+    var v=vids[i];
+    if(v._spokeH){ v.removeEventListener("ended",v._spokeH); v._spokeH=null; }
+    v.pause(); v.classList.remove("ah-on");
+  }
+  if(still){ if(still.getAttribute("src")!==STILLS.new) still.src=STILLS.new; still.classList.add("ah-on"); }
+  current="idle"; hubSeg=REST_SEQ[restIdx%REST_SEQ.length]; curFile=SRC[hubSeg];
+  busy=false; pstate=S_IDLE;
+  setLife(true);
+  log.push("family:clip-failed(still-rest)");
+}
 /* lastPokeEnd stamps the end of the most recent poke; ambient stays
    disarmed for AMBIENT_MIN_MS after it (see fireAmbient) — a
    reaction can never chain into an ambient event. */
 var lastPokeEnd=0;
+/* clip-family: the bridge state vars are declared HERE (above the
+   init branch) on purpose, same trap as AMBIENT_MIN_MS below: the
+   init branch now calls bridgeTo("idle") during initial execution
+   to start the idle family, and a var assignment further down the
+   file would reset the bridge state mid-flight. */
+var bridging=false, bridgeNext=null, bridgeGen=0, watchdogTimer=null;
 /* hero-calm ambient spacing, declared HERE (above the init branch)
    on purpose: armAmbient() runs during initial execution, and a
    var assignment further down the file would still be undefined
    at that point — the init arm's delay came out NaN before this
    move (self-healed by the first blocked fire, but sloppy). */
 var AMBIENT_MIN_MS=75000, AMBIENT_MAX_MS=150000;
+/* ================= HERO-MEMORY PASS (Dec 3) =================
+   The visit record, declared and resolved HERE (above the init
+   branch, same trap as AMBIENT_MIN_MS): armAmbient runs during
+   initial execution, so the flags must already hold their values.
+   The record is localStorage "ah-visits" = {n, last}: n counts
+   home-page visits (this load included), last is the visit date.
+   RETURN visit = n>=2. Any failure — no localStorage, a throw on
+   access (blocked storage), a corrupt record — resolves to a
+   first visit, and a first visit is exactly the shipped player.
+   memFirstCycle is the one-shot modifier the scheduler below
+   consults: while it stands, the first ambient arm draws from the
+   short end of the calm range and the first pick is weighted
+   toward the look family; fireAmbient clears it on the first
+   successful pick, after which nothing in this block has any
+   effect for the rest of the session. */
+var visitCount=1, returnVisit=false, memFirstCycle=false;
+try{
+  var ahRec=null;
+  try{ ahRec=JSON.parse(window.localStorage.getItem("ah-visits")||"null"); }catch(e0){ ahRec=null; }
+  if(ahRec && typeof ahRec.n==="number" && isFinite(ahRec.n) && ahRec.n>=1) visitCount=Math.floor(ahRec.n)+1;
+  returnVisit=visitCount>=2;
+  memFirstCycle=returnVisit;
+  window.localStorage.setItem("ah-visits", JSON.stringify({n:visitCount,last:new Date().toISOString().slice(0,10)}));
+}catch(e){ visitCount=1; returnVisit=false; memFirstCycle=false; }
 var POKE_NAMES=["poke-left","poke-right","poke-nose","poke-top"];
-var NEW_FILES={"idle.mp4":1,"look-left-pp.mp4":1,"look-right-pp.mp4":1,"poke-left.mp4":1,"poke-right.mp4":1,"poke-nose.mp4":1,"poke-top.mp4":1,"look-down.mp4":1};
+var NEW_FILES={"idle.mp4":1,"idle-b.mp4":1,"idle-c.mp4":1,"look-left-pp.mp4":1,"look-right-pp.mp4":1,"poke-left.mp4":1,"poke-right.mp4":1,"poke-nose.mp4":1,"poke-top.mp4":1,"look-down.mp4":1};
 var STILLS={new:"assets/photos/android-base-real.webp", old:"assets/photos/android-neutral-wide2.jpg"};
 function baseOfFile(f){ return NEW_FILES[(f||"").split("/").pop()] ? "new" : "old"; }
 function hubSegName(){
@@ -324,9 +450,10 @@ window.__androidTest={
   state:function(){return {current:current,busy:busy,pending:pending,queued:queued,bridging:bridging,pstate:pstate,spokesStarted:spokesStarted,dropped:droppedReqs,stillOn:!!(still&&still.classList.contains("ah-on")),onA:!!(vids[0]&&vids[0].classList.contains("ah-on")),onB:!!(vids[1]&&vids[1].classList.contains("ah-on")),outPaused:!!(vids[1-cur]&&vids[1-cur].paused),lastAmbient:lastAmbient,lastPokeEnd:lastPokeEnd,reach:{startedAt:reachStartedAt,contactAt:reachContactAt,ended:reachEnded},aim:{x:aimTgt.x,y:aimTgt.y,z:aimTgt.z,on:aimOn},playing:!active().paused,src:(active().currentSrc||"").split("/").pop(),restIdx:restIdx,hubSeg:hubSeg,stillSrc:still?String(still.getAttribute("src")||"").split("/").pop():""};},
   rest:function(){return {idx:restIdx,seg:hubSeg,seq:REST_SEQ.slice()};},
   calm:function(){return {seq:REST_SEQ.slice(),ambientMin:AMBIENT_MIN_MS,ambientMax:AMBIENT_MAX_MS};},
+  memory:function(){return {visits:visitCount,returning:returnVisit,firstCycle:memFirstCycle};},
   log:function(){return log.slice();},
   poke:function(zone){ return requestSpoke(zone==="left"?"poke-left":zone==="right"?"poke-right":zone==="top"?"poke-top":"poke-nose", true); },
-  look:function(dir){ return requestSpoke(dir==="left"?"look-left":"look-right", false); },
+  look:function(dir){ return requestSpoke(dir==="left"?"look-left":dir==="up"?"look-up":dir==="down"?"look-down":"look-right", false); },
   ambientNow:function(){ return fireAmbient(); },
   pickAmbient:function(){ return pickAmbient(); },
   aimFor:function(el){ return computeAim(el); },
@@ -353,17 +480,20 @@ if(reduce||saveData){
   /* ambient light: one static sample from the poster frame, no tracking */
   setTimeout(sampleAmbient,700);
 } else {
-  /* idle-likeness: the resting state is the poster photograph,
-     held on #ah-still from the markup (class ah-on, src = the
-     real-photo base). No clip loads at rest, nothing plays,
-     nothing loops; the videos wake only for spokes, through the
-     bridge. The ambient sampler falls back to the still, so the
-     glass still takes the scene's light from the photograph. */
+  /* idle-likeness, as amended by clip-family: the still + living
+     stack are up from the markup, and the first bridge immediately
+     starts the idle FAMILY on video (bridgeTo("idle") below) —
+     the photograph remains the poster the bridge crosses, the
+     fallback if a family clip fails, and (in the branch above)
+     the reduced-motion / data-saver rest. The ambient sampler
+     falls back to the still, so the glass takes the scene's light
+     from the photograph until the first segment plays. */
   if(still) still.classList.add("ah-on");
   setLife(true); /* still-life: rest from the first frame */
   vids[0].pause(); vids[0].classList.remove("ah-on");
   preload(function(){clipsReady=true; log.push("spokes-preloaded");});
   armAmbient();
+  bridgeTo("idle"); /* clip-family: start the idle family */
   /* ambient light: sample the playing scene ~2fps while the hero is
      on screen and the tab is visible; the CSS glides between samples */
   setTimeout(sampleAmbient,700);
@@ -493,14 +623,18 @@ function sampleAmbient(){
    Bridges carry a generation counter: forceSpoke (reach) bumps it
    to CANCEL an in-flight bridge instead of queueing behind it. A
    stall watchdog (clip duration + 6s) force-advances any segment
-   or spoke whose "ended" never arrives — no frozen holds. */
-var bridging=false, bridgeNext=null, bridgeGen=0, watchdogTimer=null;
+   or spoke whose "ended" never arrives — no frozen holds.
+   (The bridge state vars themselves are declared near the top of
+   the file — see the clip-family note at lastPokeEnd.) */
 function bridgeTo(name){
   /* still-life: the living stack leaves BEFORE anything else moves —
      it fades out over the plain still (which is up or rising on the
      shipped schedule) and lifeStep eases its amplitude to zero, so
      the boundary that follows is the shipped still<->clip one. */
   setLife(false);
+  /* clip-family: leaving the hub for a spoke or reach ends the
+     rotation dwell; the hub re-arms it when a segment next starts */
+  if(name!=="idle") clearRestRotation();
   if(bridging){ bridgeNext={name:name}; return; }
   bridging=true;
   var gen=++bridgeGen;
@@ -523,13 +657,15 @@ function bridgeTo(name){
   var outEl=active(); if(outEl) outEl.pause();
   var reveal=function(){
     if(gen!==bridgeGen) return; /* superseded by a reach preemption */
-    if(name==="idle"){
-      /* idle-likeness: returning to rest loads NO clip. Both videos
-         park under the still (which faded in wearing the outgoing
-         clip's base, as always), the still swaps to the photograph
-         under the dip, and it STAYS up — the photograph is the
-         resting state. No watchdog, no "ended" handler: nothing is
-         playing, so nothing can stall. */
+    if(name==="idle" && !familyEnabled()){
+      /* idle-likeness fallback path — taken only when the clip
+         family is off (reduced motion / data-saver) or broken (a
+         family clip errored): returning to rest loads NO clip.
+         Both videos park under the still (which faded in wearing
+         the outgoing clip's base, as always), the still swaps to
+         the photograph under the dip, and it STAYS up — the
+         photograph is the resting state. No watchdog, no "ended"
+         handler: nothing is playing, so nothing can stall. */
       var fromR=active(), toR=idleEl();
       if(fromR._spokeH){ fromR.removeEventListener("ended",fromR._spokeH); fromR._spokeH=null; }
       if(watchdogTimer) clearTimeout(watchdogTimer);
@@ -553,9 +689,12 @@ function bridgeTo(name){
     var from=active(), to=idleEl();
     if(from._spokeH){ from.removeEventListener("ended",from._spokeH); from._spokeH=null; }
     from.pause(); from.classList.remove("ah-on");
-    to.loop=false; /* spokes never loop; the rest state is the still, not a clip */
+    to.loop=(name==="idle"); /* hub segments loop natively (their ping-pong joins are frame-identical); spokes never loop */
     var start=function(){
       if(gen!==bridgeGen) return; /* superseded while loading */
+      /* clip-family: a hub clip that already errored during the
+         load wait never starts — fall back to the held photograph */
+      if(name==="idle" && to.error){ hubClipFailed(); return; }
       to.currentTime=0;
       var p=to.play(); if(p&&p.catch) p.catch(function(){});
       to.classList.add("ah-on");
@@ -567,8 +706,8 @@ function bridgeTo(name){
       if(name==="reach-poke"&&reachStartHook){ var hk2=reachStartHook; reachStartHook=null; hk2(); }
       /* stall watchdog: no SPOKE may hold a pose past its own
          duration + 6s; a lost "ended" force-advances instead. The
-         rest state needs neither watchdog nor "ended" handler:
-         it is a held photograph, not a playing clip. */
+         hub segment needs neither: it loops natively and the
+         rotation timer below is its advancer. */
       if(watchdogTimer) clearTimeout(watchdogTimer);
       if(name!=="idle"){
         var wd=(typeof to.duration==="number"&&isFinite(to.duration)&&to.duration>0)?to.duration:3;
@@ -578,6 +717,17 @@ function bridgeTo(name){
         }, Math.round((wd+6)*1000));
         var h=function(){ to.removeEventListener("ended",h); if(to._spokeH===h) to._spokeH=null; if(watchdogTimer) clearTimeout(watchdogTimer); finishSpoke(); };
         to._spokeH=h; to.addEventListener("ended",h);
+      }
+      if(name==="idle"){
+        /* clip-family: the hub segment loops natively, so there is
+           no "ended" to handle and no stall watchdog — the rotation
+           timer armed here is the advancer. An error on the playing
+           hub element falls back to the held photograph. */
+        armRestRotation();
+        var hubEl=to;
+        hubEl.addEventListener("error",function(){
+          if(hubEl===active() && current==="idle" && pstate===S_IDLE) hubClipFailed();
+        });
       }
       if(still){ if(still.getAttribute("src")!==STILLS[inBase]) still.src=STILLS[inBase]; still.classList.remove("ah-on"); }
       setTimeout(function(){
@@ -758,20 +908,22 @@ Array.prototype.forEach.call(menuLinks,function(a){
   });
 });
 /* ---------- idle variety: ambient spokes (weighted) ----------
-   Weights: the everyday moves (look-down/up, smirk) at 3, the
-   character moves (stare, cock, nod) at 2, the laugh at 1 — rarest,
-   ~1 in 16 picks, well under the 1-in-5 cap. Never the same clip
-   twice in a row. Ambient only fires from IDLE, never during a spoke
-   or reach, and sits out a cooldown after any spoke ends. */
-var AMBIENT=[["look-down",3],["look-up",3],["smirk",3],["stare",2],["cock",2],["nod",2],["laugh",1]],
+   Weights: the everyday moves (all four looks, smirk) at 3, the
+   character moves (stare, cock, nod) at 2, the laugh at 1 —
+   rarest, ~1 in 23 picks, well under the 1-in-5 cap. Never the
+   same clip twice in a row. Ambient only fires from IDLE, never
+   during a spoke or reach, and sits out a cooldown after any
+   spoke ends. */
+var AMBIENT=[["look-down",3],["look-up",3],["look-left",3],["look-right",3],["smirk",3],["stare",2],["cock",2],["nod",2],["laugh",1]],
     lastAmbient=null, ambientTimer=null, AMBIENT_COOLDOWN_MS=5000;
 /* hero-calm: ambient is RARE — one event per 75-150s window, and
-   look-class events (look-down / look-up) come at most once per
-   window: when the last event was a look, the next pick excludes
-   the whole look class. Between events: pure idle.
+   look-class events (all four looks since clip-family) come at
+   most once per window: when the last event was a look, the next
+   pick excludes the whole look class. Between events: the idle
+   family.
    (AMBIENT_MIN_MS / AMBIENT_MAX_MS are declared near the top of
    the file — armAmbient runs during init, before this section.) */
-var LOOK_CLASS={"look-down":1,"look-up":1};
+var LOOK_CLASS={"look-down":1,"look-up":1,"look-left":1,"look-right":1};
 function armAmbient(){
   if(reduce||saveData) return;
   if(ambientTimer) clearTimeout(ambientTimer);
@@ -779,14 +931,30 @@ function armAmbient(){
      genuinely fires — fireAmbient must NOT null it on entry: a
      manual/blocked call would orphan the pending timer and a
      second, unspaced timer would be armed alongside it */
-  ambientTimer=setTimeout(function(){ ambientTimer=null; fireAmbient(); }, AMBIENT_MIN_MS+Math.random()*(AMBIENT_MAX_MS-AMBIENT_MIN_MS));
+  /* hero-memory: while a return visit's first cycle is pending,
+     the delay draws from the SHORT END of the same calm window
+     (the lower quarter of the span: 75s to ~94s). The shipped
+     full-window draw is untouched and resumes the moment the
+     first event fires (fireAmbient clears memFirstCycle). */
+  var delay=memFirstCycle
+    ? AMBIENT_MIN_MS+Math.random()*(AMBIENT_MAX_MS-AMBIENT_MIN_MS)*0.25
+    : AMBIENT_MIN_MS+Math.random()*(AMBIENT_MAX_MS-AMBIENT_MIN_MS);
+  ambientTimer=setTimeout(function(){ ambientTimer=null; fireAmbient(); }, delay);
 }
+/* hero-memory: the return-visit first-cycle look weight. While
+   memFirstCycle stands, look-family entries weigh this many times
+   their table weight, so the first ambient event of a return visit
+   is very likely a glance (the look-down in the class reads as the
+   nod). Inert whenever memFirstCycle is false — first visits pick
+   with exactly the shipped weights. */
+var MEM_LOOK_BOOST=4;
 function pickAmbient(){
   var lastWasLook=!!LOOK_CLASS[lastAmbient];
   var pool=AMBIENT.filter(function(x){ return x[0]!==lastAmbient && !(lastWasLook&&LOOK_CLASS[x[0]]); });
-  var tot=0, i; for(i=0;i<pool.length;i++) tot+=pool[i][1];
+  function wOf(x){ return x[1]*(memFirstCycle&&LOOK_CLASS[x[0]]?MEM_LOOK_BOOST:1); }
+  var tot=0, i; for(i=0;i<pool.length;i++) tot+=wOf(pool[i]);
   var r=Math.random()*tot;
-  for(i=0;i<pool.length;i++){ r-=pool[i][1]; if(r<=0) return pool[i][0]; }
+  for(i=0;i<pool.length;i++){ r-=wOf(pool[i]); if(r<=0) return pool[i][0]; }
   return pool[pool.length-1][0];
 }
 function fireAmbient(){
@@ -799,6 +967,9 @@ function fireAmbient(){
      reaction, and finishSpoke's re-arm starts a fresh window */
   if(Date.now()-lastPokeEnd<AMBIENT_MIN_MS){ armAmbient(); return null; }
   var pick=pickAmbient();
+  /* hero-memory: the first successful pick ends the return-visit
+     first cycle — from here the scheduler is the shipped one. */
+  if(memFirstCycle){ memFirstCycle=false; log.push("memory:first-cycle-done"); }
   lastAmbient=pick;
   requestSpoke(pick,false);   /* enters via the poster bridge */
   log.push("ambient:"+pick);

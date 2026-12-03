@@ -5,7 +5,7 @@
       "hookSections": [
         "detroit",
         "ps3",
-        "aero",
+        "tank",
         "win95",
         "source",
         "xp",
@@ -39,7 +39,7 @@
       "hookSections": [
         "detroit",
         "ps3",
-        "aero",
+        "tank",
         "win95",
         "source",
         "xp",
@@ -53,13 +53,13 @@
       "barBg": "none",
       "barBgColor": "rgba(0, 0, 0, 0)",
       "barRadius": "999px",
-      "barBorder": "0px none rgba(159, 208, 255, 0.3)",
+      "barBorder": "0px none rgb(18, 48, 63)",
       "linkColor": "rgb(255, 255, 255)",
       "linkBg": "none",
       "linkBgColor": "rgba(159, 208, 255, 0.2)",
       "linkFont": "Verdana, Geneva, sans-serif",
       "wordColor": {
-        "color": "rgb(234, 244, 252)"
+        "color": "rgb(18, 48, 63)"
       },
       "clockDisplay": {
         "display": "block"
@@ -69,11 +69,11 @@
       "settledAs": "ps3"
     },
     "tank": {
-      "theme": "aero",
+      "theme": "tank",
       "hookSections": [
         "detroit",
         "ps3",
-        "aero",
+        "tank",
         "win95",
         "source",
         "xp",
@@ -83,31 +83,31 @@
         "brutal",
         "teletext"
       ],
-      "topClass": "kit-top sh-aero",
-      "barBg": "linear-gradient(rgba(255, 255, 255, 0.92), rgba(178, 228, 250, 0.78))",
+      "topClass": "kit-top sh-tank",
+      "barBg": "linear-gradient(rgba(23, 28, 51, 0.96), rgba(11, 14, 28, 0.96))",
       "barBgColor": "rgb(255, 255, 255)",
       "barRadius": "999px",
-      "barBorder": "1px solid rgb(18, 48, 63)",
-      "linkColor": "rgb(255, 255, 255)",
+      "barBorder": "1px solid rgb(70, 83, 110)",
+      "linkColor": "rgb(234, 255, 251)",
       "linkBg": "none",
       "linkBgColor": "rgb(11, 118, 196)",
       "linkFont": "Verdana, Geneva, sans-serif",
       "wordColor": {
-        "color": "rgb(18, 48, 63)"
+        "color": "rgb(230, 237, 250)"
       },
       "clockDisplay": {
         "display": "block"
       },
       "docOverflow": -15,
-      "expected": "aero",
-      "settledAs": "aero"
+      "expected": "tank",
+      "settledAs": "tank"
     },
     "doors95": {
       "theme": "win95",
       "hookSections": [
         "detroit",
         "ps3",
-        "aero",
+        "tank",
         "win95",
         "source",
         "xp",
@@ -119,15 +119,15 @@
       ],
       "topClass": "kit-top sh-win95",
       "barBg": "none",
-      "barBgColor": "rgba(0, 0, 0, 0)",
+      "barBgColor": "rgba(192, 192, 192, 0.82)",
       "barRadius": "0px",
-      "barBorder": "2px outset rgba(255, 255, 255, 0.95)",
-      "linkColor": "rgb(255, 255, 255)",
+      "barBorder": "2px outset rgb(255, 255, 255)",
+      "linkColor": "rgb(0, 0, 0)",
       "linkBg": "none",
-      "linkBgColor": "rgb(11, 95, 134)",
+      "linkBgColor": "rgb(161, 172, 171)",
       "linkFont": "Tahoma, Verdana, sans-serif",
       "wordColor": {
-        "color": "rgb(7, 74, 107)"
+        "color": "rgb(0, 0, 0)"
       },
       "clockDisplay": {
         "display": "block"
@@ -141,7 +141,7 @@
       "hookSections": [
         "detroit",
         "ps3",
-        "aero",
+        "tank",
         "win95",
         "source",
         "xp",
@@ -175,7 +175,7 @@
       "hookSections": [
         "detroit",
         "ps3",
-        "aero",
+        "tank",
         "win95",
         "source",
         "xp",
@@ -187,12 +187,12 @@
       ],
       "topClass": "kit-top sh-xp",
       "barBg": "linear-gradient(rgb(36, 86, 184), rgb(18, 63, 143))",
-      "barBgColor": "rgba(16, 16, 16, 0.94)",
+      "barBgColor": "rgba(0, 0, 0, 0)",
       "barRadius": "12px",
-      "barBorder": "2px solid rgb(90, 90, 90)",
+      "barBorder": "2px solid rgb(10, 42, 102)",
       "linkColor": "rgb(255, 255, 255)",
-      "linkBg": "linear-gradient(rgb(124, 180, 94), rgb(78, 148, 47))",
-      "linkBgColor": "rgb(255, 102, 0)",
+      "linkBg": "linear-gradient(rgb(64, 128, 44), rgb(47, 102, 30))",
+      "linkBgColor": "rgba(0, 0, 0, 0)",
       "linkFont": "Tahoma, Verdana, sans-serif",
       "wordColor": {
         "color": "rgb(255, 255, 255)"
@@ -209,7 +209,7 @@
       "hookSections": [
         "detroit",
         "ps3",
-        "aero",
+        "tank",
         "win95",
         "source",
         "xp",
@@ -221,15 +221,15 @@
       ],
       "topClass": "kit-top sh-news",
       "barBg": "none",
-      "barBgColor": "rgba(0, 0, 0, 0)",
+      "barBgColor": "rgba(247, 242, 231, 0.957)",
       "barRadius": "0px",
-      "barBorder": "6px solid rgb(10, 42, 102)",
-      "linkColor": "rgb(255, 255, 255)",
+      "barBorder": "6px solid rgb(34, 34, 34)",
+      "linkColor": "rgb(247, 242, 231)",
       "linkBg": "none",
-      "linkBgColor": "rgba(0, 0, 0, 0)",
+      "linkBgColor": "rgba(34, 34, 34, 0.957)",
       "linkFont": "Georgia, \"Times New Roman\", serif",
       "wordColor": {
-        "color": "rgb(255, 255, 255)"
+        "color": "rgb(25, 23, 19)"
       },
       "clockDisplay": {
         "display": "block"
@@ -243,7 +243,7 @@
       "hookSections": [
         "detroit",
         "ps3",
-        "aero",
+        "tank",
         "win95",
         "source",
         "xp",
@@ -255,15 +255,15 @@
       ],
       "topClass": "kit-top sh-study",
       "barBg": "none",
-      "barBgColor": "rgb(247, 242, 231)",
+      "barBgColor": "rgb(255, 253, 245)",
       "barRadius": "2px",
-      "barBorder": "3px double rgb(34, 34, 34)",
-      "linkColor": "rgb(247, 242, 231)",
+      "barBorder": "3px double rgb(122, 90, 40)",
+      "linkColor": "rgb(255, 253, 245)",
       "linkBg": "none",
-      "linkBgColor": "rgb(34, 34, 34)",
+      "linkBgColor": "rgb(29, 91, 79)",
       "linkFont": "Georgia, \"Times New Roman\", serif",
       "wordColor": {
-        "color": "rgb(25, 23, 19)"
+        "color": "rgb(74, 47, 22)"
       },
       "clockDisplay": {
         "display": "block"
@@ -277,7 +277,7 @@
       "hookSections": [
         "detroit",
         "ps3",
-        "aero",
+        "tank",
         "win95",
         "source",
         "xp",
@@ -289,15 +289,15 @@
       ],
       "topClass": "kit-top sh-fallout",
       "barBg": "none",
-      "barBgColor": "rgb(255, 253, 245)",
+      "barBgColor": "rgba(6, 14, 6, 0.96)",
       "barRadius": "2px",
-      "barBorder": "2px solid rgb(122, 90, 40)",
-      "linkColor": "rgb(255, 253, 245)",
+      "barBorder": "2px solid rgb(58, 95, 58)",
+      "linkColor": "rgb(255, 176, 0)",
       "linkBg": "none",
-      "linkBgColor": "rgb(29, 92, 80)",
+      "linkBgColor": "rgb(20, 40, 15)",
       "linkFont": "\"Share Tech Mono\", monospace",
       "wordColor": {
-        "color": "rgb(74, 47, 22)"
+        "color": "rgb(125, 255, 138)"
       },
       "clockDisplay": {
         "display": "block"
@@ -311,7 +311,7 @@
       "hookSections": [
         "detroit",
         "ps3",
-        "aero",
+        "tank",
         "win95",
         "source",
         "xp",
@@ -345,7 +345,7 @@
       "hookSections": [
         "detroit",
         "ps3",
-        "aero",
+        "tank",
         "win95",
         "source",
         "xp",
@@ -378,13 +378,25 @@
   "contrast": {
     "top": 4.81,
     "gloss": 1.1,
-    "tank": 4.77,
-    "doors95": 7.01,
+    "tank": 4.59,
+    "doors95": 9,
     "machines": 11.54,
-    "work": 2.94,
-    "notes": 1,
-    "study": 14.25,
-    "fallout": 7.64,
+    "work": 6.78,
+    "notes": 12.69,
+    "study": 7.75,
+    "fallout": 8.55,
+    "brutal": 8.55,
+    "contact": 21
+  },
+  "contrastDark": {
+    "top": 11.89,
+    "gloss": 1.1,
+    "tank": 4.59,
+    "doors95": 9,
+    "machines": 11.54,
+    "notes": 12.77,
+    "study": 7.75,
+    "fallout": 8.55,
     "brutal": 8.55,
     "contact": 21
   },

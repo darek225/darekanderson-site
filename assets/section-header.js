@@ -23,7 +23,7 @@
   var MAP = [
     ["#android-hero", "detroit"],   /* the Android hero: Detroit glass */
     [".hero.era-gloss", "ps3"],     /* the gloss band: original pills */
-    ["#tank", "aero"],              /* the tank: Frutiger Aero glass */
+    ["#tank", "tank"],              /* the tank room: dark wall + steel (tank-section.css) */
     [".era-doors", "win95"],        /* section doors: Windows 95 */
     ["#machines", "source"],        /* on the machines: Source menu */
     ["#work", "xp"],                /* the work: Windows XP Luna */

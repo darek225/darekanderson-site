@@ -2341,6 +2341,102 @@ async function init() {
     }
   };
 
+  /* cd-follows integration surface (2026-12-03): when a visitor
+     returns to the room with a live mini-deck session saved, the
+     room takes the session over through here — the room's own
+     load paths (tray flight for a tower disc, the direct load
+     otherwise), the shared element for the seek, the knob for
+     the inherited volume. Nothing in the room calls this; it is
+     purely the door assets/cd-follows.js knocks on. The core
+     and the panel are untouched. */
+  window.__cdrFollow = {
+    snapshot: () => {
+      const s = player.snapshot();
+      return {
+        status: s.status,
+        albumIndex: s.album ? albums.indexOf(s.album) : -1,
+        trackIndex: s.trackIndex,
+        position: audio.currentTime || 0,
+        volume
+      };
+    },
+    takeover: async (st) => {
+      if (!st || !albums[st.albumIndex]) return false;
+      const idx = st.albumIndex;
+      const ti = Math.min(Math.max(st.trackIndex | 0, 0), albums[idx].tracks.length - 1);
+      if (typeof st.volume === "number") {
+        volume = Math.min(1, Math.max(0, st.volume));
+        audio.volume = volume;
+        knobGroup.rotation.z = P.angleFromVolume(volume);
+      }
+      const cur = player.snapshot();
+      if (cur.album !== albums[idx]) {
+        const disc = discs[idx];
+        if (disc && disc.state === "rack") insertFlow(disc, ti, false);
+        else await loadAlbumDirect(idx, ti, false);
+        /* the load can be slow (a tray flight is seconds of
+           tween time, longer under load): wait generously for
+           the core to land on the requested album + track. */
+        for (let i = 0; i < 200; i++) {
+          const s2 = player.snapshot();
+          if (s2.album === albums[idx] && s2.trackIndex === ti) break;
+          await wait(0.15);
+        }
+      } else if (cur.trackIndex !== ti) {
+        player.insert(albums[idx], ti);
+      }
+      if (player.snapshot().album !== albums[idx]) return false;
+      const pos = Math.max(0, st.position || 0);
+      if (pos > 0) {
+        const seekNow = () => { try { audio.currentTime = pos; } catch (e) {} };
+        if (audio.readyState >= 1) seekNow();
+        else {
+          /* Wait for metadata before seeking — but never give
+             the seek up: the listener stays armed past the wait,
+             so a slow metadata load still lands the track at the
+             saved position instead of starting it over from 0.
+             It is NOT a once listener: a load can fire metadata
+             for an intermediate src before the target track's
+             own load lands (the seek would be consumed by the
+             wrong load and the real one would start at 0), so
+             it re-seeks on every metadata event until a seeked
+             event confirms the position actually stuck. */
+          const onMetaSeek = () => seekNow();
+          const onSeeked = () => {
+            if (Math.abs((audio.currentTime || 0) - pos) < 0.5) {
+              audio.removeEventListener("loadedmetadata", onMetaSeek);
+              audio.removeEventListener("seeked", onSeeked);
+            }
+          };
+          audio.addEventListener("loadedmetadata", onMetaSeek);
+          audio.addEventListener("seeked", onSeeked);
+          for (let i = 0; i < 40 && audio.readyState < 1; i++) await wait(0.2);
+          if (audio.readyState >= 1 && audio.currentTime < pos - 0.5) seekNow();
+        }
+      }
+      if (st.playing) {
+        player.play();
+        /* Seek insurance: if the metadata wait timed out under
+           load, the element can start from 0 — the moment it is
+           actually playing, jump to the saved position if we are
+           still behind it. A no-op when the seek already landed. */
+        if (pos > 0) {
+          audio.addEventListener("playing", () => {
+            if (audio.currentTime < pos - 0.5) { try { audio.currentTime = pos; } catch (e) {} }
+          }, { once: true });
+        }
+        /* Honesty sync: a play() with no gesture in this
+           document yet can be refused, leaving the core saying
+           PLAYING over a paused element. Land on PAUSED at the
+           position instead — one panel press then resumes, and
+           the panel never claims sound that is not playing. */
+        await wait(0.4);
+        if (audio.paused && player.snapshot().status === "PLAYING") player.pause();
+      }
+      return true;
+    }
+  };
+
   bootMark("ready");
   uiReady = true;
   applyShelf(false);

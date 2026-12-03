@@ -17,6 +17,25 @@
   if (path.indexOf("/work/") !== -1) page = "work/" + page;
   var isHome = page === "index.html";
 
+  /* ---------- session trail (hero-memory pass) ----------
+     The home page's Pip-Boy DATA tab renders a SESSION LOG from
+     this trail: the pages visited this session, in order. It
+     records the page path + a timestamp ONLY, into sessionStorage,
+     in this browser only — nothing is transmitted anywhere, and it
+     dies with the tab session. Consecutive duplicates collapse (a
+     reload is not a new visit). Fully guarded: storage failing
+     must never break a page, so everything sits in try/catch. */
+  try {
+    var trail = [];
+    try { trail = JSON.parse(sessionStorage.getItem("pip-trail") || "[]") || []; } catch (e) { trail = []; }
+    if (!Array.isArray(trail)) trail = [];
+    if (!trail.length || trail[trail.length - 1].p !== page) {
+      trail.push({ p: page, t: Date.now() });
+      if (trail.length > 80) trail = trail.slice(trail.length - 80);
+      try { sessionStorage.setItem("pip-trail", JSON.stringify(trail)); } catch (e) {}
+    }
+  } catch (e) {}
+
   /* ---------- slim top nav, only where the page has none ---------- */
   if (!document.querySelector(".kit-top, .site-nav")) {
     var top = document.createElement("header");
@@ -340,4 +359,32 @@
       setTimeout(function () { openPop("notice", n[0], n[1], n[2], n[3]); }, 1100);
     }
   }
+
+  /* ---------- CD follows-you mini-deck (cd-follows pass) ----------
+     Loads assets/cd-follows.js on every page the shell runs on.
+     The script is inert unless a CD Room listening session is
+     live in sessionStorage: no session, no deck, no audio. On
+     cds.html itself it runs the observer/takeover side instead.
+     Same base-path pattern as everything else in this file. */
+  (function loadCdFollows() {
+    var s = document.createElement("script");
+    s.src = base + "assets/cd-follows.js";
+    document.head.appendChild(s);
+  })();
+
+  /* ---------- command palette loader (cmd-k pass) ----------
+     Loads assets/cmd-k.css + assets/cmd-k.js on every page kit.js
+     serves. The palette is an enhancement layer (no-JS = site as
+     before). On WildClash cmd-k.js installs no overlay, per the
+     no-popups rule for that page; Cmd+K there navigates to search. */
+  (function loadCmdK() {
+    window.__cmdkBase = base;
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = base + "assets/cmd-k.css";
+    document.head.appendChild(link);
+    var s = document.createElement("script");
+    s.src = base + "assets/cmd-k.js";
+    document.head.appendChild(s);
+  })();
 })();
