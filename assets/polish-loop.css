@@ -4303,6 +4303,249 @@ body.t-gloss .cdf-btn:focus-visible{filter:brightness(1.16)}
 body.t-gloss .era-xp .card .open{transition:transform .2s ease,color .15s ease}
 body.t-gloss .era-xp .card .open:focus-visible{color:#1c5417}
 
+/* ===== PASS 401 — the readout's head glows under the hand =====
+   The STAT pane's readout head (DOOR I — For
+   funders and partners) sits flat amber in
+   every state (batch-21 census: text-shadow
+   none at rest, on text hover, on row hover,
+   after a swap). Hovering the readout box
+   wakes its head with the Pip-Boy's amber
+   phosphor glow — the screen answers the
+   hand before any click. The base re-state
+   adds the glow's clock. */
+body.t-gloss .era-fallout .pip-readout-head{transition:text-shadow .15s ease}
+body.t-gloss .era-fallout .pip-readout:hover .pip-readout-head{text-shadow:0 0 8px rgba(255,176,0,.55)}
+
+/* ===== PASS 402 — the readout's text brightens under the hand =====
+   The readout paragraph itself is equally
+   flat: #a9e8ae at rest, on hover, after a
+   swap (batch-21 census). Under the readout's
+   hover the ink steps up to #c9f5cd — the
+   paragraph you are reading lights first,
+   contrast rising on the readout's dark
+   ground. The base re-state adds the clock. */
+body.t-gloss .era-fallout .pip-readout-text{transition:color .15s ease}
+body.t-gloss .era-fallout .pip-readout:hover .pip-readout-text{color:#c9f5cd}
+
+/* ===== PASS 403 — the readout's head glows for the keyboard =====
+   The STAT pane is a tab stop (tabindex 0)
+   and its rows are stops after it, yet
+   keyboard focus inside the pane lit only
+   the pane title (pass 368). The readout
+   head now takes the same amber glow under
+   :focus-within, so the keyboard's place in
+   the pane reads on the readout as well.
+   Pass 401's clock carries it. */
+body.t-gloss .era-fallout #pip-pane-stat:focus-within .pip-readout-head{text-shadow:0 0 8px rgba(255,176,0,.55)}
+
+/* ===== PASS 404 — the readout's number pre-lights on row hover =====
+   Hovering a door row washes the row (the
+   owner's green) but the readout below —
+   still showing the selected door — gives
+   no sign of the hand. The readout's door
+   number now pre-lights with an amber glow
+   while any row in its list is hovered: the
+   screen's index warms before the swap.
+   Pass 401's family clock rides on the
+   number's own re-state. */
+body.t-gloss .era-fallout .pip-readout-no{transition:text-shadow .15s ease}
+body.t-gloss .era-fallout #pip-pane-stat .pip-list:has(.pip-row:hover) ~ .pip-readout .pip-readout-no{text-shadow:0 0 7px rgba(255,176,0,.6)}
+
+/* ===== PASS 405 — the row's number glows on row hover =====
+   A hovered door row washes green and its
+   name follows, but the amber DOOR numeral
+   stays flat (batch-21 census: text-shadow
+   none at hover and at press). It takes the
+   amber phosphor glow, so the row's identity
+   lights with its ground. */
+body.t-gloss .era-fallout .pip-row-no{transition:text-shadow .15s ease}
+body.t-gloss .era-fallout .pip-row:hover .pip-row-no{text-shadow:0 0 7px rgba(255,176,0,.55)}
+
+/* ===== PASS 406 — the row's name tracks out on row hover =====
+   The row's name sits at its resting .5px
+   tracking in every state (batch-21 census:
+   rest, hover, press identical). On hover
+   the name tracks out to 1.1px — the
+   machines readout's names taught this move
+   (pass 395); the Pip-Boy's rows speak it in
+   their own stepped register. The base
+   re-state adds the tracking clock. */
+body.t-gloss .era-fallout .pip-row-name{transition:letter-spacing .15s ease}
+body.t-gloss .era-fallout .pip-row:hover .pip-row-name{letter-spacing:1.1px}
+
+/* ===== PASS 407 — the readout's text brightens for the keyboard =====
+   First designed as a lit ground for a
+   non-selected row at :focus-visible —
+   diagnosed unreachable before proof: the
+   owner's listbox moves focus and selection
+   together (pipboy.js selectDoor(j, list)
+   on arrows; click selects), so a focused
+   row is always the selected one, and the
+   selected row's keyboard state is already
+   fully the owner's (outline + inset ring,
+   census B). The slot went to the readout:
+   its paragraph holds #a9e8ae under pane
+   focus-within (batch-21 census B) while
+   its head glows (pass 403). The text now
+   steps up to #c9f5cd beside the head, so
+   the whole readout wakes for the keyboard.
+   Pass 402's colour clock carries it. */
+body.t-gloss .era-fallout #pip-pane-stat:focus-within .pip-readout-text{color:#c9f5cd}
+
+/* ===== PASS 408 — the status name glows on device hover =====
+   The status bar's THREE DOORS name sits
+   flat amber through device hover (batch-21
+   census: text-shadow none at rest and on
+   hover; the device's own glow is passes
+   324/325). It takes the amber glow when
+   the hand is anywhere on the device — the
+   bar's title wakes with its machine. The
+   base re-state adds the clock. */
+body.t-gloss .era-fallout .pip-sb-name{transition:text-shadow .15s ease}
+body.t-gloss .era-fallout .pip-device:hover .pip-sb-name{text-shadow:0 0 7px rgba(255,176,0,.5)}
+
+/* ===== PASS 409 — the status count tracks out on device hover =====
+   DOORS 3 sits at its resting 1.5px
+   tracking in every state (batch-21
+   census). On device hover the count tracks
+   out to 2.1px beside the name's new glow
+   (pass 408) — the bar's figures open up
+   together. The base re-state adds the
+   tracking clock. */
+body.t-gloss .era-fallout .pip-sb-count{transition:letter-spacing .15s ease}
+body.t-gloss .era-fallout .pip-device:hover .pip-sb-count{letter-spacing:2.1px}
+
+/* ===== PASS 410 — the session row washes under the hand =====
+   Session log rows (12:21 — Home) are plain
+   text lines: rest and hover identical,
+   background transparent (batch-21 census).
+   A hovered row takes the door rows' .08
+   green wash (pipboy's own row hover), so
+   the log reads as part of the same list
+   family. The base re-state adds the wash's
+   clock in the device's stepped register. */
+body.t-gloss .era-fallout .pip-session-row{transition:background-color .12s steps(2,end)}
+body.t-gloss .era-fallout .pip-session-row:hover{background:rgba(125,255,138,.08)}
+
+/* ===== PASS 411 — the session row deepens at the press =====
+   The session row's press read identical to
+   its rest (batch-21 census: no :active
+   treatment anywhere on the log). Held, the
+   wash deepens to .16 — the door rows'
+   press register (pass 367) at log scale.
+   Pass 410's clock carries it. */
+body.t-gloss .era-fallout .pip-session-row:active{background:rgba(125,255,138,.16)}
+
+/* ===== PASS 412 — the log entry washes under the hand =====
+   DATA pane entries are full-width articles
+   whose heads answer hover (pass 371) while
+   the entry's ground stays transparent
+   (batch-21 census: rest and hover
+   identical). The whole entry now takes a
+   .05 green wash on hover, so the record
+   under the hand reads as one lit block.
+   The base re-state adds the clock. */
+body.t-gloss .era-fallout .pip-entry{transition:background-color .15s ease}
+body.t-gloss .era-fallout .pip-entry:hover{background:rgba(125,255,138,.05)}
+
+/* ===== PASS 413 — the entry's text brightens with its entry =====
+   The entry's body paragraph holds #a9e8ae
+   through the entry's hover (batch-21
+   census) while its head goes amber. The
+   paragraph now steps up to #c9f5cd with
+   its entry — the record's words light
+   with its title, contrast rising on the
+   band's dark ground. The CTA paragraph is
+   excluded: its buttons keep their own
+   states (passes 389-391). */
+body.t-gloss .era-fallout .pip-entry p{transition:color .15s ease}
+body.t-gloss .era-fallout .pip-entry:hover p:not(.pip-entry-cta){color:#c9f5cd}
+
+/* ===== PASS 414 — the entry's number glows with its entry =====
+   The entry's DOOR numeral is flat amber in
+   every state (batch-21 census: text-shadow
+   none at rest and on entry hover) while
+   its head text goes amber beside it. The
+   numeral takes the amber glow on entry
+   hover, matching the readout rows' new
+   register (pass 405). */
+body.t-gloss .era-fallout .pip-entry-no{transition:text-shadow .15s ease}
+body.t-gloss .era-fallout .pip-entry:hover .pip-entry-no{text-shadow:0 0 7px rgba(255,176,0,.55)}
+
+/* ===== PASS 415 — the tab glows under the hand =====
+   The pane tabs answer hover with the
+   owner's colour step (#63d573 to #7dff8a,
+   pipboy.css) and nothing else (batch-21
+   census: text-shadow none). The hovered
+   tab now also glows in its own green, so
+   STAT / ITEMS / DATA read as lit labels,
+   not just brighter text. The base re-state
+   keeps the owner's stepped colour clock
+   and adds the glow's. */
+body.t-gloss .era-fallout .pip-tab{transition:color .12s steps(2,end),text-shadow .15s ease}
+body.t-gloss .era-fallout .pip-tab:hover{text-shadow:0 0 8px rgba(125,255,138,.5)}
+
+/* ===== PASS 416 — the tab glows for the keyboard =====
+   A tabbed-to pane tab wears the owner's
+   outline at its resting ink (pipboy.css
+   :focus-visible; batch-21 census read the
+   face flat). Under :focus-visible the tab
+   takes pass 415's green glow inside the
+   outline, so the keyboard's place on the
+   tab strip reads lit, not just framed.
+   Pass 415's clock carries it. */
+body.t-gloss .era-fallout .pip-tab:focus-visible{text-shadow:0 0 8px rgba(125,255,138,.5)}
+
+/* ===== PASS 417 — the readout's rim wakes under the hand =====
+   The readout box is an inset screen: its
+   only shadow is the inner well (inset
+   0 0 26px black), and the box's outer edge
+   never answers the hand (batch-21 census).
+   On hover a green rim light joins the
+   well — the screen's bezel catches the
+   room. The hover rule restates the well
+   exactly and adds the rim. The base
+   re-state adds the shadow clock. */
+body.t-gloss .era-fallout .pip-readout{transition:box-shadow .2s ease}
+body.t-gloss .era-fallout .pip-readout:hover{box-shadow:inset 0 0 26px rgba(0,0,0,.65),0 0 14px rgba(125,255,138,.14)}
+
+/* ===== PASS 418 — the tray wakes under the hand =====
+   The XP tray's children all have their
+   states — dots breathe and light (passes
+   218/276/286/293), the clock's colon holds
+   (passes 309/310) — but the tray surface
+   itself reads identical at rest and hover
+   (batch-21 census B: filter none in both).
+   The tray now lifts a step (brightness
+   1.07) under the hand, the whole strip
+   answering as one surface. The base
+   re-state adds the filter clock. */
+body.t-gloss .era-xp .xp-tray{transition:filter .15s ease}
+body.t-gloss .era-xp .xp-tray:hover{filter:brightness(1.07)}
+
+/* ===== PASS 419 — the status clock glows on device hover =====
+   The status clock answers the keyboard
+   (pass 370 turns it bright under
+   :focus-within) but not the hand: on
+   device hover it sat flat (batch-21
+   census). It now takes a green glow under
+   the device's hover, completing the status
+   bar's wake family (name 408, count 409).
+   The base re-state adds the clock. */
+body.t-gloss .era-fallout .pip-sb-clock{transition:text-shadow .15s ease}
+body.t-gloss .era-fallout .pip-device:hover .pip-sb-clock{text-shadow:0 0 7px rgba(125,255,138,.45)}
+
+/* ===== PASS 420 — the tab flashes at the press =====
+   A pressed pane tab deepens its ground
+   (pass 366) while its label stays at the
+   hover's brightness (batch-21 census: no
+   :active text treatment). The label now
+   flashes a stronger green glow at the
+   press — the tab strip's click lands in
+   the label as well as the ground. Pass
+   415's clock carries it. */
+body.t-gloss .era-fallout .pip-tab:active{text-shadow:0 0 10px rgba(125,255,138,.7)}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
@@ -4399,4 +4642,19 @@ body.t-gloss .era-xp .card .open:focus-visible{color:#1c5417}
   body.t-gloss .era-fallout .door .no,
   .ah-dialog,.ah-menu,.ah-scroll,
   body.t-gloss .era-news .screed p:nth-of-type(2)::first-letter{transition:none!important}
+  body.t-gloss .era-fallout .pip-readout,
+  body.t-gloss .era-fallout .pip-readout-head,
+  body.t-gloss .era-fallout .pip-readout-text,
+  body.t-gloss .era-fallout .pip-readout-no,
+  body.t-gloss .era-fallout .pip-row-no,
+  body.t-gloss .era-fallout .pip-row-name,
+  body.t-gloss .era-fallout .pip-tab,
+  body.t-gloss .era-fallout .pip-sb-name,
+  body.t-gloss .era-fallout .pip-sb-count,
+  body.t-gloss .era-fallout .pip-sb-clock,
+  body.t-gloss .era-fallout .pip-session-row,
+  body.t-gloss .era-fallout .pip-entry,
+  body.t-gloss .era-fallout .pip-entry p,
+  body.t-gloss .era-fallout .pip-entry-no,
+  body.t-gloss .era-xp .xp-tray{transition:none!important}
 }

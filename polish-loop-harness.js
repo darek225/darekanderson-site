@@ -647,5 +647,32 @@ ok("open line deepens for the keyboard (pass 400)", css.includes(".card .open:fo
 ok("batch-20 transitions die under reduced motion", rm.includes(".era-xp .card .qv")
   && rm.includes(".cdf-deck") && rm.includes(".pip-entry-cta .btn"));
 
+/* ---------- batch 21: STAT pane + device spot checks ---------- */
+ok("readout head glows on readout hover (pass 401)", css.includes(".pip-readout:hover .pip-readout-head")
+  && css.includes("0 0 8px rgba(255,176,0,.55)"));
+ok("readout text brightens on readout hover (pass 402)", css.includes(".pip-readout:hover .pip-readout-text{color:#c9f5cd}"));
+ok("readout head glows for the keyboard (pass 403)", css.includes("#pip-pane-stat:focus-within .pip-readout-head"));
+ok("readout number pre-lights on row hover (pass 404)", css.includes(".pip-list:has(.pip-row:hover) ~ .pip-readout .pip-readout-no")
+  && css.includes("0 0 7px rgba(255,176,0,.6)"));
+ok("row number glows on row hover (pass 405)", css.includes(".pip-row:hover .pip-row-no"));
+ok("row name tracks out on row hover (pass 406)", css.includes(".pip-row:hover .pip-row-name{letter-spacing:1.1px}"));
+ok("readout text brightens for the keyboard (pass 407)", css.includes("#pip-pane-stat:focus-within .pip-readout-text{color:#c9f5cd}"));
+ok("status name glows on device hover (pass 408)", css.includes(".pip-device:hover .pip-sb-name"));
+ok("status count tracks out on device hover (pass 409)", css.includes(".pip-device:hover .pip-sb-count{letter-spacing:2.1px}"));
+ok("session row washes on hover (pass 410)", css.includes(".pip-session-row:hover{background:rgba(125,255,138,.08)}"));
+ok("session row deepens at press (pass 411)", css.includes(".pip-session-row:active{background:rgba(125,255,138,.16)}"));
+ok("log entry washes on hover (pass 412)", css.includes(".pip-entry:hover{background:rgba(125,255,138,.05)}"));
+ok("entry text brightens with its entry (pass 413)", css.includes(".pip-entry:hover p:not(.pip-entry-cta){color:#c9f5cd}"));
+ok("entry number glows with its entry (pass 414)", css.includes(".pip-entry:hover .pip-entry-no"));
+ok("tab glows on hover (pass 415)", css.includes(".pip-tab:hover{text-shadow:0 0 8px rgba(125,255,138,.5)}"));
+ok("tab glows for the keyboard (pass 416)", css.includes(".pip-tab:focus-visible{text-shadow:0 0 8px rgba(125,255,138,.5)}"));
+ok("readout rim wakes on hover (pass 417)", css.includes(".pip-readout:hover{box-shadow:inset 0 0 26px rgba(0,0,0,.65),0 0 14px rgba(125,255,138,.14)}"));
+ok("tray wakes on hover (pass 418)", css.includes(".xp-tray:hover{filter:brightness(1.07)}"));
+ok("status clock glows on device hover (pass 419)", css.includes(".pip-device:hover .pip-sb-clock"));
+ok("tab label flashes at press (pass 420)", css.includes(".pip-tab:active{text-shadow:0 0 10px rgba(125,255,138,.7)}"));
+ok("batch-21 transitions die under reduced motion", rm.includes(".era-fallout .pip-readout-head,")
+  && rm.includes(".era-fallout .pip-session-row,")
+  && rm.includes("body.t-gloss .era-xp .xp-tray{transition:none!important}"));
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
