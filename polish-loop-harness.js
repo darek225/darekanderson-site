@@ -550,5 +550,43 @@ ok("door button hover pre-light present (pass 339)", css.includes(".era-fallout 
 ok("screed headline keyboard ink present (pass 340)", css.includes(".era-news .screed:focus-within .big")
   && css.includes("color:#7a1f1f"));
 
+ok("caption faces warm on door hover (pass 341)", css.includes(".era-doors .door:hover .w95-b")
+  && css.includes("background:#d6d6d6"));
+ok("caption faces shade on door press (pass 342)", css.includes(".era-doors .door:active .w95-b")
+  && css.includes("background:#b4b4b4"));
+ok("close face bevel flips on its own press (pass 343)", css.includes(".era-doors .door .w95-close:active")
+  && css.includes("inset 1px 1px 0 #404040,inset -1px -1px 0 #dfdfdf"));
+ok("solid button lands stamped (pass 344)", css.includes(".era-news:target .screed .btn")
+  && css.includes("inset 0 3px 9px rgba(74,42,8,.5)"));
+ok("ghost button lands inked (pass 345)", css.includes(".era-news:target .screed .btn-ghost")
+  && css.includes("border-color:#7a1f1f;color:#7a1f1f"));
+ok("headline lands inked (pass 346)", css.includes(".era-news:target .screed .big{color:#7a1f1f}"));
+ok("screed ring deepens on press (pass 347)", css.includes(".era-news .screed:active")
+  && css.includes("0 0 0 1px rgba(122,31,31,.5),0 0 32px rgba(122,31,31,.25)"));
+ok("study button lands sepia (pass 348)", css.includes(".era-medieval:target .btn")
+  && css.includes("filter:sepia(.18) brightness(1.04)"));
+ok("scraps land under hover shadow (pass 349)", css.includes(".era-medieval:target .scrap")
+  && css.includes("box-shadow:0 18px 30px rgba(74,47,22,.38)"));
+ok("scrap tabs turn at the landing (pass 350)", css.includes(".era-medieval:target .scrap::after")
+  && css.includes("transform:rotate(12deg) scale(1.1)"));
+ok("cards land deeper via the feed var (pass 351)", css.includes(".era-xp:target .card{--plshy:10px}"));
+ok("title bars brighten at the landing (pass 352)", css.includes(".era-xp:target .card .xp-bar")
+  && css.includes("filter:brightness(1.12)"));
+ok("card art lands graded (pass 353)", css.includes(".era-xp:target .card a.art img")
+  && css.includes("filter:saturate(1.1) contrast(1.03)"));
+ok("title bar sweeps on card press (pass 354)", css.includes(".era-xp .card:active .xp-bar::after{left:125%}"));
+ok("console rim answers the press (pass 355)", css.includes(".era-source .readout:active")
+  && css.includes("0 0 26px rgba(255,102,0,.18)"));
+ok("row labels glow on hover (pass 356)", css.includes(".era-teletext .term li:hover b")
+  && css.includes("text-shadow:0 0 7px rgba(0,255,0,.45)"));
+ok("feed hint flashes on press (pass 357)", css.includes(".era-aero .tank-wrap:active .tank-hint")
+  && css.includes("background:rgba(240,250,255,.95)"));
+ok("title icon sinks on door press (pass 358)", css.includes(".era-doors .door:active .w95-ico")
+  && css.includes("box-shadow:inset -1px -1px 0 #404040"));
+ok("record chip glows on door press (pass 359)", css.includes(".era-fallout .door:active .no")
+  && css.includes("box-shadow:0 0 16px rgba(255,176,0,.45)"));
+ok("console cursor holds on press (pass 360)", css.includes(".era-source .readout:active .blink")
+  && css.includes("animation-play-state:paused"));
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
