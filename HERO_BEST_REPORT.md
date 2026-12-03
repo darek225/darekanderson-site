@@ -265,13 +265,16 @@ visual-fix 27/0 · work95 29/0.
 
 ## 5. Ship record
 
-- Lane commits: `TBD` (player + harnesses + audit + report),
-  authored as darek225.
-- Push: `git push origin HEAD:main`; `git ls-remote` confirms.
+- Lane commits (authored as darek225): `b29fd7d` player ·
+  `2ceace8` harness re-contracts · `73c9523` audit + report,
+  merged over the advanced main and pushed; `git ls-remote`
+  confirms main at `db46bc1`.
 - **Live verification (Python requests):** production
-  `assets/android-hero.js` sha256 matches the shipped file;
-  the family files remain reachable but unplayed; the home
-  page serves 200.
+  `https://www.darekanderson.me/assets/android-hero.js`
+  returns 200 with sha256 `eb9e4df540160fb039…` — byte-identical
+  to the shipped file (matched on the second poll; the first
+  caught the prior deploy). The home page serves the new
+  player; the family files remain on disk but unplayed.
 
 ## 6. What the visitor gets
 
