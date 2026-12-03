@@ -48,5 +48,5 @@ Draw calls unchanged: **30**. A/B under identical conditions (960×600, SwiftSha
 
 ## Ship state
 
-- Branch `bg-realism` → merged to `main` behind the flag. Default renderer untouched and re-verified by the harness's default-path assertions.
-- Live verification: production `assets/bg-faithful.js` byte-compared after deploy (sha256 recorded below at ship time).
+- Branch `bg-realism` → merged to `main` behind the flag (feature commit `971c772`; main HEAD at ship `3eb6a70` after merging forward over the hero-animated / XMB-UI landings, plus an empty deploy-trigger commit in the repo's observed pattern). Default renderer untouched and re-verified by the harness's default-path assertions.
+- **Live verification: PASS.** Production `https://www.darekanderson.me/assets/bg-faithful.js` fetched and byte-compared: sha256 `5e732c05f74d356dc01a4e47a798703bc348b99acef01b9e03101c4b31a7b782`, identical to the shipped file, `bg-faithful-2` marker present. Note: the deploy lagged the push by ~15 minutes (several lanes pushed in the same window; a cache-busted fetch with `X-Vercel-Cache: MISS` confirmed the delay was deployment-side, not edge cache) — the first fetches served the previous build (`f7ae2b16…`, the faithful lane's hash) before the new deployment landed.

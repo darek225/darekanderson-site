@@ -31,8 +31,8 @@
      exactly on the clicked item (calibrated contact point + solved
      zoom/translate, see computeAim), the item gets its pressed
      highlight at the contact timestamp (1800ms), then: page items
-     fade out (~400ms) and navigate, anchor items smooth-scroll,
-     CONTACT replays the click into kit.js's popup. Destination pages
+     (CONTACT included: contact.html) fade out (~400ms) and navigate,
+     anchor items smooth-scroll. Destination pages
      fade in via the shared pass3.css body animation. Reduced motion /
      data-saver: no interception at all. Clip not loaded: fade only.
    Triggers:

@@ -1,0 +1,189 @@
+{
+  "h1": {
+    "rect": {
+      "x": 97.5,
+      "y": 226.59375,
+      "width": 1070,
+      "height": 64
+    },
+    "color": "rgb(6, 42, 68)",
+    "fontSize": "64px",
+    "fontWeight": "700"
+  },
+  "gloss": {
+    "rect": {
+      "x": 97.5,
+      "y": 298.59375,
+      "width": 517.21875,
+      "height": 46.5
+    },
+    "color": "rgb(13, 58, 88)",
+    "fontSize": "15px",
+    "fontWeight": "400"
+  },
+  "entryNo": {
+    "rect": {
+      "x": 97.5,
+      "y": 188.40625,
+      "width": 132.046875,
+      "height": 30.1875
+    },
+    "color": "rgb(6, 42, 68)",
+    "fontSize": "12px",
+    "fontWeight": "700"
+  },
+  "label": {
+    "rect": {
+      "x": 97.5,
+      "y": 369.09375,
+      "width": 1070,
+      "height": 25.28125
+    },
+    "color": "rgb(6, 42, 68)",
+    "fontSize": "16.32px",
+    "fontWeight": "700"
+  },
+  "input": {
+    "rect": {
+      "x": 105.6875,
+      "y": 410.5625,
+      "width": 924.984375,
+      "height": 46.953125
+    },
+    "color": "rgb(6, 42, 68)",
+    "fontSize": "17.92px",
+    "fontWeight": "400"
+  },
+  "btn": {
+    "rect": {
+      "x": 1037.859375,
+      "y": 410.5625,
+      "width": 121.453125,
+      "height": 46.953125
+    },
+    "color": "rgb(255, 255, 255)",
+    "fontSize": "15px",
+    "fontWeight": "700",
+    "textRect": {
+      "x": 1062.859375,
+      "y": 425.40625,
+      "width": 71.453125,
+      "height": 17
+    }
+  },
+  "status": {
+    "rect": {
+      "x": 97.5,
+      "y": 480.703125,
+      "width": 1070,
+      "height": 23.25
+    },
+    "color": "rgb(13, 58, 88)",
+    "fontSize": "15px",
+    "fontWeight": "400"
+  },
+  "hint": {
+    "rect": {
+      "x": 97.5,
+      "y": 4699.46875,
+      "width": 1070,
+      "height": 21.8125
+    },
+    "color": "rgb(46, 84, 110)",
+    "fontSize": "14.08px",
+    "fontWeight": "400"
+  },
+  "kind": {
+    "rect": {
+      "x": 116.890625,
+      "y": 536.953125,
+      "width": 85.5625,
+      "height": 28.4375
+    },
+    "color": "rgb(255, 255, 255)",
+    "fontSize": "10.88px",
+    "fontWeight": "700",
+    "textRect": {
+      "x": 129.40625,
+      "y": 544.75,
+      "width": 60.53125,
+      "height": 12
+    }
+  },
+  "crumb": {
+    "rect": {
+      "x": 116.890625,
+      "y": 572.578125,
+      "width": 1031.21875,
+      "height": 20.34375
+    },
+    "color": "rgb(46, 84, 110)",
+    "fontSize": "13.12px",
+    "fontWeight": "400"
+  },
+  "title": {
+    "rect": {
+      "x": 116.890625,
+      "y": 597.109375,
+      "width": 225.0625,
+      "height": 21
+    },
+    "color": "rgb(7, 90, 143)",
+    "fontSize": "18.4px",
+    "fontWeight": "700"
+  },
+  "excerpt": {
+    "rect": {
+      "x": 116.890625,
+      "y": 624.828125,
+      "width": 1031.21875,
+      "height": 46.5
+    },
+    "color": "rgb(13, 58, 88)",
+    "fontSize": "15px",
+    "fontWeight": "400"
+  },
+  "proj": {
+    "rect": {
+      "x": 116.890625,
+      "y": 1020.515625,
+      "width": 1031.21875,
+      "height": 21.0625
+    },
+    "color": "rgb(7, 90, 143)",
+    "fontSize": "13.6px",
+    "fontWeight": "700"
+  },
+  "navBrand": {
+    "rect": {
+      "x": 54.6875,
+      "y": 41.453125,
+      "width": 164.390625,
+      "height": 32.546875
+    },
+    "color": "rgb(6, 42, 68)",
+    "fontSize": "21px",
+    "fontWeight": "800"
+  },
+  "navLink": {
+    "rect": {
+      "x": 393.875,
+      "y": 41.4375,
+      "width": 67.203125,
+      "height": 32.59375
+    },
+    "color": "rgb(13, 58, 88)",
+    "fontSize": "12px",
+    "fontWeight": "700"
+  },
+  "marquee": {
+    "rect": {
+      "x": 56.5,
+      "y": 100.21875,
+      "width": 1152,
+      "height": 29.59375
+    },
+    "color": "rgb(255, 255, 255)",
+    "bColor": "rgb(255, 233, 138)"
+  }
+}
