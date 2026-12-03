@@ -359,4 +359,20 @@
       setTimeout(function () { openPop("notice", n[0], n[1], n[2], n[3]); }, 1100);
     }
   }
+
+  /* ---------- command palette loader (cmd-k pass) ----------
+     Loads assets/cmd-k.css + assets/cmd-k.js on every page kit.js
+     serves. The palette is an enhancement layer (no-JS = site as
+     before). On WildClash cmd-k.js installs no overlay, per the
+     no-popups rule for that page; Cmd+K there navigates to search. */
+  (function loadCmdK() {
+    window.__cmdkBase = base;
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = base + "assets/cmd-k.css";
+    document.head.appendChild(link);
+    var s = document.createElement("script");
+    s.src = base + "assets/cmd-k.js";
+    document.head.appendChild(s);
+  })();
 })();

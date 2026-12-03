@@ -162,3 +162,47 @@ body.t-forum .p3-orbit{bottom:46px}
   .n95-startmenu nav{min-width:170px}
   .n95-task{max-width:120px}
 }
+
+/* ===== per-note restyle control (Dec 3, notes-restyle.js) =====
+   A silver chrome bar inside each note card, whatever template the
+   card is wearing: the bar is the card's own Win95 furniture, so it
+   keeps the page's silver (#c0c0c0, black text 11.5:1) instead of
+   borrowing the template's palette. Injected by JS, so with no JS it
+   is absent and the notes render exactly as published. */
+body.t-forum .nr-bar{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  margin-top:14px;padding:5px 6px 5px 10px;
+  background:var(--n95-face);color:#000;
+  box-shadow:inset -1px -1px var(--n95-dk),inset 1px 1px var(--n95-lite),inset -2px -2px var(--n95-sh),inset 2px 2px var(--n95-hi);
+  font-family:'VT323',monospace;
+}
+body.t-forum .nr-label{font-size:16px;letter-spacing:.06em;color:#404040}
+body.t-forum .nr-name{font-size:18px;letter-spacing:.03em}
+body.t-forum .nr-btn{
+  margin-left:auto;
+  background:var(--n95-face);color:#000;border:0;border-radius:0;cursor:pointer;
+  box-shadow:inset -1px -1px var(--n95-dk),inset 1px 1px var(--n95-hi),inset -2px -2px var(--n95-sh),inset 2px 2px var(--n95-lite);
+  font-family:'VT323',monospace;font-size:18px;line-height:1;
+  padding:7px 14px;min-height:32px;
+}
+body.t-forum .nr-btn:active{
+  box-shadow:inset -1px -1px var(--n95-hi),inset 1px 1px var(--n95-dk),inset -2px -2px var(--n95-lite),inset 2px 2px var(--n95-sh);
+}
+body.t-forum .nr-btn:focus-visible,
+body.t-forum .nr-reset:focus-visible{outline:1px dotted #000000;outline-offset:-5px}
+/* reset lives in the FILTER BY TAG group box, same bevel recipe as the
+   filter buttons (own class: .filter-btn would inherit the folder
+   icon and the tag-count badge) */
+body.t-forum .nr-reset{
+  display:inline-flex;align-items:center;
+  background:var(--n95-face);color:#000;border:0;border-radius:0;cursor:pointer;
+  box-shadow:inset -1px -1px var(--n95-dk),inset 1px 1px var(--n95-hi),inset -2px -2px var(--n95-sh),inset 2px 2px var(--n95-lite);
+  font-family:'VT323',monospace;font-size:18px;line-height:1;
+  padding:8px 12px;min-height:36px;margin:2px 6px 8px 0;
+}
+body.t-forum .nr-reset:active{
+  box-shadow:inset -1px -1px var(--n95-hi),inset 1px 1px var(--n95-dk),inset -2px -2px var(--n95-lite),inset 2px 2px var(--n95-sh);
+}
+@media (max-width:700px){
+  body.t-forum .nr-btn,body.t-forum .nr-reset{min-height:44px}
+}

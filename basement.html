@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Basement: Darek Anderson</title>
+<meta name="description" content="Storage for darekanderson.me: the retired toy, the graded idle rejects, and the cut plates, kept in one unlisted room.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="assets/basement.css">
+</head>
+<body class="t-liminal">
+
+<!-- Liminal Space room dressing: drop ceiling + fluorescent panels up top,
+     worn carpet at the bottom. Pure HTML/CSS; the room is fully painted
+     with no JS. -->
+<div class="bm-ceiling" aria-hidden="true">
+  <div class="bm-fluor"></div>
+  <div class="bm-fluor bm-flicker"></div>
+  <div class="bm-fluor"></div>
+</div>
+
+<header class="bm-head">
+  <p class="bm-kicker">darekanderson.me · storage</p>
+  <h1>The Basement</h1>
+  <p class="bm-sub">Everything in this room was built for this site and then retired, cut, or never shipped. It is kept here, labeled, the way it came off the site.</p>
+  <p class="bm-inventory">Inventory: 1 playable toy · 7 graded video rejects · 3 plates · 1 live switch</p>
+</header>
+
+<main class="bm-main">
+
+  <section class="shelf" aria-labelledby="bm-shelf-toy">
+    <div class="shelf-head">
+      <h2 id="bm-shelf-toy">Shelf 01 — Playable</h2>
+      <span class="shelf-note">works exactly as it did on the shelf it came from</span>
+    </div>
+    <div class="bm-toy-slot" data-toy="bubble-tank"></div>
+    <figure class="bm-item">
+      <figcaption class="tag">
+        <span class="tag-name">Bubble Tank · DOM toy</span>
+        <p>Make a bubble, drag it, pop it. The toy sat on the Arcade page&rsquo;s Toy Shelf from Dec 2, 2026 until Darek ordered it removed (Dec 3, 2026). The removal took the shelf slot, not the code: the builder stayed in <span class="tag-score">assets/toys.js</span>, so it still runs here.</p>
+      </figcaption>
+    </figure>
+    <div class="shelf-plank" aria-hidden="true"></div>
+  </section>
+
+  <section class="shelf" aria-labelledby="bm-shelf-idles">
+    <div class="shelf-head">
+      <h2 id="bm-shelf-idles">Shelf 02 — The Idle Rejects</h2>
+      <span class="shelf-note">hero idle generations, graded and not shipped</span>
+    </div>
+    <p class="shelf-intro">The home-page hero is a real photograph. On Dec 2, 2026, eight animated idles were generated from it across two rounds and graded against the photo with a calibrated likeness grader (a re-encode of the photo itself scores &asymp;4). The pass bar was a mean face-drift score of 10 or under, with a max of 13. None of the eight passed as a full clip. Seven are stored here; the eighth, real2 (15.33), is the source of the idle that ships today, so it is not on this shelf. Press play on any of them.</p>
+    <div class="bm-grid">
+
+      <figure class="bm-item">
+        <video controls preload="none" playsinline width="1248" height="704" poster="assets/basement/posters/regen1.jpg" src="assets/video/clips-real/media-generation-idle-regen1-0-f5ce835f-bea2-46cd-8ffe-5ce85ca75c7f.mp4"></video>
+        <figcaption class="tag">
+          <span class="tag-name">Regen 1 · pre-round · &ldquo;pinned stillness&rdquo;</span>
+          <p><span class="tag-score">face drift 26.79 mean / 31.60 max</span> — generated during the hero regen round, before the graded rounds. Rejected: the generator repainted the face instead of animating the photo.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="bm-item">
+        <video controls preload="none" playsinline width="1248" height="704" poster="assets/basement/posters/anim1.jpg" src="assets/video/clips-real/media-generation-idle-anim1-0-c796693f-dc34-4680-bb57-4680532f0d2d.mp4"></video>
+        <figcaption class="tag">
+          <span class="tag-name">Anim 1 · round 1 · &ldquo;statue&rdquo;</span>
+          <p><span class="tag-score">face drift 22.93 mean / 27.12 max</span> — rejected. The face is already redrawn at frame 0, before any motion starts.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="bm-item">
+        <video controls preload="none" playsinline width="1248" height="704" poster="assets/basement/posters/anim3.jpg" src="assets/video/clips-real/media-generation-idle-anim3-0-c9f25489-223e-423d-998e-bd6d792b91cc.mp4"></video>
+        <figcaption class="tag">
+          <span class="tag-name">Anim 3 · round 1 · &ldquo;conscious&rdquo;</span>
+          <p><span class="tag-score">face drift 26.28 mean / 29.08 max</span> — rejected.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="bm-item">
+        <video controls preload="none" playsinline width="1248" height="704" poster="assets/basement/posters/anim4.jpg" src="assets/video/clips-real/media-generation-idle-anim4-0-30dda00a-832f-4ed3-ba30-4a51a6869c61.mp4"></video>
+        <figcaption class="tag">
+          <span class="tag-name">Anim 4 · round 1 · &ldquo;calm&rdquo;</span>
+          <p><span class="tag-score">face drift 24.04 mean / 29.66 max</span> — rejected; this attempt also greyed the hair.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="bm-item">
+        <video controls preload="none" playsinline width="1248" height="704" poster="assets/basement/posters/gen1.jpg" src="assets/basement/idle-gen1.mp4"></video>
+        <figcaption class="tag">
+          <span class="tag-name">Gen 1 · round 2 · &ldquo;identity-lock maximal&rdquo;</span>
+          <p><span class="tag-score">face drift 21.75 mean / 32.66 max</span> — rejected as a full clip. A trimmed span (frames 168&ndash;224) later shipped inside the hero&rsquo;s idle family.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="bm-item">
+        <video controls preload="none" playsinline width="1248" height="704" poster="assets/basement/posters/gen2.jpg" src="assets/basement/idle-gen2.mp4"></video>
+        <figcaption class="tag">
+          <span class="tag-name">Gen 2 · round 2 · &ldquo;cinemagraph&rdquo;</span>
+          <p><span class="tag-score">face drift 20.80 mean / 26.48 max</span> — the best score of either graded round, still twice the bar. Rejected as a full clip; a trimmed span (frames 128&ndash;184) later shipped inside the idle family.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="bm-item">
+        <video controls preload="none" playsinline width="1248" height="704" poster="assets/basement/posters/gen4.jpg" src="assets/basement/idle-gen4.mp4"></video>
+        <figcaption class="tag">
+          <span class="tag-name">Gen 4 · round 2 · &ldquo;environment-led&rdquo;</span>
+          <p><span class="tag-score">face drift 40.53 mean / 54.29 max</span> — the worst score of either round. The instruction to move the scene light made the generator re-render the whole scene. Rejected.</p>
+        </figcaption>
+      </figure>
+
+    </div>
+    <div class="shelf-plank" aria-hidden="true"></div>
+  </section>
+
+  <section class="shelf" aria-labelledby="bm-shelf-plates">
+    <div class="shelf-head">
+      <h2 id="bm-shelf-plates">Shelf 03 — Plates &amp; Switches</h2>
+      <span class="shelf-note">cut art and one retired background, still wired</span>
+    </div>
+    <div class="bm-grid">
+
+      <figure class="bm-item">
+        <img src="assets/basement/endo-hand.webp" alt="Airbrush-style plate of a chrome endoskeleton hand and forearm, red rim light on black" loading="lazy">
+        <figcaption class="tag">
+          <span class="tag-name">Endoskeleton Hand · plate</span>
+          <p>Generated for the WildClash page. Deleted from the site in the Cassette Futurism redesign on Dec 2, 2026; the page was its only reference. Stored here from the repo&rsquo;s git history.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="bm-item">
+        <img src="assets/basement/hk-banner.webp" alt="Wide plate of a hunter-killer aircraft sweeping searchlights over a ruined city under a red sky" loading="lazy">
+        <figcaption class="tag">
+          <span class="tag-name">HK Banner · plate</span>
+          <p>Generated for the WildClash page. Deleted in the same redesign, Dec 2, 2026. Stored here from the repo&rsquo;s git history.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="bm-item">
+        <img src="assets/photos/android-neutral-wide2.jpg" alt="The retired wide2 generated hero portrait: a smoothed, sculpted rendering in a grey t-shirt against a pale backdrop" loading="lazy">
+        <figcaption class="tag">
+          <span class="tag-name">The Wide2 Base · retired hero portrait</span>
+          <p>An early generated portrait that served as the hero&rsquo;s identity base. The likeness audit proved this base had drifted from the real photograph; it was retired on Dec 2, 2026 and replaced by the photograph itself.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="bm-item">
+        <div class="bm-switch">
+          <span class="tag-name">Background v3 · WebGL wave</span>
+          <p>A WebGL background built on Dec 2, 2026 as a candidate for the home page&rsquo;s living background. Rejected as the default; the 2D wave stayed. The WebGL line still runs behind a switch.</p>
+          <a href="index.html?bg=webgl">Open the home page with the WebGL background &rarr;</a>
+        </div>
+        <figcaption class="tag">
+          <span class="tag-name">Switch · still wired</span>
+          <p>Not a file: a flag in <span class="tag-score">assets/interactive-bg.js</span> (<span class="tag-score">?bg=webgl</span>). The link leaves the basement and opens the home page with that background on.</p>
+        </figcaption>
+      </figure>
+
+    </div>
+    <div class="shelf-plank" aria-hidden="true"></div>
+  </section>
+
+</main>
+
+<p class="bm-note">This page is in no navigation, no search index, and no sitemap on the site. The way in is the developer console: type <span class="tag-score">basement</span>. Direct address works too; it is a door, not a lock.</p>
+<div class="bm-floor" aria-hidden="true"></div>
+
+<script src="assets/toys.js"></script>
+<script src="assets/basement.js"></script>
+</body>
+</html>
