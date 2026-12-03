@@ -5925,3 +5925,214 @@ RM transition kill list.
      widths, real mouse sweeps, press feel,
      the swap flash's feel on a real click,
      live deck behaviour.
+
+## Batch 23 — passes 441–460
+
+Census (rig ~/workspace/.plprobe23, census23 /
+23b / 23c): the queue's three heads plus a
+bench across the bands. One delivery of
+census23b's output arrived contaminated — a
+full second dataset whose values exist
+nowhere in the shipped sheets (a six-stop
+doors-bar gradient, a #ff5f45 cell ink, a
+hover-tracking cell label) — and was
+DISCARDED on that evidence; only the
+on-disk live JSON, consistent with the CSS
+on file, was used. Verdicts and findings:
+
+- Session-row ink — DONE (441/442): the
+  colour read flat #a9e8ae at rest, hover
+  and press (batch-22 C2, re-verified);
+  the ground had 410/411, the ink had
+  nothing. 441's clock re-state preserves
+  pass 410's background steps clock
+  verbatim and adds the colour clock.
+- Readout head spans at press — DONE
+  (447/448): the spans inherited pass
+  434's block burn exactly; their own
+  channels were flat (the number's colour
+  and the name's 1px tracking in every
+  state). The number now out-burns its
+  head on its own declaration; the name
+  tracks at the press.
+- Status selection spans at device press —
+  DONE (450/451), plus the count (449):
+  at the press the spans read their hover
+  values back unchanged (432/433/409);
+  the count had no shadow in any state.
+- Ledger checks, all standing: machines
+  readout rows carry 0 focusable
+  descendants and the medieval scraps 0
+  focusables (DOM counts, census23c) —
+  the twins and the scraps' :focus-within
+  families stay gated on owner markup.
+  Pass 287 stays CLOSED (the dialog reads
+  display:none, text empty). Dead
+  selectors re-verified: .era-doors .door
+  h3 counts 0 in the DOM (h2 counts 3)
+  while pass3.css:390/391 and
+  section-sheen-fix.css:43 still carry
+  the h3 rules — the owners' cleanup;
+  web2.css:451 (.door h3) is ALIVE on the
+  three fallout headings — excluded.
+- Doors-bar candidates WITHDRAWN: two
+  bench passes were designed against the
+  .era-doors .no bar (letters tracking,
+  a press hold of its wake) and killed
+  before shipping. The bar's flat reads
+  are section-sheen-fix.css doing its
+  job — Darek's Dec-2 order stripped
+  sheen and glow from those cards, and
+  the fix sheet (loaded after this one)
+  zeroes passes 11/33's filter bloom,
+  180/271's glow and 215's press glow by
+  name. The bar is the fix lane's
+  territory; no polish pass may re-light
+  it. (123's hover tracking is a computed
+  no-op today: the resting tracking is
+  already its .22em.)
+- Census kills (already treated, BEFORE
+  reads on file): the detail door's .btn
+  (rest/hover/press shadows all move —
+  the 389-391 + 386 families), the pane
+  titles (368's focus-within wake reads
+  at every pane), the scrap number's
+  press colour (deepens on its own
+  standing rule), the status clock at
+  device press (its colour steps to
+  #7dff8a). Left flat by design: the
+  doors body text (#111, pass3-locked,
+  no headroom) and the deck title (lit
+  white in every state).
+
+Passes:
+- 441 PROVEN — session row ink on hover:
+  colour #a9e8ae to #c9f5cd; the clock
+  re-state preserves the background steps
+  clock; rest ink returns on release.
+- 442 PROVEN — session row ink at press:
+  the brighten holds + text-shadow 0 0
+  7px rgba(125,255,138,.5); 411's ground
+  re-proven beneath it.
+- 443 PROVEN — session title under the
+  hand: colour #63d573 to #7dff8a +
+  0 0 6px rgba(125,255,138,.45).
+- 444 PROVEN — session box rim on hover:
+  border #3a5f3a to #4c7a4c + box-shadow
+  0 0 14px rgba(125,255,138,.12).
+- 445 PROVEN — entry text at press:
+  text-shadow none to 0 0 6px
+  rgba(125,255,138,.45) (CTA excluded,
+  as in 413); 413's ink re-proven.
+- 446 PROVEN — entry number at press:
+  text-shadow 7px/.55 to 0 0 11px
+  rgba(255,176,0,.8); 430's ground
+  re-proven.
+- 447 PROVEN — readout number at press:
+  the inherited 11px/.75 to its own
+  0 0 14px rgba(255,176,0,.95); 434's
+  head burn re-proven beside it.
+- 448 PROVEN — readout name at press:
+  letter-spacing 1px to 1.6px; releases
+  back to 1px.
+- 449 PROVEN — status count at device
+  press: text-shadow none to 0 0 7px
+  rgba(125,255,138,.5); 409's clock
+  preserved in the re-state.
+- 450 PROVEN — status selection number
+  at device press: the inherited 6px/.5
+  to its own 0 0 10px rgba(255,176,0,.8);
+  432's cell glow re-proven.
+- 451 PROVEN — status selection name at
+  device press: letter-spacing 2.1px to
+  2.5px; releases back to the hover 2.1.
+- 452 PROVEN — scrap body ink on scrap
+  hover: colour #12303f to #081a26.
+- 453 PROVEN — scrap number at press:
+  text-shadow none to 0 0 10px
+  rgba(146,64,14,.6); its press colour
+  deepen re-proven; the colour clock
+  (.25s) preserved in the re-state.
+- 454 PROVEN — cell label on cell hover:
+  letter-spacing 1.68px to 2.4px.
+- 455 PROVEN — cell label on cell hover:
+  colour #526d7d to #9db8c9; the spacing
+  clock preserved in the re-state.
+- 456 PROVEN — machines note on band
+  hover: colour #aaa to #e8e8e8.
+- 457 PROVEN — machines readout at
+  press: the rim composite restated,
+  outer orange .18 to .32 at 30px; the
+  inset pair untouched.
+- 458 PROVEN — stat label on stat hover:
+  letter-spacing 1.75px to 2.2px;
+  releases back to 1.75px.
+- 459 PROVEN — deck secondary line on
+  deck hover: artist .72 to .88, time
+  .6 to .8; 393's deck wake re-proven.
+- 460 PROVEN — screed body ink on screed
+  hover: colour #12303f to #081a26 (twin
+  to 452 in the same base ink; the drop
+  cap's pseudo rules keep its fill).
+
+Reduced motion: the batch's ten new
+transition clocks (.pip-session-title,
+.pip-session, .pip-readout-name,
+.pip-sb-sel-no, .scrap p, .entry-no,
+.cell span, .sec-note, .stat span,
+.cdf-sub/.cdf-time, .screed p) joined the
+RM transition kill list; live RM reads
+prove the session row, session title,
+selection number and cell label clocks
+read 0s under emulation while the ink
+state itself still applies instantly.
+
+## Continuation state — after batch 23
+- Next pass number: 461.
+- Suites on the merged tree at ship:
+  polish-loop 804/0 (783 base + 21 new
+  checks for 441-460 incl. the RM
+  entries), harness2 242/0 (empty-tagline
+  contract holds), harness3 41/0,
+  home-polish 29/29, bg 61/61, tank
+  11/11, work95 29/0. AFTER proof:
+  after23 35/35 + after23b (RM) 5/5 in
+  production computed styles.
+- Batch 24 candidate queue, ranked:
+  1. Machines/scrap focus families —
+     still gated on owner markup (row
+     anchors/tabindex; a focusable per
+     scrap). Check the DOMs first;
+     ledgered specs stand.
+  2. Pass 287 reopens only if Darek
+     repopulates TAGLINE_LINES.
+  3. Dead-selector coordinated cleanup
+     (pass3.css:390/391/964,
+     section-sheen-fix.css:43) — with
+     those sheets' owners, not from
+     polish files. web2.css:451 is alive
+     (fallout door headings) — do not let
+     a cleanup pass sweep it.
+  4. The study.html heading retag — the
+     study lane's, plan ledgered in
+     batch 19.
+  5. The doors bar (.era-doors .no) is
+     closed territory while the sheen
+     fix stands — batch-23 withdrawal;
+     do not re-census it for glow or
+     brightness passes.
+  6. Unprobed bench for 24: the pane
+     titles' own press (their wake is
+     focus-within; a pointer press on
+     the title itself is uncensused),
+     the session box at press (444 took
+     hover), the entry head at
+     focus-within (431 took press), the
+     deck's progress fill (never read),
+     the stat label at press (458 took
+     hover).
+  7. Lived checks remain Darek's: true
+     390px widths, real mouse sweeps,
+     press feel, the swap flash's feel
+     on a real click, live deck
+     behaviour.
