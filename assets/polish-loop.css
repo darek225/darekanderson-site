@@ -5631,6 +5631,294 @@ body.t-gloss .era-news .screed:hover:not(:active) .big{letter-spacing:1.3px}
    carries it. */
 body.t-gloss .era-fallout .pip-row:hover:not(:active) .pip-row-name{letter-spacing:1.3px}
 
+/* ===== PASS 501 — the deck's cover burns at the press =====
+   The mini-deck's cover brightens on deck
+   hover (pass 392: 1.09 + the handled-
+   record shadow) but the press read the
+   hover back unchanged (batch-26 census
+   B1) — the deck's last flat press
+   channel. At :active the sleeve takes a
+   step past the hover and its shadow
+   deepens, the record squeezed in the
+   hand. Pass 392's filter/shadow clocks
+   carry it; the rule sits after the
+   hover's at equal specificity, so the
+   press wins while the hand is down. */
+body.t-gloss .cdf-deck:active .cdf-art{
+  filter:brightness(1.17);
+  box-shadow:0 6px 18px rgba(0,0,0,.55)}
+
+/* ===== PASS 502 — the pane title wakes under its own hand =====
+   The pane titles wake with their pane
+   (pass 368, :focus-within) and burn at
+   their own press (pass 461), but a hand
+   resting on the title itself read flat
+   rest — #63d573, no shadow, the pointer
+   proven on it (batch-26 census B2). On
+   its own :hover the title takes the
+   wake's values, the header answering
+   the hand before the push. Pass 461's
+   clock re-state carries it; the press
+   (461) outranks it, and the session
+   title's own hover (pass 443) declares
+   the same values, so the shared class
+   stays in one register. */
+body.t-gloss .era-fallout .pip-pane-title:hover{
+  color:#7dff8a;text-shadow:0 0 6px rgba(125,255,138,.45)}
+
+/* ===== PASS 503 — the readout's head wakes with the device =====
+   Under .pip-device:hover with the
+   readout proven unhovered, the head's
+   number, name and text all answer
+   (passes 486-488) but the head block
+   itself read flat rest — text-shadow
+   none on a clean probe (batch-26 diag
+   D1; the census B3 read was pass 403's
+   focus-within glow, contamination).
+   The head now takes a step of its own
+   amber under the device's hand, behind
+   a :not(:hover) guard so the readout's
+   own hover burn (pass 401, 8px/.55)
+   keeps the last word; the keyboard
+   glow (403) and the press burn (434)
+   are ID-scoped and outrank it. Pass
+   401's shadow clock carries it. */
+body.t-gloss .era-fallout .pip-device:hover .pip-readout:not(:hover) .pip-readout-head{
+  text-shadow:0 0 6px rgba(255,176,0,.4)}
+
+/* ===== PASS 504 — the session rows answer the box's press as a family =====
+   A press inside the session box lights
+   the pressed row alone (passes 441/442
+   hold the rows' own states); the
+   sibling rows read flat rest ink while
+   the box itself was :active — #a9e8ae,
+   no shadow, proven on a seeded 3-row
+   trail with the siblings neither
+   hovered nor active (batch-26 diag
+   D2b). While the box is pressed, every
+   unpressed row now brightens to the
+   hover ink (#c9f5cd, pass 441) without
+   the pressed row's glow — the log
+   reads as one lit list, the pushed
+   line still hottest. The rows' colour
+   clock (pass 441) carries it. */
+body.t-gloss .era-fallout .pip-session:active .pip-session-row:not(:active){color:#c9f5cd}
+
+/* ===== PASS 505 — the machines title glows on band hover =====
+   The section titles answered no state
+   in any band (batch-26 census C: rest,
+   hover and press identical in source,
+   xp and medieval). The machines title
+   sat white on its console black with
+   no shadow while its rows lit around
+   it (passes 437/456). On band hover it
+   takes the readout's white-glow
+   register (pass 437: soft white light),
+   the console's heading acknowledging
+   the reader. A fresh shadow clock is
+   stated for the title. */
+body.t-gloss .era-source .sec-title{transition:text-shadow .18s ease}
+body.t-gloss .era-source:hover .sec-title{text-shadow:0 0 10px rgba(255,255,255,.35)}
+
+/* ===== PASS 506 — the machines title burns at the band press =====
+   The band press deepens the note
+   (pass 496) but the title read its
+   hover glow back (batch-26 census C).
+   At :active the title's glow steps
+   past the hover's, the whole console
+   answering the push. Pass 505's clock
+   carries it. */
+body.t-gloss .era-source:active .sec-title{text-shadow:0 0 15px rgba(255,255,255,.55)}
+
+/* ===== PASS 507 — the work title tracks out on band hover =====
+   The XP band's title is a window
+   caption — white on blue, its shadow
+   structural (1px navy offset + the
+   head's inset gloss) — and read flat
+   in every state (batch-26 census C).
+   On band hover the caption tracks a
+   step out, the title bar widening its
+   letters the way the band's own OPEN
+   line steps toward the hand (pass 59).
+   A fresh tracking clock is stated. */
+body.t-gloss .era-xp .sec-title{transition:letter-spacing .18s ease}
+body.t-gloss .era-xp:hover .sec-title{letter-spacing:.95px}
+
+/* ===== PASS 508 — the work title tracks further at the band press =====
+   At the band press the caption tracks
+   a step past the hover's, under the
+   same discipline as the row names
+   (passes 500/424: hover step below
+   the press step). Pass 507's clock
+   carries it. */
+body.t-gloss .era-xp:active .sec-title{letter-spacing:1.3px}
+
+/* ===== PASS 509 — the study title's halo deepens on band hover =====
+   The medieval title rests in a printed
+   amber halo (14px at .45, the owner's)
+   and read it back at hover and press
+   (batch-26 census C). On band hover
+   the halo deepens a step — the
+   manuscript's heading warming as the
+   reader arrives. A fresh shadow clock
+   is stated for the title. */
+body.t-gloss .era-medieval .sec-title{transition:text-shadow .18s ease}
+body.t-gloss .era-medieval:hover .sec-title{text-shadow:0 0 18px rgba(255,170,40,.65)}
+
+/* ===== PASS 510 — the study title's halo burns at the band press =====
+   At the band press the halo steps past
+   the hover's, the heading hottest
+   while the hand is down on its page.
+   Pass 509's clock carries it. */
+body.t-gloss .era-medieval:active .sec-title{text-shadow:0 0 22px rgba(255,170,40,.85)}
+
+/* ===== PASS 511 — the news note deepens on band hover =====
+   The machines note brightens on band
+   hover (pass 456) but the notes in the
+   other bands answered nothing (batch-26
+   diag D4: band hovered, note proven
+   unhovered, ink unchanged in news,
+   medieval and xp). The news note's
+   muted blue-grey (#526d7d) now deepens
+   toward the screed's register on band
+   hover, the caption inking in as the
+   reader reaches its page. A fresh
+   colour clock mirrors pass 456's. */
+body.t-gloss .era-news .sec-note{transition:color .15s ease}
+body.t-gloss .era-news:hover .sec-note{color:#3d5569}
+
+/* ===== PASS 512 — the study note takes the halo on band hover =====
+   The medieval note sits in flat brown
+   (#5d4520, no shadow) in every state
+   (batch-26 diag D4). On band hover it
+   takes a step of the title's amber
+   halo (pass 509's family), the
+   manuscript's caption lit by the same
+   light as its heading. A fresh shadow
+   clock is stated. */
+body.t-gloss .era-medieval .sec-note{transition:text-shadow .18s ease}
+body.t-gloss .era-medieval:hover .sec-note{text-shadow:0 0 10px rgba(255,170,40,.35)}
+
+/* ===== PASS 513 — the work note takes a halo on band hover =====
+   The XP note is a caption on the blue
+   head bar — white with its navy offset
+   shadow — and read it back at band
+   hover (batch-26 diag D4). It now
+   gains a soft white halo behind the
+   offset, the caption glowing on its
+   bar while the structural shadow
+   holds. The re-state carries the
+   resting layer verbatim and adds the
+   halo; a fresh shadow clock is stated. */
+body.t-gloss .era-xp .sec-note{transition:text-shadow .18s ease}
+body.t-gloss .era-xp:hover .sec-note{
+  text-shadow:1px 1px 3px rgba(0,30,80,.85),0 0 12px rgba(255,255,255,.35)}
+
+/* ===== PASS 514 — the card's index glows at the card press =====
+   The work card's index numeral tracks
+   out on card hover (the owner's .5px
+   to 1.5px) but its ink never lit —
+   text-shadow none at rest, hover and
+   press (batch-26 census C). At the
+   card's press the numeral takes a
+   green glow in its own ink (#256b1e),
+   the file number burning while the
+   file is pushed. The clock re-state
+   preserves the owner's tracking clock
+   verbatim and adds the shadow's. */
+body.t-gloss .era-xp .card .idx{transition:letter-spacing .18s ease,text-shadow .15s ease}
+body.t-gloss .era-xp .card:active .idx{text-shadow:0 0 7px rgba(37,107,30,.5)}
+
+/* ===== PASS 515 — the card's badge settles deeper at the press =====
+   The card's badge lifts on card hover
+   (the owner's 0 4px 8px at .45) and
+   read the same at the press (batch-26
+   census C) — the LIVE/BUILDING stamp
+   floated while the card was pushed.
+   At :active the badge's shadow deepens
+   and lengthens a step, the stamp
+   settling onto the pressed card. The
+   badge's standing box-shadow clock
+   (pass at 3884) carries it. */
+body.t-gloss .era-xp .card:active .badge{box-shadow:0 7px 14px rgba(0,16,64,.55)}
+
+/* ===== PASS 516 — the counter cell deepens at the press =====
+   The brutal cells invert on hover
+   (pass 16) under the strip's paper
+   shade (pass 128: the 999px inset wash
+   at .05, scoped .counter-strip:hover
+   .cell) and read that wash back at the
+   press (batch-26 census C) — the
+   counter block answered the crossing
+   but not the push. At :active a white
+   wash steps over the inverted ground,
+   the cell flashing lighter while the
+   hand is down, in the strip's own
+   invert register. The selector is
+   scoped through the strip's hover to
+   outrank pass 128's wash (first AFTER
+   read: the wash won at (0,5,1) against
+   the unscoped :active rule). The
+   cell's standing box-shadow clock
+   carries it. */
+body.t-gloss .era-brutal .counter-strip:hover .cell:active{box-shadow:inset 0 0 0 999px rgba(255,255,255,.1)}
+
+/* ===== PASS 517 — the teletext prompt burns at the press =====
+   The footer terminal's prompt glows
+   green on the terminal's hover (pass
+   376: 7px at .45) and read it back at
+   the press (batch-26 census C). At
+   :active the glow steps past the
+   hover's — 11px at .7 — the command
+   line hottest while it is pushed. The
+   selector is scoped through the term
+   to tie pass 376's (0,5,1) and win on
+   order (first AFTER read: the
+   unscoped rule lost to 376 while the
+   term was hovered). A fresh shadow
+   clock is stated (no owner clock
+   exists). */
+body.t-gloss .era-teletext .prompt{transition:text-shadow .15s ease}
+body.t-gloss .era-teletext .term .prompt:active{text-shadow:0 0 11px rgba(0,255,0,.7)}
+
+/* ===== PASS 518 — the teletext terminal lifts on hover =====
+   The footer terminal block sat at its
+   resting shadow (0 4px 14px at .18) in
+   every state (batch-26 census C) while
+   its rows and badges answered around
+   it. On hover the block's shadow
+   deepens and lengthens a step — the
+   set lifting off the page under the
+   hand. A fresh shadow clock is
+   stated. */
+body.t-gloss .era-teletext .term{transition:box-shadow .2s ease}
+body.t-gloss .era-teletext .term:hover{box-shadow:0 6px 20px rgba(18,48,63,.32)}
+
+/* ===== PASS 519 — the teletext terminal settles at the press =====
+   At :active the terminal's shadow
+   steps past the hover's, the block
+   pressed into the page while the hand
+   is down on it. Pass 518's clock
+   carries it. */
+body.t-gloss .era-teletext .term:active{box-shadow:0 8px 26px rgba(18,48,63,.45)}
+
+/* ===== PASS 520 — the tank hint's glow widens at the wrap press =====
+   The tank hint's ground at the wrap
+   press is already spoken for (pass
+   357: the feed click flashes it to
+   near-full .95) and its hover glow
+   caps at 22px (pass at 1399) — the
+   queue's "flat at press" read was the
+   ground's transition mid-flight. The
+   one channel the press left flat is
+   the glow: at :active on the wrap it
+   widens past the hover's to 30px at
+   .65, the instruction's halo swelling
+   with the push while pass 357's flash
+   holds the ground. The hint's standing
+   box-shadow clock carries it. */
+.tank-wrap:active .tank-hint{box-shadow:0 0 30px rgba(64,171,216,.65)}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
@@ -5763,5 +6051,11 @@ body.t-gloss .era-fallout .pip-row:hover:not(:active) .pip-row-name{letter-spaci
   body.t-gloss .era-fallout .pip-pane-title,
   body.t-gloss .cdf-prog,body.t-gloss .cdf-prog-fill,
   body.t-gloss .cdf-state,body.t-gloss .era-brutal .cell b,
+  body.t-gloss .era-source .sec-title,body.t-gloss .era-xp .sec-title,
+  body.t-gloss .era-medieval .sec-title,body.t-gloss .era-news .sec-note,
+  body.t-gloss .era-medieval .sec-note,body.t-gloss .era-xp .sec-note,
+  body.t-gloss .era-xp .card .idx,body.t-gloss .era-xp .card .badge,
+  body.t-gloss .era-brutal .cell,body.t-gloss .era-teletext .term,
+  body.t-gloss .era-teletext .prompt,
   body.t-gloss .era-xp .xp-tray{transition:none!important}
 }

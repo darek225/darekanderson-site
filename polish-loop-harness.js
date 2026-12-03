@@ -799,6 +799,39 @@ ok("counter figure burns at the press (pass 498)", css.includes(".cell:active b{
 ok("screed headline tracks under the hand (pass 499)", css.includes(".screed:hover:not(:active) .big{letter-spacing:1.3px}"));
 ok("row name tracks under the hand (pass 500)", css.includes(".pip-row:hover:not(:active) .pip-row-name{letter-spacing:1.3px}"));
 ok("batch-25 transitions die under reduced motion", rm.includes(".cdf-state,body.t-gloss .era-brutal .cell b,"));
+ok("deck cover burns at the press (pass 501)", css.includes(".cdf-deck:active .cdf-art{")
+  && css.includes("filter:brightness(1.17)") && css.includes("box-shadow:0 6px 18px rgba(0,0,0,.55)"));
+ok("pane title wakes under its own hand (pass 502)", css.includes(".pip-pane-title:hover{")
+  && css.includes("color:#7dff8a;text-shadow:0 0 6px rgba(125,255,138,.45)"));
+ok("readout head wakes with the device (pass 503)", css.includes(".pip-device:hover .pip-readout:not(:hover) .pip-readout-head{")
+  && css.includes("text-shadow:0 0 6px rgba(255,176,0,.4)"));
+ok("session rows answer the box press as a family (pass 504)", css.includes(".pip-session:active .pip-session-row:not(:active){color:#c9f5cd}"));
+ok("machines title glows on band hover (pass 505)", css.includes(".era-source .sec-title{transition:text-shadow .18s ease}")
+  && css.includes(".era-source:hover .sec-title{text-shadow:0 0 10px rgba(255,255,255,.35)}"));
+ok("machines title burns at the band press (pass 506)", css.includes(".era-source:active .sec-title{text-shadow:0 0 15px rgba(255,255,255,.55)}"));
+ok("work title tracks out on band hover (pass 507)", css.includes(".era-xp .sec-title{transition:letter-spacing .18s ease}")
+  && css.includes(".era-xp:hover .sec-title{letter-spacing:.95px}"));
+ok("work title tracks further at the band press (pass 508)", css.includes(".era-xp:active .sec-title{letter-spacing:1.3px}"));
+ok("study title halo deepens on band hover (pass 509)", css.includes(".era-medieval .sec-title{transition:text-shadow .18s ease}")
+  && css.includes(".era-medieval:hover .sec-title{text-shadow:0 0 18px rgba(255,170,40,.65)}"));
+ok("study title halo burns at the band press (pass 510)", css.includes(".era-medieval:active .sec-title{text-shadow:0 0 22px rgba(255,170,40,.85)}"));
+ok("news note deepens on band hover (pass 511)", css.includes(".era-news .sec-note{transition:color .15s ease}")
+  && css.includes(".era-news:hover .sec-note{color:#3d5569}"));
+ok("study note takes the halo on band hover (pass 512)", css.includes(".era-medieval .sec-note{transition:text-shadow .18s ease}")
+  && css.includes(".era-medieval:hover .sec-note{text-shadow:0 0 10px rgba(255,170,40,.35)}"));
+ok("work note takes a halo on band hover (pass 513)", css.includes(".era-xp .sec-note{transition:text-shadow .18s ease}")
+  && css.includes("text-shadow:1px 1px 3px rgba(0,30,80,.85),0 0 12px rgba(255,255,255,.35)"));
+ok("card index glows at the card press (pass 514)", css.includes(".era-xp .card .idx{transition:letter-spacing .18s ease,text-shadow .15s ease}")
+  && css.includes(".era-xp .card:active .idx{text-shadow:0 0 7px rgba(37,107,30,.5)}"));
+ok("card badge settles deeper at the press (pass 515)", css.includes(".era-xp .card:active .badge{box-shadow:0 7px 14px rgba(0,16,64,.55)}"));
+ok("counter cell deepens at the press (pass 516)", css.includes(".era-brutal .counter-strip:hover .cell:active{box-shadow:inset 0 0 0 999px rgba(255,255,255,.1)}"));
+ok("teletext prompt burns at the press (pass 517)", css.includes(".era-teletext .prompt{transition:text-shadow .15s ease}")
+  && css.includes(".era-teletext .term .prompt:active{text-shadow:0 0 11px rgba(0,255,0,.7)}"));
+ok("teletext terminal lifts on hover (pass 518)", css.includes(".era-teletext .term{transition:box-shadow .2s ease}")
+  && css.includes(".era-teletext .term:hover{box-shadow:0 6px 20px rgba(18,48,63,.32)}"));
+ok("teletext terminal settles at the press (pass 519)", css.includes(".era-teletext .term:active{box-shadow:0 8px 26px rgba(18,48,63,.45)}"));
+ok("tank hint glow widens at the wrap press (pass 520)", css.includes(".tank-wrap:active .tank-hint{box-shadow:0 0 30px rgba(64,171,216,.65)}"));
+ok("batch-26 transitions die under reduced motion", rm.includes("body.t-gloss .era-teletext .prompt,"));
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
