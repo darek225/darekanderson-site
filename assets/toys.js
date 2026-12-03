@@ -164,7 +164,12 @@ function buildConsole(chapters){
     if(e.key==="Escape"){inp.blur();return;}
     if(e.key!=="Enter")return;
     var cmd=inp.value.trim().toLowerCase(); inp.value=""; log.push("console:"+cmd);
-    var r = cmd==="help" ? "commands: help, chapters, status, clear"
+    if(cmd==="basement"||cmd==="open basement"){
+      out.textContent=out.textContent+"\n] "+cmd+"\nthe floor under this console is hollow. watch your step.";
+      setTimeout(function(){ location.href = location.pathname.indexOf("/work/")!==-1 ? "../basement.html" : "basement.html"; },1200);
+      return;
+    }
+    var r = cmd==="help" ? "commands: help, chapters, status, clear\nevery house has a room that isn't on the tour."
       : cmd==="chapters" ? (chapters.join("\n")||"no chapters found")
       : cmd==="status" ? document.title+" — console toy OK"
       : cmd==="clear" ? "" : "unknown command: "+cmd+" (try help)";

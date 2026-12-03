@@ -176,6 +176,11 @@ for (const p of PROJECTS) {
 }
 
 /* ---------------- search index ---------------- */
+/* Unlisted pages stay out of the index by construction: PAGES is an
+   allowlist, and EXCLUDED_PAGES is a hard guard on top of it. basement.html
+   is a hidden page (reached only through the developer console toy); it must
+   never be indexed, listed, or swept in by a future edit to PAGES. */
+const EXCLUDED_PAGES = new Set(["basement.html"]);
 const PAGES = [
   "index.html", "news.html", "updates.html", "businesses.html", "notes.html",
   "story.html", "study.html", "resume.html", "contact.html",
@@ -183,7 +188,7 @@ const PAGES = [
      the command palette (and search) should be able to jump to them. */
   "cds.html", "arcade.html", "search.html",
   ...PROJECTS.map(p => p.page),
-];
+].filter(p => !EXCLUDED_PAGES.has(p));
 function pageTitle(html) {
   const t = (html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "";
   return stripTags(t);
