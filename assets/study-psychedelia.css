@@ -1,0 +1,397 @@
+/* STUDY — 1960s PSYCHEDELIA (page layer, loads last on study.html only).
+   Rebuild of the t-textbook page as a Fillmore concert poster for ideas,
+   per Darek's pick of the generated psychedelia mockup (2026-12-02).
+   Wiki register: liquid lettering that fills the frame, dense crowded
+   composition, sinuous lines, vibrating complementary pairs, melting
+   forms. Division of labor: the POSTER is the frame (masthead band,
+   keyline rings, sunbursts, peacock eyes, swirl dividers) and carries
+   every vibrating pair; the READING lives on calm cream plates inside
+   it, measured AA. Liquid lettering (Shrikhand) is display-only:
+   page title, entry titles, section heads. Body stays PT Serif.
+   Content and markup are untouched; this file is presentation only.
+   Palette measured AA (see STUDY_PSYCH_REPORT.md). */
+
+body.t-textbook{
+  --bg:#f6ecd4; --panel:#fffaf0; --panel2:#fdf3dd;
+  --ink:#26153f; --muted:#5c4a72;
+  --accent:#b01368; --accent2:#b01368;
+  --line:#d8c49a; --link:#17456e; --rad:0; --pagew:980px;
+  --fd:'Shrikhand','PT Serif',Georgia,serif;
+  --fb:'PT Serif',Georgia,'Times New Roman',serif;
+  --fm:'Libre Franklin',Arial,sans-serif;
+  --btn1a:#d42a7e; --btn1b:#b01368;
+  --btn2a:#e8641b; --btn2b:#a34a08;
+  --btn3a:#12836c; --btn3b:#0b5e50;
+  --shadow:none;
+  --paper:#f6ecd4; --navy:#131c52; --navy2:#1d2a6b;
+  --magenta:#b01368; --teal:#0b5e50; --orange:#a34a08; --bluedeep:#17456e;
+  font-size:16.5px; line-height:1.62;
+  overflow-x:clip;
+  background-image:
+    radial-gradient(1100px 520px at 50% -60px,rgba(255,255,255,.5),rgba(255,255,255,0) 70%),
+    radial-gradient(rgba(176,19,104,.05) 1.2px,transparent 1.7px),
+    radial-gradient(rgba(31,111,180,.05) 1.2px,transparent 1.7px);
+  background-size:auto,26px 26px,26px 26px;
+  background-position:0 0,0 0,13px 13px;
+}
+body.t-textbook ::selection{background:var(--magenta);color:#fff}
+body.t-textbook a:focus-visible,
+body.t-textbook button:focus-visible{
+  outline:2.5px solid var(--orange); outline-offset:2px;
+}
+
+/* ---------- the poster itself: keyline frame around the page ---------- */
+body.t-textbook .page{
+  background:var(--paper);
+  border:3px solid var(--navy);
+  box-shadow:
+    0 0 0 4px var(--paper),
+    0 0 0 6px var(--magenta),
+    0 0 0 9px var(--paper),
+    0 0 0 11px var(--navy),
+    0 22px 55px rgba(19,28,82,.35);
+  margin-top:14px; margin-bottom:18px;
+  padding:0 18px 14px;
+}
+
+/* ---------- top nav: the poster's top billing strip ---------- */
+body.t-textbook .site-nav{
+  background:var(--paper); border-bottom:3px solid var(--navy);
+  box-shadow:0 3px 0 var(--magenta); padding:10px 4px;
+}
+body.t-textbook .nav-brand{
+  font-family:var(--fd); font-weight:400; font-size:20px;
+  letter-spacing:.01em; color:var(--navy);
+}
+body.t-textbook .nav-link{
+  border:1.5px solid var(--navy); background:var(--panel); border-radius:0;
+  font-family:var(--fm); font-weight:700; letter-spacing:.12em; color:var(--ink);
+  min-height:44px; display:inline-flex; align-items:center;
+}
+body.t-textbook .nav-link:hover{border-color:var(--magenta); color:var(--magenta)}
+body.t-textbook .nav-link.active{background:var(--magenta); color:#fff; border-color:var(--navy)}
+
+/* ---------- masthead: the poster's title band ---------- */
+body.t-textbook .opener{
+  position:relative; overflow:hidden;
+  border:3px solid var(--navy); border-radius:0;
+  box-shadow:inset 0 0 0 2px var(--paper), inset 0 0 0 4px var(--magenta);
+  background-color:var(--navy);
+  background-image:
+    radial-gradient(ellipse 42% 95% at 4% 0%,rgba(229,49,140,.38),rgba(229,49,140,0) 62%),
+    radial-gradient(ellipse 42% 95% at 96% 0%,rgba(31,111,180,.45),rgba(31,111,180,0) 62%),
+    repeating-conic-gradient(from -90deg at 50% -32%,rgba(255,154,60,.17) 0deg 7deg,rgba(255,154,60,0) 7deg 14deg),
+    radial-gradient(rgba(246,236,212,.13) 1.2px,rgba(246,236,212,0) 1.7px);
+  background-size:auto,auto,auto,26px 26px;
+  padding:34px 20px 26px; margin:16px 0 8px; text-align:center;
+}
+body.t-textbook .opener .entry-no{
+  background:none; color:var(--paper); padding:0; border-radius:0;
+  font-family:var(--fm); font-size:11.5px; font-weight:700;
+  letter-spacing:.3em; text-transform:uppercase;
+  display:block; margin:0 0 14px;
+}
+body.t-textbook .opener .entry-no::after{ /* poster's star dingbat */
+  content:"\2726"; background:none; transform:none;
+  width:auto; height:auto; margin-left:.9em;
+  color:#ff9a3c; font-size:1.05em;
+}
+body.t-textbook .chapter-title{
+  font-family:var(--fd); font-weight:400; color:#ff6aa9;
+  font-size:clamp(40px,7vw,62px); line-height:1.05;
+  text-transform:none; letter-spacing:.01em;
+  border-bottom:0; padding-bottom:0; margin:0 0 12px;
+  filter:drop-shadow(3px 3px 0 rgba(11,94,80,.85));
+}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  body.t-textbook .chapter-title{
+    background:linear-gradient(180deg,#ff8fb8 0%,#ff6aa9 42%,#f26522 105%);
+    -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent;
+    -webkit-text-stroke:1.5px rgba(246,236,212,.9);
+  }
+}
+body.t-textbook .chapter-gloss{
+  color:var(--paper); font-size:16.5px; font-style:italic;
+  max-width:56ch; margin:0 auto 4px; text-align:center;
+}
+body.t-textbook .double-rule{ /* the swirl divider */
+  display:block; opacity:1; height:26px; max-width:300px;
+  border:0; margin:14px auto 2px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='24' viewBox='0 0 260 24'%3E%3Cg fill='none' stroke='%23ff6aa9' stroke-width='2'%3E%3Cpath d='M6 12h78'/%3E%3Cpath d='M176 12h78'/%3E%3Cpath d='M84 12c10-9 18 9 26 0 4-4.5 8-4.5 12 0'/%3E%3Cpath d='M138 12c10-9 18 9 26 0'/%3E%3C/g%3E%3Ccircle cx='130' cy='12' r='4.5' fill='%23ff9a3c'/%3E%3Ccircle cx='104' cy='12' r='2.4' fill='%237fb069'/%3E%3Ccircle cx='156' cy='12' r='2.4' fill='%237fb069'/%3E%3C/svg%3E") center/auto 24px no-repeat;
+}
+
+/* ---------- contents: a poster bill ---------- */
+body.t-textbook .study-contents{
+  max-width:680px; margin:14px auto 12px; text-align:left;
+  background:var(--panel); padding:16px 20px 12px;
+  border:2px solid var(--navy); outline:1.5px solid var(--magenta); outline-offset:4px;
+}
+body.t-textbook .contents-label{
+  font-family:var(--fd); font-size:15px; font-weight:400; letter-spacing:.24em;
+  color:var(--navy); text-align:center; margin:0 0 8px;
+}
+body.t-textbook .contents-label::before,
+body.t-textbook .contents-label::after{
+  content:"\2726"; color:var(--magenta); margin:0 .7em; font-size:.9em;
+}
+body.t-textbook .contents-rows{list-style:none; margin:0; padding:0}
+body.t-textbook .contents-rows li{border-top:1px solid var(--line)}
+body.t-textbook .contents-rows li:last-child{border-bottom:1px solid var(--line)}
+body.t-textbook .contents-rows a{
+  display:flex; align-items:baseline; gap:12px; padding:11px 4px;
+  text-decoration:none; color:var(--ink);
+}
+body.t-textbook .contents-rows .c-name{font-family:var(--fb); font-size:17px}
+body.t-textbook .contents-rows .c-leader{flex:1; border-bottom:2px dotted #c2498f; transform:translateY(-4px)}
+body.t-textbook .contents-rows .c-no{
+  font-family:var(--fm); font-size:11px; font-weight:700; letter-spacing:.18em; color:var(--orange);
+}
+body.t-textbook .contents-rows a:hover .c-name,
+body.t-textbook .contents-rows a:focus-visible .c-name{color:var(--magenta)}
+body.t-textbook .contents-rows a:hover .c-leader{border-bottom-color:var(--navy)}
+
+/* ---------- entries: poster bills stacked in the collage ---------- */
+/* (scroll-reveal states live here, before the bill rules, so a revealed
+   bill settles INTO its rotation instead of being straightened by .db-in) */
+body.t-textbook .db-rv{opacity:0; transform:translateY(12px); transition:opacity .5s ease,transform .5s ease}
+body.t-textbook .db-rv.db-in{opacity:1}
+body.t-textbook .scraps{display:block; counter-reset:entry; margin-top:16px}
+body.t-textbook .scrap{
+  --acc:var(--magenta);
+  background:var(--panel); background-image:none;
+  border:2.5px solid var(--navy); border-radius:0;
+  box-shadow:0 0 0 4px var(--paper),0 0 0 6px var(--acc),0 14px 30px rgba(19,28,82,.18);
+  padding:0 22px 12px; margin:0 0 26px; counter-increment:entry;
+}
+body.t-textbook .scrap:nth-child(1){--acc:var(--bluedeep); transform:rotate(-.3deg)}
+body.t-textbook .scrap:nth-child(2){--acc:var(--magenta); transform:rotate(.35deg)}
+body.t-textbook .scrap:nth-child(3){--acc:var(--teal); transform:rotate(-.25deg)}
+body.t-textbook .scrap .entry-no{ /* the billing strip (a <p>: escape web2's 62ch measure) */
+  display:block; max-width:none; background:var(--acc); color:var(--paper);
+  padding:9px 22px; margin:0 -22px 14px;
+  font-family:var(--fm); font-size:11px; font-weight:700;
+  letter-spacing:.22em; text-transform:uppercase;
+}
+body.t-textbook .scrap .entry-no::before{ /* the bill number */
+  content:"0" counter(entry) " \00B7  ";
+  color:#ffd9a8; letter-spacing:.14em;
+}
+body.t-textbook .scrap .entry-no::after{display:none}
+body.t-textbook .scrap h3{
+  font-family:var(--fd); font-weight:400; font-size:27px;
+  letter-spacing:.015em; line-height:1.15;
+  margin:2px 0 8px; color:var(--acc);
+}
+body.t-textbook .scrap p{font-size:16.5px}
+
+/* the book is the centerpiece: sunburst title panel, peacock eyes at its sides */
+body.t-textbook #entry-book h3{
+  position:relative; text-align:center; color:var(--navy);
+  font-size:clamp(28px,4.6vw,36px); padding:20px 52px; margin:4px 0 12px;
+  border:2px solid var(--navy);
+  background:
+    repeating-conic-gradient(from -90deg at 50% 118%,#f7c8dd 0deg 10deg,#f6ecd4 10deg 20deg);
+  box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 5px var(--magenta);
+}
+body.t-textbook #entry-book h3::before,
+body.t-textbook #entry-book h3::after{ /* peacock eyes */
+  content:""; position:absolute; top:50%; width:34px; height:44px;
+  transform:translateY(-50%); border-radius:50%;
+  background:radial-gradient(ellipse 55% 72% at 50% 50%,
+    #131c52 0 16%,#1f6fb4 17% 32%,#0b5e50 33% 50%,#7fb069 51% 64%,#c9973f 65% 78%,rgba(201,151,63,0) 79%);
+}
+body.t-textbook #entry-book h3::before{left:10px}
+body.t-textbook #entry-book h3::after{right:10px}
+
+/* specimen stamps: poster seals in magenta ink */
+body.t-textbook .stamp{
+  font-family:var(--fm); font-size:11px; font-weight:700; letter-spacing:.18em;
+  color:var(--magenta); background:transparent;
+  border:2px solid var(--magenta); outline:1px solid var(--magenta); outline-offset:-6px;
+  border-radius:0; padding:7px 12px; transform:rotate(-1.5deg);
+  transition:transform .18s ease;
+}
+body.t-textbook .stamp:active{transform:rotate(0deg) scale(.95)}
+
+/* ---------- drawers: the calm plates inside the poster ---------- */
+body.t-textbook .consult-row{margin:10px 0 4px}
+body.t-textbook .consult-btn{
+  font-family:var(--fm); font-size:11px; font-weight:700; letter-spacing:.2em;
+  color:var(--acc); background:var(--panel);
+  border:2px solid var(--acc); border-radius:0; padding:10px 16px; min-height:44px;
+  cursor:pointer; transition:background .18s ease,color .18s ease;
+}
+body.t-textbook .consult-btn:hover{background:var(--acc); color:#fff}
+body.t-textbook .consult-btn .consult-mark{display:inline-block; transition:transform .25s ease}
+body.t-textbook .consult-btn[aria-expanded="true"] .consult-mark{transform:rotate(45deg)}
+body.t-textbook .drawer{
+  border:1px solid var(--line); border-left:4px solid var(--acc);
+  background:var(--panel2);
+  padding:14px 16px 10px; margin:8px 0 14px;
+}
+body.t-textbook .drawer.drawer-in{animation:db-drawer-in .35s ease}
+@keyframes db-drawer-in{from{opacity:0; transform:translateY(-6px)} to{opacity:1; transform:none}}
+body.t-textbook .drawer-quote{margin:0}
+body.t-textbook .drawer-quote p{font-style:italic; font-size:17px; margin:0 0 8px}
+body.t-textbook .drawer-quote .drawer-attrib{
+  font-style:normal; font-family:var(--fm); font-size:11px; font-weight:700;
+  letter-spacing:.22em; color:var(--acc);
+}
+body.t-textbook .drawer-attrib a{color:var(--acc)}
+body.t-textbook .drawer-quote.excerpt{margin-top:14px; border-top:1px dotted var(--line); padding-top:12px}
+body.t-textbook .drawer-quote.excerpt p{font-style:normal}
+body.t-textbook .drawer-quote.excerpt .excerpt-label{
+  font-family:var(--fm); font-size:11px; font-weight:700; font-style:normal;
+  letter-spacing:.22em; color:var(--magenta); margin:0 0 8px;
+}
+
+/* cross-reference slips (drawers + the field-notes log) */
+body.t-textbook .xref-list{list-style:none; margin:0; padding:0}
+body.t-textbook .xref-list li{border-top:1px dotted var(--line)}
+body.t-textbook .xref-list li:first-child{border-top:0}
+body.t-textbook .xref-list a{
+  display:flex; align-items:baseline; gap:12px; padding:11px 2px;
+  text-decoration:none; color:var(--ink);
+}
+body.t-textbook .xref-name{font-family:var(--fb); font-size:16.5px}
+body.t-textbook .xref-leader{flex:1; border-bottom:2px dotted #c2498f; transform:translateY(-4px)}
+body.t-textbook .xref-where{
+  font-family:var(--fm); font-size:11px; font-weight:700; letter-spacing:.16em;
+  color:var(--muted); white-space:nowrap;
+}
+body.t-textbook .xref-list a:hover .xref-name,
+body.t-textbook .xref-list a:focus-visible .xref-name{color:var(--link); text-decoration:underline; text-underline-offset:3px}
+body.t-textbook .xref-log{max-width:760px; margin:0 auto}
+body.t-textbook .xref-log li{border-top:1px solid var(--line)}
+body.t-textbook .xref-log li:last-child{border-bottom:1px solid var(--line)}
+body.t-textbook .xref-log a{padding:11px 4px}
+body.t-textbook .xref-log .xref-all .xref-name{font-family:var(--fm); font-size:12px; font-weight:700; letter-spacing:.2em; color:var(--magenta)}
+
+/* ---------- the plate ---------- */
+body.t-textbook .photo-frame{
+  background:var(--panel); border:3px solid var(--navy); border-radius:0;
+  box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--teal);
+  padding:12px 12px 0; margin:16px 0 18px; overflow:visible;
+}
+body.t-textbook .photo-frame img{border:1px solid var(--line)}
+body.t-textbook .photo-caption{
+  background:transparent; border-top:0; color:var(--muted);
+  font-family:var(--fm); font-size:11.5px; font-weight:600; letter-spacing:.14em;
+  text-align:center; padding:11px 6px 13px;
+}
+body.t-textbook .plate-frame{position:relative}
+body.t-textbook .plate-frame.loupe-on img{cursor:zoom-in}
+body.t-textbook .loupe{
+  position:absolute; width:150px; height:150px; border-radius:50%;
+  border:2px solid var(--magenta); box-shadow:0 6px 24px rgba(38,21,63,.35),inset 0 0 0 3px rgba(255,250,240,.65);
+  background-repeat:no-repeat; pointer-events:none; display:none; z-index:3;
+}
+body.t-textbook .plate-actions{margin:0; padding:0 6px 12px; text-align:center}
+body.t-textbook .plate-btn{
+  font-family:var(--fm); font-size:11px; font-weight:700; letter-spacing:.2em;
+  color:var(--teal); background:transparent; border:2px solid var(--teal);
+  border-radius:0; padding:10px 16px; min-height:44px; cursor:pointer;
+  transition:background .18s ease,color .18s ease;
+}
+body.t-textbook .plate-btn:hover{background:var(--teal); color:#fff}
+
+/* ---------- section heads: poster display type over a swirl divider ---------- */
+body.t-textbook .subhead{
+  background:none; color:var(--navy); display:block; text-align:center;
+  font-family:var(--fd); font-weight:400; font-size:23px;
+  letter-spacing:.1em; text-transform:uppercase;
+  border:0; padding:32px 8px 4px; margin:34px 0 14px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='24' viewBox='0 0 260 24'%3E%3Cg fill='none' stroke='%23b01368' stroke-width='2'%3E%3Cpath d='M6 12h78'/%3E%3Cpath d='M176 12h78'/%3E%3Cpath d='M84 12c10-9 18 9 26 0 4-4.5 8-4.5 12 0'/%3E%3Cpath d='M138 12c10-9 18 9 26 0'/%3E%3C/g%3E%3Ccircle cx='130' cy='12' r='4.5' fill='%23f26522'/%3E%3Ccircle cx='104' cy='12' r='2.4' fill='%230b5e50'/%3E%3Ccircle cx='156' cy='12' r='2.4' fill='%230b5e50'/%3E%3C/svg%3E") center top/auto 24px no-repeat;
+}
+body.t-textbook .study-empty{
+  border:1.5px dashed var(--magenta); border-radius:0; background:var(--panel);
+  color:var(--ink); font-style:italic; text-align:center;
+  padding:16px; font-size:15px; max-width:760px; margin:0 auto;
+}
+
+/* ---------- back matter: the poster's bottom bill ---------- */
+body.t-textbook .ch-contact .chapter-body{max-width:680px; margin:0 auto}
+body.t-textbook .contact-list{gap:0}
+body.t-textbook .contact-list li{
+  display:flex; align-items:baseline; flex-wrap:wrap;
+  border-bottom:1px dotted var(--line); padding:7px 0;
+}
+body.t-textbook .link-label{
+  font-family:var(--fm); font-size:10.5px; font-weight:700;
+  letter-spacing:.2em; text-transform:uppercase; color:var(--teal);
+  min-width:104px; margin-right:10px;
+}
+body.t-textbook .contact-list a{text-underline-offset:3px; color:var(--link)}
+body.t-textbook .foot-nav{
+  justify-content:center; gap:20px;
+  border-top:3px double var(--navy); margin-top:18px; padding-top:6px;
+}
+body.t-textbook .foot-nav a{
+  font-family:var(--fm); font-size:11px; font-weight:700;
+  letter-spacing:.18em; text-transform:uppercase; color:var(--muted);
+  padding:10px 4px;
+}
+body.t-textbook .foot-nav a:hover{color:var(--magenta)}
+
+/* ---------- plate viewer overlay (built by study.js) ---------- */
+.plate-viewer{
+  position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center;
+  background:rgba(19,28,82,.88); padding:18px;
+}
+.plate-viewer[hidden]{display:none}
+.plate-viewer .pv-frame{
+  background:#fffaf0; border:3px solid #131c52; padding:16px 16px 10px;
+  max-width:min(920px,94vw); max-height:94vh; display:flex; flex-direction:column;
+  box-shadow:0 0 0 4px #f6ecd4,0 0 0 6px #b01368,0 24px 70px rgba(0,0,0,.5);
+}
+.plate-viewer .pv-stage{overflow:hidden; display:flex; align-items:center; justify-content:center; background:#fdf3dd}
+.plate-viewer .pv-stage img{max-width:100%; max-height:74vh; display:block; transition:transform .25s ease}
+.plate-viewer .pv-stage.pv-zoom{cursor:grab}
+.plate-viewer .pv-stage.pv-zoom img{transition:none}
+.plate-viewer .pv-cap{
+  font-family:'Libre Franklin',Arial,sans-serif; font-size:11.5px; font-weight:600;
+  letter-spacing:.14em; color:#5c4a72; text-align:center; padding:11px 6px 4px; margin:0;
+}
+.plate-viewer .pv-bar{display:flex; gap:10px; justify-content:center; padding:8px 0 4px; flex-wrap:wrap}
+.plate-viewer .pv-btn{
+  font-family:'Libre Franklin',Arial,sans-serif; font-size:11px; font-weight:700; letter-spacing:.18em;
+  color:#b01368; background:transparent; border:2px solid #b01368; padding:10px 16px; min-height:44px; cursor:pointer;
+}
+.plate-viewer .pv-btn:hover{background:#b01368; color:#fff}
+.plate-viewer .pv-btn:focus-visible{outline:2.5px solid #a34a08; outline-offset:2px}
+.plate-viewer .pv-btn[hidden]{display:none}
+
+@media (max-width:700px){
+  body.t-textbook .scrap:nth-child(n){transform:none}
+  body.t-textbook #entry-book h3{padding:16px 12px}
+  body.t-textbook #entry-book h3::before,
+  body.t-textbook #entry-book h3::after{display:none}
+}
+@media (max-width:640px){
+  body.t-textbook .contents-rows .c-name{font-size:15.5px}
+  body.t-textbook .xref-name{font-size:15px}
+  body.t-textbook .xref-where{font-size:10px}
+  body.t-textbook .drawer{padding:12px 12px 8px}
+  body.t-textbook .page{padding:0 10px 12px}
+  .plate-viewer{padding:10px}
+  .plate-viewer .pv-stage img{max-height:66vh}
+}
+@media (prefers-reduced-motion:reduce){
+  body.t-textbook .db-rv{opacity:1; transform:none; transition:none}
+  body.t-textbook .drawer.drawer-in{animation:none}
+  body.t-textbook .stamp,
+  body.t-textbook .consult-btn,
+  body.t-textbook .consult-btn .consult-mark,
+  body.t-textbook .plate-btn{transition:none}
+  body.t-textbook .scrap:nth-child(n){transform:none}
+  .plate-viewer .pv-stage img{transition:none}
+}
+@media print{
+  body.t-textbook .opener{background:#fff; box-shadow:none}
+  body.t-textbook .opener .entry-no,
+  body.t-textbook .chapter-gloss{color:#26153f}
+  body.t-textbook .chapter-title{
+    color:#26153f; -webkit-text-fill-color:#26153f; -webkit-text-stroke:0; filter:none;
+  }
+}
