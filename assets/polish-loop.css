@@ -3596,6 +3596,209 @@ body.t-gloss .era-fallout .door:hover .btn:not(:hover):not(:active){
    warmed headline. Three hundred and forty. */
 body.t-gloss .era-news .screed:focus-within .big{color:#7a1f1f}
 
+/* ===== PASS 341 — the Win95 caption faces warm for the door =====
+   The work-95 lane rebuilt the doors' caption
+   buttons as real bevelled faces (pass3's
+   .w95-b: #c0c0c0, white/grey inset bevel);
+   polish had never touched them. When the
+   hand is on the door, all three faces step
+   one shade lighter together — the title bar
+   acknowledging the hand the way its own
+   window would. The background joins the
+   faces' transition here. */
+body.t-gloss .era-doors .w95-b{transition:background .15s ease}
+body.t-gloss .era-doors .door:hover .w95-b{background:#d6d6d6}
+
+/* ===== PASS 342 — the caption faces shade for the press =====
+   The press twin of 341: with the door held
+   down (pass 92's step), the caption faces
+   step one shade darker than rest — the bar
+   sinks with its window. */
+body.t-gloss .era-doors .door:active .w95-b{background:#b4b4b4}
+
+/* ===== PASS 343 — the close face flips its own bevel =====
+   The era's signature gesture, at the button's
+   own granularity: pressing the close face
+   itself flips its bevel (dark edge in, light
+   edge out) and drops the face a shade, the
+   way a real caption button sinks. It rides
+   over 342's bar-wide shade on specificity:
+   the hand is on THIS button now. */
+body.t-gloss .era-doors .door .w95-close:active{
+  background:#aeaeae;
+  box-shadow:inset 1px 1px 0 #404040,inset -1px -1px 0 #dfdfdf}
+
+/* ===== PASS 344 — the solid button lands stamped =====
+   At the #notes landing the READ THE NOTES
+   button holds pass 46's letterpress inset —
+   the stamp already pressed into the paper
+   you arrived on. Shadow only: the button
+   keeps its posture, no sunken transform. */
+body.t-gloss .era-news:target .screed .btn{
+  box-shadow:inset 0 3px 9px rgba(74,42,8,.5),
+  inset 0 -1px 0 rgba(255,250,235,.35)}
+
+/* ===== PASS 345 — the ghost lands inked =====
+   The landing twin of 77: at #notes the
+   FOLLOW ON X ghost holds its hover ink —
+   brick outline, wash and type — so both of
+   the screed's buttons read as set type on
+   the page the reader landed on. */
+body.t-gloss .era-news:target .screed .btn-ghost{
+  background:rgba(122,31,31,.08);border-color:#7a1f1f;color:#7a1f1f}
+
+/* ===== PASS 346 — the headline lands inked =====
+   The landing twin of 335/340: at #notes the
+   headline itself takes the brick step, so a
+   reader arriving by link meets the warmed
+   headline the hand and the keyboard get. */
+body.t-gloss .era-news:target .screed .big{color:#7a1f1f}
+
+/* ===== PASS 347 — the screed presses into its ring =====
+   Pass 322 rings the screed brick at the
+   landing and 326 lifts it for the hand; a
+   press anywhere on the paper deepens that
+   ring one step (alpha .35 to .5, the wash
+   out to 32px) — the sheet pushed into its
+   own frame. Rides 326's shadow transition. */
+body.t-gloss .era-news .screed:active{
+  box-shadow:0 4px 14px rgba(18,48,63,.18),
+  0 0 0 1px rgba(122,31,31,.5),0 0 32px rgba(122,31,31,.25)}
+
+/* ===== PASS 348 — the study button lands sepia =====
+   At the #study landing the band's button
+   holds the sepia step its own keyboard
+   state takes (the :focus-visible filter) —
+   the parchment warmed before the hand
+   arrives. */
+body.t-gloss .era-medieval:target .btn{
+  filter:sepia(.18) brightness(1.04)}
+
+/* ===== PASS 349 — the scraps land under their hover shadow =====
+   At #study the scraps hold pass 12's hover
+   shadow (0 18px 30px at .38) without the
+   lift: the pile reads freshly dropped onto
+   the desk for the landing, posture kept. */
+body.t-gloss .era-medieval:target .scrap{
+  box-shadow:0 18px 30px rgba(74,47,22,.38)}
+
+/* ===== PASS 350 — the scrap tabs turn at the landing =====
+   Pass 126 turns a scrap's ::after tab on
+   hover (rotate 12deg, scale 1.1); at #study
+   the tabs hold the turn, so the pile's tape
+   reads handled on arrival. Rides 126's own
+   .35s transform transition. */
+body.t-gloss .era-medieval:target .scrap::after{
+  transform:rotate(12deg) scale(1.1)}
+
+/* ===== PASS 351 — the cards land deeper at #work =====
+   The work cards' shadow is polish's own
+   !important declaration fed by the JS
+   pointer vars (--plshx/--plshy, set inline
+   on the card while the hand works it,
+   removed on leave) — a direct box-shadow
+   here would either lose to the !important
+   or fight the feed. The landing instead
+   moves the feed's rest value: --plshy goes
+   6px to 10px at :target, so the stack sits
+   deeper on arrival, and the moment the
+   pointer takes a card the inline feed
+   outranks this rule exactly as designed. */
+body.t-gloss .era-xp:target .card{--plshy:10px}
+
+/* ===== PASS 352 — the title bars brighten at the landing =====
+   Pass 87 warms a card's title bar for the
+   hand (brightness filter); at #work the
+   bars hold a landing brighten (1.12, under
+   the hover's full step) — the windows lit
+   on arrival. Rides 87's filter transition. */
+body.t-gloss .era-xp:target .card .xp-bar{filter:brightness(1.12)}
+
+/* ===== PASS 353 — the card art lands graded =====
+   Pass 81 grades a card's art for the hand
+   (saturate 1.1, contrast 1.03, with the
+   zoom); at #work the grade holds without
+   the zoom — the screenshots in colour for
+   the landing, frames unmoved. Rides the
+   art's own .6s filter transition. */
+body.t-gloss .era-xp:target .card a.art img{
+  filter:saturate(1.1) contrast(1.03)}
+
+/* ===== PASS 354 — the title bar sweeps for the press =====
+   Pass 37 sweeps a card's title bar on hover
+   and 57's twin on focus-within; the press
+   was the missing third hand: holding a card
+   down runs the same sheen across its bar.
+   Same ::after, same .55s left transition. */
+body.t-gloss .era-xp .card:active .xp-bar::after{left:125%}
+
+/* ===== PASS 355 — the console rim answers the press =====
+   Pass 80 warms the readout's rim for the
+   hand's hover; a press anywhere on the
+   console takes the same orange rim — the
+   machine acknowledging the push while it is
+   held. Rides 80's own shadow transition. */
+body.t-gloss .era-source .readout:active{
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),
+  inset 0 0 42px rgba(0,0,0,.5),0 0 26px rgba(255,102,0,.18)}
+
+/* ===== PASS 356 — the row labels glow for the hand =====
+   Pass 119 whites the hovered terminal row's
+   label; the label now also takes the
+   Ceefax phosphor glow (green, 7px) while
+   its row is lit — the text itself emitting,
+   not just re-coloured. The glow joins the
+   label's transition here. */
+body.t-gloss .era-teletext .term li b{
+  transition:color .15s ease,text-shadow .15s ease}
+body.t-gloss .era-teletext .term li:hover b{
+  text-shadow:0 0 7px rgba(0,255,0,.45)}
+
+/* ===== PASS 357 — the feed hint flashes for the press =====
+   The tank hint brightens for the wrap's
+   hover (the .55 to .85 step); pressing the
+   water — the feed click itself — flashes
+   the hint to near-full (.95): the
+   instruction acknowledging the act it
+   describes. Rides the hint's background
+   transition. */
+body.t-gloss .era-aero .tank-wrap:active .tank-hint{
+  background:rgba(240,250,255,.95)}
+
+/* ===== PASS 358 — the title icon sinks for the press =====
+   The doors' title icons (work-95's 16px
+   chips, inset -1px -1px #9a9a9a at rest)
+   answer the door's press with 342's family:
+   the face greys a step and the inset
+   deepens to #404040 — the chip pressed
+   into the bar with its window. */
+body.t-gloss .era-doors .door:active .w95-ico{
+  background:#e6e6e6;box-shadow:inset -1px -1px 0 #404040}
+
+/* ===== PASS 359 — the record chip glows for the press =====
+   The Fallout record chips sit unshadowed at
+   rest (pass3 gives them ground and border
+   only); holding a door down lights its
+   chip with the amber halo its corners
+   already take (the 1076/1077 corner step) —
+   the record pressed lit. The arrival's own
+   chip halo (the :target rule) outranks
+   nothing here: this is the hand's state,
+   stated later in the file. */
+body.t-gloss .era-fallout .door:active .no{
+  box-shadow:0 0 16px rgba(255,176,0,.45)}
+
+/* ===== PASS 360 — the console cursor holds for the press =====
+   The machines blink holds for the landing
+   (331) and the teletext cursor for the
+   row's hover (336's family); a press on
+   the readout itself now holds the block
+   cursor solid while held — the third hand
+   state, on the console's own surface.
+   Three hundred and sixty. */
+body.t-gloss .era-source .readout:active .blink{
+  animation-play-state:paused}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss .hero h1 .alt,.reroll.pl-spin,#grid.pl-shuffle .card,

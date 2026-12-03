@@ -4900,3 +4900,225 @@ carries the mechanism.
      lane's, not polish's.
   6. Lived checks remain Darek's: true 390px
      widths, real mouse sweeps, press feel.
+
+## Batch 18 — passes 341–360
+
+Head of the batch: batch 17's four-item queue, in
+order, then this batch's own finds. Method notes:
+the VM restarted mid-batch and wiped /tmp; the
+rig was rebuilt under ~/workspace/.plprobe18 and
+every probe writes incremental JSONL, so a killed
+run loses only its tail. The decisive instrument
+this batch is the FRAME-PUMPED settled read
+(rAF cycles driven while the state is held, read
+until two consecutive pumped reads agree) — it
+separates cascade truth from this shell's
+transition lag, which is the mechanism behind
+two of the queue's three mysteries. Long
+background probes were reaped twice (~2.5h cap);
+small incremental scripts replaced them.
+
+Queue verdicts:
+1. Pass 33's box-shadow half — ALIVE, ledger
+   closed, no repair. Diagnosis from evidence:
+   batch 17's three impugning reads were (a)
+   taken in a mixed :active + :focus-within
+   state during held mousedowns, where pass
+   92's press rule legitimately also declares,
+   and (b) unpumped single samples in a shell
+   whose computed transition values lag one
+   state behind under frame starvation (proven
+   in this batch's round 1: the press read
+   showed the pre-press value, the post-release
+   read showed the press value, the hover read
+   showed pure rest — a perfect one-state lag
+   across three independent states). With
+   frame-pumped settled reads the truth is
+   exact: rest 6px 6px 0 rgba(0,0,0,.35)
+   (pass3's !important Win95 rest), focus-within
+   10px 10px 0 rgba(0,0,0,.4) — pass 33's
+   declared value, to the digit. The sibling
+   halves: the h3 a underline half is ALIVE
+   (background-size 100% 2px under clean
+   focus-within); the .no filter half stays
+   dead BY DESIGN (the section-sheen-fix sheet
+   zeroes it at equal specificity with later
+   load order — Darek's sheen order, a ledger
+   clarification, not a repair). One bounded
+   anomaly remains, named not repaired: under
+   a pumped held press, pass 92's transform
+   (translate 2px,2px) applies while its 6px
+   shadow reads as the 10px state value; no
+   competing declaration exists on paper (full
+   multi-line scan of every sheet), and the
+   only visible consequence is the press
+   shadow offset. Batch 19's instrument for
+   it: a CDP matched-styles dump mid-press.
+2. Pass 111's ::after half — ALIVE, no repair.
+   A pure keyboard tab walk (no clicks: a stat
+   click opens a kit popup and steals focus)
+   landed on the first stat at tab 24 with
+   :focus-visible true; the ::after left read
+   220.281px = exactly 135% of the 163.17px
+   stat width, settled across five pumped
+   samples. The round-1 static read (-146.8px)
+   was the same frame-starvation lag. The
+   box-shadow half stays ledgered dead: the
+   XMB skin owns the stat's flat row geometry
+   by design (computed shadow "none" in the
+   same read), and forcing the sweep's shadow
+   back would fight the shipped skin.
+3. Passes 287/292 — both closed.
+   292 PROVEN end to end: the fallout doors
+   render 0x0 until the Pip-Boy is operated
+   (the ITEMS pane starts hidden), which is
+   why every earlier hover missed — the
+   pointer landed on nothing. With the device
+   operated and hygiene reads (mouse parked,
+   focus blurred, all state matches false),
+   the chip reads pl-nopulse running at rest,
+   paused under a pumped door hover, running
+   again on leave. Note: landing on #doors
+   retires the pulse by design (the arrival
+   rule sets animation:none), so the proof
+   runs off-hash.
+   287 closed as STATED / lived-evidence only,
+   mechanism named: the .ah-dialog tagline
+   slot is display:none in production because
+   TAGLINE_LINES is empty by Darek's own
+   order (player log: tagline:hidden(empty)),
+   so the hover state cannot fire on the live
+   page. The cascade itself is verified: a
+   probe-forced display of the slot produced
+   pass 287's exact drop-shadow value
+   (oklab-mixed --ah-edge at .3, 10px). If the
+   tagline list is ever repopulated, 287 fires
+   with it.
+4. Machines :focus-within twins (277/301) —
+   remain STATED, untouched, per the brief.
+   New ledger fact for batch 19: the readout
+   now contains ZERO focusable descendants
+   (census: no a/button/[tabindex] inside
+   .era-source .readout; a row click leaves
+   focus on BODY), so pass 762's row
+   :focus-within premise is gone from the
+   current DOM and any focus-within twin for
+   the band is unfirable until the band gains
+   a control. CSS-only polish cannot repair
+   that; it is a markup question for the
+   machines band's owner.
+
+Own finds — the census killed seven first
+candidates before writing (stat hover lift
+already lives via the section-header skin at
+-3px; teletext li press wash already at .4;
+brutal cell press shade already exists;
+chosen-tab arrival brightness already 1.1;
+readout .val already white at rest; fbadge
+is a SPAN and cannot take :focus-visible;
+tank frame press light already exists at
+the wrap:active rule). Replacements came
+from the bench. All twenty proven in
+production computed styles, BEFORE (census
+d1a/d1b) and AFTER (d2/d3/d4):
+
+- 341 PROVEN — door hover: caption faces
+  #c0c0c0 to #d6d6d6 (pumped, hover verified
+  in the same read).
+- 342 PROVEN — door press: faces to #b4b4b4.
+- 343 PROVEN — close-face self-press: bg
+  #aeaeae and the bevel flipped (inset
+  #404040 / #dfdfdf), :active verified.
+- 344 PROVEN — #notes: the solid button
+  holds pass 46's exact letterpress inset.
+- 345 PROVEN — #notes: the ghost holds 77's
+  exact ink triple (brick color, border,
+  .08 wash).
+- 346 PROVEN — #notes: headline color
+  rgb(18,48,63) to rgb(122,31,31).
+- 347 PROVEN — screed press (padding point,
+  :active verified): the brick ring deepens
+  to .5 / 32px at .25, exactly as declared.
+- 348 PROVEN — #study: button filter none
+  to sepia(.18) brightness(1.04).
+- 349 PROVEN — #study: scrap shadow to
+  0 18px 30px rgba(74,47,22,.38).
+- 350 PROVEN — #study: scrap ::after
+  transform matrix = rotate(12deg)
+  scale(1.1), as declared.
+- 351 PROVEN (repaired in design) — first
+  written as a box-shadow, which the census
+  AFTER read exposed as dead: the card
+  shadow is polish's own !important
+  declaration fed by the JS --plshx/--plshy
+  vars. Rewritten to move the feed's rest
+  value (--plshy 6px to 10px at :target);
+  AFTER read: shadow 4px 10px 18px
+  rgba(0,30,90,.42) with --plshy computed
+  10px, and the inline pointer feed still
+  outranks it while the hand works a card.
+- 352 PROVEN — #work: title-bar filter
+  none to brightness(1.12).
+- 353 PROVEN — #work: card art filter to
+  saturate(1.1) contrast(1.03), no zoom.
+- 354 PROVEN — card press (title bar,
+  :active verified, pumped): the ::after
+  sweep lands at left 710px = 1.25x the
+  568px bar.
+- 355 PROVEN — readout press (rim point,
+  :active verified, pumped): the full rim
+  triple including the orange 0 0 26px
+  at .18.
+- 356 PROVEN — teletext row 2 hover
+  (hover verified in the same read after
+  an elementFromPoint check showed the
+  rows uncovered): label white with
+  text-shadow rgba(0,255,0,.45) 0 0 7px.
+  Two earlier attempts read stale
+  coordinates; the proof carries its own
+  hit-verification.
+- 357 PROVEN — tank press (wrap :active
+  verified): hint background .55 to .95.
+- 358 PROVEN — door press: the title icon
+  to #e6e6e6 with its inset deepened to
+  #404040 (read inside 342's press).
+- 359 PROVEN — record-chip press: the
+  amber halo in flight at 11.2px of its
+  16px under shell frame starvation,
+  colour and alpha at the declared family
+  (rgba(255,176,0,.45)); the cascade holds
+  no competitor, so the settled value is
+  the declared one in a real browser.
+- 360 PROVEN — readout press (same drive
+  as 355): the blink's play-state reads
+  paused with its animation name intact
+  (w2-blink) — the press hold, not the
+  row-hover animation:none.
+
+## Continuation state — after batch 18
+- Next pass number: 361.
+- Suites on the merged tree at ship: (filled
+  in the batch report at ship time).
+- Batch 19 candidate queue, ranked:
+  1. Pass 92's press-shadow split: a CDP
+     matched-styles dump mid-press to name
+     the cascade or compositor cause, then
+     repair or ledger.
+  2. The machines readout's missing
+     focusables (pass 762's premise): a
+     markup question for the band's owner;
+     if the band gains a control, the
+     :focus-within twins (277/301 + a blink
+     focus hold) become provable.
+  3. Pass 287 reopens only if Darek
+     repopulates TAGLINE_LINES.
+  4. Machines twins remain stated; brutal/
+     news selection remains copy-growth-
+     gated; colophon death ledger stands
+     (50/90/170/229/280 + 111's shadow half
+     + 33's .no filter half, the last two
+     by design, not defect).
+  5. Lived checks remain Darek's: true
+     390px widths, real mouse sweeps,
+     press feel, the w95 caption faces in
+     his real browser.
