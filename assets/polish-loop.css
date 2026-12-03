@@ -5066,6 +5066,281 @@ body.t-gloss .cdf-deck:hover .cdf-time{color:rgba(238,241,246,.8)}
 body.t-gloss .era-news .screed p:not(.big){transition:color .15s ease}
 body.t-gloss .era-news .screed:hover p:not(.big){color:#081a26}
 
+/* ===== PASS 461 — the pane title burns at its own press =====
+   The pane titles wake with their pane
+   (pass 368) but a press on the title
+   itself read the borrowed wake back
+   unchanged — 6px at .45, the same as
+   standing inside the pane (batch-24
+   census). At :active the title burns a
+   step past the wake on its own
+   declaration: the header you are
+   pushing is hotter than the pane you
+   are merely inside. The base re-state
+   adds the clocks (368 carried none);
+   the selector outranks the wake's so
+   the burn lands whether or not focus
+   followed the hand in. */
+body.t-gloss .era-fallout .pip-pane-title{transition:color .15s ease,text-shadow .15s ease}
+body.t-gloss .era-fallout .pip-pane .pip-pane-title:active{color:#7dff8a;text-shadow:0 0 11px rgba(125,255,138,.65)}
+
+/* ===== PASS 462 — the status name takes the device press =====
+   The bar's count and selection spans
+   deepened at the device press (passes
+   449-451) but the name — the bar's
+   first cell — read its hover glow back
+   unchanged, 7px at .5 (batch-24
+   census). At the press it takes the
+   count's step (pass 449), the whole
+   bar now answering the push. Pass
+   408's shadow clock carries it. */
+body.t-gloss .era-fallout .pip-device:active .pip-sb-name{text-shadow:0 0 11px rgba(255,176,0,.7)}
+
+/* ===== PASS 463 — the row's name blooms at the press =====
+   A Pip-Boy row's number burns at the
+   press and its name tracks out (the
+   standing rules), but the name's shadow
+   read none at rest, hover and press
+   (batch-24 census) — the name moved
+   without lighting. At :active it takes
+   the readout text's press bloom (pass
+   436). The base re-state extends the
+   name's standing tracking clock to the shadow. */
+body.t-gloss .era-fallout .pip-row-name{transition:letter-spacing .15s ease,text-shadow .15s ease}
+body.t-gloss .era-fallout .pip-row:active .pip-row-name{text-shadow:0 0 6px rgba(125,255,138,.45)}
+
+/* ===== PASS 464 — the session box's rim takes the press =====
+   The session box's rim wakes on hover
+   (pass 444: #4c7a4c + 14px at .12) and
+   the press read the hover back
+   unchanged (batch-24 census) — the
+   DATA pane's wall felt the hand but
+   not the push. At :active the rim
+   warms another step and the halo
+   spreads, pass 444's clock carrying
+   both channels. */
+body.t-gloss .era-fallout .pip-session:active{border-color:#5c8a5c;box-shadow:0 0 20px rgba(125,255,138,.2)}
+
+/* ===== PASS 465 — the log entry's head goes amber for the keyboard =====
+   The entry's head goes amber under the
+   hand (pass 371) but tabbing into the
+   entry — to its own call button — left
+   the head at its resting green
+   (batch-24 census: focus-within read
+   == rest). Under :focus-within the
+   head takes the hover's amber: mouse
+   and keys key the title the same way.
+   The base re-state extends pass 431's
+   shadow clock to the colour. */
+body.t-gloss .era-fallout .pip-entry-head{transition:color .15s ease,text-shadow .15s ease}
+body.t-gloss .era-fallout .pip-entry:focus-within .pip-entry-head{color:#ffb000}
+
+/* ===== PASS 466 — the log entry's ground washes for the keyboard =====
+   Pass 465's twin: the entry brightens
+   as a block under the hand (the
+   owner's hover wash) but its ground
+   read transparent while the entry held
+   the keyboard (batch-24 census). Under
+   :focus-within the ground takes the
+   row hover's wash (.08), the entry you
+   are tabbed into standing in the same
+   light as the one under the hand. The
+   entry's standing background clock carries it. */
+body.t-gloss .era-fallout .pip-entry:focus-within{background:rgba(125,255,138,.08)}
+
+/* ===== PASS 467 — the deck's progress fill glows on deck hover =====
+   The follows-you deck's progress fill
+   is a flat accent bar in every state —
+   rest and deck hover read the same
+   #0b76c4 with no shadow (batch-24
+   census; the fill had never been read
+   before this batch). On deck hover the
+   fill takes a halo in its own accent,
+   the one moving part of the deck
+   announcing itself. The clock covers
+   the shadow only — the width is the
+   player's, driven by the track clock,
+   and stays out of the transition. */
+body.t-gloss .cdf-prog-fill{transition:box-shadow .2s ease}
+body.t-gloss .cdf-deck:hover .cdf-prog-fill{box-shadow:0 0 8px rgba(11,118,196,.65)}
+
+/* ===== PASS 468 — the deck's progress track brightens on deck hover =====
+   Pass 467's ground: the track under the
+   fill read its resting .14 white at
+   deck hover too (batch-24 census). It
+   lifts to .24 with the fill's halo —
+   the whole progress line surfacing
+   when the hand is on the deck, the way
+   the deck's small print lifts (pass
+   459). */
+body.t-gloss .cdf-prog{transition:background-color .2s ease}
+body.t-gloss .cdf-deck:hover .cdf-prog{background:rgba(255,255,255,.24)}
+
+/* ===== PASS 469 — the deck's close button takes the press =====
+   The deck's close button brightens
+   under the hand (the standing colour
+   rule + the owner's .1 wash) and the press
+   read the hover back unchanged
+   (batch-24 census) — the deck's one
+   dismissive control gave no contact.
+   At :active its wash deepens to .2,
+   the button sinking a step as it is
+   pushed. The base re-state adds the
+   ground clock. */
+body.t-gloss .cdf-btn.cdf-close{transition:background-color .15s ease}
+body.t-gloss .cdf-btn.cdf-close:active{background:rgba(255,255,255,.2)}
+
+/* ===== PASS 470 — the stat's label tracks further at the press =====
+   The gloss stat's label tracks out on
+   hover (pass 458: 1.75px to 2.2px) and
+   the press read the hover back
+   unchanged (batch-24 census) — the
+   pill woke but did not lean in. At
+   :active the label opens another step
+   to 2.6px, pass 458's clock carrying
+   it; the release returns it through
+   the hover's 2.2px. */
+body.t-gloss .era-gloss .stats .stat:active span:not(.src){letter-spacing:2.6px}
+
+/* ===== PASS 471 — the stat's figure burns at the press =====
+   The stat's figure wakes on hover with
+   a soft blue halo (8px at .22, the
+   standing rule) and the press read it
+   back unchanged (batch-24 census). At
+   :active the halo tightens and
+   strengthens — 13px at .45 — the
+   number itself carrying the push, in
+   the band's own aero blue. The
+   figure's standing shadow clock
+   (the standing re-state) carries it. */
+body.t-gloss .era-gloss .stats .stat:active b{text-shadow:0 0 13px rgba(11,118,196,.45)}
+
+/* ===== PASS 472 — the machines row's name burns at the press =====
+   The console rows' names glow orange
+   on hover (9px at .75, the standing
+   rule) and their values burn at the
+   press (pass 477), but the name read
+   its hover glow back at the press
+   unchanged (batch-24 census). At
+   :active the name's burn deepens to
+   13px at .9 — the label you are
+   pushing is the hottest thing on the
+   row. Its standing shadow clock
+   (the standing re-state) carries it. */
+body.t-gloss .era-source .readout .row:active .name{text-shadow:0 0 13px rgba(255,102,0,.9)}
+
+/* ===== PASS 473 — the scrap's heading deepens at the press =====
+   The medieval scrap's heading deepens
+   under the hand (#4a2f16 to #7c2d12,
+   the standing rule) and the press read
+   the hover back unchanged (batch-24
+   census). At :active the ink deepens
+   another step to the entry number's
+   press brown (#5f2108) — the scrap's
+   title lands where its number lands
+   (pass 453's family). The heading's
+   standing colour clock carries it. */
+body.t-gloss .era-medieval .scrap:active h3{color:#5f2108}
+
+/* ===== PASS 474 — the scrap's stamp presses darker =====
+   The scrap's stamps — BOOK IN PROGRESS,
+   ONGOING — read the same dried red at
+   rest, hover and press (batch-24
+   census). Their ink itself is not
+   polish's to move: pass3 holds colour
+   and border at full brick (#7a1f1f,
+   !important), which is why pass 126
+   deepened the stamp on hover through
+   the free channel — the ink-bleed
+   shadow pooled inside the border. The
+   press was left at the hover's bleed.
+   At :active the bleed deepens a step
+   (the ring to .45, the pool to .24 at
+   18px): the stamp is worked hardest
+   where it is pushed. Pass 126's
+   box-shadow clock carries it. */
+body.t-gloss .era-medieval .scrap:active .stamp{box-shadow:inset 0 0 0 1px rgba(122,31,31,.45),inset 0 0 18px rgba(122,31,31,.24)}
+
+/* ===== PASS 475 — the cell's label tracks further at the press =====
+   The brutal cell's label tracks out on
+   hover (pass 454: 2px to 2.4px) and
+   the press read the hover back
+   unchanged (batch-24 census). At
+   :active the label opens another step
+   to 2.8px — the cell's caption leaning
+   into the push on the inverted ground.
+   Pass 455's re-stated spacing clock
+   carries it. */
+body.t-gloss .era-brutal .cell:active span{letter-spacing:2.8px}
+
+/* ===== PASS 476 — the cell's label glows at the press =====
+   Pass 475's twin channel: the cell
+   label's shadow read none at rest,
+   hover and press (batch-24 census) —
+   on the hover's inverted black ground
+   the pale label sat flat while it
+   tracked. At :active it takes a cool
+   halo in its own hover ink (pass 455's
+   #9db8c9), the caption lit as it is
+   pushed. The base re-state extends
+   pass 455's clock to the shadow. */
+body.t-gloss .era-brutal .cell span{transition:letter-spacing .25s ease,color .2s ease,text-shadow .2s ease}
+body.t-gloss .era-brutal .cell:active span{text-shadow:0 0 9px rgba(157,184,201,.55)}
+
+/* ===== PASS 477 — the machines value burns at the press =====
+   The console value glows on row hover
+   (pass 437: white, 7px at .45) and the
+   press read the hover back unchanged
+   (batch-24 census) — the figure lit
+   for the hand and stopped there. At
+   :active the burn deepens to 11px at
+   .65, the number taking the push the
+   way the row's name does (pass 472).
+   The value's own clock (colour and
+   text-shadow at .2s, the owner's)
+   carries it. */
+body.t-gloss .era-source .readout .row:active .val{text-shadow:0 0 11px rgba(255,255,255,.65)}
+
+/* ===== PASS 478 — the screed's headline tracks at the press =====
+   The news screed's headline reddens on
+   screed hover (pass 335) and its
+   tracking read 1px at rest, hover and
+   press (batch-24 census) — the
+   headline coloured without moving. At
+   the screed's :active the headline
+   tracks out to 1.6px, the big line
+   opening as the block is pushed. The
+   base re-state extends the headline's
+   standing colour clock to the tracking. */
+body.t-gloss .era-news .screed .big{transition:color .25s ease,letter-spacing .18s ease}
+body.t-gloss .era-news .screed:active .big{letter-spacing:1.6px}
+
+/* ===== PASS 479 — the file's OPEN line deepens at the press =====
+   The work card's OPEN line deepens
+   under the hand (pass 438: to #1c5417)
+   and the press read the hover back
+   unchanged (batch-24 census). At
+   :active the ink deepens another step
+   to #0f380c — the call you are pushing
+   is the darkest green on the card.
+   Pass 438's colour clock (the standing
+   re-state) carries it. */
+body.t-gloss .era-xp .card .open:active{color:#0f380c}
+
+/* ===== PASS 480 — the log entry's number glows for the keyboard =====
+   The entry's number glows under the
+   hand (the standing rule: 7px at .55)
+   and tabbing into the entry left it
+   dark (batch-24 census: focus-within
+   read == rest, no shadow). Under
+   :focus-within the number takes the
+   hover's burn — the keyboard lands the
+   entry's key in the same register as
+   the hand, completing the entry's
+   focus family (passes 465/466). Its
+   standing shadow clock carries it. */
+body.t-gloss .era-fallout .pip-entry:focus-within .pip-entry-no{text-shadow:0 0 7px rgba(255,176,0,.55)}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
@@ -5195,5 +5470,7 @@ body.t-gloss .era-news .screed:hover p:not(.big){color:#081a26}
   body.t-gloss .era-gloss .stats .stat span,
   body.t-gloss .cdf-sub,body.t-gloss .cdf-time,
   body.t-gloss .era-news .screed p,
+  body.t-gloss .era-fallout .pip-pane-title,
+  body.t-gloss .cdf-prog,body.t-gloss .cdf-prog-fill,
   body.t-gloss .era-xp .xp-tray{transition:none!important}
 }
