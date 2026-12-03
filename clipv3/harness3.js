@@ -233,23 +233,23 @@ const p2 = T.ambientNow();
 ok(p2 !== null && p2 !== p1, "ambient: never the same clip back-to-back (p1 " + p1 + ", p2 " + p2 + ")");
 endActive();
 
-/* --- AMBIENT WEIGHTS (hero-best pool): laugh is rarest, <= 1
-   in 5; the last-played clip is excluded (never the same clip
-   twice in a row). The clip-family look-class-wide exclusion
-   is retired: in the reduced pool (three real-base looks +
-   laugh) it would leave only the laugh after any look and
-   force the pool's weakest-boundary clip into every second
-   event. look-up / smirk / stare / cock / nod are out of the
-   pool entirely (wide2-base builds, boundaries 44-47). --- */
+/* --- AMBIENT WEIGHTS + LOOK CLASS (hero-straight: the full
+   nine-entry pool is back — every entry is straight-base now,
+   so hero-best's reason for cutting it is gone): laugh is
+   rarest, <= 1 in 5; the last-played clip is excluded, and
+   when it was a look, the WHOLE look class sits out (max one
+   look per window). This block is the clip-family-era contract,
+   restored with the pool. --- */
 let laugh = 0; const N = 4000, counts = {};
 const excluded = S().lastAmbient; /* = p2, the last-played clip */
-const LOOKS = ["look-down", "look-left", "look-right"]; /* hero-best: the look class is the three real-base looks */
+const LOOKS = ["look-down", "look-up", "look-left", "look-right"]; /* hero-straight: the look class is all four looks again */
+const classExcluded = LOOKS.includes(excluded) ? LOOKS : [];
 for (let i = 0; i < N; i++) { const p = T.pickAmbient(); counts[p] = (counts[p] || 0) + 1; if (p === "laugh") laugh++; }
 eq(counts[excluded] || 0, 0, "ambient weights: last-played clip excluded from picks");
-["look-up", "smirk", "stare", "cock", "nod"].forEach(k => eq(counts[k] || 0, 0, "ambient pool: " + k + " is never picked (dropped, hero-best)"));
+classExcluded.filter(k => k !== excluded).forEach(k => eq(counts[k] || 0, 0, "ambient look-class: " + k + " also excluded after a look (" + excluded + ")"));
 ok(laugh / N <= 0.2, "ambient weights: laugh share <= 1/5 (got " + (laugh / N).toFixed(3) + ")");
 ok(excluded === "laugh" || laugh > 0, "ambient weights: laugh does occur (unless it is the excluded last-played clip)");
-LOOKS.filter(k => k !== excluded).forEach(k => ok(counts[k] > laugh, "ambient weights: " + k + " commoner than laugh"));
+["look-down", "look-up", "look-left", "look-right", "smirk", "stare", "cock", "nod"].filter(k => k !== excluded && !classExcluded.includes(k)).forEach(k => ok(counts[k] > laugh, "ambient weights: " + k + " commoner than laugh"));
 
 console.log("PASS " + PASS + " FAIL " + FAIL);
 process.exit(FAIL ? 1 : 0);
