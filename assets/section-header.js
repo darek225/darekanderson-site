@@ -66,6 +66,23 @@
      counters) between tall ones still lands its theme. */
   function probe() {
     var y = Math.max(top.getBoundingClientRect().bottom + 24, window.innerHeight * 0.35);
+    /* at max scroll the last section's top may never reach the probe
+       line (measured: at rest it sits at 478px in an 800px viewport
+       while the probe line is at ~280px). Rule: parked at the very
+       bottom (within 2px of max scroll) with the last section's top
+       in the upper two-thirds of the screen, the last section owns
+       the bar. The 2px gate matters: the counters band just above
+       it is only ~170px tall and sits within half a viewport of the
+       document end, so a wider bottom rule would hand the bar to
+       the last section for the counters' whole pass-through window
+       and the brutal theme could never land at all. */
+    var sh = document.documentElement.scrollHeight;
+    var maxScroll = sh - window.innerHeight;
+    var lastTop = secs[secs.length - 1].el.getBoundingClientRect().top;
+    if (maxScroll > 0 && window.scrollY >= maxScroll - 2 && lastTop < window.innerHeight * 0.62) {
+      setTheme(secs[secs.length - 1].theme);
+      return;
+    }
     var theme = secs[0].theme;
     for (var i = 0; i < secs.length; i++) {
       if (secs[i].el.getBoundingClientRect().top <= y) theme = secs[i].theme;

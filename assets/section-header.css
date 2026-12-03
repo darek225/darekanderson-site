@@ -109,7 +109,7 @@ html.sh-ready .kit-top .p3-clock{
   background-color:rgba(159,208,255,.20);color:#fff;border-color:rgba(220,238,251,.7);
 }
 .kit-top.sh-detroit nav a.hot{
-  background-color:#eaf4fc;color:#0a1a2c;border-color:#eaf4fc;text-shadow:none;
+  background:#eaf4fc;color:#0a1a2c;border-color:#eaf4fc;text-shadow:none;
 }
 .kit-top.sh-detroit .p3-clock{color:#9fd0ff;border-color:rgba(159,208,255,.35)}
 
@@ -180,7 +180,7 @@ html.sh-ready .kit-top .p3-clock{
 }
 .kit-top.sh-source nav a.p3-active{background-color:#f60;border-color:#f60;color:#fff}
 .kit-top.sh-source nav a.hot{
-  background-color:rgba(255,102,0,.16);border-color:#f60;color:#ffb27a;
+  background:rgba(255,102,0,.16);border-color:#f60;color:#ffb27a;
 }
 .kit-top.sh-source .p3-clock{color:#8a8a8a;border-color:#444}
 
@@ -192,7 +192,7 @@ html.sh-ready .kit-top .p3-clock{
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 26px rgba(0,30,90,.45);
 }
 .kit-top.sh-xp .kit-mark{
-  background:linear-gradient(180deg,#7cb45e,#4e942f);color:#fff;border-radius:9px;
+  background:linear-gradient(180deg,#40802c,#2f661e);color:#fff;border-radius:9px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.5);font-family:Tahoma,Verdana,sans-serif;
 }
 .kit-top.sh-xp .kit-word{
@@ -207,10 +207,10 @@ html.sh-ready .kit-top .p3-clock{
   background-color:rgba(255,255,255,.30);color:#fff;text-shadow:0 0 9px rgba(255,255,255,.5);
 }
 .kit-top.sh-xp nav a.p3-active{
-  background:linear-gradient(180deg,#7cb45e,#4e942f);border-color:#2f6b1c;color:#fff;
+  background:linear-gradient(180deg,#40802c,#2f661e);border-color:#2f6b1c;color:#fff;
 }
 .kit-top.sh-xp nav a.hot{
-  background:linear-gradient(180deg,#f0936b,#cf5a3a);border-color:rgba(0,0,0,.25);color:#fff;
+  background:linear-gradient(180deg,#b85530,#9e3d20);border-color:rgba(0,0,0,.25);color:#fff;
 }
 .kit-top.sh-xp .p3-clock{color:#dceeff;border-color:rgba(255,255,255,.4)}
 
@@ -233,7 +233,7 @@ html.sh-ready .kit-top .p3-clock{
   color:#7a1f1f;border-color:#7a1f1f;
 }
 .kit-top.sh-news nav a.p3-active{background-color:#222;color:#f7f2e7;border-color:#222}
-.kit-top.sh-news nav a.hot{background-color:#7a1f1f;border-color:#7a1f1f;color:#fff}
+.kit-top.sh-news nav a.hot{background:#7a1f1f;border-color:#7a1f1f;color:#fff}
 .kit-top.sh-news .p3-clock{color:#191713;border-color:#222}
 
 /* ----- sh-study: from the study — scholastic plate (cream, teal,
@@ -256,7 +256,7 @@ html.sh-ready .kit-top .p3-clock{
   color:#1d5c50;border-color:#1d5c50;text-shadow:0 0 9px rgba(29,92,80,.25);
 }
 .kit-top.sh-study nav a.p3-active{background-color:#1d5c50;border-color:#1d5c50;color:#fffdf5}
-.kit-top.sh-study nav a.hot{background-color:#8f341d;border-color:#8f341d;color:#fff}
+.kit-top.sh-study nav a.hot{background:#8f341d;border-color:#8f341d;color:#fff}
 .kit-top.sh-study .p3-clock{color:#5d4520;border-color:#7a5a28}
 
 /* ----- sh-fallout: three doors — Pip-Boy, restrained: green mono,
@@ -286,7 +286,7 @@ html.sh-ready .kit-top .p3-clock{
   text-shadow:0 0 10px rgba(255,176,0,.5);
 }
 .kit-top.sh-fallout nav a.hot{
-  background-color:transparent;border-color:#ffb000;color:#ffb000;
+  background:transparent;border-color:#ffb000;color:#ffb000;
 }
 .kit-top.sh-fallout .p3-clock{color:#7dff8a;border-color:#3a5f3a}
 
@@ -311,7 +311,7 @@ html.sh-ready .kit-top .p3-clock{
   color:#d40000;border-color:#d40000;
 }
 .kit-top.sh-brutal nav a.p3-active{background-color:#000;color:#fff;border-color:#000}
-.kit-top.sh-brutal nav a.hot{background-color:#d40000;border-color:#000;color:#fff}
+.kit-top.sh-brutal nav a.hot{background:#d40000;border-color:#000;color:#fff}
 .kit-top.sh-brutal .p3-clock{color:#000;border-color:#000;border-radius:0}
 
 /* ----- sh-teletext: contact — Ceefax: black ground, primary type,
@@ -333,7 +333,7 @@ html.sh-ready .kit-top .p3-clock{
   color:#fff;border-color:#fff;
 }
 .kit-top.sh-teletext nav a.p3-active{background-color:#0ff;border-color:#0ff;color:#000}
-.kit-top.sh-teletext nav a.hot{background-color:#ff0;border-color:#ff0;color:#000}
+.kit-top.sh-teletext nav a.hot{background:#ff0;border-color:#ff0;color:#000}
 .kit-top.sh-teletext .p3-clock{color:#0f0;border-color:#0f0;border-radius:0}
 
 /* =====================================================================
