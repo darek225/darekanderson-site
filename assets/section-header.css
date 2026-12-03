@@ -1,0 +1,435 @@
+/* =====================================================================
+   SECTION HEADER + PS3 PILLS (Dec 2, Darek's correction of the XMB
+   skin lane) — home page only. Loaded LAST on index.html (after
+   xmb-ui.css). Two jobs:
+
+   1. THE HEADER MATCHES THE SECTION YOU'RE ON. The top bar is the
+      ORIGINAL pill header again (the XMB skin's floating bar was
+      reverted in xmb-ui.css at Darek's word). assets/section-header.js
+      watches the home page's sections with an IntersectionObserver
+      and swaps one theme class (sh-*) on .kit-top; the themes below
+      repaint the bar in each band's own UI language:
+        sh-detroit   the Android hero — Detroit: Become Human glass
+                     plates (chamfered, thin pale lines) carrying the
+                     clean light type he praised in the XMB main menu
+        sh-ps3       the gloss band — NO rules: the original pills,
+                     exactly what he asked for over the PS3 section
+        sh-aero      the tank — Frutiger Aero glass
+        sh-win95     the section doors — Windows 95 (that band IS
+                     Win95: teal desktop, gray windows, navy bars)
+        sh-source    on the machines — Source-engine menu (dark,
+                     orange) 
+        sh-xp        the work — Windows XP Luna title bar
+        sh-news      field notes — broadsheet masthead
+        sh-study     from the study — scholastic parchment plate
+        sh-fallout   three doors — Pip-Boy green mono, restrained
+        sh-brutal    the counters — Swiss brutalist
+        sh-teletext  contact footer — Ceefax black/yellow/cyan
+      With no JS the observer never runs and the bar is the original
+      pills everywhere: fully usable, nothing gated.
+
+   2. THE PS3 GOES ON THE PILLS UNDER THE TEXT. In the gloss band,
+      the calls to action (Combine resources / Work with me /
+      Re-roll the page) and the stat pills (Case files / Operating
+      business / Software systems / WildClash shorts) are restyled
+      as XMB sub-items: a small line glyph + light Rodin-style label
+      floating over the wave, no boxes; the pointed item brightens
+      and glows. Polish's own hover/press effects on these elements
+      live on channels this file does not take at rest (box-shadow
+      rings, azure press figures) and keep firing.
+
+   Theme rules are paint-only (background, colour, border, shadow,
+   type, clip-path on the small buttons): no layout properties, so
+   the mobile pass's wrap/44px rules can never regress. Theme
+   selectors sit at (0,2,x) so polish-loop's higher-specificity
+   state accents on the nav still win their channels.
+   ===================================================================== */
+
+body.t-gloss{
+  --sh-xmb-font:"SCE-PS3 Rodin LATIN","Rodin","Frutiger","Myriad Pro","Source Sans 3","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --sh-xmb-shadow:0 1px 3px rgba(3,12,26,.65),0 0 16px rgba(3,12,26,.30);
+}
+
+/* ---------- theme cross-fade: armed by section-header.js (html.sh-ready)
+   only after the first theme lands, so load never animates ---------- */
+html.sh-ready .kit-top{
+  transition:background-color .45s ease,border-color .45s ease,box-shadow .45s ease;
+}
+html.sh-ready .kit-top nav a,
+html.sh-ready .kit-top .kit-mark,
+html.sh-ready .kit-top .kit-word,
+html.sh-ready .kit-top .p3-clock{
+  transition:background-color .45s ease,color .45s ease,border-color .45s ease,
+    box-shadow .45s ease,text-shadow .45s ease,transform .16s ease;
+}
+@media (prefers-reduced-motion: reduce){
+  .kit-top,.kit-top nav a,.kit-top .kit-mark,.kit-top .kit-word,.kit-top .p3-clock{
+    transition:none!important;
+  }
+}
+
+/* =====================================================================
+   1. SECTION THEMES FOR THE HEADER
+   ===================================================================== */
+
+/* ----- sh-ps3 (gloss band): intentionally NO rules. The original
+   pill header is the theme. ----- */
+
+/* ----- sh-detroit: the Android hero — chamfered glass plates, thin
+   pale lines, the clean light menu type ----- */
+.kit-top.sh-detroit{
+  background:linear-gradient(180deg,rgba(11,24,40,.78),rgba(7,16,28,.68));
+  border:1px solid rgba(159,208,255,.30);border-radius:4px;
+  box-shadow:0 12px 32px rgba(2,8,18,.45),inset 0 1px 0 rgba(220,238,251,.14);
+  backdrop-filter:blur(10px) brightness(.72);-webkit-backdrop-filter:blur(10px) brightness(.72);
+}
+.kit-top.sh-detroit .kit-mark{
+  background:linear-gradient(180deg,rgba(24,48,74,.92),rgba(12,26,44,.92));
+  color:#9fd0ff;border:1px solid rgba(159,208,255,.4);border-radius:3px;box-shadow:none;
+  clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);
+  font-family:var(--sh-xmb-font);font-weight:300;letter-spacing:.08em;
+}
+.kit-top.sh-detroit .kit-word{
+  font-family:var(--sh-xmb-font);font-weight:300;letter-spacing:.1em;color:#eaf4fc;
+  text-shadow:0 1px 4px rgba(2,10,20,.6);
+}
+.kit-top.sh-detroit .kit-word small{color:#9fd0ff}
+.kit-top.sh-detroit nav a{
+  font-family:var(--sh-xmb-font);font-weight:300;letter-spacing:.07em;
+  color:#cfe6fa;background-color:rgba(16,34,54,.35);
+  border:1px solid rgba(159,208,255,.32);border-radius:2px;
+  clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px);
+  text-shadow:0 1px 3px rgba(2,10,20,.55);
+}
+.kit-top.sh-detroit nav a:hover,.kit-top.sh-detroit nav a:focus-visible{
+  color:#fff;border-color:rgba(220,238,251,.65);
+  text-shadow:0 0 12px rgba(159,208,255,.55);
+}
+.kit-top.sh-detroit nav a.p3-active{
+  background-color:rgba(159,208,255,.20);color:#fff;border-color:rgba(220,238,251,.7);
+}
+.kit-top.sh-detroit nav a.hot{
+  background-color:#eaf4fc;color:#0a1a2c;border-color:#eaf4fc;text-shadow:none;
+}
+.kit-top.sh-detroit .p3-clock{color:#9fd0ff;border-color:rgba(159,208,255,.35)}
+
+/* ----- sh-aero: the tank — Frutiger Aero glass ----- */
+.kit-top.sh-aero{
+  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(178,228,250,.78));
+  border:1.5px solid rgba(255,255,255,.95);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -12px 22px rgba(80,180,240,.22),0 10px 26px rgba(10,90,160,.30);
+}
+.kit-top.sh-aero .kit-mark{background:linear-gradient(180deg,#4fc3f7,#0288d1);color:#fff}
+.kit-top.sh-aero .kit-word{color:#074a6b}
+.kit-top.sh-aero .kit-word small{color:#0288d1}
+.kit-top.sh-aero nav a{
+  background-color:rgba(255,255,255,.65);border-color:rgba(255,255,255,.9);color:#074a6b;
+}
+.kit-top.sh-aero nav a:hover,.kit-top.sh-aero nav a:focus-visible{
+  color:#0b5f86;text-shadow:0 0 9px rgba(255,255,255,.8);
+}
+.kit-top.sh-aero nav a.p3-active{background-color:#0b5f86;color:#fff;border-color:#0b5f86}
+.kit-top.sh-aero nav a.hot{
+  background:linear-gradient(180deg,#ffd76e,#ffb52e);color:#221a00;border-color:rgba(0,0,0,.18);
+}
+.kit-top.sh-aero .p3-clock{color:#074a6b;border-color:rgba(7,74,107,.35)}
+
+/* ----- sh-win95: the section doors — gray windows, navy title bars,
+   outset bevels, Tahoma ----- */
+.kit-top.sh-win95{
+  background:#c0c0c0;border:2px outset #fff;border-radius:0;
+  box-shadow:5px 5px 0 rgba(0,0,0,.35);
+}
+.kit-top.sh-win95 .kit-mark{
+  background:linear-gradient(90deg,#000080,#1084d0);color:#fff;border-radius:0;box-shadow:none;
+  font-family:Tahoma,Verdana,sans-serif;
+}
+.kit-top.sh-win95 .kit-word{color:#000;font-family:Tahoma,Verdana,sans-serif}
+.kit-top.sh-win95 .kit-word small{color:#000080}
+.kit-top.sh-win95 nav a{
+  background-color:#c0c0c0;border:2px outset #fff;border-radius:0;color:#000;
+  font-family:Tahoma,Verdana,sans-serif;
+}
+.kit-top.sh-win95 nav a:hover,.kit-top.sh-win95 nav a:focus-visible{color:#000080}
+.kit-top.sh-win95 nav a.p3-active{border-style:inset;color:#000}
+.kit-top.sh-win95 nav a.hot{
+  background:linear-gradient(90deg,#000080,#1084d0);color:#fff;border:2px outset #fff;
+}
+.kit-top.sh-win95 .p3-clock{
+  color:#000;border:2px inset #fff;border-radius:0;font-family:Tahoma,Verdana,sans-serif;
+}
+
+/* ----- sh-source: on the machines — Source-engine menu panel ----- */
+.kit-top.sh-source{
+  background:rgba(16,16,16,.94);border:1px solid #5a5a5a;border-radius:4px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),0 10px 26px rgba(0,0,0,.5);
+}
+.kit-top.sh-source .kit-mark{
+  background:#1c1c1c;color:#f60;border:1px solid #444;border-radius:3px;box-shadow:none;
+  font-family:Verdana,Geneva,sans-serif;
+}
+.kit-top.sh-source .kit-word{color:#fff;font-weight:400;font-family:Verdana,Geneva,sans-serif}
+.kit-top.sh-source .kit-word small{color:#f60}
+.kit-top.sh-source nav a{
+  background-color:rgba(255,255,255,.04);border:1px solid #444;color:#e8e8e8;
+  font-family:Verdana,Geneva,sans-serif;
+}
+.kit-top.sh-source nav a:hover,.kit-top.sh-source nav a:focus-visible{
+  color:#fff;background-color:rgba(255,102,0,.16);border-color:#f60;
+  text-shadow:0 0 9px rgba(255,102,0,.35);
+}
+.kit-top.sh-source nav a.p3-active{background-color:#f60;border-color:#f60;color:#fff}
+.kit-top.sh-source nav a.hot{
+  background-color:rgba(255,102,0,.16);border-color:#f60;color:#ffb27a;
+}
+.kit-top.sh-source .p3-clock{color:#8a8a8a;border-color:#444}
+
+/* ----- sh-xp: the work — Luna title bar (the band's own gradient),
+   green Start accent on the current item ----- */
+.kit-top.sh-xp{
+  background:linear-gradient(180deg,#2456b8,#123f8f);
+  border:2px solid #0a2a66;border-radius:12px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 26px rgba(0,30,90,.45);
+}
+.kit-top.sh-xp .kit-mark{
+  background:linear-gradient(180deg,#7cb45e,#4e942f);color:#fff;border-radius:9px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5);font-family:Tahoma,Verdana,sans-serif;
+}
+.kit-top.sh-xp .kit-word{
+  color:#fff;font-family:Tahoma,Verdana,sans-serif;text-shadow:1px 1px 2px rgba(0,30,80,.65);
+}
+.kit-top.sh-xp .kit-word small{color:#cfe4ff}
+.kit-top.sh-xp nav a{
+  background-color:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.55);color:#fff;
+  font-family:Tahoma,Verdana,sans-serif;text-shadow:1px 1px 2px rgba(0,30,80,.55);
+}
+.kit-top.sh-xp nav a:hover,.kit-top.sh-xp nav a:focus-visible{
+  background-color:rgba(255,255,255,.30);color:#fff;text-shadow:0 0 9px rgba(255,255,255,.5);
+}
+.kit-top.sh-xp nav a.p3-active{
+  background:linear-gradient(180deg,#7cb45e,#4e942f);border-color:#2f6b1c;color:#fff;
+}
+.kit-top.sh-xp nav a.hot{
+  background:linear-gradient(180deg,#f0936b,#cf5a3a);border-color:rgba(0,0,0,.25);color:#fff;
+}
+.kit-top.sh-xp .p3-clock{color:#dceeff;border-color:rgba(255,255,255,.4)}
+
+/* ----- sh-news: field notes — broadsheet masthead ----- */
+.kit-top.sh-news{
+  background:#f7f2e7;border-top:6px solid #222;border-bottom:3px double #222;border-radius:0;
+  box-shadow:0 6px 18px rgba(40,32,16,.25);
+}
+.kit-top.sh-news .kit-mark{
+  background:#222;color:#f7f2e7;border-radius:0;box-shadow:none;
+  font-family:Georgia,'Times New Roman',serif;
+}
+.kit-top.sh-news .kit-word{color:#191713;font-family:Georgia,'Times New Roman',serif}
+.kit-top.sh-news .kit-word small{color:#7a1f1f;font-style:italic}
+.kit-top.sh-news nav a{
+  background-color:transparent;border:1px solid #222;border-radius:0;color:#191713;
+  font-family:Georgia,'Times New Roman',serif;
+}
+.kit-top.sh-news nav a:hover,.kit-top.sh-news nav a:focus-visible{
+  color:#7a1f1f;border-color:#7a1f1f;
+}
+.kit-top.sh-news nav a.p3-active{background-color:#222;color:#f7f2e7;border-color:#222}
+.kit-top.sh-news nav a.hot{background-color:#7a1f1f;border-color:#7a1f1f;color:#fff}
+.kit-top.sh-news .p3-clock{color:#191713;border-color:#222}
+
+/* ----- sh-study: from the study — scholastic plate (cream, teal,
+   brick, blue — the study palette) ----- */
+.kit-top.sh-study{
+  background:#fffdf5;border:3px double #7a5a28;border-radius:2px;
+  box-shadow:0 10px 22px rgba(74,47,22,.30);
+}
+.kit-top.sh-study .kit-mark{
+  background:#8f341d;color:#fffdf5;border-radius:2px;box-shadow:none;
+  font-family:Georgia,'Times New Roman',serif;
+}
+.kit-top.sh-study .kit-word{color:#4a2f16;font-family:Georgia,'Times New Roman',serif}
+.kit-top.sh-study .kit-word small{color:#8f341d}
+.kit-top.sh-study nav a{
+  background-color:transparent;border:1px solid #7a5a28;border-radius:2px;color:#2e4a7d;
+  font-family:Georgia,'Times New Roman',serif;
+}
+.kit-top.sh-study nav a:hover,.kit-top.sh-study nav a:focus-visible{
+  color:#1d5c50;border-color:#1d5c50;text-shadow:0 0 9px rgba(29,92,80,.25);
+}
+.kit-top.sh-study nav a.p3-active{background-color:#1d5c50;border-color:#1d5c50;color:#fffdf5}
+.kit-top.sh-study nav a.hot{background-color:#8f341d;border-color:#8f341d;color:#fff}
+.kit-top.sh-study .p3-clock{color:#5d4520;border-color:#7a5a28}
+
+/* ----- sh-fallout: three doors — Pip-Boy, restrained: green mono,
+   thin green rules, amber reserved for the current item + contact ----- */
+.kit-top.sh-fallout{
+  background:rgba(6,14,6,.96);border:2px solid #3a5f3a;border-radius:2px;
+  box-shadow:inset 0 0 24px rgba(0,0,0,.65),0 10px 26px rgba(0,0,0,.5);
+}
+.kit-top.sh-fallout .kit-mark{
+  background:#101c10;color:#7dff8a;border:1px solid #3a5f3a;border-radius:2px;box-shadow:none;
+  font-family:'Share Tech Mono',monospace;text-shadow:0 0 8px rgba(125,255,138,.5);
+}
+.kit-top.sh-fallout .kit-word{
+  color:#7dff8a;font-family:'Share Tech Mono',monospace;
+  text-shadow:0 0 8px rgba(125,255,138,.4);
+}
+.kit-top.sh-fallout .kit-word small{color:#ffb000}
+.kit-top.sh-fallout nav a{
+  background-color:transparent;border:1px solid #3a5f3a;border-radius:2px;color:#7dff8a;
+  font-family:'Share Tech Mono',monospace;text-shadow:0 0 7px rgba(125,255,138,.35);
+}
+.kit-top.sh-fallout nav a:hover,.kit-top.sh-fallout nav a:focus-visible{
+  color:#a9e8ae;border-color:#7dff8a;text-shadow:0 0 12px rgba(125,255,138,.65);
+}
+.kit-top.sh-fallout nav a.p3-active{
+  background-color:#14280f;border-color:#ffb000;color:#ffb000;
+  text-shadow:0 0 10px rgba(255,176,0,.5);
+}
+.kit-top.sh-fallout nav a.hot{
+  background-color:transparent;border-color:#ffb000;color:#ffb000;
+}
+.kit-top.sh-fallout .p3-clock{color:#7dff8a;border-color:#3a5f3a}
+
+/* ----- sh-brutal: the counters — Swiss raw: white, black rules,
+   one red accent ----- */
+.kit-top.sh-brutal{
+  background:#fff;border:3px solid #000;border-radius:0;box-shadow:6px 6px 0 #000;
+}
+.kit-top.sh-brutal .kit-mark{
+  background:#000;color:#fff;border-radius:0;box-shadow:none;
+  font-family:Arial,Helvetica,sans-serif;
+}
+.kit-top.sh-brutal .kit-word{
+  color:#000;font-family:Arial,Helvetica,sans-serif;letter-spacing:-.5px;
+}
+.kit-top.sh-brutal .kit-word small{color:#d40000}
+.kit-top.sh-brutal nav a{
+  background-color:#fff;border:2px solid #000;border-radius:0;color:#000;
+  font-family:Arial,Helvetica,sans-serif;
+}
+.kit-top.sh-brutal nav a:hover,.kit-top.sh-brutal nav a:focus-visible{
+  color:#d40000;border-color:#d40000;
+}
+.kit-top.sh-brutal nav a.p3-active{background-color:#000;color:#fff;border-color:#000}
+.kit-top.sh-brutal nav a.hot{background-color:#d40000;border-color:#000;color:#fff}
+.kit-top.sh-brutal .p3-clock{color:#000;border-color:#000;border-radius:0}
+
+/* ----- sh-teletext: contact — Ceefax: black ground, primary type,
+   blue double rule ----- */
+.kit-top.sh-teletext{
+  background:#000;border:4px double #00f;border-radius:0;box-shadow:none;
+}
+.kit-top.sh-teletext .kit-mark{
+  background:#00f;color:#fff;border-radius:0;box-shadow:none;
+  font-family:'IBM Plex Mono',monospace;
+}
+.kit-top.sh-teletext .kit-word{color:#ff0;font-family:'IBM Plex Mono',monospace}
+.kit-top.sh-teletext .kit-word small{color:#0ff}
+.kit-top.sh-teletext nav a{
+  background-color:transparent;border:1px solid #0ff;border-radius:0;color:#0ff;
+  font-family:'IBM Plex Mono',monospace;
+}
+.kit-top.sh-teletext nav a:hover,.kit-top.sh-teletext nav a:focus-visible{
+  color:#fff;border-color:#fff;
+}
+.kit-top.sh-teletext nav a.p3-active{background-color:#0ff;border-color:#0ff;color:#000}
+.kit-top.sh-teletext nav a.hot{background-color:#ff0;border-color:#ff0;color:#000}
+.kit-top.sh-teletext .p3-clock{color:#0f0;border-color:#0f0;border-radius:0}
+
+/* =====================================================================
+   2. PS3 PILLS — the gloss band's calls to action + stat pills as
+   XMB sub-items (icon + light label, floating, glow on point)
+   ===================================================================== */
+body.t-gloss .era-gloss .cta-row .btn,
+body.t-gloss .era-gloss .cta-row .reroll{
+  display:inline-flex;align-items:center;gap:10px;
+  background:transparent;border:0;border-radius:0;box-shadow:none;
+  font-family:var(--sh-xmb-font);font-weight:300;font-size:16px;letter-spacing:.05em;
+  color:rgba(255,255,255,.88);text-shadow:var(--sh-xmb-shadow);
+  padding:10px 14px;min-height:44px;overflow:visible;
+}
+body.t-gloss .era-gloss .cta-row .btn::after{content:none} /* web2 gloss sweep: not XMB */
+body.t-gloss .era-gloss .cta-row .btn:hover,
+body.t-gloss .era-gloss .cta-row .btn:focus-visible,
+body.t-gloss .era-gloss .cta-row .reroll:hover,
+body.t-gloss .era-gloss .cta-row .reroll:focus-visible{
+  color:#fff;
+  text-shadow:var(--sh-xmb-shadow),0 0 16px rgba(255,255,255,.55);
+}
+body.t-gloss .era-gloss .cta-row .btn::before,
+body.t-gloss .era-gloss .cta-row .reroll::before,
+body.t-gloss .era-gloss .stats .stat::before{
+  content:"";flex:none;width:21px;height:21px;background-color:currentColor;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:center;mask-position:center;
+  -webkit-mask-size:contain;mask-size:contain;
+}
+/* combine resources: two overlapping circles */
+body.t-gloss .era-gloss .cta-row a[href="#doors"]::before{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='9' cy='12' r='5.6'/%3E%3Ccircle cx='15' cy='12' r='5.6'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='9' cy='12' r='5.6'/%3E%3Ccircle cx='15' cy='12' r='5.6'/%3E%3C/svg%3E");
+}
+/* work with me: a briefcase */
+body.t-gloss .era-gloss .cta-row a[href^="mailto:"]::before{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Crect x='3.4' y='7.6' width='17.2' height='11.4' rx='2'/%3E%3Cpath d='M9 7.6V6.2A1.7 1.7 0 0 1 10.7 4.5h2.6A1.7 1.7 0 0 1 15 6.2v1.4'/%3E%3Cpath d='M3.4 12.6h17.2'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Crect x='3.4' y='7.6' width='17.2' height='11.4' rx='2'/%3E%3Cpath d='M9 7.6V6.2A1.7 1.7 0 0 1 10.7 4.5h2.6A1.7 1.7 0 0 1 15 6.2v1.4'/%3E%3Cpath d='M3.4 12.6h17.2'/%3E%3C/svg%3E");
+}
+/* re-roll the page: a die */
+body.t-gloss .era-gloss .cta-row .reroll::before{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Crect x='4' y='4' width='16' height='16' rx='3.6'/%3E%3Ccircle cx='8.6' cy='8.6' r='1.25' fill='black' stroke='none'/%3E%3Ccircle cx='12' cy='12' r='1.25' fill='black' stroke='none'/%3E%3Ccircle cx='15.4' cy='15.4' r='1.25' fill='black' stroke='none'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Crect x='4' y='4' width='16' height='16' rx='3.6'/%3E%3Ccircle cx='8.6' cy='8.6' r='1.25' fill='black' stroke='none'/%3E%3Ccircle cx='12' cy='12' r='1.25' fill='black' stroke='none'/%3E%3Ccircle cx='15.4' cy='15.4' r='1.25' fill='black' stroke='none'/%3E%3C/svg%3E");
+}
+
+/* the stat pills become XMB rows: glyph, label, value at the right,
+   the source hint as a quiet second line */
+body.t-gloss .era-gloss .stats .stat{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;
+  background:transparent;border:0;border-radius:0;box-shadow:none;
+  padding:12px 14px;text-align:left;
+}
+body.t-gloss .era-gloss .stats .stat b{
+  order:3;margin-left:auto;
+  font-family:var(--sh-xmb-font);font-weight:300;font-size:26px;line-height:1;color:#fff;
+  text-shadow:var(--sh-xmb-shadow);
+}
+body.t-gloss .era-gloss .stats .stat span:not(.src){
+  order:2;font-family:var(--sh-xmb-font);font-weight:400;font-size:12.5px;
+  letter-spacing:.14em;color:rgba(255,255,255,.88);text-shadow:var(--sh-xmb-shadow);
+}
+body.t-gloss .era-gloss .stats .stat .src{
+  order:4;flex-basis:100%;margin-top:0;padding-left:33px;
+  font-family:var(--sh-xmb-font);font-weight:300;font-size:10.5px;
+  letter-spacing:.18em;color:rgba(255,255,255,.55);text-shadow:var(--sh-xmb-shadow);
+}
+body.t-gloss .era-gloss .stats .stat:hover,
+body.t-gloss .era-gloss .stats .stat:focus-visible{
+  color:#fff;text-shadow:var(--sh-xmb-shadow),0 0 16px rgba(255,255,255,.45);
+}
+/* case files: a folder */
+body.t-gloss .era-gloss .stats .stat[data-pop="files"]::before{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.2 6.8A1.8 1.8 0 0 1 5 5h3.8l2.1 2.6h7.9a1.8 1.8 0 0 1 1.8 1.8v7.8a1.8 1.8 0 0 1-1.8 1.8H5a1.8 1.8 0 0 1-1.8-1.8z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.2 6.8A1.8 1.8 0 0 1 5 5h3.8l2.1 2.6h7.9a1.8 1.8 0 0 1 1.8 1.8v7.8a1.8 1.8 0 0 1-1.8 1.8H5a1.8 1.8 0 0 1-1.8-1.8z'/%3E%3C/svg%3E");
+}
+/* operating business: a storefront */
+body.t-gloss .era-gloss .stats .stat[data-pop="business"]::before{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.2 9.8 5.8 4.6h12.4L19.8 9.8'/%3E%3Cpath d='M4.2 9.8h15.6'/%3E%3Cpath d='M5.6 9.8v9.4h12.8V9.8'/%3E%3Cpath d='M9.8 19.2v-4.4h4.4v4.4'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.2 9.8 5.8 4.6h12.4L19.8 9.8'/%3E%3Cpath d='M4.2 9.8h15.6'/%3E%3Cpath d='M5.6 9.8v9.4h12.8V9.8'/%3E%3Cpath d='M9.8 19.2v-4.4h4.4v4.4'/%3E%3C/svg%3E");
+}
+/* software systems: a chip */
+body.t-gloss .era-gloss .stats .stat[data-pop="systems"]::before{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Crect x='7' y='7' width='10' height='10' rx='1.6'/%3E%3Crect x='10.3' y='10.3' width='3.4' height='3.4'/%3E%3Cpath d='M9.6 7V4.2M14.4 7V4.2M9.6 19.8V17M14.4 19.8V17M7 9.6H4.2M7 14.4H4.2M19.8 9.6H17M19.8 14.4H17'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Crect x='7' y='7' width='10' height='10' rx='1.6'/%3E%3Crect x='10.3' y='10.3' width='3.4' height='3.4'/%3E%3Cpath d='M9.6 7V4.2M14.4 7V4.2M9.6 19.8V17M14.4 19.8V17M7 9.6H4.2M7 14.4H4.2M19.8 9.6H17M19.8 14.4H17'/%3E%3C/svg%3E");
+}
+/* wildclash shorts: a screen with a play mark */
+body.t-gloss .era-gloss .stats .stat:not([data-pop])::before{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.4' y='5.4' width='17.2' height='13.2' rx='2'/%3E%3Cpath d='M10.4 9.4v5.2l4.6-2.6z' fill='black' stroke='none'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.4' y='5.4' width='17.2' height='13.2' rx='2'/%3E%3Cpath d='M10.4 9.4v5.2l4.6-2.6z' fill='black' stroke='none'/%3E%3C/svg%3E");
+}
+
+/* small screens: the XMB rows tighten, values step down a size */
+@media(max-width:700px){
+  body.t-gloss .era-gloss .cta-row .btn,
+  body.t-gloss .era-gloss .cta-row .reroll{font-size:14.5px;padding:9px 10px}
+  body.t-gloss .era-gloss .stats .stat b{font-size:20px}
+  body.t-gloss .era-gloss .stats .stat span:not(.src){font-size:11px;letter-spacing:.1em}
+}
