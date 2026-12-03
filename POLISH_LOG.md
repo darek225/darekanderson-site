@@ -7318,3 +7318,316 @@ instantly (after27).
      390px widths, real mouse sweeps,
      press feel, the swap flash's feel
      on a real click, live deck behaviour.
+
+## Batch 28 — passes 541–560
+
+Census (rig ~/workspace/.plprobe28, census28 /
+diag28 / diag28b / diag28c / diag28d, after28 /
+after28b / after28c / after28d / after28e):
+the batch-27 continuation's unprobed bench —
+the medieval entry-no at the scrap press and
+the fallout title's letter-spacing at the band
+press (the two queue heads), the news title's
+shadow channel, the gloss hero-sub at band
+states — plus the machines head, the fallout
+note's tracking, the card idx/badge hover
+states, the stamp at the scrap press, the pip
+entry head/cta, the sec-note tracking channel,
+and the news buttons at :focus-visible.
+Evidence discipline (four probe artifacts
+caught and corrected; no queue item killed,
+one bench item deferred on a contradiction):
+
+- The queue's framing of the entry-no was
+  itself an artifact: diag27c's scrap-press
+  read (flat colour, a transparent 0px
+  shadow) caught passes 316/4977's
+  transitions at progress ~0. census28's
+  settled reads prove both land — the brick
+  #7c2d12 and the rust glow 0 0 10px
+  rgba(146,64,14,.6) — and the family's one
+  genuinely flat channel is the tracking
+  (1.5px in every state). 541 takes it.
+  diag27c's rest tracking (3.6px) was the
+  pl-settle animation mid-flight; the settled
+  rest is 1.5px.
+- census28's news band-press read showed
+  pass 532's values missing (hover ink back
+  under :active). diag28 re-proved 532 at
+  three press points with the band's own
+  :active asserted — #5d1616 and .85px land;
+  census28's sec-head point had not held the
+  press. 547's letterpress is written and
+  proven against the corrected mechanism.
+- diag28's news-button :focus-visible reads
+  (fv:false) were a modality artifact —
+  programmatic focus after mouse input does
+  not engage the heuristic. diag28b's real
+  Tabs first (the census27 method) read
+  fv:true on both buttons, byte-identical to
+  rest: 559/560 are real gaps, filled.
+- The pip entries live in the DATA pane
+  (.pip-log), display:none until the DATA
+  tab is clicked (diag28d): the DOM's first
+  .pip-entry reads rect 0x0, and census28's
+  B18 reads were of that hidden instance.
+  after28e opened the DATA pane and proved
+  555/556 on a visible entry. The entry
+  press could not be made :active through
+  the device in diag28, so the family is
+  built on the hover.
+- Deferral: the teletext fbadge at its own
+  press — pass 321 promises the dip back to
+  translateY(0) plus an inset shade, while
+  census28's settled press read held the
+  hover lift (-2px) and no shade. The two
+  probes contradict; the fbadge takes no
+  pass this batch and goes to the batch-29
+  bench for a dedicated diag. 553 took the
+  prompt's tracking channel instead (proven
+  at the term's centre in diag28c after
+  after28's aim point failed to hold
+  .term:active through the read).
+
+Queue verdicts:
+
+1. Medieval entry-no at the scrap press —
+   DONE (541), narrowed to the tracking
+   channel as above.
+2. Fallout sec-title letter-spacing at the
+   band press — DONE (542): .5px in every
+   state in census28, the heading's last
+   flat channel.
+3. Bench — DONE: the fallout note's
+   tracking (543), the machines title's
+   glow and tracking at the press (544/545),
+   the machines note's shadow channel
+   (546), the news title's letterpress
+   (547, the queue's probe-first item —
+   decided yes, a print register wants the
+   step), the work title's drop shadow
+   (548), the study title's tracking (549),
+   the hero-sub's grounding at the press
+   (550 — the register suggested itself
+   from the kicker's press burn above it),
+   the card idx on hover (551), the card
+   badge's ink at the press (552), the
+   teletext prompt at the terminal press
+   (553), the stamp's ring at the scrap
+   press (554), the pip entry head/cta on
+   hover (555/556), the study/work notes'
+   tracking at the press (557/558), the
+   news buttons at :focus-visible
+   (559/560).
+4. Census kills (treated / not polish's):
+   the machines row name and row val at
+   hover and press (glow and tracking step
+   through both — census28 B9/B10), the
+   pip row name (tracking on hover, glow +
+   tracking at the press — B12), the pip
+   readout name (glow on head hover, glow +
+   tracking at the head press — diag28),
+   the gloss stat label (CASE FILES —
+   tracking 1.75px to 2.2px to 2.6px
+   through rest/hover/press — diag28), the
+   brutal cell (wash + ink on hover, wash
+   step + dip at the press — B13), the
+   stamp's straighten-and-ring on hover
+   (89/201 — B11), the pip entry-no
+   (4472/4888/5342 family — diag28), the
+   teletext prompt's flip at term hover
+   (pass-17 family — B20).
+5. Ledger checks (standing): machines
+   readout rows 0 focusable descendants;
+   medieval scraps 0 focusables (census28
+   L) — both focus families stay gated on
+   owner markup. Pass 287 stays closed:
+   .ah-tagline count 0, TAGLINE_LINES
+   still empty by Darek's order. Doors
+   h3 0 / h2 3 — the dead-selector cleanup
+   and the study retag remain their
+   owners'; the pass-366 tab-press
+   layering remains the device owner's
+   call. The era-doors .no bar and the
+   door-card headings stay closed territory
+   while the sheen fix stands (the doors
+   h2's press inversion, diag27b, is the
+   owner's own).
+
+Passes:
+- 541 PROVEN — entry-no at scrap press:
+  letter-spacing 1.5px to 2.3px; 316's
+  brick and the press rust glow re-proven
+  in the same settled read; the clock
+  restate adds letter-spacing .2s to the
+  number's colour/shadow pair.
+- 542 PROVEN — fallout title at band
+  press: letter-spacing .5px to 1.15px;
+  529's press glow re-proven; the clock
+  restate adds letter-spacing .22s to
+  pass 528's shadow clock.
+- 543 PROVEN — fallout note at band
+  press: letter-spacing normal to .5px;
+  527's press ink re-proven; the clock
+  restate adds letter-spacing to 526's.
+- 544 PROVEN — machines title at band
+  press: text-shadow 0 0 10px/.35 (the
+  hover's) to 0 0 16px rgba(255,255,
+  255,.55); pass 5720's clock carries it.
+- 545 PROVEN — machines title at band
+  press: letter-spacing .5px to .95px;
+  the clock restate adds letter-spacing
+  .18s beside 5720's shadow clock.
+- 546 PROVEN — machines note at band
+  press: text-shadow none to 0 0 9px
+  rgba(255,255,255,.4); the press ink
+  (#fff, the pass at 5578) re-proven;
+  the clock restate adds text-shadow to
+  the note's colour clock.
+- 547 PROVEN — news title at band press:
+  text-shadow none to 0 1px 0 rgba(255,
+  255,255,.55), the letterpress line;
+  532's ink and tracking re-proven under
+  a verified press; the clock restate
+  adds text-shadow to 531's pair.
+- 548 PROVEN — work title at band press:
+  text-shadow 1px 1px 2px rgba(0,20,
+  80,.85) to 1px 2px 4px rgba(0,20,
+  80,.95); 508's press tracking
+  re-proven; the clock restate adds
+  text-shadow to 507's tracking clock.
+- 549 PROVEN — study title at band
+  press: letter-spacing .5px to 1.05px;
+  510's press halo re-proven; the clock
+  restate adds letter-spacing to 509's.
+- 550 PROVEN — hero-sub at band press:
+  text-shadow none to the grounding pair
+  0 1px 3px rgba(3,12,26,.5) + 0 0 16px
+  rgba(140,210,255,.25); the rest read
+  re-proven clean; a fresh shadow clock
+  stated.
+- 551 PROVEN — card idx on card hover:
+  letter-spacing 1.5px to 1.95px; 514's
+  press glow re-proven; 514's tracking
+  clock carries it.
+- 552 PROVEN — card badge at card press:
+  colour rgb(29,122,53) to #135c26;
+  515's press shadow re-proven; the
+  clock restate adds colour to the
+  badge's transform/shadow pair.
+- 553 PROVEN — teletext prompt at the
+  terminal press: letter-spacing normal
+  to .04em (0.56px at its 14px); the
+  clock restate adds letter-spacing to
+  517's shadow clock (proven at the
+  term's centre, diag28c/after28d).
+- 554 PROVEN — stamp at scrap press:
+  box-shadow inset ring rgba(122,31,
+  31,.30)/14px/.16 to .5/18px/.28;
+  pass 1069's box-shadow clock carries
+  it.
+- 555 PROVEN — pip entry head on entry
+  hover: text-shadow none to 0 0 8px
+  rgba(125,255,138,.55); a fresh clock
+  stated (proven on a visible DATA-pane
+  entry, after28e).
+- 556 PROVEN — pip entry cta on entry
+  hover: colour rgb(169,232,174) to
+  #d0ffd6; a fresh colour clock stated.
+- 557 PROVEN — study note at band press:
+  letter-spacing normal to .35px; the
+  clock restate adds letter-spacing to
+  512's shadow clock.
+- 558 PROVEN — work note at band press:
+  letter-spacing normal to .3px; the
+  clock restate adds letter-spacing to
+  513's shadow clock.
+- 559 PROVEN — news btn-yellow at
+  :focus-visible: transform none to
+  translateY(-1px); box-shadow's outer
+  layer 0 4px 14px/.18 to 0 6px 18px
+  rgba(18,48,63,.28) (the inset line
+  restated verbatim); text-shadow's
+  letterpress line restated verbatim
+  plus 0 0 14px rgba(255,190,60,.5);
+  fresh clocks stated (diag28b's
+  keyboard-modality reads are the
+  BEFORE).
+- 560 PROVEN — news btn-ghost at
+  :focus-visible: box-shadow none to
+  0 0 0 2px rgba(18,48,63,.35) + 0 0
+  14px rgba(18,48,63,.18); text-shadow
+  gains 0 0 10px rgba(255,255,255,.5)
+  over its restated letterpress line;
+  fresh clocks stated.
+
+Reduced motion: the batch's three new
+clocks on elements without a standing
+entry (the hero-sub, the pip entry cta,
+the two news buttons) joined the RM
+transition kill list on one line; the
+pip entry head rides its standing RM
+entry, and every other pass rides a
+standing entry (entry-no, the fallout
+head pair, the machines head pair, the
+news title, the work title and note,
+the study title and note, the card idx
+and badge, the teletext prompt, the
+stamp). Live RM-emulated reads prove
+the eight probed clocks at 0s while
+the hero-sub's press state still
+applies instantly (after28).
+
+## Continuation state — after batch 28
+- Next pass number: 561.
+- Batch 29 candidate queue, ranked:
+  1. The teletext fbadge press
+     contradiction (pass 321's promised
+     dip + inset shade vs census28's
+     settled read of the hover lift
+     held): a dedicated diag first —
+     press each badge index, settled,
+     with the press point verified
+     inside the badge — then either a
+     repair pass or the shadow channel
+     (none in every read) as a fresh
+     pass on a proven mechanism.
+  2. Machines/scrap focus families —
+     still owner-gated, ledgered specs
+     stand.
+  3. Pass 287 — tagline-gated.
+  4. Dead-selector cleanup with the
+     sheets' owners (web2:451 excluded —
+     alive).
+  5. study.html retag — the study
+     lane's.
+  6. The era-doors .no bar and door
+     cards' headings stay closed
+     territory while the sheen fix
+     stands.
+  7. The Pip-Boy tab press layering
+     (pass 366 vs pipboy.css load
+     order) — the device owner's call,
+     ledgered since batch 24.
+  8. Unprobed bench for 29: the pip
+     entry-no at entry hover in the
+     DATA pane's visible entries (the
+     4472 family was proven on hidden
+     instances in earlier batches — a
+     visible-instance re-proof is owed
+     before any new pip pass); the
+     fallout sec-head's own furniture
+     (the head rule lines) at band
+     states; the gloss stat's plain
+     span between figure and source
+     (unclassed — a polish rule would
+     need a structural selector, judge
+     carefully); the news screed's
+     .big headline at band states; the
+     burst stays dead while
+     xmb-ui.css:136 stands.
+  9. Lived checks remain Darek's: true
+     390px widths, real mouse sweeps,
+     press feel, the swap flash's feel
+     on a real click, live deck
+     behaviour.
