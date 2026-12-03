@@ -3046,6 +3046,280 @@ body.t-gloss .era-xp .xp-b:not(.xp-close):active{filter:brightness(.9)}
 body.t-gloss .era-xp:target .xp-start:not(:active){
   filter:brightness(1.15)}
 
+/* ===== PASS 301 — REPAIR of 277: the readout's half rim gains a carrier that can fire =====
+   Pass 277 rimmed the machines readout at half
+   strength (9%) behind :focus-within — a state
+   the band can never hold: the console carries
+   no focusable descendant (proven live, count
+   0), so the rim never rendered. The rim is
+   restated on the carrier pass 284 proved for
+   the same band — the pointer anywhere in the
+   band, the readout itself unhovered (pass 80's
+   full rim keeps that ground) and the band not
+   :target (pass 252's full rim keeps that one).
+   277's declarations stand verbatim; its
+   :focus-within rule stays in place as the
+   stated twin for the day the band gains a
+   control. Proven in a full browser before
+   (insets only under band hover) and after. */
+body.t-gloss .era-source:hover:not(:target) .readout:not(:hover){
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),
+    inset 0 0 42px rgba(0,0,0,.5),
+    0 0 26px rgba(255,102,0,.09)}
+
+/* ===== PASS 302 — REPAIR of 250: the arrival light moves onto the tank's window =====
+   Pass 250 lit the tank wrap's own shadow on
+   #tank arrival; the tank-window lane later
+   killed that shadow outright from its own
+   file (#tank.tank-wrap{box-shadow:none}) —
+   Darek's no-halo order, not a defect to undo.
+   Proven dead in a full browser: under :target
+   the wrap's shadow reads none while --plx-hW
+   runs live. The arrival light moves onto the
+   physical window the lane built instead: the
+   frame's top catch-light takes the palette
+   tint at 55%, the glass sheen lifts a step,
+   and the rivets brighten — the window itself
+   answers the landing, the water stays halo-
+   free. The frame's rest shadows are restated
+   verbatim so only the catch-light changes. */
+body.t-gloss .era-aero:target .tank-frame{
+  box-shadow:0 12px 26px rgba(3,6,16,.5), 0 2px 7px rgba(3,6,16,.55),
+    inset 0 1px 0 hsl(var(--plx-hW) var(--plx-s) var(--plx-l) / .55);
+  transition:box-shadow .4s ease}
+body.t-gloss .era-aero:target .tank-glass{
+  background:linear-gradient(112deg, rgba(225,240,255,.2) 0%, rgba(225,240,255,.07) 26%, rgba(225,240,255,0) 48%)}
+body.t-gloss .era-aero:target .tank-rivets{filter:brightness(1.35);
+  transition:filter .4s ease}
+
+/* ===== PASS 303 — REPAIR of 299: the press light moves onto the frame =====
+   Pass 299 answered the tank press on the
+   wrap's own shadow — the same channel the
+   tank-window lane neutralized, so the press
+   read none under a real mouse (proven). The
+   tap now lands where 302 put the arrival: the
+   frame's catch-light at 70%, a step above the
+   landing's 55%, so feeding the fish still
+   answers the finger through the glass. */
+body.t-gloss .era-aero .tank-wrap:active .tank-frame{
+  box-shadow:0 12px 26px rgba(3,6,16,.5), 0 2px 7px rgba(3,6,16,.55),
+    inset 0 1px 0 hsl(var(--plx-hW) var(--plx-s) var(--plx-l) / .7);
+  transition:box-shadow .4s ease}
+
+/* ===== PASS 304 — REPAIR of 283: the press hold arms itself against the sibling sweep =====
+   Pass 283 held the pressed stat's sheen at
+   23%; batch 15 could neither prove nor clear
+   it. A full browser settles it: the stat is a
+   <button>, so a real press focuses it, the
+   band holds :focus-within, and pass 256's
+   sibling sweep (specificity 0,5,2) outranks
+   the :active rule (0,4,2) — the sheen stays
+   parked at 135% under every real press
+   (proven: :active true, :focus-within true,
+   left 135%). The hold is restated on the
+   armed carrier: band focus held, pill pressed,
+   mouse modality only, so the keyboard's swept
+   park (256) and focus design stay sovereign
+   for the tab. 283's own rule stands beneath
+   for any press that lands without focus. */
+body.t-gloss .era-gloss:focus-within .stat:active:not(:focus-visible)::after{
+  left:23%}
+
+/* ===== PASS 305 — REPAIR of 217/260/261: the scroll cue's brightnesses were dead =====
+   Passes 217 and 261 brightened the SCROLL cue
+   on :active (1.45) and 260 on :focus-visible
+   (1.25) — but pass 22's pl-glow animation owns
+   the cue's filter channel, and a running
+   animation outranks every static declaration:
+   all three brightnesses have been dead since
+   the glow landed (the pass 89/214 class, never
+   re-proven until this batch). Following pass
+   281's cure, the states retire the glow only —
+   the bob and pass 85's cue pulse (a text-shadow
+   channel, never in the fight) are restated
+   verbatim, exactly as 260/261 restated the
+   full list — and the stated brightnesses
+   finally render. The set completes with the
+   missing gesture: the hand takes the tab's
+   1.25. One more layer guarded that channel:
+   a later lane's body.t-gloss .ah-scroll
+   {filter:none} (0,2,1) sat over every static
+   filter on the cue — invisible while the
+   animation masked it, sovereign the moment
+   the glow retired (proven by matched-styles
+   dump under hover). The hover rule therefore
+   carries the body.t-gloss prefix (0,3,1);
+   the press needs no help — xmb-ui's own
+   :active twin already outranks the none. */
+body.t-gloss .ah-scroll:hover{animation:p3-bob 2.2s ease-in-out infinite,
+  pl-cuepulse 12s ease-in-out -4s infinite;
+  filter:brightness(1.25); transition:filter .25s ease}
+.ah-scroll:focus-visible{animation:p3-bob 2.2s ease-in-out infinite,
+  pl-cuepulse 12s ease-in-out -4s infinite}
+.ah-scroll:active{animation:p3-bob 2.2s ease-in-out infinite,
+  pl-cuepulse 12s ease-in-out -4s infinite}
+
+/* ===== PASS 306 — the task button answers the hand =====
+   The XP taskbar's task button was the one
+   taskbar element with no state answers of its
+   own in this sheet — the start pill, the tray
+   dots and the clock all reply to the hand; the
+   button naming the open window sat inert. On
+   hover it takes a Luna lighten, the button
+   waking under the pointer like its neighbours. */
+body.t-gloss .era-xp .xp-taskbar .xp-task:hover{
+  filter:brightness(1.18); transition:filter .2s ease}
+
+/* ===== PASS 307 — the task button presses =====
+   The press half of 306: under the finger the
+   task button dips below rest, Luna's depressed
+   task button, completing the hand's pair. */
+body.t-gloss .era-xp .xp-taskbar .xp-task:active{
+  filter:brightness(.92)}
+
+/* ===== PASS 308 — the task button holds its pressed look on landing =====
+   On #work the work window IS the active
+   window, and Luna presses the active window's
+   task button for as long as it is in front.
+   The button takes the pressed read for the
+   landing's duration: a step of light over a
+   deepened inset, the tray's dots' arrival
+   holds (286/293) gaining their button. */
+body.t-gloss .era-xp:target .xp-taskbar .xp-task{
+  filter:brightness(1.12);
+  box-shadow:inset 0 2px 5px rgba(0,24,72,.5),
+    inset 0 1px 1px rgba(255,255,255,.35)}
+
+/* ===== PASS 309 — the tray clock's colon holds on landing =====
+   Passes 286/293 froze the tray's first and
+   last dots on #work arrival; the clock's colon
+   kept blinking between them, the one tray
+   element still restless on the landing frame.
+   It holds lit with its dots — the tray reads
+   as one settled instrument when you arrive. */
+body.t-gloss .era-xp:target .pl-clock .pl-colon{
+  animation:none; opacity:1}
+
+/* ===== PASS 310 — the tray clock's colon steadies for the hand =====
+   The approach twin of 309: hovering the tray
+   stills the colon the same way, the hand
+   steadying the clock before any landing does.
+   Same declarations, quieter carrier. */
+body.t-gloss .era-xp .xp-tray:hover .pl-clock .pl-colon{
+  animation:none; opacity:1}
+
+/* ===== PASS 311 — the entry title inks for the hand =====
+   A scrap's hover lifts the paper, rocks the
+   stamp and presses the pin (124/207/294), but
+   the entry's title — the words the hand came
+   for — never answered. On scrap hover the
+   title takes the deep brick of the band's ink
+   family, the headline warming as the paper
+   rises to meet the reader. */
+body.t-gloss .era-medieval .scrap:hover h3{
+  color:#7c2d12}
+
+/* ===== PASS 312 — the entry title inks deeper under the press =====
+   The press half of 311, on the 275/282 stair:
+   while the scrap is held down (pin and stamp
+   already compress), the title's brick deepens
+   a second step — the whole card, words
+   included, reads as pressed. */
+body.t-gloss .era-medieval .scrap:active h3{
+  color:#5f2108}
+
+/* ===== PASS 313 — the tank window catches the light for the hand =====
+   The approach twin of 302, at half strength:
+   hovering the tank (the moment before feeding)
+   warms the frame's catch-light with the
+   palette tint at 30% against the arrival's
+   55%, lifts the glass a half step and stirs
+   the rivets — the window notices the hand
+   before the finger lands. :not(:active)
+   keeps 303's press sovereign. */
+body.t-gloss .era-aero .tank-wrap:hover:not(:active) .tank-frame{
+  box-shadow:0 12px 26px rgba(3,6,16,.5), 0 2px 7px rgba(3,6,16,.55),
+    inset 0 1px 0 hsl(var(--plx-hW) var(--plx-s) var(--plx-l) / .3);
+  transition:box-shadow .4s ease}
+body.t-gloss .era-aero .tank-wrap:hover:not(:active) .tank-glass{
+  background:linear-gradient(112deg, rgba(225,240,255,.16) 0%, rgba(225,240,255,.055) 26%, rgba(225,240,255,0) 48%)}
+body.t-gloss .era-aero .tank-wrap:hover:not(:active) .tank-rivets{
+  filter:brightness(1.18); transition:filter .4s ease}
+
+/* ===== PASS 314 — the teletext prompt flips on landing =====
+   The prompt line flips its colour for the
+   hand and the tab (pass 17's color:inherit);
+   on #contact arrival the footer's labels glow
+   (289) and its badges open (272), but the
+   prompt kept its rest blue — the one terminal
+   element that did not answer the landing. It
+   takes the same flip on :target, the terminal
+   greeting its reader on arrival too. */
+body.t-gloss .era-teletext:target .term>p:first-of-type .prompt{
+  color:inherit}
+
+/* ===== PASS 315 — the start pill pre-lights for the keyboard =====
+   Pass 296 pre-lights the start pill for the
+   pointer crossing the band; the keyboard's
+   approach got nothing — tab into the work
+   band and the pill stayed dark until a landing
+   lit it (300). While the band holds focus the
+   pill takes a quieter pre-light, under both
+   the pointer's (296) and the landing's (300):
+   three approaches, three strengths, one pill.
+   :not(:target) keeps the arrival sovereign. */
+body.t-gloss .era-xp:focus-within:not(:target) .xp-start{
+  filter:brightness(1.08) saturate(1.08)}
+
+/* ===== PASS 316 — the entry number presses with its card =====
+   On a scrap press the pin compresses (207),
+   the stamp flattens (201), the paper dips
+   (the :active lift) and the title deepens
+   (312) — the entry's number, the filing mark
+   in the corner, sat at rest through all of it.
+   It takes the brick under the press, the last
+   unpressed element on the card joining the
+   gesture. */
+body.t-gloss .era-medieval .scrap:active .entry-no{
+  color:#7c2d12}
+
+/* ===== PASS 317 — Fallout selection =====
+   The selection set completes band by band
+   (the gloss and medieval bands took theirs in
+   earlier batches). Highlighting text in the
+   Pip-Boy band now selects in terminal amber
+   on near-black — the band's own two colours,
+   swapped — instead of the browser's blue. */
+body.t-gloss .era-fallout ::selection{
+  background:#ffb000; color:#0a0f0a}
+
+/* ===== PASS 318 — teletext selection =====
+   In the Ceefax band, selected text blocks out
+   in broadcast yellow on black, the teletext
+   highlight the era's own remote-control
+   yellow key always promised. */
+body.t-gloss .era-teletext ::selection{
+  background:#ffff00; color:#000}
+
+/* ===== PASS 319 — XP selection =====
+   In the work band, selection takes Luna's
+   own highlight blue with white text — the
+   exact pairing the era's desktop used — so
+   dragging across a card reads as period
+   chrome, not browser default. */
+body.t-gloss .era-xp ::selection{
+  background:#316ac5; color:#fff}
+
+/* ===== PASS 320 — machines selection =====
+   In the machines band, selection blocks in
+   the console's signal orange on black — the
+   readout's spine colour turned highlight,
+   closing the selection set: every chromatic
+   band on the page now selects in its own
+   colours. Three hundred and twenty. */
+body.t-gloss .era-source ::selection{
+  background:#f60; color:#000}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss .hero h1 .alt,.reroll.pl-spin,#grid.pl-shuffle .card,
