@@ -54,7 +54,7 @@ function check(name, cond, extra) {
       oldGone: !document.querySelector('[data-toy="mini-mines"]') && !window.__toys.miniMines
     };
   });
-  check("arcade: 4 toys mounted", a.toysMounted === 4, a.toysMounted);
+  check("arcade: 3 toys mounted", a.toysMounted === 3, a.toysMounted);
   check("arcade: title is MINESWEEPER", a.title === "MINESWEEPER", a.title);
   check("arcade: 81 cells", a.cells === 81, a.cells);
   check("arcade: counter starts 010", a.counter === "010", a.counter);
