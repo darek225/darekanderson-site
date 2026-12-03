@@ -340,4 +340,16 @@
       setTimeout(function () { openPop("notice", n[0], n[1], n[2], n[3]); }, 1100);
     }
   }
+
+  /* ---------- CD follows-you mini-deck (cd-follows pass) ----------
+     Loads assets/cd-follows.js on every page the shell runs on.
+     The script is inert unless a CD Room listening session is
+     live in sessionStorage: no session, no deck, no audio. On
+     cds.html itself it runs the observer/takeover side instead.
+     Same base-path pattern as everything else in this file. */
+  (function loadCdFollows() {
+    var s = document.createElement("script");
+    s.src = base + "assets/cd-follows.js";
+    document.head.appendChild(s);
+  })();
 })();
