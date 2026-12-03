@@ -223,6 +223,8 @@ function ffdPoint(x,y,z,P){
 
 /* ================= control points: world + clip ================= */
 var cpWorld=new Float32Array(NP*3);   /* after anchor scale + FFD, model space */
+var cpWorldW=new Float32Array(NP*3);  /* world space: R * cpWorld + POS (the firmware's particle space) */
+var modelR=null;                      /* rotation rows saved by buildMVP */
 var cpClip=new Float32Array(NP*4);    /* after MVP, homogeneous clip space */
 var mvp=new Float32Array(16);         /* row-major 4x4, clip = M * [x y z 1] */
 function buildMVP(aspect,preset){
@@ -231,6 +233,7 @@ function buildMVP(aspect,preset){
   var R=[co+ax*ax*ic,      ax*ay*ic-ax*0-az*si,  ax*az*ic+ay*si,
          ay*ax*ic+az*si,  co+ay*ay*ic,          ay*az*ic-ax*si,
          az*ax*ic-ay*si,  az*ay*ic+ax*si,       co+az*az*ic];
+  modelR=R;
   /* M = translate(POS) * R ; V = translate(0,0,-2) ; P as documented.
      Combined W = P * V * M applied on CPU. */
   var fx=2.00569/Math.max(aspect,0.05), fy=2.00569;
@@ -261,6 +264,20 @@ function buildControlPoints(src,preset){
     var s=anchorScale(x,preset.ffdP1);
     var w=ffdPoint(x,y*s,z*s,preset);
     cpWorld[j*3]=w[0]; cpWorld[j*3+1]=w[1]; cpWorld[j*3+2]=w[2];
+    /* world space for the particle system: on the console, emission
+       reads the wave vertices converted back to world space (inverse
+       camera), so particles live downstream of the model transform.
+       Feeding the emitter model-space points instead puts the dust
+       field in the sheet's local frame — most of it lands behind or
+       beside the camera and the near-camera fraction renders as huge
+       defocused discs (measured, bg-realism lane: 665/2037 behind
+       the camera, on-screen quad heights p50 12 px / p99 58 px at
+       720p, vs the console's 1-4 px specks in the wave slab). */
+    if(modelR){
+      cpWorldW[j*3]  =modelR[0]*w[0]+modelR[1]*w[1]+modelR[2]*w[2]+POS[0];
+      cpWorldW[j*3+1]=modelR[3]*w[0]+modelR[4]*w[1]+modelR[5]*w[2]+POS[1];
+      cpWorldW[j*3+2]=modelR[6]*w[0]+modelR[7]*w[1]+modelR[8]*w[2]+POS[2];
+    }
   }
   for(j=0;j<NP;j++){
     var X=cpWorld[j*3], Y=cpWorld[j*3+1], Z=cpWorld[j*3+2], k=j*4;
@@ -270,8 +287,9 @@ function buildControlPoints(src,preset){
     cpClip[k+3]=mvp[12]*X+mvp[13]*Y+mvp[14]*Z+mvp[15];
   }
 }
-/* CPU mirror of the surface in world space (decimated 32x32 of the
-   128x128 grid) — the particle emitter samples births from here. */
+/* CPU mirror of the surface in WORLD space (decimated 32x32 of the
+   128x128 grid) — the particle emitter samples births from here, as
+   the firmware emits from world-space wave vertices. */
 var MIR=32, mirCur=new Float32Array(MIR*MIR*3), mirPrev=new Float32Array(MIR*MIR*3);
 function bsBasis(t){
   var t2=t*t, t3=t2*t;
@@ -288,7 +306,7 @@ function buildMirror(){
     for(b=0;b<4;b++) for(a=0;a<4;a++){
       ci=((sy+b)*N+(sx+a))*3;
       var w=bx[a]*by[b];
-      px+=w*cpWorld[ci]; py+=w*cpWorld[ci+1]; pz+=w*cpWorld[ci+2];
+      px+=w*cpWorldW[ci]; py+=w*cpWorldW[ci+1]; pz+=w*cpWorldW[ci+2];
     }
     var o=(gy*MIR+gx)*3;
     mirCur[o]=px; mirCur[o+1]=py; mirCur[o+2]=pz;
@@ -566,7 +584,7 @@ function initGL(){
     "float dayWin(float c){ return 0.5*(1.0+tanh(0.01*(c-600.0)))*0.5*(1.0+tanh(0.01*(1800.0-c))); }\n"+
     "vec3 monthCol(vec3 dT,vec3 dB,vec3 nT,vec3 nB,vec3 glow,float v,vec2 uv){\n"+
     " float w=dayWin(uDayClock);\n"+
-    " vec3 day=mix(dB,dT,pow(v,1.2));\n"+
+    " vec3 day=mix(dB,dT,pow(v,1.2))*exp(-6.4*v*(1.0-w));\n"+
     " float th=(uDayClock-600.0)*3.14159/1200.0;\n"+
     " vec2 g1=vec2(0.5+0.38*sin(th),0.16+0.10*cos(th));\n"+
     " float dd1=length((uv-g1)*vec2(1.6,1.0));\n"+
@@ -806,7 +824,15 @@ function drawFrame(w,h,pal,preset,date){
   var dim=new Date(date.getFullYear(),date.getMonth()+1,0).getDate();
   var monthTime=((date.getDate()-1+(hours/24))/dim)*30;
   var bu=backdropUniforms(pal,date);
-  var tint=hsl2rgb(pal.hW,Math.min(88,pal.s+10),58);
+  /* Wave light is ACHROMATIC in the firmware: BACKGROUND.mnu's wave
+     gradient colours 3/4 are the scalar ramp 0.847 -> 0.925 (applied
+     in the composite), and the encoded light itself carries no hue —
+     the silk takes its colour from the backdrop it adds over. The
+     first build tinted the light with a saturated palette colour at
+     58% lightness, double-colouring the sheet into a translucent
+     plastic look. White here; particles' _Color is likewise ~white
+     under the iridescent matcap term. */
+  var tint=[1,1,1];
   /* 1. wave into its own buffer, additive, no depth */
   gl.bindFramebuffer(gl.FRAMEBUFFER,FBO.wave.fbo);
   gl.viewport(0,0,w,h);
@@ -920,18 +946,44 @@ function glareWeights(){
   return out;
 }
 function backdropSet(p){
-  /* Lightness levels are part of the month-texture substitution:
-     the firmware's backdrop textures are full theme colours that
-     sit well above the tone curve's -1/16 black offset (wave light
-     medians ~0.03 only read over a mid-level backdrop). The site
-     palette supplies the hues; day levels are XMB-plausible
-     mid-tones, night stays near-black as on the console. */
+  /* Lightness/saturation STRUCTURE fitted from the console's actual
+     month textures (faquino's gradient fits of the 24 DDS files,
+     Nagare repo ps3xmbwave/background-gradients-{day,night}.js; the
+     texture pixels themselves were never published, the fits are the
+     evidence). The site palette still supplies the hues (deviation 1
+     substitution); what changed is the levels, which the first build
+     set by feel and got wrong in both directions:
+     - DAY textures are bright, near-uniform, fully saturated fields
+       (Dec (236,68,45)->(214,63,43); Aug (0,0,95)->(33,217,255)):
+       dominant channel 0.85-1.0, L 50-58%, S 75-100%. Ours shipped
+       L 30/42% at ~0.55x saturation — a dim grey wash (measured
+       screen profile: flat (46,38,98)->(62,47,146) top to bottom).
+     - NIGHT textures are a bottom-anchored ramp: the month colour
+       at ~60% of its day strength along the bottom edge (Dec
+       (157,59,44), Oct (216,142,0)) falling to BLACK at the top —
+       the console flips the stored v, putting the bright band at
+       the bottom where the wave flies. Ours shipped L 3%/6% —
+       near-black everywhere, so the night wave had no lit backdrop
+       to read over and vanished (the firmware's "golden night wave"
+       is exactly this bottom light + the tone curve's -1/16 offset).
+     Values below are texture-space (pre-tone), as fitted. */
+  var daySat=Math.min(95, p.s*1.25+10), nightSat=Math.min(90, p.s*1.1);
+  /* back_colours0 does not composite the raw texture: it scales the
+     value by the day/night LIGHT level first — a base of +0.6 under
+     the moving glows on the day side, and on the night side a floor
+     at NIGHT WHIT BIAS 0.513834. Feeding texture values unscaled
+     blows the day field out to neon (measured: flat (0,235,242)
+     cyan at the noon pin). The scales below are that light level;
+     cross-check: the Nagare demo's October-night bottom colour
+     solves to a 0.59-0.66 scale on the fitted (216,142,0) texture
+     bottom through the night tone (exposure 1.41, -1/16 offset). */
+  function sc(c,f){ return [c[0]*f, c[1]*f, c[2]*f]; }
   return {
-    dayTop:  hsl2rgb(p.hG, p.s*0.50, 30),
-    dayBot:  hsl2rgb(p.hG, p.s*0.62, 42),
-    nightTop:hsl2rgb(p.hG, p.s*0.45, 3),
-    nightBot:hsl2rgb(p.hG, p.s*0.55, 6),
-    glow:    hsl2rgb(p.hG, Math.min(90,p.s*0.9), 30)
+    dayTop:  sc(hsl2rgb(p.hG, daySat, 50), 0.62),
+    dayBot:  sc(hsl2rgb(p.hG, daySat, 56), 0.62),
+    nightTop:sc(hsl2rgb(p.hG, p.s*0.5, 1.5), 0.60),
+    nightBot:sc(hsl2rgb(p.hG, nightSat, 36), 0.60),
+    glow:    sc(hsl2rgb(p.hG, Math.min(92,p.s*1.1), 38), 0.62)
   };
 }
 function backdropUniforms(pal,date){
@@ -1048,7 +1100,7 @@ function render(sceneCv,tSec,pal){
   if(window.__bgTest){ try{ window.__bgTest.renderer="wave-faithful"; }catch(e){} }
   return true;
 }
-window.__bgFaithful={ render:render, version:"bg-faithful-1" };
+window.__bgFaithful={ render:render, version:"bg-faithful-2" };
 window.__bgFaithfulTest={
   params:function(){ return lastPreset; },
   alive:function(){ return pAlive; },
