@@ -17,6 +17,25 @@
   if (path.indexOf("/work/") !== -1) page = "work/" + page;
   var isHome = page === "index.html";
 
+  /* ---------- session trail (hero-memory pass) ----------
+     The home page's Pip-Boy DATA tab renders a SESSION LOG from
+     this trail: the pages visited this session, in order. It
+     records the page path + a timestamp ONLY, into sessionStorage,
+     in this browser only — nothing is transmitted anywhere, and it
+     dies with the tab session. Consecutive duplicates collapse (a
+     reload is not a new visit). Fully guarded: storage failing
+     must never break a page, so everything sits in try/catch. */
+  try {
+    var trail = [];
+    try { trail = JSON.parse(sessionStorage.getItem("pip-trail") || "[]") || []; } catch (e) { trail = []; }
+    if (!Array.isArray(trail)) trail = [];
+    if (!trail.length || trail[trail.length - 1].p !== page) {
+      trail.push({ p: page, t: Date.now() });
+      if (trail.length > 80) trail = trail.slice(trail.length - 80);
+      try { sessionStorage.setItem("pip-trail", JSON.stringify(trail)); } catch (e) {}
+    }
+  } catch (e) {}
+
   /* ---------- slim top nav, only where the page has none ---------- */
   if (!document.querySelector(".kit-top, .site-nav")) {
     var top = document.createElement("header");

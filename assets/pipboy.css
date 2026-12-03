@@ -128,6 +128,22 @@
 .era-fallout .pip-entry p:last-child{margin-bottom:0}
 .era-fallout .pip-entry-cta .btn{margin:2px 8px 2px 0}
 
+/* ---------- DATA session log (hero-memory) ---------- */
+.era-fallout .pip-session-title{margin-top:20px}
+.era-fallout .pip-device.pip-on .pip-session{
+  border:2px solid #3a5f3a;background:#0d180d;padding:6px 16px;
+}
+.era-fallout .pip-session-list{list-style:none;margin:0;padding:0}
+.era-fallout .pip-session-row{
+  color:#a9e8ae;letter-spacing:1px;padding:7px 0;
+  border-bottom:1px dashed rgba(58,95,58,.6);
+}
+.era-fallout .pip-session-row:last-child{border-bottom:0}
+.era-fallout .pip-session-empty{
+  color:#63d573;font-size:13px;letter-spacing:2px;
+  text-transform:uppercase;margin:8px 0;
+}
+
 /* ---------- bottom status bar ---------- */
 .era-fallout .pip-statusbar{
   display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;
