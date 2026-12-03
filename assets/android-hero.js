@@ -31,8 +31,8 @@
      exactly on the clicked item (calibrated contact point + solved
      zoom/translate, see computeAim), the item gets its pressed
      highlight at the contact timestamp (1800ms), then: page items
-     fade out (~400ms) and navigate, anchor items smooth-scroll,
-     CONTACT replays the click into kit.js's popup. Destination pages
+     (CONTACT included: contact.html) fade out (~400ms) and navigate,
+     anchor items smooth-scroll. Destination pages
      fade in via the shared pass3.css body animation. Reduced motion /
      data-saver: no interception at all. Clip not loaded: fade only.
    Triggers:
@@ -150,7 +150,28 @@
    out over the spoke's neutral head and back in over its tail
    through the unchanged bridge machinery. idle.mp4 stays in the
    repo, unloaded at rest; SRC.idle / REST_SEQ keep the name
-   "idle" for the rest state and its new-base bookkeeping. */
+   "idle" for the rest state and its new-base bookkeeping.
+   Hero-animated amendment (Dec 2, Darek: "hovering my mouse
+   around shouldnt make me react only clicks"): ALL cursor-driven
+   reaction is removed. The lerped gaze-follow transform on
+   #ah-gaze is gone (the wrapper is never transformed), the
+   discrete look clips no longer fire on pointer zone ENTRY
+   (evalZone and the zone pointermove listener are deleted), and
+   the #ah-screen cursor drift is gone (the screen keeps only its
+   static framing scale and the click-driven aim tween). Clicks
+   and taps are the only pointer input that makes him react:
+   pointerdown pokes (zoneOf) and menu clicks (reach-poke) are
+   unchanged, and the ambient family still fires looks on the
+   calm schedule. The cursor still drives CHROME only: the glass
+   sheen vars (--sheen-x/--sheen-y) keep tracking it, and the
+   ambient light sampler still reads the scene, never the cursor.
+   The still-life layer is reconciled with the gaze's retirement:
+   its parallax was driven by the same gaze state, so the parallax
+   is retired with it (the subject/backdrop layers sit at zero
+   offset, where the composite IS the photograph); the stack's
+   time-driven breathing and light drift remain its rest life
+   while the photograph is the rest state. Full record:
+   HERO_ANIMATED_REPORT.md. */
 (function(){
 "use strict";
 var win=document.getElementById("ah-window"); if(!win) return;
@@ -161,12 +182,13 @@ var screen=document.getElementById("ah-screen"),
    #ah-life re-composites the photograph from a backdrop plate and a
    subject cutout (split offline; at zero offset the composite IS the
    photograph, recomposite MAD 0.14 at 156x88). At rest it fades in
-   over #ah-still and carries motion at the edge of perception: the
-   subject drifts a few px against the backdrop on the same lerped
-   gaze state as the whisper gaze (ONE RIGID LAYER — translate only,
-   no warp anywhere), and breathes 1.000->1.008 on an 8s ease about
-   a low origin (the chest), with a matching ~1px rise. A slow
-   screen-blend glow drifts the light by ~1-2%. Every bridge calls
+   over #ah-still and carries motion at the edge of perception: it
+   breathes 1.000->1.008 on an 8s ease about a low origin (the
+   chest), with a matching ~1px rise, and a slow screen-blend glow
+   drifts the light by ~1-2%. (The original build also drifted the
+   subject a few px against the backdrop on the gaze state;
+   hero-animated retired the gaze, and the parallax with it — the
+   layers now sit at zero offset permanently.) Every bridge calls
    setLife(false) FIRST: the stack fades out and its amplitude eases
    to zero while the plain still is still up, so the still<->clip
    boundary that follows is byte-for-byte the shipped one. Under
@@ -198,9 +220,10 @@ function lifeStep(){
   var b=(Math.sin((now%8000)/8000*Math.PI*2-Math.PI/2)+1)/2; /* 0..1, 8s breath */
   lifeBreathV=b;
   if(lifeBreath) lifeBreath.style.transform="translateY("+(-1.2*lifeAmp*b).toFixed(2)+"px) scale("+(1+0.008*lifeAmp*b).toFixed(4)+")";
-  lifePar.x=gz.x*3*lifeAmp; lifePar.y=gz.y*2*lifeAmp;
-  if(lifeSubj) lifeSubj.style.transform="translate3d("+lifePar.x.toFixed(2)+"px,"+lifePar.y.toFixed(2)+"px,0)";
-  if(lifeBg) lifeBg.style.transform="translate3d("+(-gz.x*1.2*lifeAmp).toFixed(2)+"px,"+(-gz.y*0.8*lifeAmp).toFixed(2)+"px,0)";
+  /* hero-animated: the gaze-driven parallax is retired (the layers
+     sit at zero offset; lifePar stays {0,0} so the test surface
+     keeps reporting the truth). Breathing + glow above are
+     time-driven and remain the stack's rest life. */
   if(lifeGlow) lifeGlow.style.opacity=(lifeAmp*(0.03+0.02*Math.sin(now/23000*Math.PI*2))).toFixed(3);
 }
 if(!vids[0]) return;
@@ -300,14 +323,13 @@ function active(){return vids[cur];} function idleEl(){return vids[1-cur];}
 window.__androidTest={
   state:function(){return {current:current,busy:busy,pending:pending,queued:queued,bridging:bridging,pstate:pstate,spokesStarted:spokesStarted,dropped:droppedReqs,stillOn:!!(still&&still.classList.contains("ah-on")),onA:!!(vids[0]&&vids[0].classList.contains("ah-on")),onB:!!(vids[1]&&vids[1].classList.contains("ah-on")),outPaused:!!(vids[1-cur]&&vids[1-cur].paused),lastAmbient:lastAmbient,lastPokeEnd:lastPokeEnd,reach:{startedAt:reachStartedAt,contactAt:reachContactAt,ended:reachEnded},aim:{x:aimTgt.x,y:aimTgt.y,z:aimTgt.z,on:aimOn},playing:!active().paused,src:(active().currentSrc||"").split("/").pop(),restIdx:restIdx,hubSeg:hubSeg,stillSrc:still?String(still.getAttribute("src")||"").split("/").pop():""};},
   rest:function(){return {idx:restIdx,seg:hubSeg,seq:REST_SEQ.slice()};},
-  calm:function(){return {seq:REST_SEQ.slice(),ambientMin:AMBIENT_MIN_MS,ambientMax:AMBIENT_MAX_MS,gazeRot:GAZE_ROT,gazeTrans:GAZE_TRANS,gazeLerp:GAZE_LERP,gazeDead:GAZE_DEAD,gazeStillMs:GAZE_STILL_MS};},
+  calm:function(){return {seq:REST_SEQ.slice(),ambientMin:AMBIENT_MIN_MS,ambientMax:AMBIENT_MAX_MS};},
   log:function(){return log.slice();},
   poke:function(zone){ return requestSpoke(zone==="left"?"poke-left":zone==="right"?"poke-right":zone==="top"?"poke-top":"poke-nose", true); },
   look:function(dir){ return requestSpoke(dir==="left"?"look-left":"look-right", false); },
   ambientNow:function(){ return fireAmbient(); },
   pickAmbient:function(){ return pickAmbient(); },
   aimFor:function(el){ return computeAim(el); },
-  gaze:function(){ return {x:gz.x,y:gz.y,tx:tx,ty:ty}; },
   life:function(){ return {on:lifeOn,amp:lifeAmp,breath:lifeBreathV,parX:lifePar.x,parY:lifePar.y,el:!!lifeEl}; },
   step:function(n){ for(var i=0;i<(n||1);i++) frameStep(); },
   glitch:function(){ return glitchOnce(150); },
@@ -803,27 +825,13 @@ function requestSpoke(name, isPoke){
   droppedReqs++; log.push("drop:"+name); return false;
 }
 /* ---------- triggers ----------
-   pointermove ONLY records (rAF-coalesced by construction: the values
-   are read once per frame in frameStep). Zone evaluation also happens
-   per frame: a look clip fires only on zone ENTRY (the candidate zone
-   changes into a far region), with a >=1.2s cooldown between zone
-   looks, and only from IDLE — the state machine drops it otherwise.
-   Continuous following is the gaze transform's job, never clips. */
-var zoneCand=null, zoneName=null, zoneOverLink=false, lastZoneAt=0;
-win.addEventListener("pointermove",function(e){
-  var r=win.getBoundingClientRect();
-  var fx=(e.clientX-r.left)/r.width, fy=(e.clientY-r.top)/r.height;
-  zoneOverLink=!!(e.target&&e.target.closest&&e.target.closest("a"));
-  zoneCand = fx<.30 ? "look-left" : fx>.70 ? "look-right" : fy<.16 ? "look-up" : fy>.84 ? "look-down" : null;
-});
-function evalZone(){
-  if(zoneCand===zoneName) return;
-  var entered=zoneCand; zoneName=zoneCand;
-  if(!entered||reduce||zoneOverLink) return;
-  var t=Date.now();
-  if(t-lastZoneAt<1200) return;
-  if(requestSpoke(entered,false)) lastZoneAt=t;
-}
+   hero-animated (Darek: "hovering my mouse around shouldnt make me
+   react only clicks"): pointer movement NEVER makes him react.
+   The zone-entry look triggers and their pointermove listener are
+   deleted; the only pointer input that starts a spoke is a CLICK
+   (pointerdown -> zoneOf -> poke) or a menu click (reach-poke).
+   Look clips now play only when the ambient scheduler or the test
+   surface asks for them. */
 function zoneOf(e){
   var r=win.getBoundingClientRect();
   var fx=(e.clientX-r.left)/r.width, fy=(e.clientY-r.top)/r.height;
@@ -850,31 +858,20 @@ function ripple(x,y){
   r.style.left=x+"px"; r.style.top=y+"px"; win.appendChild(r);
   setTimeout(function(){r.remove();},650);
 }
-var tx=0,ty=0,cx=0,cy=0,lastMove=Date.now();
-/* smooth gaze: lerped wrapper transform on the video/still stack.
-   HERO-CALM: the gain is cut to a whisper — rotateY/rotateX
-   <= 0.8deg, translate <= 2px, lerp 0.04/frame. A centre dead zone
-   (|t| < 0.15) reads as zero, and once the pointer has been still
-   for 300ms the target decays to zero: he does not track a frozen
-   cursor or tremble with hand jitter. Touch devices get no gaze
-   layer at all (coarse pointer, or a touch pointermove). The
-   target is still forced to zero while aiming / reaching so the
-   reach-poke geometry stays exact. */
-var GAZE_ROT=0.8, GAZE_TRANS=2, GAZE_LERP=0.04, GAZE_DEAD=0.15, GAZE_STILL_MS=300;
+var tx=0,ty=0,cx=0,cy=0;
+/* hero-animated: the smoothed cursor state below now feeds ONLY the
+   glass sheen (chrome, not him). The gaze-follow transform on
+   #ah-gaze, the gaze-driven screen drift, the stillness decay and
+   the life parallax that used to read this state are all retired;
+   #ah-gaze is never transformed again. Touch input never fed the
+   sheen and still doesn't. */
 var coarsePointer=!!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
-var gazeEl=document.getElementById("ah-gaze"), gz={x:0,y:0};
 window.addEventListener("pointermove",function(e){
-  if(coarsePointer || (e&&e.pointerType==="touch")) return; /* no gaze on touch */
-  tx=(e.clientX/window.innerWidth-.5)*2; ty=(e.clientY/window.innerHeight-.5)*2; lastMove=Date.now();
+  if(coarsePointer || (e&&e.pointerType==="touch")) return; /* sheen is a fine-pointer nicety */
+  tx=(e.clientX/window.innerWidth-.5)*2; ty=(e.clientY/window.innerHeight-.5)*2;
 });
 function frameStep(){
-  evalZone();
   cx+=(tx-cx)*.045; cy+=(ty-cy)*.045;
-  var aimingNow=aimAnim||Math.abs(aimCur.x)>0.4||Math.abs(aimCur.y)>0.4||Math.abs(aimCur.z-BASE_SCALE)>0.004;
-  var gazeOff=aimingNow||pstate===S_REACH||coarsePointer||(Date.now()-lastMove>GAZE_STILL_MS);
-  var gtx2=gazeOff?0:(Math.abs(tx)<GAZE_DEAD?0:tx), gty2=gazeOff?0:(Math.abs(ty)<GAZE_DEAD?0:ty);
-  gz.x+=(gtx2-gz.x)*GAZE_LERP; gz.y+=(gty2-gz.y)*GAZE_LERP;
-  if(gazeEl) gazeEl.style.transform="rotateY("+(gz.x*GAZE_ROT).toFixed(3)+"deg) rotateX("+(-gz.y*GAZE_ROT).toFixed(3)+"deg) translate3d("+(gz.x*GAZE_TRANS).toFixed(2)+"px,"+(gz.y*GAZE_TRANS).toFixed(2)+"px,0)";
   if(screen){
     var aiming=aimAnim||Math.abs(aimCur.x)>0.4||Math.abs(aimCur.y)>0.4||Math.abs(aimCur.z-BASE_SCALE)>0.004;
     if(aiming){
@@ -898,7 +895,7 @@ function frameStep(){
     } else {
       aimOn=false;
       screen.style.transition="";
-      screen.style.transform="translate("+(cx*3)+"px,"+(cy*2)+"px) rotate("+(cx*.2)+"deg) scale(1.05)"; /* hero-calm: screen follow cut to a drift (was 10px/7px/0.7deg) */
+      screen.style.transform="scale(1.05)"; /* static framing scale only — the cursor drift is retired (hero-animated) */
       if(win&&win.style){ win.style.setProperty("--aimpx","0px"); win.style.setProperty("--aimpy","0px"); }
     }
   }

@@ -1,0 +1,211 @@
+{
+  "scrollW": 1265,
+  "innerW": 1280,
+  "docOverflow": -15,
+  "kitTop": {
+    "rect": {
+      "x": 0,
+      "y": 23.25,
+      "width": 1265,
+      "height": 81.25,
+      "top": 23.25,
+      "right": 1265,
+      "bottom": 104.5,
+      "left": 0
+    },
+    "background-color": "rgba(0, 0, 0, 0)",
+    "border-radius": "0px",
+    "box-shadow": "none",
+    "backdrop-filter": "none"
+  },
+  "navA": {
+    "rect": {
+      "x": 344.5028076171875,
+      "y": 40.22249984741211,
+      "width": 80.619384765625,
+      "height": 49.304996490478516,
+      "top": 40.22249984741211,
+      "right": 425.1221923828125,
+      "bottom": 89.52749633789062,
+      "left": 344.5028076171875
+    },
+    "font-family": "\"SCE-PS3 Rodin LATIN\", Rodin, Frutiger, \"Myriad Pro\", \"Source Sans 3\", \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+    "font-weight": "300",
+    "font-size": "15px",
+    "color": "rgb(255, 255, 255)",
+    "background-color": "rgba(0, 0, 0, 0)",
+    "border-top-width": "2px",
+    "letter-spacing": "0.75px"
+  },
+  "navText": [
+    "▣Work",
+    "✎Notes",
+    "§Study",
+    "❧Story",
+    "▤Resume",
+    "⌂Contact",
+    "⌂Search",
+    "⌂CD Rack",
+    "⌂Arcade"
+  ],
+  "p3clock": {
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "display": "none"
+  },
+  "xmbClock": {
+    "text": "12/2 23:54",
+    "style": {
+      "rect": {
+        "x": 1170.09375,
+        "y": 153.875,
+        "width": 85.90625,
+        "height": 23.25,
+        "top": 153.875,
+        "right": 1256,
+        "bottom": 177.125,
+        "left": 1170.09375
+      },
+      "font-family": "\"SCE-PS3 Rodin LATIN\", Rodin, Frutiger, \"Myriad Pro\", \"Source Sans 3\", \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+      "font-size": "15px",
+      "color": "rgba(255, 255, 255, 0.94)"
+    }
+  },
+  "ahMenu": {
+    "rect": {
+      "x": 26,
+      "y": 436.328125,
+      "width": 200,
+      "height": 353.546875,
+      "top": 436.328125,
+      "right": 226,
+      "bottom": 789.875,
+      "left": 26
+    },
+    "background-color": "rgba(0, 0, 0, 0)",
+    "clip-path": "none",
+    "box-shadow": "none",
+    "backdrop-filter": "none"
+  },
+  "ahMenuA": {
+    "rect": {
+      "x": 28,
+      "y": 479.125,
+      "width": 190,
+      "height": 38.34375,
+      "top": 479.125,
+      "right": 218,
+      "bottom": 517.46875,
+      "left": 28
+    },
+    "font-family": "\"SCE-PS3 Rodin LATIN\", Rodin, Frutiger, \"Myriad Pro\", \"Source Sans 3\", \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+    "font-weight": "300",
+    "font-size": "17px",
+    "color": "rgba(255, 255, 255, 0.8)",
+    "letter-spacing": "0.85px"
+  },
+  "ahMenuText": [
+    "01Work",
+    "02News",
+    "03Project Updates",
+    "04Businesses",
+    "05Notes",
+    "06Story",
+    "07Resume",
+    "08Contact"
+  ],
+  "ahHead": "Main Menu",
+  "ahMi": {
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "display": "none"
+  },
+  "ahScroll": {
+    "rect": {
+      "x": 588.984375,
+      "y": 806.8026123046875,
+      "width": 102.03125,
+      "height": 34.59375,
+      "top": 806.8026123046875,
+      "right": 691.015625,
+      "bottom": 841.3963623046875,
+      "left": 588.984375
+    },
+    "font-family": "\"SCE-PS3 Rodin LATIN\", Rodin, Frutiger, \"Myriad Pro\", \"Source Sans 3\", \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+    "display": "block",
+    "clip-path": "none"
+  },
+  "kicker": {
+    "rect": {
+      "x": 14,
+      "y": 969.875,
+      "width": 1237,
+      "height": 18.59375,
+      "top": 969.875,
+      "right": 1251,
+      "bottom": 988.46875,
+      "left": 14
+    },
+    "font-family": "\"SCE-PS3 Rodin LATIN\", Rodin, Frutiger, \"Myriad Pro\", \"Source Sans 3\", \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+    "color": "rgba(255, 255, 255, 0.8)",
+    "letter-spacing": "4.08px"
+  },
+  "h1": {
+    "rect": {
+      "x": 42.5,
+      "y": 998.46875,
+      "width": 676.734375,
+      "height": 246.9375,
+      "top": 998.46875,
+      "right": 719.234375,
+      "bottom": 1245.40625,
+      "left": 42.5
+    },
+    "font-family": "\"SCE-PS3 Rodin LATIN\", Rodin, Frutiger, \"Myriad Pro\", \"Source Sans 3\", \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+    "font-weight": "300",
+    "color": "rgb(255, 255, 255)"
+  },
+  "heroSub": {
+    "rect": {
+      "x": 42.5,
+      "y": 1257.40625,
+      "width": 498.3125,
+      "height": 105.5625,
+      "top": 1257.40625,
+      "right": 540.8125,
+      "bottom": 1362.96875,
+      "left": 42.5
+    },
+    "font-family": "\"SCE-PS3 Rodin LATIN\", Rodin, Frutiger, \"Myriad Pro\", \"Source Sans 3\", \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+    "color": "rgb(255, 255, 255)"
+  },
+  "burst": {
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "display": "none"
+  }
+}

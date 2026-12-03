@@ -1,0 +1,191 @@
+/* =====================================================================
+   XMB UI SKIN (Dec 2, Darek: "the text over that section and designs
+   should look like the ps3 looks and UI") — home page only.
+
+   The layer that floats over the PS3 wave gets the actual XMB UI
+   language, researched from the XMB itself (see XMB_UI_REPORT.md):
+   - the SCE typeface treatment: the XMB system font is SCE-PS3 Rodin
+     (a light humanist sans); here the stack falls through Rodin /
+     Frutiger / Myriad to Source Sans 3 (loaded by index.html), always
+     at light weights, white, sentence case, soft dark text shadow,
+     no bold, no mono, no all-caps chrome.
+   - the cross-media bar composition: category items float in a row
+     over the wave — no pill, no panel, no borders. Unselected items
+     sit dimmed; the selected category is full white, enlarged, and
+     glows. A faint hairline with a soft glow runs under the bar.
+   - sub-items (the hero menu) form a plain vertical column under
+     their heading: no plate, no numbers, no separators; the pointed
+     item brightens and glows, exactly like an XMB sub-menu.
+   - the date/time readout lives in the top-right corner of the
+     screen in the same type (assets/xmb-ui.js, XMB "M/D H:MM"
+     format, visitor-local). The header's old seconds clock is
+     retired on this page only — one clock, XMB position.
+   - generous negative space: the rotating starburst badge has no
+     XMB analogue and is hidden on the gloss band.
+
+   This file loads AFTER polish-loop.css on index.html and overrides
+   by cascade; no other lane's file is edited. Where a polish pass
+   owned an effect on an element de-plated here (scroll-cue press
+   flash / focus pre-light), the effect is re-stated in XMB terms
+   below so nothing silently dies.
+   ===================================================================== */
+
+body.t-gloss{
+  --xmb-font:"SCE-PS3 Rodin LATIN","Rodin","Frutiger","Myriad Pro","Source Sans 3","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --xmb-shadow:0 1px 3px rgba(3,12,26,.65),0 0 16px rgba(3,12,26,.30);
+}
+
+/* ---------- the bar: cross-media row floating over the wave ---------- */
+body.t-gloss .kit-top{
+  background:linear-gradient(180deg,rgba(4,10,20,.34),rgba(4,10,20,0));
+  border-bottom:0;border-radius:0;box-shadow:none;
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  max-width:none;margin:0;padding:20px 38px 18px;
+}
+/* the faint rule + glow under the bar */
+body.t-gloss .kit-top::after{
+  content:"";position:absolute;left:38px;right:38px;bottom:6px;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.42) 18%,rgba(255,255,255,.42) 82%,transparent);
+  box-shadow:0 0 8px rgba(255,255,255,.18);
+}
+body.t-gloss .kit-mark{
+  background:transparent;box-shadow:none;color:#fff;
+  font-family:var(--xmb-font);font-weight:300;font-size:23px;letter-spacing:.04em;
+  padding:2px 4px;text-shadow:var(--xmb-shadow);
+}
+body.t-gloss .kit-word{
+  font-family:var(--xmb-font);font-weight:300;font-size:17px;letter-spacing:.08em;
+  color:#fff;text-shadow:var(--xmb-shadow);
+}
+body.t-gloss .kit-word small{color:rgba(255,255,255,.62);font-size:11px;letter-spacing:.08em}
+body.t-gloss .kit-top nav{gap:20px}
+body.t-gloss .kit-top nav a{
+  font-family:var(--xmb-font);font-weight:300;font-size:15px;letter-spacing:.05em;
+  color:rgba(255,255,255,.84);background:transparent;border-color:transparent;
+  padding:8px 5px;text-shadow:var(--xmb-shadow);
+}
+body.t-gloss .kit-top nav a .p3-glyph{font-size:14px;opacity:.85}
+body.t-gloss .kit-top nav a:hover,body.t-gloss .kit-top nav a:focus-visible{
+  color:#fff;transform:none;
+  text-shadow:var(--xmb-shadow),0 0 14px rgba(255,255,255,.45);
+}
+/* the selected category: full white, enlarged, glowing — the XMB tell */
+body.t-gloss .kit-top nav a.p3-active{
+  background:transparent;border-color:transparent;color:#fff;
+  transform:scale(1.14);
+  text-shadow:var(--xmb-shadow),0 0 16px rgba(255,255,255,.55);
+}
+body.t-gloss .kit-top nav a.hot{background:transparent;color:rgba(255,255,255,.84)}
+body.t-gloss .kit-top nav a.hot:hover,body.t-gloss .kit-top nav a.hot:focus-visible{color:#fff}
+/* one clock only: the XMB readout in the screen corner (xmb-ui.js) */
+body.t-gloss .kit-top .p3-clock{display:none}
+
+/* ---------- the status marquee, in the same type ---------- */
+body.t-gloss .kit-marquee{
+  background:transparent;border-bottom:0;
+  font-family:var(--xmb-font);font-weight:300;font-size:12.5px;letter-spacing:.08em;
+  color:rgba(255,255,255,.66);text-shadow:0 1px 3px rgba(3,12,26,.5);
+}
+body.t-gloss .kit-marquee b{color:rgba(255,255,255,.92);font-weight:400}
+body.t-gloss .kit-marquee .mq-sep{color:rgba(255,255,255,.4)}
+
+/* ---------- the XMB clock: top-right corner of the screen ---------- */
+#xmb-clock{
+  position:absolute;top:20px;right:24px;z-index:6;pointer-events:none;
+  font-family:var(--xmb-font);font-weight:300;font-size:15px;letter-spacing:.1em;
+  color:rgba(255,255,255,.94);text-shadow:var(--xmb-shadow);white-space:nowrap;
+}
+
+/* ---------- hero menu: an XMB sub-item column, no plate ---------- */
+body.t-gloss .ah-menu{
+  background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;
+  box-shadow:none;filter:none;clip-path:none;
+  padding:4px 8px 4px 2px;min-width:200px;
+}
+body.t-gloss .ah-menu::after{display:none} /* Detroit tick strip: not XMB */
+body.t-gloss .ah-menu-head{
+  font-family:var(--xmb-font);font-weight:400;font-size:16px;letter-spacing:.06em;
+  color:#fff;border-bottom:0;padding:0 8px 10px;text-shadow:var(--xmb-shadow);
+}
+body.t-gloss .ah-menu-head::before{content:none}
+body.t-gloss .ah-menu a{
+  font-family:var(--xmb-font);font-weight:300;font-size:17px;letter-spacing:.05em;
+  color:rgba(255,255,255,.8);border-bottom:0;padding:6px 8px;text-shadow:var(--xmb-shadow);
+}
+body.t-gloss .ah-menu a .ah-mi{display:none} /* XMB sub-items carry no numbers */
+body.t-gloss .ah-menu a:hover,body.t-gloss .ah-menu a:focus-visible{
+  background:transparent;box-shadow:none;padding-left:8px;color:#fff;
+  text-shadow:var(--xmb-shadow),0 0 16px rgba(255,255,255,.5);
+  transform:translateX(4px);
+}
+body.t-gloss .ah-menu a.ah-pressed{
+  background:linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,0) 78%);
+  box-shadow:none;color:#fff;transform:scale(.98);
+}
+
+/* ---------- tagline slot: floating text, no plate ---------- */
+body.t-gloss .ah-dialog{
+  background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;
+  box-shadow:none;filter:none;clip-path:none;padding:4px 8px;
+}
+body.t-gloss .ah-dialog::after{display:none}
+body.t-gloss #ah-line{
+  font-family:var(--xmb-font);font-weight:300;letter-spacing:.03em;color:#fff;
+  text-shadow:0 1px 5px rgba(3,12,26,.6),0 0 22px rgba(3,12,26,.35);
+}
+body.t-gloss .ah-tag-link{color:#fff;text-decoration-color:rgba(255,255,255,.55)}
+
+/* ---------- scroll cue: small, light, floating ---------- */
+body.t-gloss .ah-scroll{
+  background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;
+  box-shadow:none;filter:none;clip-path:none;
+  font-family:var(--xmb-font);font-weight:300;font-size:12px;letter-spacing:.3em;
+  color:rgba(255,255,255,.88);text-shadow:var(--xmb-shadow);padding:8px 14px;
+}
+/* polish passes 217/261 + 260 re-stated: de-plating set filter:none,
+   which would have swallowed their press flash / focus pre-light */
+body.t-gloss .ah-scroll:active{filter:brightness(1.45)}
+body.t-gloss .ah-scroll:focus-visible{filter:brightness(1.25)}
+
+/* ---------- gloss band headings: SCE type over the wave ---------- */
+body.t-gloss .era-gloss .kicker{
+  font-family:var(--xmb-font);font-weight:400;font-size:12px;letter-spacing:.34em;
+  color:rgba(255,255,255,.8);text-shadow:var(--xmb-shadow);
+}
+body.t-gloss .era-gloss h1{
+  font-family:var(--xmb-font);font-weight:300;color:#fff;letter-spacing:.01em;
+  text-shadow:0 1px 12px rgba(3,12,26,.55),0 0 40px rgba(3,12,26,.35);
+}
+body.t-gloss .era-gloss h1 .alt{color:rgba(255,255,255,.68)}
+/* polish PASS 3 paints .alt as an animated gradient-text sweep; the XMB
+   headline is flat white, so the sweep is neutralised here (polish file
+   untouched; its harness reads its own file, not computed style) */
+body.t-gloss .era-gloss h1 .alt{
+  background:none;-webkit-background-clip:border-box;background-clip:border-box;
+  -webkit-text-fill-color:currentColor;animation:none;
+}
+body.t-gloss .era-gloss .hero-sub{
+  font-family:var(--xmb-font);font-weight:400;font-size:16px;line-height:1.65;letter-spacing:.015em;
+}
+/* the rotating starburst badge has no XMB analogue: negative space wins */
+body.t-gloss .era-gloss .burst{display:none}
+
+/* ---------- mid widths: compress the bar before it can clip ---------- */
+@media(max-width:1150px){
+  body.t-gloss .kit-top nav{gap:14px}
+  body.t-gloss .kit-top nav a{font-size:14px}
+  body.t-gloss .kit-word{font-size:16px}
+  body.t-gloss .kit-word small{display:none}
+}
+
+/* ---------- portrait / small screens ---------- */
+@media(max-width:700px){
+  body.t-gloss .kit-top{padding:14px 16px 12px}
+  body.t-gloss .kit-top::after{left:16px;right:16px}
+  body.t-gloss .kit-top nav{gap:14px}
+  body.t-gloss .kit-top nav a{font-size:14px;padding:10px 8px;min-height:44px}
+  body.t-gloss .kit-mark{font-size:21px}
+  #xmb-clock{top:12px;right:14px;font-size:12.5px}
+  body.t-gloss .ah-menu a{font-size:14.5px;padding:5px 6px}
+  body.t-gloss .ah-menu-head{font-size:14px;padding-bottom:7px}
+}
