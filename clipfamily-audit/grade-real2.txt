@@ -1,0 +1,29 @@
+== real2.mp4: 240 frames ==
+ photo refs: hair=(99,77,66) R-B=33
+ f  0 faceMAD=  4.25 fullMAD= 3.51 hair=(95,73,63) R-B=+32 irisL=(103,60,48) irisR=(96,57,44) warm=True
+ f 10 faceMAD=  6.92 fullMAD= 3.64 hair=(99,77,66) R-B=+32 irisL=(115,68,56) irisR=(99,57,45) warm=True
+ f 20 faceMAD=  9.82 fullMAD= 4.10 hair=(101,80,69) R-B=+32 irisL=(119,71,58) irisR=(101,59,46) warm=True
+ f 30 faceMAD= 13.48 fullMAD= 4.03 hair=(95,71,59) R-B=+35 irisL=(128,76,63) irisR=(118,70,57) warm=True
+ f 40 faceMAD= 18.09 fullMAD= 5.20 hair=(90,65,52) R-B=+38 irisL=(131,79,65) irisR=(120,72,58) warm=False
+ f 50 faceMAD= 18.26 fullMAD= 5.47 hair=(84,58,46) R-B=+39 irisL=(127,76,62) irisR=(123,74,60) warm=True
+ f 60 faceMAD= 27.90 fullMAD= 6.73 hair=(79,53,41) R-B=+39 irisL=(122,72,58) irisR=(137,85,70) warm=False
+ f 70 faceMAD= 27.32 fullMAD= 6.85 hair=(80,52,40) R-B=+40 irisL=(124,72,60) irisR=(133,81,67) warm=False
+ f 80 faceMAD= 21.85 fullMAD= 6.13 hair=(82,55,42) R-B=+40 irisL=(121,72,62) irisR=(117,71,58) warm=True
+ f 90 faceMAD= 14.60 fullMAD= 5.14 hair=(84,58,45) R-B=+39 irisL=(112,67,56) irisR=(108,64,51) warm=True
+ f100 faceMAD=  8.54 fullMAD= 3.78 hair=(94,70,59) R-B=+35 irisL=(113,67,55) irisR=(104,61,48) warm=True
+ f110 faceMAD= 10.06 fullMAD= 3.58 hair=(102,80,70) R-B=+32 irisL=(117,70,58) irisR=(103,59,46) warm=True
+ f120 faceMAD=  8.91 fullMAD= 4.05 hair=(96,74,62) R-B=+34 irisL=(127,75,63) irisR=(115,68,54) warm=True
+ f130 faceMAD= 15.20 fullMAD= 4.75 hair=(93,69,58) R-B=+36 irisL=(130,77,64) irisR=(120,71,58) warm=True
+ f140 faceMAD= 15.40 fullMAD= 5.14 hair=(88,63,51) R-B=+37 irisL=(120,71,59) irisR=(109,64,51) warm=True
+ f150 faceMAD= 20.39 fullMAD= 6.00 hair=(80,53,41) R-B=+40 irisL=(116,68,57) irisR=(114,69,56) warm=True
+ f160 faceMAD= 21.60 fullMAD= 6.30 hair=(81,53,41) R-B=+40 irisL=(122,71,60) irisR=(119,71,58) warm=True
+ f170 faceMAD= 15.47 fullMAD= 5.38 hair=(85,59,46) R-B=+39 irisL=(116,69,58) irisR=(108,64,52) warm=True
+ f180 faceMAD= 11.46 fullMAD= 4.51 hair=(87,62,49) R-B=+38 irisL=(112,66,54) irisR=(106,63,50) warm=True
+ f190 faceMAD= 10.24 fullMAD= 3.73 hair=(91,67,55) R-B=+36 irisL=(113,67,56) irisR=(105,63,50) warm=True
+ f200 faceMAD= 11.35 fullMAD= 4.29 hair=(89,64,52) R-B=+37 irisL=(122,73,60) irisR=(117,70,56) warm=True
+ f210 faceMAD= 16.75 fullMAD= 4.99 hair=(89,64,52) R-B=+37 irisL=(121,73,62) irisR=(106,63,51) warm=True
+ f220 faceMAD= 19.52 fullMAD= 5.48 hair=(87,61,49) R-B=+38 irisL=(122,74,63) irisR=(108,65,52) warm=True
+ f230 faceMAD= 20.64 fullMAD= 5.82 hair=(83,56,43) R-B=+40 irisL=(125,74,64) irisR=(115,68,56) warm=True
+ faceMAD mean=15.33 max=27.90 | fullMAD f0=3.51
+ lid: median=0.237 nonblink range=[0.74,1.41]x median, blink frames=0 runs=[] flat=False blink_ok=True
+ GATES: G2(mean<=10,max<=13)=False G3(eyes warm)=False G4(hair warm)=True G5(lid)=False

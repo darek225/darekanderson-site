@@ -9,7 +9,11 @@
    4. Glitch slices for the H1 (CSS animates; this just clones the text).
    5. Targeting computer: SCAN cycles lock-on across the case sections;
       target buttons + section hover drive the HUD readout. All readout
-      facts are copied from this page's own copy. */
+      facts are copied from this page's own copy.
+   6. Gun-sight reticle on the hero playfield (round 4): follows the
+      pointer over the machine-hall plate like the cabinet gun it is.
+      Fine pointers only, never under reduced motion; without JS the
+      reticle stays parked at screen center and the cursor stays. */
 (function () {
   "use strict";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -107,6 +111,23 @@
     field.appendChild(frag);
   });
 
+  /* ---------- 6. gun-sight reticle over the playfield ---------- */
+  var heroFig = document.querySelector(".wc-hero-art");
+  var reticle = heroFig ? heroFig.querySelector(".wc-reticle") : null;
+  if (heroFig && reticle && !reduce &&
+      window.matchMedia && window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    heroFig.classList.add("wc-aim");
+    heroFig.addEventListener("pointermove", function (e) {
+      var r = heroFig.getBoundingClientRect();
+      reticle.style.left = (e.clientX - r.left) + "px";
+      reticle.style.top = (e.clientY - r.top) + "px";
+    });
+    heroFig.addEventListener("pointerleave", function () {
+      reticle.style.left = "";
+      reticle.style.top = "";
+    });
+  }
+
   /* ---------- 5. targeting computer ---------- */
   var readout = document.getElementById("wc-readout");
   var scanBtn = document.getElementById("wc-scan-btn");
@@ -199,6 +220,7 @@
     },
     popups: function () { return document.querySelectorAll(".hire-pill, .pop-veil").length; },
     lock: function (i) { showTarget(i); return readout.children.length > 0 || readout.textContent.length > 0; },
+    reticle: function () { return !!document.querySelector(".wc-reticle"); },
     targets: TARGETS.length
   };
 })();
