@@ -119,7 +119,9 @@ The fidelity capture set was also refreshed by the smoke run.
   live, `still` under reduced-motion emulation, selection walk,
   **390px scrollWidth = 390**, no-JS content complete, zero page
   errors, AA floor 4.89:1.
-- **harness2: PASS 242 FAIL 0. harness3: PASS 42 FAIL 0.**
+- **harness2: PASS 242 FAIL 0. harness3: PASS 41 FAIL 0** on the
+  merged tree (42/0 on this branch pre-merge; the one-count delta
+  rides with the upstream study-plan merge, zero failures both ways).
 - Reduced motion draws one still frame of the corrected orb (smoke
   asserts mode `still`); no-WebGL gets the corrected CSS orb above.
 - No boot animation added. Facts contract untouched (contact.html is
