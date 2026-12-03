@@ -163,6 +163,11 @@ body.t-textbook .nav-link.active{
   background:none;
   border-bottom-color:var(--fm-amber); color:#221d15;
 }
+body.t-textbook .site-nav .nav-link.p3-active{outline:none}
+/* pass3.css outlines the current link (.p3-active) in --accent —
+   on this page a vault-blue box drawn around the STUDY label, one
+   more foreign line in the strip. Same seal as the gradient above:
+   lamp + amber underline carry the state. */
 body.t-textbook .nav-link.active::before{ /* STUDY lamp: lit amber (M2) */
   background:radial-gradient(circle at 40% 40%,#ffe1a8,var(--fm-amber) 62%,#b57a1e);
   box-shadow:0 0 9px rgba(255,182,65,.85),inset 0 -1px 2px rgba(0,0,0,.25)!important;
