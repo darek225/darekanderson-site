@@ -1,0 +1,29 @@
+=== polish-loop ===
+PASS  colophon arrival cycle killed under reduced motion
+
+556 passed, 0 failed
+=== home-polish ===
+HOME POLISH HARNESS: 28 pass, 1 fail
+FAILURES:
+ - D1/D2 geometry sanity (target really is under the chrome): badge over // EST. 2026 kicker
+=== harness3 ===
+FAIL: ambient: never the same clip back-to-back (p1 nod, p2 null)
+PASS 44 FAIL 1
+=== bg ===
+PASS  stub-reduce: static frame rendered by the default V2 path
+
+61 passed, 0 failed
+=== tank ===
+PASS  sanity: all 13 fish alive and finite  [13 fish]
+
+ALL 11 CHECKS PASS
+=== harness2 ===
+FAIL: tagline slot visible with seeded line (got "none", want "")
+FAIL: tagline line has one child (the link) (got 0, want 1)
+FAIL: tagline renders as <a> (got undefined, want "A")
+FAIL: tagline href exact (got undefined, want "https://x.com/nayibbukele/status/2121033839468306541")
+FAIL: tagline opens in new tab (got undefined, want "_blank")
+FAIL: tagline text exact (got undefined, want "They're deploying armed robot dogs in Haiti")
+FAIL: tagline link class ah-tag-link
+FAIL: JS: seeded tagline present
+PASS 225 FAIL 8

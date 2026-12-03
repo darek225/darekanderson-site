@@ -130,15 +130,14 @@ let w = buildWorld();
 let T = loadPlayer(w);
 let S = () => T.state();
 
-/* tagline: seeded line renders as a link, slot visible */
-eq(w.dialog.style.display, "", "tagline slot visible with seeded line");
-eq(w.line.children.length, 1, "tagline line has one child (the link)");
-const tagA = w.line.children[0] || {};
-eq(tagA.tagName, "A", "tagline renders as <a>");
-eq(tagA.href, "https://x.com/nayibbukele/status/2121033839468306541", "tagline href exact");
-eq(tagA.target, "_blank", "tagline opens in new tab");
-eq(tagA.textContent, "They're deploying armed robot dogs in Haiti", "tagline text exact");
-ok((tagA.className || "").includes("ah-tag-link"), "tagline link class ah-tag-link");
+/* tagline: TAGLINE_LINES is EMPTY by Darek's order (Dec 2, the
+   robot-dogs line removed) — the slot hides and the log records
+   tagline:hidden(empty). That hiding is the designed behavior
+   (see the TAGLINE_LINES contract in android-hero.js); the
+   empty-list contract is what is asserted here. */
+eq(w.dialog.style.display, "none", "tagline slot hidden with empty list (Darek's removal)");
+eq(w.line.children.length, 0, "tagline line renders nothing with empty list");
+ok(T.log().join(" ").includes("tagline:hidden(empty)"), "tagline log records tagline:hidden(empty)");
 
 /* init */
 eq(S().current, "idle", "init current=idle");
@@ -483,7 +482,8 @@ ok(!js.includes("Math.random()<0.3"), "JS: no glitch rides bridge transitions (h
 ok(js.includes('REST_SEQ=["idle"]'), "JS: REST_SEQ is the single idle segment (hero-calm)");
 ok(js.includes('new:"assets/photos/android-base-real.webp"'), "JS: new-base bridge/rest still is the real-photo base (idle-likeness)");
 ok(js.includes("TAGLINE_LINES"), "JS: TAGLINE_LINES list present");
-ok(js.includes("armed robot dogs in Haiti"), "JS: seeded tagline present");
+ok(!js.includes("armed robot dogs in Haiti"), "JS: removed tagline line absent (Darek's removal)");
+ok(/var TAGLINE_LINES=\[\s*\];/.test(js), "JS: TAGLINE_LINES is the empty list (Darek's removal)");
 ok(/TAGLINE_LINES\.length\)\{[^}]*display="none"/.test(js.replace(/\s+/g, " ")), "JS: empty list hides slot");
 ok(fs.existsSync(ROOT + "/assets/photos/android-neutral.jpg"), "poster file exists");
 /* still-life statics: the layer files exist, the markup carries the
