@@ -105,4 +105,14 @@ taskbar.
 
 ## Live verification
 
-(appended at ship time)
+Feature commit on `notes-restyle`, merged forward three times over
+parallel overnight lanes (SEO pass `0ffa4ac`, its report commit, the
+basement/cmd-k merges) and pushed to main at `ddae2e4`. The first push
+(`d62089a`) missed its Vercel deploy — production served the previous
+build through ~7.5 minutes of polling (notes-restyle.js answered a
+79-byte 404 body) — so an empty darek225 re-trigger commit (`a46f23e`)
+went in with the next merge, per the standing pattern. After that push,
+Python-requests polling confirmed production
+`notes.html`, `assets/notes-restyle.js`, and `assets/notes95.css`
+**sha256-identical to the shipped tree** (match on the 5th poll,
+~2 minutes after the push).
