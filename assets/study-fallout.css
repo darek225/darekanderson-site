@@ -491,7 +491,7 @@ body.t-textbook .study-empty{
 
 /* ---------- FIG. 1: the book, dimensioned (on screen) ---------- */
 body.t-textbook .fig{margin:0}
-body.t-textbook .fig-book{position:relative; margin:32px 42px 10px 50px}
+body.t-textbook .fig-book{position:relative; margin:32px 10px 10px}
 body.t-textbook .fig-tag{position:absolute; top:-15px; left:-10px; z-index:4; margin:0}
 body.t-textbook .fig-tag::before{
   display:inline-block; padding:4px 10px;
@@ -500,17 +500,22 @@ body.t-textbook .fig-tag::before{
 }
 body.t-textbook .fig-book .fig-tag::before{content:"FIG. 1"}
 body.t-textbook .fig-photo .fig-tag::before{content:"FIG. 2"}
-body.t-textbook .fig-book::before{ /* top dimension line: 150 */
-  content:"150 · PLATE UNITS"; position:absolute; top:-26px; left:0; right:0;
+/* The dimension lines hang on .book-wrap, the box that is exactly
+   the book (150 x 210): as shipped they were drawn on the whole
+   figure, so the "150" line spanned ~656px of stage and the "210"
+   line ~294px of figure height — both measuring the stage, not the
+   object (bug pass 2). */
+body.t-textbook .book-wrap{position:relative}
+body.t-textbook .book-wrap::before{ /* top dimension line: spans the book's 150 */
+  content:"150 · PLATE UNITS"; position:absolute; top:-34px; left:0; right:0; height:22px;
   text-align:center; font-family:var(--fm-cond); font-weight:500; font-size:11px;
-  letter-spacing:.2em; color:var(--fm-phos-dim);
+  letter-spacing:.14em; color:var(--fm-phos-dim);
   background:
-    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) left center/calc(50% - 74px) 1px no-repeat,
-    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) right center/calc(50% - 74px) 1px no-repeat,
-    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) left center/1px 7px no-repeat,
-    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) right center/1px 7px no-repeat;
+    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) left bottom/100% 1px no-repeat,
+    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) left bottom/1px 7px no-repeat,
+    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) right bottom/1px 7px no-repeat;
 }
-body.t-textbook .fig-book::after{ /* left dimension line: 210 */
+body.t-textbook .book-wrap::after{ /* left dimension line: spans the book's 210 */
   content:"210"; position:absolute; left:-40px; top:0; bottom:0; width:14px;
   display:flex; align-items:center; justify-content:center;
   writing-mode:vertical-rl; transform:rotate(180deg);
@@ -598,7 +603,12 @@ body.t-textbook .photo-frame{
   box-shadow:inset 0 0 30px rgba(0,0,0,.4)!important;
   padding:12px 12px 0; overflow:visible;
 }
-body.t-textbook .fig-photo::before{ /* top dimension line: 1120 */
+/* The FIG. 2 dimension lines hang on .fig-imgwrap, the box that is
+   exactly the photo: as shipped they spanned the whole figure, so
+   the height line ran ~112px past the photo it measures, down
+   alongside the caption and the plate button (bug pass 2). */
+body.t-textbook .fig-imgwrap{position:relative}
+body.t-textbook .fig-imgwrap::before{ /* top dimension line: 1120 */
   content:"1120 · PX"; position:absolute; top:-26px; left:0; right:0;
   text-align:center; font-family:var(--fm-cond); font-weight:500; font-size:11px;
   letter-spacing:.2em; color:var(--fm-phos-dim);
@@ -608,7 +618,7 @@ body.t-textbook .fig-photo::before{ /* top dimension line: 1120 */
     linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) left center/1px 7px no-repeat,
     linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) right center/1px 7px no-repeat;
 }
-body.t-textbook .fig-photo::after{ /* left dimension line: 840 */
+body.t-textbook .fig-imgwrap::after{ /* left dimension line: 840 */
   content:"840 · PX"; position:absolute; left:-36px; top:0; bottom:0; width:14px;
   display:flex; align-items:center; justify-content:center;
   writing-mode:vertical-rl; transform:rotate(180deg);
@@ -768,10 +778,10 @@ body.t-textbook .foot-nav a:hover{background:var(--fm-cream)}
   /* dimension callouts collapse: numerals move into the FIG. tag line */
   body.t-textbook .fig-book{margin:30px 6px 10px}
   body.t-textbook .fig-photo{margin:32px 6px 18px}
-  body.t-textbook .fig-book::before,
-  body.t-textbook .fig-book::after,
-  body.t-textbook .fig-photo::before,
-  body.t-textbook .fig-photo::after,
+  body.t-textbook .book-wrap::before,
+  body.t-textbook .book-wrap::after,
+  body.t-textbook .fig-imgwrap::before,
+  body.t-textbook .fig-imgwrap::after,
   body.t-textbook .book-stage::after,
   body.t-textbook .book3d::before{display:none}
   body.t-textbook .fig-tag{position:static; margin:0 0 10px}
