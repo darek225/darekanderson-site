@@ -184,3 +184,14 @@ presentation lag poisons any live seek comparison).
 - The hero-best seam work itself (poster bridge, frozen-frame
   dissolves, no landing rotation) is untouched — this lane
   changed the material, not the mechanism.
+
+## Ship record
+
+Merged to main as `569342a` (over the study-bugs merge
+`4d974f1`, which landed mid-flight; the merged tree re-verified:
+harness2 249/0, poster refs intact). Live-verified on
+www.darekanderson.me via Python requests: index carries the
+poster references, android-hero.js carries REST_SEQ=["idle"],
+poster + subject layer assets return 200, and production
+idle.mp4 / poke-nose.mp4 Content-Lengths match the shipped
+files byte-for-byte (951754 / 163980).
