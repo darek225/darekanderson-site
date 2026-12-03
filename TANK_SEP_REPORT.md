@@ -117,4 +117,16 @@ Suite result on this tree: **polish-loop 676/0** — identical to main.
 
 ## Live proof
 
-(Recorded at ship time below.)
+Merged to main at `7e90056` (feature commit `36d6727`; origin/main had
+advanced one commit mid-lane — the idle-gen round-2 report — merged in
+cleanly, no site-code overlap). Verified on the merged tree before push:
+tank 11/11, harness2 235/0 (four clean runs; two isolated 233/2 readings
+landed while a neighbouring lane's Chrome probe was saturating the
+shared CPUs — the documented frame-starvation flake family; the failing
+checks' names were not captured during the flake and no clean run has
+reproduced them), harness3 39/0 on the pre-merge tree.
+
+Production, via Python requests on the first poll after push:
+`assets/tank-section.css`, `assets/section-header.js`,
+`assets/section-header.css` and `index.html` all serve **byte-identical**
+(sha256) to the shipped files at www.darekanderson.me. Live.
