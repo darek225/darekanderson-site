@@ -39,6 +39,7 @@
       t.tabIndex = j === i ? 0 : -1;
       if (panes[j]) panes[j].hidden = j !== i;
     });
+    if (i === 2) renderSession(); /* hero-memory: the log is fresh when opened */
     if (focus) tabs[i].focus();
   }
 
@@ -127,6 +128,68 @@
   tickClock();
   if (!reduce) setInterval(tickClock, 20000);
 
+  /* ---------- SESSION LOG (hero-memory pass) ----------
+     The DATA pane's session section renders the trail the kit's
+     writer keeps in sessionStorage: the pages this visitor has
+     actually opened this session, in order, with the real time
+     each was opened. Titles are the pages' own <title> heads (the
+     shared ": Darek Anderson" suffix dropped); a path with no
+     title on record shows as itself. Consecutive duplicates
+     collapse at render as well as at write. Everything is read
+     locally and rendered locally — nothing leaves the browser. */
+  var PAGE_TITLES = {
+    "index.html": "Home",
+    "notes.html": "Field Notes",
+    "study.html": "From The Study",
+    "story.html": "The Researcher",
+    "resume.html": "Resume",
+    "contact.html": "Contact",
+    "search.html": "Search",
+    "cds.html": "The CD Rack",
+    "arcade.html": "The Arcade",
+    "news.html": "News",
+    "updates.html": "Project Updates",
+    "businesses.html": "Businesses",
+    "editor.html": "Site Editor",
+    "work/andola.html": "Andola",
+    "work/backseat.html": "Backseat",
+    "work/bookvera.html": "Bookvera",
+    "work/dowser.html": "Dowser",
+    "work/carolina-trade-sites.html": "Carolina Trade Sites",
+    "work/deal-snipers.html": "Deal Snipers",
+    "work/neverreteach.html": "NeverReteach",
+    "work/continuous-ai.html": "Continuous AI",
+    "work/muse-pc.html": "Muse PC",
+    "work/frontier.html": "Frontier",
+    "work/wildclash.html": "WildClash Arena"
+  };
+  function renderSession() {
+    var list = document.getElementById("pip-session-list");
+    var empty = document.getElementById("pip-session-empty");
+    if (!list) return 0;
+    var trail = [];
+    try { trail = JSON.parse(sessionStorage.getItem("pip-trail") || "[]") || []; } catch (e) { trail = []; }
+    if (!Array.isArray(trail)) trail = [];
+    var rows = [];
+    trail.forEach(function (en) {
+      if (!en || typeof en.p !== "string" || typeof en.t !== "number") return;
+      if (rows.length && rows[rows.length - 1].p === en.p) return;
+      rows.push(en);
+    });
+    list.innerHTML = "";
+    rows.forEach(function (en) {
+      var d = new Date(en.t);
+      function p2(v) { return (v < 10 ? "0" : "") + v; }
+      var li = document.createElement("li");
+      li.className = "pip-session-row";
+      li.textContent = p2(d.getHours()) + ":" + p2(d.getMinutes()) + " — " + (PAGE_TITLES[en.p] || en.p);
+      list.appendChild(li);
+    });
+    if (empty) empty.hidden = rows.length > 0;
+    return rows.length;
+  }
+  renderSession();
+
   activateTab(0, false);
   selectDoor(0, null);
 
@@ -144,6 +207,11 @@
       };
     },
     tab: function (i) { activateTab(i, false); },
-    select: function (i) { selectDoor(i, null); }
+    select: function (i) { selectDoor(i, null); },
+    session: function () {
+      var list = document.getElementById("pip-session-list");
+      if (!list) return [];
+      return Array.prototype.map.call(list.children, function (li) { return li.textContent; });
+    }
   };
 })();
