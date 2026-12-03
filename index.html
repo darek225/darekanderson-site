@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/web2.css"><link rel="stylesheet" href="assets/pass2.css"><link rel="stylesheet" href="assets/pass3.css"><link rel="stylesheet" href="assets/alive.css"><link rel="stylesheet" href="assets/polish-loop.css"><link rel="stylesheet" href="assets/xmb-ui.css">
+<link rel="stylesheet" href="assets/web2.css"><link rel="stylesheet" href="assets/pass2.css"><link rel="stylesheet" href="assets/pass3.css"><link rel="stylesheet" href="assets/alive.css"><link rel="stylesheet" href="assets/polish-loop.css"><link rel="stylesheet" href="assets/xmb-ui.css"><link rel="stylesheet" href="assets/pipboy.css">
 <link rel="alternate" type="application/rss+xml" title="Darek Anderson: Field Notes" href="notes.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Darek Anderson">
@@ -282,26 +282,85 @@
     <h2 class="sec-title" id="doors-title">THREE DOORS</h2>
     <p class="sec-note">One door for each visitor. Pick yours.</p>
   </div>
-  <div class="doors">
-    <div class="door door--fund">
+    <div class="pip-device" id="pip-device">
+    <div class="pip-tabs" role="tablist" aria-label="Pip-Boy interface">
+      <button type="button" class="pip-tab" role="tab" id="pip-tab-stat" aria-controls="pip-pane-stat" aria-selected="true">STAT</button>
+      <button type="button" class="pip-tab" role="tab" id="pip-tab-items" aria-controls="pip-pane-items" aria-selected="false" tabindex="-1">ITEMS</button>
+      <button type="button" class="pip-tab" role="tab" id="pip-tab-data" aria-controls="pip-pane-data" aria-selected="false" tabindex="-1">DATA</button>
+    </div>
+    <section class="pip-pane" id="pip-pane-stat" role="tabpanel" aria-labelledby="pip-tab-stat" tabindex="0">
+      <h3 class="pip-pane-title">DOOR STATUS</h3>
+      <ul class="pip-list" role="listbox" aria-label="Door status" data-pip-list>
+        <li class="pip-row" role="option" id="pip-srow-0" data-door="0" aria-selected="true" tabindex="0"><span class="pip-row-no">DOOR I</span><span class="pip-row-name">For funders and partners</span></li>
+        <li class="pip-row" role="option" id="pip-srow-1" data-door="1" aria-selected="false" tabindex="-1"><span class="pip-row-no">DOOR II</span><span class="pip-row-name">For employers and partners</span></li>
+        <li class="pip-row" role="option" id="pip-srow-2" data-door="2" aria-selected="false" tabindex="-1"><span class="pip-row-no">DOOR III</span><span class="pip-row-name">For the audience</span></li>
+      </ul>
+      <div class="pip-readout">
+        <p class="pip-readout-head" id="pip-readout-head"><span class="pip-readout-no">DOOR I</span> — <span class="pip-readout-name">For funders and partners</span></p>
+        <p class="pip-readout-text" data-readout="0">Why back me: I run a real business with real revenue, I ship real software that runs without me, and I build with AI in a way most teams have not figured out yet. Everything claimed on this page is verifiable: the business, the repos, the pipelines, the numbers I chose to publish.</p>
+        <p class="pip-readout-text" data-readout="1">I’m open to founder partnerships, business development, and AI automation work. What I bring: I can run the business side and build the system side, and I have the receipts for both. If you need someone who thinks in webs and ships without being managed, that’s me.</p>
+        <p class="pip-readout-text" data-readout="2">I publish field notes from the work: what’s actually working with AI, found empirically, no hype. Follow along on X and check the notes feed here.</p>
+      </div>
+    </section>
+    <section class="pip-pane" id="pip-pane-items" role="tabpanel" aria-labelledby="pip-tab-items" tabindex="0">
+      <h3 class="pip-pane-title">DOOR RECORDS</h3>
+      <div class="pip-items-layout">
+        <ul class="pip-list" role="listbox" aria-label="Doors" data-pip-list>
+        <li class="pip-row" role="option" id="pip-row-0" data-door="0" aria-selected="true" tabindex="0"><span class="pip-row-no">DOOR I</span><span class="pip-row-name">For funders and partners</span></li>
+        <li class="pip-row" role="option" id="pip-row-1" data-door="1" aria-selected="false" tabindex="-1"><span class="pip-row-no">DOOR II</span><span class="pip-row-name">For employers and partners</span></li>
+        <li class="pip-row" role="option" id="pip-row-2" data-door="2" aria-selected="false" tabindex="-1"><span class="pip-row-no">DOOR III</span><span class="pip-row-name">For the audience</span></li>
+        </ul>
+        <div class="doors pip-detail">
+    <div id="pip-door-0" class="door door--fund">
       <span class="no">DOOR I</span>
       <h3>For funders and partners</h3>
       <p>Why back me: I run a real business with real revenue, I ship real software that runs without me, and I build with AI in a way most teams have not figured out yet. Everything claimed on this page is verifiable: the business, the repos, the pipelines, the numbers I chose to publish.</p>
       <p>I’m not specifically raising money for anything. But I’d love a grant or a partnership or anything: I’m looking to combine resources to build. I’m going to build either way, with my own businesses.</p>
       <a class="btn btn-green" href="mailto:darek.m.anderson@gmail.com?subject=Intro%20call">BOOK A CALL</a>
     </div>
-    <div class="door door--work">
+    <div id="pip-door-1" class="door door--work">
       <span class="no">DOOR II</span>
       <h3>For employers and partners</h3>
       <p>I’m open to founder partnerships, business development, and AI automation work. What I bring: I can run the business side and build the system side, and I have the receipts for both. If you need someone who thinks in webs and ships without being managed, that’s me.</p>
       <a class="btn btn-yellow" href="mailto:darek.m.anderson@gmail.com">EMAIL ME</a>
     </div>
-    <div class="door door--aud">
+    <div id="pip-door-2" class="door door--aud">
       <span class="no">DOOR III</span>
       <h3>For the audience</h3>
       <p>I publish field notes from the work: what’s actually working with AI, found empirically, no hype. Follow along on X and check the notes feed here.</p>
       <a class="btn btn-ghost" href="https://x.com/Darek_225">FOLLOW ON X</a>
       <a class="btn btn-ghost" href="notes.html">READ THE NOTES</a>
+    </div>
+        </div>
+      </div>
+    </section>
+    <section class="pip-pane" id="pip-pane-data" role="tabpanel" aria-labelledby="pip-tab-data" tabindex="0">
+      <h3 class="pip-pane-title">DOOR LOG</h3>
+      <div class="pip-log">
+        <article class="pip-entry">
+          <h4 class="pip-entry-head"><span class="pip-entry-no">DOOR I</span> For funders and partners</h4>
+          <p>Why back me: I run a real business with real revenue, I ship real software that runs without me, and I build with AI in a way most teams have not figured out yet. Everything claimed on this page is verifiable: the business, the repos, the pipelines, the numbers I chose to publish.</p>
+          <p>I’m not specifically raising money for anything. But I’d love a grant or a partnership or anything: I’m looking to combine resources to build. I’m going to build either way, with my own businesses.</p>
+          <p class="pip-entry-cta"><a class="btn btn-green" href="mailto:darek.m.anderson@gmail.com?subject=Intro%20call">BOOK A CALL</a></p>
+        </article>
+        <article class="pip-entry">
+          <h4 class="pip-entry-head"><span class="pip-entry-no">DOOR II</span> For employers and partners</h4>
+          <p>I’m open to founder partnerships, business development, and AI automation work. What I bring: I can run the business side and build the system side, and I have the receipts for both. If you need someone who thinks in webs and ships without being managed, that’s me.</p>
+          <p class="pip-entry-cta"><a class="btn btn-yellow" href="mailto:darek.m.anderson@gmail.com">EMAIL ME</a></p>
+        </article>
+        <article class="pip-entry">
+          <h4 class="pip-entry-head"><span class="pip-entry-no">DOOR III</span> For the audience</h4>
+          <p>I publish field notes from the work: what’s actually working with AI, found empirically, no hype. Follow along on X and check the notes feed here.</p>
+          <p class="pip-entry-cta"><a class="btn btn-ghost" href="https://x.com/Darek_225">FOLLOW ON X</a>
+          <a class="btn btn-ghost" href="notes.html">READ THE NOTES</a></p>
+        </article>
+      </div>
+    </section>
+    <div class="pip-statusbar">
+      <span class="pip-sb-cell pip-sb-name">THREE DOORS</span>
+      <span class="pip-sb-cell pip-sb-count">DOORS 3</span>
+      <span class="pip-sb-cell pip-sb-sel" id="pip-sb-sel"><span class="pip-sb-sel-no">DOOR I</span> — <span class="pip-sb-sel-name">For funders and partners</span></span>
+      <span class="pip-sb-cell pip-sb-clock" id="pip-sb-clock"></span>
     </div>
   </div>
 </section>
@@ -370,7 +429,7 @@
   });
 })();
 </script>
-<script src="assets/kit.js" defer=""></script><script src="assets/pass3.js" defer></script><script src="assets/alive.js" defer></script><script src="assets/polish-loop.js" defer></script><script src="assets/xmb-ui.js" defer></script>
+<script src="assets/kit.js" defer=""></script><script src="assets/pass3.js" defer></script><script src="assets/alive.js" defer></script><script src="assets/polish-loop.js" defer></script><script src="assets/xmb-ui.js" defer></script><script src="assets/pipboy.js" defer></script>
 
 
 <script src="assets/interactive-bg.js"></script><script src="assets/toys.js"></script><script src="assets/fishtank.js"></script><script src="assets/android-hero.js"></script></body></html>
