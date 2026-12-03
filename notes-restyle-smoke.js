@@ -142,7 +142,7 @@ function check(name, cond, extra) {
 
   blockJs = true;
   await send("Page.navigate", { url: "http://site.local/notes.html" });
-  await sleep(1500);
+  await waitFor(`document.querySelectorAll("article.note").length > 30 && !!document.querySelector("article.note .note-title")`);
   const nojs = await evalJs(`(() => ({
     bars: document.querySelectorAll(".nr-bar").length,
     resets: document.querySelectorAll(".nr-reset").length,
