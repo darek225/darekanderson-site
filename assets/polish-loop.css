@@ -6465,6 +6465,174 @@ body.t-gloss .era-news .btn-yellow:focus-visible{transform:translateY(-1px);box-
 body.t-gloss .era-news .btn-ghost{transition:box-shadow .16s ease,text-shadow .2s ease}
 body.t-gloss .era-news .btn-ghost:focus-visible{box-shadow:0 0 0 2px rgba(18,48,63,.35),0 0 14px rgba(18,48,63,.18);text-shadow:0 1px 0 rgba(255,250,235,.45),0 0 10px rgba(255,255,255,.5)}
 
+/* ===== PASS 561 — the fallout head rule lights on band hover =====
+   Pass 53's scroll-depth rules sat at opacity
+   .55 with no shadow in every state (census29
+   Q3: byte-identical at rest, band hover and
+   band press, all five bands). The fallout
+   rule takes the band's phosphor as a glow
+   when the band wakes. The shared clock is
+   stated here; transform stays off it — the
+   JS scroll var owns that channel. */
+body.t-gloss .era-band .sec-head::after{transition:opacity .2s ease,box-shadow .2s ease}
+body.t-gloss .era-fallout:hover .sec-head::after{opacity:.82;box-shadow:0 0 6px rgba(125,255,138,.45)}
+
+/* ===== PASS 562 — the fallout head rule burns at the band press =====
+   Pass 561's press step: full opacity and the
+   deeper burn, the rule answering the press
+   the title above it already answers (529). */
+body.t-gloss .era-fallout:active .sec-head::after{opacity:1;box-shadow:0 0 11px rgba(125,255,138,.7)}
+
+/* ===== PASS 563 — the machines head rule lights on band hover =====
+   Pass 561 in the console's orange. */
+body.t-gloss .era-source:hover .sec-head::after{opacity:.82;box-shadow:0 0 6px rgba(255,102,0,.45)}
+
+/* ===== PASS 564 — the machines head rule burns at the band press ===== */
+body.t-gloss .era-source:active .sec-head::after{opacity:1;box-shadow:0 0 11px rgba(255,102,0,.7)}
+
+/* ===== PASS 565 — the work head rule lights on band hover =====
+   Pass 561 in Luna blue, weighted up — the
+   dark line needs the stronger alpha to read
+   as a glow on the band's pale ground. */
+body.t-gloss .era-xp:hover .sec-head::after{opacity:.82;box-shadow:0 0 6px rgba(29,78,158,.5)}
+
+/* ===== PASS 566 — the work head rule burns at the band press ===== */
+body.t-gloss .era-xp:active .sec-head::after{opacity:1;box-shadow:0 0 11px rgba(29,78,158,.78)}
+
+/* ===== PASS 567 — the news head rule lights on band hover =====
+   Pass 561 in the band's brick. */
+body.t-gloss .era-news:hover .sec-head::after{opacity:.82;box-shadow:0 0 6px rgba(122,31,31,.45)}
+
+/* ===== PASS 568 — the news head rule burns at the band press ===== */
+body.t-gloss .era-news:active .sec-head::after{opacity:1;box-shadow:0 0 11px rgba(122,31,31,.7)}
+
+/* ===== PASS 569 — the study head rule lights on band hover =====
+   Pass 561 in the scrap's rust. */
+body.t-gloss .era-medieval:hover .sec-head::after{opacity:.82;box-shadow:0 0 6px rgba(143,52,29,.45)}
+
+/* ===== PASS 570 — the study head rule burns at the band press ===== */
+body.t-gloss .era-medieval:active .sec-head::after{opacity:1;box-shadow:0 0 11px rgba(143,52,29,.7)}
+
+/* ===== PASS 571 — the pip entry number tracks out at the entry press =====
+   The entry-no's glow family (4472/4888/5342)
+   was re-proven on a VISIBLE DATA-pane entry
+   in census29 Q2 — hover 7px/.55, press
+   11px/.8, both landing — while its tracking
+   held 1px in all three states, the family's
+   last flat channel. It steps at the press;
+   the clock restate adds letter-spacing. */
+body.t-gloss .era-fallout .pip-entry-no{transition:text-shadow .15s ease,letter-spacing .18s ease}
+body.t-gloss .era-fallout .pip-entry:active .pip-entry-no{letter-spacing:1.7px}
+
+/* ===== PASS 572 — the stat label glows at the press =====
+   The gloss stat's middle span — the label,
+   reached structurally as span:not(.src),
+   judged carefully in census29 Q4: its
+   tracking already steps with the stat
+   (1.75/2.2/2.6px), but its text-shadow held
+   the grounding pair in every state while
+   the figure (536) and the source line (537)
+   step theirs. At the press the label takes
+   the same blue burn over its grounding
+   pair, restated verbatim. The clock restate
+   adds text-shadow to pass 5037's. Scoped
+   through .stats to outrank the header
+   sheet's span rule (section-header:404 sets
+   the same shadow at equal specificity and
+   loads later — the first after29 read
+   caught the tie going to the owner). */
+body.t-gloss .era-gloss .stats .stat span:not(.src){transition:letter-spacing .18s ease,text-shadow .2s ease}
+body.t-gloss .era-gloss .stats .stat:active span:not(.src){text-shadow:0 1px 3px rgba(3,12,26,.65),0 0 16px rgba(3,12,26,.3),0 0 10px rgba(11,118,196,.4)}
+
+/* ===== PASS 573 — the screed headline letterpresses at the band press =====
+   The .big headline's ink and tracking step
+   through the band states (census29 Q5:
+   brick at hover, 1/1.3/1.6px), but its
+   letterpress held 0 1px 0 white .85 in
+   every state — pass 547's channel, one
+   band down. At the press it keeps the
+   letterpress line verbatim and gains the
+   brick as a low glow. The clock restate
+   adds text-shadow to pass 5315's pair. */
+body.t-gloss .era-news .screed .big{transition:color .25s ease,letter-spacing .18s ease,text-shadow .18s ease}
+body.t-gloss .era-news:active .screed .big{text-shadow:0 1px 0 rgba(255,255,255,.85),0 0 14px rgba(122,31,31,.35)}
+
+/* ===== PASS 574 — the terminal label burns at the row press =====
+   The term row's label wakes on hover (the
+   white flip and the 7px phosphor, census29
+   B1) and held there under the press — the
+   press read byte-identical to the hover.
+   It burns deeper at the press, riding
+   pass 356's shadow clock. */
+body.t-gloss .era-teletext .term li:active b{text-shadow:0 0 12px rgba(0,255,0,.7)}
+
+/* ===== PASS 575 — the terminal link tracks out at the row press =====
+   The row's link shares the hover glow
+   (census29 B1) and held its tracking at
+   normal under the press. It opens a step
+   at the press; the clock restate adds
+   letter-spacing to its background/colour
+   pair. */
+body.t-gloss .era-teletext .term li a{transition:background .12s ease,color .12s ease,letter-spacing .15s ease}
+body.t-gloss .era-teletext .term li:active a{letter-spacing:.05em}
+
+/* ===== PASS 576 — the readout value tracks out at the row press =====
+   The readout row's name steps its tracking
+   on hover (census28 kill) and its value
+   steps colour and glow through hover and
+   press (census29 B2), but the value's
+   tracking held normal in every state. It
+   opens at the press; the clock restate
+   adds letter-spacing to pass 1407's pair. */
+body.t-gloss .era-source .readout .val{transition:color .2s ease,text-shadow .2s ease,letter-spacing .18s ease}
+body.t-gloss .era-source .readout .row:active .val{letter-spacing:.5px}
+
+/* ===== PASS 577 — the tank hint fills in over the water =====
+   The hint's ground, border and ink all step
+   at the wrap's hover (passes at 982/1189
+   and the colour clock), but its opacity
+   held .82 in both states (census29 B7) —
+   the one channel the hover never reached.
+   It fills to full over the water. The
+   clock restate adds opacity. Wrap chrome
+   only; fishtank.js untouched. */
+.tank-hint{transition:background .3s ease,border-color .45s ease,color .3s ease,opacity .3s ease}
+.tank-wrap:hover .tank-hint{opacity:1}
+
+/* ===== PASS 578 — the hero sub-line grounds on band hover =====
+   Pass 550 grounded the sub-line at the
+   band press; the hover above it stayed
+   flat (batch-28 census: none at rest and
+   hover alike). It takes the lighter half
+   of 550's pair on the way in, riding
+   550's clock. */
+body.t-gloss .era-gloss:hover .hero-sub{text-shadow:0 1px 2px rgba(3,12,26,.35),0 0 10px rgba(140,210,255,.18)}
+/* Pass 550's press restated after the hover: the two rules tie at
+   (0,4,1) and a press is always also a hover, so without the
+   restate the later hover would swallow the press (after29b). */
+body.t-gloss .era-gloss:active .hero-sub{text-shadow:0 1px 3px rgba(3,12,26,.5),0 0 16px rgba(140,210,255,.25)}
+
+/* ===== PASS 579 — the quick-view button inks at its press =====
+   The qv's rise, dim and shadow all answer
+   its states (381/382/383) while its colour
+   held the rest ink through every one —
+   the colour clock on its base (pass 381)
+   carried no state. At its press it takes
+   the XP link blue, pass 540's press ink
+   for the card's title. */
+body.t-gloss .era-xp .card .qv:active{color:#0a5fa8}
+
+/* ===== PASS 580 — the card's open link inks at the card press =====
+   The open link steps its arrow through
+   hover, focus and the card's press (57/
+   384-era family) and deepens for the
+   keyboard (4303), but its ink held the
+   rest green under the card's press
+   (census29 B3, flat in all three states).
+   It takes its own keyboard green at the
+   press, riding pass 4303's colour clock. */
+body.t-gloss .era-xp .card:active .open{color:#1c5417}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
@@ -6608,5 +6776,7 @@ body.t-gloss .era-news .btn-ghost:focus-visible{box-shadow:0 0 0 2px rgba(18,48,
   body.t-gloss .era-fallout .sec-title,body.t-gloss .era-fallout .sec-note,
   body.t-gloss .era-news .sec-title,body.t-gloss .era-xp .card .line{transition:none!important}
   body.t-gloss .era-gloss .hero-sub,body.t-gloss .era-fallout .pip-entry-cta,
-  body.t-gloss .era-news .btn-yellow,body.t-gloss .era-news .btn-ghost{transition:none!important}
+  body.t-gloss .era-news .btn-yellow,body.t-gloss .era-news .btn-ghost,
+  body.t-gloss .era-band .sec-head::after,
+  body.t-gloss .era-teletext .term li a{transition:none!important}
 }

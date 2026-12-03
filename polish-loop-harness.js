@@ -897,5 +897,36 @@ ok("news call answers the keyboard (pass 559)", css.includes(".era-news .btn-yel
 ok("news ghost answers the keyboard (pass 560)", css.includes(".era-news .btn-ghost:focus-visible{box-shadow:0 0 0 2px rgba(18,48,63,.35),0 0 14px rgba(18,48,63,.18)"));
 ok("batch-28 transitions die under reduced motion", rm.includes("body.t-gloss .era-gloss .hero-sub,body.t-gloss .era-fallout .pip-entry-cta,"));
 
+/* ---------- batch 29: fbadge diag verdict (no pass — 321 re-proven) + head rules + entry-no tracking + stat label + screed letterpress + term row press + readout val + tank hint + hero-sub hover + qv/open ink ---------- */
+ok("head rules carry their state clock (pass 561)", css.includes(".era-band .sec-head::after{transition:opacity .2s ease,box-shadow .2s ease}"));
+ok("fallout head rule lights on band hover (pass 561)", css.includes(".era-fallout:hover .sec-head::after{opacity:.82;box-shadow:0 0 6px rgba(125,255,138,.45)}"));
+ok("fallout head rule burns at the band press (pass 562)", css.includes(".era-fallout:active .sec-head::after{opacity:1;box-shadow:0 0 11px rgba(125,255,138,.7)}"));
+ok("machines head rule lights on band hover (pass 563)", css.includes(".era-source:hover .sec-head::after{opacity:.82;box-shadow:0 0 6px rgba(255,102,0,.45)}"));
+ok("machines head rule burns at the band press (pass 564)", css.includes(".era-source:active .sec-head::after{opacity:1;box-shadow:0 0 11px rgba(255,102,0,.7)}"));
+ok("work head rule lights on band hover (pass 565)", css.includes(".era-xp:hover .sec-head::after{opacity:.82;box-shadow:0 0 6px rgba(29,78,158,.5)}"));
+ok("work head rule burns at the band press (pass 566)", css.includes(".era-xp:active .sec-head::after{opacity:1;box-shadow:0 0 11px rgba(29,78,158,.78)}"));
+ok("news head rule lights on band hover (pass 567)", css.includes(".era-news:hover .sec-head::after{opacity:.82;box-shadow:0 0 6px rgba(122,31,31,.45)}"));
+ok("news head rule burns at the band press (pass 568)", css.includes(".era-news:active .sec-head::after{opacity:1;box-shadow:0 0 11px rgba(122,31,31,.7)}"));
+ok("study head rule lights on band hover (pass 569)", css.includes(".era-medieval:hover .sec-head::after{opacity:.82;box-shadow:0 0 6px rgba(143,52,29,.45)}"));
+ok("study head rule burns at the band press (pass 570)", css.includes(".era-medieval:active .sec-head::after{opacity:1;box-shadow:0 0 11px rgba(143,52,29,.7)}"));
+ok("pip entry number tracks out at the entry press (pass 571)", css.includes(".era-fallout .pip-entry:active .pip-entry-no{letter-spacing:1.7px}")
+  && css.includes(".era-fallout .pip-entry-no{transition:text-shadow .15s ease,letter-spacing .18s ease}"));
+ok("stat label glows at the press (pass 572)", css.includes(".era-gloss .stats .stat:active span:not(.src){text-shadow:0 1px 3px rgba(3,12,26,.65),0 0 16px rgba(3,12,26,.3),0 0 10px rgba(11,118,196,.4)}")
+  && css.includes(".era-gloss .stats .stat span:not(.src){transition:letter-spacing .18s ease,text-shadow .2s ease}"));
+ok("screed headline letterpresses at the band press (pass 573)", css.includes(".era-news:active .screed .big{text-shadow:0 1px 0 rgba(255,255,255,.85),0 0 14px rgba(122,31,31,.35)}")
+  && css.includes(".era-news .screed .big{transition:color .25s ease,letter-spacing .18s ease,text-shadow .18s ease}"));
+ok("terminal label burns at the row press (pass 574)", css.includes(".era-teletext .term li:active b{text-shadow:0 0 12px rgba(0,255,0,.7)}"));
+ok("terminal link tracks out at the row press (pass 575)", css.includes(".era-teletext .term li:active a{letter-spacing:.05em}")
+  && css.includes(".era-teletext .term li a{transition:background .12s ease,color .12s ease,letter-spacing .15s ease}"));
+ok("readout value tracks out at the row press (pass 576)", css.includes(".era-source .readout .row:active .val{letter-spacing:.5px}")
+  && css.includes(".era-source .readout .val{transition:color .2s ease,text-shadow .2s ease,letter-spacing .18s ease}"));
+ok("tank hint fills in over the water (pass 577)", css.includes(".tank-wrap:hover .tank-hint{opacity:1}")
+  && css.includes(".tank-hint{transition:background .3s ease,border-color .45s ease,color .3s ease,opacity .3s ease}"));
+ok("hero sub-line grounds on band hover (pass 578)", css.includes(".era-gloss:hover .hero-sub{text-shadow:0 1px 2px rgba(3,12,26,.35),0 0 10px rgba(140,210,255,.18)}"));
+ok("quick-view button inks at its press (pass 579)", css.includes(".era-xp .card .qv:active{color:#0a5fa8}"));
+ok("open link inks at the card press (pass 580)", css.includes(".era-xp .card:active .open{color:#1c5417}"));
+ok("batch-29 transitions die under reduced motion", rm.includes("body.t-gloss .era-band .sec-head::after,")
+  && rm.includes("body.t-gloss .era-teletext .term li a{transition:none!important}"));
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
