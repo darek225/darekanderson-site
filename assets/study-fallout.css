@@ -44,6 +44,45 @@ body.t-textbook{
   background-size:26px 26px,26px 26px;
   background-position:0 0,13px 13px;
 }
+/* ---------- bleed seals (bug pass, Dec 3) ----------
+   Shared sheets and shared scripts reach this page carrying
+   furniture the design never specced. Each seal names its source;
+   all are page-layer only — no shared file is edited. */
+body.t-textbook #bg-canvas{display:none}
+/* The shared XMB wave canvas: study.html loads no background script
+   today, and this page's ground is the paper spread — if a shared
+   loader ever adds the canvas here, it does not paint. */
+body.t-textbook .kit-marquee,
+body.t-textbook .p3-secindex,
+body.t-textbook .p3-otp{display:none}
+/* kit.js's status ticker line and pass3.js's SECTIONS / ON THIS PAGE
+   panels are site chrome injected into the middle of the spread.
+   The terminal's own CONTENTS is this page's index; nothing is lost. */
+body.t-textbook .site-nav .nav-search,
+body.t-textbook .site-nav .nav-cds,
+body.t-textbook .site-nav .nav-arcade,
+body.t-textbook .site-nav .cmdk-trigger,
+body.t-textbook .site-nav .p3-clock,
+body.t-textbook .site-nav .p3-progress,
+body.t-textbook .site-nav .p3-glyph{display:none}
+/* The binder strip carries the page's five shipped links (plan
+   §5.1). kit.js appends SEARCH / CD RACK / ARCADE links and the
+   Cmd+K trigger; pass3.js appends a clock chip, a scroll-progress
+   line and per-link glyphs. Together they stretched the strip to
+   three rows (188px at desktop, 294px at 390px). The features are
+   untouched — Cmd+K still opens the palette from the keyboard. */
+body.t-textbook .entry-no{background:transparent; padding:0}
+/* web2.css's LMS-era .entry-no chip (accent fill, white text,
+   4px 10px padding) painted a vault-blue band behind every kicker
+   on this page — dark case-ink text on the blue in the opener
+   (about 2.2:1), a blue chip behind the phosphor screen kickers.
+   Each context's own rule below re-states the padding it needs. */
+body.t-textbook .screen .entry-no::after,
+body.t-textbook .ch-contact .entry-no::after{content:none}
+/* alive.css stamps a small accent square after every .entry-no;
+   on the screen kickers it survived as a vault-blue block after
+   the phosphor text. The opener's rivet dots are its own rules. */
+
 body.t-textbook ::selection{background:var(--fm-amber); color:#140f04}
 body.t-textbook a:focus-visible,
 body.t-textbook button:focus-visible{outline:2.5px solid var(--fm-vault); outline-offset:2px}
@@ -179,6 +218,8 @@ body.t-textbook .unit .chapter-gloss{
   font-size:15.5px; line-height:1.5; padding:9px 18px; text-align:center;
 }
 body.t-textbook .unit .double-rule{ /* the dimension rule */
+  display:block; /* web2.css's t-textbook rule sets .double-rule to
+     display:none — the plan §5.2 dimension rule never rendered. */
   position:relative; height:0; max-width:520px; margin:16px auto 2px;
   border-top:2px solid var(--fm-caseink);
 }
