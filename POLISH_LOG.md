@@ -5595,3 +5595,148 @@ Passes:
   6. Lived checks remain Darek's: true
      390px widths, real mouse sweeps, press
      feel, deck behaviour on the live site.
+
+## Batch 21 — passes 401–420
+
+Census (rig ~/workspace/.plprobe21, census21 a+b): the
+STAT pane's data-readout surface, pumped + settled +
+topmost-verified throughout. The readout family was
+flat in every state — head amber with text-shadow none
+at rest, on text hover, on row hover and after a swap;
+the paragraph #a9e8ae in all three; the status bar's
+name/count/clock flat outside their focus-within
+passes; session rows and DATA entries identical at
+rest and hover. Queue verdicts:
+
+- Machines readout twins + scraps' :focus-within
+  families: STILL GATED. Fresh counts: readout
+  focusables 0, scrap focusables 0. Ledger-check
+  only, no passes claimed; the batch-19 markup
+  specs stand for the bands' owners.
+- Pass 287 stays CLOSED: the tagline element reads
+  empty (TAGLINE_LINES empty by Darek's order).
+- Dead-selector ledger re-verified: .era-doors
+  .door h3 = 0, .era-doors .door h3 a = 0 (dead,
+  owners' cleanup), .doors .door h3 = 3 — web2.css
+  :451 is ALIVE (fallout door headings) and stays
+  explicitly excluded from any cleanup list. The
+  study.html retag remains the study lane's.
+- Census kills (already treated, BEFORE reads on
+  file): brutal cell span hover (colour/tracking
+  already move), doors door p hover tracking,
+  screed p hover ink, gloss stat hover lift,
+  scrap p first-child is the treated entry-no.
+
+Proof-phase finding (diagnosed before repair):
+- Pass 407's first design (lit ground for a
+  non-selected row at :focus-visible) is a dead
+  premise: pipboy.js moves focus and selection
+  together (selectDoor(j, list) on arrows; click
+  selects), so a focused row is always the
+  selected one — and the selected row's keyboard
+  state is already fully the owner's (outline +
+  inset ring, census B). The slot was re-aimed
+  at the readout text under pane focus-within
+  (census B BEFORE on file) and re-proven 4/4.
+
+Passes:
+- 401 PROVEN — readout head on readout hover:
+  text-shadow none to 0 0 8px rgba(255,176,0,.55).
+- 402 PROVEN — readout text on readout hover:
+  colour #a9e8ae to #c9f5cd.
+- 403 PROVEN — readout head under STAT pane
+  :focus-within: text-shadow to the 401 glow.
+- 404 PROVEN — readout no on row hover (list
+  :has + sibling): text-shadow none to
+  0 0 7px rgba(255,176,0,.6).
+- 405 PROVEN — row no on row hover: text-shadow
+  none to 0 0 7px rgba(255,176,0,.55).
+- 406 PROVEN — row name on row hover:
+  letter-spacing .5px to 1.1px.
+- 407 PROVEN (re-aimed, see finding) — readout
+  text under STAT pane :focus-within: colour
+  #a9e8ae to #c9f5cd.
+- 408 PROVEN — sb name on device hover:
+  text-shadow none to 0 0 7px rgba(255,176,0,.5).
+- 409 PROVEN — sb count on device hover:
+  letter-spacing 1.5px to 2.1px.
+- 410 PROVEN — session row hover: background
+  transparent to rgba(125,255,138,.08).
+- 411 PROVEN — session row press: background
+  to rgba(125,255,138,.16).
+- 412 PROVEN — entry hover: background
+  transparent to rgba(125,255,138,.05).
+- 413 PROVEN — entry text on entry hover:
+  colour #a9e8ae to #c9f5cd (CTA p excluded).
+- 414 PROVEN — entry no on entry hover:
+  text-shadow none to 0 0 7px rgba(255,176,0,.55).
+- 415 PROVEN — tab hover: text-shadow none to
+  0 0 8px rgba(125,255,138,.5).
+- 416 PROVEN — tab :focus-visible (arrow-key
+  focus move, fv true): text-shadow to the
+  415 glow.
+- 417 PROVEN — readout box on hover: box-shadow
+  inset well only to well + 0 0 14px
+  rgba(125,255,138,.14) outer rim.
+- 418 PROVEN — xp tray hover: filter none to
+  brightness(1.07).
+- 419 PROVEN — sb clock on device hover:
+  text-shadow none to 0 0 7px rgba(125,255,138,.45).
+- 420 PROVEN — tab press: text-shadow to
+  0 0 10px rgba(125,255,138,.7).
+
+Regressions re-proven in the AFTER runs: row
+press wash still .2 (pass 367), entry head still
+amber on hover (pass 371), 403 holds alongside
+407, rest states byte-identical to census BEFORE
+after every blur/release.
+
+Reduced motion: all fifteen new transitioned
+selectors (readout family, row no/name, tab,
+sb name/count/clock, session row, entry family,
+xp tray) added to the RM transition kill list;
+no new animations were introduced this batch.
+
+## Continuation state — after batch 21
+- Next pass number: 421.
+- Suites on the merged tree at ship:
+  polish-loop 759/0 (738 base + 21 new checks
+  for 401-420 incl. the RM kill entry),
+  harness2 242/0 (empty-tagline contract
+  holds), harness3 41/0, home-polish 29/29,
+  bg 61/61, tank 11/11, work95 29/0.
+- Batch 22 candidate queue, ranked:
+  1. Machines readout twins (277/301 + blink
+     focus hold) and the scraps' :focus-within
+     families — still gated on owner markup
+     (row anchors/tabindex; a focusable per
+     scrap). Check the DOMs first; ledgered
+     specs stand.
+  2. Pass 287 reopens only if Darek
+     repopulates TAGLINE_LINES.
+  3. Dead-selector coordinated cleanup
+     (pass3.css:390/391/964,
+     section-sheen-fix.css:43) — with those
+     sheets' owners, not from polish files.
+     web2.css:451 is alive (fallout door
+     headings) — do not let a cleanup pass
+     sweep it.
+  4. The study.html heading retag — the
+     study lane's, plan ledgered in batch 19.
+  5. Pip-Boy ITEMS pane: the detail doors'
+     secondary text (door p beyond the
+     treated lines) and the pane's list-row
+     name at press — census before treating;
+     STAT list rows at press took only the
+     row ground (pass 367), the no/name press
+     reads are still open territory.
+  6. The readout swap itself: selection
+     changes swap the paragraph with no
+     transition hook CSS can reach — a
+     JS-side class in polish-loop.js (a
+     swap flash on the readout when its
+     hidden set changes) is the open design
+     question for a future batch.
+  7. Lived checks remain Darek's: true 390px
+     widths, real mouse sweeps, press feel,
+     deck behaviour on the live site.
