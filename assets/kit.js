@@ -30,7 +30,7 @@
       '<a href="' + base + 'study.html">STUDY</a>' +
       '<a href="' + base + 'story.html">STORY</a>' +
       '<a href="' + base + 'resume.html">RESUME</a>' +
-      '<a class="hot" href="#" data-contact>CONTACT</a>' +
+      '<a class="hot" href="' + base + 'contact.html">CONTACT</a>' +
       "</nav>";
     document.body.insertBefore(top, document.body.firstChild);
   }
@@ -112,6 +112,24 @@
         foot.appendChild(li);
       }
     }
+  })();
+
+  /* ---------- contact page entry in the shared nav (contact-xbox pass) ----------
+     CONTACT is a real page now (contact.html), not the popup. Same
+     append pattern as the search entry, for navs that carry no Contact
+     link of their own (News / Project Updates / Businesses). Navs that
+     already link the page (static .site-nav pages, the injected
+     .kit-top above) are detected and skipped. The popup itself stays:
+     the hire-me pill and the home hero's CONTACT item still open it. */
+  (function addContactLink() {
+    var list = document.querySelector(".site-nav .nav-links, .kit-top nav");
+    if (!list) return;
+    if (list.querySelector('a[href$="contact.html"]')) return;
+    var a = document.createElement("a");
+    a.href = base + "contact.html";
+    a.textContent = "CONTACT";
+    if (list.classList.contains("nav-links")) a.className = "nav-link nav-contact";
+    list.appendChild(a);
   })();
 
   /* ---------- status marquee (real lines, same as the readouts) ---------- */

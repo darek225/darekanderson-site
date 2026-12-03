@@ -1,0 +1,90 @@
+{
+  "scrollW": 390,
+  "innerW": 390,
+  "docOverflow": 0,
+  "resultCount": 0,
+  "statusText": "Type to search pages, sections, and field notes.",
+  "rects": {
+    "h1": {
+      "x": 29,
+      "y": 312,
+      "width": 332,
+      "height": 38
+    },
+    "gloss": {
+      "x": 29,
+      "y": 358,
+      "width": 332,
+      "height": 69.75
+    },
+    "label": {
+      "x": 29,
+      "y": 451.75,
+      "width": 332,
+      "height": 25.28125
+    },
+    "input": {
+      "x": 38,
+      "y": 494.03125,
+      "width": 314,
+      "height": 52
+    },
+    "btn": {
+      "x": 38,
+      "y": 554.03125,
+      "width": 314,
+      "height": 50
+    },
+    "status": {
+      "x": 29,
+      "y": 628.03125,
+      "width": 332,
+      "height": 23.25
+    },
+    "hint": {
+      "x": 29,
+      "y": 683.28125,
+      "width": 332,
+      "height": 65.4375
+    },
+    "firstTitle": null,
+    "firstExcerpt": null,
+    "firstKind": null,
+    "firstCard": null,
+    "navBrand": {
+      "x": 12.1875,
+      "y": 41.4375,
+      "width": 140.90625,
+      "height": 44
+    },
+    "navLink": {
+      "x": 12.1875,
+      "y": 91.4375,
+      "width": 63.203125,
+      "height": 44
+    }
+  },
+  "styles": {
+    "body": {
+      "background-color": "rgba(0, 0, 0, 0)",
+      "font-family": "\"Segoe UI\", Frutiger, \"Frutiger LT Std\", \"Myriad Pro\", \"Helvetica Neue\", Helvetica, Arial, sans-serif"
+    },
+    "input": {
+      "color": "rgb(6, 42, 68)",
+      "background-color": "rgba(255, 255, 255, 0.45)"
+    },
+    "title": null,
+    "excerpt": null,
+    "kind": null,
+    "status": {
+      "color": "rgb(13, 58, 88)"
+    },
+    "hint": {
+      "color": "rgb(46, 84, 110)"
+    },
+    "h1": {
+      "color": "rgb(6, 42, 68)",
+      "font-size": "38px"
+    }
+  }
+}

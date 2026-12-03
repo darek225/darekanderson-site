@@ -1,0 +1,4 @@
+top: theme=detroit (want detroit) overflow=-15 linkContrast=4.81 clock=block
+gloss: theme=ps3 (want ps3) overflow=-15 linkContrast=1.1 clock=block
+tank: theme=aero (want aero) overflow=-15 linkContrast=4.77 clock=block
+doors95: theme=win95 (want win95) overflow=-15 linkContrast=3 clock=block
