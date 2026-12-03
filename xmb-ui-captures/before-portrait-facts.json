@@ -1,0 +1,194 @@
+{
+  "scrollW": 390,
+  "innerW": 390,
+  "docOverflow": 0,
+  "kitTop": {
+    "rect": {
+      "x": 0,
+      "y": 33.25,
+      "width": 390,
+      "height": 206,
+      "top": 33.25,
+      "right": 390,
+      "bottom": 239.25,
+      "left": 0
+    },
+    "background-color": "rgb(255, 255, 255)",
+    "border-radius": "14px",
+    "box-shadow": "rgba(10, 30, 60, 0.28) 0px 10px 30px 0px",
+    "backdrop-filter": "blur(8px)"
+  },
+  "navA": {
+    "rect": {
+      "x": 12,
+      "y": 90.25,
+      "width": 73.40625,
+      "height": 44,
+      "top": 90.25,
+      "right": 85.40625,
+      "bottom": 134.25,
+      "left": 12
+    },
+    "font-family": "Verdana, Geneva, sans-serif",
+    "font-weight": "700",
+    "font-size": "12px",
+    "color": "rgb(255, 255, 255)",
+    "background-color": "rgb(11, 118, 196)",
+    "border-top-width": "2px",
+    "letter-spacing": "normal"
+  },
+  "navText": [
+    "▣WORK",
+    "✎NOTES",
+    "§STUDY",
+    "❧STORY",
+    "▤RESUME",
+    "⌂CONTACT",
+    "⌂SEARCH",
+    "⌂CD RACK",
+    "⌂ARCADE"
+  ],
+  "p3clock": {
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "display": "none"
+  },
+  "xmbClock": null,
+  "ahMenu": {
+    "rect": {
+      "x": 10,
+      "y": 702.15625,
+      "width": 171.59375,
+      "height": 401.6875,
+      "top": 702.15625,
+      "right": 181.59375,
+      "bottom": 1103.84375,
+      "left": 10
+    },
+    "background-color": "rgba(0, 0, 0, 0)",
+    "clip-path": "polygon(16px 0px, 100% 0px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0px 100%, 0px 16px)",
+    "box-shadow": "color(srgb 0.529412 0.678431 0.788235 / 0.55) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.22) 0px 1px 0px 0px inset, rgba(3, 12, 22, 0.38) 0px 16px 36px 0px",
+    "backdrop-filter": "blur(10px) saturate(1.35) brightness(0.55)"
+  },
+  "ahMenuA": {
+    "rect": {
+      "x": 22,
+      "y": 739.65625,
+      "width": 149.59375,
+      "height": 44,
+      "top": 739.65625,
+      "right": 171.59375,
+      "bottom": 783.65625,
+      "left": 22
+    },
+    "font-family": "\"IBM Plex Mono\", monospace",
+    "font-weight": "400",
+    "font-size": "12px",
+    "color": "rgb(220, 238, 251)",
+    "letter-spacing": "1px"
+  },
+  "ahMenuText": [
+    "01WORK",
+    "02NEWS",
+    "03PROJECT UPDATES",
+    "04BUSINESSES",
+    "05NOTES",
+    "06STORY",
+    "07RESUME",
+    "08CONTACT"
+  ],
+  "ahHead": "MAIN MENU",
+  "ahMi": {
+    "rect": {
+      "x": 28,
+      "y": 752.625,
+      "width": 15.25,
+      "height": 17.046875,
+      "top": 752.625,
+      "right": 43.25,
+      "bottom": 769.671875,
+      "left": 28
+    },
+    "display": "block"
+  },
+  "ahScroll": {
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "font-family": "\"IBM Plex Mono\", monospace",
+    "display": "none",
+    "clip-path": "polygon(13px 0px, calc(100% - 13px) 0px, 100% 100%, 0px 100%)"
+  },
+  "kicker": {
+    "rect": {
+      "x": 14,
+      "y": 1233.84375,
+      "width": 362,
+      "height": 18.59375,
+      "top": 1233.84375,
+      "right": 376,
+      "bottom": 1252.4375,
+      "left": 14
+    },
+    "font-family": "Verdana, Geneva, sans-serif",
+    "color": "rgb(11, 118, 196)",
+    "letter-spacing": "2px"
+  },
+  "h1": {
+    "rect": {
+      "x": 14,
+      "y": 1262.4375,
+      "width": 362,
+      "height": 156.75,
+      "top": 1262.4375,
+      "right": 376,
+      "bottom": 1419.1875,
+      "left": 14
+    },
+    "font-family": "Nunito, Verdana, sans-serif",
+    "font-weight": "900",
+    "color": "rgb(18, 48, 63)"
+  },
+  "heroSub": {
+    "rect": {
+      "x": 14,
+      "y": 1431.1875,
+      "width": 362,
+      "height": 116.25,
+      "top": 1431.1875,
+      "right": 376,
+      "bottom": 1547.4375,
+      "left": 14
+    },
+    "font-family": "Verdana, Geneva, Tahoma, sans-serif",
+    "color": "rgb(255, 255, 255)"
+  },
+  "burst": {
+    "rect": {
+      "x": -2,
+      "y": 1165.84375,
+      "width": 84,
+      "height": 84,
+      "top": 1165.84375,
+      "right": 82,
+      "bottom": 1249.84375,
+      "left": -2
+    },
+    "display": "flex"
+  }
+}
