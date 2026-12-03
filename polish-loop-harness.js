@@ -1,6 +1,6 @@
-/* POLISH LOOP harness — verifies batches 1-16 (passes 1-320):
+/* POLISH LOOP harness — verifies batches 1-17 (passes 1-340):
    - index.html loads polish-loop.css (after alive.css) + polish-loop.js
-   - CSS is well-formed (balanced braces) and carries all 320 pass blocks
+   - CSS is well-formed (balanced braces) and carries all 340 pass blocks
    - the reduced-motion block kills every polish-loop animation
    - polish-loop.js runs clean in a stub DOM: taskbar clock appears in
      XP format, reroll click wires the feedback classes, shadow vars
@@ -41,7 +41,7 @@ ok("index.html loads polish-loop.js", html.includes('src="assets/polish-loop.js"
 let depth = 0, minDepth = 0;
 for (const ch of css) { if (ch === "{") depth++; if (ch === "}") depth--; if (depth < minDepth) minDepth = depth; }
 ok("CSS braces balanced", depth === 0 && minDepth === 0, "depth=" + depth);
-for (let n = 1; n <= 320; n++) {
+for (let n = 1; n <= 340; n++) {
   ok("CSS carries PASS " + n + " block", new RegExp("PASS " + n + " \\u2014").test(css));
 }
 const rm = css.slice(css.lastIndexOf("prefers-reduced-motion:reduce"));
@@ -155,7 +155,7 @@ vm.runInContext(js, sandbox);
 const T = sandbox.window.__plTest;
 
 ok("polish-loop.js executes in stub DOM", !!T);
-ok("test hook reports 320 passes", T && T.passes === 320);
+ok("test hook reports 340 passes", T && T.passes === 340);
 ok("clock element appended to tray", tray.children.length === 1 && tray.children[0].className === "pl-clock");
 ok("clock text is XP format", /^\d{1,2}:\d{2} [AP]M$/.test(T.clockText()), T.clockText());
 /* batch 5: the clock is a split-node build (pass 83) */
@@ -507,6 +507,48 @@ ok("xp selection present (pass 319)", css.includes(".era-xp ::selection")
   && css.includes("background:#316ac5; color:#fff"));
 ok("machines selection present (pass 320)", css.includes(".era-source ::selection")
   && css.includes("background:#f60; color:#000"));
+
+/* ---------- batch 17: arrival + parity spot checks ---------- */
+ok("footer badge press dip present (pass 321)", css.includes(".era-teletext .fbadge:active")
+  && css.includes("inset 0 2px 5px rgba(0,0,0,.45)"));
+ok("screed arrival warmth present (pass 322)", css.includes(".era-news:target .screed")
+  && css.includes("0 0 0 1px rgba(122,31,31,.35)"));
+ok("fallout door arrival rim present (pass 323)", css.includes(".era-fallout:target .door")
+  && css.includes("0 0 0 1px rgba(125,255,138,.4)"));
+ok("pip-boy device hover glow present (pass 324)", css.includes(".era-fallout .pip-device:hover")
+  && css.includes("0 0 14px rgba(125,255,138,.1)"));
+ok("pip-boy device arrival glow present (pass 325)", css.includes(".era-fallout:target .pip-device")
+  && css.includes("0 0 22px rgba(125,255,138,.16)"));
+ok("screed hover lift present (pass 326)", css.includes(".era-news .screed:hover")
+  && css.includes("0 10px 26px rgba(18,48,63,.26)"));
+ok("screed keyboard lift present (pass 327)", css.includes(".era-news .screed:focus-within")
+  && css.includes("0 10px 26px rgba(18,48,63,.26)"));
+ok("work card keyboard lift present (pass 328)", css.includes(".era-xp .card:focus-within")
+  && css.includes("translateY(-4px) rotate(-.3deg)"));
+ok("ticker hover pause present (pass 329)", css.includes(".kit-marquee:hover .kit-marquee-track")
+  && css.includes("animation-play-state:paused"));
+ok("xp close press dip present (pass 330)", css.includes(".xp-b.xp-close:active")
+  && css.includes("filter:brightness(.92)"));
+ok("console cursor arrival hold present (pass 331)", css.includes(".era-source:target .readout .blink")
+  && css.includes("animation:none; opacity:1"));
+ok("gloss selection present (pass 332)", css.includes(".era-gloss ::selection")
+  && css.includes("background:#0b76c4; color:#fff"));
+ok("door button keyboard pre-light present (pass 333)", css.includes(".era-fallout .door:focus-within .btn")
+  && css.includes("0 0 8px rgba(255,176,0,.3)"));
+ok("door button arrival warm present (pass 334)", css.includes(".era-fallout:target .door .btn")
+  && css.includes("0 0 16px rgba(255,176,0,.38)"));
+ok("screed headline hover ink present (pass 335)", css.includes(".era-news .screed:hover .big")
+  && css.includes("color:#7a1f1f"));
+ok("console cursor row-hover hold present (pass 336)", css.includes(".readout .row:hover .blink")
+  && css.includes("animation:none; opacity:1"));
+ok("stat keyboard lift present (pass 337)", css.includes(".stat:focus-visible:not(:active)")
+  && css.includes("transform:translateY(-3px)"));
+ok("screed button pre-light present (pass 338)", css.includes(".screed:hover .btn:not(:hover):not(:active)")
+  && css.includes("filter:brightness(1.05)"));
+ok("door button hover pre-light present (pass 339)", css.includes(".era-fallout .door:hover .btn:not(:hover):not(:active)")
+  && css.includes("0 0 8px rgba(255,176,0,.3)"));
+ok("screed headline keyboard ink present (pass 340)", css.includes(".era-news .screed:focus-within .big")
+  && css.includes("color:#7a1f1f"));
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
