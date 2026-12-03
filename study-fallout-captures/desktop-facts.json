@@ -1,0 +1,271 @@
+{
+  "scrollW": 1265,
+  "innerW": 1280,
+  "docOverflow": -15,
+  "fontsReady": "loaded",
+  "shareTechLoaded": true,
+  "oswaldLoaded": false,
+  "bodyClass": "t-textbook alive-pg-study term-index",
+  "termCurrent": "index",
+  "viewsVisible": {
+    "index": true,
+    "entry-book": false,
+    "entry-essays": false,
+    "entry-offtheclock": false,
+    "latest": false,
+    "field-notes": false
+  },
+  "backBtns": 6,
+  "title": {
+    "rect": {
+      "x": 230.5,
+      "y": 401.796875,
+      "width": 804,
+      "height": 75.59375,
+      "top": 401.796875,
+      "right": 1034.5,
+      "bottom": 477.390625,
+      "left": 230.5
+    },
+    "font-family": "Oswald, Arial, sans-serif",
+    "font-size": "72px",
+    "color": "rgb(58, 51, 42)",
+    "text-transform": "uppercase"
+  },
+  "gloss": {
+    "rect": {
+      "x": 405.078125,
+      "y": 489.390625,
+      "width": 454.828125,
+      "height": 66.5,
+      "top": 489.390625,
+      "right": 859.90625,
+      "bottom": 555.890625,
+      "left": 405.078125
+    },
+    "font-family": "\"PT Serif\", Georgia, serif",
+    "color": "rgb(34, 29, 21)",
+    "background-color": "rgb(233, 220, 188)"
+  },
+  "screen": {
+    "rect": {
+      "x": 226.5,
+      "y": 611.890625,
+      "width": 812,
+      "height": 444.28125,
+      "top": 611.890625,
+      "right": 1038.5,
+      "bottom": 1056.171875,
+      "left": 226.5
+    },
+    "background-color": "rgba(0, 0, 0, 0)",
+    "color": "rgb(26, 255, 128)",
+    "font-family": "Monofonto, \"Share Tech Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+    "border-top-left-radius": "14px"
+  },
+  "unitCase": {
+    "rect": {
+      "x": 184.5,
+      "y": 318.359375,
+      "width": 896,
+      "height": 835.8125,
+      "top": 318.359375,
+      "right": 1080.5,
+      "bottom": 1154.171875,
+      "left": 184.5
+    },
+    "background-image": "linear-gradient(rgb(220, 210, 176), rgb(207, 196, 165) 55%, rgb(194, 180, 140))",
+    "border-top-left-radius": "26px"
+  },
+  "navActiveLamp": {
+    "background-image": "radial-gradient(circle at 40% 40%, rgb(255, 225, 168), rgb(255, 182, 65) 62%, rgb(181, 122, 30))"
+  },
+  "lampIndex": {
+    "rect": {
+      "x": 344.5,
+      "y": 1107.671875,
+      "width": 13,
+      "height": 13,
+      "top": 1107.671875,
+      "right": 357.5,
+      "bottom": 1120.671875,
+      "left": 344.5
+    },
+    "animation-name": "fm-lamp"
+  },
+  "knob": {
+    "rect": {
+      "x": 998.4066772460938,
+      "y": 1088.07861328125,
+      "width": 52.18658447265625,
+      "height": 52.1865234375,
+      "top": 1088.07861328125,
+      "right": 1050.59326171875,
+      "bottom": 1140.26513671875,
+      "left": 998.4066772460938
+    },
+    "transform": "matrix(0.207912, -0.978148, 0.978148, 0.207912, 0, 0)"
+  },
+  "rollbar": {
+    "rect": {
+      "x": 226.5,
+      "y": 1442.4033203125,
+      "width": 812,
+      "height": 140,
+      "top": 1442.4033203125,
+      "right": 1038.5,
+      "bottom": 1582.4033203125,
+      "left": 226.5
+    },
+    "animation-name": "fm-roll",
+    "display": "block"
+  },
+  "contentsName": {
+    "rect": {
+      "x": 299.421875,
+      "y": 695.109375,
+      "width": 179.5625,
+      "height": 28.34375,
+      "top": 695.109375,
+      "right": 478.984375,
+      "bottom": 723.453125,
+      "left": 299.421875
+    },
+    "font-family": "Monofonto, \"Share Tech Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+    "color": "rgb(26, 255, 128)",
+    "font-size": "17.5px"
+  },
+  "bookTitle": {
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "font-family": "Monofonto, \"Share Tech Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+    "color": "rgb(26, 255, 128)"
+  },
+  "bodyP": {
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "font-family": "\"Roboto Condensed\", Arial, sans-serif",
+    "color": "rgb(99, 213, 115)",
+    "font-size": "12px",
+    "line-height": "19.8px"
+  },
+  "excerptLen": 724,
+  "specRows": 4,
+  "figTag1": {
+    "content": "\"FIG. 1\""
+  },
+  "figDimTop": {
+    "content": "\"150 · PLATE UNITS\""
+  },
+  "figDimLeft": {
+    "content": "\"210\""
+  },
+  "figTag2": {
+    "content": "\"FIG. 2\""
+  },
+  "photoDimTop": {
+    "content": "\"1120 · PX\""
+  },
+  "captionCallout": {
+    "content": "\"1988 CHEVROLET S10 — SEE TEXT\""
+  },
+  "bookTilt": {
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "transform": "none"
+  },
+  "bookStage": {
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "perspective": "1100px"
+  },
+  "consultBtn": {
+    "rect": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "color": "rgb(26, 255, 128)",
+    "background-color": "rgb(7, 39, 26)"
+  },
+  "drawerBookHidden": true,
+  "footerBand": {
+    "rect": {
+      "x": 184.5,
+      "y": 1343.921875,
+      "width": 896,
+      "height": 502.59375,
+      "top": 1343.921875,
+      "right": 1080.5,
+      "bottom": 1846.515625,
+      "left": 184.5
+    },
+    "background-color": "rgb(29, 78, 137)",
+    "color": "rgb(243, 233, 210)"
+  },
+  "footNavLink": {
+    "rect": {
+      "x": 218.5,
+      "y": 1797.515625,
+      "width": 63.734375,
+      "height": 49,
+      "top": 1797.515625,
+      "right": 282.234375,
+      "bottom": 1846.515625,
+      "left": 218.5
+    },
+    "color": "rgb(58, 51, 42)",
+    "background-color": "rgb(207, 196, 165)"
+  },
+  "contactTitle": {
+    "rect": {
+      "x": 218.5,
+      "y": 1408.359375,
+      "width": 828,
+      "height": 54.59375,
+      "top": 1408.359375,
+      "right": 1046.5,
+      "bottom": 1462.953125,
+      "left": 218.5
+    },
+    "font-family": "Oswald, Arial, sans-serif",
+    "color": "rgb(243, 233, 210)"
+  }
+}
