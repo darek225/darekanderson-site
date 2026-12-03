@@ -833,5 +833,39 @@ ok("teletext terminal settles at the press (pass 519)", css.includes(".era-telet
 ok("tank hint glow widens at the wrap press (pass 520)", css.includes(".tank-wrap:active .tank-hint{box-shadow:0 0 30px rgba(64,171,216,.65)}"));
 ok("batch-26 transitions die under reduced motion", rm.includes("body.t-gloss .era-teletext .prompt,"));
 
+/* ---------- batch 27: gloss kicker + CTA keyboard + blink press + fallout/news heads + note presses + stat/card press family ---------- */
+ok("kicker brightens on band hover (pass 521)", css.includes(".era-gloss .kicker{transition:color .18s ease,text-shadow .2s ease,letter-spacing .22s ease}")
+  && css.includes(".era-gloss:hover .kicker{color:#fff}"));
+ok("kicker burns at the band press (pass 522)", css.includes(".era-gloss:active .kicker{letter-spacing:4.7px;")
+  && css.includes("0 0 22px rgba(140,210,255,.45)"));
+ok("green call answers the keyboard (pass 523)", css.includes(".cta-row .btn{transition:transform .16s ease,box-shadow .16s ease,text-shadow .2s ease}")
+  && css.includes('a.btn[href="#doors"]:focus-visible{transform:translateY(-1px);')
+  && css.includes("0 0 22px rgba(255,255,255,.75)"));
+ok("yellow call answers the keyboard (pass 524)", css.includes('a.btn[href^="mailto:"]:focus-visible{transform:translateY(-1px);'));
+ok("console cursor burns at its row's press (pass 525)", css.includes(".readout .blink{transition:color .15s ease,text-shadow .15s ease}")
+  && css.includes(".readout .row:active .blink{color:#ffa040;text-shadow:0 0 9px rgba(255,102,0,.85)}"));
+ok("fallout note brightens on band hover (pass 526)", css.includes(".era-fallout .sec-note{transition:color .18s ease,text-shadow .2s ease}")
+  && css.includes(".era-fallout:hover .sec-note{color:#7dff8a;"));
+ok("fallout note burns at the band press (pass 527)", css.includes(".era-fallout:active .sec-note{color:#a9ffc0;"));
+ok("fallout title glow deepens on band hover (pass 528)", css.includes(".era-fallout .sec-title{transition:text-shadow .2s ease}")
+  && css.includes("0 0 26px rgba(125,255,138,.6),0 0 56px rgba(125,255,138,.38)"));
+ok("fallout title burns at the band press (pass 529)", css.includes("0 0 32px rgba(125,255,138,.7),0 0 64px rgba(125,255,138,.45)"));
+ok("door card pushes deeper at the press (pass 530)", css.includes(".era-doors .door:active p:last-of-type{padding-left:1.3em;text-indent:-1.3em}"));
+ok("news title inks brick on band hover (pass 531)", css.includes(".era-news .sec-title{transition:color .18s ease,letter-spacing .2s ease}")
+  && css.includes(".era-news:hover .sec-title{color:#7a1f1f}"));
+ok("news title deepens at the band press (pass 532)", css.includes(".era-news:active .sec-title{color:#5d1616;letter-spacing:.85px}"));
+ok("news note deepens at the band press (pass 533)", css.includes(".era-news:active .sec-note{color:#2f4356}"));
+ok("study note halo deepens at the band press (pass 534)", css.includes(".era-medieval:active .sec-note{text-shadow:0 0 15px rgba(255,170,40,.55)}"));
+ok("work note halo deepens at the band press (pass 535)", css.includes(".era-xp:active .sec-note{")
+  && css.includes("0 0 17px rgba(255,255,255,.5)"));
+ok("stat figure glows under the hand (pass 536)", css.includes(".stat:hover:not(:active):not(:focus-visible) b{text-shadow:0 0 11px rgba(11,118,196,.38)}"));
+ok("stat source line burns at the press (pass 537)", css.includes(".stat:active .src{text-shadow:0 0 10px rgba(11,118,196,.45)}"));
+ok("card line inks in on card hover (pass 538)", css.includes(".era-xp .card .line{transition:color .18s ease}")
+  && css.includes(".era-xp .card:hover .line{color:#0b2531}"));
+ok("card line deepens at the card press (pass 539)", css.includes(".era-xp .card:active .line{color:#061a24}"));
+ok("card title burns at the card press (pass 540)", css.includes(".era-xp .card:active h3 a{color:#0a5fa8!important;text-shadow:0 0 6px rgba(11,118,196,.35)}")
+  && css.includes(".era-xp .card h3 a{transition:color .15s ease,text-shadow .15s ease}"));
+ok("batch-27 transitions die under reduced motion", rm.includes("body.t-gloss .era-news .sec-title,body.t-gloss .era-xp .card .line{transition:none!important}"));
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

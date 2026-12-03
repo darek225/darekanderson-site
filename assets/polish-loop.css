@@ -5919,6 +5919,283 @@ body.t-gloss .era-teletext .term:active{box-shadow:0 8px 26px rgba(18,48,63,.45)
    box-shadow clock carries it. */
 .tank-wrap:active .tank-hint{box-shadow:0 0 30px rgba(64,171,216,.65)}
 
+/* ===== PASS 521 — the gloss kicker brightens on band hover =====
+   The hero's eyebrow line (// EST. 2026)
+   sat at white .8 in every state
+   (batch-27 census A: rest, band hover,
+   band press and its own hover identical
+   — colour, shadow, tracking all flat)
+   while the CTAs and stats around it
+   answered the hand. On band hover its
+   ink steps to full white, the dateline
+   lit while the reader is on its page.
+   Fresh clocks are stated for the
+   kicker's three channels (522 rides
+   the shadow and tracking clocks). */
+body.t-gloss .era-gloss .kicker{transition:color .18s ease,text-shadow .2s ease,letter-spacing .22s ease}
+body.t-gloss .era-gloss:hover .kicker{color:#fff}
+
+/* ===== PASS 522 — the gloss kicker burns at the band press =====
+   At the band press the kicker's
+   grounding shadow (the XMB pair, restated
+   verbatim) gains a pale-blue burn behind
+   it and the line tracks a step out —
+   the dateline hottest while the hand
+   is down on its page. Pass 521's
+   clocks carry both channels. */
+body.t-gloss .era-gloss:active .kicker{letter-spacing:4.7px;
+  text-shadow:0 1px 3px rgba(3,12,26,.65),0 0 16px rgba(3,12,26,.3),0 0 22px rgba(140,210,255,.45)}
+
+/* ===== PASS 523 — COMBINE RESOURCES answers the keyboard =====
+   The gloss CTAs are XMB rows now
+   (section-header's restyle): the hand
+   gets colour + glow + pass 5's lift,
+   but at :focus-visible the census read
+   no lift and the hover glow only —
+   the keyboard row never rose. The
+   green call now takes pass 5's lift
+   and a glow stepped past the hover's
+   (16px at .55 to 22px at .75, the
+   grounding pair restated verbatim),
+   scoped through the owner's own href
+   selector to outrank the header sheet.
+   The clock restate adds text-shadow to
+   pass 5's pair on the cta-row buttons;
+   pass 524 rides it. */
+body.t-gloss .era-gloss .cta-row .btn{transition:transform .16s ease,box-shadow .16s ease,text-shadow .2s ease}
+body.t-gloss .era-gloss .cta-row a.btn[href="#doors"]:focus-visible{transform:translateY(-1px);
+  text-shadow:0 1px 3px rgba(3,12,26,.65),0 0 16px rgba(3,12,26,.3),0 0 22px rgba(255,255,255,.75)}
+
+/* ===== PASS 524 — WORK WITH ME answers the keyboard =====
+   The yellow call takes the same
+   keyboard state as its green sibling
+   (pass 523): pass 5's lift and the
+   stepped glow, scoped through the
+   owner's mailto selector. Pass 523's
+   clock restate carries both. */
+body.t-gloss .era-gloss .cta-row a.btn[href^="mailto:"]:focus-visible{transform:translateY(-1px);
+  text-shadow:0 1px 3px rgba(3,12,26,.65),0 0 16px rgba(3,12,26,.3),0 0 22px rgba(255,255,255,.75)}
+
+/* ===== PASS 525 — the console cursor burns at its row's press =====
+   The FIELD NOTES block cursor holds
+   solid for the hover (336), the landing
+   (331) and the readout press (360/396),
+   and at its own row's press it flared
+   only by inheritance — the .val's white
+   glow washing through it (batch-27
+   census D, settled samples). The block
+   now takes the console's own orange at
+   the press, a direct declaration over
+   the inherited flare: the cursor burns
+   in its panel's accent while its line
+   is pushed. A fresh ink clock is
+   stated on the block. */
+body.t-gloss .era-source .readout .blink{transition:color .15s ease,text-shadow .15s ease}
+body.t-gloss .era-source .readout .row:active .blink{color:#ffa040;text-shadow:0 0 9px rgba(255,102,0,.85)}
+
+/* ===== PASS 526 — the fallout note brightens on band hover =====
+   The sec-note family closed in batch
+   26 with three bands; the fallout
+   band's own note was never in the
+   probed set. It sat at #5cc46e with its
+   CRT fringe and a 5px green glow in
+   every state (batch-27 census E, the
+   note proven unhovered). On band hover
+   the ink steps to the title's full
+   green and the glow widens a step —
+   the fringes restated verbatim, the
+   caption lit by its heading's light.
+   Fresh clocks are stated. */
+body.t-gloss .era-fallout .sec-note{transition:color .18s ease,text-shadow .2s ease}
+body.t-gloss .era-fallout:hover .sec-note{color:#7dff8a;
+  text-shadow:-0.45px 0 rgba(255,45,85,.35),0.45px 0 rgba(45,255,230,.3),0 0 8px rgba(125,255,138,.55)}
+
+/* ===== PASS 527 — the fallout note burns at the band press =====
+   At the band press the note's ink and
+   glow step past the hover's, the
+   caption hottest while the hand is
+   down on the doors page. Pass 526's
+   clocks carry it; fringes verbatim. */
+body.t-gloss .era-fallout:active .sec-note{color:#a9ffc0;
+  text-shadow:-0.45px 0 rgba(255,45,85,.35),0.45px 0 rgba(45,255,230,.3),0 0 12px rgba(125,255,138,.7)}
+
+/* ===== PASS 528 — the fallout title's glow deepens on band hover =====
+   The THREE DOORS heading wears the
+   owner's five-layer CRT stack (red and
+   cyan fringes over three green glow
+   layers) and read it back at hover and
+   press (batch-27 census E). On band
+   hover the three glow layers deepen a
+   step — 8/.85, 22/.5, 48/.3 to 10/.9,
+   26/.6, 56/.38 — the fringes restated
+   verbatim, the sign warming as the
+   reader arrives. A fresh shadow clock
+   is stated. */
+body.t-gloss .era-fallout .sec-title{transition:text-shadow .2s ease}
+body.t-gloss .era-fallout:hover .sec-title{
+  text-shadow:-0.8px 0 rgba(255,45,85,.5),0.8px 0 rgba(45,255,230,.42),0 0 10px rgba(125,255,138,.9),0 0 26px rgba(125,255,138,.6),0 0 56px rgba(125,255,138,.38)}
+
+/* ===== PASS 529 — the fallout title burns at the band press =====
+   At the band press the glow steps past
+   the hover's — 12 at full strength,
+   32 at .7, 64 at .45 — the heading
+   hottest while the hand is down.
+   Pass 528's clock carries it; fringes
+   verbatim. */
+body.t-gloss .era-fallout:active .sec-title{
+  text-shadow:-0.8px 0 rgba(255,45,85,.5),0.8px 0 rgba(45,255,230,.42),0 0 12px rgba(125,255,138,1),0 0 32px rgba(125,255,138,.7),0 0 64px rgba(125,255,138,.45)}
+
+/* ===== PASS 530 — the door card pushes deeper at the press =====
+   Pass 82's hanging indent answers the
+   hover and the keyboard (padding .95em,
+   first line anchored) and read the
+   same at the door press (batch-27
+   census G: 13.3px held under :active).
+   At the press the card slides a step
+   further into the drawer — 1.3em, the
+   wrapped lines trailing deeper while
+   the hand is down. Pass 82's clock
+   carries it. */
+body.t-gloss .era-doors .door:active p:last-of-type{padding-left:1.3em;text-indent:-1.3em}
+
+/* ===== PASS 531 — the news title inks brick on band hover =====
+   The sec-title family closed in batch
+   26 with three bands; the news title
+   was never probed. It sat at flat
+   #191713 with no shadow in every state
+   (batch-27 census F). On band hover
+   the headline inks toward the screed's
+   own brick (#7a1f1f — the band's
+   selection and focus colour), the
+   newspaper's name taking its accent
+   while the reader is on its page.
+   Fresh clocks are stated (532 rides
+   the tracking clock). */
+body.t-gloss .era-news .sec-title{transition:color .18s ease,letter-spacing .2s ease}
+body.t-gloss .era-news:hover .sec-title{color:#7a1f1f}
+
+/* ===== PASS 532 — the news title deepens at the band press =====
+   At the band press the brick deepens
+   (#5d1616) and the headline tracks a
+   step out — the name pressed into its
+   page. Pass 531's clocks carry both. */
+body.t-gloss .era-news:active .sec-title{color:#5d1616;letter-spacing:.85px}
+
+/* ===== PASS 533 — the news note deepens at the band press =====
+   Pass 511 deepened the news note on
+   band hover (#526d7d to #3d5569) and
+   the press read the hover ink back
+   (batch-27 census H). At :active the
+   ink steps a shade deeper (#2f4356),
+   the caption darkest while the hand
+   is down on its page. Pass 511's
+   colour clock carries it. */
+body.t-gloss .era-news:active .sec-note{color:#2f4356}
+
+/* ===== PASS 534 — the study note's halo deepens at the band press =====
+   Pass 512 gave the medieval note the
+   title's amber halo on band hover
+   (10px at .35) and the press read it
+   back (batch-27 census H). At :active
+   the halo steps past the hover's —
+   15px at .55 — the caption lit hardest
+   while its page is pushed. Pass 512's
+   shadow clock carries it. */
+body.t-gloss .era-medieval:active .sec-note{text-shadow:0 0 15px rgba(255,170,40,.55)}
+
+/* ===== PASS 535 — the work note's halo deepens at the band press =====
+   Pass 513 gave the XP note a white
+   halo behind its navy offset on band
+   hover (12px at .35) and the press
+   read it back (batch-27 census H).
+   At :active the halo steps past the
+   hover's — 17px at .5 — the resting
+   offset layer restated verbatim.
+   Pass 513's shadow clock carries it. */
+body.t-gloss .era-xp:active .sec-note{
+  text-shadow:1px 1px 3px rgba(0,30,80,.85),0 0 17px rgba(255,255,255,.5)}
+
+/* ===== PASS 536 — the stat figure glows under the hand =====
+   The gloss stat's figure carries its
+   quarter azure (8px at .22) while
+   focus rests in the band (the 221/243
+   family), burns at the press (13px at
+   .45) and for the keyboard (pass
+   490) — but under the plain hand it
+   answered nothing of its own (the
+   batch-27 diag's stat reads were
+   taken with focus held in the band;
+   after27's blurred plain-hover read
+   is the clean one). On stat hover the
+   figure's glow steps to 11px at .38,
+   between the borrowed quarter and the
+   press's burn. The :not guards keep
+   the press and keyboard states above
+   it (the 489/499 discipline); pass
+   221's shadow clock on the figure
+   carries it. */
+body.t-gloss .era-gloss .stats .stat:hover:not(:active):not(:focus-visible) b{text-shadow:0 0 11px rgba(11,118,196,.38)}
+
+/* ===== PASS 537 — the stat's source line burns at the press =====
+   The stat's TAP FOR SOURCE hint takes
+   its blue ink on hover (the 1132
+   family); its only glow was the
+   quarter azure (6px at .22) borrowed
+   from the focus-within family (pass
+   246), and the press changed nothing
+   on the shadow channel (batch-27
+   diag). At :active the hint takes a
+   burn of its own — 10px at .45 —
+   outranking the borrowed quarter at
+   a specificity tie on order, the
+   sourcing line lit while its pill is
+   pushed. Pass 182's shadow clock on
+   the hint carries it. */
+body.t-gloss .era-gloss .stats .stat:active .src{text-shadow:0 0 10px rgba(11,118,196,.45)}
+
+/* ===== PASS 538 — the card's line inks in on card hover =====
+   The work card's body line sat at
+   #12303f in every state (batch-27
+   diag C: rest, card hover and card
+   press identical, no shadow, no
+   tracking) while its index, badge,
+   title and OPEN line answered around
+   it. On card hover the line's ink
+   deepens a step — the file's summary
+   inking in as the file is taken up.
+   A fresh colour clock is stated. */
+body.t-gloss .era-xp .card .line{transition:color .18s ease}
+body.t-gloss .era-xp .card:hover .line{color:#0b2531}
+
+/* ===== PASS 539 — the card's line deepens at the card press =====
+   At the card press the line's ink
+   steps past the hover's (#061a24),
+   the summary darkest while the file
+   is pushed. Pass 538's clock
+   carries it. */
+body.t-gloss .era-xp .card:active .line{color:#061a24}
+
+/* ===== PASS 540 — the card's title burns at the card press =====
+   The card's title link takes its
+   bright blue on card hover (the
+   standing rule at 4099) and read it
+   back at the press (batch-27 diag C).
+   At :active the ink deepens a step
+   and takes a soft azure glow — the
+   file name burning while the file is
+   pushed. The clock restate adds
+   text-shadow to the standing colour
+   clock beside the rule it extends.
+   The colour carries !important: the
+   standing hover ink is itself
+   !important (it answers pass3's
+   locked resting ink), and the first
+   AFTER read proved a plain declaration
+   cannot move it — the glow landed,
+   the ink held at the hover's blue. */
+body.t-gloss .era-xp .card h3 a{transition:color .15s ease,text-shadow .15s ease}
+body.t-gloss .era-xp .card:active h3 a{color:#0a5fa8!important;text-shadow:0 0 6px rgba(11,118,196,.35)}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
@@ -6058,4 +6335,7 @@ body.t-gloss .era-teletext .term:active{box-shadow:0 8px 26px rgba(18,48,63,.45)
   body.t-gloss .era-brutal .cell,body.t-gloss .era-teletext .term,
   body.t-gloss .era-teletext .prompt,
   body.t-gloss .era-xp .xp-tray{transition:none!important}
+  body.t-gloss .era-gloss .kicker,body.t-gloss .era-source .readout .blink,
+  body.t-gloss .era-fallout .sec-title,body.t-gloss .era-fallout .sec-note,
+  body.t-gloss .era-news .sec-title,body.t-gloss .era-xp .card .line{transition:none!important}
 }
