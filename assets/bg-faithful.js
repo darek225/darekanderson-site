@@ -45,10 +45,10 @@ var TIMESTEP=2, LENGTH=0.306001, TENSION=0.25, DAMPING=0.0001,
     POS=[-8.2,-1.08844,-6.40287],
     ANG_AXIS=(function(a){var l=Math.hypot(a[0],a[1],a[2]);return [a[0]/l,a[1]/l,a[2]/l];})([-0.994157,0.0867576,0.065364]);
 var PRESETS={
-  night: {brightness:0.900000,fresnel:0.520000,mipBias:1.86707,exposure:1.41,white:0.999878,angRot:10.0,   ffdP1:-1.83395,scale2:[3.2,1.2,3.0],        pGlare:0.159705},
-  yoake: {brightness:1.121080,fresnel:0.463044,mipBias:1.86707,exposure:1.10,white:0.999878,angRot:18.1208,ffdP1:-1.34164,scale2:[3.2,1.27579,2.88782],pGlare:0.180536},
-  day:   {brightness:0.701917,fresnel:0.638971,mipBias:1.86707,exposure:1.05,white:0.999878,angRot:18.1208,ffdP1:-1.33509,scale2:[3.2,1.27579,2.88782],pGlare:0.201367},
-  higure:{brightness:1.060000,fresnel:0.501002,mipBias:1.75802,exposure:1.20,white:0.999878,angRot:18.1208,ffdP1:-1.83395,scale2:[3.2,1.2,3.0],        pGlare:0.187480}
+  night: {brightness:0.900000,fresnel:0.520000,mipBias:1.86707,exposure:1.41,white:0.999878,angRot:10.0,   ffdP1:-1.83395,scale2:[3.2,1.2,3.0],        pGlare:0.159705,farFocus:12.8327,farDist:4.09678,sizeMid:0.0536233},
+  yoake: {brightness:1.121080,fresnel:0.463044,mipBias:1.86707,exposure:1.10,white:0.999878,angRot:18.1208,ffdP1:-1.34164,scale2:[3.2,1.27579,2.88782],pGlare:0.180536,farFocus:12.0064,farDist:4.02735,sizeMid:0.0536233},
+  day:   {brightness:0.701917,fresnel:0.638971,mipBias:1.86707,exposure:1.05,white:0.999878,angRot:18.1208,ffdP1:-1.33509,scale2:[3.2,1.27579,2.88782],pGlare:0.201367,farFocus:12.2008,farDist:4.02735,sizeMid:0.0464771},
+  higure:{brightness:1.060000,fresnel:0.501002,mipBias:1.75802,exposure:1.20,white:0.999878,angRot:18.1208,ffdP1:-1.83395,scale2:[3.2,1.2,3.0],        pGlare:0.187480,farFocus:12.6869,farDist:4.02735,sizeMid:0.0464771}
 };
 /* 10-key schedule: 4 h smoothstep transitions, 2 h holds. */
 var KEYS=[[0,"night"],[1,"night"],[5,"yoake"],[7,"yoake"],[11,"day"],[13,"day"],[17,"higure"],[19,"higure"],[23,"night"],[24,"night"]];
@@ -351,6 +351,17 @@ function particlesReset(poolSize){
 }
 function spawnParticle(wx,wy,wz,vx,vy,vz){
   if(!pFree.length) return;
+  /* Round 2 correction 4: births only inside the console mesh's
+     world shell. Our surface approximation spans a much larger
+     volume than the console's mesh (measured with faquino's wave
+     port run headless: his mesh spans world z [-8.99,-4.41],
+     y [-1.39,+1.75]; our mirror spans z [-12.4,+0.2], y
+     [-3.2,+1.9]). The firmware emitter samples ITS mesh, so it
+     never births at z > -4.4 (the near-camera flakes that
+     rendered as huge soft discs) or z < -9 (the deep far discs).
+     Gate our mirror births to the same shell; the drift then
+     matches too, since the pool starts where his starts. */
+  if(wz<-9.2||wz>-4.2||wy<-1.6||wy>1.95) return;
   var i=pFree.pop(), o=i*3;
   pPos[o]=wx; pPos[o+1]=wy; pPos[o+2]=wz;
   /* cone around the vertex velocity, z flattened */
@@ -409,7 +420,7 @@ function emitStep(){
 var PDT=0.0088883; /* PARTICLES.mnu delta time */
 function particleStep(){
   emitStep();
-  var i, o;
+  var i, o, liveN=0;
   /* flow grid decay (written by pointer stir — the web's analogue
      of the firmware's icon wind / D-pad input) */
   for(i=0;i<flowGrid.length;i++) flowGrid[i]*=0.985;
@@ -433,7 +444,22 @@ function particleStep(){
           t10=flowGrid[((g0y+1)*32+g0x)*2+1], t11=flowGrid[((g0y+1)*32+g0x+1)*2+1];
       fy=(t00*(1-tx)+t01*tx)*(1-ty)+(t10*(1-tx)+t11*tx)*ty;
     }
-    var Fx=fx+pNoise[o]*0.225311, Fy=fy+pNoise[o+1]*0.225311-6.8e-05, Fz=pNoise[o+2]*0.225311;
+    /* Round 2 correction 3 (the dust fix): the Brownian force is
+       NOT a per-slot constant. In the firmware task (faquino's
+       particles-reverse.js runTask) the three noise generators
+       RESEED every step and the k-th LIVE particle takes the k-th
+       draw, so a particle's force is re-drawn every time a death
+       below it in slot order shifts its live index - in steady
+       state every step or two. The drift is therefore a random
+       walk that keeps the pool inside the birth slab (reference
+       simulation census: distance-to-eye never past 12, world y
+       never past +2). Round 1 fixed the draw per slot forever,
+       making the drift ballistic: the pool spread over the whole
+       life box and the frame filled with large defocused discs
+       far from the wave. pNoise holds the draw sequence itself
+       (filled in order at reset); index it by live position. */
+    var Fx=fx+pNoise[liveN*3]*0.225311, Fy=fy+pNoise[liveN*3+1]*0.225311-6.8e-05, Fz=pNoise[liveN*3+2]*0.225311;
+    liveN++;
     pVel[o]  +=(Fx-0.030551*pVel[o])*PDT;
     pVel[o+1]+=(Fy-0.030551*pVel[o+1])*PDT;
     pVel[o+2]+=(Fz-0.030551*pVel[o+2])*PDT;
@@ -518,14 +544,29 @@ function initGL(){
   surfSamples=mobile?6:8; surfN=16*surfSamples;
   particlesReset(mobile?1024:2049);
   simReset();
-  /* ---- FresLUT: 512x1, red = rim (0 to texel 14, peak 252 at 29,
-     gone by 115), green = 255 throughout (documented shape) ---- */
+  /* ---- FresLUT: 512x1, red = rim weight, green = 255 throughout.
+     Round 1 generated the red channel from the dossier's three
+     anchors (0 to texel 14, peak 252 at 29, gone by 115) with a
+     smoothstep rise and a QUADRATIC fall — at texel 58 that fall
+     still carries 0.44 and at 77 it carries 0.20. The actual
+     freslut1.tga, fitted by faquino to 1.6% (Nagare repo,
+     ps3xmbwave/spline.js FRESNEL_KNOTS), falls far faster: 0.153
+     at 58, 0.035 at 77, 0 at 120. Our fat tail lit a wide band of
+     the sheet around every fold — broad soft ribbons instead of
+     the console's thin crest strings (Darek, Dec 3: "wisps need
+     to be more stringy"). The table below is a Catmull-Rom curve
+     through faquino's knots, the same construction his port uses. */
+  var FRES_KNOTS=[[0,0],[14,0],[17,0.031],[19,0.133],[21,0.349],[22,0.486],[24,0.753],[26,0.922],[29,0.988],[32,0.953],[34,0.89],[36,0.796],[38,0.698],[43,0.482],[48,0.329],[58,0.153],[77,0.035],[120,0],[511,0]];
   var lut=new Uint8Array(512*4), x;
   for(x=0;x<512;x++){
-    var r=0;
-    if(x>14&&x<=29){ var f1=(x-14)/15; r=252*f1*f1*(3-2*f1); }
-    else if(x>29&&x<115){ var f2=1-(x-29)/86; r=252*f2*f2; }
-    lut[x*4]=Math.round(r); lut[x*4+1]=255; lut[x*4+2]=0; lut[x*4+3]=255;
+    var j=0;
+    while(j<FRES_KNOTS.length-2 && x>FRES_KNOTS[j+1][0]) j++;
+    var t=(x-FRES_KNOTS[j][0])/(FRES_KNOTS[j+1][0]-FRES_KNOTS[j][0]);
+    var p0=FRES_KNOTS[Math.max(j-1,0)][1], p1=FRES_KNOTS[j][1],
+        p2=FRES_KNOTS[j+1][1], p3=FRES_KNOTS[Math.min(j+2,FRES_KNOTS.length-1)][1];
+    var v=0.5*(2*p1+(p2-p0)*t+(2*p0-5*p1+4*p2-p3)*t*t+(3*p1-p0-3*p2+p3)*t*t*t);
+    v=v<0?0:(v>1?1:v);
+    lut[x*4]=Math.round(255*v); lut[x*4+1]=255; lut[x*4+2]=0; lut[x*4+3]=255;
   }
   fresTex=gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D,fresTex);
@@ -558,19 +599,42 @@ function initGL(){
     "   vec4 cp=texelFetch(uCP,ivec2(sx+i,sy+j),0);\n"+
     "   P+=bx[i]*by[j]*cp; dX+=dbx[i]*by[j]*cp; dY+=bx[i]*dby[j]*cp;\n"+
     " }\n"+
-    " vec3 ndc=P.xyz/P.w;\n"+
-    " vec3 n=normalize(cross(dY.xyz,dX.xyz));\n"+
-    " vec3 e=normalize(ndc);\n"+
-    " float endn=abs(dot(e,n));\n"+
-    " float m=endn/max(length(P.xyz),1e-4)*uMipBias;\n"+
-    " vM=m; vLut=endn*m;\n"+
+    /* lines1.vpo's m is NOT a pure angle term: m = |e . N| / |pos|
+       x MIPMAP BIAS with N the UNNORMALISED cross product of the
+       surface derivatives — |N| is the cell's on-screen size, which
+       is what makes the brightness term die where the sheet
+       stretches and the rim term sweep as folds compress. Round 1
+       normalised N before the dot, flattening m into an angle-only
+       term (its "captured medians" defence compared the wrong
+       percentiles). faquino's re-authored vpo (checked against the
+       RPCS3 decompilation) uses the raw normal for m and the
+       normalised one only for the LUT coordinate |e.n| x m. */
+    " float invLen=1.0/max(length(P.xyz),1e-6);\n"+
+    " vec3 e=P.xyz*invLen;\n"+
+    " vec3 N=cross(dY.xyz,dX.xyz);\n"+
+    " float m=abs(dot(e,N))*invLen*uMipBias;\n"+
+    " vec3 n=N/max(length(N),1e-12);\n"+
+    " vM=m; vLut=abs(dot(e,n))*m;\n"+
     " float sc=127.0/(uGridN-1.0);\n"+
     " vFade=fadef(aGrid.x*sc)*fadef(aGrid.y*sc);\n"+
     " gl_Position=P;\n}",
     "#version 300 es\nprecision highp float;\n"+
     "uniform sampler2D uFres; uniform float uFresnel,uBrightness;\n"+
     "in float vM; in float vLut; in float vFade; out vec4 o;\n"+
-    "float stripeS(float m){ float s=m<=0.125?0.5:0.5*pow(0.04,clamp((m-0.125)/0.25,0.0,1.0)); return s*(1.0-smoothstep(0.375,0.6,m)); }\n"+
+    /* _Stripes is a 16x4 runtime-generated texture; with THINNESS=1
+       only its x=0 column is ever read, and that column's four rows
+       are 127, 5, 0, 0 (of 255) — the generation formula is
+       reproduced byte-exact in faquino's port. The fragment samples
+       it at v=m with LINEAR filtering and CLAMP_TO_EDGE, so s(m) is
+       the piecewise-linear read below. Round 1's smooth
+       reconstruction (deviation 4) put 0.10 at m=0.25 where the
+       texture reads 0.259, and trailed light out to m=0.6 where
+       the texture is already 0 past 0.625's row centre. */
+    "float stripeS(float m){\n"+
+    " if(m<=0.125) return 127.0/255.0;\n"+
+    " if(m<0.375) return mix(127.0/255.0,5.0/255.0,(m-0.125)/0.25);\n"+
+    " if(m<0.625) return mix(5.0/255.0,0.0,(m-0.375)/0.25);\n"+
+    " return 0.0;\n}\n"+
     "void main(){\n"+
     " float f=texture(uFres,vec2(clamp(vLut,0.0,1.0),0.5)).r;\n"+
     " float light=(uFresnel*vM*f+uBrightness*vM*stripeS(vM))*vFade;\n"+
@@ -578,28 +642,43 @@ function initGL(){
   PROG.comp=prog(FS_VS,
     "#version 300 es\nprecision highp float;\n"+
     "in vec2 vUv; uniform sampler2D uWave;\n"+
-    "uniform vec3 uDayTop,uDayBot,uNightTop,uNightBot,uGlow,uNDayTop,uNDayBot,uNNightTop,uNNightBot,uNGlow,uWaveTint;\n"+
+    "uniform vec3 uDayTop,uDayBot,uNightTop,uNightBot,uNDayTop,uNDayBot,uNNightTop,uNNightBot,uWaveTint;\n"+
     "uniform float uExposure,uWhite,uNightDay,uDayClock,uMonthTime,uFrame;\n"+
     "out vec4 o;\n"+DITH_GLSL+
-    "float dayWin(float c){ return 0.5*(1.0+tanh(0.01*(c-600.0)))*0.5*(1.0+tanh(0.01*(1800.0-c))); }\n"+
-    "vec3 monthCol(vec3 dT,vec3 dB,vec3 nT,vec3 nB,vec3 glow,float v,vec2 uv){\n"+
+    "float dayWin(float c){ return 0.5*(1.0+tanh(0.005*(c-600.0)))*0.5*(1.0+tanh(0.005*(1800.0-c))); }\n"+
+    /* back_colours0's two glows are a scalar VALUE light, not added
+       colour: each clock's light is (glow + 0.6) multiplying its
+       texture's value, glow = 0.2 broad + 0.19 small from the
+       documented program (faquino's re-authoring, checked against
+       the decompilation to float precision). The broad one hugs
+       the bottom edge (centre y=0.05, widest at clock 1200); the
+       small one orbits an ellipse whose centre is off-frame most
+       of the day (x amplitude 0.8) and crosses the top at noon.
+       Frame-mean of (0.6+glow) over all clocks is 0.633-0.679, so
+       the /0.65 normaliser preserves the levels round 1 fitted
+       while the local lift peaks at only ~1.23x. Round 1 instead
+       ADDED a saturated palette colour at 0.55/0.75 amplitude,
+       centred mid-frame — up to ~0.33 of foreign-hued luminance
+       in one patch. That was Darek's "big gloomy light sources"
+       (Dec 3): the console has none. */
+    "float bgGlow(float clock,vec2 uv){\n"+
+    " float a=(clock-600.0)*3.14159265/1200.0;\n"+
+    " float dx=uv.x-0.5-0.4*cos(a);\n"+
+    " float broad=4.0*(uv.y-0.05)*(uv.y-0.05)+dx*dx/(1.0+exp(-0.008*(clock-1200.0)*(clock-1200.0)));\n"+
+    " float ex=uv.x-0.5+0.8*cos(a);\n"+
+    " float ey=uv.y-0.99*sin(a);\n"+
+    " return 0.2*exp(-4.0*broad)+0.19*exp(-8.0*(1.25*ey*ey+ex*ex));\n}\n"+
+    "vec3 monthCol(vec3 dT,vec3 dB,vec3 nT,vec3 nB,float v,vec2 uv){\n"+
     " float w=dayWin(uDayClock);\n"+
-    " vec3 day=mix(dB,dT,pow(v,1.2))*exp(-6.4*v*(1.0-w));\n"+
-    " float th=(uDayClock-600.0)*3.14159/1200.0;\n"+
-    " vec2 g1=vec2(0.5+0.38*sin(th),0.16+0.10*cos(th));\n"+
-    " float dd1=length((uv-g1)*vec2(1.6,1.0));\n"+
-    " float ang=th+1.5707;\n"+
-    " vec2 g2=vec2(0.5+0.30*cos(ang),0.62+0.22*sin(ang));\n"+
-    " float dd2=length((uv-g2)*vec2(1.4,1.0));\n"+
-    " day+=glow*(exp(-dd1*dd1*3.0)*0.55+exp(-dd2*dd2*9.0)*0.75)*w;\n"+
-    " vec3 night=mix(nB,nT,pow(v,1.2));\n"+
-    " night+=glow*0.30*exp(-dd1*dd1*3.0)*(1.0-w);\n"+
+    " vec3 day=mix(dB,dT,pow(v,1.2))*exp(-6.4*v*(1.0-w))*((0.6+bgGlow(uDayClock,uv))/0.65);\n"+
+    " float nClock=mod(uDayClock+1200.0,2400.0);\n"+
+    " vec3 night=mix(nB,nT,pow(v,1.2))*((0.6+bgGlow(nClock,uv))/0.65);\n"+
     " return mix(night,day,uNightDay);\n}\n"+
     "float tonef(float z){ return z>0.0? z*(1.0+z/(uWhite*uWhite))/(1.0+z) : 0.0; }\n"+
     "void main(){\n"+
     " float v=vUv.y;\n"+
-    " vec3 back=monthCol(uDayTop,uDayBot,uNightTop,uNightBot,uGlow,v,vUv);\n"+
-    " vec3 backN=monthCol(uNDayTop,uNDayBot,uNNightTop,uNNightBot,uNGlow,v,vUv);\n"+
+    " vec3 back=monthCol(uDayTop,uDayBot,uNightTop,uNightBot,v,vUv);\n"+
+    " vec3 backN=monthCol(uNDayTop,uNDayBot,uNNightTop,uNNightBot,v,vUv);\n"+
     " float mm=uMonthTime;\n"+
     " float z=(v+1.0-mm/10.0)*(0.1+0.0444*(mm-15.0)*(mm-15.0));\n"+
     " back=mix(back,backN,0.5*(1.0-tanh(z)));\n"+
@@ -652,45 +731,89 @@ function initGL(){
     " vec3 g=texture(uG0,vUv).rgb*uGWa.x+texture(uG1,vUv).rgb*uGWa.y+texture(uG2,vUv).rgb*uGWa.z+texture(uG3,vUv).rgb*uGWa.w+texture(uG4,vUv).rgb*uGWb.x+texture(uG5,vUv).rgb*uGWb.y;\n"+
     " o=vec4(texture(uComp,vUv).rgb+g-dithf(gl_FragCoord.xy,uFrame)*(2.0/255.0),1.0);\n}");
   var QROT="vec3 qrot(vec4 q,vec3 v){ return v+2.0*cross(q.xyz,cross(q.xyz,v)+q.w*v); }\n";
-  var DOF="float dofSize(float d,out float nearB,out float farB,out float farRamp){\n"+
-    " nearB=pow(clamp((7.44365-d)/(7.44365-6.12435),0.0,1.0),2.47206);\n"+
-    " farRamp=clamp((d-12.8327)/(16.77-12.8327),0.0,1.0);\n"+
-    " farB=pow(farRamp,1.83324);\n"+
-    " return mix(mix(0.0536,0.0772,nearB),0.874062,farB);\n}\n";
+  /* The particle lens, as the firmware's two passes share it
+     (faquino's re-authored VS_COMMON, checked against the
+     decompilation). Round 1 got three pieces of it wrong, and all
+     three made the dust read as volumetric blobs (Darek, Dec 3):
+     (1) APPARENT size is 2*atan(size/d)/fovy with the FULL quad
+     size; round 1 used size*0.5, halving every term apparent
+     feeds. (2) The near/far DARKNESS is (1 - blur*apparent*coef)
+     with the RAW blur ramps — coef 6.24028 near / 13.9 far — and
+     it multiplies opacity toward zero for oversized blurred
+     flakes; round 1's exp(-max(a-0.22,0)*...) could never engage
+     (a <= ~0.08 < 0.22), so darkness was a no-op and the big
+     defocused discs rendered at full alpha. (3) Opacity also
+     carries the far-focus BAND (a dip to 0 just in front of the
+     far focus, hiding the camera-align turn whose bandAlign term
+     round 1 replaced with the raw far ramp) and a WALL FADE at
+     the life-box faces; round 1 had neither, so flakes popped at
+     the box walls. */
+  var DOF="uniform vec3 uLens;\nfloat lensSize(float d,out float nearC,out float farC,out float app,out float opac,out float bandAlign){\n"+
+    " float nearBlur=1.0-clamp((d-6.12435)/(7.44365-6.12435),0.0,1.0);\n"+
+    /* uLens = (farFocus, farFocus+farFocusDist, sizeMiddle) of the
+       RUNNING theme set (scene-themes.js PARTICLE_THEMES): the day
+       sets move the far focus to 12.20/12.69 and shrink sizeMiddle
+       to 0.0464771; round 1 ran the base set's values everywhere. */
+    " float farBlur=clamp((d-uLens.x)/(uLens.y-uLens.x),0.0,1.0);\n"+
+    " nearC=pow(nearBlur,2.47206); farC=pow(farBlur,1.83324);\n"+
+    " float size=mix(mix(uLens.z,0.0772,nearC),0.874062,farC);\n"+
+    " app=2.0*atan(size/max(d,1e-4))/0.925025;\n"+
+    " float dark=(1.0-clamp(nearBlur*app*6.24028,0.0,1.0))*(1.0-clamp(farBlur*app*13.9,0.0,1.0));\n"+
+    " float band=1.0+clamp((d-(uLens.x-0.2))/0.2,0.0,1.0)-clamp((d-(uLens.x-0.6))/0.2,0.0,1.0);\n"+
+    " bandAlign=clamp((d-(uLens.x-0.4))/0.2,0.0,1.0);\n"+
+    " opac=dark*band;\n"+
+    " return size;\n}\n"+
+    "float wallFade(vec3 p){\n"+
+    " vec3 wall=min(p-vec3(-10.0,-10.0,-12.0),vec3(10.0,10.0,7.0)-p);\n"+
+    " float s=clamp(5.0*min(wall.x,min(wall.y,wall.z)),0.0,1.0);\n"+
+    " return s*s*(3.0-2.0*s);\n}\n";
   PROG.flake=prog(
     "#version 300 es\nprecision highp float;\n"+
     "in vec2 aC; in vec3 iPos; in vec4 iQuat; in float iAlpha;\n"+
-    "uniform mat4 uPV; uniform vec3 uCam; uniform float uFovy;\n"+
-    "out vec3 vN; out vec3 vWp; out float vAlpha; out vec2 vC; out float vBlur;\n"+QROT+DOF+
+    "uniform mat4 uPV; uniform vec3 uCam;\n"+
+    "out vec3 vN; out vec3 vWp; out float vAlpha; out vec2 vC; out vec2 vBlur;\n"+QROT+DOF+
     "void main(){\n"+
     " float d=distance(uCam,iPos);\n"+
-    " float nearB,farB,farRamp;\n"+
-    " float size=dofSize(d,nearB,farB,farRamp);\n"+
-    " float a=2.0*atan(size*0.5/d)/uFovy;\n"+
-    " float align=clamp(a*13.19+nearB*0.722+farRamp,0.0,1.0);\n"+
+    " float nearC,farC,app,opac,bandAlign;\n"+
+    " float size=lensSize(d,nearC,farC,app,opac,bandAlign);\n"+
+    " float align=clamp(app*13.19+nearC*0.722+bandAlign,0.0,1.0);\n"+
     " vec4 q=iQuat; if(q.w<0.0) q=-q;\n"+
-    " q=normalize(mix(q,vec4(0.0,0.0,0.0,1.0),align));\n"+
-    " vec3 wp=iPos+qrot(q,vec3(aC*size*0.5,0.0));\n"+
+    " vec4 qa=normalize(mix(q,vec4(0.0,0.0,0.0,1.0),align));\n"+
+    " vec3 wp=iPos+qrot(qa,vec3(aC*size*0.5,0.0));\n"+
+    /* the firmware lights the flake by its RAW tumbling normal and
+       applies the facing factor to the ALIGNED normal inside
+       opacity(); round 1 used the aligned normal for both, which
+       over-lit near flakes (align -> 1 turns them camera-facing,
+       maximising |n.L| exactly where the quads are biggest). */
     " vN=qrot(q,vec3(0.0,0.0,1.0));\n"+
-    " float dark=exp(-max(a-0.22,0.0)*mix(6.24028,13.9,farRamp));\n"+
-    " vWp=wp; vC=aC; vBlur=max(nearB,farB); vAlpha=iAlpha*dark;\n"+
+    " vec3 na=qrot(qa,vec3(0.0,0.0,1.0));\n"+
+    " float facing=1.0-pow(max(1.0-abs(dot(normalize(uCam-iPos),na)),1e-10),1.33319);\n"+
+    " vWp=wp; vC=aC; vBlur=vec2(nearC,farC); vAlpha=iAlpha*opac*wallFade(iPos)*facing;\n"+
     " gl_Position=uPV*vec4(wp,1.0);\n}",
     "#version 300 es\nprecision highp float;\n"+
     "uniform vec3 uCam,uSpot,uTint;\n"+
-    "in vec3 vN; in vec3 vWp; in float vAlpha; in vec2 vC; in float vBlur; out vec4 o;\n"+IRID_GLSL+
+    "in vec3 vN; in vec3 vWp; in float vAlpha; in vec2 vC; in vec2 vBlur; out vec4 o;\n"+IRID_GLSL+
     "void main(){\n"+
     " float rho=length(vC);\n"+
-    " float b=vBlur;\n"+
-    " float e=smoothstep(0.45-0.6345*b,0.45-0.6345*b+(0.1+1.269*b),rho);\n"+
-    " float shape=1.0-e;\n"+
+    " float b=clamp(vBlur.x+vBlur.y,0.0,1.0);\n"+
+    /* the documented shape: a disc whose edge softens with blur,
+       PLUS the bokeh term — blurred, the shape becomes
+       disc + blur*(1 - disc - exp(-disc*fuzz)), a soft blob that
+       peaks BELOW the in-focus disc instead of a full-strength
+       soft disc. Round 1 shipped only the disc (shape = 1-e), so
+       defocused flakes were solid discs at full shape. fuzz mixes
+       0.85 (far) toward the near fuzziness 3.79 by nearCurve. */
+    " float e=clamp((rho-(0.45-0.6345*b))/(0.1+1.269*b),0.0,1.0);\n"+
+    " float disc=1.0-e*e*(3.0-2.0*e);\n"+
+    " float fuzz=mix(0.85,3.79,vBlur.x);\n"+
+    " float shape=disc+b*(1.0-disc-exp(-disc*fuzz));\n"+
     " if(shape<=0.001||vAlpha<=0.001){ o=vec4(0.0); return; }\n"+
     " vec3 V=normalize(uCam-vWp); vec3 L=normalize(uSpot-vWp); vec3 H=normalize(L+V);\n"+
     " vec3 n=normalize(vN);\n"+
     " float ndh=abs(dot(n,H)), ndl=abs(dot(n,L));\n"+
     " vec3 c=iridf(n.xy*0.5+0.5);\n"+
     " vec3 I=vec3(ndl*8.0)+pow(ndh,35.2904)*74.74*c;\n"+
-    " float facing=1.0-pow(1.0-abs(dot(V,n)),1.33319);\n"+
-    " vec3 col=(1.0-exp(-0.0390458*I))*shape*vAlpha*facing*uTint;\n"+
+    " vec3 col=(1.0-exp(-0.0390458*I))*shape*vAlpha*uTint;\n"+
     " o=vec4(col,1.0);\n}");
   PROG.glint=prog(
     "#version 300 es\nprecision highp float;\n"+
@@ -702,11 +825,11 @@ function initGL(){
     " vec3 V=normalize(uCam-iPos); vec3 L=normalize(uSpot-iPos); vec3 H=normalize(L+V);\n"+
     " float p=pow(abs(dot(n,H)),35.2904);\n"+
     " float d=distance(uCam,iPos);\n"+
-    " float nearB,farB,farRamp;\n"+
-    " float size=dofSize(d,nearB,farB,farRamp);\n"+
+    " float nearC,farC,app,opac,bandAlign;\n"+
+    " float size=lensSize(d,nearC,farC,app,opac,bandAlign);\n"+
     " float gs=size*5.44386*p;\n"+
     " vec3 wp=iPos+vec3(aC*gs*0.5,0.0);\n"+
-    " vC=aC; vP=p; vAlpha=iAlpha; vN=n;\n"+
+    " vC=aC; vP=p; vAlpha=iAlpha*opac*wallFade(iPos); vN=n;\n"+
     " gl_Position=uPV*vec4(wp,1.0);\n}",
     "#version 300 es\nprecision highp float;\n"+
     "uniform vec3 uTint; uniform float uPGlare;\n"+
@@ -858,10 +981,8 @@ function drawFrame(w,h,pal,preset,date){
   texUnit(cp,"uWave",0,FBO.wave.tex);
   set3(cp,"uDayTop",bu.cur.dayTop); set3(cp,"uDayBot",bu.cur.dayBot);
   set3(cp,"uNightTop",bu.cur.nightTop); set3(cp,"uNightBot",bu.cur.nightBot);
-  set3(cp,"uGlow",bu.cur.glow);
   set3(cp,"uNDayTop",bu.nxt.dayTop); set3(cp,"uNDayBot",bu.nxt.dayBot);
   set3(cp,"uNNightTop",bu.nxt.nightTop); set3(cp,"uNNightBot",bu.nxt.nightBot);
-  set3(cp,"uNGlow",bu.nxt.glow);
   gl.uniform3f(cp.u.uWaveTint,tint[0],tint[1],tint[2]);
   gl.uniform1f(cp.u.uExposure,preset.exposure);
   gl.uniform1f(cp.u.uWhite,preset.white);
@@ -982,8 +1103,9 @@ function backdropSet(p){
     dayTop:  sc(hsl2rgb(p.hG, daySat, 50), 0.62),
     dayBot:  sc(hsl2rgb(p.hG, daySat, 56), 0.62),
     nightTop:sc(hsl2rgb(p.hG, p.s*0.5, 1.5), 0.60),
-    nightBot:sc(hsl2rgb(p.hG, nightSat, 36), 0.60),
-    glow:    sc(hsl2rgb(p.hG, Math.min(92,p.s*1.1), 38), 0.62)
+    nightBot:sc(hsl2rgb(p.hG, nightSat, 36), 0.60)
+    /* no glow colour any more: the backdrop glows are a scalar
+       value light in the composite (see bgGlow), not a colour. */
   };
 }
 function backdropUniforms(pal,date){
@@ -1023,7 +1145,7 @@ function drawParticles(w,h,preset,tint){
   gl.uniform3f(fp.u.uCam,0,0,2);
   gl.uniform3f(fp.u.uSpot,spot[0],spot[1],spot[2]);
   gl.uniform3f(fp.u.uTint,0.7+0.3*tint[0],0.7+0.3*tint[1],0.7+0.3*tint[2]);
-  gl.uniform1f(fp.u.uFovy,53*Math.PI/180);
+  gl.uniform3f(fp.u.uLens,preset.farFocus,preset.farFocus+preset.farDist,preset.sizeMid);
   gl.drawElementsInstanced(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0,POOL);
   draws++;
   var gp2=PROG.glint;
@@ -1033,7 +1155,8 @@ function drawParticles(w,h,preset,tint){
   gl.uniform3f(gp2.u.uCam,0,0,2);
   gl.uniform3f(gp2.u.uSpot,spot[0],spot[1],spot[2]);
   gl.uniform3f(gp2.u.uTint,0.7+0.3*tint[0],0.7+0.3*tint[1],0.7+0.3*tint[2]);
-  gl.uniform1f(gp2.u.uPGlare,preset.pglare);
+  gl.uniform3f(gp2.u.uLens,preset.farFocus,preset.farFocus+preset.farDist,preset.sizeMid);
+  gl.uniform1f(gp2.u.uPGlare,preset.pGlare); /* field is pGlare; the lowercase read shipped NaN and killed the glint pass */
   gl.drawElementsInstanced(gl.TRIANGLES,6,gl.UNSIGNED_SHORT,0,POOL);
   draws++;
   gl.disable(gl.BLEND);
@@ -1100,7 +1223,7 @@ function render(sceneCv,tSec,pal){
   if(window.__bgTest){ try{ window.__bgTest.renderer="wave-faithful"; }catch(e){} }
   return true;
 }
-window.__bgFaithful={ render:render, version:"bg-faithful-2" };
+window.__bgFaithful={ render:render, version:"bg-faithful-3" };
 window.__bgFaithfulTest={
   params:function(){ return lastPreset; },
   alive:function(){ return pAlive; },
