@@ -1,0 +1,22 @@
+burst breath phases: 0.08, 0.88, 0.01, 0.77, 0.46, 0.66, 0.68, 0.03, 0.07, 0.27, 0.61, 1
+seam-id-on.png         mad_vs_ref=  8.69
+samples: 00-rest(idle) p1-poke(poke-nose,br) p2-poke(idle) r01(idle) b0(idle) b1(idle) b2(idle) b3(idle) b4(idle) b5(idle) b6(idle) b7(idle) b8(idle) b9(idle) b10(idle) b11(idle)
+seam-00-rest.png       mad_vs_rest=  0.00 jump_from_prev=  0.00
+seam-p1-poke.png       mad_vs_rest= 21.09 jump_from_prev= 21.09
+seam-p2-poke.png       mad_vs_rest=  7.04 jump_from_prev= 20.56
+seam-r01.png           mad_vs_rest=  8.71 jump_from_prev= 10.29
+seam-b0.png            mad_vs_rest= 12.52 jump_from_prev= 15.95
+seam-b1.png            mad_vs_rest=  4.11 jump_from_prev= 12.08
+seam-b2.png            mad_vs_rest=  6.06 jump_from_prev=  3.96
+seam-b3.png            mad_vs_rest=  7.78 jump_from_prev=  4.97
+seam-b4.png            mad_vs_rest= 11.52 jump_from_prev=  9.41
+seam-b5.png            mad_vs_rest=  9.47 jump_from_prev=  9.83
+seam-b6.png            mad_vs_rest= 11.82 jump_from_prev= 10.30
+seam-b7.png            mad_vs_rest= 12.50 jump_from_prev=  3.46
+seam-b8.png            mad_vs_rest= 15.21 jump_from_prev= 13.45
+seam-b9.png            mad_vs_rest= 14.58 jump_from_prev=  3.57
+seam-b10.png           mad_vs_rest= 16.06 jump_from_prev=  6.23
+seam-b11.png           mad_vs_rest= 15.55 jump_from_prev=  2.77
+poke MAD vs rest=21.09 | return max MAD=8.71 | return max jump=10.29 | settled burst min vs rest=4.11 | identity (stack on vs off) MAD=8.69 | poke caught=true
+MEASURE: rest={"tag":"00-rest","file":"/home/hatch/workspace/darekanderson-site-wt/herobest/herobest-audit/before/seam-00-rest.png","current":"idle","bridging":false,"stillOn":false,"playing":true,"src":"idle.mp4"} firstSettled={"tag":"r01","file":"/home/hatch/workspace/darekanderson-site-wt/herobest/herobest-audit/before/seam-r01.png","current":"idle","bridging":false,"stillOn":false,"playing":true,"src":"idle.mp4"}
+MEASURE: no page errors: true 

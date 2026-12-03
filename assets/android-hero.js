@@ -323,7 +323,21 @@ var restIdx=0, hubSeg="idle", curFile=SRC.idle;
    so the only visible joins are the bridged rotations). */
 var REST_ROTATE_MIN_MS=30000, REST_ROTATE_MAX_MS=50000;
 var restTimer=null, familyBroken=false;
-function familyEnabled(){ return !reduce && !saveData && !familyBroken; }
+/* hero-best (Dec 3, Darek's verdict on the family rest: "the
+   animations regress... I'm like mouth breathing and shit"): the
+   idle family is GATED OFF. Every generated idle grades above
+   the likeness bar (span face MAD means 15.59 / 17.28 / 16.87
+   against a bar of <=10, re-graded this lane — see
+   HERO_BEST_REPORT.md), and its mouth/lid motion is the visible
+   complaint. With the gate off, bridgeTo("idle") takes the
+   idle-likeness path: the rest state is the PHOTOGRAPH plus the
+   still-life breathing stack, exactly the version Darek compared
+   the family against unfavourably. The family machinery (rotation,
+   fallback) stays in place below the gate so a future generation
+   that actually passes the bar can re-enable it with this one
+   constant — nothing else in the player changes. */
+var FAMILY_ON=false;
+function familyEnabled(){ return FAMILY_ON && !reduce && !saveData && !familyBroken; }
 function nextRestIdx(){
   if(REST_SEQ.length<2) return restIdx;
   var n=restIdx;
@@ -392,7 +406,28 @@ var AMBIENT_MIN_MS=75000, AMBIENT_MAX_MS=150000;
    short end of the calm range and the first pick is weighted
    toward the look family; fireAmbient clears it on the first
    successful pick, after which nothing in this block has any
-   effect for the rest of the session. */
+   effect for the rest of the session.
+   Hero-best pass (Dec 3, Darek: "the animations regress... I'm
+   like mouth breathing and shit... some of the animations are
+   really quick and you can see me like shifting and fading back
+   to the original animation... find what the best ones are"):
+   every clip re-graded with the calibrated grader plus a
+   boundary/seam instrument (HERO_BEST_REPORT.md). Verdicts:
+   - REST: no generated idle passes the likeness bar (best span
+     mean 15.59 vs bar <=10) and the family rotation made the
+     poke's landing target a different redrawn face every time —
+     the visible shift/fade on return. The family is gated OFF
+     (FAMILY_ON=false at the family block above); rest is the
+     photograph + still-life breathing stack again, and a poke
+     now returns through the poster bridge to the SAME
+     photograph it left.
+   - AMBIENT: only the three real-base looks (boundary face MAD
+     3.5-11.9) plus the laugh (kept by Darek's word) remain;
+     look-up and the wide2 character clips (boundaries 44-47)
+     are out of the pool.
+   - POKES: unchanged clips (all real-base, boundaries 5.0-8.0,
+     zero measured shift); the seam fix is the landing target,
+     not the clips. */
 var visitCount=1, returnVisit=false, memFirstCycle=false;
 try{
   var ahRec=null;
@@ -493,7 +528,7 @@ if(reduce||saveData){
   vids[0].pause(); vids[0].classList.remove("ah-on");
   preload(function(){clipsReady=true; log.push("spokes-preloaded");});
   armAmbient();
-  bridgeTo("idle"); /* clip-family: start the idle family */
+  bridgeTo("idle"); /* hero-best: the family is gated off — this lands on the held photograph + still-life stack */
   /* ambient light: sample the playing scene ~2fps while the hero is
      on screen and the tab is visible; the CSS glides between samples */
   setTimeout(sampleAmbient,700);
@@ -908,22 +943,29 @@ Array.prototype.forEach.call(menuLinks,function(a){
   });
 });
 /* ---------- idle variety: ambient spokes (weighted) ----------
-   Weights: the everyday moves (all four looks, smirk) at 3, the
-   character moves (stare, cock, nod) at 2, the laugh at 1 —
-   rarest, ~1 in 23 picks, well under the 1-in-5 cap. Never the
-   same clip twice in a row. Ambient only fires from IDLE, never
-   during a spoke or reach, and sits out a cooldown after any
-   spoke ends. */
-var AMBIENT=[["look-down",3],["look-up",3],["look-left",3],["look-right",3],["smirk",3],["stare",2],["cock",2],["nod",2],["laugh",1]],
+   Weights (hero-best pool): the three real-base looks at 3, the
+   laugh at 1 — rarest, ~1 in 10 picks, well under the 1-in-5
+   cap. Never the same clip twice in a row. Ambient only fires
+   from IDLE, never during a spoke or reach, and sits out a
+   cooldown after any spoke ends. */
+var AMBIENT=[["look-down",3],["look-left",3],["look-right",3],["laugh",1]],
     lastAmbient=null, ambientTimer=null, AMBIENT_COOLDOWN_MS=5000;
-/* hero-calm: ambient is RARE — one event per 75-150s window, and
-   look-class events (all four looks since clip-family) come at
-   most once per window: when the last event was a look, the next
-   pick excludes the whole look class. Between events: the idle
-   family.
+/* hero-calm: ambient is RARE — one event per 75-150s window.
+   Between events: the resting photograph.
    (AMBIENT_MIN_MS / AMBIENT_MAX_MS are declared near the top of
-   the file — armAmbient runs during init, before this section.) */
-var LOOK_CLASS={"look-down":1,"look-up":1,"look-left":1,"look-right":1};
+   the file — armAmbient runs during init, before this section.)
+   hero-best (Dec 3): the pool is the three REAL-BASE looks plus
+   the laugh. look-up is dropped — its only build is the wide2
+   base (boundary face MAD 46.8 vs the photo, a different face
+   for ~3s); smirk / stare / cock / nod are dropped with it —
+   all four are wide2-base builds at the same 44-46 boundary
+   distance, so every ambient event was crossing two seams to a
+   drifted rendering and back. The laugh is wide2 too (44.8) but
+   stays by Darek's direct word ("I look like patrick bateman
+   laughting"); it remains the rarest pick. The family runs with
+   fewer, clean clips instead of weak ones. Boundary grades:
+   HERO_BEST_REPORT.md. */
+var LOOK_CLASS={"look-down":1,"look-left":1,"look-right":1};
 function armAmbient(){
   if(reduce||saveData) return;
   if(ambientTimer) clearTimeout(ambientTimer);
@@ -949,8 +991,14 @@ function armAmbient(){
    with exactly the shipped weights. */
 var MEM_LOOK_BOOST=4;
 function pickAmbient(){
-  var lastWasLook=!!LOOK_CLASS[lastAmbient];
-  var pool=AMBIENT.filter(function(x){ return x[0]!==lastAmbient && !(lastWasLook&&LOOK_CLASS[x[0]]); });
+  /* hero-best: the look-class-wide exclusion is retired with the
+     reduced pool. In the nine-entry pool it kept looks from
+     chaining; with only the three looks + the laugh left, a look
+     would exclude everything but the laugh and force the pool's
+     weakest-boundary clip into every second event. The no-repeat
+     rule (the last-played clip sits out) remains, and LOOK_CLASS
+     still drives the hero-memory first-cycle boost below. */
+  var pool=AMBIENT.filter(function(x){ return x[0]!==lastAmbient; });
   function wOf(x){ return x[1]*(memFirstCycle&&LOOK_CLASS[x[0]]?MEM_LOOK_BOOST:1); }
   var tot=0, i; for(i=0;i<pool.length;i++) tot+=wOf(pool[i]);
   var r=Math.random()*tot;

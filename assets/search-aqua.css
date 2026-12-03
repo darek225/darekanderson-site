@@ -38,6 +38,14 @@ body.t-gloss ::selection { background: #0d84bd; color: #fff; }
 .aqua-layer { position: absolute; inset: 0; will-change: transform; }
 body.t-gloss .page { position: relative; z-index: 1; }
 
+/* rain on the window glass: canvas painted by search-rain.js over the
+   aqua world, under the chrome. No JS = no canvas = the world as-is. */
+.aqua-rain {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+
 /* deep layer: surface glow + reef/fish silhouettes (inline SVG) */
 .aqua-deep {
   background:
@@ -229,15 +237,6 @@ body.t-gloss .chapter-title {
   letter-spacing: -.015em;
   text-shadow: 0 1px 0 rgba(255,255,255,.65), 0 12px 28px rgba(6,80,110,.28);
 }
-body.t-gloss .chapter-title::after {
-  /* a single water droplet riding the title */
-  content: ""; display: inline-block;
-  width: .34em; height: .34em; margin-left: .14em;
-  border-radius: 12% 50% 50% 50%;
-  transform: rotate(45deg) translateY(-.06em);
-  background: radial-gradient(circle at 62% 62%, rgba(255,255,255,.35) 0 26%, rgba(120,205,240,.75) 58%, rgba(13,120,175,.9) 100%);
-  box-shadow: inset -1px -1px 3px rgba(255,255,255,.8), inset 1px 1px 3px rgba(8,84,116,.35);
-}
 body.t-gloss .chapter-gloss { color: var(--aq-ink-soft); }
 
 /* ---------- the Aqua pill ---------- */
@@ -245,14 +244,6 @@ body.t-gloss .search-label {
   color: var(--aq-ink);
   font-size: 1.02rem; letter-spacing: .02em;
   text-shadow: 0 1px 0 rgba(255,255,255,.55);
-}
-body.t-gloss .search-label::before {
-  content: ""; display: inline-block;
-  width: .52em; height: .52em; margin-right: .45em;
-  border-radius: 12% 50% 50% 50%;
-  transform: rotate(45deg);
-  background: radial-gradient(circle at 62% 62%, rgba(255,255,255,.4) 0 26%, rgba(120,205,240,.8) 58%, rgba(13,120,175,.95) 100%);
-  box-shadow: inset -1px -1px 2px rgba(255,255,255,.8), inset 1px 1px 2px rgba(8,84,116,.35);
 }
 body.t-gloss .search-row {
   position: relative;

@@ -144,13 +144,17 @@ eq(S().current, "idle", "init current=idle");
 advance(4600); /* preload fallback timers -> clipsReady */
 ok(T.log().join(" ").includes("spokes-preloaded"), "spokes preloaded");
 
-/* clip-family contracts: the rest state is the three-variant idle
-   family on video (hero-calm's single segment, then idle-likeness's
-   held photograph, are superseded at Darek's direction — see
-   CLIP_FAMILY_REPORT.md); ambient spacing is unchanged */
+/* hero-best contracts: the rest state is the held PHOTOGRAPH
+   again (idle-likeness's rest, restored at Darek's verdict that
+   the clip-family rest regressed — every generated idle grades
+   above the likeness bar; see HERO_BEST_REPORT.md). REST_SEQ
+   still names the three family segments in the source, but the
+   family gate (FAMILY_ON) is off, so bridgeTo("idle") parks both
+   videos and the photograph + still-life stack are the rest.
+   Ambient spacing is unchanged. */
 const CALM = T.calm();
-eq(CALM.seq.length, 3, "family: rest state is the three-variant idle family (clip-family)");
-eq(CALM.seq.join(","), "idle,idle-b,idle-c", "family: the rest segments are idle/idle-b/idle-c (clip-family)");
+eq(CALM.seq.length, 3, "family: REST_SEQ still names the three dormant family segments (hero-best)");
+eq(CALM.seq.join(","), "idle,idle-b,idle-c", "family: the dormant segments are idle/idle-b/idle-c (hero-best)");
 eq(CALM.ambientMin, 75000, "calm: ambient spacing min is 75s");
 eq(CALM.ambientMax, 150000, "calm: ambient spacing max is 150s");
 /* hero-animated: the gaze is retired — the calm surface no longer
@@ -158,23 +162,24 @@ eq(CALM.ambientMax, 150000, "calm: ambient spacing max is 150s");
 eq(CALM.gazeRot, undefined, "calm: gaze rotation field retired from the test surface (hero-animated)");
 eq(CALM.gazeTrans, undefined, "calm: gaze translate field retired (hero-animated)");
 eq(CALM.gazeLerp, undefined, "calm: gaze lerp field retired (hero-animated)");
-eq(S().stillOn, false, "rest: the still has bridged out to the idle family (clip-family)");
-eq(S().playing, true, "rest: a family clip is playing at rest (clip-family)");
+eq(S().stillOn, true, "rest: the photograph is up at rest (hero-best)");
+eq(S().playing, false, "rest: no clip is playing at rest (hero-best)");
 eq(S().stillSrc, "android-base-real.webp", "rest: still is the real-photo base (idle-likeness)");
-ok(S().onA !== S().onB, "rest: exactly one video on at rest (clip-family)");
-ok(["idle.mp4", "idle-b.mp4", "idle-c.mp4"].includes(S().src), "rest: the playing clip is a family file (got " + S().src + ")");
+ok(!S().onA && !S().onB, "rest: both videos are parked at rest (hero-best)");
+eq(S().hubSeg, "idle", "rest: hub segment is the plain idle state (hero-best)");
+eq(S().restIdx, 0, "rest: rotation index never advances with the family gated off (hero-best)");
 
 /* still-life contract: the stack is the poster's living layer —
-   it is UP only when the photograph itself is the rest (fallback /
-   reduced-motion); while the idle family plays on video the stack
-   is down and its amplitude is frozen out, so boundaries stay the
-   shipped ones. (Its at-rest behaviour is proven in the browser
-   by still-audit/life-smoke.js's fallback phase.) */
+   it is UP when the photograph itself is the rest, which (since
+   hero-best gated the idle family off) is the default rest again:
+   the stack is on and its amplitude breathes to full at rest.
+   (Its at-rest behaviour is also proven in the browser by
+   still-audit/life-smoke.js.) */
 ok(T.life && typeof T.life === "function", "life: test hook exposed");
 eq(T.life().el, true, "life: stack element found");
-eq(T.life().on, false, "life: stack is down while the idle family plays (clip-family)");
+eq(T.life().on, true, "life: stack is up over the photograph at rest (hero-best)");
 T.step(120);
-ok(T.life().amp < 0.1, "life: amplitude frozen out while the family plays (got " + T.life().amp + ")");
+ok(T.life().amp > 0.9, "life: amplitude breathes to full at rest (got " + T.life().amp + ")");
 ok(T.life().breath >= 0 && T.life().breath <= 1, "life: breath phase within [0,1] (got " + T.life().breath + ")");
 eq(T.life().parX, 0, "life: parallax retired with the gaze — subject offset is zero (hero-animated)");
 eq(T.life().parY, 0, "life: parallax retired with the gaze — backdrop offset is zero (hero-animated)");
@@ -188,7 +193,7 @@ w.win.fire("pointermove", { target: { closest: () => null }, clientX: 640, clien
 T.step(30);
 eq(S().current, "idle", "hover: pointer sweeps across every former zone start no look");
 eq(S().spokesStarted, 0, "hover: no spoke of any kind from pointer movement");
-eq(T.life().on, false, "hover: the family rest is undisturbed by pointer movement (stack stays down)");
+eq(T.life().on, true, "hover: the photo rest is undisturbed by pointer movement (stack stays up)");
 
 /* hero-ui ambient light: sampler guards + contrast clamp */
 ok(T.ambient && typeof T.ambient.clamp === "function", "ambient clamp exposed");
@@ -222,8 +227,9 @@ w.sandbox.window.__activeEl = null;
 eq(S().stillOn, true, "exit bridge: still in at spoke end");
 advance(FWD);
 eq(S().current, "idle", "exit bridge: back on idle");
-eq(T.life().on, false, "life: stack stays down as the family resumes (clip-family)");
-eq(S().playing, true, "family: a family clip is playing again after the spoke");
+eq(T.life().on, true, "life: stack returns with the photograph after the spoke (hero-best)");
+eq(S().playing, false, "rest: no clip playing after the spoke — the photograph is the rest (hero-best)");
+eq(S().stillOn, true, "rest: the still is up again after the spoke (hero-best)");
 
 /* hero-regen state machine: one spoke at a time; a poke during a
    spoke BUFFERS (queue depth 1) and plays the moment the spoke ends;
@@ -272,29 +278,30 @@ for (let i = 0; i < 4 && S().bridging; i++) advance(1200); /* settle any in-flig
 if (S().current !== "idle") { endActive(); advance(6000); }
 for (let i = 0; i < 4 && S().bridging; i++) advance(1200); /* settle the bridge home from the drain */
 const pick = T.ambientNow();
-ok(["look-down", "look-up", "look-left", "look-right", "smirk", "stare", "cock", "nod", "laugh"].includes(pick), "ambient pick valid (weighted pool, four looks since clip-family)");
+ok(["look-down", "look-left", "look-right", "laugh"].includes(pick), "ambient pick valid (hero-best pool: three real-base looks + laugh)");
 advance(FWD); eq(S().current, pick, "ambient plays via bridge");
 eq(T.ambientNow(), null, "ambient blocked while busy");
 endActive();
 
-/* clip-family rest state: the hub is a playing family clip. One
-   video is on and playing, the still is down (it remains the
-   bridge poster and the fallback rest), and an "ended" event on
-   the playing element changes nothing (a hub segment loops
-   natively and carries no "ended" handler; rotation is timed). */
-ok(["idle", "idle-b", "idle-c"].includes(S().hubSeg), "rest: hub segment is a family variant (got " + S().hubSeg + ")");
-eq(S().playing, true, "rest: a family clip is playing at rest (clip-family)");
-ok(S().onA !== S().onB, "rest: exactly one video on at rest (clip-family)");
-ok(S().restIdx >= 0 && S().restIdx < 3, "rest: rotation index is a valid family index (got " + S().restIdx + ")");
-eq(S().stillOn, false, "rest: the still is down while the family plays (clip-family)");
+/* hero-best rest state: the hub is the held photograph. Both
+   videos are parked, the still is up, and an "ended" event on
+   either element changes nothing (nothing is playing, so
+   nothing can end; the dormant family rotation is gated off
+   and timed anyway). */
+eq(S().hubSeg, "idle", "rest: hub segment is the plain idle state (got " + S().hubSeg + ")");
+eq(S().playing, false, "rest: no clip is playing at rest (hero-best)");
+ok(!S().onA && !S().onB, "rest: both videos parked at rest (hero-best)");
+eq(S().restIdx, 0, "rest: rotation index stays 0 with the family gated off (got " + S().restIdx + ")");
+eq(S().stillOn, true, "rest: the photograph is the rest (hero-best)");
 eq(S().stillSrc, "android-base-real.webp", "rest: still is the real-photo base");
 const segBefore = S().hubSeg, idxBefore = S().restIdx;
 (function () { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; a.fire("ended"); })();
 advance(FWD);
-eq(S().hubSeg, segBefore, "rest: a stray 'ended' does not advance the family");
+eq(S().hubSeg, segBefore, "rest: a stray 'ended' does not move the hub");
 eq(S().current, "idle", "rest: logical state stays idle in hub");
 eq(S().restIdx, idxBefore, "rest: rotation index unchanged by stray 'ended'");
-eq(S().stillOn, false, "rest: family still playing after stray 'ended'");
+eq(S().stillOn, true, "rest: photograph still up after stray 'ended'");
+eq(S().playing, false, "rest: nothing starts playing after stray 'ended'");
 
 /* aim table at full-bleed geometry */
 const expectZ = [1.36, 1.46, 1.57, 1.67, 1.78, 1.88, 1.98, 2.09];
@@ -369,24 +376,28 @@ eq(S().outPaused, true, "ghost: outgoing video stays paused after swap");
 endActive4();
 eq(S().current, "idle", "ghost: clean return to idle");
 
-/* REPLAY + FAMILY REST: a poke returns to the idle family; the
-   hub resumes playing a family segment (a stray "ended" on the
-   looping hub element is a no-op — rotation is timed, never
-   event-driven); ambient may not fire inside the full 75s
-   post-poke spacing window and re-arms after it */
+/* REPLAY + PHOTO REST: a poke returns through the poster bridge
+   to the held photograph — the same photograph it left, so the
+   return seam lands on an identical face (the family build
+   landed on a rotating redrawn variant instead; that landing
+   was Darek's "shifting and fading back"). A stray "ended" at
+   rest is a no-op (nothing is playing); ambient may not fire
+   inside the full 75s post-poke spacing window and re-arms
+   after it */
 T.poke("left"); advance(FWD);
 eq(S().current, "poke-left", "replay: poke plays from the hub");
 endActive4();
-ok(["idle", "idle-b", "idle-c"].includes(S().hubSeg), "replay: post-poke hub is a family segment (clip-family)");
-eq(S().playing, true, "replay: the family resumes after the poke (clip-family)");
-ok(S().onA !== S().onB, "replay: exactly one video on after poke (clip-family)");
-eq(S().stillOn, false, "replay: still down while the family plays (clip-family)");
-ok(S().restIdx >= 0 && S().restIdx < 3, "replay: rotation index valid (got " + S().restIdx + ")");
+eq(S().hubSeg, "idle", "replay: post-poke hub is the plain idle state (hero-best)");
+eq(S().playing, false, "replay: the photograph resumes after the poke (hero-best)");
+ok(!S().onA && !S().onB, "replay: both videos parked after poke (hero-best)");
+eq(S().stillOn, true, "replay: the still is up after the poke (hero-best)");
+eq(S().stillSrc, "android-base-real.webp", "replay: the landing still is the real photograph (hero-best)");
+eq(S().restIdx, 0, "replay: rotation index stays 0 (got " + S().restIdx + ")");
 const rSeg = S().hubSeg, rIdx = S().restIdx;
 (function () { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; a.fire("ended"); })();
 advance(FWD);
-eq(S().hubSeg, rSeg, "replay: a stray 'ended' does not move the family");
-eq(S().stillOn, false, "replay: family still playing after stray 'ended'");
+eq(S().hubSeg, rSeg, "replay: a stray 'ended' does not move the hub");
+eq(S().stillOn, true, "replay: photograph still up after stray 'ended'");
 eq(S().restIdx, rIdx, "replay: rotation index unchanged by stray 'ended'");
 eq(T.ambientNow(), null, "replay: ambient disarmed inside the post-poke spacing window");
 advance(80000); /* spacing window lapses */
@@ -446,12 +457,13 @@ clips.forEach(c => {
 });
 ["idle", "idle-b", "idle-c"].forEach(c => {
   const d = dur(ROOT + "/assets/video/hero-clips/" + c + ".mp4");
-  ok(d > 3 && d <= 6.5, "family duration sane " + c + " (got " + d + ")");
+  ok(d > 3 && d <= 6.5, "dormant family file duration sane " + c + " (got " + d + ")");
 });
-/* clip-family: the rest state is the idle family on video; the
-   photograph's contract is unchanged — the resting layer's file
-   IS the real-photo base (asserted in the HTML/JS checks below),
-   it is the bridge poster and the fallback rest, and it exists. */
+/* hero-best: the family builds stay on disk (dormant behind the
+   gate); the photograph's contract is the rest contract again —
+   the resting layer's file IS the real-photo base (asserted in
+   the HTML/JS checks below), it is the bridge poster, and it
+   exists. */
 ok(fs.existsSync(ROOT + "/assets/photos/android-base-real.webp"), "rest: the real-photo base exists (it is the resting layer)");
 const css = fs.readFileSync(ROOT + "/assets/pass3.css", "utf8");
 ok(css.includes("width:100vw"), "CSS: hero window 100vw full-bleed");
@@ -496,7 +508,10 @@ ok(js.includes("AMBIENT_MIN_MS=75000") && js.includes("AMBIENT_MAX_MS=150000"), 
 ok(js.includes("AMBIENT_MIN_MS+Math.random()*(AMBIENT_MAX_MS-AMBIENT_MIN_MS)"), "JS: ambient arm draws from the 75-150s window");
 ok(!js.includes("glitchLoop"), "JS: the randomized glitch scheduler is gone (hero-calm)");
 ok(!js.includes("Math.random()<0.3"), "JS: no glitch rides bridge transitions (hero-calm)");
-ok(js.includes('REST_SEQ=["idle","idle-b","idle-c"]'), "JS: REST_SEQ is the three-variant idle family (clip-family)");
+ok(js.includes('REST_SEQ=["idle","idle-b","idle-c"]'), "JS: REST_SEQ still names the three dormant family segments (hero-best)");
+ok(js.includes("FAMILY_ON=false"), "JS: the idle family is gated OFF — rest is the photograph (hero-best)");
+ok(js.includes('AMBIENT=[["look-down",3],["look-left",3],["look-right",3],["laugh",1]]'), "JS: ambient pool is the three real-base looks + laugh (hero-best)");
+ok(!js.includes('"look-up",3'), "JS: look-up is out of the ambient pool (hero-best)");
 ok(js.includes('new:"assets/photos/android-base-real.webp"'), "JS: new-base bridge/rest still is the real-photo base (idle-likeness)");
 ok(js.includes("TAGLINE_LINES"), "JS: TAGLINE_LINES list present");
 ok(!js.includes("armed robot dogs in Haiti"), "JS: removed tagline line absent (Darek's removal)");
