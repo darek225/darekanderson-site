@@ -59,7 +59,10 @@ Scope: technical/mechanical SEO only. No voice copy rewritten anywhere. Branch `
 - visual-fix harness: 23 pass / 4 fail (D1 menu-plate computed background ×3, D5 tank sec-note) — **A/B proven pre-existing**: identical 23/4 with the same failures on pristine origin/main. Not caused by this pass; matches the documented flake family.
 
 ## Production verification
-PROD_VERIFY_PLACEHOLDER
+- Merged to main at `0ffa4ac` (feature commit, fast-forward; ls-remote confirmed). Deploy visible on the first poll, no re-trigger needed.
+- Full production crawl (Python requests) after deploy: `robots.txt` 200 with the corrected sitemap line; `sitemap.xml` 200 and valid, 22 URLs; all 22 sitemap pages return 200 with canonical == their own URL, a meta description, and JSON-LD that parses; every page carries an og:image, and all 15 distinct og:image files return 200.
+- Home page JSON-LD in production bytes contains Person, WebSite, ProfilePage, and SearchAction.
+- Byte identity (sha256) between production and the merged tree verified for `/`, `/sitemap.xml`, `/robots.txt`, `/work/andola.html`, `/notes.html` — all MATCH.
 
 ## Remaining — needs Darek
 1. **Google Search Console**: add/verify the `darekanderson.me` property and submit `https://www.darekanderson.me/sitemap.xml`. This is an account action under his Google sign-in; it cannot be done from the VM. (Bing Webmaster Tools can import from Search Console afterward.)
