@@ -8,7 +8,7 @@
 <meta name="description" content="Field Notes: short notes from Darek Anderson's work. What AI is actually good for, found empirically, written down as it happens.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/web2.css"><link rel="stylesheet" href="assets/pass2.css"><link rel="stylesheet" href="assets/pass3.css"><link rel="stylesheet" href="assets/project-posts.css"><link rel="stylesheet" href="assets/alive.css">
+<link rel="stylesheet" href="assets/web2.css"><link rel="stylesheet" href="assets/pass2.css"><link rel="stylesheet" href="assets/pass3.css"><link rel="stylesheet" href="assets/project-posts.css"><link rel="stylesheet" href="assets/alive.css"><link rel="stylesheet" href="assets/notes95.css">
 <link rel="alternate" type="application/rss+xml" title="Darek Anderson: Field Notes" href="notes.xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Darek Anderson">
@@ -86,6 +86,8 @@
         </article>
       </div>
 
+      <div class="n95-group">
+      <span class="n95-group-legend" aria-hidden="true">FILTER BY TAG</span>
       <div class="note-filter" role="group" aria-label="Filter notes by tag">
         <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All notes</button>
         <button type="button" class="filter-btn" data-filter="automation" aria-pressed="false">#automation</button>
@@ -97,6 +99,7 @@
       <button type="button" class="filter-btn" data-filter="building" aria-pressed="false">#building</button>
         <button type="button" class="filter-btn" data-filter="research" aria-pressed="false">#research</button>
         </div>
+      </div><!-- /.n95-group -->
 
       <p class="seed-line">THE ARCHIVE: monthly roundups, weekly tops, and deep dives from August to November 2026, newest first. The three seed notes from the site launch sit at the bottom.</p>
       <p class="visually-hidden" role="status" id="notes-filter-status"></p>
@@ -747,8 +750,28 @@
   </footer>
 
 </div><!-- /.page -->
+
+<div class="n95-taskbar" role="region" aria-label="Taskbar">
+  <button type="button" class="n95-start" id="n95-start-btn" aria-haspopup="true" aria-expanded="false" aria-controls="n95-start-menu"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3.5 7 2.6v5.9H1z" fill="#e81123"/><path d="M8 2.4 15 1.4v7.1H8z" fill="#7fba00"/><path d="M1 9.5h6v5.9L1 14.5z" fill="#00a4ef"/><path d="M8 9.5h7v7.1l-7-1z" fill="#ffb900" transform="translate(0 -1.6)"/></svg>Start</button>
+  <span class="n95-div" aria-hidden="true"></span>
+  <span class="n95-task"><svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path d="M2 1h7l3 3v10H2z" fill="#ffffff" stroke="#404040"/><path d="M9 1v3h3" fill="none" stroke="#404040"/><path d="M4 6h5M4 8.5h5M4 11h3" stroke="#808080"/></svg>Field Notes</span>
+  <span class="n95-tray"><span id="n95-clock" role="timer" aria-label="Current time"></span></span>
+  <span class="n95-spacer" aria-hidden="true"></span>
+</div>
+<div class="n95-startmenu" id="n95-start-menu" hidden>
+  <span class="n95-banner" aria-hidden="true">Darek<b>95</b></span>
+  <nav aria-label="Start menu">
+    <a href="index.html">Home</a>
+    <a href="index.html#work">Work</a>
+    <a href="notes.html" aria-current="page">Notes</a>
+    <a href="study.html">Study</a>
+    <a href="story.html">Story</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div>
+
 <script src="assets/enhance.js" defer></script>
 <script src="assets/notes.js" defer></script>
 <script src="assets/kit.js" defer></script><script src="assets/pass3.js" defer></script><script src="assets/alive.js" defer></script>
-<script src="assets/interactive-bg.js"></script><script src="assets/post-templates.js"></script></body>
+<script src="assets/interactive-bg.js"></script><script src="assets/post-templates.js"></script><script src="assets/notes95.js" defer></script></body>
 </html>
