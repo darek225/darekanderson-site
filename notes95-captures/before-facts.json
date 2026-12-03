@@ -1,0 +1,42 @@
+{
+  "bgTest": {
+    "mode": "starfield",
+    "count": 150
+  },
+  "overflowX": -15,
+  "filterBtn": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(255, 255, 255)",
+    "shadow": "none",
+    "border": "rgba(0, 0, 0, 0.2)/2px",
+    "font": "VT323, monospace"
+  },
+  "filterBtnPressed": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(255, 255, 255)",
+    "shadow": "none"
+  },
+  "taskbar": null,
+  "clock": null,
+  "behindTitle": {
+    "maxLum255": 255,
+    "meanLum255": 0
+  },
+  "behindNote": {
+    "maxLum255": 0,
+    "meanLum255": 0
+  },
+  "titleVsBrightestStar": 1.07,
+  "noteTextVsBrightestStar": 21,
+  "silverContrast": 11.54,
+  "afterFilterClick": {
+    "visible": 16,
+    "total": 37,
+    "status": "Showing 16 notes tagged #ai."
+  },
+  "startMenu": null,
+  "mobile": {
+    "overflowX": 0,
+    "taskbarH": 0
+  }
+}

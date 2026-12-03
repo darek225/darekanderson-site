@@ -1,0 +1,109 @@
+{
+  "desktop": {
+    "facts": {
+      "scrollW": 1265,
+      "innerW": 1280,
+      "docOverflow": -15,
+      "frame": null,
+      "wrap": {
+        "rect": {
+          "x": 56.5,
+          "y": 174.421875,
+          "width": 1152,
+          "height": 515.140625,
+          "top": 174.421875,
+          "right": 1208.5,
+          "bottom": 689.5625,
+          "left": 56.5
+        },
+        "box-shadow": "none",
+        "max-width": "1180px"
+      },
+      "wrapAfter": {
+        "content": "\"\"",
+        "display": "block",
+        "backgroundImage": "linear-gradient(rgb(191, 230, 247) 0%, rgba(191, 230, 247, 0.55) 6%, rgba(191, 2"
+      },
+      "glass": null,
+      "rivets": null,
+      "hint": {
+        "rect": {
+          "x": 68.5,
+          "y": 655.3125,
+          "width": 187.359375,
+          "height": 25.25,
+          "top": 655.3125,
+          "right": 255.859375,
+          "bottom": 680.5625,
+          "left": 68.5
+        },
+        "color": "rgb(11, 95, 134)"
+      },
+      "hintText": "click the water to feed them",
+      "centerEl": "tank-canvas",
+      "tankState": {
+        "fish": 13,
+        "pellets": 0
+      }
+    },
+    "interaction": {
+      "pelletsBefore": 0,
+      "pelletsAfterFeed": 5,
+      "baseMean": 0.58,
+      "baseMax": 0.78,
+      "burstMean": 0.56,
+      "burstMax": 0.9,
+      "pelletsPreDbl": 5,
+      "pelletsPostDbl": 5
+    },
+    "targetWrapShadow": "rgba(53, 169, 214, 0.4) 0px 0px 26px 0px"
+  },
+  "portrait": {
+    "facts": {
+      "scrollW": 390,
+      "innerW": 390,
+      "docOverflow": 0,
+      "frame": null,
+      "wrap": {
+        "rect": {
+          "x": 14,
+          "y": 347.25,
+          "width": 362,
+          "height": 161.765625,
+          "top": 347.25,
+          "right": 376,
+          "bottom": 509.015625,
+          "left": 14
+        },
+        "box-shadow": "none",
+        "max-width": "1180px"
+      },
+      "wrapAfter": {
+        "content": "\"\"",
+        "display": "block",
+        "backgroundImage": "linear-gradient(rgb(191, 230, 247) 0%, rgba(191, 230, 247, 0.55) 6%, rgba(191, 2"
+      },
+      "glass": null,
+      "rivets": null,
+      "hint": {
+        "rect": {
+          "x": 26,
+          "y": 474.765625,
+          "width": 187.359375,
+          "height": 25.25,
+          "top": 474.765625,
+          "right": 213.359375,
+          "bottom": 500.015625,
+          "left": 26
+        },
+        "color": "rgb(11, 95, 134)"
+      },
+      "hintText": "click the water to feed them",
+      "centerEl": "tank-canvas",
+      "tankState": {
+        "fish": 13,
+        "pellets": 0
+      }
+    }
+  }
+}
