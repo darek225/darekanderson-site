@@ -1069,5 +1069,35 @@ ok("card indices open further at the band press, guarded (pass 660)", css.includ
 ok("batch-33 new clocks die under reduced motion", rm.includes("body.t-gloss .era-xp .card .rubber,body.t-gloss .era-xp .card .xp-btns i,")
   && rm.includes("body.t-gloss .era-fallout .pip-device{transition:none!important}"));
 
+/* ---------- batch 34: card titles band pair (dedicated read) + reroll focus-visible (proven step) + h1 band-press settle (judgment) + pip-entry device-press closure (no rule) + door titles pair + readout val/name band pairs + stamp seat pair + door text pair + scrap heading halo pair + card art band pair (guarded) + rubber band pair (guarded) ---------- */
+ok("card titles open on band hover (pass 661)", css.includes(".era-xp:hover .card h3 a{letter-spacing:.5px}")
+  && css.includes(".era-xp .card h3 a{transition:color .15s ease,text-shadow .15s ease,letter-spacing .18s ease}"));
+ok("card titles open further at the band press (pass 662)", css.includes(".era-xp:active .card h3 a{letter-spacing:.8px}"));
+ok("reroll opens on keyboard focus, press held out (pass 663)", css.includes(".era-gloss .cta-row .reroll:focus-visible:not(:active){letter-spacing:1.05px}"));
+ok("headline settles at the band press (pass 664)", css.includes(".hero:active h1{text-shadow:rgba(3,12,26,.7) 0 2px 16px,rgba(3,12,26,.45) 0 0 48px}")
+  && css.includes(".hero h1{transition:text-shadow .18s ease}"));
+ok("door titles open on band hover (pass 665)", css.includes(".era-doors:hover .door h2 a{letter-spacing:.35px}")
+  && css.includes(".era-doors .door h2 a{transition:background-size .25s ease,background-color .2s ease,color .2s ease,filter .15s ease,letter-spacing .18s ease}"));
+ok("door titles open further at the band press (pass 666)", css.includes(".era-doors:active .door h2 a{letter-spacing:.6px}"));
+ok("readout values open on band hover (pass 667)", css.includes(".era-source:hover .readout .val{letter-spacing:.3px}"));
+ok("readout values open further at the band press (pass 668)", css.includes(".era-source:active .readout .val{letter-spacing:.55px}"));
+ok("readout names open on band hover (pass 669)", css.includes(".era-source:hover .readout .name{letter-spacing:.55px}")
+  && css.includes(".era-source .readout .name{transition:letter-spacing .18s ease}"));
+ok("readout names open further at the band press (pass 670)", css.includes(".era-source:active .readout .name{letter-spacing:.7px}"));
+ok("stamp seats on band hover (pass 671)", css.includes(".era-medieval:hover .stamp{text-shadow:0 1px 0 rgba(90,10,0,.45)}")
+  && css.includes(".era-medieval .stamp{transition:transform .3s ease,box-shadow .3s ease,text-shadow .18s ease}"));
+ok("stamp seat deepens at the band press (pass 672)", css.includes(".era-medieval:active .stamp{text-shadow:0 1px 0 rgba(90,10,0,.65)}"));
+ok("door text opens on band hover (pass 673)", css.includes(".era-doors:hover .door p:last-of-type{letter-spacing:.3px}")
+  && css.includes(".era-doors .door p:last-of-type{transition:padding-left .25s ease,text-indent .25s ease,box-shadow .25s ease,letter-spacing .18s ease}"));
+ok("door text opens further at the band press (pass 674)", css.includes(".era-doors:active .door p:last-of-type{letter-spacing:.5px}"));
+ok("scrap headings halo on band hover, guarded (pass 675)", css.includes(".era-medieval:hover .scrap:not(:hover) h3{text-shadow:0 0 8px rgba(124,45,18,.28)}"));
+ok("scrap headings halo deepens at the band press, guarded (pass 676)", css.includes(".era-medieval:active .scrap:not(:hover) h3{text-shadow:0 0 10px rgba(124,45,18,.42)}"));
+ok("card art grades up on band hover, guarded (pass 677)", css.includes(".era-xp:hover .card:not(:hover):not(:focus-within) a.art img{filter:saturate(1.05) contrast(1.015)}"));
+ok("card art grades further at the band press, guarded (pass 678)", css.includes(".era-xp:active .card:not(:hover):not(:focus-within) a.art img{filter:saturate(1.08) contrast(1.02)}"));
+ok("stamps seat on band hover, guarded (pass 679)", css.includes(".era-xp:hover .card:not(:hover) .rubber{text-shadow:0 1px 0 rgba(90,10,0,.45)}"));
+ok("stamps seat deepens at the band press, guarded (pass 680)", css.includes(".era-xp:active .card:not(:hover) .rubber{text-shadow:0 1px 0 rgba(90,10,0,.6)}"));
+ok("no device-press rule on the pip entry (closure, batch 34)", !/\.pip-device:active \.pip-entry/.test(css));
+ok("batch-34 new clocks die under reduced motion", rm.includes("body.t-gloss .hero h1,body.t-gloss .era-source .readout .name{transition:none!important}"));
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

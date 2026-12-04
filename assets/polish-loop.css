@@ -7601,6 +7601,210 @@ body.t-gloss .era-xp:hover .card:not(:hover) .idx{letter-spacing:.75px}
    the same way. */
 body.t-gloss .era-xp:active .card:not(:hover) .idx{letter-spacing:1px}
 
+/* ===== PASS 661 — the card titles open on band hover =====
+   Queue head, batch 34. The dedicated read
+   (diag34 A) took the titles at their own
+   measures — 21px, weight 900, the link
+   blue the skins own — flat at band hover
+   and the verified band press in every
+   channel (tracking normal, no shadow),
+   while their own hover steps only the
+   ink (384). They answer the band in
+   tracking, ink left to the skins: a
+   half-pixel step as the band wakes. The
+   clock restate stands on the card-press
+   pass's base rule as the full union. */
+body.t-gloss .era-xp .card h3 a{transition:color .15s ease,text-shadow .15s ease,letter-spacing .18s ease}
+body.t-gloss .era-xp:hover .card h3 a{letter-spacing:.5px}
+
+/* ===== PASS 662 — the card titles open further at the band press =====
+   Pass 661's press step: the titles open
+   again while the hand is down on the
+   band, beside the indices' 1px (660)
+   at their smaller measure. */
+body.t-gloss .era-xp:active .card h3 a{letter-spacing:.8px}
+
+/* ===== PASS 663 — RE-ROLL opens on keyboard focus =====
+   Queue item, batch 34. The dedicated
+   read (diag34b B2) walked the real Tab
+   order — the button lands at tab 24 —
+   and read it at :focus-visible with the
+   hand off it: pass 141's rim fires in
+   full and the white glow joins the
+   depth pair, but the tracking held its
+   resting .8px while hover takes 1.05px
+   (610). The keyboard takes the hover's
+   measure, held out at :active so the
+   press's 1.3px (611) keeps the last
+   word during a keyboard press. Pass
+   610's clock at 7020 carries it. */
+body.t-gloss .era-gloss .cta-row .reroll:focus-visible:not(:active){letter-spacing:1.05px}
+
+/* ===== PASS 664 — the headline settles at the band press =====
+   Queue item, batch 34 — F16's judgment,
+   decided on the fresh read (diag34 C):
+   the h1's depth pair (0 1px 12px at
+   .55 over 0 0 40px at .35) held in
+   every state — rest, band hover, the
+   verified band press, its own hover.
+   No hover step is taken: the hand is
+   over the hero near-constantly, and a
+   hover change there would be noise.
+   The press is the deliberate gesture —
+   the same press the android answers —
+   and the headline settles with it, its
+   pair deepened a step. Fresh clock. */
+body.t-gloss .hero h1{transition:text-shadow .18s ease}
+body.t-gloss .hero:active h1{text-shadow:rgba(3,12,26,.7) 0 2px 16px,rgba(3,12,26,.45) 0 0 48px}
+
+/* ===== PASS 665 — the door titles open on band hover =====
+   Census 34 H2: the section doors'
+   titles (24px Tahoma 900, the navy the
+   skins own) sat flat at band hover and
+   the verified band press — tracking
+   normal, the underline draw (pass 101's
+   family) answering only the door's own
+   hover. They take a tracking step as
+   the band wakes. The clock restate
+   stands on pass 1679's rule as the
+   full union. */
+body.t-gloss .era-doors .door h2 a{transition:background-size .25s ease,background-color .2s ease,color .2s ease,filter .15s ease,letter-spacing .18s ease}
+body.t-gloss .era-doors:hover .door h2 a{letter-spacing:.35px}
+
+/* ===== PASS 666 — the door titles open further at the band press =====
+   Pass 665's press step, held under the
+   door-press register so the title's
+   own states keep their depth. */
+body.t-gloss .era-doors:active .door h2 a{letter-spacing:.6px}
+
+/* ===== PASS 667 — the readout values open on band hover =====
+   Census 34 H3: the machines readout's
+   values sat flat at band hover and the
+   verified band press (ink #e8e8e8,
+   tracking normal, no shadow) while
+   their row states carry the family
+   (576's line). They answer the band in
+   tracking, at the value's own small
+   measure. The clock at 6587 already
+   carries letter-spacing. */
+body.t-gloss .era-source:hover .readout .val{letter-spacing:.3px}
+
+/* ===== PASS 668 — the readout values open further at the band press =====
+   Pass 667's press step. */
+body.t-gloss .era-source:active .readout .val{letter-spacing:.55px}
+
+/* ===== PASS 669 — the readout names open on band hover =====
+   Census 34 H4: the values' partners —
+   the row names sat at their resting
+   .4px through band hover and the
+   verified band press. They step beside
+   the values, at the name's 12px
+   measure. Fresh clock (no sheet
+   transitions the name). */
+body.t-gloss .era-source .readout .name{transition:letter-spacing .18s ease}
+body.t-gloss .era-source:hover .readout .name{letter-spacing:.55px}
+
+/* ===== PASS 670 — the readout names open further at the band press =====
+   Pass 669's press step. */
+body.t-gloss .era-source:active .readout .name{letter-spacing:.7px}
+
+/* ===== PASS 671 — the stamp seats on band hover =====
+   Census 34 H8: the medieval stamp's
+   glyphs sat bare at band hover and the
+   verified band press (no shadow in any
+   state; its transform is the wobble's,
+   untouched). It takes the seat pass
+   645 gave the xp rubber at card hover —
+   the warm dark ground in the stamp's
+   own red register — as the band wakes.
+   The clock restate stands on the rule
+   at 1069 as the full union. */
+body.t-gloss .era-medieval .stamp{transition:transform .3s ease,box-shadow .3s ease,text-shadow .18s ease}
+body.t-gloss .era-medieval:hover .stamp{text-shadow:0 1px 0 rgba(90,10,0,.45)}
+
+/* ===== PASS 672 — the stamp's seat deepens at the band press =====
+   Pass 671's press step: the seat
+   deepens while the hand is down on
+   the band. */
+body.t-gloss .era-medieval:active .stamp{text-shadow:0 1px 0 rgba(90,10,0,.65)}
+
+/* ===== PASS 673 — the door cards' text opens on band hover =====
+   Census 34 H10: the doors' body line
+   (13.5px) sat flat at band hover and
+   the verified band press, its press
+   family being the drawer's padding
+   (82/530), not its letters. It answers
+   the band in tracking, at its own
+   small measure. The clock restate
+   stands on pass 82's rule as the full
+   union, on the same p:last-of-type
+   the drawer family uses. */
+body.t-gloss .era-doors .door p:last-of-type{transition:padding-left .25s ease,text-indent .25s ease,box-shadow .25s ease,letter-spacing .18s ease}
+body.t-gloss .era-doors:hover .door p:last-of-type{letter-spacing:.3px}
+
+/* ===== PASS 674 — the door text opens further at the band press =====
+   Pass 673's press step. */
+body.t-gloss .era-doors:active .door p:last-of-type{letter-spacing:.5px}
+
+/* ===== PASS 675 — the scrap headings halo on band hover =====
+   Census 34b J1: the scraps' headings
+   sat at their resting ink in every
+   band state (no shadow, tracking
+   normal) while the scrap's own states
+   carry the family (473's line). They
+   take a rust halo as the band wakes,
+   guarded to the scraps the hand is
+   not on, so a hovered scrap's own
+   deepening keeps the last word. The
+   clock at 6867 already carries
+   text-shadow. */
+body.t-gloss .era-medieval:hover .scrap:not(:hover) h3{text-shadow:0 0 8px rgba(124,45,18,.28)}
+
+/* ===== PASS 676 — the scrap headings' halo deepens at the band press =====
+   Pass 675's press step, same guard. */
+body.t-gloss .era-medieval:active .scrap:not(:hover) h3{text-shadow:0 0 10px rgba(124,45,18,.42)}
+
+/* ===== PASS 677 — the card art grades up on band hover =====
+   Census 34 H1: the work cards' photos
+   sat at filter none through band
+   hover and the verified band press,
+   while pass 8 grades the hovered
+   card's art (saturate 1.1, contrast
+   1.03, with the scale). The band's
+   cards take a gentler grade — filter
+   only, no scale, held under pass 8's
+   measures — guarded to the cards the
+   hand is not on and the keyboard is
+   not in, so the direct states keep
+   the strongest word. Pass 8's clock
+   carries the filter. */
+body.t-gloss .era-xp:hover .card:not(:hover):not(:focus-within) a.art img{filter:saturate(1.05) contrast(1.015)}
+
+/* ===== PASS 678 — the card art grades further at the band press =====
+   Pass 677's press step, same guards,
+   still under pass 8's hover grade. */
+body.t-gloss .era-xp:active .card:not(:hover):not(:focus-within) a.art img{filter:saturate(1.08) contrast(1.02)}
+
+/* ===== PASS 679 — the stamps seat on band hover =====
+   Census 34c J3: the xp cards' rubber
+   stamps sat bare at band hover and
+   the verified band press (shadow
+   none), while pass 645 seats the
+   stamp of the card under the hand.
+   The band's stamps take the same seat
+   as the band wakes, guarded to the
+   cards the hand is not on — 645's own
+   read re-proves the seat beside them.
+   Pass 645's clock carries it. */
+body.t-gloss .era-xp:hover .card:not(:hover) .rubber{text-shadow:0 1px 0 rgba(90,10,0,.45)}
+
+/* ===== PASS 680 — the stamps' seat deepens at the band press =====
+   Pass 679's press step, same guard:
+   the seat deepens a step past 645's
+   card-hover measure while the hand
+   is down on the band. */
+body.t-gloss .era-xp:active .card:not(:hover) .rubber{text-shadow:0 1px 0 rgba(90,10,0,.6)}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
@@ -7753,4 +7957,5 @@ body.t-gloss .era-xp:active .card:not(:hover) .idx{letter-spacing:1px}
   body.t-gloss .era-xp .card .xp-name,body.t-gloss .era-teletext .term li b{transition:none!important}
   body.t-gloss .era-xp .card .rubber,body.t-gloss .era-xp .card .xp-btns i,
   body.t-gloss .era-fallout .pip-device{transition:none!important}
+  body.t-gloss .hero h1,body.t-gloss .era-source .readout .name{transition:none!important}
 }
