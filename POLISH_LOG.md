@@ -18998,3 +18998,575 @@ scripts and outputs are kept in
       sweeps, press feel, the swap
       flash's feel on a real click,
       live deck behaviour.
+
+## Batch 59 — passes 1161–1180
+
+Queue item 1 (pip-tab own-state filter) stayed
+census/judgment only, per the queue: batch 54's
+census stands — no pair written, none priced.
+
+Queue item 2 — the entry-cta button's ground,
+the single-instance question, settled: TAKEN
+(1161/1162). Diag59 (DATA pane, device held
+out): rgb(20,40,15) flat through both band
+states while its band filter (1.06/1.1) and
+band shadow pairs stepped; diag59b's centre-
+point reads hold it flat in the button's own
+hover and press too — its own-state filter
+ladder (4169/4176: 1.13/1.22) owns those
+states and never touches the ground. The
+ladder does not answer the band channel: at
+band states the button is unhovered, the
+ladder is silent, and the ground sat flat
+while its sibling families moved — the same
+read that priced the door button's ground
+(1147/1148), whose instance this is. The pair
+lands as a sibling pair on the button's own
+band shapes with the door button's measures.
+
+Queue item 3 — the second-channel bench,
+settled in full:
+
+- The tank hint's background — TAKEN
+  (1179/1180), re-entered on the read that
+  separates the channels. Diag59 (aero band,
+  ground outside the wrap): the bg held
+  rgba(240,250,255,.55) through both band
+  states while the opacity ramped .82/.9/1
+  (736/737) and the ink pair (9207/9215)
+  stepped. Computed backgroundColor and
+  opacity are independent channels — the
+  flat bg read across the ramp's own states
+  is the separation proof — so the pair
+  steps the one axis the ramp cannot
+  produce: hue at constant alpha (.55 on
+  both rungs). The ramp keeps sole ownership
+  of presence; the ground answers tint only.
+  The wrap's own hover flip (1243) is
+  guarded out on both rungs. No clock
+  restate: diag59b reads the hint's computed
+  clock already carrying background .3s.
+  AA rises with the pair: the band ink's
+  deepening outruns the tint, 6.36:1 rest to
+  7.63:1 / 9.02:1 composited (probe59).
+
+- The pip-sb-count and pip-sb-clock grounds —
+  TAKEN (1175–1178). Diag59: both transparent
+  flat through both band states while their
+  glow, tracking and breath pairs stepped.
+  The bench's open question was geometry:
+  the sb-sel-name precedent is a text-shadow
+  because that name is inline text. The
+  sbbox59 read settles these cells: both are
+  block flex items (count 94x24px, clock
+  178x24px), so a ground paints the whole
+  cell, not a glyph patch. The washes land
+  inside the status bar whose own ground
+  pair (1127/1128) already steps beneath
+  them — child grounds inside a stepped
+  parent ground, the pane-title precedent
+  (1143).
+
+- The fbadge ground — TAKEN (1163/1164).
+  Diag59: rgb(242,249,255) flat through both
+  band states while shadow, border and glow
+  stepped; bgimg59 proves backgroundImage:
+  none, so the color is the real surface.
+  Diag59b's centre-point read: at its own
+  hover the ground flips wholesale to pass
+  74's Ceefax block (rgb(0,0,255) on the
+  first badge) — the badge's own state owns
+  its ground outright, so the band pair
+  rides the shadow pair's shape with the
+  badge held out of hover, where pass 74
+  can never reach. The marquee clones take
+  the pair uniformly (one class, one rule).
+  Step sizes were set by the AA floor, not
+  the first values priced: rgb(233,244,253) /
+  rgb(226,239,252) hold the slate ink at
+  4.90:1 / 4.68:1 (probe59); the first
+  press candidate read 4.44:1 and was
+  rejected before drafting.
+
+- The pip-readout-text background — KILLED,
+  judgment ledgered. Diag59: transparent
+  flat while its color, glow, tracking and
+  breath families all stepped. The text is
+  body copy inside the readout box, whose
+  own ground pair (1149/1150) already owns
+  the surface it sits on; a wash behind the
+  copy would double-answer the box's ground
+  on the same states. Its four stepping
+  families are its answer. (after59 kill
+  control: flat in all three states.)
+
+- The gloss stat .src letter-spacing —
+  SETTLED as already owned; batch 58's
+  census read is corrected. The channel is
+  not flat and not unpriced: passes 832/833
+  (batch 42) already give it a band pair —
+  2.05px at band hover, 2.2px at band press,
+  guarded under the stat's own press single
+  (6855: 2.35px), over a rest of 1.89px.
+  Batch 58's "flat 2.05px across hero
+  states" read caught the hover rung's
+  value as its rest (diag58's hero rest
+  block did not re-read the line at true
+  rest, and its press block never read the
+  .src at all). The stronger read the queue
+  asked for was attempted anyway and is
+  recorded as method evidence, not channel
+  evidence: probe59/probe59b's rendered-
+  width math returned 0.00px delta at
+  +0.15px and +0.3px forced tracking, and
+  the control (the span sibling, whose
+  computed tracking steps are proven in
+  every census) also returned 0.00px — the
+  Range-width method does not measure
+  letter-spacing in this rig and is retired
+  for tracking questions. Nothing to price;
+  the pair stands (harness now asserts
+  832/833 directly).
+
+1161/1162 — the entry-cta button's ground
+pair. Settled above: rgb(24,46,18) /
+rgb(29,53,21) on 9630/9636's shapes (shared
+with its band shadow pair 12839/12847),
+!important over pass3.css:460's button lock
+(background:#14280f !important covers both
+fallout .btn instances) at higher
+specificity. Clock restated on 4168's
+selector with background-color .2s added.
+AA: the amber ink holds 7.97:1 / 7.29:1
+(diag59b).
+
+1163/1164 — the fbadge ground pair. Settled
+above: rgb(233,244,253) / rgb(226,239,252)
+on 8148/8157's badge-held-out shapes. Clock
+restated on the badge's selector with its
+full computed union plus background-color
+.16s. AA: 4.90:1 / 4.68:1 (probe59).
+
+1165/1166 — the xp card badge's ground pair.
+Diag59: rgb(242,249,255) flat through both
+band states while its shadow (12039/12046),
+glow (9711/9717) and tracking (7963/7967)
+pairs stepped; bgimg59 proves no gradient
+image over it; diag59b holds it flat in its
+own states (its card's hover owns shadow
+and color, never the ground). The fbadge's
+sibling pill in the XP register — same rest
+plate, same measures, on 9711/9717's
+card-held-out shapes. Clock restated on
+9710's selector with background-color .18s
+added. AA: the green ink holds 4.84:1 /
+4.63:1 (probe59).
+
+1167/1168 — the source readout's ground
+pair. Diag59: rgba(12,12,12,.55) flat
+through both band states while its shadow
+pair stepped; diag59b holds it flat in its
+own hover and press too. The time-varying
+mechanism is named before pricing:
+alive.css:126 runs alive-crawly (1.4s linear
+infinite) on the readout, but alive.css:21's
+keyframes own background-position only — the
+scanline crawl (alive.css:94's translucent
+repeating stripes) sliding over the color,
+never the color itself; the batch-58 door
+precedent. The readout is a box that owns
+its ground: rgba(20,20,20,.55) /
+rgba(28,28,28,.55) on the fallout readout's
+held-out shape pattern (1149/1150). Its
+filter stays killed (batch 55, child-filter
+compounding — a different channel). No
+!important lock reaches this ground
+(pass3.css:396's face is a plain shorthand).
+Clock restated on 691's selector with
+background-color .3s added. AA: the pale
+ink holds 14.2:1 at rest, 13.61:1 /
+12.83:1 on the steps, composited over the
+band's rgb(43,43,43) (after59).
+
+1169/1170 — the entry head's ground pair.
+Diag59 (DATA pane, device held out):
+transparent flat while its glow, breath and
+the tracking pair taken last batch
+(1145/1146) stepped. A leaf heading line;
+it takes a ground, not a box (the pane-
+title posture, 1143): rgba(125,255,138,
+.05/.08) on 11975/11981's shapes. Clock
+restated on the head's selector with
+background-color .15s added.
+
+1171/1172 — the xp tab strip's ground pair.
+Diag59 (ground outside cards and tabs):
+rgba(236,233,216,.5) flat through both band
+states while its border (11046/11055) and
+shadow (11068/11077) pairs stepped;
+bgimg59 proves no gradient image over it.
+Its filter stays killed (batch 57,
+compounding — a different channel). The
+strip is a box that owns its ground: the
+parchment firms, alpha .5 to .62 / .74, on
+11046/11055's plain band shapes. Clock
+restated on 11045's selector with
+background-color .2s added.
+
+1173/1174 — the news sec-title's ground
+pair. Diag59: transparent flat while its
+color, glow, tracking and breath families
+stepped; diag59b holds it flat in its own
+states (its own ladder owns filter only).
+A leaf heading in the broadsheet register:
+a marker wash in the paper's own amber,
+rgba(245,164,0,.08/.12) — the btn-yellow
+gradient's deep end — on the plain band
+shape the other sec-titles use (1157).
+Clock restated on 11381's selector with
+background-color .18s added. AA: the
+near-black ink rgb(25,23,19) holds 15.27:1 /
+14.89:1 over the washed cream (after59).
+
+1175/1176 — the sb-count cell's ground
+pair. Settled above: rgba(125,255,138,
+.05/.08) on 9026/9035's device-held-out
+shapes. Clock restated on the cell's
+selector with background-color .15s added.
+
+1177/1178 — the sb-clock cell's ground
+pair. Settled above: rgba(125,255,138,
+.05/.08) on 8920/8930's device-held-out
+shapes. Clock restated on the cell's
+selector with background-color .15s added.
+
+1179/1180 — the tank hint's ground pair.
+Settled above: rgba(213,241,255,.55) /
+rgba(190,233,255,.55) — hue steps at
+constant alpha — on 8466/8474's
+wrap-held-out shapes. No clock restate
+(the computed clock already carries
+background .3s, diag59b). AA rises
+6.36:1 to 7.63:1 / 9.02:1 (probe59);
+after59's control proves the opacity ramp
+untouched (.82/.9/1).
+
+## Census kills — batch 59
+
+Killed with mechanism, beyond the bench
+settlements above: the pip-readout-text
+ground (bench, above); the source readout
+rows' name and val grounds (transparent
+flat in diag59, but the row's own ground
+pair already owns the row surface and the
+children's four families step — a wash on
+either child patches over a treated
+surface; after59 kill controls flat); the
+tank glass's background (transparent under
+a translucent gradient sheen, over the live
+canvas: its filter pair answers the
+surface, and a color step would tint the
+fish view — the vignette family, whose
+box-shadow channel is already closed,
+batch 57); the gradient phantoms —
+backgroundColor flat transparent under an
+opaque gradient image on the xp-b, the
+xp-taskbar, the xp-start, the xp-task, both
+btn-yellows and the tank rivets (bgimg59:
+the color channel sits under an opaque
+image and can never show; a pair there is
+a phantom by construction); the pip-row
+ground (the row's background IS the
+selection indicator — full phosphor fill
+on the selected row, clocked in steps(2,end)
+at 13328; a smooth band wash on the
+unselected rows contradicts the device's
+snap register and fights the selection
+channel itself); the groundless containers
+(the xp-btns, the pip-tabs, the
+pip-session-list, the foot-badges wrap —
+all flat in every channel in diag59,
+layout containers over treated children,
+the pip-list judgment of batch 58); the
+doors h2's channels (all flat in diag59,
+but the h2 is a door card heading inside
+the closed sheen territory, queue item 8 —
+its text lives in its link child, whose
+tracking pair steps; not priced under the
+closure). Harness note: batch 58's xp-card
+negative check was narrowed this batch to
+the card itself — its regex also matched
+card CHILDREN (it caught 1165's badge rule
+on its first run); the kill's intent is
+the card's own per-skin ground, and the
+narrowed check asserts exactly that.
+Standing kills re-read flat in diag59 and
+untouched: the xp card ground (skin value
+held in after59's control), the sb-sel
+letter-spacing, the source row's
+letter-spacing and color, the screed's
+letter-spacing, the doors card's
+letter-spacing.
+
+Evidence: polish-loop harness 1855/0 (1812
++ 43 new), harness2 249/0, harness3 41/0,
+home-polish 29/29, bg 61/61, tank 11/11,
+work95 29/0, after59 52/0 on the final tree
+(first run clean). Reduced motion: no new
+kill-list entries — all ten touched
+elements already sit on the list, each
+asserted by the batch's harness check and
+by after59's RM section (all ten clocks
+read transition:none under emulation). All
+rig scripts and outputs are kept in
+~/workspace/polish-b59/.
+
+## Continuation state — after batch 59
+
+- Next pass number: 1181.
+
+- Standing proof methods, added this batch:
+  (1) The separating-read rule for benched
+  double-answer judgments: a channel pair
+  re-enters when a census read proves the
+  two channels independent in the cascade
+  (one flat across the other's own states)
+  AND the pair steps an axis the owning
+  mechanism cannot produce (hue at constant
+  alpha against an opacity ramp). (2) The
+  gradient-phantom read: before pricing any
+  backgroundColor channel, read
+  backgroundImage — an opaque gradient over
+  a transparent color makes the channel a
+  phantom by construction (bgimg59's sweep
+  killed six candidates at once). (3) The
+  Range-width method does NOT measure
+  letter-spacing in this rig (its control
+  failed); tracking questions are settled
+  by computed reads and rule greps, never
+  rendered-width math. (4) A census "flat"
+  claim for a channel with an existing pair
+  must be re-checked against the pair's own
+  pass comments before it is benched — the
+  .src correction (batch 58's rest read
+  caught 832's hover value; the press rung
+  was never read). All join the standing
+  methods: the full-ledger pricing rule,
+  the !important / keyframe grep before
+  pricing, the named-mechanism rule for
+  time-varying channels, the own-filter /
+  ground coexistence rule, the inheritance
+  arithmetic, the CDP matched-styles probe,
+  the centre-point own-state read, the
+  cycling-target series, the instant-scroll
+  method, navClear, value-polling, the
+  visible-instance rule, the guard-count
+  tie check, the interactive-point
+  rejection, the wrap-scoped ground rule,
+  the unhovered-rest assertion, the click
+  swallow, the held-press series, the
+  section-edge ground, the rest-value read,
+  the fill-both keyframe grep, the
+  device-held-out sec-head ground, the
+  in-view range proof, the recorded-refusal
+  rule, the parent-filter compounding rule,
+  and the press-rung completion patterns.
+
+- Batch 60 candidate queue, ranked:
+
+  1. The pip-tab own-state filter —
+     still the device owner's item
+     (pass-366 territory), census/
+     judgment only unless the owner
+     rules; batch 54's census stands.
+     Do not price as a band pair.
+
+  2. The fallout door h3's ground —
+     unpriced: transparent flat in
+     diag59 while its glow is register-
+     held (the closed text-shadow item
+     is a different channel) and its
+     breath/tracking pairs step. A leaf
+     heading on the treated door (whose
+     ground pair is 1141/1142): price
+     on the pane-title posture against
+     the door ground beneath it.
+
+  3. The sb-name and sb-sel grounds —
+     unpriced siblings of the batch-59
+     cell settlement: the sb-name is
+     the amber cell (transparent flat;
+     the geometry proof of sbbox59
+     covers the bar's cells), and the
+     sb-sel's ground is transparent
+     flat while its inset shadow pair
+     steps. Price both on the cell
+     geometry, with the sel's shadow
+     family counted first.
+
+  4. The body-copy grounds, one family
+     item: the pip-entry p, the fallout
+     door p, the teletext term p —
+     each transparent flat inside a
+     treated box. The readout-text kill
+     (batch 59) argues the box ground
+     owns the surface; re-enter only
+     with a read that separates a copy
+     block from its box (own padding,
+     own line box, a step the box pair
+     cannot make).
+
+  5. The xp name's ground — unpriced:
+     transparent flat, backgroundImage
+     none (bgimg59), while its glow,
+     tracking and breath pairs step.
+     Price against the card title bar's
+     construction first (whose surface
+     the name's box actually paints).
+
+  6. The sec-note grounds across the
+     bands — unpriced: transparent flat
+     everywhere in diag59. Small-print
+     washes sit near the designer-eye
+     bar; price one band's note as the
+     test case before any family claim.
+
+  7. Machines/scrap focus families —
+     still owner-gated, ledgered
+     specs stand.
+
+  8. Pass 287 — tagline-gated.
+
+  9. Dead-selector cleanup with the
+     sheets' owners (web2:451
+     excluded — alive).
+
+  10. study.html retag — the study
+      lane's.
+
+  11. The era-doors .no bar and door
+      cards' headings stay closed
+      territory for the sheen/glow
+      family while the sheen fix
+      stands; the .no filter breath
+      stays unpriced under the same
+      closure (batch 59 read the door
+      h2 flat in every channel and
+      left it under this closure).
+
+  12. The Pip-Boy tab press layering
+      (pass 366 vs pipboy.css load
+      order) — the device owner's
+      call, ledgered since batch 24.
+
+  13. The burst stays dead while
+      xmb-ui.css:136 stands.
+
+  14. The medieval .btn own-press
+      item stays closed as
+      rig-unprovable.
+
+  15. The tank-frame border press
+      rung stays CLOSED (killed
+      batches 44 and 48, re-proven
+      batches 51, 52, 54, 55, 56, 57,
+      58 and 59 by its sibling
+      mechanism): it re-enters a queue
+      only on evidence that overturns
+      the mechanism.
+
+  16. The fallout door filter stays
+      CLOSED (killed batch 49,
+      re-proven batches 52, 53, 54):
+      it re-enters only on evidence
+      overturning the mechanism.
+      (Batch 58's door ground pair and
+      batch 59's queue item 2 above
+      are other channels; the closed
+      item is untouched — the door's
+      opacity stays named: alive-glow,
+      alive.css:12/120, opacity only.)
+
+  17. The tank-hint text-shadow
+      ground stays CLOSED (killed
+      batch 53): it re-enters only
+      if pl-hintshimmer stops
+      filling its end state into
+      the channel. (Batch 59's hint
+      pair is the background channel,
+      priced on the separating read;
+      the closed item is untouched.)
+
+  18. The hero h1 text-shadow hover
+      rung stays CLOSED (killed
+      batch 55 on pass 664's
+      mechanism): it re-enters only
+      on evidence overturning the
+      mechanism.
+
+  19. The door h3 text-shadow band
+      rung stays CLOSED (killed
+      batch 56: the heading's glow
+      already burns at register
+      strength): it re-enters only
+      on evidence overturning that
+      read. (Batch 60 queue item 2 is
+      the h3's GROUND — a different
+      channel; the closure is
+      untouched.)
+
+  20. Batch 57's closures stand: the
+      door buttons' text-shadow band
+      rung (register strength), the
+      tank-glass box-shadow (vignette
+      furniture), the source readout
+      filter (child-filter
+      compounding) — each reopenable
+      only on the evidence named in
+      batch 57's continuation state.
+      (Batch 59's source readout
+      GROUND pair, 1167/1168, is a
+      different channel from the
+      closed filter; the closure is
+      untouched.)
+
+  21. Batch 58's judgment kills stand:
+      the pip-sb-sel letter-spacing
+      (separator-dash mechanism), the
+      source row's letter-spacing and
+      color (sovereign children), the
+      news screed's letter-spacing
+      (treated lines), the xp card's
+      background (per-skin !important
+      grounds), the doors door card's
+      letter-spacing (no direct text).
+
+  22. New kills ledgered batch 59:
+      the pip-readout-text ground
+      (parent-ground double-answer),
+      the source row name/val grounds
+      (row ground owns the surface),
+      the tank-glass background
+      (vignette family over the live
+      canvas), the six gradient
+      phantoms (xp-b, xp-taskbar,
+      xp-start, xp-task, both
+      btn-yellows, tank rivets —
+      backgroundColor under an opaque
+      gradient image), the pip-row
+      ground (selection channel,
+      steps-clock register), the
+      groundless containers (xp-btns,
+      pip-tabs, pip-session-list,
+      foot-badges wrap). Plus the
+      census correction, not a kill:
+      the gloss stat .src tracking was
+      already owned by 832/833; batch
+      58's flat read is corrected in
+      the batch head.
+
+  23. Lived checks remain Darek's:
+      true 390px widths, real mouse
+      sweeps, press feel, the swap
+      flash's feel on a real click,
+      live deck behaviour.

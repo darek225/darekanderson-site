@@ -13966,6 +13966,324 @@ body.t-gloss .era-source:hover .sec-title{background-color:rgb(30,30,30)}
    pairs land on the census's flat channels. */
 body.t-gloss .era-source:active .sec-title{background-color:rgb(38,38,38)}
 
+/* ===== PASS 1161 — the entry call-to-action's ground warms on band hover =====
+   Batch 59 queue item 2, the single-instance question
+   settled. Diag59 (DATA pane, device held out): the
+   entry-cta button's background held rgb(20,40,15)
+   through both band states while its band filter
+   (9630/9636: 1.06/1.1) and band shadow (12839/12847)
+   pairs stepped; diag59b's centre-point reads hold it
+   flat in the button's own hover and press too — its
+   own-state filter ladder (4169/4176: 1.13/1.22) owns
+   those states and never touches the ground. The
+   ladder does not answer the band channel: at band
+   states the button is not hovered, the ladder is
+   silent, and the ground sat flat while its sibling
+   families moved — the same read that priced the
+   door button's ground (1147/1148), whose instance
+   this is. The pair lands as a sibling pair on the
+   button's own band shapes (9630's, shared with its
+   shadow pair), the door button's own measures
+   rgb(24,46,18), !important over pass3.css:460's
+   button lock (background:#14280f !important covers
+   both fallout .btn instances) at higher specificity
+   — the pass-989 pattern. Clock restated on 4168's
+   selector with background-color .2s added; the
+   button already sits on the RM kill list. AA: the
+   amber ink holds 7.97:1 on the warmed ground
+   (diag59b). */
+body.t-gloss .era-fallout .pip-entry-cta .btn{transition:transform .16s ease,box-shadow .16s ease,filter .15s ease,background-color .2s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) .pip-entry-cta .btn{background-color:rgb(24,46,18)!important}
+
+/* ===== PASS 1162 — the entry call-to-action's ground warms further at the band press =====
+   Pass 1161's press step: rgb(29,53,21) while the
+   hand is down on the band, on 9636's press shape
+   (guard count matches 1161's: the device and the
+   entry both held out, the entry out of press),
+   the door button's press measure. The amber ink
+   holds 7.29:1 at the press (diag59b). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) .pip-entry-cta .btn{background-color:rgb(29,53,21)!important}
+
+/* ===== PASS 1163 — the footer badge's ground cools on band hover =====
+   Batch 59 bench settlement. Diag59 (footer): the
+   fbadge's background held rgb(242,249,255) through
+   both band states while its shadow (8148/8157),
+   border and glow families stepped; bgimg59 proves
+   no gradient image over it (backgroundImage:none),
+   so the color is the badge's real surface.
+   Diag59b's centre-point read: at its own hover the
+   ground flips wholesale to pass 74's Ceefax block
+   (rgb(0,0,255) on the first badge) — the badge's
+   own state owns its ground outright, so the band
+   pair rides 8148's shape with the badge held out
+   of hover, where pass 74 can never reach. The
+   marquee clones take the pair uniformly (one class,
+   one rule — the clones are copies, not variants).
+   The pale plate cools a step toward the footer's
+   sky: rgb(233,244,253) as the band wakes. Clock
+   restated on the badge's selector with its full
+   computed union plus background-color .16s; the
+   badge already sits on the RM kill list. AA: the
+   slate ink holds 4.90:1 on the cooled plate
+   (probe59). */
+body.t-gloss .era-teletext .fbadge{transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,letter-spacing .16s ease,text-shadow .16s ease,filter .16s ease,background-color .16s ease}
+body.t-gloss .era-teletext:hover .fbadge:not(:hover){background-color:rgb(233,244,253)}
+
+/* ===== PASS 1164 — the footer badge's ground cools further at the band press =====
+   Pass 1163's press step: rgb(226,239,252) while
+   the hand is down on the band, on 8157's press
+   shape (guard count matches 1163's: the badge out
+   of hover and of press on both rungs). The slate
+   ink holds 4.68:1 at the press (probe59) — the
+   step sizes were set by that floor, not by the
+   first values priced (4.44:1, under AA). */
+body.t-gloss .era-teletext:active .fbadge:not(:hover):not(:active){background-color:rgb(226,239,252)}
+
+/* ===== PASS 1165 — the card badge's ground cools on band hover =====
+   Diag59 (XP band, ground outside the cards): the
+   card badge's background held rgb(242,249,255)
+   through both band states while its shadow
+   (12039/12046), glow (9711/9717) and tracking
+   (7963/7967) pairs stepped; bgimg59 proves no
+   gradient image over it. Diag59b's centre-point
+   reads hold it flat in the badge's own states too
+   (its card's hover owns shadow and color, never
+   the ground). The badge is the fbadge's sibling
+   pill in the XP register — same rest plate, same
+   measures: rgb(233,244,253) as the band wakes, on
+   9711's card-held-out shape. Clock restated on
+   9710's selector with background-color .18s added;
+   the badge already sits on the RM kill list. AA:
+   the green ink holds 4.84:1 on the cooled plate
+   (probe59). */
+body.t-gloss .era-xp .card .badge{transition:transform .18s ease,box-shadow .18s ease,color .18s ease,letter-spacing .18s ease,text-shadow .18s ease,background-color .18s ease}
+body.t-gloss .era-xp:hover .card:not(:hover) .badge{background-color:rgb(233,244,253)}
+
+/* ===== PASS 1166 — the card badge's ground cools further at the band press =====
+   Pass 1165's press step: rgb(226,239,252) while
+   the hand is down on the band, on 9717's press
+   shape (guard count matches 1165's: the card out
+   of hover and of press on the press rung). The
+   green ink holds 4.63:1 at the press (probe59). */
+body.t-gloss .era-xp:active .card:not(:hover):not(:active) .badge{background-color:rgb(226,239,252)}
+
+/* ===== PASS 1167 — the console readout's ground lifts on band hover =====
+   Diag59: the source readout's background held
+   rgba(12,12,12,.55) through both band states while
+   its shadow pair stepped; diag59b holds it flat in
+   the readout's own hover and press too. Its
+   time-varying mechanism is named before pricing:
+   alive.css:126 runs alive-crawly (1.4s linear
+   infinite) on the readout, but alive.css:21's
+   keyframes own background-position only — the
+   scanline crawl (alive.css:94's translucent
+   repeating stripes) sliding over the color, never
+   the color itself; the batch-58 door precedent
+   (a named animation owning one channel leaves the
+   flat sibling channel priceable). The readout is
+   a box that owns its ground (container judgment);
+   its filter stays killed (batch 55, child-filter
+   compounding — a different channel, untouched).
+   The dark plate lifts a step toward the sec-title
+   plate's direction (1159): rgba(20,20,20,.55) as
+   the band wakes, on the fallout readout's
+   held-out shapes (1149's pattern). No !important
+   lock reaches this ground (pass3.css:396's face
+   is a plain shorthand). Clock restated on 691's
+   selector with background-color .3s added; the
+   readout already sits on the RM kill list. AA:
+   the pale ink holds over the lifted plate
+   composited on the band's rgb(43,43,43) —
+   computed in after59. */
+body.t-gloss .era-source .readout{transition:box-shadow .3s ease,background-color .3s ease}
+body.t-gloss .era-source:hover .readout:not(:hover){background-color:rgba(20,20,20,.55)}
+
+/* ===== PASS 1168 — the console readout's ground lifts further at the band press =====
+   Pass 1167's press step: rgba(28,28,28,.55) while
+   the hand is down on the band, on 1150's press
+   shape pattern (the readout out of hover and of
+   press, guard count matching 1167's). */
+body.t-gloss .era-source:active .readout:not(:hover):not(:active){background-color:rgba(28,28,28,.55)}
+
+/* ===== PASS 1169 — the entry head's ground wakes on band hover =====
+   Diag59 (DATA pane, device held out): the entry
+   head's background held transparent through both
+   band states while its glow, breath and the
+   tracking pair taken last batch (1145/1146)
+   stepped. A leaf heading line; it takes a ground,
+   not a box (the pane-title posture, 1143): a
+   phosphor wash rgba(125,255,138,.05) under the
+   head line as the band wakes, on 11975's shapes
+   (the device and the entry held out). Its own
+   breath lifts the wash with the line (the ghost
+   precedent, 1135). Clock restated on the head's
+   selector with background-color .15s added; the
+   head already sits on the RM kill list. */
+body.t-gloss .era-fallout .pip-entry-head{transition:text-shadow .15s ease,letter-spacing .18s ease,filter .15s ease,background-color .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) .pip-entry-head{background-color:rgba(125,255,138,.05)}
+
+/* ===== PASS 1170 — the entry head's ground deepens at the band press =====
+   Pass 1169's press step: the wash deepens to .08
+   while the hand is down on the band, on 11981's
+   press shape (the entry out of press on the press
+   rung, guard count matching 1169's), following
+   its glow's direction. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) .pip-entry-head{background-color:rgba(125,255,138,.08)}
+
+/* ===== PASS 1171 — the tab strip's ground firms on band hover =====
+   Diag59 (XP band, ground outside cards and tabs):
+   the tabs container's background held
+   rgba(236,233,216,.5) through both band states
+   while its border (11046/11055) and shadow
+   (11068/11077) pairs stepped; bgimg59 proves no
+   gradient image over it — the translucent
+   parchment is the strip's real surface. Its
+   filter stays killed (batch 57, compounding over
+   the tabs' own filter families — a different
+   channel, untouched). The strip is a box that
+   owns its ground: the parchment firms a step,
+   alpha .5 to .62, as the band wakes — the strip
+   going solid as the desktop attends to it, on
+   11046's plain band shape. Clock restated on
+   11045's selector with background-color .2s
+   added; the strip already sits on the RM kill
+   list. */
+body.t-gloss .era-xp .tabs{transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
+body.t-gloss .era-xp:hover .tabs{background-color:rgba(236,233,216,.62)}
+
+/* ===== PASS 1172 — the tab strip's ground firms further at the band press =====
+   Pass 1171's press step: alpha .74 while the hand
+   is down on the band, on 11055's press shape,
+   firming with its border's deepening direction. */
+body.t-gloss .era-xp:active .tabs{background-color:rgba(236,233,216,.74)}
+
+/* ===== PASS 1173 — the broadsheet headline's ground wakes on band hover =====
+   Diag59: the news sec-title's background held
+   transparent through both band states while its
+   color, glow, tracking and breath families
+   stepped; diag59b holds it flat in the title's
+   own states (its own ladder owns filter only).
+   A leaf heading in the broadsheet register; it
+   takes a ground, not a box (the pane-title
+   posture): a marker wash in the paper's own
+   amber, rgba(245,164,0,.08) — the btn-yellow
+   gradient's deep end — under the 40px headline
+   as the band wakes, on the plain band shape the
+   other sec-titles use (1157). Clock restated on
+   11381's selector with background-color .18s
+   added; the title already sits on the RM kill
+   list. AA: the near-black ink rgb(25,23,19)
+   holds over the washed cream — computed in
+   after59. */
+body.t-gloss .era-news .sec-title{transition:color .18s ease,letter-spacing .2s ease,text-shadow .18s ease,filter .18s ease,background-color .18s ease}
+body.t-gloss .era-news:hover .sec-title{background-color:rgba(245,164,0,.08)}
+
+/* ===== PASS 1174 — the broadsheet headline's ground deepens at the band press =====
+   Pass 1173's press step: the marker wash deepens
+   to .12 while the hand is down on the band, on
+   1158's press shape pattern, following the
+   headline glow's direction. */
+body.t-gloss .era-news:active .sec-title{background-color:rgba(245,164,0,.12)}
+
+/* ===== PASS 1175 — the status count cell's ground wakes on band hover =====
+   Batch 59 bench settlement. Diag59 (STAT pane,
+   device held out): the sb-count's background held
+   transparent through both band states while its
+   glow (9260/9271), tracking (9026/9035) and breath
+   pairs stepped. The bench question was whether a
+   leaf status cell can take a ground at all: the
+   sbbox59 read settles the geometry — the cell is
+   a block flex item, 94 by 24px, so a ground
+   paints the whole cell, not a glyph patch (the
+   sb-sel-name text-shadow precedent governs
+   inline text; these cells are boxes). A faint
+   phosphor wash rgba(125,255,138,.05) fills the
+   cell as the band wakes, on 9026's device-held-
+   out shape — the cell lighting inside the bar
+   whose own ground pair (1127/1128's family)
+   already steps beneath it (child grounds inside
+   a stepped parent ground: the pane-title
+   precedent, 1143). Clock restated on the cell's
+   selector with background-color .15s added; the
+   cell already sits on the RM kill list. */
+body.t-gloss .era-fallout .pip-sb-count{transition:text-shadow .15s ease,letter-spacing .15s ease,filter .15s ease,background-color .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-sb-count{background-color:rgba(125,255,138,.05)}
+
+/* ===== PASS 1176 — the status count cell's ground deepens at the band press =====
+   Pass 1175's press step: the wash deepens to .08
+   while the hand is down on the band, on 9035's
+   press shape (guard count matches 1175's: the
+   device held out on both rungs; the cell is a
+   span and takes no :active guard of its own, as
+   its tracking pair already stands). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-sb-count{background-color:rgba(125,255,138,.08)}
+
+/* ===== PASS 1177 — the status clock cell's ground wakes on band hover =====
+   The sb-count's sibling cell, same settlement:
+   diag59 held the sb-clock's background transparent
+   through both band states while its glow
+   (8920/8930), tracking (13348/13354) and breath
+   pairs stepped; sbbox59 reads it a block flex
+   item, 178 by 24px — a ground paints the cell.
+   The phosphor wash rgba(125,255,138,.05) fills
+   it as the band wakes, on 8920's device-held-out
+   shape. Clock restated on the cell's selector
+   with background-color .15s added; the cell
+   already sits on the RM kill list. */
+body.t-gloss .era-fallout .pip-sb-clock{transition:text-shadow .15s ease,letter-spacing .15s ease,filter .15s ease,background-color .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-sb-clock{background-color:rgba(125,255,138,.05)}
+
+/* ===== PASS 1178 — the status clock cell's ground deepens at the band press =====
+   Pass 1177's press step: the wash deepens to .08
+   while the hand is down on the band, on 8930's
+   press shape (guard count matches 1177's, as
+   1176's matches 1175's). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-sb-clock{background-color:rgba(125,255,138,.08)}
+
+/* ===== PASS 1179 — the tank hint's ground deepens its tint on band hover =====
+   Batch 59 bench settlement, re-entered on the
+   read that separates the channels. Diag59 (aero
+   band, ground outside the wrap): the hint's
+   background held rgba(240,250,255,.55) through
+   both band states while its opacity ramped
+   .82/.9/1 (8466/8474) and its ink pair
+   (9207/9215) stepped. The channels are separate
+   in the cascade — computed backgroundColor and
+   opacity move independently, proven by the flat
+   bg read across the ramp's own states — so the
+   pair steps the one axis the ramp cannot
+   produce: hue at constant alpha. The pill's
+   pale sky deepens to rgba(213,241,255,.55) as
+   the band wakes, on 8466's wrap-held-out shape;
+   the ramp keeps sole ownership of presence, the
+   ground answers tint only — no double-answer.
+   The wrap's own hover flip (1243's dark teal)
+   is guarded out on both rungs. No clock restate:
+   the hint's computed clock already carries
+   background .3s (diag59b), and the hint already
+   sits on the RM kill list. AA: the band ink
+   pair's deepening outruns the tint — the ratio
+   rises 6.36:1 to 7.63:1 composited over the
+   band's light glass (probe59). */
+body.t-gloss .era-aero:hover .tank-wrap:not(:hover) .tank-hint{background-color:rgba(213,241,255,.55)}
+
+/* ===== PASS 1180 — the tank hint's ground deepens further at the band press =====
+   Pass 1179's press step: rgba(190,233,255,.55)
+   while the hand is down on the band, on 8474's
+   press shape (the wrap out of hover and of
+   press, guard count matching 1179's), the tint
+   deepening with the ramp's arrival at full
+   presence. The ink ratio rises to 9.02:1 at the
+   press (probe59). Batch 59 closes: the queue's
+   head item is taken as a sibling pair, the
+   second-channel bench is settled in the log
+   (four pairs taken, the readout-text ground
+   killed with mechanism, the .src tracking found
+   already owned by 832/833), and six further
+   ground pairs land on the census's flat
+   channels. */
+body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active) .tank-hint{background-color:rgba(190,233,255,.55)}
+
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
   body.t-gloss .hero h1 .alt,.reroll.pl-spin,#grid.pl-shuffle .card,
