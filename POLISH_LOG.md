@@ -7947,3 +7947,338 @@ li-a clocks at 0s (after29).
      sweeps, press feel, the swap
      flash's feel on a real click,
      live deck behaviour.
+
+## Batch 30 — passes 581–600
+
+Census (rig ~/workspace/.plprobe30, diag30 /
+diag30b / census30, after30 / after30b):
+the batch-29 continuation's queue —
+the fallout door .btn with a dedicated
+aim, the fbadge wiggle lead as a
+multi-sample diag, the medieval .btn
+press diag, the pip entry head/cta at
+the entry press, the div-stat label
+confirmation under 572 — plus a fresh
+twenty-probe bench (census30 C1–C20).
+Evidence discipline (batch 29's lesson
+held throughout: every press proof
+retried on verified engagement; two
+queue items closed with NO pass; one
+after failure was a real cascade tie,
+one was a mid-flight read):
+
+- THE FBADGE WIGGLE LEAD DIES. diag30
+  ran five wiggle presses per badge
+  (twenty samples, clean aims) plus a
+  still control per badge. In all
+  twenty wiggle samples the badge held
+  :active with the full press state
+  (translateY(0) + the inset shade),
+  even in the samples where a text
+  selection demonstrably started
+  (selText non-empty, anchored in the
+  badge). Selection does not drop the
+  press. diag29's single contrary
+  sample is best explained by the
+  rig's non-engagement artifact — the
+  press never engaged in the first
+  place. No user-select pass; the lead
+  is closed, not re-queued.
+- THE MEDIEVAL .btn PRESS STAYS
+  UNPROVEN. diag30's dedicated diag:
+  hover fully proven (the lift and the
+  deepened drop land), but :active
+  never engaged in 4 attempts x 3
+  samples — 0/12, beyond the rig's
+  ~1-in-4 artifact rate, this button
+  its extreme case across two batches
+  now (diag29's control presses failed
+  the same way). No press pass was
+  taken on it, per the binding rule.
+  Its provable surface — the hover —
+  took the two ink passes (585/586).
+  The press goes to batch 31 with a
+  different engagement idea (keyboard
+  activation) or not at all.
+- THE DOOR .btn, JUDGED (diag30b).
+  diag30's first aim failed for a
+  structural reason: the doors live in
+  the pip ITEMS pane, only the
+  selected door unhidden — the aim was
+  probing display:none instances (pass
+  387's proof note records the same
+  trap). With ITEMS live, door 0
+  visible (636x348), the btn's own
+  states are fully alive: tracking
+  .26px to 1.82px, shadow and sink
+  stepping at hover and the verified
+  press. Its rest is the richest on
+  the page. The one flat channel: the
+  chromatic stack's amber bloom at the
+  DOOR's states — byte-identical at
+  door hover and the verified door
+  press. Taken as 600, one pass, no
+  more — the queue's "judge honestly"
+  honoured.
+- DIV-STAT LABEL UNDER 572 —
+  CONFIRMED, NO PASS OWED. diag30 Q5
+  pressed the div stat (idx 3) with
+  engagement verified: its label gains
+  572's blue burn (0 0 10px
+  rgba(11,118,196,.4)) and the 2.6px
+  press tracking. The one-read
+  confirmation the queue asked for.
+- PIP ENTRY HEAD/CTA PRESS — PROVEN
+  (diag30 Q4). The entry press engaged
+  on the first try through pressRetry
+  (diag28 could not engage it at all).
+  Head = hover values under the press
+  (shadow and tracking flat); cta =
+  hover ink, shadow none, tracking
+  normal. Taken as 581–584.
+- after30 ran 31/33. 597 failed on a
+  REAL cascade tie: section-header:408
+  sets the src line's .18em tracking at
+  (0,5,1) and loads later, tying the
+  pass's first selector — pass 572's
+  exact mechanism. Rescoped through
+  .stats (0,6,1) and re-proven in
+  after30b. 599's first read was a
+  mid-flight artifact (12.84px/.643 on
+  the .2s shadow clock); after30b's
+  true-settle read (40 polls) proved
+  13px/.65 exactly. Final: after30
+  31/33 + after30b 4/4.
+- census30 kills (already treated /
+  not polish's): brutal cell span
+  (colour, tracking, shadow all step —
+  C6); news screed p (573's family
+  complete — C12); machines title
+  (544/545 complete — C20); gloss src
+  colour and glow (537's family — its
+  tracking is 597); pip tab colour,
+  fill and glow (C11 — its tracking is
+  594); xp tab press and start press
+  (their own states complete — the
+  flat channels were the HOVERS,
+  taken as 589/590); the teletext
+  colophon reads null in the DOM
+  (C16 — no element to treat); the
+  pip-sb name's state selector was a
+  wrong guess (C15 aim fail — batch
+  31, selector discovery first).
+
+Queue verdicts:
+
+1. Fallout door .btn — DIAG DONE
+   (diag30b), ONE PASS (600). Its own
+   states needed nothing; the door-
+   state bloom was the flat channel.
+2. Fbadge wiggle/selection lead —
+   DIAG DONE, LEAD DEAD (above). No
+   pass; pass 321's family untouched.
+3. Medieval .btn press — DIAG DONE,
+   NO PRESS PASS (engagement never
+   verified). Hover ink passes taken
+   instead (585/586).
+4. Pip entry head/cta at entry press
+   — DONE (581–584).
+5. Div-stat label under 572 —
+   CONFIRMED (diag30 Q5), no pass.
+6. Machines/scrap focus families —
+   still owner-gated, ledgered specs
+   stand.
+7. Pass 287 — tagline-gated.
+8. Dead-selector cleanup — the
+   sheets' owners' (web2:451 excluded
+   — alive).
+9. study.html retag — the study
+   lane's.
+10. Era-doors .no bar and door-card
+    headings — closed while the sheen
+    fix stands.
+11. Pip-Boy tab press layering (pass
+    366) — the device owner's call;
+    594 took a new channel only and
+    does not touch the question.
+12. Fresh bench (census30) — DONE:
+    blink (587/588), xp tab hover
+    (589), start hover (590), kicker
+    hover (591, with 522's press
+    restated after it — the 578 tie
+    idiom), prompt press burn (592),
+    machines note tracking (593, the
+    557/558 family's missing third),
+    idx press ink (595), badge hover
+    seat (596), scrap h3 glow pair
+    (598/599).
+
+Passes:
+- 581 PROVEN — pip entry head at the
+  entry press: text-shadow 0 0 8px
+  rgba(125,255,138,.55) to 0 0 12px
+  rgba(125,255,138,.8); 555's clock
+  carries it.
+- 582 PROVEN — pip entry head at the
+  entry press: letter-spacing 1px to
+  1.7px; the clock restate adds
+  letter-spacing to 555's.
+- 583 PROVEN — pip entry cta at the
+  entry press: text-shadow none to
+  0 0 8px rgba(125,255,138,.45); the
+  clock restate adds text-shadow and
+  letter-spacing to 556's.
+- 584 PROVEN — pip entry cta at the
+  entry press: letter-spacing normal
+  to .5px; 583's clock carries it.
+- 585 PROVEN — medieval .btn on hover:
+  text-shadow none to 0 0 8px
+  rgba(255,176,0,.45); the clock
+  restate adds text-shadow and
+  letter-spacing to pass 4155's.
+- 586 PROVEN — medieval .btn on hover:
+  letter-spacing .5px to .9px; 585's
+  clock carries it.
+- 587 PROVEN — readout blink on band
+  hover: text-shadow none to 0 0 9px
+  rgba(255,255,255,.5); the pass at
+  5993's clock carries it.
+- 588 PROVEN — readout blink at the
+  band press: 0 0 14px
+  rgba(255,255,255,.75).
+- 589 PROVEN — xp tab on hover:
+  box-shadow 0 3px 7px rgba(0,25,70,.35)
+  to 0 4px 9px rgba(0,25,70,.45); the
+  pass at 1468's clock carries it.
+- 590 PROVEN — xp start on hover: the
+  rest shadow stack restated verbatim
+  plus 0 0 16px rgba(110,255,150,.4);
+  the clock restate adds box-shadow.
+- 591 PROVEN — gloss kicker on band
+  hover: the grounding pair plus
+  0 0 14px rgba(140,210,255,.25);
+  522's press shadow restated after
+  it and re-proven (the tie fix).
+- 592 PROVEN — teletext prompt at the
+  term press: text-shadow 0 0 7px
+  rgba(0,255,0,.45) to 0 0 12px
+  rgba(0,255,0,.7); the pass at
+  6374's clock carries it.
+- 593 PROVEN — machines sec-note at
+  the band press: letter-spacing
+  normal to .3px; the clock restate
+  adds letter-spacing to the pass at
+  6275's pair.
+- 594 PROVEN — pip tab at its press:
+  letter-spacing 3px to 3.6px; the
+  clock restate adds letter-spacing
+  to pass 4485's pair.
+- 595 PROVEN — xp card idx at the
+  card press: colour rgb(37,107,30)
+  to #1c5417; the clock restate adds
+  colour to the pass at 5829's pair.
+- 596 PROVEN — xp card badge on card
+  hover: box-shadow 0 4px 8px
+  rgba(0,16,64,.45) to 0 6px 12px
+  rgba(0,16,64,.5); the pass at
+  6357's clocks carry it.
+- 597 PROVEN — gloss stat src at the
+  stat press: letter-spacing 1.89px
+  to 2.35px; scoped through .stats
+  (the tie fix, above); the clock
+  restate adds letter-spacing to the
+  pass at 1558's pair.
+- 598 PROVEN — medieval scrap h3 on
+  scrap hover: text-shadow none to
+  0 0 9px rgba(146,64,14,.45); the
+  clock restate adds text-shadow to
+  the pass at 1274's pair.
+- 599 PROVEN — medieval scrap h3 at
+  the scrap press: 0 0 13px
+  rgba(146,64,14,.65) (after30b's
+  settled read).
+- 600 PROVEN — fallout door .btn on
+  door hover: the chromatic stack's
+  amber layers deepen (0 0 8px/.55 to
+  0 0 11px/.7, 0 0 20px/.3 to
+  0 0 24px/.4), fringe offsets
+  verbatim; the clock restate adds
+  text-shadow to pass 4124's pair.
+
+Reduced motion: no new RM entries —
+every batch-30 clock rides an element
+already on the kill list (pip-entry
+head/cta, medieval .btn, readout
+.blink, xp .tab, xp-start, gloss
+.kicker, teletext .prompt, source
+.sec-note, pip-tab, card .idx/.badge,
+stat .src, scrap h3, door .btn).
+Live RM-emulated reads prove the
+batch's restated clocks at 0s
+(after30: pip-tab, medBtn, doorBtn,
+head, cta, src, note all 0s).
+
+## Continuation state — after batch 30
+- Next pass number: 601.
+- Batch 31 candidate queue, ranked:
+  1. The medieval .btn press — still
+     unproven after two batches of
+     dedicated diags (0/12 samples in
+     diag30). One more idea only:
+     keyboard activation (focus the
+     button, Space/Enter, read
+     :active during the key press).
+     If that cannot prove engagement
+     either, the press is declared
+     rig-unprovable and the queue item
+     closes — no pass is ever taken
+     on it.
+  2. The pip-sb name at its row's
+     states — census30 C15's state
+     selector was a wrong guess (aim
+     fail). Discover the status-bar
+     row structure first, then probe.
+  3. The fallout door h3 tracking at
+     door states — its bloom steps at
+     door hover (pass ~131/387); its
+     letter-spacing read normal in
+     every state diag30b touched.
+     Dedicated reads on the visible
+     door (ITEMS method).
+  4. The fallout door p at door
+     states — census30 C17's aim
+     failed standalone (hidden pane);
+     its chromatic stack (4px green
+     bloom at rest) at door hover and
+     the verified door press, ITEMS
+     method.
+  5. The brutal cell b tracking at
+     the cell press — -2px in every
+     state (census30 C5); the pass
+     batch 30 judged weakest and cut
+     for 600. Colour and glow already
+     step; tracking is the flat one.
+  6. Machines/scrap focus families —
+     still owner-gated, ledgered specs
+     stand.
+  7. Pass 287 — tagline-gated.
+  8. Dead-selector cleanup with the
+     sheets' owners (web2:451 excluded
+     — alive).
+  9. study.html retag — the study
+     lane's.
+  10. The era-doors .no bar and door
+      cards' headings stay closed
+      territory while the sheen fix
+      stands.
+  11. The Pip-Boy tab press layering
+      (pass 366 vs pipboy.css load
+      order) — the device owner's
+      call, ledgered since batch 24.
+  12. The burst stays dead while
+      xmb-ui.css:136 stands.
+  13. Lived checks remain Darek's:
+      true 390px widths, real mouse
+      sweeps, press feel, the swap
+      flash's feel on a real click,
+      live deck behaviour.
