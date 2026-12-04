@@ -8515,6 +8515,217 @@ body.t-gloss .era-doors:active .door:not(:hover):not(:active){box-shadow:4px 4px
 body.t-gloss .era-xp .xp-tray .pl-clock{transition:text-shadow .18s ease}
 body.t-gloss .era-xp:active .xp-tray:not(:hover) .pl-clock{text-shadow:0 0 9px rgba(255,255,255,.55)}
 
+/* ===== PASS 741 — the term rows wash green on band hover =====
+   Diag38 (mid-viewport ground, band states asserted
+   in-sample): the term's rows held a transparent
+   ground through both band states, while pass 79's
+   blue wash (.28) owns the hovered row and its press
+   deepens it (.4) — both re-proven as controls. The
+   unworked rows now take a faint wash in the band's
+   green as the band wakes, each row guarded out so
+   79 keeps the worked row. Pass 79's background
+   clock (.15s) carries it. */
+body.t-gloss .era-teletext:hover .term li:not(:hover){background:rgba(0,255,0,.08)}
+
+/* ===== PASS 742 — the rows deepen at the band press =====
+   Pass 741's press step: the green deepens to .14
+   while the hand is down on the band, the pressed
+   row held out for its own blue (.4). */
+body.t-gloss .era-teletext:active .term li:not(:hover):not(:active){background:rgba(0,255,0,.14)}
+
+/* ===== PASS 743 — the pip readout opens on band hover =====
+   Diag38: the readout box's tracking held normal
+   through both band states (device and readout
+   asserted unhovered in-sample), while pass 417's
+   rim light owns the readout's own hover (control).
+   The box now takes the source value's ladder
+   (7690/7694: .3 hover, .55 press) at band scale,
+   guarded through the device so passes 486-489 keep
+   the readout under the device's own hover. The
+   clock union restates 4509's box-shadow clock with
+   letter-spacing added, on the 730 precedent. */
+body.t-gloss .era-fallout .pip-readout{transition:box-shadow .2s ease,letter-spacing .18s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-readout{letter-spacing:.3px}
+
+/* ===== PASS 744 — the readout opens further at the band press =====
+   Pass 743's press step: .55px while the hand is
+   down on the band, the device's own press family
+   (650) held out by the same guard. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-readout{letter-spacing:.55px}
+
+/* ===== PASS 745 — the XP cards lift a step on band hover =====
+   Diag38: the first card's shadow held its resting
+   tilt fallback (4px 6px 18px at .42) through both
+   band states. The unworked cards now lift a step
+   as the band wakes — 6px 9px 22px at .5 — the
+   hovered card guarded out so pass 7's tilt vars
+   keep it. Pass 7 locks the rest shadow with
+   !important, so the steps carry !important on
+   pass 323's precedent; pass 7's box-shadow clock
+   (.18s) carries them. */
+body.t-gloss .era-xp:hover .card:not(:hover){box-shadow:6px 9px 22px rgba(0,30,90,.5)!important}
+
+/* ===== PASS 746 — the cards seat at the band press =====
+   Pass 745's press step: 2px 3px 12px at .56 while
+   the hand is down on the band — the unworked cards
+   set toward their shadows, the pressed card held
+   out for its own press family. */
+body.t-gloss .era-xp:active .card:not(:hover):not(:active){box-shadow:2px 3px 12px rgba(0,30,90,.56)!important}
+
+/* ===== PASS 747 — the footer badges' borders step on band hover =====
+   Diag38: both footer badges' borders held
+   (156,200,228) through both band states, while
+   the badges' own hover takes the border to its
+   Ceefax colour (pass 17 and the nth-child family;
+   the sibling's control read black over magenta).
+   On band hover the unworked badges' borders now
+   step a rung toward the light — (190,224,246) —
+   under the hovered badge's own colour, which the
+   guard keeps sovereign. A single step, as queued:
+   the press register belongs to the badges' own
+   settle (1357). Pass 17's border-color clock
+   (.16s) carries it. */
+body.t-gloss .era-teletext:hover .fbadge:not(:hover){border-color:rgb(190,224,246)}
+
+/* ===== PASS 748 — the stamp gains a shadow on band hover =====
+   Diag38 first identified the stamp's tilt rule,
+   as queued: it is alive.css's alive-rock idle
+   (rotate -1.6 to 1.2 degrees, 4s alternate-reverse;
+   the time series at rest sweeps the whole range,
+   and the computed animation name reads alive-rock)
+   — an always-on animation, not a band rule, so
+   census37's rest/hover tilt reads were its phases.
+   The stamp's shadow is none in every state (its
+   text-shadow family, 7723/7729, re-proven firing
+   in the same reads). The stamp now casts a soft
+   seat in the band's brown ink as the band wakes.
+   Its standing box-shadow clock (.3s) carries it. */
+body.t-gloss .era-medieval:hover .stamp{box-shadow:0 5px 12px rgba(74,47,22,.3)}
+
+/* ===== PASS 749 — the stamp settles at the band press =====
+   Pass 748's press step: the seat tightens (2px/6px)
+   and deepens (.42) while the hand is down on the
+   band — the stamp pressed toward its parchment,
+   its rock untouched (the animation owns transform;
+   this family owns only the shadow). */
+body.t-gloss .era-medieval:active .stamp{box-shadow:0 2px 6px rgba(74,47,22,.42)}
+
+/* ===== PASS 750 — the tank frame's border steps on band hover =====
+   Diag38: the frame's border held rgb(10,15,28)
+   through both band states and the wrap-hover
+   control, while its catch-light steps fired
+   beside it (704/705 re-proven in the same reads).
+   The border now takes a single step toward the
+   rail steel — rgb(43,58,88) — as the room wakes,
+   guarded off the wrap so the wrap's own frame
+   family keeps its word there. The clock union
+   restates 704's box-shadow clock with
+   border-color added, on the 730 precedent. A
+   single step, as designed in batch 37: the
+   frame's press register is its catch-light's. */
+body.t-gloss .era-aero:hover .tank-wrap:not(:hover) .tank-frame{border-color:rgb(43,58,88);
+  transition:box-shadow .4s ease,border-color .4s ease}
+
+/* ===== PASS 751 — the readout text wakes a step on band hover =====
+   Census38: the readout's body text held its dim
+   rest ink (#a9e8ae) through both band states,
+   while pass 488 takes it to the lit ink (#c9f5cd)
+   under the device's hover (and 4328 under the
+   readout's own). At band hover the text now takes
+   the halfway ink (#baf1c0), guarded through the
+   device so 488 keeps the worked device. Its
+   standing colour clock (.15s) carries it. */
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-readout-text{color:#baf1c0}
+
+/* ===== PASS 752 — the text stands lit at the band press =====
+   Pass 751's press step: the full lit ink (#c9f5cd)
+   while the hand is down on the band — the same
+   value 488 gives the device hover, reached by the
+   band's road, on pass 737's precedent. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-readout-text{color:#c9f5cd}
+
+/* ===== PASS 753 — the readout head glows on band hover =====
+   Diag38b: the readout's head line — amber, tracking
+   1px — held every channel flat through both band
+   states. It now takes a soft amber glow as the
+   band wakes, guarded through the device so the
+   head spans' device-hover family (486/487/489)
+   keeps its register. Its standing text-shadow
+   clock (.15s) carries it. */
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-readout-head{text-shadow:0 0 7px rgba(255,176,0,.35)}
+
+/* ===== PASS 754 — the head burns at the band press =====
+   Pass 753's press step: 10px at .5 while the hand
+   is down on the band. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-readout-head{text-shadow:0 0 10px rgba(255,176,0,.5)}
+
+/* ===== PASS 755 — the cell captions glow on band hover =====
+   Census38: the brutal cells' captions held no
+   glow at band hover while their band press step
+   already stood (7420: 9px at .3) and the cell's
+   own press burns hotter (5288: 9px at .55). The
+   ladder now has its hover rung — 7px at .18, a
+   step under the press — the hovered cell guarded
+   out. The span's text-shadow clock (.2s, 5287)
+   carries it. */
+body.t-gloss .era-brutal:hover .cell:not(:hover) span{text-shadow:0 0 7px rgba(157,184,201,.18)}
+/* The standing press step (7420) restated verbatim after 755:
+   at equal specificity the later rule wins, and 755's hover
+   rung would otherwise swallow the press (batch 29's 578/550
+   repair, same mechanism). */
+body.t-gloss .era-brutal:active .cell:not(:hover) span{text-shadow:0 0 9px rgba(157,184,201,.3)}
+
+/* ===== PASS 756 — the ghost's border inks a step on band hover =====
+   Diag38b: the ghost's border held its sky
+   (156,200,228) through both band states, while
+   pass 77 takes it to the brick (#7a1f1f) at the
+   ghost's own hover (control). The border now
+   steps halfway toward the ink as the band wakes
+   — rgb(139,115,129), the sky-to-brick midpoint —
+   the hovered ghost guarded out so 77 keeps it.
+   (The queue's shadow pair closed as treated in
+   diag38: passes 724/725's .btn rules already
+   reach the ghost, which wears the .btn class —
+   its band shadow reads .22/18px and .26/7px.)
+   Pass 77's border-color clock (.18s) carries it. */
+body.t-gloss .era-news:hover .screed .btn-ghost:not(:hover){border-color:rgb(139,115,129)}
+
+/* ===== PASS 757 — the border inks further at the band press =====
+   Pass 756's press step: two-thirds toward the
+   brick, rgb(131,73,80), while the hand is down
+   on the band; the pressed ghost's own settle
+   (163) is held out by the guards. */
+body.t-gloss .era-news:active .screed .btn-ghost:not(:hover):not(:active){border-color:rgb(131,73,80)}
+
+/* ===== PASS 758 — the tray clock opens on band hover =====
+   Diag38b: the tray clock's tracking held .4px
+   through both band states (its glow is 740's,
+   press-only). The digits now open a step as the
+   band wakes, guarded through the tray on 726/740's
+   idiom. The clock union restates 740's text-shadow
+   clock with letter-spacing added, on the 730
+   precedent. */
+body.t-gloss .era-xp .xp-tray .pl-clock{transition:text-shadow .18s ease,letter-spacing .18s ease}
+body.t-gloss .era-xp:hover .xp-tray:not(:hover) .pl-clock{letter-spacing:.55px}
+
+/* ===== PASS 759 — the clock opens further at the band press =====
+   Pass 758's press step: .7px while the hand is
+   down on the band, beside 740's digit burn in the
+   same gesture — two channels, one press. */
+body.t-gloss .era-xp:active .xp-tray:not(:hover) .pl-clock{letter-spacing:.7px}
+
+/* ===== PASS 760 — the card bars lift on band hover =====
+   Census38: the cards' title bars held no shadow
+   in any state (diag38b's card-hover control
+   included). The unworked cards' bars now cast a
+   soft seat onto the card body as the band wakes,
+   the hovered card guarded out. A single step, on
+   the 747/750 precedent: the bars' press register
+   is batch 39's question. The clock is stated —
+   the bar's computed transition was all/0s. */
+body.t-gloss .era-xp .card .xp-bar{transition:box-shadow .18s ease}
+body.t-gloss .era-xp:hover .card:not(:hover) .xp-bar{box-shadow:0 3px 8px rgba(0,30,90,.28)}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
@@ -8673,4 +8884,5 @@ body.t-gloss .era-xp:active .xp-tray:not(:hover) .pl-clock{text-shadow:0 0 9px r
   body.t-gloss .era-teletext .term>p:first-of-type,
   body.t-gloss .era-news .screed,body.t-gloss .era-news .screed .big,
   body.t-gloss .era-xp .xp-tray .pl-clock{transition:none!important}
+  body.t-gloss .era-xp .card .xp-bar{transition:none!important}
 }
