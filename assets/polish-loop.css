@@ -13276,6 +13276,196 @@ body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-session-empty{filte
 body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-session-empty{filter:brightness(1.1)}
 
 /* ===== reduced motion: every polish-loop animation off ===== */
+/* ===== PASS 1101 — the session box's halo wakes on band hover =====
+   Diag56 (DATA pane, ground on the sec-head with the
+   device's :hover asserted false in-sample): the session
+   box's border stepped at both band states (9811/9819,
+   controls) while its box-shadow held none through both.
+   The box owns the channel in its own states (444: the
+   hover halo 0 0 14px at .12; 5122: the press at .2) —
+   a box that owns its ground and its shadow family takes
+   the band rung below its own states. 0 0 10px at .07
+   as the band wakes, on 9811's device-held-out shape.
+   No clock restate: 4860's carries box-shadow .15s. */
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-session:not(:hover){box-shadow:0 0 10px rgba(125,255,138,.07)}
+
+/* ===== PASS 1102 — the session box's halo deepens at the band press =====
+   Pass 1101's press step: 0 0 13px at .1 while the hand
+   is down on the band, on 9819's press shape (the box's
+   :not(:active) counted before writing, so 5122's own
+   press halo keeps the last word on the box itself). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-session:not(:hover):not(:active){box-shadow:0 0 13px rgba(125,255,138,.1)}
+
+/* ===== PASS 1103 — the row list's inner glow wakes on band hover =====
+   Diag56 (STAT pane): the list's box-shadow held none
+   through both band states while the rows' children
+   stepped beside it. The list owns the channel at the
+   device states (7115/7121: inset 0 0 18px at .16 /
+   26px at .24) — the band rung runs below both, on the
+   device-held-out shape: inset 0 0 14px at .08. No
+   clock restate: 7114's carries box-shadow .2s. */
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-list{box-shadow:inset 0 0 14px rgba(125,255,138,.08)}
+
+/* ===== PASS 1104 — the row list's inner glow deepens at the band press =====
+   Pass 1103's press step: inset 0 0 18px at .12 while
+   the hand is down on the band, still below the device
+   press's .24, so the device's own states keep the
+   last word by value as well as by state. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-list{box-shadow:inset 0 0 18px rgba(125,255,138,.12)}
+
+/* ===== PASS 1105 — the unselected rows seat on band hover =====
+   Diag56 + diag56c: an unselected row held box-shadow
+   none through both band states (the selected row's
+   inset ring is its register and is not touched),
+   while its name and number stepped beside it. The
+   entry family's inset grammar at the row rung: inset
+   0 0 12px at .1 as the band wakes, scoped off the
+   selected row and guarded through the device. The
+   clock restate preserves pipboy's steps clock
+   (background/color .12s steps(2,end)) and adds the
+   shadow clock; the row joins the RM kill list in
+   this batch beside its name and number. */
+body.t-gloss .era-fallout .pip-row{transition:background .12s steps(2,end),color .12s steps(2,end),box-shadow .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-row:not([aria-selected="true"]):not(:hover){box-shadow:inset 0 0 12px rgba(125,255,138,.1)}
+
+/* ===== PASS 1106 — the unselected rows seat deeper at the band press =====
+   Pass 1105's press step: inset 0 0 12px at .16 while
+   the hand is down on the band, the press shape
+   adding the row's :not(:active) (counted before
+   writing) so a pressed row's own states stand down. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-row:not([aria-selected="true"]):not(:hover):not(:active){box-shadow:inset 0 0 12px rgba(125,255,138,.16)}
+
+/* ===== PASS 1107 — the status clock opens on band hover =====
+   Diag56/56c: the clock cell's tracking held its
+   resting 1.5px through both band states while its
+   ground stepped beside it (8920/8930) and its
+   siblings' band tracking ladders ran (count
+   9026/9035, name at 1109/1110 below). The device
+   ladder (7310/7316: 1.85/2.2) keeps the senior
+   register; the band rung runs below it: 1.65px as
+   the band wakes, on 8920's device-held-out shape.
+   No clock restate: 7309's carries letter-spacing .15s. */
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-sb-clock{letter-spacing:1.65px}
+
+/* ===== PASS 1108 — the status clock opens further at the band press =====
+   Pass 1107's press step: 1.8px while the hand is down
+   on the band, a breath under the device hover's 1.85,
+   so the junior band rung never out-opens the device. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-sb-clock{letter-spacing:1.8px}
+
+/* ===== PASS 1109 — the status name opens on band hover =====
+   Diag56/56c: the name cell's tracking held 1.5px
+   through both band states while its amber ground
+   stepped (9049/9058) and the count's band ladder ran
+   beside it (9026/9035: 1.8/2.0). The name is the
+   senior cell: its band rung opens a step past the
+   count's hover rung — 1.7px — and stays under its
+   own device ladder (6911/6919: 1.85/2.2). On 9049's
+   device-held-out shape. No clock restate: 6910's
+   carries letter-spacing .15s. */
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-sb-name{letter-spacing:1.7px}
+
+/* ===== PASS 1110 — the status name opens further at the band press =====
+   Pass 1109's press step: 1.9px while the hand is down
+   on the band, under the device press's 2.2, so the
+   name's own states keep the last word. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-sb-name{letter-spacing:1.9px}
+
+/* ===== PASS 1111 — the terminal line gains its ground on band hover =====
+   Diag56b: the term's first paragraph (the prompt line)
+   held text-shadow none through both band states while
+   its tracking stepped beside it (8297/8305) and its
+   own prompt span's glow ran its ladder. The span owns
+   its shadow in every band state, so the paragraph's
+   ground reaches only its own text — the white register
+   of the source values (0 0 5px at .3). The clock
+   restate adds text-shadow .18s to 8296's selector;
+   the paragraph already dies in the RM kill list. */
+body.t-gloss .era-teletext .term>p:first-of-type{transition:letter-spacing .18s ease,text-shadow .18s ease}
+body.t-gloss .era-teletext:hover .term:not(:hover)>p:first-of-type{text-shadow:0 0 5px rgba(255,255,255,.3)}
+
+/* ===== PASS 1112 — the terminal line's ground deepens at the band press =====
+   Pass 1111's press step: 0 0 8px at .45 while the hand
+   is down on the band, on 8305's press shape. */
+body.t-gloss .era-teletext:active .term:not(:hover)>p:first-of-type{text-shadow:0 0 8px rgba(255,255,255,.45)}
+
+/* ===== PASS 1113 — the door buttons lift a breath on band hover =====
+   Diag56 (ITEMS pane): the door buttons' filter held
+   none through both band states while their shadow
+   (8007/8015) and tracking (10385/10391) stepped. The
+   buttons' only filter rule is their own press
+   (4125: brightness 1.16) — the band rung runs the
+   house breath below it: brightness 1.06 as the band
+   wakes, on 8007's door-held-out shape. No clock
+   restate: 10384's union carries filter .15s. */
+body.t-gloss .era-fallout:hover .door:not(:hover) .btn{filter:brightness(1.06)}
+
+/* ===== PASS 1114 — the door buttons' breath deepens at the band press =====
+   Pass 1113's press step: brightness 1.1 while the hand
+   is down on the band, under the buttons' own press
+   1.16, which keeps the last word on the button itself. */
+body.t-gloss .era-fallout:active .door:not(:hover) .btn{filter:brightness(1.1)}
+
+/* ===== PASS 1115 — the door number lifts a breath on band hover =====
+   Diag55 (ITEMS pane): the door number's filter held
+   none through both band states while its glow
+   (1083/1084) and tracking (8213/8219) stepped; grep
+   proves no filter rule reaches the element anywhere.
+   The breath channel is unowned (pl-nopulse owns only
+   its box-shadow): brightness 1.06 as the band wakes,
+   on 8213's door-held-out shape. The clock restate
+   adds filter .15s and background-color .15s (for
+   pass 1120) to 8212's selector, restated in full. */
+body.t-gloss .era-fallout .door .no{transition:text-shadow .15s ease,letter-spacing .18s ease,filter .15s ease,background-color .15s ease}
+body.t-gloss .era-fallout:hover .door:not(:hover) .no{filter:brightness(1.06)}
+
+/* ===== PASS 1116 — the door number's breath deepens at the band press =====
+   Pass 1115's press step: brightness 1.1 while the hand
+   is down on the band, on 8219's press shape. */
+body.t-gloss .era-fallout:active .door:not(:hover) .no{filter:brightness(1.1)}
+
+/* ===== PASS 1117 — the empty log line opens on band hover =====
+   Diag56 (DATA pane): the session-empty line's tracking
+   held its resting 2px through both band states while
+   its two new families stepped beside it (1097-1100).
+   The line opens a step as the band wakes — 2.25px —
+   on 1097's device-held-out shape family. The clock
+   restate adds letter-spacing .15s to 1097's fresh
+   clock, restated in full; the line already dies in
+   the RM kill list by its batch-55 entry. */
+body.t-gloss .era-fallout .pip-session-empty{transition:text-shadow .15s ease,filter .15s ease,letter-spacing .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-session-empty{letter-spacing:2.25px}
+
+/* ===== PASS 1118 — the empty log line opens further at the band press =====
+   Pass 1117's press step: 2.5px while the hand is down
+   on the band, on 1098's press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-session-empty{letter-spacing:2.5px}
+
+/* ===== PASS 1119 — the study button's shadow seats at the band press (single) =====
+   Diag56b: the medieval band's button shadow stepped
+   at band hover (9454: 0 6px 18px at .24) and read
+   that hover value back unchanged at the band press,
+   while its ground, breath and tracking all took
+   their press steps beside it (11239 and family). A
+   single press rung completes the pair, on the
+   family's press shape (the button held out twice,
+   counted before writing): the cast seats to
+   0 2px 7px at .3, the house press seat. No clock
+   restate: 6698's union carries box-shadow .16s. */
+body.t-gloss .era-medieval:active .btn:not(:hover):not(:active){box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 7px rgba(18,48,63,.3)}
+
+/* ===== PASS 1120 — the door number's ground warms at the band press (single) =====
+   Diag55 (ITEMS pane): the door number's ground held
+   its resting rgba(255,176,0,.07) through both band
+   states while its glow and tracking stepped. A single
+   band-press rung, on the pass-840 pattern: the hover
+   state keeps the number's glow and breath pairs
+   (1083, 1115) as its only band answers, and at the
+   press the amber ground warms a step to .13 under
+   the number. On 8219's door-held-out press shape;
+   1115's clock restate carries background-color .15s. */
+body.t-gloss .era-fallout:active .door:not(:hover) .no{background-color:rgba(255,176,0,.13)}
+
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
   body.t-gloss .hero h1 .alt,.reroll.pl-spin,#grid.pl-shuffle .card,
@@ -13382,6 +13572,7 @@ body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-session-empty{filt
   body.t-gloss .era-fallout .pip-readout-head,
   body.t-gloss .era-fallout .pip-readout-text,
   body.t-gloss .era-fallout .pip-readout-no,
+  body.t-gloss .era-fallout .pip-row,
   body.t-gloss .era-fallout .pip-row-no,
   body.t-gloss .era-fallout .pip-row-name,
   body.t-gloss .era-fallout .pip-tab,

@@ -17604,3 +17604,394 @@ at band hover.
       sweeps, press feel, the swap
       flash's feel on a real click,
       live deck behaviour.
+
+## Batch 56 — passes 1101–1120
+
+Queue item 1 (pip-tab own-state filter) stayed
+census/judgment only, per the queue: batch 54's
+census stands, the pass-366 layering stays the
+device owner's call — no pair written, none priced.
+
+Item 2's bench settled in full:
+
+- The tank-rivets census — COMPLETE, not flat.
+  Diag56: its filter pair already runs at both
+  band rungs (719/720: brightness 1.1/1.24, controls
+  in-sample). Every other channel is the decorative
+  layer's furniture: box-shadow none in every state
+  (a shadow on the inset dot layer would shade the
+  frame's edges, the frame's own territory), the
+  ::after glint animation owns its background. The
+  aero band's last uncensused element is censused;
+  nothing to take.
+
+- The pip-session container's channels — the
+  border pair already runs (9811/9819); its
+  box-shadow held none through both band states
+  in diag56 (DATA pane, ground on the sec-head,
+  the device's :hover asserted false in-sample)
+  while the box owns the channel in its own
+  states (444/5122). Taken at 1101/1102. Its
+  filter is not priced: it would compound over
+  the session rows' and the empty line's filter
+  families.
+
+- The pip-pane-title box-shadow — KILLED as
+  expected, now proven in-sample (diag56: none
+  through both band states on two panes). The
+  pane-title posture stands: a leaf heading takes
+  grounds, not boxes; its ground, breath and
+  tracking families all run.
+
+- The door h3 text-shadow band rung — KILLED in
+  the ledger's hard sense this batch. Diag56
+  (ITEMS pane): the rest composite already burns
+  at register strength (fringe + 0 0 7px at .75 +
+  0 0 19px at .42) and held flat through both
+  band states. Pass 426's grammar raised a DIM
+  rest glow (.32 on the door lines); the heading's
+  glow is already the bright register, and its
+  breath was taken at 1087/1088. Nothing at the
+  band rung is missing.
+
+- The hero h1 .alt span's own channels — KILLED,
+  proven: diag56 read its text-shadow
+  byte-identical to the h1's stack at rest, band
+  hover and band press (pure inheritance — it
+  steps exactly when and as the h1 steps, at the
+  press). A separate pair would double the
+  headline's step. Its filter is none in every
+  state and the h1's filter kill (batch 49)
+  governs the stack.
+
+1101/1102 — the session box's box-shadow band
+pair. Diag56 above. 0 0 10px rgba(125,255,138,.07)
+hover / 0 0 13px rgba(125,255,138,.1) press, below
+the own hover's .12 and own press's .2, on
+9811/9819's device-held-out shapes (the press
+shape's :not(:active) counted before writing).
+No clock restate: 4860's carries box-shadow .15s.
+
+1103/1104 — the row list's box-shadow band pair.
+Diag56 (STAT pane): none through both band states
+while the rows' children stepped; the list owns
+the channel at the device states (7115/7121:
+inset .16/.24). The band rung runs below both:
+inset 0 0 14px rgba(125,255,138,.08) / inset
+0 0 18px rgba(125,255,138,.12) on the
+device-held-out shape. No clock restate: 7114's
+carries box-shadow .2s.
+
+1105/1106 — the unselected rows' box-shadow
+pair. Diag56/56c: box-shadow none through both
+band states on an unselected row while its name
+and number stepped; the selected row's inset
+ring is its register and is scoped out by
+[aria-selected="true"]. The entry family's inset
+grammar: inset 0 0 12px rgba(125,255,138,.1) /
+.16, guarded through the device, the press shape
+adding :not(:active) (counted). Fresh clock
+restating pipboy's steps clock with box-shadow
+.15s added; the row joins the RM kill list this
+batch beside its name and number. After56's
+control proves the selected ring byte-identical
+at rest, hover and press.
+
+1107/1108 — the status clock's letter-spacing
+band pair. Diag56/56c: 1.5px flat through both
+band states while its ground stepped (8920/8930)
+and the count's band ladder ran (9026/9035). The
+band rung runs below the device ladder
+(7310/7316: 1.85/2.2): 1.65px / 1.8px on 8920's
+device-held-out shape. No clock restate: 7309's
+carries letter-spacing .15s.
+
+1109/1110 — the status name's letter-spacing
+band pair. Diag56/56c: 1.5px flat through both
+band states while its amber ground stepped
+(9049/9058) and the count's band ladder ran
+beside it. 1.7px / 1.9px (past the count's hover
+rung, under its own device ladder 1.85/2.2 at
+the press by state separation) on 9049's shape.
+No clock restate: 6910's carries it.
+
+1111/1112 — the terminal line's text-shadow
+pair. Diag56b: the term's first paragraph held
+none through both band states while its tracking
+stepped (8297/8305); its prompt span owns its
+shadow in every band state, so the paragraph's
+ground reaches only its own text. The white
+register (source values): 0 0 5px
+rgba(255,255,255,.3) / 0 0 8px
+rgba(255,255,255,.45) on 8297/8305's shapes.
+Clock restated on 8296's selector with
+text-shadow .18s added; the paragraph already
+dies in the RM kill list.
+
+1113/1114 — the door buttons' filter pair.
+Diag56 (ITEMS pane): none through both band
+states while their shadow (8007/8015) and
+tracking (10385/10391) stepped; their only
+filter rule is the own press (4125: 1.16).
+Brightness 1.06/1.1 on 8007's door-held-out
+shape. No clock restate: 10384's union carries
+filter .15s.
+
+1115/1116 — the door number's filter pair.
+Diag55: none through both band states while its
+glow (1083/1084) and tracking (8213/8219)
+stepped; grep proves no filter rule reaches the
+element (pl-nopulse owns only its box-shadow).
+Brightness 1.06/1.1 on 8213/8219's shapes. Clock
+restated on 8212's selector with filter .15s
+and background-color .15s (for 1120) added.
+
+1117/1118 — the session-empty line's
+letter-spacing pair, its third family. Diag56:
+2px flat through both band states while its
+ground and breath stepped (1097–1100). 2.25px /
+2.5px on 1097's device-held-out shape family.
+Clock restated on 1097's fresh clock with
+letter-spacing .15s added.
+
+1119 — the study button's box-shadow press
+seat (single). Diag56b: the medieval band's
+button shadow stepped at band hover (9454) and
+read the hover value back at the band press
+while its ground, breath and tracking took
+their press steps. The single press rung
+completes the pair: inset 0 1px 0
+rgba(255,255,255,.55), 0 2px 7px
+rgba(18,48,63,.3) on the family's press shape
+(the button held out twice, counted). This is
+the BAND press rung of a live pair, rig-proven
+in after56; it does not reopen the closed
+medieval .btn own-press item, a different
+state and mechanism. No clock restate: 6698's
+union carries box-shadow .16s.
+
+1120 — the door number's background press rung
+(single). Diag55: its ground held
+rgba(255,176,0,.07) through both band states
+while its glow and tracking stepped. On the
+pass-840 pattern, a single band-press rung: the
+hover keeps the glow and breath pairs as its
+only band answers, and at the press the amber
+ground warms to .13. On 8219's press shape;
+1115's clock restate carries background-color.
+
+Census kills, with mechanism: the tank-rivets
+box-shadow (decorative layer; its filter pair
+COMPLETE at 719/720); the pip-pane-title
+box-shadow (leaf heading — grounds, not boxes;
+proven in-sample); the door h3 text-shadow band
+rung (the glow already burns at register
+strength; closes hard this batch); the hero
+.alt's own channels (pure inheritance, proven
+byte-identical in all three states); the
+pip-session filter (compounding over the rows'
+and empty line's filter families); the stat
+children's filter (the parent .stat's band
+filter pair, 11354/11362, already lifts the
+whole stat — a child pair would double-lift);
+the scrap h3's and scrap p's filter (the
+scrap's own band filter pair, 11204/11212,
+compounds over both — the batch-49
+scrap-children kill, mechanism named); the
+brutal cell children's filter (the cell's band
+filter pair compounds over them; their grounds
+and tracking run); the pip panes' box-shadow
+and filter (plain containers over treated
+families, read flat in diag56); the stats,
+scraps, xp grid, doors and foot-badges wrappers
+(all flat in every channel in diag56/56b —
+groundless containers over treated children);
+the tank canvas (all flat — the fishtank's
+rendering surface, its owner's territory); the
+tank-wrap (wrapper over the frame/glass/hint
+families); the w95 bevel buttons' and icons'
+box-shadow (fixed bevel furniture, flat by
+design); the era-doors .no and door-card h2
+channels (closed sheen/glow territory while
+the sheen fix stands — not priced); the gloss
+stat, hero-sub, counter-strip and XP tray
+families (standing kills, untouched).
+
+Evidence: polish 1720/0 (1676 + 44 new),
+harness2 249/0, harness3 42/0, home-polish
+29/29, bg 61/61, tank 11/11, work95 29/0;
+after56 29/0 on the final tree, first run, no
+re-proofs needed (every ground landed per the
+standing lessons: sec-head grounds with the
+device's :hover asserted in the reads for the
+fallout families, the selected-row ring as a
+byte-identical control). Reduced motion: one
+new kill-list entry (the pip-row, beside its
+name and number); every other touched clock
+already dies by its standing entry, each
+asserted by the batch's harness check, and
+after56's RM section proves the row's and the
+session-empty line's clocks dead under
+emulation.
+
+## Continuation state — after batch 56
+
+- Next pass number: 1121.
+
+- Standing proof method, added this batch:
+  (1) A bench item priced as "never read" may
+  already be COMPLETE (the tank-rivets filter
+  pair ran at 719/720): the census read comes
+  before any judgment, and a complete channel
+  closes the item as firmly as a kill. (2) A
+  parent's band filter pair is a compounding
+  wall for every child's filter, even when the
+  child's own read is flat none (the stat
+  children, the scrap children, the brutal
+  cell children all died on their parent's
+  pair this batch): grep the parent's filter
+  family before pricing any child's. (3) A
+  single press rung completing a live hover
+  rung (1119) and a single press rung on the
+  pass-840 pattern (1120) are both legitimate
+  batch members when the census proves the
+  hover state already answered by another
+  family. All join the standing methods: the
+  full-ledger pricing rule, the !important /
+  keyframe grep before pricing, the CDP
+  matched-styles probe, the centre-point
+  own-state read, the cycling-target series,
+  the instant-scroll method, navClear,
+  value-polling, the visible-instance rule,
+  the guard-count tie check, the
+  interactive-point rejection, the wrap-scoped
+  ground rule, the unhovered-rest assertion,
+  the click swallow, the held-press series,
+  the section-edge ground, the rest-value
+  read, the fill-both keyframe grep, the
+  device-held-out sec-head ground, the
+  in-view range proof, and the recorded-refusal
+  rule.
+
+- Batch 57 candidate queue, ranked:
+
+  1. The pip-tab own-state filter —
+     still the device owner's item
+     (pass-366 territory), census/
+     judgment only unless the owner
+     rules; batch 54's census stands.
+     Do not price as a band pair.
+
+  2. Second-channel bench, unpriced:
+     the door buttons' text-shadow band
+     rung (the fringe + glow stack held
+     flat through both band states in
+     diag56 on both the door .btn and
+     the entry-cta .btn — a glow-layer
+     grammar like pass 426's is arguable
+     for buttons whose shadow and breath
+     already run, unproven); the
+     tank-glass box-shadow (the fixed
+     inset stack read flat in diag56 —
+     expected furniture kill on the
+     readout-vignette judgment, judgment
+     not yet ledgered); the source
+     readout filter and the xp tabs
+     filter (both read flat in diag56 —
+     expected compounding kills, the
+     children own filter families,
+     judgment not yet ledgered); the
+     era-doors .no filter (the breath
+     channel only — the bar sits in
+     closed sheen/glow territory, so
+     this stays unpriced unless the
+     territory's terms are argued
+     first).
+
+  3. Machines/scrap focus families —
+     still owner-gated, ledgered
+     specs stand.
+
+  4. Pass 287 — tagline-gated.
+
+  5. Dead-selector cleanup with the
+     sheets' owners (web2:451
+     excluded — alive).
+
+  6. study.html retag — the study
+     lane's.
+
+  7. The era-doors .no bar and door
+     cards' headings stay closed
+     territory for the sheen/glow
+     family while the sheen fix
+     stands.
+
+  8. The Pip-Boy tab press layering
+     (pass 366 vs pipboy.css load
+     order) — the device owner's
+     call, ledgered since batch 24.
+
+  9. The burst stays dead while
+     xmb-ui.css:136 stands.
+
+  10. The medieval .btn own-press
+      item stays closed as
+      rig-unprovable. (Batch 56's
+      1119 is the band press rung of
+      the live 9454 pair — a
+      different state, proven in
+      after56; it does not reopen
+      this item.)
+
+  11. The tank-frame border press
+      rung stays CLOSED (killed
+      batches 44 and 48, re-proven
+      batches 51, 52, 54, 55 and 56
+      by its sibling mechanism): it
+      re-enters a queue only on
+      evidence that overturns the
+      mechanism.
+
+  12. The fallout door filter stays
+      CLOSED (killed batch 49,
+      re-proven batches 52, 53, 54):
+      it re-enters only on evidence
+      overturning the mechanism.
+      (Batch 56's 1113–1116 are the
+      door buttons' and door number's
+      filter pairs — children of the
+      door, not the door's own filter;
+      the closed item is untouched.)
+
+  13. The tank-hint text-shadow
+      ground stays CLOSED (killed
+      batch 53): it re-enters only
+      if pl-hintshimmer stops
+      filling its end state into
+      the channel. The hint's
+      box-shadow is NOT a queue item:
+      batch 54 proved the wrap family
+      owns it.
+
+  14. The hero h1 text-shadow hover
+      rung stays CLOSED (killed
+      batch 55 on pass 664's
+      mechanism): it re-enters only
+      on evidence overturning the
+      mechanism.
+
+  15. The door h3 text-shadow band
+      rung is now CLOSED (killed
+      batch 56: the heading's glow
+      already burns at register
+      strength, .75/7px + .42/19px
+      at rest): it re-enters only on
+      evidence overturning that
+      read.
+
+  16. Lived checks remain Darek's:
+      true 390px widths, real mouse
+      sweeps, press feel, the swap
+      flash's feel on a real click,
+      live deck behaviour.
