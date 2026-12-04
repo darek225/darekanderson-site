@@ -12966,6 +12966,315 @@ body.t-gloss .era-gloss:hover .cta-row a.btn[href^="mailto:"]:not(:hover):not(:f
    outside the wrap. */
 body.t-gloss .era-gloss:active .cta-row a.btn[href^="mailto:"]:not(:hover):not(:focus-visible){box-shadow:0 2px 7px rgba(3,12,26,.45)}
 
+/* ===== BATCH 55 — passes 1081–1100 =====
+   Queue item 1 (the pip-tab own-state filter) stays
+   census/judgment only — batch 54's census stands
+   (the channel is unowned in every own state; its
+   glow and press background answer) and the
+   pass-366 layering stays the device owner's call;
+   no pair written, none priced. Queue item 2's bench
+   is settled below: the hero h1 text-shadow hover
+   rung is KILLED on pass 664's own mechanism (the
+   hand is over the hero near-constantly, a hover
+   change there is noise; the press is the deliberate
+   gesture — the batch-49 hesitation was the filter
+   wash, and 664's refusal of the hover rung stands
+   as the sheet's recorded design decision, unreopened
+   without mechanism-overturning evidence); the
+   sb-sel children's box-shadow is KILLED as expected
+   (diag55b: sel-name/sel-no box-shadow none in every
+   state — bare text cells; text takes grounds, and
+   sel-no's ground already steps) — but the census
+   found sel-name's own ground missing, taken at
+   1081/1082; the pip-detail door lines' box-shadow
+   is KILLED as expected (diag55: the door .no's
+   channel is owned by pl-nopulse's keyframes, 0 0 0
+   at rest frames to the 4% bloom — a flat read is
+   the animation at its rest frame, never an unowned
+   channel; the h3/p lines are bare text whose
+   fringe stack is the fixed CRT register) — but the
+   door family's band rungs for its glow/breath
+   channels were missing, taken at 1083–1088; the
+   pip-readout container box-shadow is KILLED
+   (diag55b: its rest stack rgba(0,0,0,.65) 0 0 26px
+   inset held flat through both band states — the
+   fixed inset vignette, the tank-glass judgment:
+   fixed furniture, its children own the gesture);
+   the pip-detail container box-shadow is KILLED
+   (diag55: none in every state — a plain container
+   over the treated door family; no ground of its
+   own, the container judgment). The fill comes from
+   the fresh census (diag55/diag55b): the readout
+   text's and row name's missing band grounds, the
+   medieval entry-no's missing band glow, the rubber
+   stamp's flat cast shadow at band states, and the
+   session-empty line — the one wholly untreated
+   element the census found (no rule in the sheet),
+   taking its first two families. Every candidate
+   was priced against the full kill ledger and every
+   channel grepped for keyframes and !important
+   locks before drafting: no lock reaches any taken
+   channel, and the only keyframe-owned channel on
+   the bench (the door .no's box-shadow) was killed
+   on that ownership. */
+
+/* ===== PASS 1081 — the selected cell's name gains its ground on band hover =====
+   Bench item, batch 55 (diag55b): the sb-sel-name's
+   text-shadow held none through both band states
+   while its tracking stepped (1.5 -> 1.8 -> 2px) and
+   every sibling cell's ground stepped beside it —
+   sel-no's amber ladder (.35/5px, .55/7px at 8899/
+   8909), sb-name's (.3/.45), sb-count's green
+   (.3/.4). The name is the selected door's title in
+   the bar; it takes the green ladder at sel-no's own
+   measures: 0 0 5px rgba(125,255,138,.3) as the band
+   wakes, on sel-no's device-held-out hover shape.
+   The clock restate carries 4723's letter-spacing
+   .15s with text-shadow .15s added, on 4723's own
+   selector, stated after it. Its filter stays
+   killed (batch 53: compounding under the parent
+   sel pair, re-proven batch 54). */
+body.t-gloss .era-fallout .pip-sb-sel-name{transition:letter-spacing .15s ease,text-shadow .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-sb-sel-name{text-shadow:0 0 5px rgba(125,255,138,.3)}
+
+/* ===== PASS 1082 — the selected cell's name ground deepens at the band press =====
+   Pass 1081's press step: the ground deepens to
+   0 0 7px rgba(125,255,138,.45) (sel-no's press
+   measure, in the name's green) while the hand is
+   down on the band, on 8909's press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-sb-sel-name{text-shadow:0 0 7px rgba(125,255,138,.45)}
+
+/* ===== PASS 1083 — the door number's glow wakes on band hover =====
+   Bench item, batch 55 (diag55, ITEMS pane opened
+   by click(), aria witnessed): the pip-detail door
+   .no's text-shadow held its rest composite (fringe
+   + 0 0 7px rgba(255,176,0,.6)) through both band
+   states while its tracking stepped at 8213/8219.
+   Its own-state ladder (427/428: .9/11px at door
+   hover, .95/14px at door press) has no band rung.
+   The fringe stands untouched and the amber glow
+   layer rises to 0 0 9px rgba(255,176,0,.75) as the
+   band wakes, on 8213's band shape (the door held
+   out). No clock restate: 4643's clock already
+   carries text-shadow .15s. Its box-shadow is not
+   priced — pl-nopulse owns it (see the batch head). */
+body.t-gloss .era-fallout:hover .door:not(:hover) .no{text-shadow:-.5px 0 rgba(255,45,85,.4),.5px 0 rgba(45,255,230,.3),0 0 9px rgba(255,176,0,.75)}
+
+/* ===== PASS 1084 — the door number's glow burns on the band press =====
+   Pass 1083's press step: the glow layer rises to
+   0 0 11px rgba(255,176,0,.85) while the hand is
+   down on the band — below the door's own hover
+   measure (.9), so the door's own states keep the
+   last word — on 8219's press shape. */
+body.t-gloss .era-fallout:active .door:not(:hover) .no{text-shadow:-.5px 0 rgba(255,45,85,.4),.5px 0 rgba(45,255,230,.3),0 0 11px rgba(255,176,0,.85)}
+
+/* ===== PASS 1085 — the door line's bloom wakes on band hover =====
+   Diag55: the door record's paragraphs held their
+   rest composite (fringe + 0 0 4px
+   rgba(125,255,138,.32)) through both band states
+   while their breath stepped at 12509/12515 and
+   their tracking at 7899/7905. Pass 426's grammar —
+   the fringe restated untouched, a glow layer
+   appended — at the band rung: the glow rises to
+   0 0 5px rgba(125,255,138,.4) as the band wakes,
+   on 7899's band shape (the door held out), below
+   the door-hover measure (6956's 0 0 6px .45). No
+   clock restate: 4617's clock already carries
+   text-shadow .15s. */
+body.t-gloss .era-fallout:hover .door:not(:hover) p{text-shadow:-.45px 0 rgba(255,45,85,.32),.45px 0 rgba(45,255,230,.26),0 0 5px rgba(125,255,138,.4)}
+
+/* ===== PASS 1086 — the door line's bloom deepens at the band press =====
+   Pass 1085's press step: the glow layer rises to
+   0 0 6px rgba(125,255,138,.48) while the hand is
+   down on the band, on 7905's press shape — below
+   the door-press composite (6959's two-layer
+   .32/.5), which keeps the last word by its
+   .pip-detail specificity when the door itself is
+   pressed. */
+body.t-gloss .era-fallout:active .door:not(:hover) p{text-shadow:-.45px 0 rgba(255,45,85,.32),.45px 0 rgba(45,255,230,.26),0 0 6px rgba(125,255,138,.48)}
+
+/* ===== PASS 1087 — the door heading lifts a breath on band hover =====
+   Diag55: the door h3's filter held none through
+   both band states while its tracking stepped at
+   8193/8199 and its sibling line's breath stepped
+   at 12509/12515. A leaf heading in the door
+   family; its fringe stack is the fixed register
+   and is not priced, but the breath channel is
+   unowned — no keyframe touches it, no lock. It
+   takes the door line's own measures
+   (brightness(1.06)) as the band wakes, on 8193's
+   band shape (the door held out). The clock
+   restate carries 6931's union (background-size
+   .3s, color .3s, text-shadow .18s, letter-spacing
+   .18s) with filter .18s added, restated in full.
+   Guard count matches the line's pair on both
+   rungs (band state + door held out). */
+body.t-gloss .era-fallout .door h3{transition:background-size .3s ease,color .3s ease,text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease}
+body.t-gloss .era-fallout:hover .door:not(:hover) h3{filter:brightness(1.06)}
+
+/* ===== PASS 1088 — the door heading's breath deepens at the band press =====
+   Pass 1087's press step: the breath deepens to
+   brightness(1.1) (the door line's press measure)
+   while the hand is down on the band, on 8199's
+   press shape. */
+body.t-gloss .era-fallout:active .door:not(:hover) h3{filter:brightness(1.1)}
+
+/* ===== PASS 1089 — the readout text gains its ground on band hover =====
+   Diag55b: the pip-readout-text's text-shadow held
+   none through both band states while its breath
+   stepped at 12439/12446 and its colour stepped
+   the readout ladder. Its only shadow rule is the
+   readout's own press (4762's .45/6px) — the band
+   rung is missing, the 1069/1070 pattern inside
+   the device. Body text in the readout takes a
+   softer ground than the head family's: 0 0 5px
+   rgba(125,255,138,.3) as the band wakes, on
+   12439's device-held-out hover shape. No clock
+   restate: 12438's union already carries
+   text-shadow .15s. */
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-readout-text{text-shadow:0 0 5px rgba(125,255,138,.3)}
+
+/* ===== PASS 1090 — the readout text's ground deepens at the band press =====
+   Pass 1089's press step: the ground deepens to
+   0 0 6px rgba(125,255,138,.45) (4762's own-press
+   measure, now at the band rung) while the hand
+   is down on the band, on 12446's press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-readout-text{text-shadow:0 0 6px rgba(125,255,138,.45)}
+
+/* ===== PASS 1091 — the row name gains its ground on band hover =====
+   Diag55 (ITEMS pane): the pip-row-name's
+   text-shadow held none through both band states
+   while its breath stepped at 12197/12204 and its
+   tracking at 9426/9434; its shadow rules are
+   own-state only (7042's row-hover .3, 5110's
+   row-press .45) — the band rung is missing while
+   its sibling row-no's amber ladder runs at both
+   rungs. The band rung takes the own-state
+   measures: 0 0 6px rgba(125,255,138,.3) as the
+   band wakes, on 12197's device-held-out hover
+   shape. No clock restate: 12196's union already
+   carries text-shadow .15s. */
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-row-name{text-shadow:0 0 6px rgba(125,255,138,.3)}
+
+/* ===== PASS 1092 — the row name's ground deepens at the band press =====
+   Pass 1091's press step: the ground deepens to
+   0 0 6px rgba(125,255,138,.45) (5110's own-press
+   measure at the band rung) while the hand is
+   down on the band, on 12204's press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-row-name{text-shadow:0 0 6px rgba(125,255,138,.45)}
+
+/* ===== PASS 1093 — the study number's glow wakes on band hover =====
+   Diag55b: the medieval entry-no's text-shadow
+   held none through both band states while its
+   tracking stepped at 7575/7582 and its shadow
+   seat stepped; its only glow rule is the scrap
+   press (4977's 0 0 10px rgba(146,64,14,.6)) — the
+   band rung is missing. The number chip takes its
+   own rust register at the band rung: 0 0 7px
+   rgba(146,64,14,.35) as the band wakes, on 7575's
+   plain band shape. No clock restate: 7574's
+   union already carries text-shadow .2s. The
+   scrap press keeps the last word by specificity
+   (its shape carries the scrap's class) when a
+   scrap itself is pressed. Its filter is not
+   priced — the scrap children filter kill
+   (batch 49) governs the chip, a scrap p
+   first-child under 953's scrap breath. */
+body.t-gloss .era-medieval:hover .entry-no{text-shadow:0 0 7px rgba(146,64,14,.35)}
+
+/* ===== PASS 1094 — the study number's glow deepens at the band press =====
+   Pass 1093's press step: the glow deepens to
+   0 0 10px rgba(146,64,14,.5) while the hand is
+   down on the band, on 7582's press shape — below
+   4977's scrap-press .6, which stands. */
+body.t-gloss .era-medieval:active .entry-no{text-shadow:0 0 10px rgba(146,64,14,.5)}
+
+/* ===== PASS 1095 — the rubber stamp's cast shadow deepens on band hover =====
+   Diag55b: the xp rubber's box-shadow held its
+   rest cast (0 2px 5px rgba(0,0,0,.35)) through
+   both band states while its ground (7799/7806),
+   tracking (10033/10039) and breath (12398/12422)
+   all stepped on the same card-held-out shapes.
+   The stamp rides w2-bob (batch 33) — transform is
+   animation-owned and untouched; the cast shadow
+   under it is not. The cast deepens to 0 3px 7px
+   rgba(0,0,0,.45) as the band wakes, on 12398's
+   hover shape. The clock restate carries 12397's
+   union (text-shadow .18s, letter-spacing .18s,
+   filter .18s) with box-shadow .18s added,
+   restated in full. */
+body.t-gloss .era-xp .card .rubber{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,box-shadow .18s ease}
+body.t-gloss .era-xp:hover .card:not(:hover) .rubber{box-shadow:0 3px 7px rgba(0,0,0,.45)}
+
+/* ===== PASS 1096 — the rubber stamp's cast shadow seats at the band press =====
+   Pass 1095's press step: the cast seats to
+   0 1px 3px rgba(0,0,0,.55) while the hand is down
+   on the band — the stamp pressed toward the card —
+   on 12422's press shape. */
+body.t-gloss .era-xp:active .card:not(:hover) .rubber{box-shadow:0 1px 3px rgba(0,0,0,.55)}
+
+/* ===== PASS 1097 — the empty log line gains its ground on band hover =====
+   Diag55b (DATA pane census): the
+   pip-session-empty line held every channel flat
+   through both band states — and grep proves it
+   has no rule anywhere in this sheet: the one
+   wholly untreated element the census found. A
+   bare phosphor line in the session log; the
+   session rows' box-shadow kill (batch 54) was
+   about boxes, and this line's family inside the
+   pane is the entry lines' glow grammar (1061/
+   1062). It takes the pane title's measures:
+   0 0 5px rgba(125,255,138,.3) as the band wakes,
+   on 1061's device-held-out shape family. Fresh
+   clock, carrying both of this element's new
+   families (text-shadow and filter, 1099/1100);
+   the element joins the reduced-motion kill list
+   in this batch's RM addition below. */
+body.t-gloss .era-fallout .pip-session-empty{transition:text-shadow .15s ease,filter .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-session-empty{text-shadow:0 0 5px rgba(125,255,138,.3)}
+
+/* ===== PASS 1098 — the empty log line's ground deepens at the band press =====
+   Pass 1097's press step: the ground deepens to
+   0 0 8px rgba(125,255,138,.5) (the pane title's
+   press measure) while the hand is down on the
+   band, on the press shape of the same family. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-session-empty{text-shadow:0 0 8px rgba(125,255,138,.5)}
+
+/* ===== PASS 1099 — the empty log line lifts a breath on band hover =====
+   Pass 1097's element, its second channel: the
+   line's filter also held none in every state
+   (diag55b), and no parent pair compounds over it
+   — the session container owns no filter family
+   (its own channels read flat in the same census
+   and stay container-killed below). The leaf
+   breath at the family's measures:
+   brightness(1.06) as the band wakes, on the
+   same device-held-out shape. The clock is
+   1097's fresh clock, which already carries
+   filter .15s. */
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-session-empty{filter:brightness(1.06)}
+
+/* ===== PASS 1100 — the empty log line's breath deepens at the band press =====
+   Pass 1099's press step: the breath deepens to
+   brightness(1.1) while the hand is down on the
+   band, on the press shape of the same family.
+   Pass 1100 closes the batch: the bench is settled
+   (the h1 hover rung killed on 664's mechanism;
+   the sb-sel children's box-shadow killed as
+   expected, with sel-name's missing ground taken;
+   the door lines' box-shadow killed as expected —
+   one channel keyframe-owned, the rest bare text —
+   with the door family's missing band rungs
+   taken; both pip containers' box-shadows killed,
+   the readout's as fixed furniture and the
+   detail's as a groundless container), and the
+   fill is the census's flat second channels: the
+   readout text's and row name's band grounds, the
+   entry-no's band glow, the rubber's cast shadow,
+   and the session-empty line's first two
+   families. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-session-empty{filter:brightness(1.1)}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
@@ -13081,6 +13390,7 @@ body.t-gloss .era-gloss:active .cta-row a.btn[href^="mailto:"]:not(:hover):not(:
   body.t-gloss .era-fallout .pip-statusbar,
   body.t-gloss .era-fallout .pip-sb-clock,
   body.t-gloss .era-fallout .pip-session-row,
+  body.t-gloss .era-fallout .pip-session-empty,
   body.t-gloss .era-fallout .pip-entry,
   body.t-gloss .era-fallout .pip-entry p,
   body.t-gloss .era-fallout .pip-entry-no,
