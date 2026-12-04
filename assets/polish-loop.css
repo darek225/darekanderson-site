@@ -8279,6 +8279,242 @@ body.t-gloss .era-aero:hover .tank-wrap:not(:hover) .tank-rivets{filter:brightne
    which the guards hold out. */
 body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active) .tank-rivets{filter:brightness(1.24);transition:filter .4s ease}
 
+/* ===== PASS 721 — the term headline opens on band hover =====
+   The batch-37 queue head (census36 flat, re-proven
+   in diag37 A/A2): the term's first line — the
+   prompt line, "darek@matthews:~$ contact --open" —
+   held its tracking at normal through rest, the
+   verified band hover and the verified band press,
+   while its colour belongs to the term's own family
+   (pass 110's palette cycle at term hover and
+   focus-within). The free channel is tracking: the
+   headline opens a step as the band wakes, the term
+   guarded out so the cycle keeps the line when the
+   hand is on the terminal itself. Its computed
+   transition was all/0s (diag37b R), so the clock
+   is stated here, on the family's .18s. */
+body.t-gloss .era-teletext .term>p:first-of-type{transition:letter-spacing .18s ease}
+body.t-gloss .era-teletext:hover .term:not(:hover)>p:first-of-type{letter-spacing:.45px}
+
+/* ===== PASS 722 — the term headline opens further at the band press =====
+   Pass 721's press step: .75px while the hand is
+   down on the band (verified point (14,686),
+   diag37b A2 — diag37's first edge point never
+   engaged :active, and its flat press read is
+   named there as a rig miss, not evidence). */
+body.t-gloss .era-teletext:active .term:not(:hover)>p:first-of-type{letter-spacing:.75px}
+
+/* ===== PASS 723 — the device takes a halo whisper on band hover =====
+   The batch-37 queue's second head: census36 read
+   the device flat at band hover and glowing at the
+   band press (pass 650, .2 at 22px); diag37 B
+   re-proved both from true ground — band hover
+   flat with the device unhovered, 650 firing at
+   the verified press, pass 324's own-hover halo
+   (.1 at 14px) and 325's landing spill (.16 at
+   22px) sovereign as controls. The missing rung
+   is the band hover: a whisper under both, .08 at
+   16px, the full rest stack restated with only
+   the spill new. The guards hold the family out:
+   :not(:active) keeps 650's press word, :not(:target)
+   keeps 325's landing, :not(:hover) on the device
+   keeps 324's. Pass 650's .25s clock carries it. */
+body.t-gloss .era-fallout:hover:not(:active):not(:target) .pip-device:not(:hover){
+  box-shadow:0 0 46px rgba(0,0,0,.78) inset,0 0 0 2px rgb(6,13,6),0 6px 24px rgba(0,0,0,.45),0 0 16px rgba(125,255,138,.08)}
+
+/* ===== PASS 724 — the screed button's shadow lifts on band hover =====
+   The news queue head, resolved first: the button's
+   press re-probe (diag37 C, verified press at
+   (134,320)) proved its tracking ladder already
+   stands — .5px rest, .75px at band hover, 1px at
+   the band press, from the .btn-yellow band rules
+   at 7367/7373 — so no tracking pass is taken; the
+   queue item closes as proven. The flat channel is
+   the shadow, byte-identical in every band state
+   diag37 read. At band hover the drop lifts a step
+   (14px at .18 to 18px at .22), the inset top light
+   kept; the button itself is guarded out, so its
+   own hover shadow and pass 46's press keep their
+   word on the worked button. Pass 46's .16s clock
+   carries box-shadow. */
+body.t-gloss .era-news:hover .screed .btn:not(:hover){
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 18px rgba(18,48,63,.22)}
+
+/* ===== PASS 725 — the screed button seats at the band press =====
+   Pass 724's press step: the drop tightens and
+   deepens (7px at .26) while the hand is down on
+   the band — the button sets into the screed with
+   the gesture, the worked button held out for
+   pass 46's letterpress travel. */
+body.t-gloss .era-news:active .screed .btn:not(:hover):not(:active){
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 2px 7px rgba(18,48,63,.26)}
+
+/* ===== PASS 726 — the tray's inset light wakes on band hover =====
+   The XP tray re-read the queue ordered (diag37 D):
+   flat in every state — rest, band hover, verified
+   band press, even its own hover and press; the
+   tray has no shadow family of its own, only its
+   children's (the dots and the colon answer the
+   tray's hover, 1918/3220). Its inset stack is the
+   channel: the left light steps .35 to .55 as the
+   band wakes, the tray guarded out so the step
+   belongs to the band's gesture, not the tray's.
+   The computed clock carried filter only (.15s);
+   the union is restated with box-shadow added. */
+body.t-gloss .era-xp .xp-tray{transition:filter .15s ease,box-shadow .25s ease}
+body.t-gloss .era-xp:hover .xp-tray:not(:hover){
+  box-shadow:1px 0 1px rgba(255,255,255,.55) inset,0 2px 4px rgba(0,35,95,.45) inset}
+
+/* ===== PASS 727 — the tray's inset deepens at the band press =====
+   Pass 726's press step: the left light to .7 and
+   the lower inset .45 to .6 while the hand is down
+   on the band — the tray's glass reads pressed
+   light, the worked tray held out. */
+body.t-gloss .era-xp:active .xp-tray:not(:hover):not(:active){
+  box-shadow:1px 0 1px rgba(255,255,255,.7) inset,0 2px 4px rgba(0,35,95,.6) inset}
+
+/* ===== PASS 728 — the unworked cells take a seat shadow on band hover =====
+   Census37: the brutal cells sat flat at band
+   states — white ground, shadow none — while their
+   figures stepped (710/711) and the strip stepped
+   beside them. The cells now seat on a soft shadow
+   in the band's ink as the band wakes, guarded off
+   the hovered cell, whose inversion (pass 16) is
+   its own moment. The computed clock already
+   carries box-shadow at .3s (diag37c's audit). */
+body.t-gloss .era-brutal:hover .cell:not(:hover){box-shadow:0 3px 10px rgba(18,48,63,.14)}
+
+/* ===== PASS 729 — the cells settle at the band press =====
+   Pass 728's press step: the seat tightens (3px/10px
+   to 1px/4px) and deepens (.14 to .22) while the
+   hand is down — the unworked cells set into the
+   strip with the press, the pressed cell held out. */
+body.t-gloss .era-brutal:active .cell:not(:hover):not(:active){box-shadow:0 1px 4px rgba(18,48,63,.22)}
+
+/* ===== PASS 730 — the unworked doors' rims green up on band hover =====
+   Census37: the fallout doors' border held its
+   rest green (58,95,58) through both band states,
+   while diag37c F proved the door's own family
+   takes the border to full phosphor (125,255,138)
+   at door hover and holds it at door press. The
+   unworked doors now green up a step as the band
+   wakes — (84,120,84), a rung under the worked
+   door's phosphor, which the guard keeps sovereign.
+   The channel is border colour only: the door's
+   shadow stack, pass3-locked and 323-landed, is
+   untouched. pass3's line 455 locks the border
+   with !important, so the step carries !important
+   on pass 323's precedent. The clock: pass3's
+   1.6s border-color transition (its line 844)
+   never wins in this theme — the standing clock
+   is polish's own at line 843 (box-shadow .25s,
+   transform .14s) — so the union is restated
+   here with border-color added, on the 714/717
+   precedent (after37b's record proved the
+   channel uncovered without it). */
+body.t-gloss .era-fallout .door{transition:box-shadow .25s ease,transform .14s ease,border-color .2s ease}
+body.t-gloss .era-fallout:hover .door:not(:hover){border-color:rgb(84,120,84)!important}
+
+/* ===== PASS 731 — the rims green further at the band press =====
+   Pass 730's press step: (104,148,104) while the
+   hand is down on the band, still a rung under
+   the worked door's full phosphor border. */
+body.t-gloss .era-fallout:active .door:not(:hover){border-color:rgb(104,148,104)!important}
+
+/* ===== PASS 732 — the screed's shadow lifts on band hover =====
+   Census37: the screed's own shadow held its rest
+   (4px at .18) through both band states, while
+   diag37c proved pass 326's own-hover lift (10px
+   at .26, -2px travel). The band step sits under
+   it: 6px at .21 as the band wakes, the screed
+   guarded out so 326 keeps the worked screed.
+   The computed clock carries box-shadow at .2s. */
+body.t-gloss .era-news:hover .screed:not(:hover){box-shadow:0 6px 18px rgba(18,48,63,.21)}
+
+/* ===== PASS 733 — the screed seats at the band press =====
+   Pass 732's press step: 2px at .25 while the hand
+   is down on the band — the great paper block sets
+   down with the gesture, its own press family
+   (the first-letter and halo channels) untouched. */
+body.t-gloss .era-news:active .screed:not(:hover):not(:active){box-shadow:0 2px 8px rgba(18,48,63,.25)}
+
+/* ===== PASS 734 — the screed headline opens on band hover =====
+   Census37: the .big headline's tracking held 1px
+   through both band states, while its shadow
+   family is treated (357's halo, 573's letterpress
+   at the band press). The free channel is tracking:
+   the headline opens a step as the band wakes. The
+   computed clock already carries letter-spacing at
+   .18s (diag37c's audit). */
+body.t-gloss .era-news:hover .screed .big{letter-spacing:1.2px}
+
+/* ===== PASS 735 — the headline opens further at the band press =====
+   Pass 734's press step: 1.45px while the hand is
+   down on the band, beside 573's letterpress burn
+   in the same gesture — two channels, one press. */
+body.t-gloss .era-news:active .screed .big{letter-spacing:1.45px}
+
+/* ===== PASS 736 — the tank hint rises on band hover =====
+   Census37: the hint held its .82 opacity through
+   both band states, while its own family stands it
+   at full strength on wrap hover (577, re-proven
+   as diag37c's control). At band hover the hint
+   rises a step under it, to .9 — the room's
+   caption brightening as the room wakes, the wrap
+   guarded out so 577 keeps its word there. The
+   computed clock carries opacity at .3s. */
+body.t-gloss .era-aero:hover .tank-wrap:not(:hover) .tank-hint{opacity:.9}
+
+/* ===== PASS 737 — the hint stands at full strength at the band press =====
+   Pass 736's press step: opacity 1 while the hand
+   is down on the room — the caption at the same
+   full strength 577 gives the wrap hover, reached
+   by the band's road instead; the pressed wrap is
+   held out for pass 520's glow. */
+body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active) .tank-hint{opacity:1}
+
+/* ===== PASS 738 — the door cards lift a step on band hover =====
+   Census37: the Win95 door cards' hard shadow held
+   6px/6px at .35 through both band states, while
+   diag37c proved the card's own family — 10px/10px
+   at .4 on card hover (the lift), back to 6px/6px
+   at .4 on card press. The band step sits under
+   the lift: 8px/8px at .38 as the band wakes, the
+   hovered card guarded out. The channel is the
+   card's hard drop shadow — its layout geometry,
+   not the sheen or glow the sheen fix governs on
+   these cards (the closed territory); the
+   reasoning is recorded here as batch 36 recorded
+   its bar pair. The computed clock carries
+   box-shadow at .2s. pass3 locks the rest shadow
+   with !important (its line 385), so the step
+   carries !important on pass 323's precedent. */
+body.t-gloss .era-doors:hover .door:not(:hover){box-shadow:8px 8px 0 rgba(0,0,0,.38)!important}
+
+/* ===== PASS 739 — the cards seat at the band press =====
+   Pass 738's press step: 4px/4px at .42 while the
+   hand is down on the band — the unworked cards
+   set toward their shadows, the classic 95 press
+   geometry at band scale; the pressed card's own
+   6px/6px at .4 is held out by the guards. */
+body.t-gloss .era-doors:active .door:not(:hover):not(:active){box-shadow:4px 4px 0 rgba(0,0,0,.42)!important}
+
+/* ===== PASS 740 — the tray clock burns at the band press =====
+   Census37: the tray's clock — white 11px, tracking
+   .4px — held every channel flat through both band
+   states; its own family answers the tray's hover
+   on the colon and the dots (3220/1918), never on
+   the digits. At the band press the digits now
+   burn a soft white (9px at .55), the tray guarded
+   out so its hover family keeps the worked tray.
+   A press-only step, on pass 716's precedent: the
+   tray's hover register is already carried by
+   726's inset light in the same gesture family.
+   Its computed transition was all/0s, so the clock
+   is stated here, on the family's .18s. */
+body.t-gloss .era-xp .xp-tray .pl-clock{transition:text-shadow .18s ease}
+body.t-gloss .era-xp:active .xp-tray:not(:hover) .pl-clock{text-shadow:0 0 9px rgba(255,255,255,.55)}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
@@ -8434,4 +8670,7 @@ body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active) .tank-rivets{f
   body.t-gloss .era-xp .card .rubber,body.t-gloss .era-xp .card .xp-btns i,
   body.t-gloss .era-fallout .pip-device{transition:none!important}
   body.t-gloss .hero h1,body.t-gloss .era-source .readout .name{transition:none!important}
+  body.t-gloss .era-teletext .term>p:first-of-type,
+  body.t-gloss .era-news .screed,body.t-gloss .era-news .screed .big,
+  body.t-gloss .era-xp .xp-tray .pl-clock{transition:none!important}
 }

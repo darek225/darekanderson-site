@@ -10384,3 +10384,323 @@ work95 29/0.
      sweeps, press feel, the swap
      flash's feel on a real click,
      live deck behaviour.
+
+## Batch 37 — passes 721–740
+
+Method: dedicated diags first
+(diag37 queue heads, diag37b the
+headline's verified press + the
+ghost's band states, diag37c the
+bench picks' clocks and own-state
+controls, census37 the bench
+slate), then AFTER proof on the
+edited tree (after37 63 pass /
+5 fail, every failure diagnosed
+to mechanism and re-proven in
+after37b 13/1 and after37c 5/0).
+
+A rig finding, recorded so no
+later batch trusts it: the diag
+rule-scan walk has been silently
+empty all along — under CSS
+nesting support every style rule
+carries a truthy (empty)
+cssRules list, so the recursion
+that checked cssRules first
+never reached a selector.
+diag36's scans were empty too.
+Batch 37's mechanism evidence
+came from file greps and computed
+reads instead; a future scan
+must test selectorText before
+recursing.
+
+721/722 PROVEN — the teletext
+term headline (the prompt line,
+14px) opens on the band hover
+(.45px) and further at the
+verified band press (.75px),
+the term guarded out; its
+colour stays pass 110's cycle.
+Its computed transition was
+all/0s (diag37b R), so the
+clock is stated (.18s).
+diag37's first press point
+(14,577) never engaged :active;
+the verified point was (14,686)
+in diag37b — the flat read at
+the first point is named a rig
+miss, not evidence.
+723 PROVEN — the fallout device
+takes a halo whisper on band
+hover (.08 at 16px, the rest
+stack restated), under 324's
+own-hover halo (.1/14px), with
+650's band press (.2/22px) and
+325's landing spill (.16/22px)
+proven sovereign as controls;
+the guards hold all three out.
+724/725 PROVEN — the news screed
+button's shadow lifts on band
+hover (18px at .22) and seats
+at the band press (7px at .26),
+the button guarded out (46's
+press and the own-hover blue
+shadow proven sovereign). The
+queue's press re-probe closed
+with NO tracking pass: diag37 C
+proved at a verified press
+(134,320) that the ladder
+already stands — .5 rest, .75
+band hover, 1px band press —
+from the .btn-yellow band rules
+at polish-loop.css:7367/7373.
+726/727 PROVEN — the XP tray's
+inset light wakes on band hover
+(.35 to .55) and deepens at the
+band press (.7, lower inset .6),
+the tray guarded out; diag37 D
+proved the tray flat in every
+state including its own. The
+clock union restates the
+computed filter-only transition
+with box-shadow added.
+728/729 PROVEN — the unworked
+brutal cells take a seat shadow
+on band hover (3px/10px at .14)
+and settle at the band press
+(1px/4px at .22); the hovered
+cell's control is its 999px
+inversion inset (pass 16's
+mechanism) with no seat value —
+after37's first control asserted
+"none" and is corrected here,
+as batch 36 corrected its .18
+rim control.
+730/731 PROVEN — the unworked
+fallout doors' rims green up on
+band hover (84,120,84) and
+further at the band press
+(104,148,104), under the worked
+door's full phosphor border
+(125,255,138, diag37c F). Two
+repairs inside the pair: pass3
+locks the border !important
+(its line 455), so the steps
+carry !important on pass 323's
+precedent; and the clock —
+pass3's 1.6s border-color rule
+(its line 844) never wins here,
+the standing clock being
+polish's own at line 843 — so
+the union restates it with
+border-color added (after37b's
+record proved the channel
+uncovered without it, after37c
+proved it covered with it).
+732/733 PROVEN — the screed's
+shadow lifts on band hover
+(6px/18px at .21) and seats at
+the band press (2px/8px at .25),
+under 326's own-hover lift
+(10px/26px at .26, proven as
+the control), the screed
+guarded out.
+734/735 PROVEN — the screed
+headline's tracking opens on
+band hover (1px to 1.2px) and
+further at the band press
+(1.45px), beside 573's
+letterpress, which the same
+press read proved still firing.
+736/737 PROVEN — the tank hint
+rises on band hover (.82 to .9)
+and stands at full strength at
+the band press (1), the wrap
+guarded out; 577's wrap-hover
+full strength re-proven as the
+control (diag37c).
+738/739 PROVEN — the Win95 door
+cards' hard shadow lifts a step
+on band hover (8px/8px at .38)
+and seats at the band press
+(4px/4px at .42), under the
+card's own lift (10px/10px at
+.4) and seat (6px/6px at .4),
+both proven as controls. The
+channel is the card's hard drop
+shadow — layout geometry, not
+the sheen/glow the sheen fix
+governs on these cards (the
+closed territory); the reasoning
+is recorded in the pass comment
+as batch 36 recorded its bar
+pair. pass3 locks the rest
+shadow !important (its line
+385); the steps carry
+!important on 323's precedent.
+740 PROVEN — the tray clock's
+digits burn at the band press
+(9px at .55), the tray guarded
+out; press-only on 716's
+precedent, the tray's hover
+register already carried by
+726. Its computed transition
+was all/0s, so the clock is
+stated (.18s).
+
+Census kills, recorded so they
+are not re-proposed: news
+screed btn tracking (treated —
+the re-probe above), screed
+btn-ghost tracking (treated —
+the same ladder, diag37b G),
+source blink and value at band
+states (treated — steps proven
+in census37), brutal strip at
+band states (treated — steps
+proven), doors body paragraph
+tracking at band states
+(treated — .3/.5 proven),
+medieval scrap block tracking
+(flat, not taken — a tracking
+step on a full text block is a
+blunt instrument), xp card
+border (skin-owned channel;
+the cards wear eleven skins),
+tank glass (killed again —
+batch 36's reasoning stands:
+the stack is the window lane's
+surface and its gradient
+channel jumps rather than
+dials).
+
+Not evidence, named as such:
+census37's gloss reads — its
+ground points never engaged
+the band (hover assert false,
+no press point; the fixed kit
+nav covers the ground the scan
+finds, the same invalidity
+batch 36 named in census36).
+The gloss slate is re-queued
+as a re-read, not a kill.
+
+Reduced motion: four new
+kill-list entries — the
+headline element, the screed
+box, the screed .big, the tray
+clock (the batch's new clocks);
+the standing clocks the batch
+rides (device, btn, tray, cell,
+fallout door, screed btn-ghost
+group, doors door, tank hint)
+were each verified present.
+after37's RM section proves
+eleven touched clocks at 0s
+under emulation, with 721
+applying instantly at the band
+hover.
+
+Suites (edited tree): polish
+1108/0 (1087 + 21 new),
+harness2 249/0, harness3 41/0,
+home-polish 29/29, bg 61/61,
+tank 11/11, work95 29/0.
+
+## Continuation state — after batch 37
+- Next pass number: 741.
+- Batch 38 candidate queue, ranked:
+  1. Gloss band re-read — the
+     census37 gloss ground never
+     engaged; re-read with the
+     mid-viewport ground method
+     (after36b's restriction)
+     before any step. Standing
+     candidates from invalid
+     reads, unproven either way:
+     the stat box (shadow none),
+     the cta-row.
+  2. Teletext term row band
+     pair — rows flat at band
+     states in census37 (ground
+     transparent, shadow none);
+     a faint wash pair in the
+     band's green, guarded per
+     row, designed in batch 37
+     and benched for proven
+     pairs. Re-prove, then take.
+  3. Fallout pip readout band
+     pair — flat at band states
+     in census37 (inset shadow,
+     tracking normal); a tracking
+     pair mirroring the source
+     value's ladder, guarded
+     through the device.
+  4. News screed btn-ghost
+     shadow pair — the ghost's
+     shadow is none in every
+     band state (diag37b G) while
+     its tracking ladder stands;
+     a seat pair in the band's
+     ink, guarded like 724/725.
+  5. XP card shadow band pair —
+     cards flat at band states
+     (census37, idx0); a guarded
+     shadow pair in the band's
+     navy ink, skins untouched
+     (the border channel is
+     killed as skin-owned).
+  6. Teletext fbadge border
+     step — the sibling badge's
+     border held (156,200,228)
+     through both band states
+     in census37; the channel
+     is the badge's own-hover
+     channel (#ff0, pass 17), so
+     a band step sits under it,
+     guarded :not(:hover).
+  7. Medieval stamp shadow —
+     the stamp's shadow is none
+     at band states, but its
+     transform tilts at band
+     states under another
+     family's rule (census37's
+     reads: -0.3° rest, -1.55°
+     band hover) — identify that
+     rule before proposing.
+  8. Tank frame border step —
+     the frame's border held
+     rgb(10,15,28) through both
+     band states in census37; a
+     single hover step was
+     designed in batch 37 and
+     benched behind the frame's
+     treated shadow channels.
+  9. Machines/scrap focus families —
+     still owner-gated, ledgered
+     specs stand.
+  10. Pass 287 — tagline-gated.
+  11. Dead-selector cleanup with the
+     sheets' owners (web2:451
+     excluded — alive).
+  12. study.html retag — the study
+     lane's.
+  13. The era-doors .no bar and door
+     cards' headings stay closed
+     territory for the sheen/glow
+     family while the sheen fix
+     stands (batch 37's shadow-only
+     pair on the cards is recorded
+     above, with its reasoning).
+  14. The Pip-Boy tab press layering
+     (pass 366 vs pipboy.css load
+     order) — the device owner's
+     call, ledgered since batch 24.
+  15. The burst stays dead while
+     xmb-ui.css:136 stands.
+  16. Lived checks remain Darek's:
+     true 390px widths, real mouse
+     sweeps, press feel, the swap
+     flash's feel on a real click,
+     live deck behaviour.
