@@ -10225,6 +10225,251 @@ body.t-gloss .era-fallout:hover:not(:active) .sec-note{letter-spacing:.25px}
    which carries the step. */
 body.t-gloss .era-gloss:hover h1{letter-spacing:1.05px}
 
+/* ===== PASS 881 — the terminal labels track out on band hover =====
+   Queue head, batch 45. Diag45 A: the
+   labels' tracking held web2's .5px
+   through verified band hover and press
+   from footer ground, while their glow
+   ladder stepped beside it (701 at the
+   hover, 700 at the press, re-proven as
+   controls) — tracking was the labels'
+   last flat channel. Their own family
+   read first, as ordered: 356's hover
+   phosphor, 574's row-press burn and
+   638's row-press tracking (.85px,
+   re-proven in diag45's own-press
+   read). The band steps sit under 638:
+   .6px as the band wakes, on 701's
+   guard shape. The clock at 7348
+   already carries letter-spacing. */
+body.t-gloss .era-teletext:hover .term li:not(:hover) b{letter-spacing:.6px}
+
+/* ===== PASS 882 — the labels open further at the band press =====
+   Pass 881's press step: .7px while the
+   hand is down on the footer ground,
+   still under 638's .85px on the
+   pressed row, which the guards keep
+   sovereign. */
+body.t-gloss .era-teletext:active .term li:not(:hover):not(:active) b{letter-spacing:.7px}
+
+/* ===== PASS 883 — the start word opens at the band press =====
+   Queue item 2, 871's benched half.
+   Diag45 B censused the button's own
+   press family first, as ordered: the
+   dip and the dim (translateY(3px),
+   brightness(.8)) stand in the sheet,
+   and the family owns no tracking in
+   any case. The band press rung stands
+   on the proven band road: .7px over
+   871's .55px, stated after it so the
+   press wins the tie, on 871's plain
+   shape — when the button itself is
+   pressed, its dip answers in its own
+   channels and the word opens with
+   the sink. The clock at 10130
+   already carries letter-spacing. */
+body.t-gloss .era-xp:active .xp-start{letter-spacing:.7px}
+
+/* ===== PASS 884 — the work tabs track out on band hover =====
+   Queue item 4. Diag45 B: the tabs'
+   tracking read 'normal' at rest, band
+   hover, band press and their own
+   states — flat in every state, while
+   their own family stepped beside it
+   (847's approach filter, 589's seat
+   and the press sink, re-proven in
+   diag45's own-state reads). The tabs
+   are 12px caps labels; the pair opens
+   them a step as the band wakes:
+   .3px. Pass 172's clock restates in
+   full with letter-spacing added. */
+body.t-gloss .era-xp .tab{transition:transform .15s ease,filter .15s ease,box-shadow .15s ease,letter-spacing .15s ease}
+body.t-gloss .era-xp:hover .tab{letter-spacing:.3px}
+
+/* ===== PASS 885 — the tabs open further at the band press =====
+   Pass 884's press step: .45px while
+   the hand is down on the band, stated
+   after the hover rung so the press
+   wins the tie. */
+body.t-gloss .era-xp:active .tab{letter-spacing:.45px}
+
+/* ===== PASS 886 — the headline opens further at the band press =====
+   Queue item 3, 880's benched half.
+   Diag45 C: the headline's tracking
+   held 880's 1.05px through the
+   verified band press — the hover rung
+   standing, the press rung never
+   built — while its grounding shadow
+   deepened beside it as the control.
+   The press step is priced against
+   the hover rung: +.2px, the same
+   increment 880 took over the rest,
+   to 1.25px, stated after 880 so the
+   press wins the tie. No clock is
+   stated: diag45 reads the headline's
+   standing transition at .18s, which
+   carries the step. */
+body.t-gloss .era-gloss:active h1{letter-spacing:1.25px}
+
+/* ===== PASS 887 — the news title takes its hover rung =====
+   Bench, diag45 D: the title's ladder
+   read .5px at rest and band hover,
+   .85px at the verified band press
+   (the batch-28 letterpress at 6082)
+   — the hover rung was never built,
+   the one sec-head batch 44's six
+   rungs did not cover. It stands at
+   .65px, the ladder's midpoint step,
+   the band guarded :not(:active) so
+   the press keeps its own state (the
+   batch-42 tie lesson); its clock at
+   6291 already carries letter-spacing. */
+body.t-gloss .era-news:hover:not(:active) .sec-title{letter-spacing:.65px}
+
+/* ===== PASS 888 — the scrap headings track out on band hover =====
+   Bench, diag45 E: the headings'
+   tracking read 'normal' at rest, band
+   hover and band press — flat in every
+   state at 23px, while their rust glow
+   ladder stepped beside it (598/599,
+   re-proven as controls). The pair
+   opens them at the stat figures'
+   proportion for their size: .3px as
+   the band wakes. The headings' clock
+   (the standing restate at 6867)
+   restates in full with letter-spacing
+   added. */
+body.t-gloss .era-medieval .scrap h3{transition:background-size .3s ease,color .3s ease,text-shadow .2s ease,letter-spacing .2s ease}
+body.t-gloss .era-medieval:hover .scrap h3{letter-spacing:.3px}
+
+/* ===== PASS 889 — the headings open further at the band press =====
+   Pass 888's press step: .5px while
+   the hand is down on the band. */
+body.t-gloss .era-medieval:active .scrap h3{letter-spacing:.5px}
+
+/* ===== PASS 890 — the study button tracks out on band hover =====
+   Bench, diag45 E: the button's
+   tracking held .5px through verified
+   band hover and press, its shadow
+   ladder stepping beside it as the
+   control. Its own hover opens to
+   .9px (586); the band steps sit under
+   it, the button held out while the
+   hand is on it so 586 keeps its own
+   state: .65px as the band wakes. Its
+   clock at 6698 already carries
+   letter-spacing. */
+body.t-gloss .era-medieval:hover .btn:not(:hover){letter-spacing:.65px}
+
+/* ===== PASS 891 — the button opens further at the band press =====
+   Pass 890's press step: .8px while
+   the hand is down on the band, still
+   under 586's .9px, the pressed button
+   stood down by the same guards. */
+body.t-gloss .era-medieval:active .btn:not(:hover):not(:active){letter-spacing:.8px}
+
+/* ===== PASS 892 — the door buttons track out on band hover =====
+   Bench, diag45 F: the buttons'
+   tracking held .26px through verified
+   band hover and press, while their
+   glow ladder stepped beside it
+   (698/699, re-proven as controls).
+   Their own hover opens wide — .14em
+   at line 755 — so the band steps ride
+   698's guard shape, the worked door
+   held out: .4px as the band wakes.
+   The buttons' clock (the standing
+   restate at 6897) restates in full
+   with letter-spacing added. */
+body.t-gloss .era-fallout .door .btn{transition:box-shadow .2s ease,filter .15s ease,text-shadow .2s ease,letter-spacing .2s ease}
+body.t-gloss .era-fallout:hover .door:not(:hover) .btn{letter-spacing:.4px}
+
+/* ===== PASS 893 — the buttons open further at the band press =====
+   Pass 892's press step: .55px while
+   the hand is down on the band, on
+   699's guard shape. */
+body.t-gloss .era-fallout:active .door:not(:hover) .btn{letter-spacing:.55px}
+
+/* ===== PASS 894 — the machines note takes its halo's hover rung =====
+   Bench, diag45 H: the note's shadow
+   read none at rest and band hover,
+   9px at .4 at the verified band press
+   (546) — the hover rung was never
+   built, though its tracking ladder
+   completed both rungs (875/593). The
+   rung stands at the ladder's
+   midpoint, 5px at .2, the band
+   guarded :not(:active) so 546's
+   press keeps its own state (the
+   batch-42 tie lesson); its clock at
+   6792 already carries text-shadow. */
+body.t-gloss .era-source:hover:not(:active) .sec-note{text-shadow:0 0 5px rgba(255,255,255,.2)}
+
+/* ===== PASS 895 — the terminal links track out on band hover =====
+   Bench, diag45 A: the links' tracking
+   read 'normal' at rest, band hover
+   and band press — flat at the band
+   states, while their glow ladder
+   stepped beside it (9387/9388,
+   re-proven as controls) and their own
+   press opens to .05em (575, re-proven
+   at .7px in diag45's own-press read).
+   The band steps sit under 575: .3px
+   as the band wakes, on the labels'
+   guard shape (881). Their clock at
+   7532 already carries letter-spacing. */
+body.t-gloss .era-teletext:hover .term li:not(:hover) a{letter-spacing:.3px}
+
+/* ===== PASS 896 — the links open further at the band press =====
+   Pass 895's press step: .5px while
+   the hand is down on the footer
+   ground, still under 575's .7px on
+   the pressed row, which the guards
+   keep sovereign. */
+body.t-gloss .era-teletext:active .term li:not(:hover):not(:active) a{letter-spacing:.5px}
+
+/* ===== PASS 897 — the task label tracks out on band hover =====
+   Bench, diag45 B: the taskbar label's
+   tracking read 'normal' at rest, band
+   hover and band press — flat in every
+   state, while its shadow (8853/8864)
+   and filter (819/820) ladders stepped
+   beside it as controls. The pair
+   opens it a step as the band wakes:
+   .25px, on 8853's guard shape. The
+   label's clock (the standing restate
+   at 8851) restates in full with
+   letter-spacing added. */
+body.t-gloss .era-xp .xp-task{transition:box-shadow .18s ease,filter .18s ease,text-shadow .18s ease,letter-spacing .18s ease}
+body.t-gloss .era-xp:hover .xp-task:not(:hover){letter-spacing:.25px}
+
+/* ===== PASS 898 — the label opens further at the band press =====
+   Pass 897's press step: .4px while
+   the hand is down on the band, on
+   8864's guard shape. */
+body.t-gloss .era-xp:active .xp-task:not(:hover){letter-spacing:.4px}
+
+/* ===== PASS 899 — the scrap copy tracks out on band hover =====
+   Bench, diag45 E: the copy's tracking
+   read 'normal' at rest, band hover
+   and band press — flat at the band
+   states, while its warmth ladder
+   stepped beside it (616's shadow
+   pair). The pair opens the body copy
+   a step as the band wakes: .2px. The
+   entry-no is excluded — its own
+   ladder keeps its words — and the
+   stamps inside the copy keep theirs
+   (their rules set tracking directly,
+   over inheritance). The clock at
+   7098 already carries letter-spacing. */
+body.t-gloss .era-medieval:hover .scrap p:not(.entry-no){letter-spacing:.2px}
+
+/* ===== PASS 900 — the copy opens further at the band press =====
+   Pass 899's press step: .35px while
+   the hand is down on the band. */
+body.t-gloss .era-medieval:active .scrap p:not(.entry-no){letter-spacing:.35px}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
