@@ -8282,3 +8282,314 @@ head, cta, src, note all 0s).
       sweeps, press feel, the swap
       flash's feel on a real click,
       live deck behaviour.
+
+## Batch 31 — passes 601–620
+
+Census (rig ~/workspace/.plprobe31,
+diag31 / diag31b / census31, after31 /
+after31b): the batch-30 continuation's
+queue — the medieval .btn keyboard-
+activation diag (its last engagement
+idea), the pip-sb name with selector
+discovery first, the door h3 tracking
+and door p at door states via the
+ITEMS method, the brutal cell b press
+tracking — plus a fresh seventeen-
+probe bench (census31 D0–D16).
+Evidence discipline (the batches
+29/30 lesson held throughout: every
+press proof retried on verified
+engagement; the queue's first item
+closed with NO pass; two after
+failures were real, diagnosed, and
+fixed or re-proven):
+
+- THE MEDIEVAL .btn PRESS IS DECLARED
+  RIG-UNPROVABLE; THE QUEUE ITEM
+  CLOSES. diag31's keyboard diag, the
+  item's last idea: the button is a
+  real link (A, href study.html,
+  tabIndex 0) and focus() engages
+  :focus-visible cleanly — but Space
+  held 0/3 and Enter held 0/3, :active
+  never matched in any sample. With
+  diag30's mouse record (0/12) the
+  press has now failed three dedicated
+  diags across three mechanisms. No
+  press pass was taken or ever will be
+  on this evidence. (One rig note:
+  diag31's Enter series navigated the
+  page to study.html — Enter fires an
+  anchor's click on keydown — which
+  voided that run's Q2–Q5; they were
+  re-run clean as diag31b.) What the
+  keyboard DID prove is a flat channel
+  of its own: under :focus-visible the
+  button read byte-identical to rest.
+  Taken as 619/620 — the keyboard hand
+  now gets the button's waking state.
+- THE PIP-SB NAME, DISCOVERED. The
+  bar is .pip-statusbar (census30
+  C15's .pip-sb-row guess never
+  existed). diag31b + census31 D0:
+  the name's shadow family is complete
+  (7px/.5 at bar hover, 11px/.7 at
+  bar press, via the device rules);
+  its tracking held 1.5px in every
+  state read. Taken as 601/602 at the
+  device's states.
+- THE DOOR, READ WHOLE (diag31b,
+  ITEMS live, door press verified).
+  h3: ink and fringe step, tracking
+  normal in all three states —
+  603/604. p: ink steps at hover, the
+  stack gains its fourth layer at the
+  press, but the bloom read identical
+  at hover and tracking read normal
+  everywhere — 605 (bloom at hover,
+  press stack restated after it),
+  606/607 (tracking).
+- THE CELL FIGURE, AT LAST (diag31b,
+  cell press verified). Colour and
+  burn step; tracking held -2px in
+  every state since census30 C5.
+  Taken as 608.
+- after31 ran 37/42. 610/611 failed
+  on a REAL cascade tie: the header
+  sheet's .cta-row .reroll sets
+  letter-spacing:.05em at (0,4,1)
+  and loads later (section-header:356)
+  — pass 572's exact mechanism.
+  Rescoped through .cta-row at
+  (0,5,1); after31b re-proved both.
+  619/620's first read failed on the
+  rig, not the rules: script focus()
+  after a mouse-heavy session read
+  :focus-visible false (diag31's
+  fresh page had read it true).
+  after31b's real-Tab walk (genuine
+  keyboard modality) reached the
+  button and matched :focus-visible
+  in-read; both passes proven there.
+- census31 kills (already treated /
+  no element / no channel): brutal
+  sec-title and news entry-no and
+  source card badge and source card
+  name (null — no such elements);
+  teletext term span (its colour,
+  glow and tracking all step — the
+  prompt's family, complete); brutal
+  cell own (inverts and sinks; its
+  text channels are the b/span
+  families'); pip-list press (flat —
+  became 618); the brutal counter-
+  strip (every channel flat at band
+  hover and the verified band press,
+  BUT its letter-spacing inherits
+  into its cells, whose families are
+  treated — benched for batch 32
+  with the caution, no blunt pass);
+  the gloss CTA at band states (flat
+  — benched with the counter-strip;
+  whether a button should answer its
+  band at all is a judgment call for
+  the next census, its own states
+  are treated).
+
+Queue verdicts:
+
+1. Medieval .btn press — DIAG DONE
+   (diag31 keyboard), ITEM CLOSED as
+   rig-unprovable (above). No press
+   pass. The focus family opened in
+   its place (619/620).
+2. Pip-sb name — DISCOVERY DONE
+   (.pip-statusbar), passes taken
+   (601/602).
+3. Door h3 tracking — DONE (603/604).
+4. Door p at door states — DONE
+   (605–607).
+5. Brutal cell b press tracking —
+   DONE (608).
+6. Fresh bench (census31) — DONE:
+   readout name press tracking (609),
+   reroll tracking pair (610/611),
+   row name hover light (612), row
+   no press tracking (613), card copy
+   and rule grounds (614/615), scrap
+   copy hover warmth (616), list well
+   glow pair (617/618).
+7. Machines/scrap focus families —
+   still owner-gated, ledgered specs
+   stand.
+8. Pass 287 — tagline-gated.
+9. Dead-selector cleanup — the
+   sheets' owners' (web2:451 excluded
+   — alive).
+10. study.html retag — the study
+    lane's.
+11. Era-doors .no bar and door-card
+    headings — closed while the sheen
+    fix stands.
+12. Pip-Boy tab press layering (pass
+    366) — the device owner's call.
+13. The burst stays dead while
+    xmb-ui.css:136 stands.
+
+Passes:
+- 601 PROVEN — pip-sb name at device
+  hover: letter-spacing 1.5px to
+  1.85px; the clock restate adds
+  letter-spacing to the 4404 clock.
+- 602 PROVEN — pip-sb name at the
+  device press: to 2.2px, the shadow
+  family's own step measure.
+- 603 PROVEN — door h3 at door hover:
+  letter-spacing normal to .3px; the
+  clock restate adds letter-spacing
+  to the pass at 4139's clock.
+- 604 PROVEN — door h3 at the door
+  press: to .65px (after31's settled
+  read under the verified press).
+- 605 PROVEN — door p at door hover:
+  the green bloom layer 0 0 4px/.32
+  to 0 0 6px/.45, fringe verbatim;
+  the 4-layer press stack restated
+  after it and re-proven in the same
+  read. Clock new to the element in
+  this sheet.
+- 606 PROVEN — door p at door hover:
+  letter-spacing normal to .2px;
+  605's clock carries it.
+- 607 PROVEN — door p at the door
+  press: to .45px.
+- 608 PROVEN — brutal cell b at the
+  cell press: letter-spacing -2px to
+  -1.4px; the clock restate writes
+  the full clock (colour 2900, shadow
+  5592) plus letter-spacing; the
+  press burn re-proven beside it.
+- 609 PROVEN — readout name at the
+  row press: letter-spacing 1.1px to
+  1.5px (census31 D4: the hover's
+  step held under the verified
+  press).
+- 610 PROVEN — reroll on hover:
+  letter-spacing .8px to 1.05px;
+  scoped through .cta-row after
+  after31's tie (above); the clock
+  restate adds text-shadow and
+  letter-spacing.
+- 611 PROVEN — reroll at its press:
+  to 1.3px (after31b, rescoped).
+- 612 PROVEN — pip row name at row
+  hover: text-shadow none to 0 0 6px
+  rgba(125,255,138,.3), scoped
+  :hover:not(:active) so 5110's press
+  burn keeps the last word —
+  re-proven in the same read.
+- 613 PROVEN — pip row no at the row
+  press: letter-spacing 1px to
+  1.4px; the clock restate adds
+  letter-spacing to the 4361 clock.
+- 614 PROVEN — xp card p at card
+  hover: text-shadow none to 0 0 8px
+  rgba(37,107,30,.35); clock new to
+  the element in this sheet. Built
+  on the hover — the card press
+  stayed unproven in census31.
+- 615 PROVEN — xp card .line at card
+  hover: text-shadow none to 0 0 7px
+  rgba(18,48,63,.35); the clock
+  restate adds text-shadow to the
+  pass at 6167's clock.
+- 616 PROVEN — medieval scrap p at
+  scrap hover: text-shadow none to
+  0 0 8px rgba(146,64,14,.4); the
+  press burn (10px/.6) restated
+  after it and re-proven.
+- 617 PROVEN — pip-list at device
+  hover: box-shadow none to inset
+  0 0 18px rgba(125,255,138,.16);
+  clock new to the element in this
+  sheet.
+- 618 PROVEN — pip-list at the
+  device press: to inset 0 0 26px
+  rgba(125,255,138,.24) (census31
+  D16's press verified, every
+  channel flat).
+- 619 PROVEN — medieval .btn at
+  :focus-visible: text-shadow none
+  to 0 0 8px rgba(255,176,0,.45)
+  (585's hover light), proven by
+  after31b's real-Tab walk with
+  :focus-visible matched in-read.
+- 620 PROVEN — medieval .btn at
+  :focus-visible: letter-spacing
+  .5px to .9px (586's hover
+  measure), same proof.
+
+Reduced motion: three new clocks
+joined the kill list (door p, card
+p, pip-list — batch-31 additions to
+the transition:none group); the rest
+ride standing entries (sb-name,
+door h3, cell b, readout name,
+reroll, row name/no, card line,
+scrap p, medieval .btn). RM-emulated
+reads in after31 prove the new
+clocks at 0s with the sb-name's
+device-hover tracking still applying
+instantly.
+
+## Continuation state — after batch 31
+- Next pass number: 621.
+- Batch 32 candidate queue, ranked:
+  1. The brutal counter-strip — every
+     channel flat (census31 D2), but
+     its letter-spacing inherits into
+     treated cell families. Diag
+     first: find the strip's own text
+     or label element and treat that,
+     or find an inheritance-safe
+     channel. No blunt strip pass.
+  2. The gloss CTA at band states —
+     flat in census31 D14 while the
+     kicker and hero-sub answer the
+     band. Judge honestly whether a
+     button answers its band; if yes,
+     one channel, scoped like 610's
+     (.cta-row, (0,5,1) or above).
+  3. The XP card press — pressRetry
+     never engaged the card in
+     census31 (D3/D10 probes); 614/615
+     were built on the hover. One
+     dedicated diag aiming at the
+     card's own ground away from its
+     links (the ITEMS lesson), or the
+     card family stays hover-only and
+     the item closes.
+  4. Machines/scrap focus families —
+     still owner-gated, ledgered specs
+     stand.
+  5. Pass 287 — tagline-gated.
+  6. Dead-selector cleanup with the
+     sheets' owners (web2:451 excluded
+     — alive).
+  7. study.html retag — the study
+     lane's.
+  8. The era-doors .no bar and door
+     cards' headings stay closed
+     territory while the sheen fix
+     stands.
+  9. The Pip-Boy tab press layering
+     (pass 366 vs pipboy.css load
+     order) — the device owner's
+     call, ledgered since batch 24.
+  10. The burst stays dead while
+      xmb-ui.css:136 stands.
+  11. Lived checks remain Darek's:
+      true 390px widths, real mouse
+      sweeps, press feel, the swap
+      flash's feel on a real click,
+      live deck behaviour.
