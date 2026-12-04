@@ -50,5 +50,5 @@ Standing ledger unchanged: machines rows + medieval scraps focus families owner-
 
 ## Ship record
 
-- Code + harness: `5c5545f`; log: pending (branch polish-loop). Merge to main via a clean detached worktree; the main checkout's uncommitted files and the unstaged `work/wildclash.html` modification, and this worktree's pre-existing `work95-captures/*.png` modifications, were never touched. All commits authored darek225.
-- Live proof: pending the merge push. Deploy inspection from the VM remains unavailable (stored Vercel CLI token invalid); production bytes are the verification, per the standing rule.
+- Code + harness: `5c5545f`; log + report: `3bb78e5` (branch polish-loop). Merge to main via a clean detached worktree (merge commit `38dfe00`); the main checkout's uncommitted files and the unstaged `work/wildclash.html` modification, and this worktree's pre-existing `work95-captures/*.png` modifications, were never touched. All commits authored darek225.
+- Live proof: production `assets/polish-loop.css` returned sha256 `d7c12407…`, byte-identical to the shipped file; home 200. No deploy stall this batch: the poll matched on its first cycle after the merge push. Deploy inspection from the VM remains unavailable (stored Vercel CLI token invalid); production bytes are the verification, per the standing rule.
