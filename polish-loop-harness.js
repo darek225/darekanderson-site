@@ -1375,5 +1375,43 @@ ok("batch-42 touched clocks die under reduced motion (span, b, entry no/head/p/b
   && rm.includes("body.t-gloss .era-xp .card .badge,")
   && rm.includes("body.t-gloss .era-fallout .pip-readout-head,"));
 
+/* ---------- batch 43: session rows colour + glow pairs (queue head census: #a9e8ae/none flat at verified band states from device-free ground, DATA pane witnessed by rects) + session box border pair (halfway/full on the box's own ladder) + pane-title glow pair (session title scoped out, 791/792 sovereign) + selected-number tracking pair (clock restated with letter-spacing) + door-number glow pair (row family sovereign) + card line band ground pair (box-shadow judged NO PASS: a block shadow on the copy paragraph invents a sub-panel; the honest text-shadow ground was flat at band states) + open-link filter pair (clock restated with filter) + terminal border pair (container judgment: the box owns its ground, pass3's double border is its furniture; clock restated with border-color) + stat figure tracking pair (queue's designer's-eye test passed at 26px; clock restated with letter-spacing). Rig findings: kit.js can execute seconds after nav, so the veil protocol witnesses kit's once() key before trusting an absence; a tall DATA pane fills the ground scan's window, so the fallout ground shifts the band down 150px ---------- */
+ok("session rows wake at the halfway ink on band hover, device + hovered row held out (pass 841)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-session-row:not(:hover){color:#baf1c0}"));
+ok("session rows stand lit at the band press, pressed row held out (pass 842)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-session-row:not(:hover):not(:active){color:#c9f5cd}"));
+ok("session rows glow at the title's low rung on band hover (pass 843)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-session-row:not(:hover){text-shadow:0 0 5px rgba(125,255,138,.3)}"));
+ok("session rows burn at the band press, under 792's title measure (pass 844)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-session-row:not(:hover):not(:active){text-shadow:0 0 8px rgba(125,255,138,.48)}"));
+ok("no band letter-spacing rule on the session rows (tracking held 1px in the census, untouched)", !/\.era-fallout:(?:hover|active) [^{]*\.pip-session-row[^{]*\{[^}]*letter-spacing/.test(css));
+ok("session box border takes the halfway ink on band hover, device + box held out (pass 845)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-session:not(:hover){border-color:#436c43}"));
+ok("session box border stands at its own hover ink at the band press, pressed box held out (pass 846)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-session:not(:hover):not(:active){border-color:#4c7a4c}"));
+ok("pane titles glow on band hover, session title scoped out so 791 stands (pass 847)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-pane-title:not(.pip-session-title):not(:hover){text-shadow:0 0 5px rgba(125,255,138,.3)}")
+  && css.includes(".era-fallout:hover .pip-session-title:not(:hover){text-shadow:0 0 5px rgba(125,255,138,.3)}"));
+ok("pane titles burn at the band press at 792's measure (pass 848)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-pane-title:not(.pip-session-title):not(:hover){text-shadow:0 0 8px rgba(125,255,138,.5)}"));
+ok("selected number clock restated in full with letter-spacing added (pass 849 clock)", css.includes(".era-fallout .pip-sb-sel-no{transition:text-shadow .15s ease,letter-spacing .15s ease}"));
+ok("selected number opens on band hover, device held out (pass 849)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-sb-sel-no{letter-spacing:1.7px}"));
+ok("selected number opens further at the band press (pass 850)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-sb-sel-no{letter-spacing:1.9px}"));
+ok("door numbers glow on band hover, device + worked row held out (pass 851)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-row:not(:hover) .pip-row-no{text-shadow:0 0 5px rgba(255,176,0,.3)}"));
+ok("door numbers burn at the band press, pressed row held out, under 4589 (pass 852)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-row:not(:hover):not(:active) .pip-row-no{text-shadow:0 0 8px rgba(255,176,0,.48)}"));
+ok("card line grounds on band hover, worked card held out, under 615 (pass 853)", css.includes(".era-xp:hover .card:not(:hover) .line{text-shadow:0 0 6px rgba(18,48,63,.18)}"));
+ok("card line ground deepens at the band press, pressed card held out (pass 854)", css.includes(".era-xp:active .card:not(:hover):not(:active) .line{text-shadow:0 0 7px rgba(18,48,63,.28)}"));
+ok("no band box-shadow rule on the card line (block shadow on copy = invented sub-panel, batch 43 judgment)", !/\.era-xp:(?:hover|active) [^{]*\.line\{[^}]*box-shadow/.test(css));
+ok("open link clock restated in full with filter added (pass 855 clock)", css.includes(".era-xp .card .open{transition:transform .2s ease,color .15s ease,letter-spacing .18s ease,filter .15s ease}"));
+ok("open links brighten on band hover, worked card held out (pass 855)", css.includes(".era-xp:hover .card:not(:hover) .open{filter:brightness(1.06)}"));
+ok("open links brighten further at the band press, pressed card held out (pass 856)", css.includes(".era-xp:active .card:not(:hover):not(:active) .open{filter:brightness(1.1)}"));
+ok("terminal clock restated in full with border-color added (pass 857 clock)", css.includes(".era-teletext .term{transition:box-shadow .2s ease,border-color .2s ease}"));
+ok("terminal border brightens on band hover on 779's shape (pass 857)", css.includes(".era-teletext:hover .term{border-color:rgb(64,64,255)}"));
+ok("terminal border seats at the band press with 780's shadow (pass 858)", css.includes(".era-teletext:active .term{border-color:rgb(0,0,180)}"));
+ok("stat figure clock restated in full with letter-spacing added (pass 859 clock)", css.includes(".era-gloss .stat b{transition:color .16s ease,text-shadow .2s ease,letter-spacing .2s ease}"));
+ok("stat figures open on band hover, worked + keyboard-held stats stood down on 7821's guards (pass 859)", css.includes(".era-gloss:hover .stats .stat:not(:hover):not(:focus-visible) b{letter-spacing:.4px}"));
+ok("stat figures open further at the band press on 7829's guards (pass 860)", css.includes(".era-gloss:active .stats .stat:not(:hover):not(:focus-visible) b{letter-spacing:.7px}"));
+ok("batch-43 touched clocks die under reduced motion (session row/box, pane title, sel-no, row-no, line, open, term, stat b)", rm.includes("body.t-gloss .era-fallout .pip-session-row,")
+  && rm.includes("body.t-gloss .era-fallout .pip-session,")
+  && rm.includes("body.t-gloss .era-fallout .pip-pane-title,")
+  && rm.includes("body.t-gloss .era-fallout .pip-sb-sel-no,")
+  && rm.includes("body.t-gloss .era-fallout .pip-row-no,")
+  && rm.includes("body.t-gloss .era-xp .card .line{transition:none!important}")
+  && rm.includes("body.t-gloss .era-xp .card .open,")
+  && rm.includes("body.t-gloss .era-teletext .term{transition:none!important}")
+  && rm.includes("body.t-gloss .era-gloss .stat b,"));
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

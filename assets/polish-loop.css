@@ -9750,6 +9750,241 @@ body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-readout-head{lette
    letter-spacing .18s) carries it. */
 body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) .pip-entry-no{letter-spacing:1.3px}
 
+/* ===== PASS 841 — the session rows wake on band hover =====
+   Queue head, census first (diag43, DATA pane
+   opened by the tab's click() and witnessed by
+   rects — pane 682px, three rows from a seeded
+   trail): the session log's rows held every
+   channel flat through the verified band hover
+   and band press from device-free ground —
+   colour #a9e8ae, background transparent,
+   shadow none, tracking 1px — while their own
+   family stands above them (441's brightened
+   ink, 4826's hover ink #c9f5cd, 4839's press
+   glow). The band now wakes them at the low
+   rung: the halfway ink #baf1c0, 827's entry
+   value read across to the log, guarded
+   through the device and off the hovered row
+   so 4826 keeps its word under the pointer.
+   The rows' standing clock union (4838:
+   colour .15s) carries it. */
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-session-row:not(:hover){color:#baf1c0}
+
+/* ===== PASS 842 — the session rows stand lit at the band press =====
+   Pass 841's press step: the full lit ink
+   #c9f5cd while the hand is down on the band —
+   the same value 493 gives the unpressed rows
+   at the session box's own press, reached by
+   the band's road on 828's precedent, the
+   pressed row held out so 4839's family keeps
+   its place. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-session-row:not(:hover):not(:active){color:#c9f5cd}
+
+/* ===== PASS 843 — the session rows glow on band hover =====
+   Same census: the rows' shadow held none
+   through both band states. They take the
+   session title's low green rung (791: 5px at
+   .3) as the band wakes, on 841's guard shape.
+   The rows' clock union (4838) already carries
+   text-shadow .15s beside the colour. */
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-session-row:not(:hover){text-shadow:0 0 5px rgba(125,255,138,.3)}
+
+/* ===== PASS 844 — the session rows burn at the band press =====
+   Pass 843's press step: 8px at .48 while the
+   hand is down on the band, a breath under
+   792's title burn (.5) as the rows sit below
+   the title in the pane's order, the pressed
+   row held out so its own 7px at .5 (4839)
+   keeps its word. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-session-row:not(:hover):not(:active){text-shadow:0 0 8px rgba(125,255,138,.48)}
+
+/* ===== PASS 845 — the session box border wakes on band hover =====
+   Same census: the session box's border held
+   its resting #3a5f3a through both band states
+   while its own hover (4861: #4c7a4c with the
+   14px glow) and press (5122: #5c8a5c) stand
+   above it. The band takes the halfway border
+   #436c43 — the exact midpoint of the rest and
+   hover inks — guarded through the device and
+   off the box itself. The box's standing clock
+   (4860: border-color .15s) carries it. */
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-session:not(:hover){border-color:#436c43}
+
+/* ===== PASS 846 — the session box border stands at the band press =====
+   Pass 845's press step: the box's own hover
+   border #4c7a4c while the hand is down on the
+   band, reached by the band's road; a press
+   landing on the box itself stands this rung
+   down by its guards and 5122 rules there. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-session:not(:hover):not(:active){border-color:#4c7a4c}
+
+/* ===== PASS 847 — the pane titles glow on band hover =====
+   Same census: the DATA pane's first title
+   (DOOR LOG) held its shadow at none through
+   both band states while its tracking stepped
+   beside it (7862/7869, re-proven as controls)
+   and its sibling, the session title, already
+   owns a band glow pair (791/792). The plain
+   pane titles now take the same low rung —
+   5px at .3 in their green — scoped off the
+   session title so 791 keeps its register,
+   guarded through the device. The titles'
+   standing clock union (7861: text-shadow
+   .15s) carries it. */
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-pane-title:not(.pip-session-title):not(:hover){text-shadow:0 0 5px rgba(125,255,138,.3)}
+
+/* ===== PASS 848 — the pane titles burn at the band press =====
+   Pass 847's press step: 8px at .5 while the
+   hand is down on the band, 792's measure, so
+   every title in the pane shares one register
+   at the press. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-pane-title:not(.pip-session-title):not(:hover){text-shadow:0 0 8px rgba(125,255,138,.5)}
+
+/* ===== PASS 849 — the selected number opens on band hover =====
+   Same census: the status bar's selected-door
+   number held its 1.5px tracking through both
+   band states while its glow pair stepped
+   beside it (8899/8909, controls) and its
+   sibling, the selected name, already owns a
+   band tracking ladder (789/790). The number
+   now opens a step as the band wakes — 1.7px,
+   a breath under the name's rungs as the
+   junior cell. The clock restate adds
+   letter-spacing .15s to the number's
+   standing text-shadow clock (4936), restated
+   in full here. */
+body.t-gloss .era-fallout .pip-sb-sel-no{transition:text-shadow .15s ease,letter-spacing .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-sb-sel-no{letter-spacing:1.7px}
+
+/* ===== PASS 850 — the selected number opens further at the band press =====
+   Pass 849's press step: 1.9px while the hand
+   is down on the band, still under the name's
+   press measure, the junior cell keeping its
+   place in the bar's order. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-sb-sel-no{letter-spacing:1.9px}
+
+/* ===== PASS 851 — the door numbers glow on band hover =====
+   Same census: the STAT pane's door numbers
+   held their shadow at none through both band
+   states, under their own row family (4362:
+   7px at .55 at row hover; 4589: 10px at .8 at
+   row press). The band warms them at the low
+   rung — 5px at .3 in their amber, 823's
+   measure read across to the list — guarded
+   through the device and off the worked row.
+   The number's standing clock union (7053:
+   text-shadow .15s) carries it. */
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-row:not(:hover) .pip-row-no{text-shadow:0 0 5px rgba(255,176,0,.3)}
+
+/* ===== PASS 852 — the door numbers burn at the band press =====
+   Pass 851's press step: 8px at .48 while the
+   hand is down on the band, under the row
+   press's 10px at .8, the pressed row held
+   out so 4589 keeps its word. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-row:not(:hover):not(:active) .pip-row-no{text-shadow:0 0 8px rgba(255,176,0,.48)}
+
+/* ===== PASS 853 — the card line grounds on band hover =====
+   Queue item 2, census first (diag43): the XP
+   card line's box-shadow held none at rest,
+   band hover and band press — and the box
+   channel is judged NO PASS: a block shadow
+   on the copy paragraph would draw a rectangle
+   edge around the text block inside the card,
+   an invented sub-panel; boxes take box
+   shadows in this program, text takes grounds.
+   The line's honest channel is its text-shadow
+   ground (615's family: 7px at .35 at card
+   hover, 629's 8px at .5 at card press), and
+   that channel read flat at the band states.
+   The band now lays the low ground — 6px at
+   .18 in the line's own ink — the worked card
+   held out. The line's standing clock union
+   (7264: text-shadow .18s) carries it. */
+body.t-gloss .era-xp:hover .card:not(:hover) .line{text-shadow:0 0 6px rgba(18,48,63,.18)}
+
+/* ===== PASS 854 — the card line ground deepens at the band press =====
+   Pass 853's press step: 7px at .28 while the
+   hand is down on the band, under 629's card
+   press ground, the pressed card held out. */
+body.t-gloss .era-xp:active .card:not(:hover):not(:active) .line{text-shadow:0 0 7px rgba(18,48,63,.28)}
+
+/* ===== PASS 855 — the card open links brighten on band hover =====
+   Same census: the cards' OPEN links held
+   their filter at none through both band
+   states while their tracking stepped beside
+   them (7515/7519, controls). The band now
+   brightens them a quiet step, 1.06 — 829's
+   entry-button measure read across to the
+   cards' own call to action — the worked card
+   held out. The clock restate adds filter
+   .15s to the link's standing union (7514),
+   restated in full here. */
+body.t-gloss .era-xp .card .open{transition:transform .2s ease,color .15s ease,letter-spacing .18s ease,filter .15s ease}
+body.t-gloss .era-xp:hover .card:not(:hover) .open{filter:brightness(1.06)}
+
+/* ===== PASS 856 — the open links brighten further at the band press =====
+   Pass 855's press step: brightness(1.1) while
+   the hand is down on the band, 830's measure,
+   the pressed card held out. */
+body.t-gloss .era-xp:active .card:not(:hover):not(:active) .open{filter:brightness(1.1)}
+
+/* ===== PASS 857 — the terminal border brightens on band hover =====
+   Queue item 3, the container judgment
+   (diag43): unlike the gloss stats strip
+   (batch 34's no-pass — type on hero ground,
+   no ground of its own), the terminal box
+   owns its ground outright: a black field
+   inside a 4px double blue border (pass3),
+   with a treated shadow ladder (779/780,
+   re-proven as controls). Its border colour
+   is the container's own furniture and it
+   held flat rgb(0,0,255) through both band
+   states. The border now brightens a step as
+   the band wakes — rgb(64,64,255) — on 779's
+   selector shape. The clock restate adds
+   border-color .2s to the box's standing
+   shadow clock (5894), restated in full. */
+body.t-gloss .era-teletext .term{transition:box-shadow .2s ease,border-color .2s ease}
+body.t-gloss .era-teletext:hover .term{border-color:rgb(64,64,255)}
+
+/* ===== PASS 858 — the terminal border seats at the band press =====
+   Pass 857's press step: the border deepens
+   to rgb(0,0,180) while the hand is down on
+   the band, seating with the box's own shadow
+   (780: 2px at .32) — the frame dims as the
+   box presses in, one gesture in two
+   channels. */
+body.t-gloss .era-teletext:active .term{border-color:rgb(0,0,180)}
+
+/* ===== PASS 859 — the stat figures open on band hover =====
+   Queue item 4, census first (diag43): the
+   gloss figures' tracking read 'normal'
+   through both band states while their glow
+   ladder stepped beside them (7950/7561,
+   controls) — the last flat channel on the
+   band's largest type (26px in the current
+   layout). The designer's-eye test the queue
+   set: at 26px a .4px loosening is the same
+   proportion the sources took at their size
+   (832: +.16px on ~11px), and it lands beside
+   a glow step the eye already reads, so the
+   numerals visibly breathe as the band wakes.
+   Taken: .4px on band hover, on 7821's guard
+   shape (the worked and keyboard-held stats
+   stood down). The clock restate adds
+   letter-spacing .2s to the figure's standing
+   union (1950), restated in full here. */
+body.t-gloss .era-gloss .stat b{transition:color .16s ease,text-shadow .2s ease,letter-spacing .2s ease}
+body.t-gloss .era-gloss:hover .stats .stat:not(:hover):not(:focus-visible) b{letter-spacing:.4px}
+
+/* ===== PASS 860 — the stat figures open further at the band press =====
+   Pass 859's press step: .7px while the hand
+   is down on the band, the same proportion
+   as the sources' press step (833), the
+   worked stat held out on 7829's guard
+   shape. */
+body.t-gloss .era-gloss:active .stats .stat:not(:hover):not(:focus-visible) b{letter-spacing:.7px}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
