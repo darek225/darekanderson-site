@@ -1681,5 +1681,54 @@ ok("batch-49 touched clocks die under reduced motion (btn-ghost, stat, news titl
   && rm.includes("body.t-gloss .btn,body.t-gloss .reroll,")
   && rm.includes("body.t-gloss .era-source .sec-title,body.t-gloss .era-xp .sec-title,"));
 
+/* ---------- batch 50: source sec-note filter pair (queue head: flat in diag49b with the readout exclusion lifted and re-confirmed flat in diag50; priced against the readout wash kill — a leaf line outside the readout is the pane title's posture; clock restated with filter) + gloss kicker filter pair (queue item 2: flat in diag49 + diag50 while colour/tracking/glow stepped; its ::after cursor is its only child surface and owns no filter family; clock restated with filter) + pip-entry box-shadow pair (queue item 4: shadow none at band states in diag49 + diag50 with the ITEMS pane opened by click() and aria-selected witnessed; the filter channel is its cta child's, killed in batch 49, shadow is a separate question and the row owns its ground; the winning clock at 7329 already carries box-shadow, no restate; its own hover/press own background, a different channel, so no guard) + entry-no box-shadow pair (queue item 5: shadow is not the filter channel batch 49 killed; the tab is a physical chip with surface and border, a box that owns its ground; clock restated with box-shadow) + doors door border press rung (queue item 6, doors half: border read in depth — 2px outset, every side white at rest, hover and held press, so no brighten rung exists; the press-only seat steps the bezel colour down to the face silver with an !important step over pass3's !important lock; clock restated with border-color) + taskbar lit-edge press rung (queue item 6, tray half RETARGETED: diag50 read the tray's four sides in depth — border-top style none, width 0, the white colour a phantom channel; its one painted border is the left hairline at rgba(0,30,90,.5), not white-max; the white-max edge lives on the taskbar's inset box-shadow at pass3:781, flat at band states, so the press seat lands there; new clock stated, taskbar joins the RM kill list this batch) + news sec-note pair + medieval sec-note pair + xp sec-title pair + xp sec-note pair (bench, diag50: all flat, leaf lines/headings on the 959 posture, clocks restated with filter) + fallout sec-title pair (bench, diag50b: flat; alive-crt animates its opacity, a separate channel, on the 967 precedent; clock restated with filter). Kills: hero-sub filter (queue item 3, priced out: a multi-line text BLOCK, not a leaf line — text blocks take grounds, and its band gesture is already owned by its stepping text-shadow pair, diag50 controls; a brightness wash over the hero's text stack is the h1 hesitation's shape), xp tray border press rung (no border is painted on the tray's top — style none, width 0; the queue's white read was a phantom channel), tank-glass border pair (bench candidate killed on diag50's depth read: border width 0px, style none on every side — the rgb(18,48,63) colour is the same phantom; the band's border family belongs to the tank-frame, whose border press rung is queued for batch 51). ---------- */
+ok("source sec-note clock restated in full with filter added (pass 981 clock)", css.includes(".era-source .sec-note{transition:color .15s ease,text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease}"));
+ok("source note lifts a breath on band hover (pass 981)", css.includes(".era-source:hover .sec-note{filter:brightness(1.06)}"));
+ok("source note's breath deepens at the band press (pass 982)", css.includes(".era-source:active .sec-note{filter:brightness(1.1)}"));
+ok("pass 982 is stated after 981's hover rung so the press wins the tie", css.indexOf(".era-source:active .sec-note{filter") > css.indexOf(".era-source:hover .sec-note{filter"));
+ok("kicker clock restated in full with filter added (pass 983 clock)", css.includes(".era-gloss .kicker{transition:color .18s ease,text-shadow .2s ease,letter-spacing .22s ease,filter .2s ease}"));
+ok("gloss kicker lifts a breath on band hover (pass 983)", css.includes(".era-gloss:hover .kicker{filter:brightness(1.06)}"));
+ok("kicker's breath deepens at the band press (pass 984)", css.includes(".era-gloss:active .kicker{filter:brightness(1.1)}"));
+ok("pip-entry clock already carries box-shadow, no restate needed (pass 985 clock, standing at 7329)", css.includes(".era-fallout .pip-entry{transition:background-color .15s ease,box-shadow .2s ease}"));
+ok("pip entries gain phosphor depth on band hover (pass 985)", css.includes(".era-fallout:hover .pip-entry{box-shadow:inset 0 0 16px rgba(125,255,138,.08)}"));
+ok("entries' bloom deepens at the band press (pass 986)", css.includes(".era-fallout:active .pip-entry{box-shadow:inset 0 0 16px rgba(125,255,138,.14)}"));
+ok("entry-no clock restated on the winning scrap-p shape with box-shadow added (pass 987 clock: the tab is a scrap paragraph, and the scrap-p clock at css:7098 outranks every .entry-no clock 0,3,2 over 0,3,1 — CDP matched styles in the batch-50 probe; the first writing on the plain .entry-no shape was a dead writing the static harness passed and the computed read caught)", css.includes(".era-medieval .scrap p.entry-no{transition:color .15s ease,text-shadow .2s ease,letter-spacing .18s ease,box-shadow .2s ease}"));
+ok("entry tabs cast a paper shadow on band hover (pass 987)", css.includes(".era-medieval:hover .entry-no{box-shadow:0 2px 6px rgba(59,36,18,.28)}"));
+ok("tabs' shadow deepens at the band press (pass 988)", css.includes(".era-medieval:active .entry-no{box-shadow:0 3px 9px rgba(59,36,18,.38)}"));
+ok("doors door clock restated in full with border-color added (pass 989 clock)", css.includes(".era-doors .door{transition:box-shadow .2s ease,transform .12s ease,border-color .2s ease}"));
+ok("doors' bezels sink at the band press, !important over the pass3 lock (pass 989)", css.includes(".era-doors:active .door{border-color:#c0c0c0!important}"));
+ok("no border rung fires on doors hover (white-max: press-only seat, pass 989)", !/\.era-doors:hover[^{]*\.door\{[^}]*border-color/.test(css));
+ok("taskbar clock stated for the lit-edge rung (pass 990 clock)", css.includes(".era-xp .xp-taskbar{transition:box-shadow .25s ease}"));
+ok("taskbar's lit edge flattens at the band press (pass 990)", css.includes(".era-xp:active .xp-taskbar{box-shadow:inset 0 1px 1px rgba(255,255,255,.1)}"));
+ok("no border rule reaches the xp tray (phantom-channel kill, queue item 6 tray half)", !/\.xp-tray\{[^}]*border/.test(css) && !/[^{]*\.xp-tray\{[^}]*border/.test(css.replace(/\.xp-tray \.pl-clock[^{]*\{[^}]*\}/g, "")));
+ok("news sec-note clock restated in full with filter added (pass 991 clock)", css.includes(".era-news .sec-note{transition:color .15s ease,letter-spacing .18s ease,text-shadow .18s ease,filter .18s ease}"));
+ok("news note lifts a breath on band hover (pass 991)", css.includes(".era-news:hover .sec-note{filter:brightness(1.06)}"));
+ok("news note's breath deepens at the band press (pass 992)", css.includes(".era-news:active .sec-note{filter:brightness(1.1)}"));
+ok("medieval sec-note clock restated in full with filter added (pass 993 clock)", css.includes(".era-medieval .sec-note{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease}"));
+ok("study note lifts a breath on band hover (pass 993)", css.includes(".era-medieval:hover .sec-note{filter:brightness(1.06)}"));
+ok("study note's breath deepens at the band press (pass 994)", css.includes(".era-medieval:active .sec-note{filter:brightness(1.1)}"));
+ok("xp sec-title clock restated in full with filter added (pass 995 clock)", css.includes(".era-xp .sec-title{transition:letter-spacing .18s ease,text-shadow .18s ease,filter .18s ease}"));
+ok("work headline lifts a breath on band hover (pass 995)", css.includes(".era-xp:hover .sec-title{filter:brightness(1.06)}"));
+ok("work headline's breath deepens at the band press (pass 996)", css.includes(".era-xp:active .sec-title{filter:brightness(1.1)}"));
+ok("xp sec-note clock restated in full with filter added (pass 997 clock)", css.includes(".era-xp .sec-note{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease}"));
+ok("work note lifts a breath on band hover (pass 997)", css.includes(".era-xp:hover .sec-note{filter:brightness(1.06)}"));
+ok("work note's breath deepens at the band press (pass 998)", css.includes(".era-xp:active .sec-note{filter:brightness(1.1)}"));
+ok("fallout sec-title clock restated in full with filter added (pass 999 clock)", css.includes(".era-fallout .sec-title{transition:text-shadow .2s ease,letter-spacing .22s ease,filter .2s ease}"));
+ok("fallout headline lifts a breath on band hover (pass 999)", css.includes(".era-fallout:hover .sec-title{filter:brightness(1.06)}"));
+ok("fallout headline's breath deepens at the band press (pass 1000)", css.includes(".era-fallout:active .sec-title{filter:brightness(1.1)}"));
+ok("pass 1000 is stated after 999's hover rung so the press wins the tie", css.indexOf(".era-fallout:active .sec-title{filter") > css.indexOf(".era-fallout:hover .sec-title{filter"));
+ok("no band filter rule reaches the hero-sub (text-block kill, queue item 3)", !/\.era-gloss:(?:hover|active)[^{]*\.hero-sub\{[^}]*filter/.test(css));
+ok("no border rule reaches the tank-glass (phantom-channel kill)", !/\.tank-glass\{[^}]*border/.test(css));
+ok("batch-50 touched clocks die under reduced motion (source note, kicker, pip-entry, entry-no, doors door, news note, medieval note, xp title, xp note, fallout title, taskbar)", rm.includes("body.t-gloss .era-source .sec-note,")
+  && rm.includes("body.t-gloss .era-gloss .kicker,body.t-gloss .era-source .readout .blink,")
+  && rm.includes("body.t-gloss .era-fallout .pip-entry,")
+  && rm.includes("body.t-gloss .era-medieval .entry-no,")
+  && rm.includes("body.t-gloss .era-doors .door,body.t-gloss .era-medieval .scrap,")
+  && rm.includes("body.t-gloss .era-medieval .sec-title,body.t-gloss .era-news .sec-note,")
+  && rm.includes("body.t-gloss .era-medieval .sec-note,body.t-gloss .era-xp .sec-note,")
+  && rm.includes("body.t-gloss .era-source .sec-title,body.t-gloss .era-xp .sec-title,")
+  && rm.includes("body.t-gloss .era-fallout .sec-title,body.t-gloss .era-fallout .sec-note,")
+  && rm.includes("body.t-gloss .era-xp .xp-taskbar,body.t-gloss .era-xp .xp-task{transition:none!important}"));
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

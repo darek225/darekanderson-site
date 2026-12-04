@@ -14972,3 +14972,311 @@ instantly at band hover.
       swap flash's feel on a
       real click, live deck
       behaviour.
+
+## Batch 50 — passes 981–1000
+
+Method: diag50 the census (the six
+queue heads in depth plus a bench
+sweep across seven bands, navClear
+throughout, ground scans rejecting
+interactive points, rect-stability
+waits, held-press time-series),
+diag50b the follow-up (fallout
+sec-title census, tank-frame border
+depth), and a CDP matched-styles
+probe that caught this batch's one
+dead writing before the AFTER proof
+did. Then the design, then AFTER
+proof on the edited tree: after50
+86/86 in a single run, every pass
+proven in production computed styles
+with guard controls asserted
+in-sample. Mechanism evidence from
+greps and computed reads; no
+cssRules walk was used.
+
+Queue heads, as ordered:
+
+1. Source sec-note filter census →
+   brightness pair (981/982) —
+   diag49b and diag50 both held the
+   note's filter at none through both
+   band states while its ink family
+   stepped (controls). Priced against
+   the readout kill: that kill was a
+   whole-surface wash over the
+   phosphor rows; this note is a leaf
+   line outside the readout, the pane
+   title's posture (959) one line
+   down, the 969 note's exact shape.
+   Brightness 1.06/1.1; clock restated
+   with filter.
+
+2. Gloss kicker filter census →
+   brightness pair (983/984) — flat
+   in diag49 and diag50 while its
+   colour, tracking and glow families
+   stepped (controls). A leaf line;
+   its ::after block cursor is its
+   only child surface and owns no
+   filter family, so nothing
+   compounds — the cursor lifts with
+   the line it terminates.
+   Brightness 1.06/1.1; clock restated
+   with filter.
+
+3. Hero-sub filter census — KILLED
+   with mechanism. Diag50 held the
+   filter at none through both band
+   states while its text-shadow pair
+   stepped (controls). The pricing
+   the queue ordered: the hero-sub is
+   a multi-line text BLOCK, not a
+   leaf line — text blocks take
+   grounds, and this block's band
+   gesture is already owned by its
+   stepping shadow pair; a brightness
+   wash over the hero's text stack is
+   the h1 hesitation's shape, and the
+   hesitation stands.
+
+4. Pip-entry box-shadow census →
+   shadow pair (985/986) — none at
+   band states in diag49 and diag50,
+   the ITEMS pane opened by click()
+   with aria-selected witnessed. The
+   filter channel is its cta child's
+   (killed batch 49); shadow is a
+   separate question, and the entry
+   is a row surface that owns its
+   ground, so it takes an inset
+   phosphor bloom (.08 hover / .14
+   press). No clock restate: the
+   winning clock at 7329 already
+   carries box-shadow .2s
+   (computed-verified). Its own
+   hover/press own the background
+   family — a different channel, so
+   no guard; ground and bloom stack.
+
+5. Medieval entry-no box-shadow
+   census → shadow pair (987/988) —
+   none at band states in diag49 and
+   diag50. Shadow is not the filter
+   channel batch 49 killed. The tab
+   is a physical chip (paper surface,
+   hairline border, rounded top
+   corners, main-v20:337), a box that
+   owns its ground: a warm paper
+   shadow (0 2px 6px rgba(59,36,18,
+   .28) hover / 0 3px 9px .38 press).
+   Clock lesson, below.
+
+6. White-max border press rungs —
+   split verdict on diag50's depth
+   reads. DOORS HALF → pass 989:
+   the era-doors door's border read
+   in depth (2px outset, every side
+   rgb(255,255,255) at rest, hover
+   and held press) — no brighten rung
+   exists, so the press-only seat
+   steps the bezel colour down to
+   the face silver #c0c0c0 while the
+   hand is down, the outset shading
+   deriving from the one colour so
+   the whole bezel flattens toward
+   the face. The step is !important
+   over pass3's !important lock, at
+   higher specificity; clock restated
+   with border-color. TRAY HALF —
+   KILLED as priced, retargeted as
+   pass 990: diag50 read the tray's
+   four sides in depth — border-top
+   style none, width 0px at every
+   band state; the white
+   borderTopColor is a phantom
+   channel, a colour with no border
+   to paint. Its one painted border
+   is the left hairline at
+   rgba(0,30,90,.5), not white-max.
+   The white-max edge the queue
+   meant lives one element up: the
+   taskbar's inset top light
+   (box-shadow inset rgba(255,255,
+   255,.35), pass3:781), flat at band
+   states. Pass 990 puts the
+   press-only seat there: the inset
+   light dims to .1 alpha while the
+   hand is down, the bar's lit edge
+   flattening in the channel that
+   actually paints it. New clock
+   stated for the bar; the bar joins
+   the RM kill list this batch.
+
+Bench (991–1000), all filter pairs
+on the leaf doctrine (brightness
+1.06/1.1, clocks restated with
+filter, guards counted on both
+rungs before writing):
+
+- 991/992 the news sec-note — flat
+  in diag50, the 969/981 note posture
+  in the broadsheet register.
+- 993/994 the medieval sec-note —
+  flat in diag50, band-mate to the
+  headline paired at 967/968.
+- 995/996 the XP sec-title — flat
+  in diag50; its static window-
+  chrome shadow is a different
+  channel and holds.
+- 997/998 the XP sec-note — flat in
+  diag50, under the headline paired
+  at 995/996.
+- 999/1000 the fallout sec-title —
+  flat in diag50b; alive-crt
+  animates its opacity (alive.css:
+  15), a separate channel, named in
+  the pass on the exact precedent of
+  the medieval title at 967.
+
+The batch's rig lesson, diagnosed
+and retired: pass 987's first clock
+writing was DEAD — stated on the
+plain .entry-no shape, it passed
+the static harness and changed
+nothing in computed styles. The
+mechanism, proven by a CDP
+matched-styles probe: the tab is a
+scrap PARAGRAPH, and the scrap-p
+clock at 7098 (colour .15s,
+text-shadow .2s, letter-spacing
+.18s) outranks every .entry-no
+clock on specificity (0,3,2 over
+0,3,1) — the diag50 computed union
+was the scrap-p union all along,
+not any entry-no rule's. The
+restate was rewritten on the
+p.entry-no shape at (0,4,2), and
+after50's computed clock check is
+the proof. Standing: when a
+restated clock's computed read does
+not move, probe matched styles for
+the winning rule before rewriting —
+an element's own-class rules are
+not necessarily its clock's owner.
+
+Census kills, with mechanism: the
+hero-sub filter (queue item 3,
+above); the XP tray border press
+rung (queue item 6 tray half,
+above — phantom channel, no border
+painted); the tank-glass border
+pair (bench candidate, killed on
+diag50's depth read: border width
+0px, style none on every side —
+the rgb(18,48,63) colour is the
+same phantom; the band's border
+family belongs to the tank-frame,
+whose press rung heads the
+batch-51 queue).
+
+Evidence: polish 1483/0 (1445 +
+38 new), harness2 249/0, harness3
+41/0, home-polish 29/29, bg 61/61,
+tank 11/11, work95 29/0; after50
+86/86 in a single run. Reduced
+motion: one new kill-list entry —
+the taskbar (990's new clock); every
+other touched or restated clock
+already dies by its standing entry,
+each asserted by the batch's harness
+check; after50's RM section proves
+the taskbar and source-note clocks
+at none with 981 applying instantly
+at band hover.
+
+## Continuation state — after batch 50
+
+- Next pass number: 1001.
+
+- Standing proof method, added this
+  batch: when a restated clock's
+  computed read does not move, the
+  writing is dead until a CDP
+  matched-styles probe names the
+  winning rule — an element's
+  own-class rules are not
+  necessarily its clock's owner
+  (pass 987: the scrap-paragraph
+  clock at 7098 owned the entry
+  tab's union). A border colour
+  read with style none / width 0 is
+  a phantom channel, not evidence
+  (the tray's top, the tank-glass):
+  border censuses read style and
+  width in depth before pricing a
+  rung. The centre-point own-state
+  read, the cycling-target series
+  with the cycle as control, the
+  instant-scroll method, navClear,
+  value-polling, the visible-
+  instance rule, the guard-count
+  tie check, the interactive-point
+  rejection, the click swallow, the
+  held-press series and the
+  section-edge ground all stand.
+
+- Batch 51 candidate queue, ranked:
+
+  1. Tank-frame border press rung —
+     the frame owns the aero band's
+     border family: its border-colour
+     steps rgb(10,15,28) →
+     rgb(43,58,88) at band hover
+     (8626, on 805's guard shape) and
+     HELD at the hover value through
+     the held press in diag50 — no
+     press rung exists. A press step
+     beyond the hover tone, guards
+     mirroring 806, clock already
+     carrying border-color .4s on the
+     805/806 rules' own shape.
+
+  2. Machines/scrap focus families —
+     still owner-gated, ledgered
+     specs stand.
+
+  3. Pass 287 — tagline-gated.
+
+  4. Dead-selector cleanup with the
+     sheets' owners (web2:451
+     excluded — alive).
+
+  5. study.html retag — the study
+     lane's.
+
+  6. The era-doors .no bar and door
+     cards' headings stay closed
+     territory for the sheen/glow
+     family while the sheen fix
+     stands. (Pass 989's bezel rung
+     is a band-press border seat, a
+     different family, and does not
+     reopen it.)
+
+  7. The Pip-Boy tab press layering
+     (pass 366 vs pipboy.css load
+     order) — the device owner's
+     call, ledgered since batch 24.
+
+  8. The burst stays dead while
+     xmb-ui.css:136 stands.
+
+  9. The medieval .btn press item
+     stays closed as rig-unprovable.
+
+  10. Lived checks remain Darek's:
+      true 390px widths, real mouse
+      sweeps, press feel, the swap
+      flash's feel on a real click,
+      live deck behaviour.
