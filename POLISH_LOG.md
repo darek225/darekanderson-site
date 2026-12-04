@@ -14298,3 +14298,346 @@ instantly.
      swap flash's feel on a
      real click, live deck
      behaviour.
+
+## Batch 48 — passes 941–960
+
+Method: diag48 the census (the
+three queue heads in depth plus a
+bench sweep across eight bands,
+navClear throughout, ground scans
+rejecting interactive points,
+rect-stability waits, held-press
+time-series), diag48b/48c the
+own-state controls — BOTH
+INVALIDATED by a rig mechanism
+diagnosed in diag48d: the page's
+smooth scrolling makes
+scrollIntoView animate, so a
+centre point cached from a rect
+read mid-flight is stale by the
+time the mouse moves (48c's
+points sat at page-depth
+coordinates, hover never engaged;
+its reads are rest reads and are
+named not-evidence). diag48e
+re-ran every own-state read with
+the corrected method —
+scrollIntoView({behavior:
+"instant"}), the rect read only
+after rectStable, engagement
+asserted in-sample — and every
+read engaged. diag48f read the
+computed clock unions for the
+restates. Then the design, then
+AFTER proof on the edited tree:
+after48 67/67 in a single run,
+every pass proven in production
+computed styles with guard
+controls in-sample. Mechanism
+evidence from greps and computed
+reads; no cssRules walk was used.
+
+Queue heads, as ordered:
+
+1. News note press rung (941) —
+   940's benched half. Diag48's
+   held series: the ground held
+   .5 byte-flat through the press
+   (7/7 samples) while ink and
+   tracking stepped (controls).
+   The ground firms to .7 on
+   940's plain shape, stated
+   after it; the 11007 clock
+   already carries text-shadow.
+
+2. XP tabs container border pair
+   (942/943) + inset pair
+   (944/945) — diag48: border
+   rgb(143,143,122) and pass3:766's
+   inset stack byte-flat through
+   both band states. The clock
+   question is answered: no sheet
+   sets a tabs transition (the
+   computed union reads the
+   initial all/0s), so the clock
+   is stated carrying border-color
+   and box-shadow at .2s. Border
+   brightens #a3a38b at hover,
+   seats #74745e at press; the
+   etched light spreads (ring .7,
+   line .55) and seats (ring .45,
+   line .3) on the 922/923 idiom
+   read across to the box. The
+   batch-43 container judgment
+   admits both channels: the box
+   owns its ground.
+
+3. XP bar filter census →
+   saturate pair (946/947) —
+   diag48: filter none at both
+   band states on a non-hovered
+   card, its shadow pair stepping
+   as control. The bar's own
+   roads own brightness (card
+   hover 1.09, diag48e's control;
+   focus-within 1.09; :target
+   1.12), so the band road takes
+   saturate (1.15/1.3, the brutal
+   cell's measures) with all three
+   sovereign roads guarded out
+   (band :not(:target), card
+   :not(:hover) and
+   :not(:focus-within)); the press
+   rung carries one guard more
+   (the card's :not(:active)).
+   Clock restated with filter.
+
+Bench (948–960):
+
+- 948/949 the card frames —
+  border flat at band states and
+  at the card's own hover/press
+  (diag48e's scanned control);
+  brightens #265cff / seats
+  #0626b8 with !important over
+  pass3:736's lock (the 323
+  precedent, as at 936/937);
+  clock restated with
+  border-color. No skin owns a
+  card border (grep-verified).
+- 950 the row wash press rung —
+  284's .025 flat through
+  diag48's held press; deepens
+  to .04 on 284's shape plus the
+  row's :not(:active). 194's own
+  .05 wash re-proven sovereign
+  (diag48e: .05 at the row's own
+  hover and press).
+- 951/952 the device bezel —
+  border flat in diag48; the
+  device owns its ground, so it
+  brightens #568056 / seats
+  #2b4a2b; clock restated with
+  border-color; :target owns
+  shadow only.
+- 953/954 the scrap breath —
+  filter none at band states and
+  at the scrap's own hover/press
+  (diag48e); no scrap child owns
+  a filter family (grep), so the
+  parchment lifts whole
+  (1.05/1.08, 938's measures);
+  clock restated with filter.
+- 955/956 the study button's
+  ground — text-shadow none at
+  band states; a cream
+  letterpress line (.4/.6) on
+  the guarded shape; the
+  button's own amber glow
+  (diag48e: .45 at 8px at its
+  hover and press) sovereign by
+  the :not(:hover) guard. The
+  closed .btn press item is
+  untouched.
+- 957/958 the yellow button's
+  saturate pair — filter none at
+  band states; its own hover
+  owns brightness 1.05 (diag48e),
+  so the band road takes
+  saturate (1.15/1.3) with the
+  hovered button guarded out;
+  clock restated with filter.
+  Named honestly: the rig cannot
+  latch the button's own :active
+  (diag48e's press read is its
+  hover read); the press rung's
+  stand-down is by construction,
+  as at 883.
+- 959/960 the pane title's
+  breath — filter none at band
+  states; a leaf heading (nothing
+  compounds), brightness
+  1.06/1.1; clock restated with
+  filter.
+
+Census kills, with mechanism:
+the qv filter pair (381/382/383
+own the channel — brightness
+1.05 at its hover, .96 at its
+press, proven alive in diag48e;
+diag48b's none read was the
+stale-point artifact); the card
+.line filter/shadow (batch 43's
+rectangle judgment stands); the
+readout filter (a whole-surface
+lift washes the phosphor
+register; the console answers
+through its rows and cursor);
+the pip-device filter
+(compounding over the device's
+treated children — the XP-flag
+doctrine); the tank frame border
+press step (diag48 re-proves it
+flat BY DESIGN: 750's hover
+value holds through the press
+while the catch-light steps —
+batch 44's kill stands); the
+brutal cell background (white in
+every state; its saturate and
+wash families are the answer);
+the teletext term filter/opacity
+(compounding over the terminal's
+treated children); the stamp
+opacity (a fading stamp is the
+wrong register). Benched to
+batch 49: the btn-ghost filter
+census (flat at band states in
+diag48; its own hover filter
+never read with the corrected
+method — pair symmetry with
+957/958 if its own states clear
+it); the fallout door filter
+re-read (the door's opacity
+cycle needs a dedicated method,
+not a band read); the gloss
+.stat filter judgment (flat in
+diag48 — the batch-34 no-pass
+was the strip's, the individual
+pill is a fresh question priced
+against the compounding
+doctrine).
+
+Evidence: polish 1407/0 (1372 +
+36 new, batch 47's benched
+negative retired), harness2
+249/0, harness3 41/0,
+home-polish 29/29, bg 61/61,
+tank 11/11, work95 29/0; after48
+67/67 in a single run. Reduced
+motion: one new kill-list entry
+(the tabs clock, batch 48's only
+new clock owner); every other
+touched or restated clock
+already dies by its standing
+entry, each asserted by the
+batch's harness check; after48's
+RM section proves the tabs clock
+at none with 942 applying
+instantly at band hover.
+
+## Continuation state — after batch 48
+
+- Next pass number: 961.
+
+- Standing proof method,
+  added this batch: own-state
+  reads use the instant-scroll
+  method — scrollIntoView with
+  behavior:"instant" (the
+  page's smooth scrolling
+  otherwise leaves cached
+  points stale at page-depth
+  coordinates), the rect read
+  only after rectStable, the
+  point read after settling,
+  engagement asserted in-sample.
+  diag48b/48c stand in the
+  batch-48 folder as the named
+  not-evidence. navClear,
+  value-polling, the
+  visible-instance rule, the
+  guard-count tie check (both
+  rungs, before writing), the
+  interactive-point rejection,
+  the click swallow, the
+  held-press series and the
+  section-edge ground all stand.
+
+- Batch 49 candidate queue,
+  ranked:
+
+  1. btn-ghost filter census —
+     flat at band states in
+     diag48; own hover/press
+     read with the
+     instant-scroll method;
+     a saturate pair on
+     957/958's shape if its
+     own states clear the
+     channel, killed with
+     mechanism if they own it.
+
+  2. The gloss .stat filter
+     judgment — flat in
+     diag48; the batch-34
+     no-pass judged the strip,
+     the individual pill's
+     filter is a fresh
+     question: does a breath
+     on the pill compound over
+     its treated children, or
+     is the pill a surface
+     that owns its ground?
+
+  3. Fallout door filter
+     re-read — a dedicated
+     method for a target whose
+     opacity cycles (sample
+     the filter channel only,
+     held series, the cycle
+     named as the control).
+
+  4. News sec-title filter
+     census — flat in diag48;
+     a headline filter is a
+     judgment call priced
+     against the h1 hesitation
+     (its typographic families
+     are treated; filter is a
+     wash, not a step).
+
+  5. Machines/scrap focus
+     families — still owner-
+     gated, ledgered specs
+     stand.
+
+  6. Pass 287 — tagline-
+     gated.
+
+  7. Dead-selector cleanup
+     with the sheets' owners
+     (web2:451 excluded —
+     alive).
+
+  8. study.html retag — the
+     study lane's.
+
+  9. The era-doors .no bar
+     and door cards' headings
+     stay closed territory for
+     the sheen/glow family
+     while the sheen fix
+     stands.
+
+  10. The Pip-Boy tab press
+     layering (pass 366 vs
+     pipboy.css load order)
+     — the device owner's
+     call, ledgered since
+     batch 24.
+
+  11. The burst stays dead
+     while xmb-ui.css:136
+     stands.
+
+  12. The medieval .btn
+     press item stays closed
+     as rig-unprovable.
+
+  13. Lived checks remain
+     Darek's: true 390px
+     widths, real mouse
+     sweeps, press feel, the
+     swap flash's feel on a
+     real click, live deck
+     behaviour.
