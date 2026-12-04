@@ -50,5 +50,6 @@ Head: the sb-count band shadow pair (its last flat channel; device rungs 6px/.45
 
 ## Ship record
 
-- Code + harness: (hash in the follow-up commit) (polish-loop). Log: (hash in the follow-up commit). Report: this file. All commits authored as darek225 <darek225@users.noreply.github.com>.
-- Live proof: recorded in the follow-up addendum below once production bytes match the shipped file.
+- Code + harness: `2cc1954` (polish-loop). Log: `80cfeeb`. Report: `26eebb8`, this addendum a follow-up commit. Merge to main: `aec5bfb`. All commits authored as darek225 <darek225@users.noreply.github.com>. `git ls-remote` confirms origin main at `aec5bfb` and origin polish-loop at `26eebb8` before this addendum.
+- The merge was made in a clean detached worktree, not the main checkout: the main checkout still sits on the hero lane's `clip-v3` branch with that lane's untracked files and the pre-existing unstaged `work/wildclash.html` modification in its tree. Nothing in that tree was moved, stashed, or touched; the pre-existing unstaged `work95-captures/*.png` modifications in the polish worktree were likewise left untouched. (The merge worktree was removed after the push.)
+- Live proof: production `assets/polish-loop.css` returned sha256 `cf908a7d…` on the second poll (~30s after push), byte-identical to the shipped file; home 200. No re-trigger needed. Deploy inspection from the VM remains unavailable (stored Vercel CLI token invalid); production bytes are the verification, per the standing rule.
