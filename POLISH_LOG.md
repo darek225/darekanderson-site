@@ -12888,3 +12888,392 @@ ranked:
      swap flash's feel on a
      real click, live deck
      behaviour.
+
+## Batch 44 — passes 861–880
+
+Method: diag44 the census
+(the five queue heads plus
+a bench sweep, navClear
+throughout), then the
+design, then AFTER proof on
+the edited tree — after44
+95/102, every failure
+diagnosed to mechanism
+before any re-proof, and
+after44b 25/25 closing
+them. Mechanism evidence
+from file greps and
+computed reads; no
+cssRules walk was used.
+
+A service restart wiped
+/tmp mid-census: the first
+diag44 run's sections A–E
+are lost, its partial
+output is superseded and
+named here as not-evidence.
+The rig was rebuilt from
+the standing pattern and
+the census re-run whole;
+diag44 as reported below
+is that second run.
+
+Queue item 1 — the teletext
+fbadge tracking pair
+(861/862). Diag44 A: ground
+on the footer element
+itself (outside the term);
+tracking flat .5px (web2's
+base) at verified band
+hover and press, the border
+(747/768) and shadow
+(708/709) ladders stepping
+beside it as controls. The
+tie check the queue
+ordered, done first: the
+badges' .06em family
+(.72px at the proven 12px)
+stands on five carriers —
+own hover, term hover,
+term press, term
+focus-within, the landing —
+and diag44's term-state
+reads prove .72px under
+both term states. The band
+steps guard the term out
+(:not(:hover)/
+:not(:active),
+:not(:focus-within), the
+band :not(:target)) and
+sit under the family:
+.6px at band hover, .68px
+at the press. Pass 321's
+clock restated in full with
+letter-spacing. Sovereignty
+proven in after44: term
+hover and keyboard
+focus-within both hold
+.72px with 861 stood down.
+
+Queue item 2 — the XP
+rubber tracking pair
+(863/864). Diag44 B:
+tracking flat 1px (web2)
+at band states, the ground
+ladder stepping beside it
+(645 at card hover,
+7799/7806 at the band
+states, re-proven). The
+tie check against 645
+comes back clean: 645 owns
+the shadow channel only;
+no other rule sets the
+stamps' tracking. The pair
+rides 7799/7806's guard
+shape on unworked cards:
+1.15px / 1.3px. Pass 645's
+clock restated with
+letter-spacing.
+
+Queue item 3 — the tank
+hint tracking judgment
+(865/866). Diag44 C:
+tracking flat .4px
+(pass3) at band states,
+12.5px proven, its other
+two channels stepping
+beside it (736/737, 797/
+798, controls). Priced in
+the open: the taken steps
+(.55px/.7px) are the
+859/860 proportion at this
+size — judged a pass, on
+797/798's selector shapes.
+The hint's standing clock
+restated in full with
+letter-spacing.
+
+Queue item 4 — the hero-
+sub dedicated read and
+tracking pair (867/868).
+Diag44 D: ground on the
+band element itself, the
+sub asserted unhovered;
+tracking flat .24px
+(xmb-ui's .015em at the
+proven 16px) at band
+states, its grounding
+ladder stepping beside it
+(6331/6332 controls). No
+polish rule sets the sub's
+tracking — the tie check
+is clean. Steps at the
+859 proportion (.4px/
+.55px) on the sub family's
+own plain shape (6609), the
+press stated after the
+hover on the 6613
+precedent. Pass 6331's
+clock restated with
+letter-spacing.
+
+Queue item 5 — the source
+readout row box-shadow
+judgment (869/870). Diag44
+E censuses the furniture:
+no ground of its own
+(transparent), 284's wash
+at band states, the dotted
+leader, and exactly one
+box-shadow idiom — pass
+68's inset phosphor bar,
+own hover only; the box
+channel read none at
+rest, band hover and band
+press. Judged PASS in the
+row's own idiom: the
+.term precedent cuts for
+stepping furniture an
+element owns; the .line
+no-pass (batch 43) bars
+inventing a channel, and
+this channel exists.
+Unworked rows take the
+bar at .3 (hover) / .5
+(press) on 284's guards,
+under 68's full .9, proven
+sovereign in after44 by
+the row's own hover. Pass
+68's 1.1s trail clock
+carries both steps; no
+clock is stated.
+
+Bench (871–880). 871 the
+start word's hover rung
+(.55px; its press rung
+benched, the button's own
+press family uncensused;
+clock union restated).
+872/873 the medieval
+stamp's tracking pair —
+the ribbons' ladder
+(1.15px/1.3px) on the
+page's other stamp, same
+base and size; its clock
+union restated. 874–879
+the six sec-head hover
+rungs: diag44 proves the
+batch-28 press ladders
+(545/593, 549/557, 542/
+543) never had hover
+rungs — titles .5px flat
+at hover, notes normal —
+and each rung now stands
+at the ladder's midpoint
+(.7/.15, .75/.18, .8/.25)
+under its press. 880 the
+headline's hover rung
+(1.05px over xmb-ui's
+.01em, .84px at the proven
+84px); its press rung is
+benched to batch 45, and
+after44 reads the
+headline's standing
+transition at .18s, which
+carries the step — no
+clock is stated.
+
+One real defect, caught by
+the proof and repaired
+before shipping: the six
+rungs as first written
+tied their batch-28 press
+rules at (0,4,1) and won
+on position, so after44's
+press controls read the
+hover values in all six
+heads. Batch 42's tie
+lesson — written for press
+restates then — governs
+hover rungs over an
+existing press rule too:
+the repair guards the band
+:not(:active) on all six,
+and after44b re-proves
+every ladder end to end
+(hover rung, then the
+press standing). Harness
+strings and pass comments
+updated to the shipped
+selectors. Second proof
+fault, the rig's own:
+after44's rubber guard
+paired rubber[2] with
+card[2] by index; the
+rubber lives in card 6.
+The guard was sound, the
+pairing was not — after44b
+proves the guard on the
+rubber's own card, found
+by closest().
+
+Census kills, recorded:
+the tank frame's border
+press step (750's recorded
+design — the frame's press
+register is its catch-
+light's; 805/806's filter
+ladder re-proven stepping
+1.05/1.1 in diag44 C), the
+rivets' box-shadow (a ring
+around the strip, blunt),
+the brutal cells' border
+colour (the era's register
+is the hard black edge),
+the counter-strip's
+tracking (no text of its
+own — the batch-32 rule),
+the kicker's box-shadow
+(text takes grounds; its
+ground is treated), and
+the treated flats: idx
+tracking (.5/.75/1 steps),
+tray border, src tracking,
+blink tracking, prompt
+tracking (.45/.75 steps).
+Benched to batch 45: the
+term labels' (li b)
+tracking pair, the start
+press rung, the headline
+press rung, the XP tabs'
+tracking pair.
+
+Reduced motion: no new
+kill-list entries — every
+clock this batch touches
+or restates (fbadge,
+rubber, start, hint,
+hero-sub, h1, row, stamp,
+the six sec-heads) already
+dies by its standing
+entry, each asserted by
+the batch's harness
+checks. After44's RM
+section proves fourteen
+touched clocks at 0s under
+emulation, with 861
+applying instantly at the
+band hover.
+
+Suites (edited tree):
+polish 1277/0 (1248 + 29
+new), harness2 249/0,
+harness3 41/0, home-polish
+29/29, bg 61/61, tank
+11/11, work95 29/0;
+after44 browser proof
+95/102 with all seven
+failures diagnosed above,
+after44b 25/25.
+
+## Continuation state — after batch 44
+
+- Next pass number: 881.
+
+- Standing proof method,
+added this batch: a hover
+rung written over an
+existing press rule guards
+its band :not(:active)
+(batch 42's tie lesson,
+generalised by batch 44's
+repair — at equal
+specificity the later rung
+would otherwise hold the
+press). And: element
+indexes do not pair across
+NodeLists — a guard proof
+finds the element's own
+ancestor by closest()
+(after44's rubber pairing
+is the evidence). navClear,
+value-polling, the DATA-
+pane click() setup and
+its ground shift all stand.
+
+- Batch 45 candidate queue,
+ranked:
+
+  1. Teletext term labels
+     (li b) letter-spacing
+     band pair — flat .5px
+     in diag44 while their
+     glow ladder stepped;
+     design on the proven
+     flat, their own family
+     (batch 37's 700 line)
+     read first.
+
+  2. XP start press rung —
+     871's benched half;
+     census the button's
+     own press family first.
+
+  3. Headline press rung —
+     880's benched half;
+     the .18s clock is
+     proven, the step priced
+     against the hover rung.
+
+  4. XP tab letter-spacing
+     pair — 'normal' flat
+     in diag44 at every
+     state; the tabs' own
+     family (589's seat)
+     censused first.
+
+  5. Machines/scrap focus
+     families — still owner-
+     gated, ledgered specs
+     stand.
+
+  6. Pass 287 — tagline-
+     gated.
+
+  7. Dead-selector cleanup
+     with the sheets' owners
+     (web2:451 excluded —
+     alive).
+
+  8. study.html retag — the
+     study lane's.
+
+  9. The era-doors .no bar
+     and door cards'
+     headings stay closed
+     territory for the
+     sheen/glow family while
+     the sheen fix stands.
+
+  10. The Pip-Boy tab press
+     layering (pass 366 vs
+     pipboy.css load order)
+     — the device owner's
+     call, ledgered since
+     batch 24.
+
+  11. The burst stays dead
+     while xmb-ui.css:136
+     stands.
+
+  12. The medieval .btn
+     press item stays closed
+     as rig-unprovable.
+
+  13. Lived checks remain
+     Darek's: true 390px
+     widths, real mouse
+     sweeps, press feel, the
+     swap flash's feel on a
+     real click, live deck
+     behaviour.
