@@ -13277,3 +13277,341 @@ ranked:
      swap flash's feel on a
      real click, live deck
      behaviour.
+
+## Batch 45 — passes 881–900
+
+Method: diag45 the census
+(the four queue heads plus
+a bench sweep across six
+bands, navClear throughout,
+own-state reads for the
+labels, the start button
+and the tabs), then the
+design, then AFTER proof
+on the edited tree —
+after45 92/94, both
+failures diagnosed to
+mechanism before re-proof,
+after45b 11/11 closing
+them. Mechanism evidence
+from file greps and
+computed reads; no
+cssRules walk was used.
+
+Queue item 1 — the teletext
+term labels' (li b) tracking
+pair (881/882). Diag45 A:
+tracking flat .5px (web2)
+at verified band hover and
+press from footer ground,
+the glow ladder stepping
+beside it (701 hover, 700
+press, controls). Their own
+family read first, as
+ordered: 356's hover
+phosphor, 574's row-press
+burn, 638's row-press
+tracking .85px — the last
+re-proven in diag45's
+own-press read (b .85px,
+a .7px under 575, colour
+white under 119). The band
+steps sit under 638 on
+701's guard shape: .6px /
+.7px. The clock at 7348
+already carries
+letter-spacing. Sovereignty
+proven in after45: the
+hovered row keeps 356's
+green and .5px with 881
+stood down; the pressed
+row reads .85px.
+
+Queue item 2 — the XP start
+press rung (883), 871's
+benched half. Diag45 B
+censused the button's own
+press family first, as
+ordered: the dip and the
+dim (translateY(3px),
+brightness(.8)) stand in
+the sheet at 1665/2227 and
+own no tracking in any
+case. (The rig cannot
+latch :active on the span —
+diag45's own-press read
+held :active false while
+the band press verified
+true; the family is
+sheet-proven, not
+rig-proven, and no pass
+was taken on it.) The rung
+stands on the proven band
+road: .7px over 871's
+.55px, stated after it,
+plain shape — under the
+button's own press the dip
+answers in its channels
+and the word opens with
+the sink. After45 control:
+transform still none at
+the band press.
+
+Queue item 3 — the headline
+press rung (886), 880's
+benched half. Diag45 C:
+tracking held 880's 1.05px
+through the verified band
+press, its grounding
+shadow deepening beside it
+as the control. Priced
+against the hover rung:
++.2px, the increment 880
+took over the rest, to
+1.25px, stated after 880.
+No clock stated — diag45
+reads the standing
+transition at .18s.
+
+Queue item 4 — the XP tabs'
+tracking pair (884/885).
+Diag45 B: 'normal' at rest,
+band hover, band press and
+the tabs' own states, their
+own family stepping beside
+it (847 filter, 589 seat,
+the press sink — the sink
+and seat re-proven in
+after45's own-state block).
+12px caps labels: .3px /
+.45px. Pass 172's clock
+restated in full with
+letter-spacing.
+
+Bench (887–900), all on
+diag45's proven flats:
+887 the news title's hover
+rung (.65px, band
+:not(:active)) — the one
+sec-head batch 44's six
+rungs did not cover, its
+press (6082) re-proven
+sovereign in after45.
+888/889 the scrap headings'
+tracking pair ('normal'
+flat at 23px, 598/599
+controls; clock restated).
+890/891 the study button's
+band tracking pair (under
+586's own .9px, re-proven
+sovereign on the hovered
+button). 892/893 the door
+buttons' band tracking pair
+(698's guard shape; clock
+restated). 894 the machines
+note's halo hover rung
+(5px/.2 under 546's press,
+re-proven sovereign).
+895/896 the terminal links'
+tracking pair (under 575).
+897/898 the task label's
+tracking pair (12px in
+after45's read; 8853/8864's
+guard shape; clock
+restated). 899/900 the
+scrap copy's tracking pair
+(entry-no excluded — its
+ladder re-proven at
+1.7px/1.95px in-sample).
+
+One proof fault, the rig's
+own, diagnosed before
+re-proof: after45's F
+sovereignty aim could not
+latch the door button's
+hover. Diag45f found the
+mechanism — the buttons
+sit at 0x0 inside the
+closed Pip-Boy ITEMS pane
+(batch 35's finding), so
+the aim landed on BODY.
+The band-state reads in
+after45's F block resolved
+on the hidden elements
+(the cascade does not care
+about visibility), but the
+standing method is proof on
+visible instances: after45b
+opened the pane by click()
+(batch 42), witnessed it by
+rects (129x44) and
+aria-selected, and
+re-proved 892/893, the 699
+control and the own-hover
+sovereignty (1.82px, the
+.14em at the proven 13px)
+on visible instances,
+11/11.
+
+Census kills, recorded:
+the gloss CTA and reroll
+box-shadow (none in every
+state and no honest
+channel — flat glass text;
+their family is tracking,
+624-627's line), the
+fallout door h3's band
+shadow (its chromatic
+stack reads byte-identical
+at rest, band hover and
+band press — the constant
+register; benched as a
+dedicated read, batch 46),
+the brutal slate (every
+channel steps — complete),
+the doors slate (h2 a, .no
+and p ladders all step —
+complete), the source
+readout's val/blink
+tracking (steps — treated),
+the gloss kicker and stat
+span tracking (steps —
+treated).
+
+Reduced motion: no new
+kill-list entries — every
+clock this batch touches
+or restates (labels, links,
+start, tabs, task, h1,
+news title, scrap h3,
+medieval btn, door btn,
+source note, scrap copy)
+already dies by its
+standing entry, each
+asserted by the batch's
+harness checks. After45's
+RM section proves six
+touched clocks at 0s under
+emulation, with 881
+applying instantly at the
+band hover.
+
+Suites (edited tree):
+polish 1307/0 (1277 + 30
+new), harness2 249/0,
+harness3 41/0, home-polish
+29/29, bg 61/61, tank
+11/11, work95 29/0;
+after45 browser proof
+92/94 with both failures
+diagnosed above, after45b
+11/11.
+
+## Continuation state — after batch 45
+
+- Next pass number: 901.
+
+- Standing proof method,
+added this batch: hidden-
+pane families are proven
+on visible instances —
+the pane opened by click()
+and witnessed by rects
+before any aim inside it
+(after45's F aim at a 0x0
+button is the evidence;
+band-state computed reads
+on hidden elements resolve
+but do not prove).
+navClear, value-polling,
+the DATA-pane click()
+setup and its ground shift
+all stand; the hover-rung
+:not(:active) guard and
+the closest() pairing rule
+stand.
+
+- Batch 46 candidate queue,
+ranked:
+
+  1. News screed .big
+     text-shadow hover rung
+     — flat at band hover
+     in diag45 D while the
+     band press adds the
+     red halo (6558);
+     priced as the halo's
+     midpoint rung, band
+     guarded :not(:active).
+
+  2. Gloss reroll text-
+     shadow dedicated read
+     — its box channel was
+     killed in batch 45 (no
+     honest channel); the
+     glow channel was never
+     censused at band
+     states.
+
+  3. Fallout door h3
+     dedicated read — the
+     chromatic stack read
+     constant in diag45 F;
+     the judgment priced
+     openly (a band step
+     that fights the
+     register is a kill).
+
+  4. Tank glass dedicated
+     read — the sheen pair
+     (776/777) stands; any
+     remaining flat channel
+     on the glass or frame
+     decided by census, not
+     by guess.
+
+  5. Machines/scrap focus
+     families — still owner-
+     gated, ledgered specs
+     stand.
+
+  6. Pass 287 — tagline-
+     gated.
+
+  7. Dead-selector cleanup
+     with the sheets' owners
+     (web2:451 excluded —
+     alive).
+
+  8. study.html retag — the
+     study lane's.
+
+  9. The era-doors .no bar
+     and door cards'
+     headings stay closed
+     territory for the
+     sheen/glow family while
+     the sheen fix stands.
+
+  10. The Pip-Boy tab press
+     layering (pass 366 vs
+     pipboy.css load order)
+     — the device owner's
+     call, ledgered since
+     batch 24.
+
+  11. The burst stays dead
+     while xmb-ui.css:136
+     stands.
+
+  12. The medieval .btn
+     press item stays closed
+     as rig-unprovable.
+
+  13. Lived checks remain
+     Darek's: true 390px
+     widths, real mouse
+     sweeps, press feel, the
+     swap flash's feel on a
+     real click, live deck
+     behaviour.

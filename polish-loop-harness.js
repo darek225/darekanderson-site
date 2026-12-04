@@ -1457,5 +1457,48 @@ ok("batch-44 touched clocks die under reduced motion (fbadge, rubber, hint, hero
   && rm.includes("body.t-gloss .era-fallout .sec-note,")
   && rm.includes("body.t-gloss .hero h1,"));
 
+/* ---------- batch 45: terminal label tracking pair (queue head: flat .5px in diag45 from footer ground beside the stepped 701/700 glow ladder; the labels' own family read first — 356 hover phosphor, 574 row-press burn, 638 row-press tracking .85px re-proven — so the band steps sit under 638 on 701's guard shape; the clock at 7348 already carries letter-spacing) + start press rung (871's benched half; the button's own press family censused first — the dip/dim stand in the sheet and own no tracking; the rung stands on the proven band road, stated after 871) + tab tracking pair ('normal' flat in diag45 at every state; 172's clock restated with letter-spacing) + headline press rung (880's benched half; +0.2px priced against the hover rung, stated after 880, the standing .18s clock carries it) + news title hover rung (the one sec-head batch 44's six rungs did not cover; band :not(:active) guard on the batch-42 tie lesson) + scrap h3 tracking pair ('normal' flat in diag45; clock restated) + medieval .btn band tracking pair (under 586's own .9px, button held out) + door .btn band tracking pair (698's guard shape, under the own-hover .14em; clock restated) + source note halo hover rung (546's press-only ladder completed; band :not(:active)) + terminal link tracking pair (under 575's own-press .05em) + xp-task tracking pair (8853/8864's guard shape; clock restated) + scrap copy tracking pair (entry-no excluded, its ladder sovereign; stamps keep theirs by direct rule). Kills: gloss CTA/reroll box-shadow (no honest channel — flat glass text, their family is tracking), fallout door h3 shadow (the chromatic stack is its constant register), brutal slate complete, doors slate complete ---------- */
+ok("terminal labels track out on band hover on 701's guard shape, under 638 (pass 881)", css.includes(".era-teletext:hover .term li:not(:hover) b{letter-spacing:.6px}"));
+ok("terminal labels open further at the band press, pressed row stood down (pass 882)", css.includes(".era-teletext:active .term li:not(:hover):not(:active) b{letter-spacing:.7px}"));
+ok("no band letter-spacing rule on the labels outranks 638's row press (no unguarded :active shape)", !/\.era-teletext:active \.term li b\{letter-spacing/.test(css));
+ok("start word opens at the band press (pass 883)", css.includes(".era-xp:active .xp-start{letter-spacing:.7px}"));
+ok("pass 883 is stated after 871's hover rung so the press wins the tie", css.indexOf(".era-xp:active .xp-start{letter-spacing:.7px}") > css.indexOf(".era-xp:hover .xp-start{letter-spacing:.55px}"));
+ok("tab clock restated in full with letter-spacing added (pass 884 clock)", css.includes(".era-xp .tab{transition:transform .15s ease,filter .15s ease,box-shadow .15s ease,letter-spacing .15s ease}"));
+ok("work tabs track out on band hover (pass 884)", css.includes(".era-xp:hover .tab{letter-spacing:.3px}"));
+ok("work tabs open further at the band press (pass 885)", css.includes(".era-xp:active .tab{letter-spacing:.45px}"));
+ok("pass 885 is stated after 884's hover rung so the press wins the tie", css.indexOf(".era-xp:active .tab{letter-spacing:.45px}") > css.indexOf(".era-xp:hover .tab{letter-spacing:.3px}"));
+ok("headline opens further at the band press (pass 886)", css.includes(".era-gloss:active h1{letter-spacing:1.25px}"));
+ok("pass 886 is stated after 880's hover rung so the press wins the tie", css.indexOf(".era-gloss:active h1{letter-spacing:1.25px}") > css.indexOf(".era-gloss:hover h1{letter-spacing:1.05px}"));
+ok("news title takes its hover rung, band guarded off the press (pass 887)", css.includes(".era-news:hover:not(:active) .sec-title{letter-spacing:.65px}"));
+ok("scrap h3 clock restated in full with letter-spacing added (pass 888 clock)", css.includes(".era-medieval .scrap h3{transition:background-size .3s ease,color .3s ease,text-shadow .2s ease,letter-spacing .2s ease}"));
+ok("scrap headings track out on band hover (pass 888)", css.includes(".era-medieval:hover .scrap h3{letter-spacing:.3px}"));
+ok("scrap headings open further at the band press (pass 889)", css.includes(".era-medieval:active .scrap h3{letter-spacing:.5px}"));
+ok("study button tracks out on band hover, button held out for 586 (pass 890)", css.includes(".era-medieval:hover .btn:not(:hover){letter-spacing:.65px}"));
+ok("study button opens further at the band press, pressed button stood down (pass 891)", css.includes(".era-medieval:active .btn:not(:hover):not(:active){letter-spacing:.8px}"));
+ok("door btn clock restated in full with letter-spacing added (pass 892 clock)", css.includes(".era-fallout .door .btn{transition:box-shadow .2s ease,filter .15s ease,text-shadow .2s ease,letter-spacing .2s ease}"));
+ok("door buttons track out on band hover on 698's guard shape (pass 892)", css.includes(".era-fallout:hover .door:not(:hover) .btn{letter-spacing:.4px}"));
+ok("door buttons open further at the band press on 699's guard shape (pass 893)", css.includes(".era-fallout:active .door:not(:hover) .btn{letter-spacing:.55px}"));
+ok("machines note takes its halo's hover rung, band guarded off 546's press (pass 894)", css.includes(".era-source:hover:not(:active) .sec-note{text-shadow:0 0 5px rgba(255,255,255,.2)}"));
+ok("terminal links track out on band hover on 881's guard shape, under 575 (pass 895)", css.includes(".era-teletext:hover .term li:not(:hover) a{letter-spacing:.3px}"));
+ok("terminal links open further at the band press, pressed row stood down (pass 896)", css.includes(".era-teletext:active .term li:not(:hover):not(:active) a{letter-spacing:.5px}"));
+ok("xp-task clock restated in full with letter-spacing added (pass 897 clock)", css.includes(".era-xp .xp-task{transition:box-shadow .18s ease,filter .18s ease,text-shadow .18s ease,letter-spacing .18s ease}"));
+ok("task label tracks out on band hover on 8853's guard shape (pass 897)", css.includes(".era-xp:hover .xp-task:not(:hover){letter-spacing:.25px}"));
+ok("task label opens further at the band press on 8864's guard shape (pass 898)", css.includes(".era-xp:active .xp-task:not(:hover){letter-spacing:.4px}"));
+ok("scrap copy tracks out on band hover, entry-no excluded (pass 899)", css.includes(".era-medieval:hover .scrap p:not(.entry-no){letter-spacing:.2px}"));
+ok("scrap copy opens further at the band press, entry-no excluded (pass 900)", css.includes(".era-medieval:active .scrap p:not(.entry-no){letter-spacing:.35px}"));
+ok("no band letter-spacing rule reaches the entry-no through the scrap copy (its ladder stays sovereign)", !/\.era-medieval:(?:hover|active) \.scrap p\{letter-spacing/.test(css));
+ok("batch-45 touched clocks die under reduced motion (labels, links, start, tabs, task, h1, news title, scrap h3, medieval btn, door btn, source note, scrap copy)", rm.includes("body.t-gloss .era-teletext .term li b{transition:none!important}")
+  && rm.includes("body.t-gloss .era-teletext .term li a{transition:none!important}")
+  && rm.includes("body.t-gloss .era-xp .xp-start,")
+  && rm.includes("body.t-gloss .era-xp .tab,")
+  && rm.includes("body.t-gloss .era-xp .xp-task{transition:none!important}")
+  && rm.includes("body.t-gloss .hero h1,")
+  && rm.includes("body.t-gloss .era-news .sec-title,")
+  && rm.includes("body.t-gloss .era-medieval .scrap h3,")
+  && rm.includes("body.t-gloss .era-medieval .btn,")
+  && rm.includes("body.t-gloss .era-fallout .door .btn,")
+  && rm.includes("body.t-gloss .era-source .sec-note,")
+  && rm.includes("body.t-gloss .era-medieval .scrap p,"));
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
