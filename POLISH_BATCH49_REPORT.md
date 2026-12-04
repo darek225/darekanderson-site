@@ -50,5 +50,5 @@ Standing ledger unchanged: machines rows + medieval scraps focus families owner-
 
 ## Ship record
 
-- Code + harness: pending (filled in below on commit); log + report follow on the branch. Merge to main via a clean detached worktree; the main checkout's uncommitted files and the unstaged `work/wildclash.html` modification, and this worktree's pre-existing `work95-captures/*.png` modifications, are never touched. All commits authored darek225.
-- Live proof: pending production byte check via Python requests (stored Vercel CLI token invalid; production bytes are the verification, per the standing rule).
+- Code + harness: `b06b47d`; log: `a678e0a` (branch polish-loop). Merge to main via a clean detached worktree; the main checkout's uncommitted files and the unstaged `work/wildclash.html` modification, and this worktree's pre-existing `work95-captures/*.png` modifications, were never touched. All commits authored darek225.
+- Live proof: filled in by the ship-record commit after the production byte check (stored Vercel CLI token invalid; production bytes are the verification, per the standing rule).
