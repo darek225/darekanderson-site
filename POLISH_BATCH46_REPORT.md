@@ -60,5 +60,5 @@ Batch-47 queue is written into POLISH_LOG.md's continuation state (head: the XP 
 
 ## Ship record
 
-- Code + harness: `PENDING`; log: `PENDING`; report: this file (branch polish-loop). Merge to main: `PENDING`, made in a clean detached worktree; the main checkout (hero lane's clip-v3 branch, its uncommitted files, and the unstaged `work/wildclash.html` modification) and this worktree's pre-existing `work95-captures/*.png` modifications were never touched. All commits authored darek225.
-- Live proof: `PENDING`.
+- Code + harness: `f345985`; log: `1f25a35`; report: `452f0ca` (branch polish-loop). Merge to main: `139d404`, made in a clean detached worktree; the main checkout (hero lane's clip-v3 branch, its uncommitted files, and the unstaged `work/wildclash.html` modification) and this worktree's pre-existing `work95-captures/*.png` modifications were never touched. All commits authored darek225.
+- Live proof: production `assets/polish-loop.css` returned sha256 `625f8e9c…`, byte-identical to the shipped file; home 200. The deploy stalled on the batch-45 pattern: the merge push and a first empty re-trigger (`470669d`) went unbuilt through a full 40-poll file-backed round (~23 minutes, every poll serving batch 45's `9280a47d…`); a second re-trigger (`771cebc`) was pushed and the second poll round matched on its second cycle. Deploy inspection from the VM remains unavailable (stored Vercel CLI token invalid); production bytes are the verification, per the standing rule.
