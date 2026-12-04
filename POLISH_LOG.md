@@ -15280,3 +15280,403 @@ at band hover.
       sweeps, press feel, the swap
       flash's feel on a real click,
       live deck behaviour.
+
+## Batch 51 — passes 1001–1020
+
+Method: diag51 the census (the queue
+head re-read in depth plus a bench
+sweep across ten bands, navClear
+throughout, ground scans rejecting
+interactive points, rect-stability
+waits, held-press time-series),
+diag51b the second-tier sweep plus
+centre-point own-state reads for the
+interactive candidates, and diag51c
+the follow-up (a CDP matched-styles
+probe for the xp-start clock, pane
+surfaces proven on visible instances
+— the DATA pane opened by click()
+with aria-selected and rects
+witnessed, the STAT pane default).
+Then the design, then AFTER proof on
+the edited tree: after51 76/82 with
+the six failures all one rig event
+(the source band's ground point never
+engaged :hover in that run; its
+control failed identically, and
+after51b's clean re-run with the
+readout exclusion — after50's shape —
+proved the band 8/8). Every pass
+proven in production computed styles
+with guard controls asserted
+in-sample. Mechanism evidence from
+greps and computed reads; no
+cssRules walk was used.
+
+QUEUE CORRECTION, binding: batch
+50's queue head — the tank-frame
+border press rung — is NOT taken,
+and the queue entry is corrected
+here. The rung was killed with
+mechanism twice: batch 44 (750's
+recorded design: the border takes a
+single step on band hover; the
+frame's press register is its
+catch-light's) and batch 48 (diag48's
+held press re-proved it flat by
+design while the catch-light stepped
+.22 → .5). Batch 50's queue
+re-proposed it on the same flat fact,
+which is not new evidence. Diag51
+re-read it in depth for overturning
+evidence and found none: the border
+is 1px solid, rgb(10,15,28) at rest,
+rgb(43,58,88) at band hover, HELD at
+rgb(43,58,88) through the entire
+held-press series, while the
+catch-light inset settled at .5
+through the same series (after51
+re-proves both as controls). The
+kill mechanism stands verbatim; the
+item stays CLOSED and does not
+re-enter any queue without evidence
+that overturns the mechanism (the
+catch-light no longer stepping, or
+the border's register changing).
+The batch fills from the rest of
+the queue and the fresh census.
+
+Passes, as designed:
+
+1001/1002 — the pip statusbar cells'
+filter pair. Diag51: filter none at
+both band states while the cells'
+glow families stepped (controls).
+Leaf cells in the device's footer
+strip; one rule on the shared
+.pip-sb-cell shape covers all four
+cells. Brightness 1.06/1.1; guards
+mirror the family's own band shapes
+(9049/9058: the device held out on
+both rungs, one guard each, counted
+before writing); the clock restate
+on the shared shape carries the
+union every named cell's clock
+already computes (text-shadow .15s,
+letter-spacing .15s) with filter
+.15s added.
+
+1003/1004 — the source readout
+values' filter pair. Diag51b: flat
+while their white glow (.3/.48) and
+tracking (.3px/.55px) stepped
+(controls). Leaf values in the
+phosphor rows, on 8999/9009's plain
+band shapes (no guards on either
+rung of the family joined, counted
+before writing). Brightness
+1.06/1.1; clock restated with
+filter .2s.
+
+1005/1006 — the news screed's big
+line filter pair. Diag51: flat while
+its brick glow stepped (8px at .2 /
+14px at .35, controls) and its
+tracking opened (8449/8455). A leaf
+headline line; its ::after owns no
+filter family, so nothing compounds.
+Brightness 1.06/1.1 on 8449/8455's
+plain shapes; clock restated with
+filter .18s.
+
+1007/1008 — the pip entry heads'
+filter pair. Diag51b on the DATA
+pane (click(), aria-selected
+witnessed): flat while their green
+glow stepped on 9592/826's shapes
+(controls). Guards mirror 9592
+exactly (device + entry held out;
+the press rung adds the entry's
+:not(:active)), counted on both
+rungs. Brightness 1.06/1.1; clock
+restated with filter .15s.
+
+1009/1010 — the pip readout number's
+filter pair. Diag51b: flat while its
+amber glow stepped on 764/765's
+shapes (controls). The device held
+out, one guard on each rung.
+Brightness 1.06/1.1; clock restated
+with filter .15s.
+
+1011/1012 — the pip readout name's
+filter pair. Diag51b: flat while its
+glow (.35/.5) and tracking
+(1.15px/1.3px on 810/811) stepped
+(controls). The number's band-mate
+in the same readout head, same guard
+count. Brightness 1.06/1.1; clock
+restated with filter .15s.
+
+1013/1014 — the XP card badges'
+box-shadow pair. Diag51b/51c: shadow
+none at both band states on the
+unhovered card, while their glow and
+tracking stepped on 9711/7963's
+shapes (controls). The badge is a
+chip that owns its ground — the
+entry-no judgment (987) — and takes
+the card family's own register at
+half measure: 0 3px 7px rgba(0,16,
+64,.3) on band hover, 0 4px 9px at
+.42 at the press, both under the
+card-hover shadow (6835: .5).
+Guards are 9711/9717's exact shapes
+(the card out of hover; the press
+rung adds its :not(:active)),
+counted on both rungs. No clock
+restate: 9710's winning clock
+already carries box-shadow .18s
+(computed-verified).
+
+1015/1016 — the XP start label's
+text-shadow pair. Diag51: the
+engraved shadow held its rest seat
+(1px 1px 2px rgba(0,50,0,.7)) through
+both band states while filter, spill
+shadow and tracking stepped
+(controls); no state owns the
+channel (own hover/press own filter
+and transform). The shadow deepens:
+1px 1px 3px at .85 on band hover,
+1px 1px 4px at .95 at the press, on
+928/929's plain shapes (no guards on
+either rung). Clock on the 987
+lesson: diag51c's CDP matched-styles
+probe names the :not(:active) rules
+at (0,4,1) as the clock's winners at
+rest and hover (transform .18s,
+filter .5s, box-shadow .3s); the
+plain shape's union (10130) wins
+only inside the press. Both unions
+restated in full with text-shadow
+added at each shape's own measure
+(.3s winning, .18s plain);
+after51's computed clock check
+(text-shadow 0.3s at rest) is the
+proof the writing is alive.
+
+1017/1018 — the pip entry numbers'
+filter pair. Diag51c on the DATA
+pane (click(), witnessed): flat
+while their amber glow stepped on
+9571/9578's shapes (controls) and
+their tracking opened at the press.
+Guards mirror 9571/9578 exactly,
+counted on both rungs. Brightness
+1.06/1.1; clock restated with
+filter .15s.
+
+1019/1020 — the XP card artwork's
+filter pair. Diag51b/51c: the .art
+link's filter held none through
+rest, band hover, the held band
+press, and — centre-point own-state
+read with engagement asserted
+in-sample — its own hover and press:
+no state owns the channel. The
+picture window owns its ground; the
+tank-glass imagery precedent
+(916/917) sets the measure,
+brightness 1.05/1.09 (a photograph
+clips sooner than ink). Guards are
+the badge family's shapes (9711/
+9717: the card out of hover; the
+press rung adds its :not(:active)),
+counted on both rungs; the img
+inside owns only its transform road,
+a different element and channel. A
+clock is stated for the link (filter
+.18s; its computed transition was
+the generic all) and the link joins
+the RM kill list this batch.
+
+Census kills, with mechanism: the
+tank-frame border press rung (queue
+correction above — killed batch 44
+and 48, re-proven flat by design in
+diag51, stays closed); the doors
+door filter (flat in diag51, but the
+door is a container over its treated
+w95 children — a filter compounds
+through the subtree, the XP-flag
+doctrine, and its border/shadow
+families already answer its band
+states); the doors .no filter (flat
+in diag51/diag51b — not taken: the
+bar stays closed territory while
+the sheen fix stands, and its
+tracking family answers its band
+states in its own register); the
+hero-sub box-shadow (flat in diag51 —
+a text block: text blocks take
+grounds, not box shadows, and its
+stepping shadow pair owns its band
+gesture; the batch-50 hesitation
+stands); the source readout filter
+(batch-48 kill stands: a whole-
+surface wash over the phosphor
+rows; its rim/glow families
+answer); the XP tabs filter (flat
+in diag51 — a container over the
+treated tab children, compounding);
+the news screed filter (flat —
+container over the big line and
+buttons treated at 1005/1006 and
+earlier; compounding); the medieval
+scraps filter and shadow (flat in
+diag51 — a container over the
+treated scraps; a shadow would draw
+a second rectangle around the
+cluster); the brutal counter-strip
+filter (flat — container over the
+cells' own saturate ladder,
+compounding); the teletext term
+filter (batch-48 kill stands:
+compounding over the terminal's
+treated children); the teletext
+foot-badges filter (flat — container
+over the treated fbadges); the gloss
+hero-grid (flat in every channel in
+diag51b — a transparent layout
+container that owns no ground); the
+doors w95-ico filter (flat at band
+and own states in diag51b/51c —
+brightness clips on its white
+ground, and its door-press
+shadow/background family already
+answers its states). Benched to
+batch 52: the pip row family
+(pip-row, pip-row-no, pip-row-name)
+filter census — diag51c's STAT-pane
+read is named not-evidence (the
+band's :hover never engaged in that
+sample, so its flat reads prove
+nothing); the family is re-read
+with a working engagement before
+any pricing.
+
+Evidence: polish 1517/0 (1483 +
+34 new), harness2 249/0, harness3
+41/0, home-polish 29/29, bg 61/61,
+tank 11/11, work95 29/0; after51
+76/82 in one run (the six failures
+the source band's single engagement
+event, control included) superseded
+by after51b 8/8 on that band.
+Reduced motion: one new kill-list
+entry — the card artwork link
+(1019's new clock); every other
+touched or restated clock already
+dies by its standing entry (the sb
+cells by their named entries), each
+asserted by the batch's harness
+check; after51's RM section proves
+the art, sb-name, val and xp-start
+clocks at none under emulation with
+1003 applying instantly at band
+hover.
+
+## Continuation state — after batch 51
+
+- Next pass number: 1021.
+
+- Standing proof method, added this
+  batch: a queue head that re-proposes
+  a killed item on the same fact the
+  kill recorded is not new evidence —
+  the census re-reads the kill
+  mechanism itself (here: the border
+  held at its hover value through a
+  held-press series while the
+  catch-light stepped beside it), and
+  only a read that contradicts the
+  mechanism reopens the item. The
+  CDP matched-styles probe, the
+  centre-point own-state read, the
+  cycling-target series, the
+  instant-scroll method, navClear,
+  value-polling, the visible-instance
+  rule, the guard-count tie check,
+  the interactive-point rejection,
+  the click swallow, the held-press
+  series and the section-edge ground
+  all stand.
+
+- Batch 52 candidate queue, ranked:
+
+  1. Pip row family filter census —
+     pip-row, pip-row-no, pip-row-name
+     on the STAT and ITEMS panes,
+     re-read with engagement asserted
+     in-sample (diag51c's read is
+     not-evidence); pairs on the leaf
+     doctrine if the channels clear,
+     killed with mechanism if the
+     rows' own states own them.
+
+  2. Fallout door filter re-read —
+     benched since batch 48: a
+     dedicated method for a target
+     whose opacity cycles (sample
+     the filter channel only, held
+     series, the cycle named as the
+     control).
+
+  3. Machines/scrap focus families —
+     still owner-gated, ledgered
+     specs stand.
+
+  4. Pass 287 — tagline-gated.
+
+  5. Dead-selector cleanup with the
+     sheets' owners (web2:451
+     excluded — alive).
+
+  6. study.html retag — the study
+     lane's.
+
+  7. The era-doors .no bar and door
+     cards' headings stay closed
+     territory for the sheen/glow
+     family while the sheen fix
+     stands. (Batch 51 priced the
+     .no filter and declined it
+     under the same closure.)
+
+  8. The Pip-Boy tab press layering
+     (pass 366 vs pipboy.css load
+     order) — the device owner's
+     call, ledgered since batch 24.
+
+  9. The burst stays dead while
+     xmb-ui.css:136 stands.
+
+  10. The medieval .btn press item
+      stays closed as rig-unprovable.
+
+  11. The tank-frame border press
+      rung stays CLOSED (killed
+      batches 44 and 48, re-proven
+      batch 51): it re-enters a
+      queue only on evidence that
+      overturns the mechanism —
+      the catch-light no longer
+      stepping, or the border's
+      register changed.
+
+  12. Lived checks remain Darek's:
+      true 390px widths, real mouse
+      sweeps, press feel, the swap
+      flash's feel on a real click,
+      live deck behaviour.

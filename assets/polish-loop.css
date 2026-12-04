@@ -11883,6 +11883,267 @@ body.t-gloss .era-fallout:hover .sec-title{filter:brightness(1.06)}
    the log with its mechanism. */
 body.t-gloss .era-fallout:active .sec-title{filter:brightness(1.1)}
 
+/* ===== PASS 1001 — the statusbar cells lift a breath on band hover =====
+   Queue correction first: batch 50's queue head (the tank-frame
+   border press rung) is NOT taken. Diag51 re-read it in depth —
+   border 1px solid, rgb(10,15,28) at rest, rgb(43,58,88) at band
+   hover, HELD at rgb(43,58,88) through the whole held-press series,
+   while the frame's catch-light (its box-shadow inset) stepped
+   .22 at hover to .5 settled at the press. That is the batch-44
+   kill mechanism verbatim (750's design: the border takes a single
+   step; the frame's press register is its catch-light's), re-proven
+   by batch 48's diag48. No new evidence overturns it; the item
+   stays closed and this batch fills from the fresh census.
+   Diag51: the pip statusbar cells' filter held none through both
+   band states while their glow families stepped (sb-name text-shadow
+   .3/.45, sb-count text-shadow + tracking, sb-clock text-shadow —
+   controls in-sample). Leaf cells in the device's footer strip —
+   the 969 note posture at the bottom of the same device. Brightness
+   1.06 as the band wakes. One rule on the shared .pip-sb-cell shape
+   covers all four cells (name, count, sel, clock); the clock restate
+   on that shape carries the union every named cell's clock already
+   computes (text-shadow .15s, letter-spacing .15s) with filter .15s
+   added, restated in full. Guards mirror the cells' own band shapes
+   (9049/9058): the device held out on both rungs, one guard each. */
+body.t-gloss .era-fallout .pip-sb-cell{transition:text-shadow .15s ease,letter-spacing .15s ease,filter .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-sb-cell{filter:brightness(1.06)}
+
+/* ===== PASS 1002 — the statusbar cells' breath deepens at the band press =====
+   Pass 1001's press step: brightness 1.1 while the hand is down
+   on the band, on 9058's press shape (the device held out, no
+   :not(:active) on the device — the standing shape for this
+   family, counted before writing: one guard on each rung). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-sb-cell{filter:brightness(1.1)}
+
+/* ===== PASS 1003 — the readout values lift a breath on band hover =====
+   Diag51b: the source readout values' filter held none through
+   both band states while their white glow stepped beside them
+   (.3 at hover, .48 at the press — 8999/9009 re-proven as
+   controls) and their tracking opened (.3/.55). A leaf value in
+   a phosphor row — the row's name took its glow pair long ago;
+   the value now breathes in the filter channel, which no row,
+   device or band state owns before this pass. Brightness 1.06
+   as the band wakes, on 8999's plain band shape (no guards on
+   either rung of the family it joins, counted before writing).
+   The clock restate adds filter .2s to the computed union
+   (color .2s, text-shadow .2s, letter-spacing .18s — 6587's
+   union), restated in full. */
+body.t-gloss .era-source .readout .val{transition:color .2s ease,text-shadow .2s ease,letter-spacing .18s ease,filter .2s ease}
+body.t-gloss .era-source:hover .readout .val{filter:brightness(1.06)}
+
+/* ===== PASS 1004 — the readout values' breath deepens at the band press =====
+   Pass 1003's press step: brightness 1.1 while the hand is
+   down on the band, on 9009's plain press shape. */
+body.t-gloss .era-source:active .readout .val{filter:brightness(1.1)}
+
+/* ===== PASS 1005 — the broadsheet's big line lifts a breath on band hover =====
+   Diag51: the news screed's big line held its filter at none
+   through both band states while its brick glow stepped beside
+   it (8px at .2 on band hover, 14px at .35 at the press —
+   controls) and its tracking opened (8449/8455). A leaf
+   headline line — the sec-title posture (965) inside the
+   broadsheet's own card, one register down. Its ::after rule
+   is a separate surface and owns no filter family, so nothing
+   compounds. Brightness 1.06 as the band wakes, on 8449's
+   plain shape (no guards on either rung, counted before
+   writing). The clock restate adds filter .18s to the
+   computed union (color .25s, letter-spacing .18s,
+   text-shadow .18s — 6557's union), restated in full. */
+body.t-gloss .era-news .screed .big{transition:color .25s ease,letter-spacing .18s ease,text-shadow .18s ease,filter .18s ease}
+body.t-gloss .era-news:hover .screed .big{filter:brightness(1.06)}
+
+/* ===== PASS 1006 — the big line's breath deepens at the band press =====
+   Pass 1005's press step: brightness 1.1 while the hand is
+   down on the band, on 8455's plain press shape. */
+body.t-gloss .era-news:active .screed .big{filter:brightness(1.1)}
+
+/* ===== PASS 1007 — the entry heads lift a breath on band hover =====
+   Diag51b (the DATA pane opened by click(), aria-selected
+   witnessed): the pip entry heads' filter held none through
+   both band states while their green glow stepped on the
+   family's own band shapes (9592's .3 at hover, 826's .45 at
+   the press — controls in-sample). A leaf head line atop each
+   log entry — the pane title's posture (959) one line down,
+   inside the entries the device lists. Brightness 1.06 as the
+   band wakes. Guards mirror 9592 exactly, counted on both
+   rungs before writing: device and entry held out on the
+   hover rung; the press rung adds the entry's :not(:active).
+   The clock restate adds filter .15s to the computed union
+   (text-shadow .15s, letter-spacing .18s — 6658's union),
+   restated in full. */
+body.t-gloss .era-fallout .pip-entry-head{transition:text-shadow .15s ease,letter-spacing .18s ease,filter .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) .pip-entry-head{filter:brightness(1.06)}
+
+/* ===== PASS 1008 — the entry heads' breath deepens at the band press =====
+   Pass 1007's press step: brightness 1.1 while the hand is
+   down on the band, on 826's press shape (device and entry
+   held out, the entry also out of its own press). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) .pip-entry-head{filter:brightness(1.1)}
+
+/* ===== PASS 1009 — the readout number lifts a breath on band hover =====
+   Diag51b: the pip readout number's filter held none through
+   both band states while its amber glow stepped on its own
+   band shapes (764's 7px at .6 on hover, 765's 12px at .8 at
+   the press — controls) and its tracking opened. A leaf
+   number in the readout head — the readout text's own band
+   road (751/752) runs through this head; the number now
+   breathes in the channel no state owns. Brightness 1.06 as
+   the band wakes, on 764's shape: the device held out, one
+   guard on each rung, counted before writing. The clock
+   restate adds filter .15s to the computed union
+   (text-shadow .15s — 4351's clock), restated in full. */
+body.t-gloss .era-fallout .pip-readout-no{transition:text-shadow .15s ease,filter .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-readout-no{filter:brightness(1.06)}
+
+/* ===== PASS 1010 — the readout number's breath deepens at the band press =====
+   Pass 1009's press step: brightness 1.1 while the hand is
+   down on the band, on 765's press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-readout-no{filter:brightness(1.1)}
+
+/* ===== PASS 1011 — the readout name lifts a breath on band hover =====
+   Diag51b: the pip readout name's filter held none through
+   both band states while its amber glow and tracking stepped
+   beside it (glow .35/.5, tracking 1.15px/1.3px on 810/811's
+   shapes — controls). The number's band-mate in the same
+   readout head (1009/1010), a leaf name line. Brightness
+   1.06 as the band wakes, on 810's shape: the device held
+   out, one guard on each rung. The clock restate adds
+   filter .15s to the computed union (letter-spacing .15s —
+   4911's clock), restated in full. */
+body.t-gloss .era-fallout .pip-readout-name{transition:letter-spacing .15s ease,filter .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-readout-name{filter:brightness(1.06)}
+
+/* ===== PASS 1012 — the readout name's breath deepens at the band press =====
+   Pass 1011's press step: brightness 1.1 while the hand is
+   down on the band, on 811's press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-readout-name{filter:brightness(1.1)}
+
+/* ===== PASS 1013 — the card badges cast their shadow on band hover =====
+   Diag51b/51c: the XP card badges' box-shadow held none
+   through both band states (the unhovered card read in both
+   samples) while their green glow and tracking stepped on
+   the family's band shapes (9711's text-shadow pair,
+   7963/7967's tracking — controls). The badge is a chip
+   that owns its ground (pale plate, rgb(242,249,255)) —
+   the entry-no judgment (987): a box that owns its ground
+   takes a shadow step. Here it is the card family's own
+   register: the badge's card-hover shadow (6835: 0 6px 12px
+   at .5) halved for the band road — 0 3px 7px at .3 while
+   the band wakes and the card itself is untouched, the
+   hovered card held out by the family's standing guard.
+   No clock restate: the winning clock at 9710 already
+   carries box-shadow .18s (computed-verified in diag51b).
+   Guards counted on both rungs before writing: the card
+   held out of hover on the first, out of hover and its
+   own press on the second — 9711/9717's exact shapes. */
+body.t-gloss .era-xp:hover .card:not(:hover) .badge{box-shadow:0 3px 7px rgba(0,16,64,.3)}
+
+/* ===== PASS 1014 — the badges' shadow deepens at the band press =====
+   Pass 1013's press step: 0 4px 9px at .42 while the hand
+   is down on the band — still under the card-hover
+   shadow's .5, the band road keeping its place under the
+   worked card's, on 9717's press shape. */
+body.t-gloss .era-xp:active .card:not(:hover):not(:active) .badge{box-shadow:0 4px 9px rgba(0,16,64,.42)}
+
+/* ===== PASS 1015 — the start label's shadow deepens on band hover =====
+   Diag51: the start button's text-shadow held its rest
+   seat (1px 1px 2px at rgba(0,50,0,.7)) through both band
+   states while its filter, spill shadow and tracking all
+   stepped on their band shapes (928's spill, 10131's
+   tracking — controls). The label is a leaf line on the
+   button's green face; its engraved shadow is the one
+   channel no state — band, own or target — owns (own
+   hover/press own the filter and the transform; the dip
+   class owns the press filter). The shadow deepens a
+   step as the band wakes: 1px 1px 3px at .85, the label
+   sitting heavier in its face. On 928's plain band shape
+   (no guards on either rung, counted before writing).
+   Clock, on the 987 lesson: the computed clock is NOT
+   the plain shape's — a CDP matched-styles probe
+   (diag51c) names the :not(:active) rules at (0,4,1)
+   as the winners at rest and hover (transform .18s,
+   filter .5s, box-shadow .3s), the plain shape's union
+   (10130) winning only inside the press. Both unions
+   are restated in full with text-shadow added at each
+   shape's own measure (.3s on the winning shape, .18s
+   on the plain), so the channel animates in every
+   state and no existing channel loses its clock. */
+body.t-gloss .era-xp .xp-start:not(:active){transition:transform .18s ease,filter .5s ease,box-shadow .3s ease,text-shadow .3s ease}
+body.t-gloss .era-xp .xp-start{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease,letter-spacing .18s ease,text-shadow .18s ease}
+body.t-gloss .era-xp:hover .xp-start{text-shadow:1px 1px 3px rgba(0,40,0,.85)}
+
+/* ===== PASS 1016 — the start label's shadow deepens further at the band press =====
+   Pass 1015's press step: 1px 1px 4px at .95 while the
+   hand is down on the band — the label pressed into
+   its face a step past the hover seat, on 929's plain
+   press shape. */
+body.t-gloss .era-xp:active .xp-start{text-shadow:1px 1px 4px rgba(0,30,0,.95)}
+
+/* ===== PASS 1017 — the entry numbers lift a breath on band hover =====
+   Diag51c (the DATA pane opened by click(), aria-selected
+   witnessed): the pip entry numbers' filter held none
+   through both band states while their amber glow
+   stepped on the family's band shapes (9571's 5px at .3
+   on hover, 9578's 8px at .48 at the press — controls)
+   and their tracking opened at the press. A leaf number
+   at the head of each log entry — the entry head's
+   band-mate (1007/1008), in the amber register. Brightness
+   1.06 as the band wakes. Guards mirror 9571/9578
+   exactly, counted on both rungs before writing: device
+   and entry held out on the hover rung; the press rung
+   adds the entry's :not(:active). The clock restate
+   adds filter .15s to the computed union (text-shadow
+   .15s, letter-spacing .18s — 6524's union), restated
+   in full. */
+body.t-gloss .era-fallout .pip-entry-no{transition:text-shadow .15s ease,letter-spacing .18s ease,filter .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) .pip-entry-no{filter:brightness(1.06)}
+
+/* ===== PASS 1018 — the entry numbers' breath deepens at the band press =====
+   Pass 1017's press step: brightness 1.1 while the hand
+   is down on the band, on 9578's press shape (device and
+   entry held out, the entry also out of its own press). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) .pip-entry-no{filter:brightness(1.1)}
+
+/* ===== PASS 1019 — the card artwork lifts a breath on band hover =====
+   Diag51b/51c: the XP cards' artwork (the .art link
+   wrapping each card's photo) held its filter at none
+   through rest, band hover and the held band press, and
+   — read at its own centre point with engagement
+   asserted in-sample (diag51c) — through its own hover
+   and press as well: no state owns the channel. The art
+   is the card's picture window, a surface that owns its
+   ground; the tank-glass imagery precedent (916/917:
+   1.05/1.09) sets the measure, gentler than the leaf
+   text doctrine because a photograph clips sooner than
+   ink. Brightness 1.05 as the band wakes, the hovered
+   card held out on the badge family's standing shape
+   (9711) so the worked card's own art family keeps its
+   word there; the img inside owns only its transform
+   road, a different element and channel. Guards counted
+   on both rungs before writing: the card out of hover
+   on the first, out of hover and its own press on the
+   second. A clock is stated for the link (its computed
+   transition was the generic all): filter .18s, and the
+   link joins the reduced-motion kill list this batch. */
+body.t-gloss .era-xp .card .art{transition:filter .18s ease}
+body.t-gloss .era-xp:hover .card:not(:hover) .art{filter:brightness(1.05)}
+
+/* ===== PASS 1020 — the artwork's breath deepens at the band press =====
+   Pass 1019's press step: brightness 1.09 while the hand
+   is down on the band — 917's press measure, the glass
+   precedent kept — on 9717's press shape (the card held
+   out of hover and its own press). Pass 1020 closes the
+   batch: the leaf filter census, completed for headings
+   and notes at pass 1000, extends here to the device
+   and readout leaves the earlier sweeps had not priced
+   (statusbar cells, readout head, entry head and
+   number, source values, the broadsheet's big line),
+   and two non-filter channels the census found flat
+   beside stepping controls (the badge's shadow, the
+   start label's engraved shadow) take their pairs in
+   their own registers. */
+body.t-gloss .era-xp:active .card:not(:hover):not(:active) .art{filter:brightness(1.09)}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
@@ -11938,6 +12199,7 @@ body.t-gloss .era-fallout:active .sec-title{filter:brightness(1.1)}
   body.t-gloss .btn,body.t-gloss .reroll,
   body.t-gloss .era-gloss .stat::after,
   body.t-gloss .era-xp .card,body.t-gloss .era-xp .card a.art img,
+  body.t-gloss .era-xp .card .art,
   body.t-gloss .era-doors .door,body.t-gloss .era-medieval .scrap,
   body.t-gloss .era-fallout .door,
   .dom-bubble,.ah-menu a .ah-mi,
