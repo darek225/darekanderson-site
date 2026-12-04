@@ -54,4 +54,4 @@ Node: `node --check` clean on toys.js / kit.js / arcade.js; `node tank-harness.j
 
 ## Live verification
 
-(appended after deploy)
+Dec 2, 2026, 15:48 ET: `https://www.darekanderson.me/arcade.html` returns 200 and is sha256-identical to the shipped file (0ca1a494…), with the tank canvas, toy slots and ARCADE markers in the served bytes. Production `assets/toys.js` (b4540820…), `assets/kit.js` (204f395b…, contains `addArcadeLink`), `assets/arcade.js` (17f00725…) and `assets/arcade.css` (b69d56dd…) are all byte-identical to the merged local files. Merged to main as 4ee1fdc over the concurrent hero-calm / BG v3 / polish-loop landings with no conflicts; the arcade smoke was re-run green against the merged tree before pushing.

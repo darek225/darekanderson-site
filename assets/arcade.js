@@ -10,8 +10,7 @@ function mount(name,node){
   if(slot&&node) slot.appendChild(node);
 }
 if(window.__toys){
-  mount("bubble-tank",window.__toys.bubbleTank());
-  mount("mini-mines",window.__toys.miniMines());
+  mount("minesweeper",window.__toys.minesweeper());
   mount("dev-console",window.__toys.devConsole(["THE TANK","TOY SHELF","THE BIG MACHINES"]));
   mount("pipboy",window.__toys.pipboy());
 }

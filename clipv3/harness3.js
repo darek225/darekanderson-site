@@ -1,5 +1,7 @@
-/* Hero-feel harness: input discipline (stress), smooth gaze, zone
-   entry + cooldown, ambient weights/cooldown/no-repeat, glitch rules.
+/* Hero-feel harness: input discipline (stress), hover-inert
+   (hero-animated: the gaze and zone entry are retired — pointer
+   movement never makes him react, clicks only), ambient
+   weights/cooldown/no-repeat, glitch rules.
    Run: node clipv3/harness3.js */
 "use strict";
 const fs = require("fs"), vm = require("vm");
@@ -66,9 +68,15 @@ function buildWorld() {
   const win = makeEl("div"); win._rect = WIN; els["ah-window"] = win;
   const screen = makeEl("div"); screen._rect = WIN; els["ah-screen"] = screen;
   const gaze = makeEl("div"); els["ah-gaze"] = gaze;
-  const va = makeEl("video"); va._src = "assets/video/hero-clips/idle.mp4"; va.readyState = 4; va.duration = 3; va._cls = "ah-vid ah-on"; va.classList = classList(va); els["ah-vid-a"] = va;
+  const va = makeEl("video"); va._cls = "ah-vid"; va.classList = classList(va); els["ah-vid-a"] = va;
   const vb = makeEl("video"); vb._cls = "ah-vid"; vb.classList = classList(vb); els["ah-vid-b"] = vb;
-  const still = makeEl("img"); els["ah-still"] = still;
+  const still = makeEl("img"); still._src = "assets/photos/android-base-real.webp"; still._cls = "ah-on"; still.classList = classList(still); els["ah-still"] = still;
+  /* still-life: the living stack mirrors the shipped markup */
+  const life = makeEl("div"); els["ah-life"] = life;
+  const lifeBg = makeEl("img"); lifeBg._src = "assets/photos/android-backdrop.webp"; els["ah-life-bg"] = lifeBg;
+  const lifeSubj = makeEl("div"); els["ah-life-subj"] = lifeSubj;
+  const lifeBreath = makeEl("div"); els["ah-life-breath"] = lifeBreath;
+  const lifeGlow = makeEl("div"); els["ah-life-glow"] = lifeGlow;
   const line = makeEl("p"); els["ah-line"] = line;
   const dialog = makeEl("div"); dialog.style.display = "none";
   const work = makeEl("section"); els["work"] = work;
@@ -114,7 +122,7 @@ const FWD = 1500;
 let errors = 0;
 function guard(fn) { try { fn(); } catch (e) { errors++; console.log("ERROR:", e && e.message); } }
 
-/* ================= world 1: stress + gaze + zone + glitch ================= */
+/* ================= world 1: stress + hover-inert + glitch ================= */
 now = 0; timers = [];
 let w = buildWorld();
 let T = loadPlayer(w);
@@ -148,66 +156,39 @@ advance(FWD);
 eq(S().current, "idle", "stress: back to idle, no backlog fired");
 eq(S().spokesStarted, 2, "stress: still exactly 2 spokes after settling");
 
-/* --- GAZE (hero-calm gains): lerp 0.04, rotate cap 0.8deg,
-   translate cap 2px, centre dead zone, stillness decay --- */
-w.sandbox.window.fireWindow("pointermove", { clientX: 0, clientY: 400 }); /* tx -> -1 */
-let prev = T.gaze().x, maxStep = 0, mono = true, firstStep = 0, lastStep = 0;
-const d0 = Math.abs(-1 - prev);
-for (let i = 0; i < 200; i++) {
-  T.step(1);
-  const gx = T.gaze().x;
-  const st = Math.abs(gx - prev);
-  if (i === 0) firstStep = st;
-  lastStep = st;
-  maxStep = Math.max(maxStep, st);
-  if (gx > prev + 1e-9) mono = false;
-  prev = gx;
+/* --- HOVER-INERT (hero-animated): the gaze is retired and pointer
+   movement never makes him react. Sweeps across the whole window,
+   including every former look zone, must start no spoke, write no
+   transform to #ah-gaze, and leave the state untouched; the gaze
+   hook itself is gone from the test surface. The cursor's only
+   remaining effect is the glass sheen (chrome): the --sheen vars
+   on the window DO track it. --- */
+eq(T.gaze, undefined, "hover: gaze hook retired from the test surface");
+const spokesBeforeHover = S().spokesStarted;
+for (let i = 0; i < 40; i++) {
+  const hx = (i * 173) % 1280, hy = (i * 389) % 800;
+  guard(() => w.win.fire("pointermove", { target: { closest: () => null }, clientX: hx, clientY: hy }));
+  guard(() => w.sandbox.window.fireWindow("pointermove", { clientX: hx, clientY: hy }));
 }
-ok(mono, "gaze: monotone approach to target (no jumps/snapping)");
-ok(maxStep <= 0.04 * d0 + 0.002, "gaze: per-frame step bounded by the 0.04 lerp (max " + maxStep.toFixed(3) + " vs bound " + (0.04 * d0).toFixed(3) + ")");
-ok(lastStep < firstStep, "gaze: steps decay geometrically (first " + firstStep.toFixed(4) + ", last " + lastStep.toFixed(5) + ")");
-ok(T.gaze().x < -0.99, "gaze: converges to cursor target (got " + T.gaze().x.toFixed(3) + ")");
-const rotY = parseFloat(((w.gaze.style.transform || "").match(/rotateY\((-?[0-9.]+)deg\)/) || [])[1] || "0");
-ok(rotY <= -0.79 && rotY >= -0.81, "gaze: wrapper transform reaches the -0.8deg rotateY cap (got " + rotY + ")");
-const trX = parseFloat(((w.gaze.style.transform || "").match(/translate3d\((-?[0-9.]+)px/) || [])[1] || "0");
-ok(trX <= -1.97 && trX >= -2.0, "gaze: wrapper translate reaches the -2px cap (got " + trX + ")");
-w.sandbox.window.fireWindow("pointermove", { clientX: 640, clientY: 400 });
 for (let i = 0; i < 200; i++) T.step(1);
-ok(Math.abs(T.gaze().x) < 0.01, "gaze: recenters smoothly");
-/* dead zone: a near-centre cursor (|tx| < 0.15) is read as zero */
-w.sandbox.window.fireWindow("pointermove", { clientX: 672, clientY: 400 }); /* tx = +0.05, inside the dead zone */
-for (let i = 0; i < 60; i++) T.step(1);
-ok(Math.abs(T.gaze().x) < 0.01, "gaze: dead zone holds centre for small offsets (got " + T.gaze().x.toFixed(3) + ")");
-/* stillness: 300ms without a pointermove decays the gaze to zero */
-w.sandbox.window.fireWindow("pointermove", { clientX: 0, clientY: 400 });
-for (let i = 0; i < 60; i++) T.step(1);
-ok(T.gaze().x < -0.5, "gaze: engaged while the pointer is fresh (got " + T.gaze().x.toFixed(3) + ")");
-advance(400); /* pointer now still for > 300ms of clock time */
-for (let i = 0; i < 200; i++) T.step(1);
-ok(Math.abs(T.gaze().x) < 0.01, "gaze: decays to centre after 300ms of pointer stillness (got " + T.gaze().x.toFixed(3) + ")");
+eq(errors, 0, "hover: zero JS errors across the sweep");
+eq(S().spokesStarted, spokesBeforeHover, "hover: no spoke started by pointer movement");
+eq(S().current, "idle", "hover: still idle after sweeps across every former zone");
+eq(w.gaze.style.transform || "", "", "hover: #ah-gaze is never transformed");
+ok((w.win.style["--sheen-x"] || "") !== "", "hover: the glass sheen still tracks the cursor (chrome, not him)");
 
-/* --- ZONE ENTRY: fires once on entry, cooldown blocks instant refire --- */
+/* --- CLICK-ONLY (hero-animated): the former zone-entry test is
+   now its inverse — entering a zone with the pointer does nothing;
+   the CLICK at the same coords is what fires the poke. --- */
 function endActive() { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; a.fire("ended"); advance(FWD); }
-w.win.fire("pointermove", { target: { closest: () => null }, clientX: 640, clientY: 400 });
-T.step(1); /* cursor to center first: the zone test below must be an ENTRY */
-w.win.fire("pointermove", { target: { closest: () => null }, clientX: 100, clientY: 400 }); /* fx .078 -> look-left zone */
-T.step(1);
+w.win.fire("pointermove", { target: { closest: () => null }, clientX: 100, clientY: 400 }); /* fx .078 -> the former look-left zone */
+T.step(2); advance(FWD);
+eq(S().current, "idle", "click-only: entering the far-left zone fires nothing");
+w.win.fire("pointerdown", { target: { closest: () => null }, clientX: 100, clientY: 400 });
 advance(FWD);
-eq(S().current, "look-left", "zone: entering far-left fires look-left");
-const droppedBefore = S().dropped;
-w.win.fire("pointermove", { target: { closest: () => null }, clientX: 1200, clientY: 400 }); /* jump to far-right */
-T.step(2);
-eq(S().current, "look-left", "zone: no refire while a look plays / inside cooldown");
+eq(S().current, "poke-left", "click-only: the click at the same coords pokes");
 endActive();
-eq(S().current, "idle", "zone: back to idle");
-w.win.fire("pointermove", { target: { closest: () => null }, clientX: 640, clientY: 400 });
-T.step(1); /* leave the zone so the next entry is an entry */
-advance(1300); /* let the 1.2s zone cooldown lapse */
-w.win.fire("pointermove", { target: { closest: () => null }, clientX: 1200, clientY: 400 });
-T.step(1);
-advance(FWD);
-eq(S().current, "look-right", "zone: re-entry after cooldown fires look-right");
-endActive();
+eq(S().current, "idle", "click-only: back to idle");
 
 /* --- GLITCH (hero-calm): the randomized scheduler is deleted;
    glitchOnce survives only as this test hook — it still fires on
@@ -239,6 +220,7 @@ w = buildWorld(); T = loadPlayer(w); S = () => T.state();
 advance(4600); /* preload */
 eq(T.ambientNow(), null, "ambient: disarmed early (post-poke spacing window from the epoch)");
 advance(80000); /* t=84600: past the 75s disarm + the 5s cooldown baseline */
+for (let i = 0; i < 4 && S().bridging; i++) advance(1200); /* clip-family: settle any in-flight bridge (rotation / timer-fired ambient) */
 let p1;
 if (S().current !== "idle") { p1 = S().current; } /* the ambient timer fired one itself */
 else { p1 = T.ambientNow(); advance(FWD); }
@@ -251,19 +233,23 @@ const p2 = T.ambientNow();
 ok(p2 !== null && p2 !== p1, "ambient: never the same clip back-to-back (p1 " + p1 + ", p2 " + p2 + ")");
 endActive();
 
-/* --- AMBIENT WEIGHTS + LOOK CLASS: laugh is rarest, <= 1 in 5;
-   the last-played clip is excluded, and when it was a look, the
-   WHOLE look class sits out (max one look per window) --- */
+/* --- AMBIENT WEIGHTS + LOOK CLASS (hero-straight: the full
+   nine-entry pool is back — every entry is straight-base now,
+   so hero-best's reason for cutting it is gone): laugh is
+   rarest, <= 1 in 5; the last-played clip is excluded, and
+   when it was a look, the WHOLE look class sits out (max one
+   look per window). This block is the clip-family-era contract,
+   restored with the pool. --- */
 let laugh = 0; const N = 4000, counts = {};
 const excluded = S().lastAmbient; /* = p2, the last-played clip */
-const LOOKS = ["look-down", "look-up"];
+const LOOKS = ["look-down", "look-up", "look-left", "look-right"]; /* hero-straight: the look class is all four looks again */
 const classExcluded = LOOKS.includes(excluded) ? LOOKS : [];
 for (let i = 0; i < N; i++) { const p = T.pickAmbient(); counts[p] = (counts[p] || 0) + 1; if (p === "laugh") laugh++; }
 eq(counts[excluded] || 0, 0, "ambient weights: last-played clip excluded from picks");
 classExcluded.filter(k => k !== excluded).forEach(k => eq(counts[k] || 0, 0, "ambient look-class: " + k + " also excluded after a look (" + excluded + ")"));
 ok(laugh / N <= 0.2, "ambient weights: laugh share <= 1/5 (got " + (laugh / N).toFixed(3) + ")");
 ok(excluded === "laugh" || laugh > 0, "ambient weights: laugh does occur (unless it is the excluded last-played clip)");
-["look-down", "look-up", "smirk", "stare", "cock", "nod"].filter(k => k !== excluded && !classExcluded.includes(k)).forEach(k => ok(counts[k] > laugh, "ambient weights: " + k + " commoner than laugh"));
+["look-down", "look-up", "look-left", "look-right", "smirk", "stare", "cock", "nod"].filter(k => k !== excluded && !classExcluded.includes(k)).forEach(k => ok(counts[k] > laugh, "ambient weights: " + k + " commoner than laugh"));
 
 console.log("PASS " + PASS + " FAIL " + FAIL);
 process.exit(FAIL ? 1 : 0);

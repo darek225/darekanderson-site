@@ -1,0 +1,208 @@
+/* NOTES 95 (Dec 2) — the Field Notes index taken one level deeper into
+   its Windows 95 look, same identity: true 2px bevels (raised / sunken
+   with inverted pressed states), a beveled group box around the tag
+   filter, desktop-icon filter buttons, period scrollbars, dotted-rect
+   focus, and a working taskbar (Start menu + live tray clock) fixed to
+   the bottom. Loaded ONLY by notes.html, after alive.css; every rule
+   is scoped to body.t-forum so no other page can inherit it. The note
+   cards and post templates are deliberately NOT touched — Darek likes
+   their textures as they are. Silver text is black on #c0c0c0
+   (11.5:1); the taskbar decorates around the existing kit nav and
+   never replaces it, and the page is fully usable with no JS (the
+   Start button simply stays shut; every link in its menu also lives
+   in the header nav). */
+
+body.t-forum{
+  --n95-face:#c0c0c0;
+  --n95-hi:#ffffff;
+  --n95-lite:#dfdfdf;
+  --n95-sh:#808080;
+  --n95-dk:#0a0a0a;
+  --n95-navy:#000080;
+  padding-bottom:38px; /* taskbar clearance */
+  scrollbar-color:#c0c0c0 #202020;
+}
+/* period scrollbars (this stylesheet loads on notes.html only) */
+::-webkit-scrollbar{width:16px;height:16px}
+::-webkit-scrollbar-track{background-color:#c0c0c0;background-image:repeating-conic-gradient(#ffffff 0% 25%,#c0c0c0 0% 50%);background-size:2px 2px}
+::-webkit-scrollbar-thumb{background:#c0c0c0;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #ffffff,inset -2px -2px #808080,inset 2px 2px #dfdfdf}
+::-webkit-scrollbar-button{background:#c0c0c0;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #ffffff,inset -2px -2px #808080,inset 2px 2px #dfdfdf}
+
+/* dotted-rect focus, era style: white dots on the dark page,
+   black dots inside silver chrome */
+body.t-forum :focus-visible{outline:1px dotted #ffffff;outline-offset:2px}
+body.t-forum .filter-btn:focus-visible,
+body.t-forum .n95-start:focus-visible,
+body.t-forum .n95-task:focus-visible{outline:1px dotted #000000;outline-offset:-5px}
+
+/* ===== the filter group box: a silver window panel ===== */
+body.t-forum .n95-group{
+  position:relative;
+  background:var(--n95-face);
+  box-shadow:inset -1px -1px var(--n95-dk),inset 1px 1px var(--n95-lite),inset -2px -2px var(--n95-sh),inset 2px 2px var(--n95-hi);
+  padding:16px 12px 8px;
+  margin:26px 0 18px;
+}
+body.t-forum .n95-group-legend{
+  position:absolute;top:-10px;left:12px;
+  background:var(--n95-face);color:#000;
+  font-family:'VT323',monospace;font-size:18px;letter-spacing:.05em;
+  padding:0 6px;
+}
+body.t-forum .n95-group .note-filter{margin:0}
+
+/* filter buttons: raised bevel, folder icon, sunken + dithered when on */
+body.t-forum .filter-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--n95-face);color:#000;
+  border:0;border-radius:0;
+  box-shadow:inset -1px -1px var(--n95-dk),inset 1px 1px var(--n95-hi),inset -2px -2px var(--n95-sh),inset 2px 2px var(--n95-lite);
+  font-family:'VT323',monospace;font-size:18px;line-height:1;
+  padding:8px 12px;min-height:36px;margin:0 6px 8px 0;cursor:pointer;
+}
+body.t-forum .filter-btn::before{
+  content:"";flex:0 0 auto;width:16px;height:13px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 13'%3E%3Cpath d='M1 2h5l2 2h7v8H1z' fill='%23ffe9a8' stroke='%237a6414'/%3E%3Cpath d='M1 5h14l-1.4 6H2.4z' fill='%23ffcf4d' stroke='%237a6414'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+body.t-forum .filter-btn[data-filter="all"]::before{
+  width:13px;height:15px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 15'%3E%3Cpath d='M2 1h7l3 3v10H2z' fill='%23ffffff' stroke='%23404040'/%3E%3Cpath d='M9 1v3h3' fill='none' stroke='%23404040'/%3E%3Cpath d='M4 6h5M4 8.5h5M4 11h3' stroke='%23808080'/%3E%3C/svg%3E");
+}
+body.t-forum .filter-btn:hover{color:#000}
+body.t-forum .filter-btn:active{
+  box-shadow:inset -1px -1px var(--n95-hi),inset 1px 1px var(--n95-dk),inset -2px -2px var(--n95-lite),inset 2px 2px var(--n95-sh);
+}
+body.t-forum .filter-btn[aria-pressed="true"]{
+  box-shadow:inset -1px -1px var(--n95-hi),inset 1px 1px var(--n95-dk),inset -2px -2px var(--n95-lite),inset 2px 2px var(--n95-sh);
+  background-color:var(--n95-face);
+  background-image:repeating-conic-gradient(#ffffff 0% 25%,#c0c0c0 0% 50%);
+  background-size:2px 2px;
+  color:#000;
+}
+/* the count badge: web2 paints it accent-yellow; on silver it must be ink */
+body.t-forum .filter-btn::after{color:#333333;font-size:13px}
+
+/* ===== the taskbar ===== */
+.n95-taskbar{
+  /* !important on position/z-index: pass2.css pins every body child
+     with body>*:not(#bg-canvas){position:relative;z-index:1} at
+     ID-level specificity (the :not argument), which a class rule
+     cannot beat any other way */
+  position:fixed !important;left:0;right:0;bottom:0;height:34px;z-index:60 !important;
+  display:flex;align-items:center;gap:6px;padding:3px 4px;
+  background:var(--n95-face,#c0c0c0);
+  box-shadow:inset 0 1px #dfdfdf,inset 0 2px #ffffff;
+  font-family:'VT323',monospace;color:#000;
+}
+.n95-start{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#c0c0c0;color:#000;border:0;border-radius:0;cursor:pointer;
+  box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #ffffff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;
+  font-family:'VT323',monospace;font-size:19px;font-weight:700;letter-spacing:.03em;
+  padding:3px 10px 3px 6px;min-height:28px;
+}
+.n95-start:active,.n95-start[aria-expanded="true"]{
+  box-shadow:inset -1px -1px #ffffff,inset 1px 1px #0a0a0a,inset -2px -2px #dfdfdf,inset 2px 2px #808080;
+}
+.n95-start svg{flex:0 0 auto}
+.n95-div{flex:0 0 auto;width:0;align-self:stretch;margin:2px 1px;border-left:1px solid #808080;border-right:1px solid #ffffff}
+.n95-task{
+  display:inline-flex;align-items:center;gap:7px;
+  box-shadow:inset -1px -1px #ffffff,inset 1px 1px #0a0a0a,inset -2px -2px #dfdfdf,inset 2px 2px #808080;
+  background-color:#c0c0c0;
+  background-image:repeating-conic-gradient(#ffffff 0% 25%,#c0c0c0 0% 50%);
+  background-size:2px 2px;
+  font-size:18px;font-weight:700;padding:3px 10px;min-height:28px;
+  max-width:230px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+/* the tray sits inboard, after the task button: the site's fixed
+   Hire pill owns the bottom-right corner and would cover a
+   period-correct far-right tray (deviation noted in the report) */
+.n95-tray{
+  display:inline-flex;align-items:center;min-height:26px;padding:3px 12px;
+  box-shadow:inset -1px -1px #ffffff,inset 1px 1px #808080;
+  font-size:18px;
+}
+.n95-spacer{flex:1 1 auto}
+
+/* ===== the Start menu ===== */
+.n95-startmenu{
+  position:fixed !important;left:2px;bottom:36px;z-index:200 !important; /* see .n95-taskbar note; 200 also clears the .p3-orbit badge, whose computed z-index is 180 */
+  display:flex;padding:2px;background:#c0c0c0;
+  box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #ffffff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;
+  font-family:'VT323',monospace;
+}
+.n95-startmenu[hidden]{display:none}
+.n95-banner{
+  writing-mode:vertical-rl;transform:rotate(180deg);
+  background:linear-gradient(0deg,#000080,#1084d0);
+  color:#c0c0c0;font-size:20px;letter-spacing:.04em;padding:8px 4px;
+}
+.n95-banner b{color:#ffffff}
+.n95-startmenu nav{display:flex;flex-direction:column;min-width:196px;padding:2px}
+.n95-startmenu a{
+  display:flex;align-items:center;gap:8px;
+  color:#000;text-decoration:none;font-size:19px;padding:7px 14px 7px 10px;min-height:36px;
+}
+.n95-startmenu a:hover,.n95-startmenu a:focus-visible{background:#000080;color:#ffffff;outline:none}
+
+/* the pass3 orbit badge (fixed bottom-left, 70px) would straddle the
+   taskbar; lift it clear on this page only — same clearance idea
+   pass3 itself uses for the long-text eras */
+body.t-forum .p3-orbit{bottom:46px}
+
+/* small screens: 44px targets win over the era's 28px buttons */
+@media (max-width:700px){
+  body.t-forum{padding-bottom:54px}
+  body.t-forum .p3-orbit{bottom:60px}
+  .n95-taskbar{height:48px}
+  .n95-start,.n95-task{min-height:44px}
+  .n95-tray{min-height:40px}
+  .n95-startmenu{bottom:50px}
+  .n95-startmenu nav{min-width:170px}
+  .n95-task{max-width:120px}
+}
+
+/* ===== per-note restyle control (Dec 3, notes-restyle.js) =====
+   A silver chrome bar inside each note card, whatever template the
+   card is wearing: the bar is the card's own Win95 furniture, so it
+   keeps the page's silver (#c0c0c0, black text 11.5:1) instead of
+   borrowing the template's palette. Injected by JS, so with no JS it
+   is absent and the notes render exactly as published. */
+body.t-forum .nr-bar{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  margin-top:14px;padding:5px 6px 5px 10px;
+  background:var(--n95-face);color:#000;
+  box-shadow:inset -1px -1px var(--n95-dk),inset 1px 1px var(--n95-lite),inset -2px -2px var(--n95-sh),inset 2px 2px var(--n95-hi);
+  font-family:'VT323',monospace;
+}
+body.t-forum .nr-label{font-size:16px;letter-spacing:.06em;color:#404040}
+body.t-forum .nr-name{font-size:18px;letter-spacing:.03em}
+body.t-forum .nr-btn{
+  margin-left:auto;
+  background:var(--n95-face);color:#000;border:0;border-radius:0;cursor:pointer;
+  box-shadow:inset -1px -1px var(--n95-dk),inset 1px 1px var(--n95-hi),inset -2px -2px var(--n95-sh),inset 2px 2px var(--n95-lite);
+  font-family:'VT323',monospace;font-size:18px;line-height:1;
+  padding:7px 14px;min-height:32px;
+}
+body.t-forum .nr-btn:active{
+  box-shadow:inset -1px -1px var(--n95-hi),inset 1px 1px var(--n95-dk),inset -2px -2px var(--n95-lite),inset 2px 2px var(--n95-sh);
+}
+body.t-forum .nr-btn:focus-visible,
+body.t-forum .nr-reset:focus-visible{outline:1px dotted #000000;outline-offset:-5px}
+/* reset lives in the FILTER BY TAG group box, same bevel recipe as the
+   filter buttons (own class: .filter-btn would inherit the folder
+   icon and the tag-count badge) */
+body.t-forum .nr-reset{
+  display:inline-flex;align-items:center;
+  background:var(--n95-face);color:#000;border:0;border-radius:0;cursor:pointer;
+  box-shadow:inset -1px -1px var(--n95-dk),inset 1px 1px var(--n95-hi),inset -2px -2px var(--n95-sh),inset 2px 2px var(--n95-lite);
+  font-family:'VT323',monospace;font-size:18px;line-height:1;
+  padding:8px 12px;min-height:36px;margin:2px 6px 8px 0;
+}
+body.t-forum .nr-reset:active{
+  box-shadow:inset -1px -1px var(--n95-hi),inset 1px 1px var(--n95-dk),inset -2px -2px var(--n95-lite),inset 2px 2px var(--n95-sh);
+}
+@media (max-width:700px){
+  body.t-forum .nr-btn,body.t-forum .nr-reset{min-height:44px}
+}

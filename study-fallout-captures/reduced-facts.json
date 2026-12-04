@@ -1,0 +1,10 @@
+{
+  "rollbarDisplay": "none",
+  "rollbarAnim": "fm-roll",
+  "lampAnim": "none",
+  "bookAnim": "none",
+  "knobTransform": "none",
+  "burstAnim": "none",
+  "rowTransition": "0.001s",
+  "current": "index"
+}

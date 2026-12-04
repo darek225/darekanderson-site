@@ -232,6 +232,27 @@ body.t-scrap .burst span,body.t-gloss .burst span{display:inline-block;animation
 .ah-vid.ah-on{opacity:1}
 #ah-screen{transition:transform .3s ease-out,filter .15s ease}
 
+/* ===== still-life: the resting photograph, alive at the edge of
+   perception. #ah-life re-composites the SAME photograph from two
+   layers split offline (clipv3/../still-audit/build_layers.py):
+   #ah-life-bg is the backdrop plate, #ah-life-subj the subject
+   cutout. At zero offset the composite IS the photograph
+   (recomposite MAD 0.14 at the lanes' 156x88 metric), so the stack
+   can fade in over #ah-still invisibly. The subject moves as ONE
+   RIGID LAYER (parallax translate on #ah-life-subj, breathing scale
+   on #ah-life-breath, origin low at the chest) — no warp, no mesh,
+   nothing deforms the face. All motion is transform/opacity,
+   driven by android-hero.js (lifeStep), frozen under
+   prefers-reduced-motion, and the whole stack fades out before any
+   bridge so the still<->clip boundary is the shipped one. ===== */
+#ah-life{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .45s linear}
+#ah-life.ah-on{opacity:1}
+#ah-life-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;will-change:transform}
+#ah-life-subj{position:absolute;inset:0;will-change:transform}
+#ah-life-breath{position:absolute;inset:0;transform-origin:50% 82%;will-change:transform}
+#ah-life-breath img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+#ah-life-glow{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 38%,rgba(255,255,255,.9),rgba(255,255,255,0) 70%);mix-blend-mode:screen;opacity:0}
+
 /* ===== B5. HOME SCROLL = ERA JOURNEY: each band a different design language ===== */
 .era-band{position:relative;padding-top:26px;padding-bottom:30px;margin-top:10px;
   box-shadow:0 0 0 100vmax var(--bandbg,#fff);clip-path:inset(0 -100vmax);background:var(--bandbg,#fff)}
@@ -659,7 +680,7 @@ body.t-catalog .index-card{background-image:linear-gradient(90deg,transparent 0 
    dark body backgrounds (found by tracing which elements actually consume
    the failing var pairs — .colophon p and .foot-nav a are var(--muted),
    .case-nav a is var(--ink), all placed on the raw body background). --- */
-body.t-aqua .colophon p,body.t-aqua .foot-nav a{color:#e8e8e8}
+body.t-aqua .foot-nav a{color:#e8e8e8}
 body.t-aqua .case-nav a{color:#f0f0f0}
 body.t-catalog .foot-nav a{color:#e6d3a3}
 body.t-catalog .case-nav a{color:#f3e9c8}
@@ -894,4 +915,74 @@ body.t-gloss .era-xp .sec-title{
   .foot-nav a{display:inline-flex;align-items:center;min-height:40px;padding:8px 6px}
   .nav-brand{display:inline-flex;align-items:center;min-height:44px}
   .resume-contents a{display:block;min-height:40px;padding:9px 4px}
+}
+
+/* =====================================================================
+   WORK-95 PASS (Dec 2): the home page's Windows work complex — the
+   Win95 section doors + the XP work band — bug fixes and next-level
+   period execution. Era calls: the doors are genuine Windows 95
+   (gray dialogs, navy title bars) and get true 95 hardware: beveled
+   caption buttons and 16px title-bar icons. The work band is genuine
+   XP Luna and keeps Luna's gradients; only its defects are fixed
+   (pressed-tab contrast, taskbar small-screen breakage) and its
+   pressed states made physical. No sheen, no glow anywhere here —
+   hover light on the doors belongs to the sheen-fix lane.
+   ===================================================================== */
+
+/* -- Doors: the title bar becomes a real 95 title bar — flex row with
+      a 16px program icon at left and beveled caption buttons at right.
+      The old ::after text glyphs ("_ □ ✕") are retired. -- */
+.era-doors .door .no{display:flex;align-items:center;gap:7px}
+.era-doors .door .no::after{content:none}
+.era-doors .w95-btns{margin-left:auto;display:flex;gap:2px;flex:0 0 auto}
+.era-doors .w95-b{width:16px;height:14px;flex:0 0 auto;position:relative;background:#c0c0c0;
+  border:1px solid;border-color:#dfdfdf #404040 #404040 #dfdfdf;
+  box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #808080}
+.era-doors .w95-min::after{content:"";position:absolute;left:3px;bottom:3px;width:6px;height:2px;background:#000}
+.era-doors .w95-max::after{content:"";position:absolute;left:3px;top:2px;width:6px;height:5px;
+  border:1px solid #000;border-top-width:2px}
+.era-doors .w95-close::before,.era-doors .w95-close::after{content:"";position:absolute;
+  left:2px;top:5px;width:10px;height:2px;background:#000}
+.era-doors .w95-close::before{transform:rotate(45deg)}
+.era-doors .w95-close::after{transform:rotate(-45deg)}
+/* 16px program icons, drawn in CSS (period icon language):
+   news = newspaper, updates = clock, businesses = storefront */
+.era-doors .w95-ico{width:16px;height:16px;flex:0 0 auto;position:relative;
+  background:#fff;border:1px solid #404040;box-shadow:inset -1px -1px 0 #9a9a9a}
+.era-doors .w95-ico-news{background-image:linear-gradient(180deg,#000080 0 4px,transparent 4px),
+  repeating-linear-gradient(180deg,#8a8a8a 0 1px,transparent 1px 3px);
+  background-position:0 0,1px 7px;background-size:100% 100%,12px 6px;background-repeat:no-repeat,repeat}
+.era-doors .w95-ico-updates{border-radius:50%}
+.era-doors .w95-ico-updates::before{content:"";position:absolute;left:7px;top:2px;width:2px;height:6px;background:#000}
+.era-doors .w95-ico-updates::after{content:"";position:absolute;left:8px;top:7px;width:5px;height:2px;background:#000}
+.era-doors .w95-ico-biz{background-image:repeating-linear-gradient(90deg,#a31616 0 3px,#f2f2f2 3px 6px),
+  linear-gradient(180deg,transparent 0 9px,#7a94ac 9px);background-size:100% 6px,100% 100%;
+  background-position:0 0,0 0;background-repeat:repeat-x,no-repeat}
+.era-doors .w95-ico-biz::after{content:"";position:absolute;left:6px;bottom:1px;width:4px;height:5px;background:#404040}
+/* Doors: keyboard focus takes the period dotted rect, inset like a
+   95 focus frame, instead of the generic ring. */
+.era-doors .door h3 a:focus-visible{outline:1px dotted #000;outline-offset:3px}
+
+/* -- Work band (Luna): the chosen filter tab's green is deepened one
+      step so white label text clears AA across the whole gradient,
+      including under the polish program's brightness lift. Still the
+      XP Start green family — same hue, deeper stops. -- */
+.era-xp .tab[aria-pressed="true"]{background:linear-gradient(180deg,#3f7a33,#356b28 45%,#265c1a);
+  border-color:#1e4d14}
+/* Luna push buttons depress physically while pressed. */
+.era-xp .tab:active{background:linear-gradient(180deg,#d7e5f8,#c2d8f4);
+  box-shadow:inset 0 2px 5px rgba(0,35,90,.4),inset 0 1px 0 rgba(255,255,255,.4)}
+.era-xp .tab[aria-pressed="true"]:active{background:linear-gradient(180deg,#356b28,#265c1a);
+  box-shadow:inset 0 2px 5px rgba(0,45,0,.55),inset 0 1px 0 rgba(255,255,255,.3)}
+
+/* -- Taskbar: small-screen breakage fixed. The Start pill and the
+      tray clock never wrap; at phone widths the decorative task chip
+      (a duplicate of the band's own sec-note line) steps aside, the
+      way real taskbars shed task buttons when space runs out. -- */
+.era-xp .xp-start{white-space:nowrap;flex:0 0 auto}
+.era-xp .xp-tray{flex:0 0 auto;
+  box-shadow:inset 1px 0 1px rgba(255,255,255,.35),inset 0 2px 4px rgba(0,35,95,.45)}
+.era-xp .xp-tray .pl-clock{white-space:nowrap}
+@media (max-width:560px){
+  .era-xp .xp-task{display:none}
 }

@@ -216,26 +216,10171 @@ untouched; hero work is plates/chrome CSS only.
 - Why better: the two smallest lights on the hero screen now behave
   like lights; the screen reads as one powered device.
 
+## Batch 2 — passes 21–40 (2026-12-02)
+
+Same implementation and rules as batch 1: `assets/polish-loop.css` +
+`assets/polish-loop.js`, home-only. Passes 21–30 work the recorded
+batch-2 queue; 31–40 are this batch's own finds, weighted to the
+surfaces that landed after batch 1 (WebGL wave, calmed hero).
+
+### Pass 21 — Bubble rim light breathes with the wave
+- Before: the DOM bubble toy's bubbles wore a fixed sky-blue rim
+  (inline radial gradient) while the WebGL wave behind the page
+  cycled indigo → teal → violet → amber; the toy's light never
+  agreed with the room's light.
+- Change: polish-loop.js samples the background's own palette
+  resolver (`window.__bgTest.paletteXmbAt`, fed the rAF clock so
+  the phase matches the wave exactly) every 4s and publishes
+  `--plx-hW/--plx-hG/--plx-s/--plx-l` on the root; the bubbles gain
+  an inset rim shadow + outer glow mixed from those vars, melting
+  between hues on a .8s transition. Defaults on :root are the
+  indigo family, so the pre-JS frame already matches.
+- Why better: the toy is lit by the same sun as the background;
+  when the room turns amber at the cycle's warm phase, the bubble
+  rims warm with it.
+
+### Pass 22 — XP windows open when the filter re-flows the grid
+- Before: clicking a filter tab swapped card visibility instantly —
+  windows teleported in, the one moment the XP metaphor begs for
+  an open animation.
+- Change: polish-loop.js hooks the tabs (the inline filter logic
+  is untouched) and pulses a `pl-refilter` class on the grid;
+  visible cards rise 10px and settle with a .03s-per-position
+  stagger, using the independent `translate`/`scale` properties
+  so the pass-3 tilt transform is never fought.
+- Why better: filtering now reads as windows opening on a desktop,
+  and rapid re-clicks restart cleanly like the pass-4 re-roll.
+
+### Pass 23 — Fallout rivets glint in sequence
+- Before: each door's four amber rivet dots (a ::before text row)
+  sat static; the band had CRT motion everywhere except its
+  hardware.
+- Change: a ::after twin of the rivet row, clipped to a travelling
+  light gradient (the pass-3 sheen technique), sweeps a pale glint
+  across the four dots every 7s, staggered 2.3s per door so the
+  glints chase down the row of doors instead of firing together.
+- Why better: the rivets catch light like the metal they pretend
+  to be, and the stagger gives the band a slow heartbeat.
+
+### Pass 24 — News ornament diamond on the headline rule
+- Before: the screed's spanning headline ended in a plain 1px
+  rule — the one join in the band where a broadsheet would put
+  its ornament.
+- Change: a 9px diamond (paper ground, ink border) sits centred
+  on the headline's bottom rule, straddling it.
+- Why better: the masthead join is finished; the eye gets a full
+  stop before the two columns start.
+
+### Pass 25 — Footer badges become a marquee, very wide only
+- Before: the four foot badges sat in a static wrapped row; at
+  ultrawide widths the footer had acres of dead space beside them.
+- Change: at ≥1600px (and never under reduced motion),
+  polish-loop.js gathers the badges into a single track, clones
+  the set once, and the row becomes a slow seamless marquee with
+  edge fade masks; hovering pauses it. Under 1600px nothing in
+  the DOM changes.
+- Why better: the teletext footer gains its ticker — the idiom
+  the band was already quoting — only where the width earns it.
+
+### Pass 26 — Machines readout types on
+- Before: the six system values were simply present; the console
+  band's rows never behaved like a console.
+- Change: on first entry (IntersectionObserver, once), each value
+  types itself character by character (16ms/char, rows staggered
+  140ms) with a blinking block cursor riding the active row. The
+  value containing the live blink span is skipped so its markup
+  survives; text always ends byte-identical to the shipped copy,
+  and the pre-JS / no-observer state is the full text.
+- Why better: the readout reports in, like the machines are
+  answering a query — the band's fiction made mechanical.
+
+### Pass 27 — Tank hint ripple, once
+- Before: the "click the water to feed them" pill appeared with
+  the band and never drew the eye; the site's best affordance was
+  easy to scroll past unread.
+- Change: 1s after the tank band first enters, the hint grows a
+  single expanding ripple ring (scale + fade, one shot) — a
+  water ring around the words about water. Never repeats.
+- Why better: one gesture teaches the interaction; restraint
+  (once, ever) keeps it from becoming noise.
+
+### Pass 28 — Hero menu ticks travel, and answer the pointer
+- Before: the menu's 01–08 numbers were lit by the sampled edge
+  color but inert — no motion at rest, no response on hover.
+- Change: a soft text-shadow pulse travels down the numbers
+  (9.6s cycle, .4s stagger, each tick lit for ~0.7s), and
+  hovering a row slides its number 3px toward the label. Plates
+  only; the hero player is untouched, and the pulse is kept
+  whisper-level to respect the calmed hero.
+- Why better: the menu reads as a powered index, alive at the
+  pace the calm pass set for the whole screen.
+
+### Pass 29 — Brutal counters: tabular figures, ruled ground
+- Before: the counter numerals used proportional figures and sat
+  on flat white; the Swiss band's numbers could jitter in width
+  against their own grid.
+- Change: `font-variant-numeric:tabular-nums` on the cell
+  figures, and a 27px hairline baseline grid (5.5% black) ruled
+  behind the cells like graph paper.
+- Why better: the numbers align like a table and the band gains
+  the draughtsman's ground its typography always implied.
+
+### Pass 30 — Study stamps sit hand-stamped
+- Before: the scraps' stamps were perfect rectangles, level,
+  full-strength — printed by a machine, not pressed by a hand.
+- Change: stamps become inline-blocks rotated -3° (alternating
+  +2.4° on even scraps), with irregular hand-cut border radii and
+  a faint diagonal scratch grain laid over the ink.
+- Why better: the study's paper world gains pressure and wear;
+  the stamps now match the pinned, tilted scraps they sit on
+  (pass 14).
+
+### Pass 31 — The wave palette reaches the gloss chrome
+- Before: pass 21's palette vars lit only the toy bubbles; the
+  gloss band's own chrome (burst badge, stat glows, scrollbar)
+  stayed fixed azure/orange while the room behind it changed
+  mood for six minutes at a time.
+- Change: the starburst badge gains a soft drop-shadow aura in
+  the wave's current hue; the stat pills' hover glow re-mixes
+  toward the palette hue; the scrollbar thumb's light stop blends
+  32% of the palette color into its azure. All decorative
+  surfaces — no text color moves, so AA is untouched.
+- Why better: the whole first screen now breathes one light —
+  wave, bubbles, badge, and stats in the same weather.
+
+### Pass 32 — Anchor jumps glide, and land clear
+- Before: home loaded no smooth-scroll rule (kit-v2.css's is not
+  in this page's stack), so menu/anchor clicks teleported, and
+  targets could land flush against the viewport top.
+- Change: `scroll-behavior:smooth` on the home document plus a
+  16px scroll-margin on anchored bands; reduced motion restores
+  instant jumps.
+- Why better: the page travels like the interfaces it quotes;
+  section heads arrive with breathing room.
+
+### Pass 33 — Win95 doors wake for keyboards too
+- Before: pass 11's door-wake (title bar brightens, shadow
+  deepens, underline slides) fired on hover only; a keyboard
+  user tabbing into a door got none of it.
+- Change: the same three treatments mirrored under
+  `:focus-within`.
+- Why better: the doors respond to every visitor's hand, not
+  just the pointer's — and focus gets a designed state instead
+  of only the pass-1 outline.
+
+### Pass 34 — The chosen XP tab rises
+- Before: the filter tabs showed their pressed state in color
+  alone; a real Luna tab also sits physically higher than its
+  neighbours.
+- Change: `[aria-pressed="true"]` lifts the tab 1px with a
+  brightness step, transitioned.
+- Why better: state reads in silhouette, not just in hue — the
+  tab strip behaves like the folder tabs it imitates.
+
+### Pass 35 — Machines readout grows dotted leaders
+- Before: name and value floated in a flex row with a plain gap;
+  on wide screens the eye had to swim the gap unaided.
+- Change: a flexible dotted leader (the console/printout idiom)
+  stretches between name and value, in the band's orange at 35%;
+  it vanishes in the stacked mobile layout.
+- Why better: rows scan like a ledger — name, dotted run, value —
+  and the band's two columns lock into one table.
+
+### Pass 36 — Brutal counters count up, once
+- Before: the counter strip's numbers were static from first
+  paint; the band is the page's scoreboard and never scored.
+- Change: on first entry, each figure counts from 0 to its
+  shipped value over 850ms (ease-out cubic, 120ms stagger),
+  suffixes (" / DAY") carried through the count and the final
+  frame byte-identical to the copy. Reduced motion: no count.
+- Why better: the scoreboard tallies up as you arrive — the one
+  band whose whole job is numbers earns a numeric entrance.
+
+### Pass 37 — XP title bars take a sheen sweep
+- Before: the stat pills and buttons had gloss sweeps (passes 5,
+  6) but the window title bars — the glossiest surface in Luna —
+  stayed matte under the pointer.
+- Change: each card's title bar gains the skewed light band,
+  crossing on card hover at the same .55s pace as the stats.
+- Why better: the windows themselves join the page's material
+  system; hover light now travels frame and content together
+  (with passes 7–9).
+
+### Pass 38 — The footer terminal gets one light sweep
+- Before: the teletext term was lit only by its blinking cursor
+  (pass 17); arriving at the page's last screen felt flat.
+- Change: on first entry, a single 1.7s light sweep crosses the
+  terminal glass (transform-only, clipped by the term's own
+  box), once. The term gains position/overflow context to hold
+  it; nothing inside moves.
+- Why better: the sign-off screen wakes like a monitor being
+  switched on — once, as you arrive, then it's a terminal again.
+
+### Pass 39 — The hero vignette breathes
+- Before: after the calm pass the hero is still by design; its
+  vignette overlay was the one plate still frozen at a single
+  opacity, which reads as a picture frame rather than a room.
+- Change: the vignette breathes between opacity .94 and 1 on a
+  9s ease-in-out alternate — below the threshold of "animation",
+  above the threshold of "dead". Plate overlay only.
+- Why better: the calm screen stays calm, but the light in the
+  room feels metabolic instead of printed.
+
+### Pass 40 — Selection speaks each band's language
+- Before: pass 1 gave the whole page one azure selection; the
+  bands spend the whole scroll arguing they are different
+  machines, then selected text in one voice.
+- Change: per-band ::selection — Win95 navy for the doors,
+  console orange-on-black for Machines, Luna blue for XP,
+  broadsheet brick for News, study brown for the scraps,
+  phosphor green for Fallout, Swiss red for the counters,
+  Ceefax blue/yellow for the footer. Every pair clears AA.
+- Why better: even the text you drag across keeps the local
+  accent; the era fiction survives the most OS-level gesture
+  there is.
+
+## Batch 3 — passes 41–60 (2026-12-02)
+
+### Pass 41 — The burst badge pools its light
+- Before: the starburst badge spun over the gloss hero with
+  pass 31's static palette aura; nothing pooled beneath it, so
+  the one floating object in the band cast no light.
+- Change: the badge's filter stack gains a downward palette
+  pool under the aura, breathing on the badge's own 3s bob
+  cadence. The pool lives in the filter because the badge
+  itself spins — a child reflection would orbit it.
+- Why better: the star now sits in the room's light like the
+  bubbles and the chrome do; gloss band, wave and badge agree.
+
+### Pass 42 — The tagline plate's edge light pulses
+- Before: the hero's tagline plate (.ah-dialog) wore a tick
+  strip along its bottom edge frozen at 55% opacity — the
+  plate's one light, switched off.
+- Change: the strip breathes to full brightness once per 12s
+  cycle and settles back, pass 28's tick treatment in
+  miniature. Plate chrome only; the player is untouched.
+- Why better: the calm hero's furniture has a heartbeat slow
+  enough to match it — alive at 12 seconds, not busy at 2.
+
+### Pass 43 — The Start pill answers the ALL filter
+- Before: the XP taskbar's Start pill was the strip's one
+  button-shaped object that never answered anything; choosing
+  a filter moved windows but not the furniture.
+- Change: polish JS hooks the filter tabs; choosing ALL dips
+  the Start pill 2px with a brightness step for a beat (the
+  strip is aria-hidden decoration; the real tabs keep their
+  own pass-34 rise).
+- Why better: cause and effect reach the taskbar — the room
+  acknowledges the reset the way XP's Start answered a click.
+
+### Pass 44 — A glint crosses the Win95 title bars
+- Before: pass 11 woke the doors' title bars on hover
+  (brightness + shadow), but at rest the SECTION numbers sat
+  in flat navy gradient, the stillest text in their band.
+- Change: a skewed light band sweeps each title bar on an 8s
+  cycle, staggered 2.6s per door — pass 23's rivet glint,
+  translated to Win95. Transform-only, clipped by the bar.
+- Why better: the doors band gets its ambient motion at the
+  same whisper level as the Fallout rivets across the page.
+
+### Pass 45 — The console report line types on
+- Before: pass 26 typed the readout's values, but the
+  console's own footer line ("~ console: 6 systems
+  reporting", a ::after in pass3) simply appeared with the
+  panel — the one line that should type, didn't.
+- Change: when the readout's type-on fires, polish JS adds
+  .pl-typed and the ::after reveals left-to-right in 26
+  steps via clip-path. The content string is never touched;
+  only its reveal is animated.
+- Why better: the console finishes its own boot sequence —
+  values first, then the report line signs in underneath.
+
+### Pass 46 — News buttons press like letterpress
+- Before: the screed's buttons took pass 5's generic press
+  (lift, dip, shadow collapse) — glass physics on a
+  letterpress page.
+- Change: band-scoped press: a paper highlight in the type
+  at rest, and on :active the button sinks 2px into an
+  ink-brown inset with a brightness/saturation step down —
+  ink pressed into stock, not glass pushed in.
+- Why better: the press now belongs to the broadsheet's
+  material system; your finger feels paper, not aqua.
+
+### Pass 47 — The caustic pool drifts
+- Before: pass 18 laid one caustic pool on the tank's
+  surface, centred and frozen; real water light wanders.
+- Change: a second, offset pool on the band itself
+  crossfades against the first over an 11s alternate cycle
+  (opacities 1↔.45 and 0↔.85, half a cycle out of phase),
+  both screen-blended, both above the canvas and below the
+  hint. fishtank.js untouched.
+- Why better: the light on the water now travels the way
+  light on water does — the tank reads as a place, not a
+  photograph of one.
+
+### Pass 48 — Study entry numbers settle
+- Before: the scraps' entry numbers (THE BOOK / ESSAYS)
+  arrived with the pinned paper (pass 14) but the type on
+  them was set in stone from the first frame.
+- Change: on first entry each scrap's entry number settles:
+  letterspacing relaxes from .3em to its natural measure as
+  it fades/rises in, once, via an IntersectionObserver class.
+  No-JS and pre-entry states render the shipped type.
+- Why better: the cataloguing feels done by hand — the
+  label is placed, then settles onto the card.
+
+### Pass 49 — Fallout doors grow targeting corners
+- Before: pass 15 lit the hovered door (phosphor wash,
+  amber button glow) but nothing framed it; Pip-Boy
+  targeting is brackets, not washes.
+- Change: four phosphor corner brackets (carried on the
+  door's .no and .btn pseudo-elements, anchored to the
+  door) fade/slide in on hover and :focus-within, locking
+  onto the corners from 3px out.
+- Why better: the chosen door is acquired, not just lit —
+  the band's fiction completes on the one door you're on,
+  mouse or keyboard alike.
+
+### Pass 50 — The colophon takes the teletext block
+- Before: the colophon line sat under the terminal in the
+  same quiet grey as it arrived, the page's last line in
+  its plainest dress.
+- Change: hovering (or keyboard-focusing within) the term
+  throws the colophon into a Ceefax block — blue ground,
+  yellow type, the block bled 6px sideways by shadow.
+- Why better: the sign-off gets the teletext treatment the
+  band promises; the page ends in its own accent.
+
+### Pass 51 — The wave's light rims the gloss band
+- Before: the gloss hero began at a hard edge under the
+  android window; the WebGL wave behind everything never
+  touched the band it lights.
+- Change: the band's top edge takes an inset rim light and
+  a shallow downward wash mixed from the live --plx-*
+  palette (pass 21's feed), transitioning as the hue
+  migrates every few seconds.
+- Why better: the hero window and the band below it are in
+  the same room now — the seam between them carries light.
+
+### Pass 52 — The Arcade entry wears neon in the nav
+- Before: ARCADE joined the shared nav (arcade pass) in the
+  same dress as every other link; the cabinet page's door
+  was the quietest one in the strip.
+- Change: home-scoped (polish CSS loads only here): the
+  ARCADE link carries a magenta/cyan chromatic fringe with
+  a slow neon swell. Text-shadow only — the link's own
+  color, and its contrast, never move.
+- Why better: the newest room advertises itself in its own
+  light, at the one doorway every page shares.
+
+### Pass 53 — Scroll depth rules the section heads
+- Before: the five titled bands read as five separate
+  posters; nothing on the page measured how far into one
+  you were.
+- Change: polish JS tracks each band's scroll-through
+  progress (viewport-centre fraction, rAF-throttled) into a
+  --plprog var; a 2px rule under each section head fills
+  left-to-right in that band's own accent. Reduced motion
+  (or no JS) leaves full, static rules.
+- Why better: the scroll itself becomes a progress story —
+  each machine reports how much of it you've read.
+
+### Pass 54 — A skip link for the keyboard journey
+- Before: a keyboard visitor's first Tab landed wherever
+  the shared chrome put it, with the whole hero to cross
+  before the work.
+- Change: polish JS builds one gloss pill, "Skip to
+  content", parked above the viewport and revealed on
+  :focus-visible, jumping to THE WORK. Functional chrome,
+  like pass 10's clock — no page copy is added to the
+  document's content.
+- Why better: the keyboard journey starts with the same
+  courtesy the pointer gets from the menu: a way straight
+  to the work.
+
+### Pass 55 — Focus rings speak each band's language
+- Before: pass 40 gave selection per-band colors, but the
+  focus ring stayed pass 1's accent orange in every band —
+  loud on silver Win95, wrong on phosphor.
+- Change: per-band :focus-visible outline colors — navy on
+  the doors, console orange, broadsheet brick, study
+  brown, phosphor green, Ceefax yellow — same 3px ring,
+  local accent.
+- Why better: the keyboard's cursor keeps the era fiction
+  too, and stays visible against each band's own ground.
+
+### Pass 56 — The XP tray has a hard-drive light
+- Before: the taskbar tray's three dots were static glass
+  beads; real trays blink.
+- Change: the first dot becomes an activity light —
+  irregular blink clusters (double-blink, pause, single) on
+  a 3.7s loop, opacity only. The tray is aria-hidden
+  decoration; the clock beside it keeps real time.
+- Why better: the strip's fiction completes — something in
+  the machine is working, quietly, the whole visit.
+
+### Pass 57 — XP windows answer the keyboard
+- Before: passes 8/9/37 gave the work cards their hover
+  life (art zoom, caption glow, title-bar sheen) — all of
+  it pointer-only; a keyboard visitor tabbing the grid got
+  still windows.
+- Change: every one of those treatments mirrored under
+  :focus-within, so the focused card wakes exactly like the
+  hovered one.
+- Why better: the grid's feedback stops depending on the
+  input device; focus is a first-class way to browse it.
+
+### Pass 58 — Machines leaders light when read
+- Before: pass 35 stretched dotted leaders between name
+  and value, but hovering a row lit only the name (pass
+  12); the leader — the line your eye travels — stayed dim.
+- Change: on row hover the leader's dots deepen to full
+  console orange and the value lifts to white.
+- Why better: the whole read path lights, name to value,
+  the way a menu cursor lights the line it's on.
+
+### Pass 59 — OPEN THE FILE steps toward the click
+- Before: each work card's OPEN THE FILE link sat still
+  while everything around it (art, title bar, shadow)
+  reacted to hover.
+- Change: the link becomes an inline-block and steps 4px
+  toward its own >> on card hover and focus-within.
+- Why better: the card's call to action joins its motion
+  system — the way out of the card leans toward you.
+
+### Pass 60 — Footer rows get Ceefax label colors
+- Before: the terminal's five contact labels (EMAIL,
+  LINKEDIN, GITHUB, X, RSS) all wore the same accent
+  color, a monochrome index in a teletext band.
+- Change: the labels take the Ceefax palette in rotation —
+  cyan, yellow, magenta, green, white — each still AA on
+  the term's black.
+- Why better: the index reads like a teletext contents
+  page, color-coded the way Ceefax coded its sections.
+
+## Batch 4 — passes 61–80 (2026-12-02)
+
+### Pass 61 — RE-ROLL's shadow deepens while the cascade runs
+- Before: pass 4 spun the button and cascaded the cards, but
+  the button itself sat at its resting shadow for the whole
+  beat — the hand throwing the dice cast no shadow.
+- Change: polish JS adds .pl-casting to the button for the
+  cascade's life (~820ms); its shadow deepens and lifts,
+  smoothed by pass 5's box-shadow transition.
+- Why better: cause, effect and weight now agree — the
+  button presses the page and the page answers.
+
+### Pass 62 — The tank hint grows a sonar ring on wrap hover
+- Before: the hint pill rippled once on entry (pass 27) and
+  then sat still, even with the pointer over the water.
+- Change: while the wrap itself is hovered, the pill's ring
+  repeats as a sonar pulse — expanding, fading, re-firing
+  every 2.6s. fishtank.js untouched.
+- Why better: hovering the water feels like pinging it; the
+  hint advertises the click the tank is waiting for.
+
+### Pass 63 — The taskbar's task button types on
+- Before: the XP taskbar's task button ("All of my
+  projects, in detail") simply existed — the one text in
+  the strip that never booted.
+- Change: on the taskbar's first entry it types its own
+  text on with a block caret, pass 26's engine in the tray.
+  The final frame is the shipped string, byte-identical.
+- Why better: the taskbar finishes booting like the
+  console did — every readout on the page now earns its text.
+
+### Pass 64 — The news headline settles
+- Before: the screed's headline (LINES OPEN) arrived set in
+  stone; pass 48 settled the study numbers but the
+  broadsheet's biggest type never moved.
+- Change: on first entry the headline settles — letterspacing
+  relaxes from .14em as it fades/rises in, once, via the
+  entry observer. Pre-entry and no-JS states are untouched.
+- Why better: the headline reads as type being set, not
+  type being pasted — the press sets its own headline.
+
+### Pass 65 — Fallout door numbers take an amber tick pulse
+- Before: the door chips (DOOR I/II/III) wore their amber
+  border statically; pass 28's tick travelled the hero menu
+  but never reached the doors.
+- Change: one soft amber box-shadow bloom per chip per
+  9.6s cycle, staggered 3.2s apart so a single door ticks
+  at a time. The chip's face never changes.
+- Why better: the doors idle like equipment on standby —
+  a slow amber heartbeat in the band's own color.
+
+### Pass 66 — The marquee's edge fades tint toward the palette
+- Before: pass 25's marquee faded the badges through a
+  neutral mask; the track dissolved into nothing in
+  particular.
+- Change: two still washes inside the same 1600px gate lay
+  the live --plx-* hue over both fades, so the badges
+  dissolve into the room's current color.
+- Why better: the footer now ends in the same light the
+  wave is wearing — the page's first and last surfaces agree.
+
+### Pass 67 — Study scrap titles draw their underline
+- Before: pass 11 drew underlines under the Win95 doors'
+  titles; the study scraps' titles (Universal Schematic,
+  Essays and discourse) sat unruled on their cards.
+- Change: each scrap title grows the same background-draw
+  underline on scrap hover and focus-within, in the
+  title's own brick currentColor.
+- Why better: the catalog's titles get the catalog's rule —
+  the two reading bands now share one gesture.
+
+### Pass 68 — Machines rows trail a left-edge afterglow
+- Before: pass 58 lit the hovered row's leader and value,
+  but the row's own edge answered nothing; leaving a row
+  cut its light instantly.
+- Change: the row's left edge lights fast on hover (.12s
+  in) and releases slow on leave (1.1s), an orange inset
+  bar that lingers behind the reading eye.
+- Why better: the console remembers where you were reading
+  for a beat — phosphor persistence, machines edition.
+
+### Pass 69 — The menu plate's bottom edge takes the tick pulse
+- Before: the tagline plate's tick strip breathed (pass
+  42) while the menu plate's matching strip sat frozen at
+  55% — one plate alive, one not.
+- Change: a twin strip along the menu plate's bottom edge
+  breathes on the same 12s cycle, half a cycle out of
+  phase, so the two plates alternate. Plates only.
+- Why better: the hero's furniture shares one slow clock —
+  the calm hero breathes in alternation, never in chorus.
+
+### Pass 70 — Brutal labels tick-flash as their count lands
+- Before: pass 36 counted the figures up and stopped; the
+  labels (CASE FILES, OPERATING BUSINESS…) never marked
+  the moment a count completed.
+- Change: the frame a cell's count completes, polish JS
+  flags the cell and its label flashes the band's signal
+  red once (.55s).
+- Why better: each counter now signs its own arrival —
+  the strip reads as four machines reporting in sequence.
+
+### Pass 71 — Nav links draw an underline
+- Before: the shared nav's links lifted on hover (pass3)
+  but left no mark; you could hover a link and see only
+  the lift.
+- Change: a currentColor rule draws left-to-right under
+  the hovered or keyboard-focused nav link, home-scoped.
+  The transition re-states pass3's so the lift survives.
+- Why better: the doorway every page shares finally marks
+  where your hand is, in the link's own color.
+
+### Pass 72 — The Start pill answers the pointer
+- Before: pass 43 made the Start pill answer the ALL
+  filter, but the pointer itself got nothing — the band's
+  most iconic object was inert under the mouse.
+- Change: the pill brightens 15% on hover, riding pass
+  43's own filter transition.
+- Why better: the Start pill now behaves like a button
+  before it's clicked, the way Start always did.
+
+### Pass 73 — Fallout door buttons press in amber
+- Before: pass 15 lit the hovered door button with an
+  amber glow, but the press fell back to pass 5's glass
+  physics — wrong material for switchgear.
+- Change: on :active the button sinks 2px into a dark
+  amber-lit inset, the outer glow collapsing to a rim.
+- Why better: the press feels mechanical — a Pip-Boy
+  switch going down, not a bubble being pushed.
+
+### Pass 74 — Footer badges take Ceefax blocks on hover
+- Before: the footer's badges lifted with a yellow border
+  on hover (pass 17); pass 60 colored the term's labels
+  but the badges stayed monochrome.
+- Change: each badge flips to a full teletext block on
+  hover, cycling blue/magenta/green/yellow by position
+  (4n patterns, so the marquee's clones match too).
+- Why better: the page's last row joins its band's color
+  system — the badges are teletext pages now, not tags.
+
+### Pass 75 — The tank's glass edge lights on hover
+- Before: the tank wrap was frameless chrome; hovering
+  the water changed nothing outside the canvas.
+- Change: on wrap hover a top glass highlight and a
+  shallow inner glow fade in over .45s. Wrap chrome only.
+- Why better: leaning over the tank feels like leaning
+  over glass — the surface acknowledges the lean.
+
+### Pass 76 — The study's button presses like wax on paper
+- Before: OPEN THE STUDY took pass 5's generic glass
+  press — lift, dip, blue-grey shadow — on a parchment page.
+- Change: band-scoped press: the button sinks 2px into a
+  warm brown inset with a sepia step down.
+- Why better: the study's one button presses in its own
+  material, like the news buttons did in pass 46.
+
+### Pass 77 — The news ghost button inks in on hover
+- Before: READ THE NOTES is solid and finished; FOLLOW
+  ON X sat as a pale ghost that hover barely touched.
+- Change: on hover the ghost takes the screed's brick
+  ink — border, ground wash and type all go #7a1f1f
+  (AA on the newsprint cream).
+- Why better: the ghost gets inked like a stamp on
+  hover — the broadsheet's second door dresses itself.
+
+### Pass 78 — The XP tray's second light breathes
+- Before: pass 56 gave the first tray dot a hard-drive
+  flicker; the other two dots sat dark beside it.
+- Change: the last tray dot breathes slow and even
+  (opacity .45↔1, 2.8s) next to the flicker.
+- Why better: the tray now shows activity and standby
+  side by side — two lights, two tempos, one strip.
+
+### Pass 79 — Teletext rows wash blue under the pointer
+- Before: pass 17 blocked the hovered link in solid
+  blue, but the row around it stayed black — the line
+  you were reading wasn't the line that was lit.
+- Change: the whole term row takes a Ceefax-blue wash
+  on hover, under the link's own solid block.
+- Why better: the terminal highlights by line, the way
+  teletext highlighted by line.
+
+### Pass 80 — The machines console glows at its edges on hover
+- Before: pass 12 lit the readout from inside (inset
+  shadow, name glow on rows) but its rim stayed cold.
+- Change: hovering the readout adds a warm orange outer
+  glow around pass 12's insets, on a .3s fade.
+- Why better: the console warms as a whole when you
+  arrive — the machine notices the reader.
+
+## Batch 5 — passes 81–100 (2026-12-02)
+
+### Pass 81 — Stat figures go tabular
+- Before: the stat pills' numbers (11, 1, 10, 2 / DAY)
+  rendered in the display face's proportional figures —
+  the last proportional numerals on the page; pass 29
+  steadied the brutal cells but not the gloss band's own.
+- Change: .stat b takes font-variant-numeric:tabular-nums.
+- Why better: the digits share one grid, and when pass
+  91 counts them up the pill never changes width
+  mid-count.
+
+### Pass 82 — Door body text takes a hanging indent
+- Before: hover woke a Win95 door's title bar (pass 11)
+  and chip (pass 44), but the body text block itself
+  never moved.
+- Change: on door hover and focus-within, the body
+  paragraph's wrapped lines indent .95em while the
+  first line stays put — padding-left with a negative
+  text-indent, transitioned.
+- Why better: the card reads like a file card being
+  pulled from a drawer — first line anchored, the
+  rest trailing after it.
+
+### Pass 83 — The tray clock's colon blinks on the second
+- Before: pass 10's clock wrote one flat text node;
+  the real XP tray clock blinks its colon.
+- Change: a split-node build — hour, colon and rest as
+  three spans — with the colon riding pl-blink on 1s
+  steps. The text itself is unchanged ("3:42 PM").
+- Why better: the tray tells time like the machine it
+  imitates, down to the blinking separator.
+
+### Pass 84 — Caustic pools take the room's light
+- Before: both caustic pools (passes 18/47) were a
+  fixed warm white, while the page's other light —
+  rims, chrome, fades — had already moved to the live
+  --plx-* palette. The water hadn't.
+- Change: both pool gradients are re-stated as a
+  color-mix of warm white with the live palette hue;
+  the pools read warmest at the palette's amber phase.
+- Why better: the tank's surface wears the same light
+  as the room around it.
+
+### Pass 85 — The scroll cue joins the tick clock
+- Before: the tagline plate (pass 42) and the menu
+  plate (pass 69) breathed on the 12s tick clock; the
+  scroll cue glowed on its own 3.2s loop, out of step.
+- Change: a third animation on .ah-scroll — a
+  text-shadow tick on the same 12s cycle, offset -4s,
+  so the three plates fire in turn.
+- Why better: the hero's chrome keeps one time now;
+  the cue ticks like a plate, not a banner.
+
+### Pass 86 — The masthead rule is inked in on entry
+- Before: the news masthead's 6px rule sat static
+  above FIELD NOTES; pass 53 drew a progress rule
+  under the head, but the masthead's own rule never
+  arrived.
+- Change: on first entry a brick ::before rule draws
+  left to right across the masthead top (scaleX),
+  holds a beat, then fades, leaving the shipped black
+  rule. Polish JS adds .pl-ruledraw; pre-entry and
+  no-JS states render the border untouched.
+- Why better: the broadsheet's heaviest rule gets
+  printed in front of you, once, in the band's ink.
+
+### Pass 87 — Fallout button labels letterspace open
+- Before: the doors' buttons glowed (pass 15) and
+  pressed in amber (pass 73), but their labels sat at
+  rest spacing throughout.
+- Change: on hover the label letterspaces from .02em
+  to .14em over .25s; the transition is re-stated to
+  keep pass 73's press physics in the same list.
+- Why better: a Pip-Boy selection opens up as it's
+  chosen — the word itself acknowledges the pointer.
+
+### Pass 88 — Machines rows answer the anchor and the keyboard
+- Before: pass 58's lift (leader brightens, value
+  whites) fired on hover only; arriving at the band
+  via the SCROLL cue's #machines anchor lit nothing.
+- Change: :focus-within twins of passes 12 and 58,
+  plus a one-shot warm rim sweep on the readout when
+  the section is the :target. (The rows hold no
+  focusables today, so the :target path is the live
+  one and focus-within is the parity twin.)
+- Why better: however you arrive at the console —
+  pointer, keyboard or the hero's own cue — the rows
+  answer.
+
+### Pass 89 — Study stamps straighten under the hand
+- Before: pass 30 set the stamps at hand-stamped
+  angles (-3deg, 2.4deg on even scraps) and they
+  stayed cocked even while their scrap was read.
+- Change: on scrap hover and focus-within the stamps
+  rotate to 0 over .3s; the even-scrap twin is stated
+  outright, since pass 30's rule outranks a plain
+  hover rule there.
+- Why better: reading a scrap presses its stamps
+  flat, like a thumb smoothing the page.
+
+### Pass 90 — The colophon block cycles the badge palette
+- Before: pass 50 gave the colophon one flat blue
+  block on term hover, while the badges above it
+  (pass 74) cycled four teletext colors.
+- Change: under term hover and focus-within the
+  colophon's block steps through the badge palette —
+  blue, magenta, green, yellow — on hard 1.5s steps,
+  the text flipping yellow/black with each ground,
+  in pass 74's own pairs.
+- Why better: the term's two furniture pieces wear
+  one color system; the colophon is a teletext page
+  too.
+
+### Pass 91 — Stat pills count up once
+- Before: the brutal counters counted (pass 36) but
+  the gloss band's own numbers — the same figures,
+  higher on the page — simply appeared.
+- Change: on the stats' first entry each figure
+  counts up over ~850ms with pass 36's easing and
+  helper — suffixes ride along, the final frame is
+  byte-identical — staggered 120ms per pill. Pass
+  81's tabular figures keep the pills still.
+- Why better: the page's headline numbers earn their
+  arrival the way the table's numbers do.
+
+### Pass 92 — Win95 doors press into the desk
+- Before: the doors woke on hover (passes 11/33) but
+  pressing one gave the door itself no physics; only
+  buttons pressed (pass 5).
+- Change: on :active the door translates 2px toward
+  its hard shadow and the shadow closes from 10px to
+  6px, on a .12s transform transition.
+- Why better: the whole card presses, not just its
+  link — a file card pushed back into the desk.
+
+### Pass 93 — XP caption buttons answer individually
+- Before: pass 9 lit the close button when the whole
+  card was hovered; hovering a caption glyph itself
+  did nothing.
+- Change: each .xp-b brightens on its own hover, and
+  the close button takes its red glow solo.
+- Why better: the window chrome is three buttons, not
+  one decoration — each knows when the pointer is on
+  it.
+
+### Pass 94 — The machines slug draws in
+- Before: the orange slug under ON THE MACHINES
+  (pass3's 38% bar) was simply there — the one
+  section mark that never arrived. Pass 19 rose the
+  title; the slug stayed home.
+- Change: when the band takes .p3-inview (pass3's own
+  entry flag, the trigger pass 19 uses) the slug
+  draws from 0 to its shipped 38% width over .9s.
+- Why better: the console's title finishes booting
+  like its readout (pass 26) and its taskbar (pass
+  63) already do.
+
+### Pass 95 — Study scraps take ledger ruling
+- Before: the scraps' parchment was flat; the paper
+  itself carried no ruling, unlike the brutal cells'
+  ruled ground (pass 29).
+- Change: a faint repeating ledger line — 24px,
+  ledger brown at .10 — laid as a background-image
+  over the shipped parchment color.
+- Why better: catalog entries sit on ruled paper
+  now; the eye gets the grid the entries imply.
+
+### Pass 96 — Anchored titles flash once on arrival
+- Before: following an anchor — the scroll cue, the
+  nav, the skip link — landed you on a band with no
+  acknowledgment of where you had arrived.
+- Change: a band that is the :target flashes its
+  section title once, a 1.5s text-shadow bloom in
+  the title's own color.
+- Why better: the page confirms the landing; you know
+  which section answered the link.
+
+### Pass 97 — Fallout doors dip when pressed
+- Before: the door buttons pressed in amber (pass
+  73) but the door panel itself — the switchgear
+  housing — never moved.
+- Change: on :active the door dips 2px; transform
+  joins pass 15's transition list.
+- Why better: pressing a door's control presses the
+  panel a shade too — the housing has give.
+
+### Pass 98 — XP tabs light under the pointer
+- Before: pass 34 transitioned the tabs and raised
+  the chosen one, but an unchosen tab under the
+  pointer looked exactly like one at rest.
+- Change: .tab:hover takes a 7% brightness lift on
+  pass 34's own filter transition.
+- Why better: every control on the band answers the
+  pointer before it's clicked, not just the chosen
+  one.
+
+### Pass 99 — The kicker takes a cursor
+- Before: "// EST. 2026" opened the gloss band as
+  plain comment text; the page's other text machines
+  blink — the footer's cursor (pass 17), the typing
+  carets (passes 26/63) — but the first line didn't.
+- Change: a block cursor after the kicker, in the
+  band's azure, riding pl-blink on 1.1s steps.
+- Why better: the page is typing from its first
+  line; the comment is alive.
+
+### Pass 100 — The page takes the wave's light, once
+- Before: passes 21, 31, 41, 51, 66 and 84 fed the
+  live palette to rims, chrome, pools and fades, but
+  nothing ever gathered it — the light arrived
+  piecemeal.
+- Change: on arrival, polish JS lays one fixed
+  screen-blend light over the page — a radial pool
+  in the live --plx-* hue — which swells and dies
+  over ~2.8s, once, then removes itself. Never built
+  under reduced motion; pointer-events none
+  throughout.
+- Why better: at 100 the whole page breathes the
+  room's light a single time — every palette pass,
+  gathered into one gesture.
+
+## Batch 6 — passes 101–120 (2026-12-02)
+
+### Pass 101 — The gloss CTAs take the wave's rim
+- Before: the hero's two CTAs lifted on hover (pass 5)
+  with a fixed blue shadow — the one gloss surface the
+  live --plx-* palette never reached, though it feeds
+  the rims, chrome, pools and fades around them
+  (passes 21/31/41/51/66/84).
+- Change: on hover and focus-visible the gloss band's
+  buttons restate pass 5's shadow with a 2px rim and a
+  soft outer glow in the live palette hue.
+- Why better: the page's primary actions wear the
+  room's current light, like everything else in the
+  band — the palette system reaches the buttons.
+
+### Pass 102 — The machines caret wakes
+- Before: pass3 already prints an orange ▸ before
+  every readout name, but it sat static — the same
+  glyph at rest and under the pointer, in a band
+  styled as a live console.
+- Change: the marker becomes inline-block and, on
+  row hover and focus-within, steps 2px toward its
+  value, warms to #ffa040 and flares with the band's
+  orange glow (pass 12's own shadow, on the glyph).
+- Why better: the prompt idiom answers the reading
+  eye — the row you're on is the row that's awake.
+
+### Pass 103 — Door titles wear the title bar
+- Before: pass3 already sets the Win95 doors' title
+  links in title-bar navy (#000080) — as bare text.
+  The bar itself never showed up; hover changed
+  nothing about the link (passes 11/33 woke the card,
+  not the title).
+- Change: on hover and focus-visible the link
+  inverts into the bar — navy ground, white type —
+  its pass 11 underline drawing white along the
+  block's bottom edge. Pass 11's transition is
+  re-stated with color and background-color added.
+- Why better: the title behaves like the title bar
+  it names; the hover state is unmistakable across
+  the room.
+
+### Pass 104 — The task button presses while a filter is chosen
+- Before: the XP taskbar's task button named the
+  band ("All of my projects, in detail") and typed
+  itself on (pass 63), but choosing a filter — the
+  band's one real state change — never reached it;
+  Luna's task buttons sit pressed while their window
+  is active.
+- Change: polish JS adds .pl-pressed to the task
+  button when any non-ALL filter is chosen and
+  removes it when ALL returns; the CSS sinks it
+  with an inset shadow and a 7% dim. The strip is
+  aria-hidden decoration; no state text changes.
+- Why better: the taskbar agrees with the grid —
+  filter on, button down; filter off, button up.
+
+### Pass 105 — The drop cap fills with ink
+- Before: pass 13's boxed initial sat at a 7% brick
+  wash no matter what — the screed could be hovered
+  end to end and its first letter never took ink.
+- Change: on screed hover the box fills to 92%
+  brick and the letter turns cream (#fff7ea on
+  #7a1f1f, ~7:1), transitioned on the initial
+  itself.
+- Why better: reading the screed inks its initial —
+  the broadsheet's oldest letter earns the hover.
+
+### Pass 106 — Study entry numbers take the brick
+- Before: THE BOOK and ESSAYS sat in the band's
+  resting ink even while their scrap was lifted,
+  straightened and underlined (passes 14/67/89).
+- Change: on scrap hover and focus-within the
+  entry number takes the band's brick #8f341d —
+  the same brick as its progress rule and focus
+  ring (passes 53/55) — on a color transition.
+- Why better: the catalog number files itself in
+  the band's accent while its entry is in hand.
+
+### Pass 107 — Fallout titles draw a phosphor underline
+- Before: the doors' titles glowed on hover (pass
+  15) but never marked themselves; the Win95 titles
+  across the page draw their rules (pass 11) and
+  the Pip-Boy band had no equivalent.
+- Change: pass 11's draw translated — a 2px
+  currentColor rule (the h3's own #7dff8a) grows
+  under each door title on door hover and
+  focus-within, over .3s.
+- Why better: every band's titles now draw on
+  approach, each in its own light.
+
+### Pass 108 — Brutal labels letterspace open
+- Before: the counter cells inverted on hover
+  (pass 16) and tick-flashed as counts landed
+  (pass 70), but their labels sat at rest spacing
+  throughout — the one label family pass 87's
+  opening never reached.
+- Change: on cell hover the label letterspaces
+  from rest to .14em over .25s; the figures above
+  stay tabular (pass 29), so the grid holds.
+- Why better: the table's words open up the way
+  the Pip-Boy's do (pass 87) — chosen text breathes
+  in every band that has it.
+
+### Pass 109 — The tank hint shimmers as its ripple fires
+- Before: pass 27's ripple ring expanded off the
+  hint pill on entry while the pill's text — the
+  band's only words — sat flat inside it.
+- Change: under .pl-ripple (the class pass 27 adds
+  at the same moment) the hint runs one 1.4s
+  text-shadow shimmer, cresting white at 40% and
+  ending exactly at rest, synced to the ring.
+- Why better: the ring and the words fire as one
+  gesture; the hint glints like the water it names.
+
+### Pass 110 — The prompt line joins the palette cycle
+- Before: pass 90 cycled the colophon's block
+  through the teletext palette on term hover while
+  the prompt line above it — the term's first
+  line — stayed green-on-dark, out of the system.
+- Change: on term hover and focus-within the
+  prompt line runs the same pl-colopal cycle (same
+  6s steps, so the two blocks change together);
+  its cursor (pass 17) and .prompt span take
+  color:inherit under the cycle so both flip with
+  each ground instead of fighting it.
+- Why better: the whole terminal wears one palette
+  when read — first line and colophon in step.
+
+### Pass 111 — Stat pills answer the keyboard
+- Before: three of the four stat pills are real
+  buttons, but pass 6's gloss sweep and glow fired
+  on hover only; a keyboard visitor tabbing to a
+  pill got pass 1's outline and nothing of the
+  band's material.
+- Change: :focus-visible twins of passes 6/31 —
+  the sweep crosses and the full glow, palette
+  ring included, lands on focus.
+- Why better: the gloss treatment is the pill's
+  focused state too, not just its hovered one.
+
+### Pass 112 — XP tabs rise for the keyboard
+- Before: pass 34 raised the chosen tab and pass
+  98 lit an unchosen one under the pointer, but a
+  tab reached by keyboard showed neither — only
+  pass 55's outline color said where you were.
+- Change: .tab:focus-visible takes the chosen
+  tab's rise (translateY -1px) and the hover's
+  7% brightness, on pass 34's own transition.
+- Why better: the tab you're on stands up for the
+  keyboard the way it does for the pointer.
+
+### Pass 113 — The study's button warms on hover
+- Before: pass 76 gave OPEN THE STUDY a wax press
+  on :active, but its hover was pass 5's generic
+  glass lift — the study band's paper-and-sepia
+  register never touched it before the press.
+- Change: on hover the button takes a sepia step
+  (.18) and a 4% brightness lift, on pass 76's
+  own filter transition.
+- Why better: the button warms like paper under a
+  hand before it presses like wax.
+
+### Pass 114 — The news ornament turns
+- Before: pass 24's diamond sat at 45° straddling
+  the headline rule, fixed — the screed's one
+  ornament never moved, though everything around
+  it settles, draws and inks (passes 64/86/105).
+- Change: the diamond takes a transform
+  transition and, on screed hover, turns a
+  quarter — 45° to 135° — keeping its centering
+  translate.
+- Why better: the ornament acknowledges the
+  reader; a diamond that turns reads as a
+  printer's mark being set.
+
+### Pass 115 — The tank hint brightens as you lean in
+- Before: pass 75 lit the tank's glass edge on
+  wrap hover, but the hint pill kept its resting
+  55% ground — the words stayed at arm's length.
+- Change: on wrap hover the pill's ground rises
+  to 85% white on a .3s background transition
+  (the pill is pass 18's glass; its text never
+  moves).
+- Why better: leaning over the tank brings its
+  one line of text up with the glass.
+
+### Pass 116 — The CD RACK entry warms on hover
+- Before: pass 52 gave the nav's ARCADE entry a
+  permanent neon fringe; its sibling CD RACK —
+  the other room on the site — got pass 71's
+  underline and nothing of its own.
+- Change: on hover the CD RACK link takes a warm
+  amber text-shadow (#ffb000, the hi-fi amber of
+  passes 65/73) — hover-only, no animation, so
+  the two rooms read differently: neon arcade,
+  warm tubes.
+- Why better: the nav's two destinations carry
+  their rooms' light before you ever click.
+
+### Pass 117 — The tank band takes a selection color
+- Before: pass 40 gave eight bands their own
+  selection colors; the tank band (era-aero) was
+  the one left on the gloss default, though it's
+  the band visitors drag across most.
+- Change: aero selection — deep teal ground
+  (#0d6e63), pale foam text (#eafffb, ~5.3:1).
+- Why better: the selection system is complete;
+  highlighting in the tank reads as water, not
+  as the hero's azure.
+
+### Pass 118 — Stat labels letterspace open
+- Before: the stat pills' labels sat at web2's
+  .5px tracking at rest and under the pointer
+  alike — pass 87 opened the Pip-Boy labels and
+  pass 108 the brutal ones, but the gloss band's
+  own labels never opened.
+- Change: on pill hover and focus-visible the
+  label (span, not the .src hint) letterspaces
+  .5px → 1.6px over .25s; pass 81's tabular
+  figures hold the pill's width.
+- Why better: the gloss band's words join the
+  page-wide idiom — chosen labels breathe.
+
+### Pass 119 — Teletext row labels whiten on the read line
+- Before: pass 60 colored each footer row's
+  label (cyan, yellow, magenta, green, white) and
+  pass 79 washed the hovered row Ceefax blue —
+  under that wash the magenta and green labels
+  dropped to the edge of readability.
+- Change: on row hover the label takes white on
+  a .15s color transition; the resting Ceefax
+  colors are untouched.
+- Why better: the line you're reading is the
+  line that's lit (pass 79's promise), labels
+  included.
+
+### Pass 120 — The tagline plate's link glows
+- Before: the tagline plate's lines are sometimes
+  links (the rotator's first entry is one), but
+  the link inside the plate had no state of its
+  own — the plate breathed (pass 42) around a
+  dead anchor.
+- Change: the plate's links take a text-shadow
+  transition and glow in --ah-edge on hover and
+  focus-visible. Plates only; the player is
+  untouched.
+- Why better: a link that can be clicked reads
+  as one, in the hero's own sampled light.
+
+### Pass 121 — The machines caret blinks while its row is read
+- Before: pass 102's caret stepped and flared on row
+  hover but then sat lit — a DOS cursor that never
+  blinks is only half the idiom.
+- Change: under :hover and :focus-within the caret's
+  ::before runs pl-blink (1.06s, steps(2,start)); the
+  flare rides the blink. Killed under reduced motion.
+- Why better: the prompt feels alive exactly while
+  you're reading its line, and still at rest.
+
+### Pass 122 — Menu numbers take the full edge color
+- Before: pass3 holds the .ah-mi numbers at a 65% mix
+  of --ah-edge; pass 28 slid the hovered number and
+  pass 120 lit the tagline's links, but the number
+  itself stayed diluted while its row was lit.
+- Change: on link hover/focus-visible the number takes
+  var(--ah-edge) outright; color joins pass 28's
+  transition. Plates only; the player is untouched.
+- Why better: the index number is the row's smallest
+  text and now its brightest — the eye lands where
+  the hand is.
+
+### Pass 123 — The SECTION bar's letters open on door hover
+- Before: the doors' .no bars woke in brightness
+  (pass 11) and carried a glint (pass 44), but their
+  Tahoma letters sat at rest spacing while the
+  Fallout, brutal and gloss labels all opened
+  (passes 87/108/118).
+- Change: the .no letterspace opens to .22em on door
+  hover/focus-within; letter-spacing joins pass 11's
+  filter transition so the wake survives.
+- Why better: the bar breathes like a title being
+  read aloud, in the band's own typeface.
+
+### Pass 124 — The drop cap's border lands with its ink
+- Before: pass 105 filled the boxed initial with ink
+  on screed hover, but pass 13's 2px rule stayed
+  2px — the fill arrived without its edge.
+- Change: the ::first-letter's border thickens to
+  3px on the same hover; border-width joins pass
+  105's transition.
+- Why better: a stamp reads by its edge; the edge
+  now lands in the same gesture as the ink.
+
+### Pass 125 — The caustic pools brighten as you lean in
+- Before: passes 75/115 leaned the tank's glass edge
+  and hint ground toward the pointer, but the light
+  on the water (passes 18/47/84) ignored the hand.
+- Change: both pools take a filter brightness step
+  (1.45) while the wrap is hovered — the band pool
+  via :has(.tank-wrap:hover) — on a .45s filter
+  transition; pass 47's opacity crossfade is
+  untouched, filter is the free channel.
+- Why better: leaning over the tank brightens the
+  water itself, not just its frame.
+
+### Pass 126 — The study stamps' ink deepens under the hand
+- Before: the stamps straightened on scrap hover
+  (pass 89) with pass 30's grain at a fixed 6%
+  alpha. (pass3 already holds the stamp's color and
+  border at full brick #7a1f1f via !important, so
+  there was no color left to deepen — the ink's
+  body was the grain and the bleed.)
+- Change: on scrap hover/focus-within the grain
+  doubles to 13% alpha and an ink-bleed shadow
+  pools inside the border (inset 1px ring at 30%,
+  14px bleed at 16%), transitioned with pass 89's
+  straighten.
+- Why better: a stamp pressed flat reads darker;
+  the deepening lands in the same press.
+
+### Pass 127 — The reticle corners go amber on the press
+- Before: pass 49's reticle corners framed the
+  Fallout doors in phosphor green at rest and
+  hover — including during the press, when pass
+  73's button already answers in amber.
+- Change: while the door is :active, all four
+  corners take the .no chip's amber #ffb000
+  (border-color per corner side); border-color
+  joins pass 49's transition list.
+- Why better: green acquires, amber confirms —
+  the targeting computer changes state when
+  the shot is taken.
+
+### Pass 128 — The brutal table's paper darkens under the hand
+- Before: pass 108 opened one cell's label at a
+  time and pass 29's ruling sat on flat white;
+  the strip as a whole never answered the pointer.
+- Change: while the counter strip is hovered,
+  every cell takes an inset shade (999px spread,
+  5% black) over pass3's white, on a .3s
+  box-shadow transition.
+- Why better: the table's paper dims a step under
+  the reading hand — the whole instrument
+  responds, not just the cell.
+
+### Pass 129 — The SEARCH entry takes the gloss glow
+- Before: the nav's utility destinations had a
+  split register — ARCADE neons (pass 52) and CD
+  RACK warms (pass 116) on hover, while SEARCH,
+  appended by kit.js like the others, took only
+  pass 71's underline.
+- Change: SEARCH takes a hover-only azure
+  text-shadow (#7fd4ff at 65%) — the gloss light
+  the hero plates sample.
+- Why better: all three destinations now speak
+  on hover, each in its own destination's light.
+
+### Pass 130 — The CTA rim fires on the press too
+- Before: pass 101 lit the gloss CTAs' palette rim
+  on hover and focus, but the press fell back to
+  pass 5's bare inset — the palette vanished at
+  the exact moment of commitment.
+- Change: :active restates the shadow as pass 5's
+  press inset plus pass 101's 2px rim and glow,
+  at the dip's depth (transform is pass 5's,
+  untouched).
+- Why better: the button carries the room's light
+  all the way down.
+
+### Pass 131 — Fallout button labels open for the keyboard
+- Before: pass 87 opened the door buttons' labels
+  on hover only; the buttons are links, so a
+  keyboard visitor tabbed through a spread that
+  never happened.
+- Change: :focus-visible takes the same .14em
+  letterspacing, on pass 87's own transition.
+- Why better: the Pip-Boy selection idiom belongs
+  to focus as much as to the pointer.
+
+### Pass 132 — The stat hint takes the azure
+- Before: pass 118 opened the stat pills' labels
+  and deliberately left the .src hint ("TAP FOR
+  SOURCE") flat grey while the pill's sweep, glow
+  and ring all fired (passes 6/31/111).
+- Change: the hint takes the gloss azure #0b76c4
+  (pass 1's 4.9:1 on white) on pill hover and
+  focus-visible, on a .25s color transition.
+- Why better: the smallest text on the pill now
+  joins its light instead of trailing it.
+
+### Pass 133 — The machines leaders deepen on the read line
+- Before: pass 35 strung the rows' dotted leaders
+  at 35% orange, flat, while the hovered row's
+  name glowed, caret flared and value whitened
+  (passes 12/102/58) — the dots connecting them
+  were the one element that didn't light.
+- Change: the hovered row's leader deepens to 80%
+  orange on a .2s border-color transition.
+- Why better: the line you read is the line
+  that's lit, end to end.
+
+### Pass 134 — Door titles draw for the keyboard
+- Before: pass 11's underline draw under the
+  Win95 door titles fired on door hover only,
+  though the titles are links.
+- Change: :focus-within draws the same 100% rule
+  (the transition is pass 11's background-size).
+- Why better: the parity passes 67/107 already
+  keep in the study and Fallout bands, extended
+  to the doors.
+
+### Pass 135 — The news ghost inks in for the keyboard
+- Before: pass 77 inked FOLLOW ON X on hover
+  only; as a link it could be tabbed to and
+  stay a ghost.
+- Change: :focus-visible takes the same brick
+  wash, border and type, on pass 77's transition.
+- Why better: the stamp inks for the keyboard
+  hand too.
+
+### Pass 136 — XP caption buttons answer the keyboard
+- Before: pass 93 lit the Luna caption buttons
+  under the pointer only; they are real buttons,
+  invisible to a keyboard pass.
+- Change: :focus-visible takes pass 93's
+  brightness on both, and the close button's
+  red glow solo.
+- Why better: window chrome answers the
+  keyboard like window chrome.
+
+### Pass 137 — Footer badges letterspace open on hover
+- Before: pass 74 flipped the footer badges to
+  Ceefax blocks on hover, but their text sat at
+  rest spacing while three other bands' labels
+  opened (passes 87/108/118).
+- Change: badge text opens to .06em on hover;
+  letter-spacing joins pass 74's transition list.
+- Why better: the flip gains a breath — the
+  block lands and the word settles into it.
+
+### Pass 138 — XP card art wakes for the keyboard
+- Before: pass 8's art zoom and grade fired on
+  card hover only; the cards hold links, so
+  keyboard focus crossed dead art.
+- Change: :focus-within takes the same scale
+  and grade, on pass 8's own transition — the
+  parity pass 57 keeps for the cards' hover life.
+- Why better: the window you're tabbed into is
+  the window that's awake.
+
+### Pass 139 — The tank hint's rim goes full white
+- Before: pass 115 brightened the hint pill's
+  ground on wrap hover, but pass 18's border
+  stayed at 65% white — the lean-in stopped at
+  the rim.
+- Change: the border completes to 95% white
+  while the pointer is over the water, on a
+  .45s border-color transition (pass 75's tempo).
+- Why better: the pill's whole surface now
+  leans in, ground and rim together.
+
+### Pass 140 — Machines values hold tabular figures
+- Before: passes 29/81 steadied the brutal
+  counters and the gloss stats, but the machines
+  readout's values were the last proportional
+  figures on the page — and pass 26 types them
+  on character by character, so each line
+  shivered as its digits landed.
+- Change: .val takes font-variant-numeric:
+  tabular-nums.
+- Why better: the type-on reveal lands on a
+  steady line; the console stops breathing
+  sideways.
+
+## Continuation state (superseded — batch 7 record)
+
+- Next pass number: **141**
+- Batch 8 candidate queue (ranked):
+  1. Gloss band: RE-ROLL takes the CTA rim
+     (passes 101/130) on hover/focus — pass 5
+     treats it as a .btn sibling for physics,
+     but the rim skipped it.
+  2. Doors band: the body text's hanging indent
+     (pass 82) fires on focus-within as well as
+     hover — the file card pulls for the
+     keyboard too.
+  3. News band: the ornament diamond's
+     quarter-turn (pass 114) fires on screed
+     focus-within, not only hover.
+  4. Tank band: the hint pill's text takes the
+     foam white on wrap hover, completing
+     passes 115/139's lean-in.
+  5. Machines band: the leaders' deepening
+     (pass 133) extends to focus-within rows,
+     parity with passes 88/102.
+  6. XP band: the chosen tab's rise (pass 34)
+     holds while its filter is active — a
+     JS class twin of pass 104's task press.
+  7. Fallout band: the door panels' dip
+     (pass 97) gains a focus-within twin via
+     the door's button, so keyboard presses
+     read before they land.
+  8. Study band: scrap titles' underline draw
+     (pass 67) takes a brick-darkening on the
+     drawn state, the rule inking as it grows.
+  9. Hero plates: the menu plate's tick strip
+     (pass 69) brightens while a menu link is
+     hovered — the plate answers its own rows.
+  10. Footer: the term rows' links take the
+      Ceefax yellow on focus-visible — pass
+      119's whitening, for the anchors
+      themselves.
+
+## Batch 8 — passes 141–160
+
+### Pass 141 — RE-ROLL takes the CTA rim
+- Before: passes 101/130 lit the gloss band's .btn
+  rims in the live wave palette on hover/focus and
+  the press; RE-ROLL, the band's most playful
+  button, got pass 5's physics and pass 61's
+  casting shadow but never the rim — the queue's
+  first item, and the file confirms the skip.
+- Change: .reroll takes pass 101's exact rim and
+  glow on hover/focus-visible, held out while
+  .pl-casting so pass 61's deepened shadow owns
+  the cascade's 820ms.
+- Why better: every gloss CTA now answers in the
+  room's light; the one button that reshuffles
+  the page was the one left dark.
+
+### Pass 142 — the pulled door card shows its filing edge
+- Before: the queue asked for pass 82's hanging
+  indent to gain a focus-within trigger — already
+  shipped: pass 82 as written carries hover AND
+  focus-within (the queue was drafted from the
+  batch-5 one-liner, which named only hover).
+  Adapted honestly to what the indent still
+  lacks: the pulled paragraph shows no edge, so
+  the file-card metaphor stops at the shift.
+- Change: while the indent is pulled (hover or
+  focus-within), the paragraph takes an inset
+  3px navy filing edge on its left — the drawer's
+  card edge, in the title bar's own #000080.
+  Box-shadow joins the paragraph's transition.
+- Why better: the pull now reads as a physical
+  card leaving a drawer, edge and all, for mouse
+  and keyboard alike.
+
+### Pass 143 — the news ornament turns for the keyboard
+- Before: pass 114's diamond quarter-turn fired
+  on screed hover only; the screed holds links,
+  and keyboard focus crossed a still ornament.
+- Change: :focus-within takes the same
+  translateX(-50%) rotate(135deg) state, on pass
+  114's own transition.
+- Why better: the ornament turns for the reader
+  who's actually in the text, not only the one
+  hovering over it.
+
+### Pass 144 — the tank hint inverts to carry its foam
+- Before: the queue asked for the hint's text to
+  take the foam white on wrap hover, completing
+  passes 115/139. As specified it would fail:
+  the pill's ground is light glass (passes
+  18/115), and #eafffb on it sits near 1:1. The
+  lean-in also had a seam — pass 139's
+  transition re-stated pass 115's, so the ground
+  has been snapping, not fading, since batch 7.
+- Change: on wrap hover the pill inverts — the
+  ground deepens to the hint's own ink
+  (#0b5f86 at .92) and the text takes the foam
+  white #eafffb (~6.6:1 on the deepened ground),
+  under pass 139's full-white rim. The full
+  transition list (background, border-color,
+  color) is re-stated so all three fade together.
+- Why better: the foam arrives, the contrast
+  holds, and the pill's whole lean-in is smooth
+  again — the inversion is the lean-in completed.
+
+### Pass 145 — machines leaders deepen for the keyboard
+- Before: pass 133 deepened the read line's
+  dotted leaders to 80% orange on hover only;
+  passes 88/102 already read rows on
+  focus-within, but the dots on a tabbed-to row
+  stayed at rest depth.
+- Change: :focus-within takes the same 80%
+  border color, on pass 133's own transition.
+- Why better: the line you're reading is the
+  line that's lit, whichever hand reads it.
+
+### Pass 146 — the chosen tab's rise is held by a class
+- Before: pass 34's rise keys off the
+  aria-pressed attribute pass3 owns; any later
+  attribute-level restyle can silently unseat
+  it, and the rise is a shallow -1px. The queue
+  asked for a JS class twin of pass 104's task
+  press, and pass 104 proved the pattern.
+- Change: polish-loop.js marks the chosen tab
+  .pl-chosen (seeded from aria-pressed on load,
+  moved on every tab click); the class holds a
+  deeper rise — translateY(-2px) at 1.1
+  brightness — on pass 34's own transition.
+- Why better: the chosen filter's tab sits
+  visibly up for as long as its filter is
+  active, held by a class this file owns.
+
+### Pass 147 — Fallout doors dip for the keyboard
+- Before: pass 97's dip fired on :active only —
+  a mouse press. The door's button is focusable,
+  and a keyboard press landed with no travel.
+- Change: :focus-within takes the same 2px dip,
+  on pass 97's .14s transform transition — the
+  door settles as its button takes focus, so the
+  press reads before it lands.
+- Why better: keyboard travel now matches mouse
+  travel in the band whose whole register is
+  chunky hardware.
+
+### Pass 148 — study underlines ink as they draw
+- Before: pass 67's rule draws in currentColor,
+  so it grows at the title's resting ink; the
+  draw read as a line appearing, not ink
+  arriving.
+- Change: on scrap hover/focus-within the title
+  deepens to a darker brick (#5f2413, past pass
+  106's #8f341d) while the rule draws — the
+  gradient is currentColor, so the rule darkens
+  with the word. Color joins pass 67's
+  transition.
+- Why better: text and rule ink together, and
+  the darker brick only raises the title's
+  contrast while it's being read.
+
+### Pass 149 — the menu plate's ticks brighten over its rows
+- Before: pass 69's bottom tick strip breathes
+  on its 12s cycle whether or not anyone is in
+  the menu; hovering a row lit the row (pass 28)
+  but the plate's own clock never answered.
+  (Opacity is the animation's channel, so the
+  brighten rides filter, the free channel —
+  pass 125's trick.)
+- Change: while any menu link is hovered or
+  focus-visible, the strip takes a 1.6
+  brightness step via :has.
+- Why better: the plate answers its own rows —
+  the strip flares gently under the hand that's
+  using the menu.
+
+### Pass 150 — footer links take the Ceefax yellow on focus
+- Before: pass 17 blocked the term rows' links
+  blue-on-white for hover and focus alike;
+  pass 119 whitened the rows' labels under the
+  wash, but the anchors' own keyboard state was
+  the same blue block as the mouse's.
+- Change: :focus-visible takes the Ceefax
+  yellow block (#ff0 ground, black text) while
+  hover keeps pass 17's blue — the two hands
+  get two distinguishable blocks, both ≥ the
+  contrast of the rest state.
+- Why better: you can see whether you're
+  pointing at a footer link or tabbed onto it,
+  in the footer's own teletext register.
+
+### Pass 151 — machines names glow for the keyboard
+- Before: pass 12's console glow lit the row's
+  name on hover only; pass 88 lit focus-within
+  rows' other surfaces, but the name — the
+  row's headline — stayed dark for the keyboard.
+- Change: :focus-within takes the same orange
+  text-shadow, on pass 12's own transition.
+- Why better: the read line glows at its name
+  first, whichever hand is reading.
+
+### Pass 152 — study scraps lift for the keyboard
+- Before: pass 14's pinned-paper life — the
+  straighten, the -4px lift, the deepened
+  shadow, the pin's twist — fired on hover
+  only; the scraps hold links and buttons, so
+  tabbing crossed flat paper.
+- Change: :focus-within takes all three states
+  (scrap transform/shadow, pin ::after twist),
+  on pass 14's own transitions.
+- Why better: the scrap you're tabbed into is
+  the scrap that's picked up.
+
+### Pass 153 — XP title-bar sheen sweeps for the keyboard
+- Before: pass 37's sheen crossed a card's title
+  bar on card hover only; pass 138 woke the art
+  for focus, but the bar above it stayed still.
+- Change: :focus-within sends the same sweep
+  across, on pass 37's own left transition.
+- Why better: the whole window wakes for the
+  keyboard — art and chrome together.
+
+### Pass 154 — Fallout buttons glow amber for the keyboard
+- Before: pass 15's amber halo ringed the door
+  buttons on hover only; they are links, and
+  pass 131 opened their labels for focus, but
+  the halo never landed.
+- Change: :focus-visible takes the same
+  box-shadow halo, on pass 15's own transition.
+- Why better: the button you're tabbed onto
+  carries the same targeting warmth as the one
+  under the pointer.
+
+### Pass 155 — stat pills take a press
+- Before: the gloss stats are buttons (three of
+  four) with hover life (passes 6/31/111) but
+  no :active state at all — the page's other
+  buttons all travel (passes 5/46/76/92/97),
+  the pills floated through their clicks.
+- Change: :active settles the pill 1px with a
+  shallow inset shade; transform and box-shadow
+  transitions are stated on the pill.
+- Why better: the numbers row finally has the
+  press physics the rest of the page takes for
+  granted.
+
+### Pass 156 — teletext rows wash for the keyboard
+- Before: pass 79's Ceefax-blue wash lit the
+  hovered term row; the rows hold the links
+  pass 150 serves, and a tabbed-to row stayed
+  unwashed under its yellow block.
+- Change: :focus-within takes the same wash, on
+  pass 79's own transition.
+- Why better: the line you're reading is the
+  line that's lit in the footer too.
+
+### Pass 157 — teletext links press yellow
+- Before: pass 17's block answers hover and
+  focus, but a click on a footer link gave no
+  travel at all — the block just changed page.
+- Change: :active flips the block to the
+  Ceefax yellow ground with black text (pass
+  150's focus colors, earned a beat earlier) —
+  the press reads in the same register.
+- Why better: the footer's links now have a
+  down state, and it rhymes with their focus
+  state instead of inventing a third color.
+
+### Pass 158 — the news drop cap stamps for the keyboard
+- Before: passes 105/124 filled and edged the
+  boxed initial on screed hover only; the
+  screed's links are tabbable, and the stamp
+  never landed for the keyboard.
+- Change: :focus-within takes the full stamp —
+  92% brick fill, cream letter, 3px edge — on
+  the initial's own transitions.
+- Why better: the initial inks for the reader
+  in the text, not only over it.
+
+### Pass 159 — footer badges press back
+- Before: pass 74 lifts the badges -2px on
+  hover and pass 137 opens their letters, but
+  the lift never returns under a press — the
+  badges are aria-hidden furniture, and even
+  furniture should land.
+- Change: :active returns the badge to
+  translateY(0) with its block colors held, on
+  pass 74's own transition list.
+- Why better: the hover lift gains its down
+  beat; the marquee's clones inherit it free.
+
+### Pass 160 — the hero's focus ring takes the sampled light
+- Before: pass 1 rings every focusable element
+  in the gloss band's --accent2 orange —
+  including the hero menu's links, which sit on
+  plates that sample the video's own edge color
+  (--ah-edge) for everything else they do
+  (passes 28/69/120/122/149).
+- Change: menu and dialog links keep pass 1's
+  3px ring geometry but take --ah-edge as its
+  color on :focus-visible.
+- Why better: the keyboard's one ring on the
+  hero now matches the light the plates are
+  already wearing; the rest of the page keeps
+  the register orange.
+
 ## Continuation state
 
-- Next pass number: **21**
-- Batch 2 candidate queue (ranked):
-  1. Gloss band: bubble (DOM toy) rim light reacts to the XMB
-     palette vars the background already publishes.
-  2. XP band: window-open micro-animation when filter tabs re-flow
-     the grid (cards scale/fade in Luna idiom).
-  3. Doors band (fallout): door rivets get individual glints on a
-     slow stagger.
-  4. News band: column rule gets a centre ornament diamond where
-     the two columns meet the headline.
-  5. Footer: foot-badge row becomes a marquee at very wide
-     viewports only (static under 1600px / reduced motion).
-  6. Machines band: readout rows type-on their values when the
-     band first enters (characters, not words; values end exact).
-  7. Tank band: hint pill gets a one-time ripple ring 1s after the
-     band first enters (draws the eye to the affordance once).
-  8. Hero plates: menu tick strip gets a slow travelling highlight.
-  9. Brutal band: cell numbers get tabular figures + a hairline
-     baseline grid behind the strip.
-  10. Study band: scrap stamps rotate -4deg and gain a worn-edge
-      mask (print texture, not more color).
+- Next pass number: **161**
+- Batch 9 candidate queue (ranked):
+  1. Gloss band: RE-ROLL's rim (pass 141) fires
+     on the press too — pass 130's twin for the
+     band's other button family.
+  2. Doors band: the filing edge (pass 142)
+     deepens to full navy while the door's title
+     is :focus-visible, the pull completing for
+     the direct tab.
+  3. News band: the ghost button's brick
+     (pass 135) takes a press — :active inks a
+     step deeper than hover.
+  4. Tank band: the hint's inversion (pass 144)
+     gains a soft outer teal glow, the pill lit
+     from inside the water's light.
+  5. Machines band: the values' white lift
+     (pass 58) extends to focus-within rows,
+     completing the read line's keyboard set
+     (passes 145/151).
+  6. XP band: the task button's pressed inset
+     (pass 104) releases with a soft snap — a
+     transition asymmetry twin of pass 68's
+     afterglow timing.
+  7. Fallout band: the door titles' phosphor
+     draw (pass 107) brightens at full draw —
+     the underline lands lit.
+  8. Study band: the entry numbers' brick
+     (pass 106) deepens on the drawn state,
+     riding pass 148's ink.
+  9. Hero plates: the tagline plate's tick
+     strip takes pass 149's :has brighten over
+     its own links.
+  10. Footer: the colophon's palette cycle
+      (passes 50/90) starts on focus-visible of
+      any term link, not only term hover.
+
+## Batch 9 — passes 161–180
+
+### Pass 161 — RE-ROLL's rim fires on the press
+- Before: pass 130 gave the .btn family's press the
+  palette rim; pass 141 lit RE-ROLL's rim on hover
+  and focus only — a click on the band's most
+  playful button dropped the rim at the exact beat
+  it should land.
+- Change: :active takes pass 141's rim and glow
+  with pass 5's inset press shade worn inside it,
+  held out while .pl-casting as pass 141 holds it.
+  Pass 5's box-shadow transition carries it.
+- Why better: the reshuffle button now answers in
+  the room's light through the whole click, not
+  just up to it.
+
+### Pass 162 — the filing edge deepens for the direct tab
+- Before: pass 142's filing edge is a flat 3px navy
+  while the card is pulled, whoever pulled it; a
+  tab that lands directly on the door's title — the
+  deliberate arrival — read the same as a body tab.
+- Change: while the title itself is :focus-visible,
+  the edge keeps its 3px navy and gains a soft
+  bleed into the card (a second inset shadow), on
+  pass 142's box-shadow transition.
+- Why better: the pull completes for the direct
+  tab — the card reads thumbed, not just edged.
+
+### Pass 163 — the ghost button takes a press
+- Before: pass 77 inks the ghost on hover, pass
+  135 for the keyboard; a click gave it no travel
+  of its own — pass 46's letterpress press belongs
+  to the screed's solid button only.
+- Change: :active settles the ghost 1px and
+  deepens its brick wash a step past hover, on
+  pass 77's own transition list.
+- Why better: both of the screed's buttons now
+  have a down beat, each in its own weight.
+
+### Pass 164 — the inverted hint glows from inside
+- Before: pass 144's inversion is complete inside
+  the pill — deepened ground, foam text, white
+  rim — but the pill casts nothing; beside pass
+  75's lit glass it sat dark at its edges.
+- Change: on wrap hover the inverted pill gains a
+  soft outer teal glow; box-shadow joins pass
+  144's re-stated transition list so the glow
+  fades with the ground, rim and text.
+- Why better: the pill now reads lit by the water
+  it floats on, not merely darkened.
+
+### Pass 165 — machines values fade their lift (adapted)
+- Before: the queue asked for pass 58's value lift
+  on focus-within rows — already shipped: pass 88
+  carries .row:focus-within .val{color:#fff}. What
+  the lift still lacked on both hands: a
+  transition. The white snapped on and off.
+- Change: the value gains a color/text-shadow
+  transition, and a tabbed-to row's value takes a
+  soft white text-shadow lift the hover state
+  doesn't carry — the keyboard's row reads a
+  half-step brighter at the number.
+- Why better: the lift is now a fade, not a snap,
+  and the two hands stay distinguishable at the
+  value, where the eye lands.
+
+### Pass 166 — the task button's press releases with a snap
+- Before: pass 104's pressed inset rides an even
+  .18s both ways — the task button sinks and
+  floats back at the same rate, softer than the
+  switchgear it pictures.
+- Change: the unpressed state carries a .07s
+  release while the press keeps its .18s settle —
+  pass 68's asymmetry, in the taskbar: transitions
+  live on the state you're leaving.
+- Why better: the button lets go like a latch.
+  Every flip of the filter's press now has a
+  down beat and a distinct up beat.
+
+### Pass 167 — the phosphor draw lands lit
+- Before: pass 107's underline draws in the
+  title's resting green and stops there; the
+  completed line read as merely present, the
+  title unchanged above it.
+- Change: on the drawn states the title itself
+  steps a shade brighter (#a5ffb0, only raising
+  contrast on the door's dark ground); color
+  joins the h3's background-size transition so
+  word and line arrive together.
+- Why better: the draw now lands lit — the whole
+  title answers, not just its underline.
+
+### Pass 168 — entry numbers deepen on the drawn state
+- Before: pass 148 inked the study title to
+  #5f2413 as its rule draws; the entry number
+  beside it stayed at pass 106's #8f341d, a
+  half-step behind its own title.
+- Change: on the same hover/focus-within states
+  the number deepens to #5f2413, on pass 106's
+  color transition.
+- Why better: number and title now ink as one
+  entry; the catalogue's two inks agree.
+
+### Pass 169 — the tagline plate's ticks brighten over its links
+- Before: pass 149 brightened the menu plate's
+  tick strip over its rows; the tagline plate —
+  the menu's sibling, same 12s clock (pass 42) —
+  never answered its own link (pass 120's glow).
+- Change: while the tagline's link is hovered or
+  focus-visible, its strip takes the same 1.6
+  filter step via :has; filter transitions on
+  the strip, pass 42's opacity pulse untouched.
+- Why better: both plates now answer their own
+  links; the clock flares under the hand using it.
+
+### Pass 170 — the colophon cycle answers the keyboard
+- Before: passes 50/90 fire the colophon's
+  palette cycle on term hover, and pass 50's rule
+  reaches focus-within; the queue's precise case —
+  a term link's own :focus-visible — started the
+  cycle only as a side effect of the row's state.
+- Change: the cycle now starts by name while any
+  term link is :focus-visible (:has on the term),
+  same 6s steps as passes 90/110.
+- Why better: the keyboard's arrival is a stated
+  state of the footer, in its own register.
+
+### Pass 171 — the drop cap stamps under the press
+- Before: passes 105/124 stamp the boxed initial
+  on screed hover and pass 158 for the keyboard;
+  a press in the text — the reader's hand down
+  on the page — left the initial at rest.
+- Change: while the screed is :active, the
+  initial takes the full stamp (92% brick fill,
+  cream letter, 3px edge) for the beat the hand
+  is down, on pass 124's transitions.
+- Why better: the stamp now lands for all three
+  hands: over, tabbed into, and pressed.
+
+### Pass 172 — the chosen tab casts its rise
+- Before: pass 146 holds the chosen tab up 2px on
+  a class, but it floats — pass 34's flat state
+  has no shadow under the rise, so the height
+  reads as a nudge, not a lift.
+- Change: the chosen tab gains a soft taskbar
+  shadow under its rise, held for as long as the
+  filter is active; box-shadow joins pass 34's
+  transition list.
+- Why better: the chosen filter's tab now sits
+  visibly above the bar it filters.
+
+### Pass 173 — the CD RACK entry warms for the keyboard
+- Before: an earlier draft of this slot targeted
+  the stat hint's azure — already shipped: pass
+  132 carries :focus-visible. The genuine gap of
+  the same shape: pass 116's warm-tube glow on
+  the CD RACK nav entry is hover-only; a keyboard
+  arrival at the rack got the ring and underline
+  but not the warmth.
+- Change: :focus-visible takes pass 116's amber
+  text-shadow; pass 71's color transition carries
+  it (text-shadow snaps, as passes 116/129 snap).
+- Why better: the rack's doorway glows for the
+  tab as it does for the pointer.
+
+### Pass 174 — XP caption buttons take a press
+- Before: the caption buttons brighten for hover
+  (pass 9), focus-within (57) and focus-visible
+  (136), but a click on one — the close button
+  above all — gave no travel; the window's most
+  pressed button was its stillest.
+- Change: the close button settles 1px and
+  brightens a step further on :active; transform
+  joins the .xp-b transition list for all three
+  caption buttons.
+- Why better: the XP window's chrome now has a
+  down beat at the exact button that performs.
+
+### Pass 175 — the doors band takes its depth rule
+- Before: pass 53 publishes a scroll-depth rule
+  under five bands' heads, each in its accent —
+  the doors band was never given one, the only
+  band whose head sits over a bare edge.
+- Change: the doors rule takes the title-bar
+  navy #000080, same geometry, same --plprog
+  feed the JS already publishes per band.
+- Why better: the scroll story is now told under
+  every band on the page, doors included.
+
+### Pass 176 — the study ruling deepens under the hand
+- Before: pass 95's ledger ruling sits at a faint
+  10% brown whether or not the scrap is read;
+  passes 14/152 lift the paper but the lines on
+  it never answer.
+- Change: on scrap hover/focus-within the ruling
+  deepens to 20% — the gradient is re-stated
+  under the same states that lift the scrap.
+- Why better: the paper you're holding reads
+  more printed than the paper at rest.
+
+### Pass 177 — the tagline link presses its glow
+- Before: pass 120 glows the tagline's link on
+  hover/focus in --ah-edge; a click on it — the
+  rotator's lines are outbound links — gave the
+  glow no down beat before the page changed.
+- Change: :active swells the glow a step and the
+  link settles 1px; text-shadow and transform
+  transition on the anchor.
+- Why better: the plate's one outbound door now
+  answers the press that opens it.
+
+### Pass 178 — the reticle corners close on the press
+- Before: pass 49's corners slide home on hover
+  and pass 127 turns them amber on the door's
+  :active, but at the press they sit at their
+  hover posts — the targeting frame never
+  tightens on the shot.
+- Change: on door :active the four corners step
+  1px inward (the amber state), on pass 49's own
+  transform transition.
+- Why better: the reticle now does the thing a
+  reticle is for — it closes when you fire.
+
+### Pass 179 — XP tabs settle under the press
+- Before: the filter tabs rise for the chosen
+  (34/146), the hover (98) and the keyboard
+  (112), but a click landed them with no travel
+  — the bar's buttons floated through their own
+  presses while the task button (104) sank.
+- Change: :active settles a tab 1px with a
+  shallow inset shade, on pass 34's transition
+  list as re-stated by pass 172.
+- Why better: every control on the taskbar now
+  has the full arc: rise, light, press, hold.
+
+### Pass 180 — the SECTION bar's letters take the wake's glow
+- Before: pass 123 opens the .no bar's letters
+  on door hover while pass 11's wake brightens
+  the bar itself; the letters spread across a
+  brighter bar with no light of their own.
+- Change: on the same states the letters take a
+  soft white text-shadow; text-shadow joins pass
+  123's transition re-state.
+- Why better: the bar's wake now reaches its
+  type — the SECTION letters glow as they open.
+
+## Batch 10 — passes 181–200
+
+Batch 10 is a state-parity batch like batch 9:
+zero new keyframes, zero new JS behavior (the JS
+change is the test-hook counter, 180 → 200). Four
+queue items were adapted honestly to the shipped
+DOM (182, 185, 186, 190) — each entry says what
+the queue assumed and what is actually true.
+Bubble note: the background bubbles are being
+removed by another lane. No batch-10 pass touches
+bubbles. Pass 21's rim rule targets `.dom-bubble`
+(the DOM toy's bubbles); if those elements leave
+the page the rule simply matches nothing — inert
+by construction, left in place as history. The
+`--plx-*` palette feed itself (pass 21's sibling
+machinery in polish-loop.js) is load-bearing for
+passes 31/51/84/101/130/141/161/184/200 and is
+untouched.
+
+### Pass 181 — SEARCH glows for the keyboard
+- Before: pass 129 lit the SEARCH entry on hover
+  only — the last of the nav trio lit for one
+  hand (ARCADE is ambient by pass 52, CD RACK was
+  completed for the keyboard by pass 173).
+- Change: :focus-visible takes pass 129's azure
+  text-shadow verbatim. The shadow snaps, as
+  129's does.
+- Why better: all three utility destinations now
+  answer both hands, each in its own light.
+
+### Pass 182 — the stat hint's azure holds through the press (adapted)
+- Before: the queue asked the hint's azure (pass
+  132) to hold through the pill's press; hover
+  and focus already carried it through most
+  presses, but :active was nowhere a declared
+  state for the hint.
+- Change: :active now names the azure, and the
+  hint takes a soft azure glow of its own for
+  the beat of the press; text-shadow joins pass
+  132's transition.
+- Why better: the smallest text on the pill
+  answers the press too, in the color it already
+  wears when lit.
+
+### Pass 183 — the filing edge softens back slowly
+- Before: pass 142's edge and pass 162's bleed
+  rode one even .25s box-shadow both ways — the
+  card's edge snapped home the moment the hand
+  or the tab left.
+- Change: pass 166's asymmetry, on the card
+  edge. Arrivals keep their pace (the pull at
+  .25s, the bleed at .18s, each stated on its
+  state); the resting paragraph carries a .45s
+  box-shadow, so every release softens back.
+  The transition lives on the state you leave.
+- Why better: the pulled card settles back into
+  the drawer instead of snapping into it.
+
+### Pass 184 — the hint's glow warms with the room
+- Before: pass 164's outer glow was a fixed
+  teal, whatever the room's palette was doing.
+- Change: the glow now takes the live --plx-*
+  hue (the pass 21/31 feed), so at the palette's
+  amber phase the pill glows amber.
+- Why better: the hint is lit by the same light
+  as the water it floats on (passes 84/109),
+  not by a color it brought with it.
+
+### Pass 185 — the machines carets blink on arrival (adapted)
+- Before: the queue keyed pass 121's blink to a
+  row link's :focus-visible. Verified in
+  index.html: the readout's rows hold no links —
+  the machines band holds no focusable element
+  at all, so the :focus-within clauses of
+  passes 121/133/145/151/165 can never fire
+  either (their hover clauses carry them).
+- Change: the blink keys on the band's real
+  arrival state, :target (pass 88's precedent):
+  while #machines is the target, every row's
+  caret blinks on pl-blink.
+- Why better: the console wakes when you land
+  on it by anchor — a state that can actually
+  happen, stated where it happens.
+
+### Pass 186 — the chosen tab's brightness snaps home (adapted)
+- Before: the queue asked pass 166's snap
+  release to gain its filter twin; 166's own
+  re-state already carries filter at .07s (the
+  queue was drafted from its one-liner). The
+  remaining even-tempo filter was the chosen
+  tab's brightness (pass 146), riding pass
+  172's .15s list both ways.
+- Change: the unchosen tab state now returns
+  filter at .07s while rise and shadow keep
+  .15s — 166's asymmetry, where it was still
+  missing.
+- Why better: when the filter moves, the old
+  tab's light lets go fast and its rise settles
+  slow, like the task button's press.
+
+### Pass 187 — the reticle lets go at full tempo
+- Before: pass 127 snapped the corners' amber
+  in on an .18s border-color while the geometry
+  slid at .25s, and the release inherited the
+  same mixed tempo — the color left before the
+  frame did.
+- Change: the press keeps its .18s color (stated
+  on the :active corners); the resting corners
+  now carry border-color at the full .25s.
+- Why better: on release, color and geometry
+  come home together — the targeting frame
+  breathes back as one piece.
+
+### Pass 188 — the stamp's grain deepens a second step
+- Before: pass 126 deepened the stamp's grain
+  to 13% alpha under the hand and for
+  focus-within alike — the direct keyboard
+  arrival read the same as a passing hover.
+- Change: on :focus-visible inside the scrap,
+  the grain deepens again to 19% and the
+  ink-bleed pools a step darker. The :has form
+  outranks pass 126's states.
+- Why better: the deliberate tab presses the
+  stamp harder than the passing hand, in ink.
+
+### Pass 189 — the menu ticks brighten for in-between tabs
+- Before: pass 149 brightened the menu plate's
+  tick strip on hover and :focus-visible; a
+  mouse-down focus (not :focus-visible) or any
+  focus resting between rows left it dark.
+- Change: :focus-within on the plate takes the
+  same 1.6 filter step. Filter stays the
+  channel; pass 69's opacity pulse is untouched.
+- Why better: the plate's ticks answer every
+  kind of arrival on the menu, not two of three.
+
+### Pass 190 — the badge letters open for the keyboard (adapted)
+- Before: the queue keyed pass 137's letter
+  opening to a badge link's :focus-visible.
+  Verified in index.html: the badges are
+  aria-hidden spans and take no focus. They
+  live inside .term, whose contact rows do.
+- Change: while any term link is :focus-visible,
+  the badges' letters open on pass 137's
+  transition.
+- Why better: the marquee's type answers the
+  tab working the footer's rows — the only
+  keyboard the footer has.
+
+### Pass 191 — the Start pill takes a real press
+- Before: the Start pill lit for the pointer
+  (pass 72) and dipped for the ALL filter (pass
+  43), but a click on it had no travel of its
+  own — the page's most famous button shape
+  didn't press.
+- Change: :active drives it 3px down and a step
+  darker — deeper than the dip, in the dip's
+  own direction, on pass 43's transition.
+- Why better: the Start button presses like a
+  Start button.
+
+### Pass 192 — OPEN THE FILE steps further under the press
+- Before: pass 59 steps the card's OPEN link
+  4px toward the click on hover and focus; the
+  press itself added nothing.
+- Change: while the card is :active the link
+  steps 6px, on pass 59's transition.
+- Why better: the link leans into the press —
+  the down beat of the card's one call to action.
+
+### Pass 193 — the door title brightens under the press
+- Before: pass 103 inverts the door title into
+  the navy bar on hover and focus; a click on
+  it changed nothing — the title bar read the
+  same down as up.
+- Change: :active brightens the inverted bar a
+  step; filter joins pass 103's transition list.
+- Why better: the Win95 title bar answers the
+  click the way its window would.
+
+### Pass 194 — the machines row takes a wash
+- Before: a read row lit its name, caret,
+  leaders, value and left edge (passes 12/58/
+  68/133/165) but its ground never changed —
+  five lights on an unchanged field.
+- Change: the hovered row washes 5% orange;
+  background-color joins the row's transitions,
+  keeping pass 68's fast edge (.12s in) and
+  slow phosphor trail (1.1s out).
+- Why better: the line being read now sits on
+  lit ground, not just lit type.
+
+### Pass 195 — the study's button warms for the keyboard
+- Before: pass 113's sepia warmth was
+  hover-only; the study's button is a link the
+  keyboard reaches without ever warming.
+- Change: :focus-visible takes pass 113's exact
+  sepia step, on pass 76's filter transition.
+- Why better: the wax warms for the tab as it
+  does for the hand, before the press (pass 76).
+
+### Pass 196 — the tank lights when you land on it
+- Before: pass 125 brightens both caustic
+  pools only while the pointer leans in;
+  arriving at the tank by anchor (the SCROLL
+  cue's path) lit nothing.
+- Change: while the band is :target, both
+  pools hold pass 125's brighten. Their filter
+  transition also joins the reduced-motion
+  kills, where it belonged since pass 125.
+- Why better: the water is lit for the arrival
+  the page itself invites, not only for hover.
+
+### Pass 197 — menu rows answer the press with light
+- Before: the hero menu's numbers slide and
+  take the edge color (passes 28/122) and its
+  ticks brighten (149/189), but a press on a
+  row gave no light at all.
+- Change: :active swells a soft --ah-edge
+  text-shadow on the row's link, on a short
+  text-shadow transition. Plates only; the
+  player is untouched.
+- Why better: the menu confirms the press in
+  the sampled light it uses for everything else.
+
+### Pass 198 — the Fallout title flashes amber on the shot
+- Before: pass 167 steps the door title
+  brighter as its rule draws, and pass 127
+  turns the reticle corners amber on the
+  press — but the title stayed green through
+  the shot its corners were confirming.
+- Change: while the door is :active its title
+  takes the .no chip's amber, on pass 167's
+  color transition.
+- Why better: the whole door confirms in one
+  color for the beat of the press.
+
+### Pass 199 — the study scrap presses under the click
+- Before: the scraps lift 4px for the hand and
+  the tab (passes 14/152) and stayed lifted
+  through the click — pinned paper with no give.
+- Change: :active presses the scrap back to
+  1px with a shallower shadow, on pass 14's
+  transitions; the lift returns on release.
+- Why better: the paper gives under the click
+  like paper on a desk, then floats back.
+
+### Pass 200 — the first tab stop wears the room's light
+- Before: pass 54's skip link — the first
+  thing the keyboard meets on the page —
+  revealed with a plain office shadow, the one
+  surface the palette never reached.
+- Change: on :focus-visible the link takes
+  pass 101's palette rim and glow over its
+  resting shadow; box-shadow joins its
+  transition. Capstone of the second hundred.
+- Why better: the keyboard journey starts in
+  the same light the whole page is lit by.
+
+## Continuation state
+
+- Next pass number: **201** — the program keeps going.
+- Batch 11 candidate queue (ranked):
+  1. Gloss band: the stat pill's number takes
+     the azure family on the press (pass 182
+     lit the hint; the figure itself still
+     rides the resting ink down).
+  2. Doors band: the filing edge's bleed
+     (passes 162/183) gains a :focus-within
+     step at half depth, for tabs resting
+     inside the door off the title.
+  3. Tank band: the sonar ring (pass 62) fires
+     once on :target arrival, joining pass
+     196's lit pools.
+  4. Machines band: the readout rows take pass
+     194's wash in stagger on :target arrival,
+     under pass 185's blinking carets.
+  5. XP band: the Start pill's press (pass
+     191) gains pass 166's release asymmetry —
+     brightness returns slower than it fell.
+  6. Fallout band: the title's amber press
+     (pass 198) holds while the door's own
+     button is :active, not only the door.
+  7. Study band: the scrap press (pass 199)
+     gains a pin shadow step — the pin's
+     shadow tightens as the paper gives.
+  8. Hero plates: the menu press glow (pass
+     197) takes a :focus-visible pre-glow at
+     half strength.
+  9. Footer: the badge letters (pass 190)
+     open on term :focus-within as well as
+     :focus-visible — mouse-down tabs included.
+  10. Nav: the ARCADE entry's neon (pass 52)
+      takes a press step — the trio's last
+      unpressed light.
+
+## Continuation state (superseded — batch 9 record)
+
+- Next pass number: **181**
+- Batch 10 candidate queue (ranked):
+  1. Nav: the SEARCH entry's gloss glow (pass
+     129) takes its :focus-visible twin — the
+     last of the nav trio lit for one hand only
+     (ARCADE is ambient, CD RACK completed by
+     pass 173).
+  2. Gloss band: the stat hint's azure (pass
+     132) holds through the pill's press — the
+     hint keeps its color while pass 155's
+     settle runs.
+  3. Doors band: the filing edge's bleed (pass
+     162) softens back on the title's blur with
+     a slower release — pass 166's asymmetry,
+     on the card edge.
+  4. Tank band: the hint's glow (pass 164)
+     warms toward the --plx-* hue at the amber
+     phase, joining passes 84/109's water light.
+  5. Machines band: the caret's blink (pass
+     121) starts on :focus-visible of a row
+     link as well as the row states — the
+     cursor wakes for the direct tab.
+  6. XP band: the task button's snap release
+     (pass 166) gains its filter twin — the
+     brightness returns on the same .07s.
+  7. Fallout band: the reticle corners (pass
+     178) return outward on release with pass
+     49's full .25s — the frame breathes back.
+  8. Study band: the stamp's grain (pass 126)
+     deepens a second step on scrap
+     :focus-visible, past its hover depth.
+  9. Hero plates: the menu plate's tick
+     brighten (pass 149) takes a :focus-within
+     twin for tabs that land between rows.
+  10. Footer: the badge letters (pass 137)
+      open on :focus-visible of a badge link
+      row — the marquee's type answers the tab.
+
+## Continuation state (superseded — batch 6 record)
+
+- Next pass number: **121**
+- Batch 7 candidate queue (ranked):
+  1. Machines band: the caret (pass 102) blinks
+     while its row is hovered — pl-blink on the
+     ::before under :hover, the DOS cursor idiom
+     completed.
+  2. Hero plates: menu item numbers (.ah-mi) take
+     the full --ah-edge color on link hover — they
+     sit at a 65% mix even while their row is lit
+     (pass3's hover wash).
+  3. Doors band: the .no title bar's letters
+     letterspace open on door hover, joining
+     passes 87/108/118's label idiom in Tahoma.
+  4. News band: the drop cap's box border thickens
+     2px → 3px as its ink fills (pass 105's twin) —
+     the stamp's edge lands with the ink.
+  5. Tank band: the caustic pools (passes 18/47/84)
+     brighten a step on wrap hover, leaning in
+     with the glass edge and hint (passes 75/115).
+  6. Study band: the stamps' ink deepens on scrap
+     hover — color and border to full brick — as
+     they straighten (pass 89's twin).
+  7. Fallout band: the reticle corners (pass 49)
+     take the .no chip's amber on door :active,
+     green at rest and hover, amber when pressed.
+  8. Brutal band: the counter strip's ruled
+     ground (pass 29) darkens a step while the
+     strip is hovered — the table's paper answers.
+  9. Nav: the SEARCH entry takes a gloss azure
+     glow on hover — pass 116's sibling for the
+     other utility destination.
+  10. Gloss band: the CTA rim (pass 101) fires on
+      :active as well as hover — the press takes
+      the palette too, at the dip's depth.
+
+## Continuation state (superseded — batch 5 record)
+
+- Next pass number: **101**
+- Batch 6 candidate queue (ranked):
+  1. Gloss band: the CTA buttons take a --plx-* rim
+     on hover, joining passes 31/41's chrome light.
+  2. Machines band: the hovered row grows an orange
+     ">" caret before its name — the DOS prompt idiom.
+  3. Doors band: door title links take the Win95
+     title-bar navy on hover.
+  4. XP band: the taskbar's task button takes a
+     pressed inset while a non-ALL filter is chosen.
+  5. News band: the boxed drop cap (pass 13) fills
+     its box with ink on screed hover.
+  6. Study band: entry numbers take the brick color
+     as their scrap is hovered.
+  7. Fallout band: door titles grow a phosphor
+     underline draw on hover (pass 11's draw, green).
+  8. Brutal band: counter labels letterspace open on
+     cell hover, tabular figures holding the grid.
+  9. Tank band: the hint pill's text shimmers once
+     when its entry ripple (pass 27) fires.
+  10. Footer: the term's prompt line joins pass 90's
+      palette cycle on term hover.
+
+## Continuation state (superseded — batch 4 record)
+- Batch 5 candidate queue (ranked):
+  1. Gloss band: the stat pills' numbers take pass 29's
+     tabular figures (the last proportional figures on
+     the page).
+  2. Doors band (Win95): the door body text's first line
+     takes a hanging indent on hover, like a file card
+     being pulled.
+  3. XP band: the tray clock's colon blinks on the second
+     (pass 10's clock, split-node build).
+  4. Tank band: the caustic pools (passes 18/47) warm
+     toward the --plx-* palette at the amber phase.
+  5. Hero plates: the scroll cue's label takes the
+     pass-42/69 tick pulse (the third plate joins the clock).
+  6. News band: the screed's rule above the headline
+     draws in on first entry (pass 53's draw, print weight).
+  7. Fallout band: the doors' .btn labels letterspace
+     open on hover, Pip-Boy selection style.
+  8. Machines band: the readout's row names take pass
+     58's white lift on focus-within as well as hover.
+  9. Study band: the stamps (pass 30) straighten on
+     scrap hover, pressed flat by the reading hand.
+  10. Footer: the colophon's Ceefax block (pass 50)
+      gains the pass-74 badge palette on its second line.
+
+## Continuation state (superseded — batch 3 record)
+
+- Next pass number: **61**
+- Batch 4 candidate queue (ranked):
+  1. Gloss band: RE-ROLL's shadow deepens on the hero
+     surface while the grid cascade (pass 4) runs.
+  2. Tank band: the hint pill grows a soft sonar ring when
+     the wrap itself is hovered (pointer over water).
+  3. XP band: the taskbar's task button types its text on
+     when the band first enters (pass 26 engine, tray
+     edition).
+  4. News band: the screed headline's letterspacing settles
+     on first entry (pass 48's settle, broadsheet weight).
+  5. Fallout band: the door number chips (.no) take a
+     pass-28-style amber tick pulse.
+  6. Footer: the marquee's edge fades (pass 25) tint toward
+     the live palette vars.
+  7. Study band: scrap titles grow the pass-11 underline
+     draw on hover.
+  8. Machines band: the hovered row's left border (pass 12
+     family) trails a fading glow as the pointer leaves.
+  9. Hero plates: the menu plate's bottom edge takes the
+     pass-42 tick pulse (the tagline's sibling).
+  10. Brutal band: counter labels tick-flash once as their
+      count-up (pass 36) completes.
+
+## Batch 11 — passes 201–220 (2026-12-02)
+
+### Pass 201 — the stat figure takes the azure on the press
+- Before: pass 182 lit the pill's hint through
+  the press; the figure itself (the pill's `b`)
+  rode the resting ink down — the number was the
+  one part of the pill that didn't answer.
+- Change: on :active the figure takes pass 1's
+  azure (#0b76c4, 4.9:1 on the pill's light
+  glass), on a short color transition.
+- Why better: the whole pill now confirms the
+  press — hint (182), ground (155), and figure.
+
+### Pass 202 — the filing edge bleeds at half depth off the title
+- Before: pass 162's full bleed (12px at .45)
+  belongs to the direct tab, the title itself
+  :focus-visible. A mouse-set focus on the title
+  is :focus-within without that flag, and got
+  only pass 142's flat edge.
+- Change: focus-within without the title's
+  :focus-visible takes the same bleed at half
+  depth — 6px at .22 — on pass 183's tempo.
+- Why better: the edge grades by how the focus
+  arrived: direct tab full, resting focus half,
+  hover flat.
+
+### Pass 203 — the sonar ring fires once on arrival
+- Before: pass 62's sonar ring repeated only
+  while the wrap was hovered; arriving at the
+  tank by anchor (the SCROLL cue's path) lit
+  the pools (196) but never pinged.
+- Change: while the band is :target, the hint's
+  ring runs pl-sonar once (2.6s ease-out, one
+  iteration). While targeted, the arrival ping
+  owns the ::after channel over 62's repeat.
+- Why better: the page's own invitation gets a
+  sonar answer, once, like a ping on arrival.
+
+### Pass 204 — the readout rows wash in stagger on arrival
+- Before: pass 194's 5% wash was hover's, one
+  row at a time; a :target arrival woke the
+  carets (185) and the rim (88) but the rows'
+  ground stayed dark.
+- Change: on :target all six rows take the
+  wash in stagger — per-row transition-delay
+  (.07s steps) stated on the :target state, so
+  the wash arrives in sequence and, the delay
+  living only there, leaves all at once.
+- Why better: the console lights up line by
+  line when you land on it, like it is reading
+  itself out.
+
+### Pass 205 — the Start pill's light returns slowly
+- Before: the pill's press (191) fell at pass
+  43's even .18s both ways — the light left as
+  fast as it fell, where pass 166 had already
+  taught the taskbar asymmetry.
+- Change: the resting pill (:not(:active))
+  carries a .5s filter return; transform keeps
+  .18s. The .pl-dip's light settles at the
+  same resting tempo.
+- Why better: the Start pill exhales — press
+  fast, glow slow — the batch's asymmetry
+  idiom on the page's most famous button.
+
+### Pass 206 — the Fallout title answers its own button
+- Before: pass 198 keys the title's amber on
+  the door's :active. Where a keyboard-activated
+  button does not propagate :active to its
+  ancestors, the pairing could silently miss.
+- Change: the pairing is stated directly —
+  :has(.btn:active) on the door takes the same
+  #ffb000, on pass 167's color transition.
+- Why better: the confirmation is guaranteed
+  where it is meant, not inherited by accident
+  of event propagation.
+
+### Pass 207 — the pin's shadow tightens as the paper gives
+- Before: pass 199 presses the paper back to
+  1px, but the pin (pass3's seal, resting
+  shadow 0 2px 6px) floated at hover depth
+  through the press.
+- Change: while the scrap is :active the pin's
+  shadow tightens to 0 1px 2px at .5; box-shadow
+  joins pass 14's ::after transition.
+- Why better: the pin is driven home with the
+  paper — one physical event, both surfaces.
+
+### Pass 208 — menu rows pre-glow for the keyboard
+- Before: the menu row's light arrived only
+  with the press (pass 197's 12px glow); the
+  tab's arrival lit the number (122) and the
+  ticks (189) but not the row's text.
+- Change: :focus-visible pre-glows the link at
+  half the press strength (6px of --ah-edge),
+  on pass 197's transition.
+- Why better: the row is lit before the press
+  lands — the press now confirms a light that
+  is already there.
+
+### Pass 209 — the badge letters open for resting focus
+- Before: pass 190 opened the badge letters on
+  :focus-visible only; a mouse-down tab resting
+  in the term (focus-within, no visible flag)
+  left them shut — the gap pass 189 closed for
+  the menu ticks, still open in the footer.
+- Change: term :focus-within takes the same
+  .06em opening, on pass 137's transition.
+- Why better: the footer's type answers every
+  kind of arrival, not two of three.
+
+### Pass 210 — the ARCADE entry takes its press step
+- Before: the nav trio's lights were complete
+  (ARCADE neon 52, CD RACK warmth 173, SEARCH
+  glow 181) but ARCADE never pressed — and its
+  neon owns text-shadow by animation, so the
+  usual glow channel was closed.
+- Change: :active steps the link 1px down on
+  transform, pass 71's transition carrying it.
+- Why better: the trio's last unpressed light
+  now answers the hand in the channel left to it.
+
+### Pass 211 — the marquee holds still under a held touch
+- Before: pass 25 pauses the badge track on
+  hover; a touch reader holding the strip got
+  no pause — the badges slid under the finger.
+- Change: inside pass 25's 1600px gate, the
+  strip's :active holds the track paused, the
+  same animation-play-state as hover.
+- Why better: the hold-to-read gesture works
+  for the hand that has no hover.
+
+### Pass 212 — the hint inverts for the tap too
+- Before: pass 144's inversion (deep ground,
+  foam text) was hover's; the tap that feeds
+  the fish — a touch press on the wrap — never
+  inverted the pill.
+- Change: wrap :active takes the same ground
+  and foam, on pass 144's transition list as
+  re-stated by 164. The palette glow (184)
+  stays hover's; the tap is too brief to light.
+- Why better: the feed tap confirms on the
+  pill itself, in the pill's own language.
+
+### Pass 213 — the card art settles under the press
+- Before: the art zooms to 1.05 for the hand
+  and the tab (8/57/138) and held the full
+  zoom through the click — the press read on
+  the chrome (174/179/192) but not the picture.
+- Change: while the card is :active the art
+  settles partway home: scale 1.02, saturation
+  and contrast eased with it, on pass 8's
+  transitions.
+- Why better: the picture leans back as the
+  card goes down — the press has depth.
+
+### Pass 214 — the stamp presses with the paper
+- Before: pass 199 gives the paper and pass
+  207 drives the pin, but the stamp on the
+  paper (30/89) kept its full size through
+  the press.
+- Change: while the scrap is :active the
+  stamp scales to .94 at its straightened
+  angle. The even-scrap twin is stated
+  outright, as pass 89 states its twins.
+- Why better: paper, pin, and stamp now move
+  as one pressed object.
+
+### Pass 215 — the SECTION bar's glow deepens on the press
+- Before: pass 180 lit the bar's letters at
+  6px/.55 for hover and focus; a press on the
+  door added nothing to its own title bar.
+- Change: under :active the glow deepens to
+  10px/.8, on pass 180's text-shadow
+  transition.
+- Why better: the Win95 bar brightens as it
+  is pushed, one step past its wake.
+
+### Pass 216 — the door tick holds its breath on the shot
+- Before: pass 65's amber pulse kept cycling
+  the door's chip through the press — while
+  the reticle closed (178) and the title
+  flashed amber (198), the chip breathed on.
+- Change: while the door is :active the
+  chip's pulse pauses (animation-play-state).
+- Why better: the confirmation reads steady
+  for the beat of the shot; the pulse resumes
+  on release.
+
+### Pass 217 — the SCROLL cue flashes on the press
+- Before: the cue bobbed and glowed on its
+  own clocks, but pressing it gave nothing —
+  its animations own transform and shadow, so
+  the press had no channel.
+- Change: :active flashes brightness 1.45 —
+  the free channel — gone on release.
+- Why better: the down beat lands before
+  pass 32's glide takes the page.
+
+### Pass 218 — the tray's middle light answers the pointer
+- Before: the tray's three dots had a
+  flicker (56), a breath (78), and a middle
+  dot that did nothing at all — the one
+  inert element in an animated trio.
+- Change: on tray hover the middle dot
+  lights (filter brightness 1.6 — the channel
+  its siblings' opacity animations leave
+  free), on a short filter transition.
+- Why better: the whole tray now answers
+  the pointer that crosses it.
+
+### Pass 219 — the ornament finishes its turn under the press
+- Before: the headline diamond quarter-turns
+  for hover and focus-within (114/143, to
+  135deg) and stopped there, mid-gesture.
+- Change: while the screed is :active the
+  diamond turns a quarter further, to
+  225deg — a full half-turn from rest — on
+  pass 114's transition, on the same beat
+  the drop cap stamps (171).
+- Why better: the press completes the
+  ornament's gesture instead of repeating it.
+
+### Pass 220 — the first tab stop presses too (capstone)
+- Before: pass 200 gave the skip link the
+  room's rim and glow as it reveals, but the
+  press itself landed flat — the first
+  surface of the keyboard journey was the
+  last one without press physics.
+- Change: while revealed and pressed, the
+  link settles 1px (translateY), on its
+  box-shadow/transform transitions.
+- Why better: the journey now starts with
+  the same down beat the pointer's surfaces
+  got in passes 5/155/191 — bookend to 200.
+
+## Continuation state
+
+- Next pass number: **221** — the program keeps going.
+- Batch 12 candidate queue (ranked):
+  1. Gloss band: the stat figure's azure
+     (pass 201) gains a :focus-visible pre-state
+     at half strength — the number half-lights
+     for the tab before the press.
+  2. Tank band: the sonar ring (62/203) pings
+     once on wrap :active — the feed tap gets
+     the arrival's answer too.
+  3. Doors band: the filing edge takes pass
+     162's full bleed while the door is
+     :active — the press pulls the card fully.
+  4. Machines band: the readout values lift
+     white (pass 58) in stagger behind pass
+     204's wash on :target arrival.
+  5. Fallout band: the reticle corners take
+     the amber at half strength on door
+     :focus-within — the frame pre-lights for
+     the keyboard before the shot.
+  6. XP band: the task button's caret (pass
+     63) blinks while the band is :target —
+     the taskbar wakes on anchor arrival like
+     the machines console (185).
+  7. Study band: the pin (207) twists flat on
+     scrap :active — rotate(0) scale(.95),
+     pressed home with the stamp (214).
+  8. Hero plates: the tagline plate's links
+     take pass 208's pre-glow at half strength
+     on :focus-visible — the sibling plate
+     joins the menu.
+  9. Footer: the colophon cycle (50/90/170)
+     starts while the term is :active — the
+     press wakes the palette.
+  10. Nav: SEARCH and CD RACK take pass 210's
+      press step — the trio's press parity
+      completes.
+
+## Batch 12 — passes 221–240 (2026-12-02)
+
+### Pass 221 — the stat figure half-lights for the tab
+- Before: the queue asked for pass 201's azure
+  at half strength on :focus-visible, but a
+  computed-style probe showed the figure already
+  rests at FULL azure (web2.css `.stat b` takes
+  `--accent` #0b76c4) — a half-strength color
+  would have dimmed it. The free channel was
+  text-shadow, untouched on the figure.
+- Change: on :focus-visible the figure takes a
+  half-strength azure halo (0 0 8px at .45), and
+  the figure's transition gains text-shadow .2s.
+- Why better: the tab stop reads as light, not a
+  color change — the pill's keyboard arrival
+  joins its press (201) without moving the ink.
+
+### Pass 222 — the sonar ping answers the feed press
+- Before: pass 62's ring belonged to hover; a
+  press-and-release killed a raw :active ping
+  ~100ms in, long before its 2.6s run finished.
+- Change: the press is taken on pointerdown
+  (polish-loop.js, pass 27's class pattern): the
+  class lands the full pl-sonar run on the hint,
+  and animationend takes the class back off.
+- Why better: every feed tap gets the arrival's
+  answer (203) at press length, not hover's.
+
+### Pass 223 — the filing edge takes the full bleed on the press
+- Before: pass 162's full bleed (12px at .45)
+  belonged to the direct tab, 202's half bleed
+  to resting focus; the press got 142's flat
+  edge only.
+- Change: on door :active the filing paragraph
+  takes the full bleed, its arrival on an .18s
+  box-shadow stated on the :active rule (pass
+  187's pattern); release keeps 183's .45s.
+- Why better: the press pulls the card fully,
+  like the tab does — the third arrival grades
+  the same edge.
+
+### Pass 224 — the readout values lift white in stagger on arrival
+- Before: pass 204 washes the rows orange on
+  :target; the values themselves rode the
+  resting #e8e8e8 through the wash.
+- Change: on band :target the values lift to
+  full white, staggered .07s steps behind the
+  wash (the delay lives only on :target, so the
+  lift leaves all at once).
+- Why better: the console reads as switching
+  on — wash first, then the numbers come up.
+
+### Pass 225 — the reticle corners warm to half amber for the tab
+- Before: the corners rested pip-green; pass
+  127's full #ffb000 belonged to the press.
+  A keyboard reader inside the door got no
+  pre-light at all.
+- Change: on door :focus-within (not :active)
+  all four corners take the amber at half
+  strength, on pass 187's border-color tempos.
+- Why better: the frame warms before the shot —
+  green rest, half amber tab, full amber press.
+
+### Pass 226 — the task caret blinks on arrival
+- Before: pass 63's caret exists only while
+  the type-on runs; an anchor arrival at the
+  XP band left the taskbar dark.
+- Change: while the band is :target the task
+  button carries the block caret, blinking on
+  pass 63's .8s steps tempo.
+- Why better: the taskbar wakes on arrival like
+  the machines console (185) — the band's own
+  glyph, on its own clock.
+
+### Pass 227 — the pin presses flat
+- Before: pass 207 seated the pin's twist on
+  hover (rotate(12deg) scale(1.1)); a press
+  rode the twist down unchanged.
+- Change: on scrap :active the seal goes flat
+  — rotate(0) scale(.95) — on 207's own
+  transition.
+- Why better: the wax is pressed home, joining
+  the stamp's press (214) in the same gesture.
+
+### Pass 228 — the tagline link takes the focus stair
+- Before: the queue asked for pass 208's
+  pre-glow at half strength, but pass 120
+  already glows the dialog links at 10px on
+  hover AND focus — a 3px focus would have
+  dimmed the keyboard below the mouse.
+- Change: :focus-visible is stated by name at
+  12px — the stair reads hover 10, focus 12,
+  press 16 (177).
+- Why better: the keyboard out-glow the mouse
+  on the plate that speaks, never under it.
+
+### Pass 229 — the colophon cycle wakes on the press
+- Before: passes 50/90/170 fire the palette
+  cycle on term hover, focus-within and the
+  named :focus-visible; the press itself
+  started nothing.
+- Change: while the term is :active the
+  colophon runs pl-colopal on the same 6s
+  hard steps.
+- Why better: a held tap on the terminal —
+  the touch reader's beat — wakes the palette
+  like every other arrival does.
+
+### Pass 230 — SEARCH and CD RACK take the press step
+- Before: pass 210 stepped ARCADE; the trio's
+  other two lights never pressed.
+- Change: SEARCH and CD RACK take the same
+  1px translateY step on :active, on pass
+  71's transform transition.
+- Why better: the nav trio's press parity is
+  complete — every light in the row answers
+  the finger.
+
+### Pass 231 — the drop cap fills while the screed holds focus
+- Before: pass 105 filled the drop cap on
+  hover and the named :focus-visible; a
+  mouse-set focus inside the screed (focus-
+  within without the flag) left it at ink.
+- Change: on screed :focus-within the cap
+  takes 105's fill — brick ground, cream
+  letter.
+- Why better: the cap grades by presence in
+  the article, not by how the focus arrived.
+
+### Pass 232 — the marquee holds while the footer is read
+- Before: pass 192 held the wide marquee on
+  term hover; the keyboard reader tabbing
+  the footer's links watched it keep sliding.
+- Change: at ≥1600px the track also pauses
+  while the term is :focus-within.
+- Why better: the tab gets the same still
+  footer the mouse gets — reading first.
+
+### Pass 233 — the SCROLL cue's ring takes the sampled light
+- Before: pass 160 moved the menu and dialog
+  anchors off pass 1's orange ring onto
+  --ah-edge, but its selector never covered
+  the cue — the third plate anchor still wore
+  orange. (Its text-shadow is not available:
+  pass 85's tick animation owns it.)
+- Change: the cue's :focus-visible ring takes
+  the sampled edge color, on pass 160's
+  channel. The body.t-gloss prefix is
+  load-bearing: pass 1's shorthand ring sits
+  at (0,2,2) and an unprefixed longhand loses.
+- Why better: all three plate anchors now
+  ring in the light the plate is wearing.
+
+### Pass 234 — the door tick holds its breath for the tab too
+- Before: pass 216 paused the chip's amber
+  pulse while the door is pressed; while
+  focus rested inside the door the pulse
+  kept breathing over the button's label.
+- Change: the pulse also pauses on door
+  :focus-within.
+- Why better: steady for the tab as it is
+  for the shot — the label reads still.
+
+### Pass 235 — the reticle takes its posts on arrival
+- Before: the corners stood in only for the
+  shot (49's hover, 127's press); an anchor
+  arrival at the fallout band left the frame
+  open.
+- Change: while the band is :target (and the
+  door is not pressed) all four corners stand
+  at their posts — opacity 1, offsets home.
+- Why better: arriving at the doors frames
+  the first card before any hand touches it.
+
+### Pass 236 — the hint takes the palette glow on arrival
+- Before: pass 184 lit the hint's text on
+  tank hover/focus; an anchor arrival at the
+  tank band lit nothing.
+- Change: while era-aero is :target the hint
+  wears pass 184's palette-fed glow (the
+  --plx-* light at half strength, 22px).
+- Why better: the feed invitation glows in
+  the room's current color when the page
+  arrives at the water.
+
+### Pass 237 — the ornament turns to the arrival angle
+- Before: the screed ornament turned on
+  hover (119's 45deg) and press (219's
+  225deg); arrival at the news band left
+  it at rest.
+- Change: while era-news is :target (and
+  the screed is not pressed) the ornament
+  turns to 135deg — the empty angle between
+  hover's and the press's.
+- Why better: every arrival at the screed
+  now has its own angle: 45, 135, 225.
+
+### Pass 238 — the entry numbers take the deep ink on arrival
+- Before: the entry numbers inked on hover
+  and tab (168/106); an anchor arrival at
+  the study band left them at rest.
+- Change: while era-medieval is :target the
+  numbers take pass 168's #5f2413.
+- Why better: the catalog's numbers read as
+  stamped when the page lands on the shelf.
+
+### Pass 239 — CONTACT steps under the press
+- Before: pass 240's halo (below) lit the
+  gold entry for hover and tab; its press
+  never moved — the one nav entry with a
+  ground of its own had no down beat.
+- Change: on :active CONTACT takes the 1px
+  translateY step, on the nav's transition.
+- Why better: the gold button presses like
+  a button — light above, step below.
+
+### Pass 240 — CONTACT wears a gold halo (capstone)
+- Before: the CONTACT entry is the nav's
+  one gold-ground entry (web2's gradient,
+  dark text); every other entry had a light
+  (27/208/210 family) and a press — it had
+  neither.
+- Change: on hover and :focus-visible the
+  entry takes a gold halo (0 0 9px at .8,
+  its own metal, not the azure family).
+- Why better: with 239, every nav entry now
+  has a light and a press; the capstone
+  closes the row the batch opened at 221 —
+  state parity, end to end.
+
+## Continuation state — after batch 12
+- Next pass number: 241.
+- Batch 12 verification: polish-loop harness
+  473/473 (240 pass blocks + batch-12 spot
+  checks + the ping wiring tests); clipv3
+  harness2 212/0 and harness3 44/0; tank
+  11/11; bg 61/61; home-polish 29/29 (no D3
+  flake this run). Every pass also verified
+  in a live headless-Chromium render (hash
+  arrivals, keyboard focus, held presses,
+  the ping hook) — three probe artifacts
+  were diagnosed and re-run rather than
+  chased: off-screen transition throttling,
+  the first-visit popup veil intercepting
+  presses, and frame starvation during idle
+  holds.
+- Found during batch 12, not fixed (pass
+  160's selector sits at (0,2,1) and loses
+  to pass 1's (0,2,2) shorthand ring, so the
+  menu/dialog rings still render orange in
+  production): queued first for batch 13.
+- Batch 13 candidate queue, ranked:
+  1. Hero plates: repair pass 160 — raise
+     its selector to the body.t-gloss prefix
+     (0,3,1) so the menu/dialog rings take
+     --ah-edge as designed (233's fix, proven).
+  2. Machines band: the readout LABELS take
+     the wash's orange at half strength on
+     :target — 224 lifted the values; the
+     labels still rest grey through it.
+  3. Gloss band: the stat figures light
+     together at quarter strength while any
+     stat holds focus (:focus-within), the
+     tabbed figure keeping 221's half — the
+     row answers as a row.
+  4. XP band: the Start button takes a
+     pressed inset on :active — the bevel
+     flip the taskbar's other buttons
+     already imply.
+  5. Fallout band: the chip's number text
+     takes the amber on band :target —
+     235 posted the corners; the numeral
+     still rests green.
+  6. Study band: the entry TITLES take
+     168's ink at half strength on band
+     :target, behind 238's numbers.
+  7. Footer: the term's prompt caret
+     blinks while the term is :focus-within
+     — 226's caret idiom, in the terminal.
+  8. Hero plates: the tagline plate's own
+     rim brightens while its link holds
+     focus (plate :focus-within) — 228's
+     stair gains its frame.
+  9. Nav: the text entries take a shared
+     hover light at half of 240's halo —
+     the gold stays CONTACT's alone.
+  10. Tank band: the wrap's rim holds the
+      palette light while the band is
+      :target — 236 lit the hint; the
+      water's frame keeps it.
+
+## Batch 13 — passes 241–260
+
+### Pass 241 — REPAIR: the hero rings take the sampled light
+- Before: pass 160 stated outline-color on the
+  menu/dialog anchors at specificity (0,2,1);
+  pass 1's shorthand ring (body.t-gloss
+  a:focus-visible) sits at (0,2,2) and won, so
+  the rings rendered --accent2 orange in
+  production — batch 12 diagnosed it via CDP
+  matched styles, and a keyboard-focus probe
+  re-proved it (outline rgb(255,138,0)).
+- Change: the declaration is re-stated with
+  the body.t-gloss prefix at (0,3,2), the fix
+  pass 233 proved on the SCROLL cue. Pass 160's
+  block stays as the historical statement.
+- Why better: verified in a live render — the
+  focused menu and dialog rings now compute to
+  the plate's own live --ah-edge sample
+  (rgb(135,173,201) at probe time; the sampler
+  sets the var per plate, so the ring tracks
+  the light the plate is actually wearing).
+
+### Pass 242 — the readout labels warm at half strength (adapted)
+- Before: pass 224 lifted the readout VALUES
+  white in stagger on :target; the queue said
+  the LABELS rest grey through it. A computed
+  probe disproved the premise: .name rests
+  WHITE (the values were the grey family).
+- Change: on :target the names take the wash's
+  orange at half strength as a 50% mix from
+  the resting white toward #ff6600
+  (color-mix), on pass 204's pattern (the
+  transition lives on the :target state).
+- Why better: a row now reads warm-over-white
+  on arrival — labels peach, values white —
+  and the mix holds AA on the console's
+  near-black (verified live: computed color
+  equals the reference mix exactly).
+
+### Pass 243 — the stat row lights together for the tab
+- Before: pass 221 half-lit the tabbed figure;
+  the other three figures sat dark while focus
+  rested anywhere in the row.
+- Change: while any stat holds focus, the
+  unfocused figures glow at quarter strength
+  (rgba(11,118,196,.22), half of 221's .45) on
+  the same 8px azure; the :not(:focus-visible)
+  guard keeps the tabbed figure at 221's half.
+- Why better: the row answers as a row.
+  Verified live: focused figure .45, sibling
+  .22, same frame.
+
+### Pass 244 — the Start pill's bevel flips under the press
+- Before: pass 191 gave the pill travel (3px)
+  and a darker face on :active, but its Luna
+  bevel — lit top, shaded foot — stayed the
+  resting carving through the click.
+- Change: on :active the box-shadow inverts:
+  top inset shadowed (0 2px 5px rgba(0,30,0,.5)),
+  foot inset lit — the button reads pressed
+  INTO the taskbar. Box-shadow was the free
+  channel beside 191's transform/filter.
+- Why better: verified with a CDP-forced
+  :active — the flipped bevel computes exactly
+  as stated; the press now has depth, not
+  just travel.
+
+### Pass 245 — the chip's ground fills on arrival (adapted)
+- Before: the queue asked the Fallout chip's
+  numeral to take the amber on band :target,
+  believing it rests green. A computed probe
+  disproved it: the numeral ALREADY rests at
+  #ffb000 (pass 65's amber face).
+- Change: the arrival lands on the free
+  channel — the chip's ground deepens from
+  its resting rgba(255,176,0,.07) to .16 while
+  the band is :target. Pass 65's pulse owns
+  box-shadow only, so the ground is untouched
+  by the animation.
+- Why better: the numeral stands on a filled
+  chip when the page lands on the doors
+  (verified live: background computes to .16).
+
+### Pass 246 — the entry titles take the ink at half strength
+- Before: pass 238 inked the entry NUMBERS at
+  full #5f2413 on arrival; the titles beside
+  them stayed at their resting #4a2f16
+  (probe-verified).
+- Change: on band :target the titles take the
+  same ink at half strength — color-mix of
+  #5f2413 and #4a2f16 at 50% — on pass 148's
+  color transition.
+- Why better: the catalogue line reads
+  stamped head-to-tail on landing, numbers
+  still darkest (verified live against the
+  reference mix, exact match).
+
+### Pass 247 — the prompt caret steps up for the tab (adapted)
+- Before: the queue asked the term's prompt
+  caret to blink while the term is
+  :focus-within. Pass 17 already blinks it at
+  1.1s from rest — the blink was never the
+  gap; the focus STATE was.
+- Change: while focus rests in the term, the
+  caret's animation-duration steps to .8s —
+  the tempo of pass 226's task caret.
+- Why better: the terminal answers the
+  keyboard at work tempo and settles back
+  when the tab leaves (verified live:
+  duration computes to 0.8s inside the term).
+
+### Pass 248 — the tagline plate's rim wakes for its link
+- Before: pass 228 stepped the tagline link's
+  own glow up the stair (10/12/16px); the
+  plate around it never answered.
+- Change: while the link holds focus, the
+  plate takes a drop-shadow rim in the
+  sampled --ah-edge (filter, pass 149's free
+  channel) — the sampler's inset ring stack
+  is never re-stated, only the silhouette lit.
+- Why better: the stair gains its frame
+  (verified live: drop-shadow present on
+  :focus-within, absent at rest).
+
+### Pass 249 — the nav's plain entries share a light
+- Before: SEARCH (129), CD RACK (116) and
+  CONTACT (240) each wear a light of their
+  own metal; the plain text entries (WORK,
+  NOTES, STUDY, STORY, RESUME) rested dark
+  under the pointer.
+- Change: a shared neutral light at half of
+  pass 240's halo — same 9px reach, .4 alpha,
+  white-azure, NOT gold (the gold stays
+  CONTACT's alone), stated for hover and
+  :focus-visible. The specials outrank it on
+  specificity ((0,3,1)/(0,3,2) vs (0,2,2))
+  and ARCADE's neon is an animation.
+- Why better: verified live — RESUME takes
+  the shared light, SEARCH keeps its azure,
+  CONTACT keeps its gold, same session.
+
+### Pass 250 — the tank's frame holds the room light on arrival
+- Before: pass 236 lit the hint pill with the
+  palette glow on :target; the water's frame
+  itself stayed dark.
+- Change: while era-aero is :target the wrap
+  holds a 26px rim in the live --plx-* hue
+  at .4, on pass 204's pattern (transition
+  on the :target state).
+- Why better: arriving at the tank reads as
+  arriving at a lit aquarium (verified live:
+  the rim computes in the room's current
+  hue, indigo at probe time).
+
+### Pass 251 — the Fallout titles draw lit on arrival
+- Before: passes 107/167 draw the title's
+  phosphor rule (and step its color) at the
+  door's own hover/focus; an anchor arrival
+  left all three titles undrawn.
+- Change: while the band is :target every
+  title sits at the drawn state — rule full,
+  color #a5ffb0. The color half carries
+  !important on evidence: CDP matched styles
+  showed pass3 locks the resting green with
+  !important (#7dff8a !important), and among
+  !importants this rule wins on specificity
+  (0,4,2) over (0,2,2), only while targeted.
+- Why better: verified live — color computes
+  to rgb(165,255,176) with the rule at 100%.
+  SIDE FINDING: the same !important is why
+  pass 167's own color step never renders;
+  flagged for batch 14, not silently fixed.
+
+### Pass 252 — the console's rim warms on arrival
+- Before: pass 80 warmed the readout's rim
+  on hover; the SCROLL cue's path lands
+  readers on #machines without hovering it.
+- Change: while the band is :target the
+  readout wears pass 80's full shadow — the
+  inset console light plus the 26px orange
+  rim — on pass 80's own transition.
+- Why better: the console is lit for the
+  landing, not only the lean-in (verified
+  live: the full three-layer shadow computes).
+
+### Pass 253 — the drop cap's edge lands on arrival
+- Before: pass 124 thickened the boxed
+  initial's rule to 3px on screed hover and
+  pass 231 carried the ink fill to the
+  keyboard; arrival (pass 237's turn) landed
+  neither.
+- Change: while the news band is :target the
+  cap's border-width sits at 3px, on pass
+  124's transition.
+- Why better: the stamp is complete before
+  the hand arrives (verified live: 3px).
+
+### Pass 254 — the catalogue rules draw on arrival
+- Before: pass 67 grows each scrap title's
+  rule on the scrap's own hover/focus; 238
+  inked the numbers and 246 the titles on
+  arrival, but the rules stayed at 0%.
+- Change: while the study band is :target
+  all three titles' rules sit drawn
+  (background-size 100% 2px).
+- Why better: with 238/246 the catalogue
+  reads finished on landing (verified live).
+
+### Pass 255 — the menu plate takes its rim too
+- Before: pass 248 lit the tagline plate for
+  its link; the menu plate — whose rows carry
+  passes 149/189/197/208 — sat dark while its
+  rows were tabbed.
+- Change: the same drop-shadow rim in the
+  sampled --ah-edge on :focus-within.
+- Why better: both hero plates now frame the
+  keyboard alike (verified live).
+
+### Pass 256 — the stat row sweeps together for the tab
+- Before: pass 111 crossed the gloss sweep
+  over the tabbed pill alone; its siblings
+  kept their shine parked at -90% while
+  focus rested in the row.
+- Change: while any stat holds focus, the
+  unfocused pills' ::after sweeps to 135%
+  (pass 6's channel, its own .5s transition);
+  the focused pill keeps 111's fuller light.
+- Why better: the whole row answers the tab
+  (verified live: sibling ::after computes
+  past the pill's full width).
+
+### Pass 257 — the footer links press in Ceefax yellow
+- Before: pass 17 blocks the term's links
+  blue for the hand and pass 150 blocks them
+  yellow for the tab; a mouse press still
+  showed the hover's blue.
+- Change: on :active the link takes pass
+  150's yellow block (yellow ground, black
+  text).
+- Why better: the held link reads pressed in
+  the terminal's second color before it
+  navigates (verified with a CDP-forced
+  :active: rgb(255,255,0) on rgb(0,0,0)).
+
+### Pass 258 — the task caret stands while the band holds the tab
+- Before: pass 226 blinks the task caret on
+  anchor arrival and pass 63 types it on
+  once; while the keyboard simply worked
+  inside the work band the button sat
+  caret-less.
+- Change: while era-xp is :focus-within (and
+  not :target, and not mid-type-on) the
+  caret stands SOLID after the task name —
+  present, not blinking.
+- Why better: the console reads attended,
+  not announcing (verified live: ::after
+  content computes to the block glyph with
+  no animation).
+
+### Pass 259 — the term's badges open under a held term
+- Before: passes 190/209 open the badge
+  letters for the tab's arrivals; a held
+  press on the term itself (pass 229's
+  state) left them shut.
+- Change: while the term is :active all its
+  badges take the same .06em opening, on
+  pass 137's letter-spacing transition.
+- Why better: the footer spreads under the
+  held hand as it does under the tab
+  (verified with a CDP-forced :active).
+
+### Pass 260 — the SCROLL cue pre-lights for the tab (capstone, adapted)
+- Before: the cue's keyboard arrival had
+  only pass 241's repaired ring; pass 217's
+  press flare (brightness 1.45) was the
+  model. The queue's premise — filter is a
+  free channel — proved false on inspection:
+  pass 85's pl-glow animates filter on the
+  cue infinitely, overriding any static
+  filter declaration.
+- Change: on :focus-visible the cue
+  re-states its animation list WITHOUT
+  pl-glow (bob and the 12s tick keep
+  running) and takes brightness(1.25) —
+  exactly between rest and 217's press.
+- Why better: verified live — filter
+  computes to brightness(1.25) and the
+  animation list computes to p3-bob +
+  pl-cuepulse only. SIDE FINDING: the same
+  override silently kills pass 217's press
+  flash in production; flagged for batch 14.
+
+## Continuation state — after batch 13
+- Next pass number: 261.
+- Batch 13 verification: polish-loop harness
+  514/514 (260 pass blocks + batch-13 spot
+  checks + RM transition kills); clipv3
+  harness2 233/0, harness3 44/0; tank 11/11;
+  bg 61/61; home-polish 29/29 (no D3 flake
+  this run). Every pass also verified in a
+  live headless-Chromium render (keyboard
+  focus walks, hash arrivals with rAF pumps,
+  CDP-forced :active states) — first-round
+  failures were diagnosed to mid-transition
+  sampling, the live per-plate --ah-edge
+  value, and stale CDP node ids, and re-run
+  clean rather than chased.
+- Found during batch 13, not fixed: pass
+  217's press flash is dead in production
+  (pl-glow owns the cue's filter), and pass
+  167's color step is dead (pass3's
+  !important green). Both queued first for
+  batch 14.
+- Batch 14 candidate queue, ranked:
+  1. Hero plates: repair pass 217 — re-state
+     the cue's animation list without pl-glow
+     on :active (pass 260's proven pattern),
+     so the press flare renders at 1.45.
+  2. Fallout band: repair pass 167's color
+     step — #a5ffb0 !important on its
+     hover/focus rules (pass 251's proven
+     fix), so the drawn title lights as
+     designed.
+  3. Fallout band: the chip's pulse holds its
+     lit frame while the band is :target —
+     245 filled the ground; the bloom should
+     stand at its peak for the landing.
+  4. Gloss band: the stat .src hints light
+     together at half azure while the band is
+     :focus-within (243's row logic, one line
+     down).
+  5. XP band: the Start pill's flipped bevel
+     releases at .3s against the press's
+     snap (205's asymmetry, on box-shadow).
+  6. Hero plates: the tagline plate takes
+     248's rim on :active too — the stair's
+     third step, for the plate itself.
+  7. Nav: the five plain entries take the
+     1px press step (210/230/239 parity
+     completes the row).
+  8. Machines band: the readout labels take
+     pass 12's text-shadow glow at half
+     strength on :target, under 242's warm
+     color.
+  9. Study band: the stamps take 246's
+     half-ink family on band :focus-within —
+     the catalogue answers the tab in ink.
+  10. Brutal band: the cell labels tick-flash
+      once when the band enters view
+      (p3-inview — the id-less band's only
+      arrival), 70's flash keyed on sight.
+
+
+## Batch 14 — passes 261–280
+
+Head of the batch: the two repairs batch 13 queued.
+Both bugs were RE-PROVEN in production computed
+styles before any fix (production polish-loop.css
+byte-identical to the tree, sha256 e1be6280…):
+with :active CDP-forced, the SCROLL cue's filter
+computed to pl-glow's animated drop-shadow and its
+animation list still read p3-bob/pl-glow/pl-cuepulse;
+with :hover CDP-forced on a Fallout door, its h3
+computed rgb(125,255,138) — pass3's locked green —
+while the same h3 under :target computed
+rgb(165,255,176) via pass 251.
+
+### Pass 261 — REPAIR: the press flare renders (pass 217)
+- Before: pass 217's brightness(1.45) on
+  .ah-scroll:active never rendered: pass 85's
+  pl-glow animates the cue's filter infinitely,
+  overriding the static declaration (proven
+  above, mid-glow sample under forced :active).
+- Change: on :active the cue re-states its
+  animation list WITHOUT pl-glow (pass 260's
+  proven pattern; bob and the 12s tick keep
+  running) and the flare is re-stated in this
+  block so the press outranks 260's focus
+  pre-light while both states hold.
+- Why better: verified live — under forced
+  :active the filter computes to exactly
+  brightness(1.45) and the animation list to
+  p3-bob, pl-cuepulse. The press finally flares.
+
+### Pass 262 — REPAIR: the phosphor step renders (pass 167)
+- Before: pass 167's step to #a5ffb0 on door
+  hover/focus-within never rendered: pass3
+  locks the h3 at #7dff8a !important (proven
+  above under forced :hover).
+- Change: the step is re-stated with !important
+  (pass 251's pattern; wins among !importants
+  on specificity, (0,4,2) over (0,2,1)). Passes
+  198/206's amber confirmations are re-stated
+  with !important after it, so a pressed door
+  still confirms amber instead of being
+  overridden by the new green.
+- Why better: verified live — forced :hover
+  computes the h3 at rgb(165,255,176) exactly;
+  forced :hover+:active computes rgb(255,176,0)
+  exactly; pass 251's :target read re-verified
+  clean at rgb(165,255,176) with no forcing.
+
+### Pass 263 — the chip's bloom stands at its peak on arrival
+- Before: pass 245 filled the chip's ground for
+  the landing, but the bloom kept cycling —
+  probed under :target, the shadow samples
+  transparent between pulses.
+- Change: while the band is :target the pulse
+  retires (animation:none) and the chip stands
+  at pl-nopulse's own peak frame, 0 0 14px
+  rgba(255,176,0,.6).
+- Why better: verified live — under #doors the
+  chip's shadow computes to exactly the peak
+  frame with animation none, for the landing's
+  whole duration.
+
+### Pass 264 — the stat hints light together for the tab
+- Before: pass 243 lit the figures as a row on
+  :focus-within; the .src hints under them only
+  answered their own pill's states (132/182).
+- Change: while any stat holds focus, the other
+  pills' hints take a 6px azure text-shadow at
+  .22 — half of pass 221's figure glow, in the
+  hint's own blur (pass 182). The focused pill
+  is guarded out with :not(:focus-visible).
+- Why better: verified live with a real focus
+  (the stats are BUTTONs): stat 2 :focus-visible,
+  stat 1's hint computes rgba(11,118,196,.22)
+  0 0 6px, the focused pill's hint stays none.
+
+### Pass 265 — the Start bevel lets go slowly
+- Before: pass 244's flipped bevel snapped both
+  ways — no box-shadow tempo existed anywhere
+  in the pill's transition lists.
+- Change: the resting pill's transition list is
+  re-stated (pass 205's list plus box-shadow at
+  .3s). The after-change style governs: release
+  lands on this list and eases at .3s; press-in
+  lands on pass 43's base list, which carries
+  no box-shadow tempo, so the flip still snaps.
+- Why better: verified live — the resting pill's
+  computed transition reads transform .18s,
+  filter .5s, box-shadow .3s exactly.
+
+### Pass 266 — the tagline plate takes its rim on the press
+- Before: pass 248 rimmed the plate for its
+  link's focus; a press on the plate itself
+  left the frame dark.
+- Change: on :active the plate takes 248's rim
+  at full strength (10px, 55% of the sampled
+  --ah-edge), its transition stated as 248's is.
+- Why better: verified live — forced :active
+  computes the drop-shadow at .55 alpha in the
+  live sampled color. The stair is complete:
+  rest, focus frame (248), press frame.
+
+### Pass 267 — the nav's plain entries take the press step
+- Before: passes 210/230/239 stepped the four
+  specials; WORK, NOTES, STUDY, STORY and
+  RESUME pressed flat.
+- Change: the five plain entries take the same
+  1px translateY step on :active, on pass 71's
+  transform transition.
+- Why better: verified live — a forced :active
+  on the NOTES entry computes matrix(1,0,0,1,0,1).
+  Every nav entry now answers light (249) and
+  press alike.
+
+### Pass 268 — the readout labels glow at half strength on arrival
+- Before: pass 242 warmed the names' color for
+  the landing but left them unlit; pass 12's
+  glow was the read row's alone.
+- Change: on :target the names take pass 12's
+  text-shadow at half strength — 9px at .38 —
+  under 242's warm color. Pass 242's transition
+  (stated on its :target rule) carries it.
+- Why better: verified live — under #machines
+  the name computes shadow rgba(255,102,0,.38)
+  0 0 9px with 242's warm mix (srgb 1 .7 .5).
+
+### Pass 269 — the stamps pool at half ink for the tab (adapted)
+- Before: the queue asked the stamps to take
+  pass 246's half-ink family on band
+  :focus-within; a stamp's color is pass3-locked
+  at full brick !important (pass 126's
+  evidence), so color was never a free channel.
+- Change: the family lands where the stamp's
+  ink lives — pass 126's inset pool at half its
+  alphas (.15/.08 against .30/.16) — on every
+  stamp at once while focus rests in the band.
+  The read scrap would keep 126's full pool on
+  specificity (the scraps hold no focusable
+  descendants; the band's tab path is its OPEN
+  THE STUDY link, which is exactly the state
+  this pass keys on).
+- Why better: verified live — focusing the
+  band's real link pools both scraps' stamps at
+  exactly rgba(122,31,31,.15)/(.08).
+
+### Pass 270 — the counter labels tick-flash as the strip lands
+- Before: the brutal band has no anchor id; its
+  labels flashed only as each count landed
+  (pass 70, JS-timed).
+- Change: when pass3's .p3-inview first lands
+  on the band, all four labels run pass 70's
+  pl-tickflash once, staggered .12s apart.
+- Why better: verified live — scrolled into
+  view, the band takes .p3-inview and the
+  labels' animation computes to pl-tickflash.
+  Killed under reduced motion (new RM entry).
+
+### Pass 271 — the SECTION bars light as the doors land
+- Before: the doors band, the other id-less
+  band, lit its .no bars only for a door's own
+  hover/focus (pass 180).
+- Change: once the band is .p3-inview, all
+  three bars hold 180's wake glow (6px/.55),
+  guarded :not(:active) so pass 215's deeper
+  press glow survives a held shot.
+- Why better: verified live — in view, the
+  bar's text-shadow computes to exactly
+  rgba(255,255,255,.55) 0 0 6px.
+
+### Pass 272 — the footer badges open on arrival
+- Before: passes 190/209/259 opened the badge
+  letters for the tab and the held press;
+  landing on #contact by anchor left them shut.
+- Change: while the term is :target the badges
+  take the same .06em opening, on pass 137's
+  letter-spacing transition.
+- Why better: verified live — under #contact
+  the badge letter-spacing computes to .72px
+  (.06em at the badge's 12px).
+
+### Pass 273 — the menu number steps further under the press
+- Before: pass 28 slides the row's number 3px
+  for hand and tab; the press never moved it —
+  the idiom pass 192 set on the work cards
+  (4px, then 6px under the press) had no hero
+  twin.
+- Change: on :active the number steps to 5px,
+  on its own transform transition.
+- Why better: verified live — a forced :active
+  on a row computes the number's transform as
+  matrix(1,0,0,1,5,0) at settle (an instant
+  sample reads the transition's start, the
+  documented artifact).
+
+### Pass 274 — the menu plate rims at half strength for the hand
+- Before: pass 255 rimmed the menu plate at
+  full strength for the keyboard; the pointer
+  crossing the plate got nothing.
+- Change: on hover the plate takes the same
+  rim at 30% mix, guarded :not(:focus-within)
+  so the keyboard's full rim is never dimmed
+  under it.
+- Why better: verified live — forced :hover
+  computes the drop-shadow at .30 alpha, 10px,
+  in the live sampled --ah-edge.
+
+### Pass 275 — the stat figure glows for the hand
+- Before: the pill's hover opened its label
+  (161) and azured its hint (132), but the
+  figure lit only for press (201), tab (221)
+  and the row (243).
+- Change: on hover the figure takes 243's
+  quarter glow — 8px at .22 — guarded
+  :not(:focus-visible) so the tabbed pill
+  keeps 221's half glow (.45).
+- Why better: verified live — forced :hover
+  computes the figure's shadow at exactly
+  rgba(11,118,196,.22) 0 0 8px.
+
+### Pass 276 — the tray's middle light answers the landing
+- Before: pass 218 lights the tray's middle
+  dot for the pointer; arriving at #work left
+  the taskbar dark.
+- Change: while the band is :target the middle
+  dot holds 218's brightness(1.6), on 218's
+  filter transition.
+- Why better: verified live by time series —
+  on #work the filter runs 1 → 1.6 by 500ms
+  and holds at 900/1600ms. (One contrary single
+  sample in an earlier probe is recorded as
+  the documented frame-starvation artifact;
+  the same path read 1.52 mid-flight in the
+  prior run.)
+
+### Pass 277 — the console's rim warms at half strength for the tab
+- Before: pass 252 wears the readout's full
+  rim (26px/.18) for the anchor landing;
+  tabbing into the console got the rows only.
+- Change: while focus rests in the band — and
+  the band is not the landing (:not(:target),
+  which keeps its full rim) — the readout
+  takes the same rim at half strength (.09),
+  on pass 80's box-shadow transition.
+- Why better: verified live — with focus in a
+  row and no target, the readout's shadow
+  settles to exactly the half rim and holds
+  (an early sample in the prior probe caught
+  the transition at zero under frame
+  starvation; pumped re-runs settle exact).
+
+### Pass 278 — the stamps stand straight on arrival (adapted)
+- Before: the queue's straighten was written
+  as a static rotate(0); verification found
+  alive.css rocks every medieval stamp
+  (alive-rock, 4s alternate-reverse under
+  no-preference), and a running animation
+  overrides any static transform — the stamps
+  probed mid-rock at +1.2/-1.25deg in every
+  state. The pass as first written was dead.
+- Change: the :target rules (odd and even
+  stated outright, as pass 89 states its
+  twins) also retire the rock — animation:
+  none — so the straighten renders for the
+  landing; the rock resumes when it ends.
+- Why better: verified live — under #study
+  all three stamps compute the identity
+  matrix with animation none, still holding
+  1.8s later. SIDE FINDING: the same rock
+  overrides passes 89 (hover straighten) and
+  214 (press scale) — both dead in production;
+  queued first for batch 15, not fixed here.
+
+### Pass 279 — the drop cap fills on arrival
+- Before: pass 253 landed the initial's 3px
+  edge for the landing; its ink fill (105/231)
+  still waited for a hand or a tab.
+- Change: while the notes band is :target the
+  initial sits filled too — 231's 92% brick
+  and cream — on pass 105's transition.
+- Why better: verified live — under #notes the
+  ::first-letter background computes to
+  exactly rgba(122,31,31,.92). Edge (253) and
+  ink now land together.
+
+### Pass 280 — the last line wakes on arrival (capstone)
+- Before: the colophon's color cycle started
+  for the hand, the tab and the held press
+  (156/229); landing on #contact left the
+  page's last line asleep.
+- Change: while the term is :target the cycle
+  runs for the landing too. Killed under
+  reduced motion (new RM entry).
+- Why better: verified live — under #contact
+  the colophon's animation computes to
+  pl-colopal. With 270's counters and 271's
+  doors, every band now answers its arrival —
+  by anchor where it has one, by sight where
+  it has none.
+
+## Continuation state — after batch 14
+- Next pass number: 281.
+- Batch 14 verification: polish-loop harness
+  556/556 (280 pass blocks + batch-14 spot
+  checks + batch-14 RM kills); clipv3
+  harness2 233/0, harness3 44/0; tank 11/11;
+  bg 61/61; home-polish 29/29 (no D3 flake
+  this run). Every pass also verified in a
+  live headless-Chromium render against the
+  production-identical tree (CDP-forced
+  pseudo states, real focus on the stat
+  BUTTONs and the study link, hash arrivals
+  with rAF pumps, inview scrolls) — the
+  repairs proven in computed styles before
+  and after, exact values in the batch
+  report. Diagnosed artifacts, not chased:
+  stale CDP node ids after DOM churn (fresh
+  document per force), mid-transition samples
+  (settled + pumped re-runs), one leaked
+  forced state (clean re-read), frame
+  starvation on idle holds.
+- Found during batch 14, not fixed: passes
+  89 and 214 are dead in production —
+  alive.css's alive-rock animation owns the
+  medieval stamps' transform in every state
+  (pass 278's adaptation works around it for
+  :target only). Both queued first for
+  batch 15.
+- Batch 15 candidate queue, ranked:
+  1. Study band: repair pass 89 — retire the
+     rock on the scrap's hover/focus-within
+     stamp rules (pass 278's pattern), so the
+     straighten renders as designed.
+  2. Study band: repair pass 214 — retire the
+     rock on scrap :active, so the stamp
+     presses at scale .94 with the paper.
+  3. Gloss band: the pressed pill's own gloss
+     sweep — pass 256 sweeps the unfocused
+     siblings on :focus-within; the pill under
+     the press keeps its resting sheen.
+  4. Machines band: the readout rows take
+     pass 204's wash at half strength while
+     the band is :focus-within (the tab's
+     working state, under 277's half rim).
+  5. Doors band: the door's title takes the
+     full navy on door :active — the title
+     presses with its bar (215's glow).
+  6. XP band: the tray's first dot holds its
+     flicker while the band is :target (216's
+     hold idiom, on the tray's lit frame).
+  7. Hero plates: the dialog plate takes
+     pass 274's half rim on :hover — the menu
+     plate's quieter framing, twinned.
+  8. News band: the solid button lifts for
+     the hand — pass 46 gave it its press;
+     its hover is unstated in polish (verify
+     pass3 leaves the channel free first).
+  9. Teletext band: the row labels (pass 60's
+     Ceefax colors) stand at full strength
+     while the term is :target — the footer
+     family completes its arrival set.
+  10. Brutal band: a cell's figure holds pass
+      70's signal red while the cell is
+      hovered — the flash as a held state.
+
+## Batch 15 — passes 281–300
+
+Head of the batch: the two repairs batch 14 queued.
+Both were RE-PROVEN dead before fixing, this time
+on a pristine batch-14 tree with CDP-forced states
+and the state asserted engaged in the same read:
+with :hover forced on a scrap, its stamp computed
+to alive-rock at a −1.52° matrix (pass 89's
+straighten absent); with :active forced, the stamp
+read the rock's rotation with no .94 scale (pass
+214's press absent). The batch also carries item 0
+(not a pass): clipv3/harness2.js's eight tagline
+checks now assert the empty-list contract —
+TAGLINE_LINES is empty by Darek's order; the slot
+hides, the bridge log records tagline:hidden(empty),
+and the statics assert the removed line stays
+absent. No line re-added, no other check weakened.
+
+Recovery note: this batch's first lane died in a
+runtime restart with all 20 passes written but
+uncommitted and unlogged. A recovery lane audited
+the worktree, kept the sound work, proved the
+passes one by one in forced states, found one
+structural death the first lane missed (pass 293),
+fixed it, and shipped the batch whole.
+
+### Pass 281 — REPAIR: the stamp straighten renders (pass 89)
+- Before: pass 89's rotate(0) never rendered on
+  scrap hover/focus-within: alive.css's alive-rock
+  animation owns the stamp's transform in those
+  states (proven above), and the animations origin
+  outranks any normal declaration.
+- Change: the reading states retire the rock
+  (animation:none) on all four of pass 89's
+  selectors, pass 278's pattern extended from
+  :target to hover/focus-within, so the
+  straighten lands; the rock resumes when the
+  hand leaves.
+- Why better: verified live — under forced
+  :hover the stamp's animation computes to none
+  and its transform to the identity matrix.
+
+### Pass 282 — REPAIR: the stamp press renders (pass 214)
+- Before: pass 214's scale(.94) never rendered
+  on scrap :active — the same rock owned the
+  transform in the press state (proven above),
+  while pass 207's pin shadow proved the press
+  channel itself works.
+- Change: the press rules retire the rock the
+  same way, stated after pass 281 at equal
+  specificity so the press wins while both
+  states hold.
+- Why better: verified live — under forced
+  :active (including hover+active, double-
+  sampled) the stamp computes animation none
+  and matrix(0.94,0,0,0.94) exactly.
+
+### Pass 283 — the pressed pill holds its sheen
+- Before: pass 6 parks the stat pill's sheen off
+  its left edge and the hover/tab cross it past
+  the far edge; the pill under the press itself
+  kept nothing.
+- Change: while :active the sheen travels back
+  onto the face and holds at 23%, the gradient's
+  bright core at mid-pill; pass 6's .5s left
+  transition carries it.
+- Verification note: the selector provably
+  matches under forced :active, but this lane's
+  headless shell cannot inspect ::after cascades
+  (its CDP pseudo matched-styles return element
+  rules), so the held value is asserted by
+  construction, not by a computed read. Queued
+  for batch 16 to confirm in a full browser.
+
+### Pass 284 — the readout washes at half strength in the working band
+- Before: pass 204's 5% wash belonged to the
+  landing and pass 194's to the hovered row; the
+  rows sat dark while the reader worked the band.
+- Change: the rows sit at half the landing's
+  wash — rgba(255,102,0,.025) — while the band
+  is worked. ADAPTED on evidence: the queue
+  named :focus-within, but the machines band
+  holds no focusable descendant at all, so that
+  state can never fire; the hover carries the
+  working state, with the :focus-within twin
+  stated beside it. The hovered row is guarded
+  out so pass 194's full wash keeps the read line.
+- Why better: verified live — under band hover
+  a row's background computes to
+  rgba(255,102,0,0.024), the wash mid-settle.
+
+### Pass 285 — the door's title takes the bar on the press
+- Before: pass 103 inverts the door's title link
+  into its navy bar for the link's own hover and
+  tab; pressing anywhere else on the door left
+  the title bare navy text.
+- Change: while the door is :active the title
+  takes the full bar too — #000080 ground, white
+  letters (!important on pass 262's pattern,
+  over pass3's navy lock).
+- Why better: verified live — under forced door
+  :active the title computes background
+  rgb(0,0,128) and color rgb(255,255,255).
+
+### Pass 286 — the tray's first dot holds its light on arrival
+- Before: pass 56's hard-drive flicker dips to
+  .2 three times a cycle; landing on #work could
+  catch the tray dark.
+- Change: while the band is :target the first
+  dot holds its lit frame — animation retired,
+  opacity 1. ADAPTED from the queue's play-state
+  pause: a pause freezes the flicker wherever it
+  stands, dips included; pass 263's deterministic
+  hold is what guarantees the tray reads lit.
+- Why better: verified live — under #work the
+  first dot computes animation none, opacity 1.
+
+### Pass 287 — the dialog plate rims for the hand
+- Before: pass 274 rimmed the menu plate at 30%
+  for the pointer; its twin, the dialog plate,
+  had the rim only for the keyboard (248) and
+  the press (266).
+- Change: on hover, while no link inside holds
+  focus, the dialog plate takes the same 30%
+  rim in the sampled --ah-edge.
+- Why better: verified live — the drop-shadow
+  computes with --ah-edge at 30% under hover.
+
+### Pass 288 — the solid button answers the hand and the tab
+- Before: pass 46 gave the news buttons their
+  press, but the solid button's hover was never
+  stated in polish and its tab had only pass 55's
+  outline color.
+- Change: the button lifts a pixel and brightens
+  (brightness(1.04)) for the hand, and brightens
+  for the tab; the :not(:active) guards keep
+  pass 46's press sovereign while held.
+- Why better: verified live — under forced
+  hover it computes translateY(-1px) and
+  brightness(1.04).
+
+### Pass 289 — the footer labels stand at full strength on arrival
+- Before: pass 60's Ceefax label colors sat flat
+  at rest; the footer family's arrival set
+  (badges 272, colophon 280) left the row
+  labels unlit.
+- Change: while the term is :target each label
+  glows in its own color — a 7px phosphor shadow
+  in currentColor.
+- Why better: verified live — under #contact
+  the label's text-shadow computes to
+  rgb(0,255,255) 0 0 7px, its own cyan.
+
+### Pass 290 — the brutal figure holds the signal red
+- Before: pass 70 flashes the band's signal red
+  for a frame as a count lands; the hovered
+  cell's figure went plain white with the cell's
+  inversion.
+- Change: the figure holds the flash's red —
+  #ff3b30 on the inverted black — for the length
+  of the hover, stated after pass 145 at equal
+  specificity with the cell's own .18s color
+  transition.
+- Why better: verified live — under forced cell
+  hover the figure computes rgb(255,59,48).
+
+### Pass 291 — the OPEN link takes its step
+- Before: the XP cards' OPEN link was built as
+  an inline-block with a .2s transform
+  transition — and no state ever moved it; the
+  transition stood orphaned for fourteen batches.
+- Change: the link steps 2px toward what it
+  opens for the hand and the tab, pass 57's
+  close-button step in the card's own idiom.
+- Why better: verified live — under forced
+  hover it computes translateX(2px) exactly.
+
+### Pass 292 — the chip's pulse holds for the hand
+- Before: pass 65's amber tick blooms once per
+  9.6s cycle; passes 216/234 hold the bloom for
+  the press and the tab, but a resting pointer
+  let the tick wander off mid-read.
+- Change: on door hover the pulse pauses where
+  it stands — the chip's three held states
+  complete.
+- Why better: verified live — the chip's
+  animation-play-state computes paused under
+  door hover.
+
+### Pass 293 — the tray's last dot holds its breath on arrival (+ recovery repair)
+- Before: as written, the pass could never
+  render: its :last-child selector matches
+  nothing, because polish-loop.js appends its
+  .pl-clock span INTO .xp-tray — the third dot
+  is never the tray's last child. The audit
+  found the same defect had silently killed
+  pass 63's breathe on this dot, and the
+  reduced-motion retirement of that breathe.
+- Change: all three selectors (:target hold,
+  pass 63's breathe, the RM retirement) now use
+  :last-of-type, which the clock span cannot
+  disturb; the hold itself is unchanged —
+  animation retired, opacity 1 under :target,
+  on pass 263's pattern.
+- Why better: verified live — at rest the third
+  dot now runs pl-traybreathe (pass 63 revived),
+  and under #work it computes animation none,
+  opacity 1. The tray's three landing lights
+  (286, 276, 293) are a set again.
+
+### Pass 294 — the pin's shadow steps in for the read
+- Before: the wax pin rests at a 0 2px 6px float
+  and pass 207 drives it home under the press;
+  the hover between them kept the full float, so
+  the paper read unheld until already pressed.
+- Change: on scrap hover/focus-within the
+  shadow closes halfway — 0 2px 4px at .45 —
+  with :not(:active) guards keeping pass 207's
+  driven-home shadow sovereign in the press.
+- Verification note: like pass 283, the selector
+  provably matches under forced :hover, but the
+  value lives on a ::after this lane's shell
+  cannot cascade-inspect; asserted by
+  construction, queued for batch 16 to confirm
+  in a full browser.
+
+### Pass 295 — the teletext row presses deeper
+- Before: the footer rows wash Ceefax blue at
+  .28 for the hand (79) and the tab (156); a
+  press read the same as a hover.
+- Change: the held row deepens to
+  rgba(0,0,255,.4) — the wash darkens under the
+  finger like a key going down.
+- Why better: verified live — under forced
+  :active the row computes rgba(0,0,255,0.4).
+
+### Pass 296 — the Start pill pre-lights as the hand enters the band
+- Before: the pill lit for the pointer on it
+  (72), dipped for the filter (43), traveled
+  for the press (191) — but the pointer crossing
+  into the work band left it dark until it
+  arrived on the pill itself.
+- Change: the pill pre-lights at pass 72's
+  brightness(1.15) while the band is hovered,
+  pass 208's pre-glow idiom at band scale, the
+  :not(:active) guard keeping the press dip
+  sovereign. (Re-scoped from the queue's
+  keyboard framing on evidence: the pill is a
+  span in the aria-hidden taskbar, so
+  :focus-visible can never land on it.)
+- Why better: verified by matched styles — under
+  forced band hover the pass's rule is the sole
+  filter declaration in the pill's cascade.
+
+### Pass 297 — the badges open for the hand
+- Before: the footer badges letter-opened for
+  the tab (209), the press (259) and the
+  landing (272); hovering the term left them shut.
+- Change: the term's hover opens them to the
+  same .06em, on pass 137's letter-spacing
+  transition.
+- Why better: verified live, exact — under
+  forced term hover a badge computes
+  letter-spacing 0.72px at its 12px font,
+  .06em to the pixel.
+
+### Pass 298 — the plain caption buttons dip on the press
+- Before: pass 174 gave the close button its
+  press, but the window's plain caption buttons
+  (minimize/maximize) had no down state at all —
+  hover's 1.35 fell straight back on click.
+- Change: the plain buttons dip to
+  brightness(.9) under the press, scoped
+  :not(.xp-close) so the close button's bright
+  settle stays sovereign.
+- Why better: verified live — the pressed
+  button computes brightness(0.9).
+
+### Pass 299 — the tank's frame answers the tap
+- Before: pass 250 holds the room's rim on the
+  wrap for the landing; the feed tap left the
+  frame itself dark.
+- Change: while the wrap is pressed it takes
+  the same palette rim at half strength — 13px
+  at .25 — stated at pass 250's specificity and
+  after it, so the tap reads even over the
+  landing's rim. The --plx-* feed is untouched.
+- Why better: verified by matched styles — under
+  forced :active the pass's rule is the sole
+  box-shadow declaration in the wrap's cascade.
+
+### Pass 300 — the Start pill holds its light for the landing (capstone)
+- Before: the Start pill answered the hand, the
+  filter, the press, the bevel, the slow release
+  and (this batch) the approach — but landing on
+  #work by anchor left it dark.
+- Change: while the band is :target the pill
+  holds pass 72's brightness(1.15) for the
+  landing's duration, the :not(:active) guard
+  keeping the press dip sovereign.
+- Why better: verified live — under #work the
+  pill computes brightness(1.15) with the pass's
+  rule in its matched styles. Three hundred
+  passes in, the button that starts the work is
+  lit when you arrive at it.
+
+## Continuation state — after batch 15
+- Next pass number: 301.
+- Suites on the merged tree at ship: polish-loop
+  596/0, harness2 235/0 on three consecutive
+  runs, harness3 39/0, tank 11/11, bg 61/61,
+  home-polish 29/29.
+- Batch 16 candidate queue, ranked:
+  1. Confirm passes 283 and 294 in a full
+     browser (their ::after values are asserted
+     by construction; this lane's headless shell
+     cannot cascade-inspect ::after rules, and it
+     cannot deliver real mouse state at all —
+     every verdict this batch rests on forced
+     states and matched styles).
+  2. Pass 277's readout rim shares pass 284's
+     construction: its :focus-within half can
+     never fire in the machines band (no
+     focusable descendants). Restate or retire
+     the dead half honestly, as 284 did.
+  3. Sweep for other :last-child selectors
+     standing downstream of JS-appended children
+     (the pass 293/63 defect class): the tray
+     clock proved polish-loop.js mutates DOM the
+     CSS was written against; audit every
+     structural selector against the live DOM.
+  4. Pass 250's arrival rim was not observed
+     landing in this lane's harness either
+     (the :target read contradicted itself
+     across rounds); confirm or repair it with
+     the same full-browser pass as item 1.
+
+## Batch 16 — passes 301–320
+
+Head of the batch: batch 15's four-item queue, in
+order. Method upgrade first: this batch proves in
+a FULL Chromium (headless=new) with REAL mouse
+state (Input.dispatchMouseEvent), rAF-pumped
+settling and double samples — the instrument
+batch 15 asked for. Two shell lessons recorded:
+CSS.forcePseudoState does not work in this
+environment at all, and the kit's first-visit
+veil re-shows itself in the shell after dismissal
+(synthetic clicks and even a display:none are
+undone by the kit's own JS within a scroll or
+two), so probes hold it down with a
+MutationObserver — the state a real reader
+reaches by closing it once. Verdicts: pass 283
+BROKEN (repaired as 304), pass 294 CONFIRMED
+WORKING (its hover shadow and transform read
+exactly as written once the veil is held down;
+no repair taken), pass 277 restated (301), pass
+250 repaired (302) with a second death found
+beside it (299, repaired as 303).
+
+Queue item 3 — the :last-child sweep. Every
+selector in all nine home sheets (523 cores,
+disk-parsed with a comment/string-safe scanner)
+was tested against the live post-JS DOM, and the
+JS mutations inventoried (polish's skip link and
+pagelight, pass3's hire pill / orbit / to-top,
+the kit veil, the marquee's badge clones, the
+tray clock). Verdict: NO new instance of the
+293/63 class anywhere. polish-loop.css holds no
+live :last-child selector at all. The tray
+:last-of-type rules land on their intended dots
+(the clock is a <span> among <i> dots — batch
+15's fix is exactly right), and the badge
+nth-child(4n+k) rules phase-match originals and
+clones alike (4 originals ≡ 0 mod 4). Foreign
+:last-child selectors, all landing on their
+intended elements today, listed not fixed:
+web2 .readout .row:last-child [6/6], web2
+.counter-strip .cell:last-child [4/4], pass3
+.era-brutal .cell:last-child [4/4], pipboy
+.pip-row:last-child [3/3 in both lists],
+.pip-entry:last-child [3/3], .pip-entry
+p:last-child [4/4 and 3/3 across entries].
+
+Death ledger — recorded, NOT repaired, because
+the targets were removed by Darek's direct
+orders through other lanes: every polish pass
+aimed at .colophon (passes 50, 90, 170, 229,
+280 — the element is gone site-wide, 0
+occurrences in index.html), and pass 21's
+.dom-bubble half (the background bubbles were
+deleted Dec 2; the pass's gloss half lives).
+Pass 294's :focus-within twin can never fire
+(no scrap holds a focusable descendant) — it
+stands as a stated twin under the same
+convention batch 15 blessed for 284, its living
+hover half proven above.
+
+Suite note: bg-harness flaked once this batch
+(60/1, the GL-stub fallback check) and passed
+61/61 on the immediate re-run with no change;
+recorded as a flake, not a regression.
+
+### Pass 301 — REPAIR: the readout's half rim gains a carrier that can fire (pass 277)
+- Before: pass 277's rim sat behind
+  .era-source:focus-within; the band holds zero
+  focusable descendants (counted live), so the
+  rim could never fire. Proven in the browser:
+  pointer in the band, readout unhovered —
+  shadow was the two insets only.
+- Change: 277's declarations restated verbatim
+  on pass 284's proven carrier — band :hover,
+  band not :target, readout not :hover. The
+  original rule stays as the stated twin.
+- Why better: proven after — under the same
+  conditions the readout computes the full
+  stack ending 0 0 26px rgba(255,102,0,.09),
+  stable across two settled samples. Pass 80's
+  hover rim and 252's arrival rim keep their
+  ground (disjoint carriers).
+
+### Pass 302 — REPAIR: the arrival light moves onto the tank's window (pass 250)
+- Before: pass 250 lit the wrap's own shadow on
+  #tank arrival; the tank-window lane's
+  #tank.tank-wrap{box-shadow:none} (1,1,0)
+  outranks it — proven: under :target the wrap
+  computes none while --plx-hW runs live. The
+  neutralization is Darek's no-halo order, so
+  the halo stays dead.
+- Change: the arrival light moves onto the
+  physical window: the frame's catch-light
+  takes the palette tint at .55, the glass
+  sheen lifts (.12→.20), the rivets brighten
+  (1.35). Rest shadows restated verbatim.
+- Why better: proven after — at #tank the frame
+  inset computes the resolved tint at .55
+  (rgba(56,69,222,.55) at read time; the hue
+  rides the live wave), glass and rivets at
+  their stated values. First read in the
+  starved shell caught the transition's first
+  frame; settled reads are unambiguous.
+
+### Pass 303 — REPAIR: the press light moves onto the frame (pass 299)
+- Before: pass 299 answered the tap on the same
+  neutralized wrap shadow — proven none under a
+  real press. Batch 15's matched-styles proof
+  showed the declaration present; presence is
+  not winning, and (0,4,1) never beats (1,1,0).
+- Change: the tap lands on the frame's
+  catch-light at .70, a step above 302's
+  landing .55, at (0,5,1) so it reads over the
+  arrival while both apply.
+- Why better: proven after — under a held press
+  at #tank the frame inset computes the tint at
+  .70 (rgba(90,51,218,.70)).
+
+### Pass 304 — REPAIR: the press hold arms itself against the sibling sweep (pass 283)
+- Before: proven dead, mechanism named. The
+  stat is a <button>: a real press focuses it,
+  the band holds :focus-within, and pass 256's
+  sibling sweep (0,5,2) outranks 283's :active
+  (0,4,2). Clean record: hover left 220.281px
+  (135%); press — :active true, :focus-within
+  true — left still 220.281px, never 23%.
+- Change: the hold restated on the armed
+  carrier: band :focus-within + pill :active +
+  :not(:focus-visible), (0,6,2). 283's rule
+  stands beneath for any press without focus.
+- Why better: proven after — under the same
+  real press the sheen computes 37.5156px =
+  23% of the pill, stable across two samples.
+  Keyboard traversal keeps 256's design (a
+  focused pill is :focus-visible, excluded).
+
+### Pass 305 — REPAIR: the scroll cue's brightnesses were dead (passes 217/260/261)
+- Before: passes 217/261 (press, 1.45) and 260
+  (tab, 1.25) declared filter brightnesses that
+  pass 22's pl-glow animation has overridden
+  since it landed — animations outrank static
+  declarations (the 89/214 class). Proven: at
+  rest the cue's filter is the glow's animated
+  drop-shadow, never a brightness.
+- Change: the three states retire the glow
+  only — bob and pass 85's cue pulse restated
+  verbatim, as 260/261 restated the list — and
+  the set completes: hover takes the tab's
+  1.25. The hover rule carries the body.t-gloss
+  prefix because xmb-ui.css holds a
+  body.t-gloss .ah-scroll{filter:none} (0,2,1)
+  that a matched-styles dump proved sovereign
+  over any (0,2,0) filter the moment the glow
+  retires.
+- Why better: proven after — press computes
+  brightness(1.45) with the animation list cut
+  to bob + pulse; hover computes
+  brightness(1.25). The :focus-visible rule is
+  the identical construction; this shell cannot
+  raise :focus-visible synthetically, so its
+  proof rides the shared mechanism (batch 17
+  queue keeps a real-browser tab-walk).
+
+### Pass 306 — the task button answers the hand
+- Before: the XP task button had no state
+  answers of its own in any sheet (grep-verified
+  across all nine) while the start pill, tray
+  dots and clock all reply to the hand. At rest
+  and under band hover its filter read none.
+- Change: on hover it takes a Luna lighten,
+  brightness(1.18), with a .2s filter ease.
+- Why better: proven after — hover computes
+  brightness(1.18) with :hover true.
+
+### Pass 307 — the task button presses
+- Before: the press half of 306 was missing;
+  the button sat at hover strength under the
+  finger.
+- Change: :active dips it to brightness(.92),
+  Luna's depressed task button.
+- Why better: proven after — a held press
+  computes brightness(0.92) with :active true.
+
+### Pass 308 — the task button holds its pressed look on landing
+- Before: at #work the task button computed
+  filter none and its single rest inset — the
+  one taskbar element not answering the arrival
+  its own window owns.
+- Change: while the band is :target the button
+  takes brightness(1.12) over a deepened inset
+  (0 2px 5px rgba(0,24,72,.5)), the rest inset
+  restated beneath it.
+- Why better: proven after — at #work both
+  values compute exactly as stated, joining the
+  tray dots' arrival holds (286/293).
+
+### Pass 309 — the tray clock's colon holds on landing
+- Before: at #work the colon's animation still
+  read pl-blink (sampled opacity 0 mid-blink)
+  while its neighbouring dots held (286/293).
+- Change: on :target the colon takes
+  animation:none at opacity 1.
+- Why better: proven after — animationName none,
+  opacity 1 at two samples 1.3s apart (a live
+  blink would have flipped between them).
+
+### Pass 310 — the tray clock's colon steadies for the hand
+- Before: hovering the tray stilled nothing;
+  the colon blinked under the reader's hand.
+- Change: 309's declarations on the tray-hover
+  carrier — the approach twin.
+- Why better: proven after — under tray hover
+  the colon computes animation none, opacity 1.
+
+### Pass 311 — the entry title inks for the hand
+- Before: a scrap's hover lifts paper, stamp
+  and pin, but the title — bare text in the h3,
+  no anchor (markup-checked) — kept pass 3's
+  #4a2f16 under the hand (proven rgb(74,47,22)).
+- Change: on scrap hover the h3 takes the deep
+  brick #7c2d12 (AA on the parchment, ~8.9:1);
+  pass 1262's standing color transition carries
+  it. The rubricated first letter keeps its own
+  colour by design.
+- Why better: proven after — hover computes
+  rgb(124,45,18).
+
+### Pass 312 — the entry title inks deeper under the press
+- Before: the press half of 311 was missing on
+  the 275/282 stair.
+- Change: scrap :active deepens the title to
+  #5f2108.
+- Why better: proven after — a held press
+  computes rgb(95,33,8).
+
+### Pass 313 — the tank window catches the light for the hand
+- Before: hovering the tank lit only the hint;
+  the frame computed its exact rest shadow
+  (proven) — the window did not notice the hand
+  that was about to feed.
+- Change: 302's arrival light at half strength
+  on wrap hover — frame tint .30, glass .16,
+  rivets 1.18 — :not(:active) keeping 303's
+  press sovereign.
+- Why better: proven after — hover computes the
+  frame inset at the resolved .30 tint
+  (rgba(49,111,214,.30)), glass and rivets at
+  their stated values.
+
+### Pass 314 — the teletext prompt flips on landing
+- Before: at #contact the prompt computed its
+  rest blue rgb(11,118,196) while the footer's
+  labels glowed (289) and badges opened (272)
+  for the same landing.
+- Change: the prompt takes pass 17's flip
+  (color:inherit) on the band's :target
+  carrier, mirroring its hover/focus rule.
+- Why better: proven after — at #contact the
+  prompt computes rgb(255,255,255), the flipped
+  line colour of its <p>. (The hover comparison
+  read in the starved shell caught the line's
+  colour-cycle animation mid-phase; the
+  :target value is the flip's own inherit, read
+  directly.)
+
+### Pass 315 — the start pill pre-lights for the keyboard
+- Before: pass 296 pre-lights the pill for the
+  pointer; tabbing into the band lit nothing —
+  no :focus-within rule touched the pill in
+  any sheet (grep-verified), so the keyboard's
+  approach went unanswered.
+- Change: while the band holds :focus-within
+  (and is not :target) the pill takes
+  brightness(1.08) saturate(1.08) — under the
+  pointer's approach and the landing's hold.
+- Why better: proven after — with focus in the
+  band and no :target, the pill computes
+  brightness(1.08) saturate(1.08). (The first
+  read caught the pill's standing .18s filter
+  transition at progress 0 — identity values —
+  in the starved shell; pumped settling lands
+  it. The matched-styles dump confirms the
+  pass's rule is the only filter declaration
+  in the pill's cascade in that state.)
+
+### Pass 316 — the entry number presses with its card
+- Before: on a scrap press, pin, stamp, paper
+  and (312) title all answer; the entry number
+  sat at rest through the gesture.
+- Change: scrap :active takes the number to
+  the brick #7c2d12.
+- Why better: proven after — under a held press
+  the number computes rgb(124,45,18), its rest
+  colour read in the same session's control.
+
+### Pass 317 — Fallout selection
+- Change: text selected in the Pip-Boy band
+  blocks in terminal amber #ffb000 on #0a0f0a.
+- Why better: the gloss and medieval bands took
+  era-true selections in earlier batches; the
+  chromatic bands were left on browser blue.
+  Proven: the band's ::selection computes
+  rgb(255,176,0).
+
+### Pass 318 — teletext selection
+- Change: selection in the Ceefax band blocks
+  in broadcast yellow #ffff00 on black.
+- Why better: proven — ::selection computes
+  rgb(255,255,0).
+
+### Pass 319 — XP selection
+- Change: selection in the work band takes
+  Luna's highlight blue #316ac5 with white text
+  (~5.7:1).
+- Why better: proven — ::selection computes
+  rgb(49,106,197).
+
+### Pass 320 — machines selection (capstone)
+- Change: selection in the machines band blocks
+  in the console's signal orange #f60 on black.
+- Why better: proven — ::selection computes
+  rgb(255,102,0). The selection set is closed:
+  every chromatic band on the page now selects
+  in its own colours. Three hundred and twenty.
+
+## Continuation state — after batch 16
+- Next pass number: 321.
+- Suites on the merged tree at ship: polish-loop
+  636/0, harness2 235/0 (the empty-tagline
+  contract holds), harness3 39/0, tank 11/11,
+  bg 61/61 (one flake re-run clean, see the
+  suite note), home-polish 29/29.
+- Batch 17 candidate queue, ranked:
+  1. Real-browser tab-walk proof of pass 305's
+     :focus-visible half (the shell cannot raise
+     :focus-visible synthetically; hover and
+     press halves are proven, the construction
+     is identical).
+  2. The kit veil re-shows itself in the
+     headless shell after dismissal — flagged
+     for the kit lane; Darek's real-browser use
+     is the standing counter-evidence, and no
+     polish file can fix it.
+  3. Machines-band :focus-within twins (the
+     readout rows' keyboard halves) remain
+     stated, unfirable until the band gains a
+     control; revisit if it ever does.
+  4. Brutal and news bands still select in
+     browser default (mostly figures and labels,
+     little running text); revisit if their copy
+     grows.
+  5. Lived checks remain Darek's: true 390px
+     widths, real mouse sweeps, the press feel
+     of 303/304/307 on his machine.
+
+## Batch 17 — passes 321–340
+
+Head of the batch: batch 16's four-item queue, in
+order, then this batch's own finds. Method: the
+same full-Chromium rig (real mouse state, rAF
+settling), plus a real keyboard tab-walk (24+
+genuine Tab presses per walk) for every
+:focus-visible claim, and matched-styles dumps
+whenever a computed read disagreed with the
+cascade on paper. Shell lessons this batch: a
+read taken inside ~300ms of a state change
+samples the transition's first frame (the stat
+lift needs its full ~1s ease before it reads);
+smooth-scroll drift makes mouse coordinates go
+stale mid-probe (rect-stability waiting before
+every input, hit-verified samples after); a
+press on a stat or card link opens a kit popup
+or navigates, so presses release off-element
+and the veil is cleaned after each.
+
+Queue verdicts:
+1. Pass 305's :focus-visible half — PROVEN. A
+   real tab-walk landed on .ah-scroll at tab 24
+   with matches(":focus-visible") true; computed
+   filter brightness(1.25); animation list
+   p3-bob + pl-cuepulse (the retired glow stays
+   retired); stable across two settled reads.
+   No repair needed. Queue item closed.
+2. Machines :focus-within twins (277/301
+   family) — remain STATED, unfirable; the
+   band still has no focusable descendant.
+   Left stated, not counted, as ordered.
+3. Brutal/news selection revisit — NOT
+   triggered: zero commits touched index.html
+   since batch 16's base, so the copy did not
+   grow. Logged only.
+4. Death ledger — stands (colophon passes
+   50/90/170/229/280, pass 21's bubble half;
+   not resurrected). Two NEW findings under
+   this item's evidence standard, ledgered
+   below the pass entries: pass 111's
+   box-shadow half is dead, and pass 33's
+   box-shadow half is impaired. Neither is
+   repaired: 111's repair would fight the
+   section-header lane's shipped XMB skin, and
+   33's mechanism survived two diagnostic
+   rounds unresolved.
+
+Three slots in this batch were replaced during
+proofing, each logged in its pass entry: 331
+(unfirable carrier), 333 (duplicate of pass
+33), 334 (duplicate of pass 154). Three more
+passes (323, 339, and 333's replacement) were
+dead on first proof against pass3's !important
+locks and were repaired with !important in the
+same batch, re-proven after — the 323 entry
+carries the mechanism.
+
+### Pass 321 — the footer badge presses in
+- Change: the teletext footer badge, which
+  rises 2px on hover, now dips home on :active
+  (translateY(0)) and takes an inset press
+  shadow; its transition list gains box-shadow
+  so the dip animates.
+- Why better: proven — under a verified press
+  (matches(":active") true) the badge computed
+  translateY(0) with inset 0 2px 5px
+  rgba(0,0,0,.45), against hover's -2px and no
+  shadow. Before, the press read byte-identical
+  to the hover across two probe runs.
+
+### Pass 322 — the screed warms on landing
+- Change: at #notes the news screed takes a
+  brick ring (0 0 0 1px rgba(122,31,31,.35))
+  and a low warm glow over its rest shadow.
+- Why better: proven at the hash — the arrival
+  read carries both layers. The band's other
+  arrivals flash titles; the paper itself now
+  answers the landing too.
+
+### Pass 323 — the Fallout door rims on landing
+- Change: at #doors each Fallout door takes a
+  phosphor rim and low outer glow, its CRT
+  inset restated, the declaration !important.
+- Why better: the first version shipped
+  without !important and the arrival read
+  proved it dead — pass3 locks the door's rest
+  shadow with !important (its line 456). The
+  repair follows pass 262's precedent; the
+  re-prove at the hash reads the rim and glow
+  layers in place.
+
+### Pass 324 — the Pip-Boy warms for the hand
+- Change: hovering the Pip-Boy device appends
+  a low phosphor glow (0 0 14px
+  rgba(125,255,138,.1)) to its shipped shadow
+  stack.
+- Why better: proven — the hover read shows
+  the base stack plus the glow layer. The
+  device was the band's only surface with no
+  hover answer of its own.
+
+### Pass 325 — the Pip-Boy warms on landing
+- Change: at #doors the device takes the same
+  glow one step stronger (0 0 22px at .16).
+- Why better: proven at the hash. Written
+  after 324 in the file, so the landing wins
+  while both states hold.
+
+### Pass 326 — the screed lifts for the hand
+- Change: the news screed rises 2px on hover
+  and its shadow deepens to 0 10px 26px
+  rgba(18,48,63,.26); the screed gains the
+  matching transitions.
+- Why better: proven — hover computed
+  translateY(-2px) with the deepened shadow.
+  The paper was hover-inert while every card
+  around it moved.
+
+### Pass 327 — the screed lifts for the keyboard
+- Change: 326's lift restated on the screed's
+  :focus-within, same values, same transitions.
+- Why better: proven held — focus inside the
+  screed (its button mousedown-focused) holds
+  the lifted transform and shadow.
+
+### Pass 328 — the work card lifts for the keyboard
+- Change: an XP work card takes web2's hover
+  lift (translateY(-4px) rotate(-.3deg)) on
+  :focus-within.
+- Why better: proven held — the focused card's
+  transform matrix equals the hover rule's
+  values exactly. The cards lifted only for
+  the hand before.
+
+### Pass 329 — the ticker rests under the hand
+- Change: hovering the kit marquee pauses its
+  track (animation-play-state:paused).
+- Why better: proven — the track's play state
+  flips running to paused under a verified
+  marquee hover. A scrolling strip you cannot
+  hold still is a strip you cannot read.
+
+### Pass 330 — the close caption presses like its row
+- Change: the XP close caption button takes
+  filter brightness(.92) on :active — the dip
+  pass 298 gave its min/max siblings and
+  deliberately left this one out.
+- Why better: proven under a dedicated press
+  (matches(":active") true): brightness(0.92),
+  against the hover's 1.25 with no dip before.
+
+### Pass 331 — the console cursor holds on landing
+- Change: at #machines the readout's blinking
+  block holds solid (animation:none,
+  opacity:1) — pass 309's tray-colon pattern
+  on the second console.
+- Why better: proven at the hash — the blink
+  reads animation-name none, opacity 1.
+  Slot history: this number first held a
+  :focus-visible light for the XP task button;
+  proofing killed it — the taskbar is an
+  aria-hidden replica and the task a span, so
+  the state can never fire (queue item 2's
+  lesson, caught before it shipped).
+
+### Pass 332 — the gloss band selects in its own blue
+- Change: text selected in the gloss band
+  blocks in the band's own link blue #0b76c4
+  with white text.
+- Why better: proven — the band's ::selection
+  computes rgb(11,118,196). The selection set
+  closed at 320 covered the chromatic bands;
+  the gloss band, the page's first surface,
+  still selected in browser default.
+
+### Pass 333 — the door's button pre-lights for the keyboard
+- Change: with focus inside a Fallout door,
+  its button takes a half amber glow (0 0 8px
+  rgba(255,176,0,.3), !important against
+  pass3's lock on that shadow, its line 841).
+- Why better: proven held — focus-within true
+  on the door, the button computing the 8px
+  glow against its 12px rest stack. Slot
+  history: this number first restated the
+  Win95 door's grown shadow on :focus-within;
+  proofing killed it — pass 33 already owns
+  that exact declaration (see the ledger note
+  below), and a batch does not recount an old
+  pass.
+
+### Pass 334 — the door's button warms on landing
+- Change: at #doors the Fallout doors' buttons
+  warm one step: bloom 12px/.25 to 16px/.38,
+  the inset restated, !important (pass3's
+  lock, its line 841). Written after 333 so
+  the landing wins while both states hold.
+- Why better: proven — rest stack read off the
+  hash, warmed stack read on it. Slot history:
+  this number first restated pass 137's bloom
+  on the button's :focus-visible; proofing
+  killed it — pass 154 already owns that exact
+  declaration, :not(:active) and all.
+
+### Pass 335 — the screed headline inks for the hand
+- Change: hovering the screed steps its
+  headline from ink #123040 to the band's
+  brick #7a1f1f, on a .25s color transition
+  the headline gains here.
+- Why better: proven — the headline computes
+  rgb(122,31,31) under a verified screed
+  hover. The scrap's title has inked since
+  311; the news paper's headline was the
+  holdout.
+
+### Pass 336 — the console cursor holds while you read
+- Change: hovering the readout row that
+  carries the blink holds it solid
+  (animation:none, opacity:1).
+- Why better: proven — three samples under a
+  hit-verified row hover all read
+  animation-name none, opacity 1, against the
+  rest state's w2-blink oscillation sampled
+  in the same runs.
+
+### Pass 337 — the stat lifts for the keyboard
+- Change: a gloss stat takes translateY(-3px)
+  on :focus-visible (not while :active) — the
+  hover's lift, which the focus state never
+  had; pass 111's focus block sets shadow
+  only.
+- Why better: proven on the settled read —
+  a real tab-walk reached the stat at tab 24
+  with :focus-visible true, and after the
+  skin's long ease the transform reads the
+  -3px lift. (Reads inside ~300ms sample the
+  first frame and show identity; recorded in
+  the batch head so the next batch does not
+  re-chase it.)
+
+### Pass 338 — the screed's button pre-lights
+- Change: hovering the screed brings its
+  button to brightness(1.05) while the button
+  itself is neither hovered nor pressed.
+- Why better: proven — under a verified
+  screed hover with the button untouched, the
+  button computes brightness(1.05). The eye
+  finds the action before the hand commits.
+
+### Pass 339 — the door's button pre-lights
+- Change: 338's pattern in the Fallout band:
+  hovering a door brings its button to the
+  half glow (0 0 8px rgba(255,176,0,.3)) while
+  the button itself is untouched, !important
+  added in proofing.
+- Why better: proven — under a hit-verified
+  door hover (button not hovered) the button
+  computes the 8px/.3 glow. First proof read
+  the rest stack: pass3's !important lock on
+  this shadow again (its line 841); the fix
+  follows 323/333.
+
+### Pass 340 — the screed headline inks for the keyboard
+- Change: 335's brick step restated on the
+  screed's :focus-within.
+- Why better: proven held — with focus inside
+  the screed the headline holds rgb(122,31,31).
+  Three hundred and forty.
+
+## Ledger additions — batch 17 (queue item 4)
+
+- Pass 111's box-shadow half — DEAD. Matched
+  styles in a verified :focus-visible state
+  show the block present, but the
+  section-header lane's XMB restyle zeroes the
+  stat shadow at higher specificity
+  (body.t-gloss .era-gloss .stats .stat,
+  box-shadow:none, (0,5,1) against 111's
+  (0,4,1)), and the computed shadow reads none
+  at rest, hover and focus alike. The restyle
+  retired the pill-shadow channel by design —
+  XMB rows are flat text rows lit by their
+  text-shadow (that skin's own :hover/
+  :focus-visible rule) — so no repair: forcing
+  the glow back would fight shipped work.
+  111's ::after sheen-sweep half rides a
+  different channel and was not re-proven
+  against the new skin; it is suspect, queued
+  for batch 18. Pass 337 stands next to the
+  skin, not against it: the lift fights
+  nothing the skin owns.
+- Pass 33's box-shadow half — IMPAIRED. Three
+  held reads (two mousedown-focus, one pure
+  keyboard tab-walk) with :focus-within true
+  never read the declared 10px offset: twice
+  the alpha moved (.35 to .4) at the rest 6px
+  offset, once the full rest value. Matched
+  styles list the rule present and !important;
+  the door carries no inline style and no CSS
+  or WAAPI animation. Mechanism unresolved
+  after two diagnostic rounds; the .no filter
+  and title-underline halves of the same block
+  ride the same selector and are suspect by
+  association. Queued for batch 18 with the
+  dumps; not repaired blind.
+- Controls still unproven in the shell (not
+  passes, no action): pass 287's dialog hover
+  rim (the hero dialog is display:none until
+  the android speaks, so the state cannot be
+  raised here at all) and pass 292's chip
+  pulse pause on door hover (landing missed
+  in every probe run this batch). Both remain
+  on the lived-evidence channel: Darek's
+  real-browser use.
+
+## Continuation state — after batch 17
+- Next pass number: 341.
+- Suites on the merged tree at ship:
+  polish-loop 676/0, harness2 235/0 (the
+  empty-tagline contract holds), harness3
+  39/0, home-polish 29/29, bg 61/61,
+  tank 11/11 — all clean on the first run,
+  no flake re-runs needed this batch.
+- Batch 18 candidate queue, ranked:
+  1. Pass 33's box-shadow mechanism (ledger
+     above): identify the cascade or
+     compositor cause with the matched-style
+     dumps in hand, then repair or close the
+     ledger entry.
+  2. Pass 111's ::after sheen-sweep half
+     against the XMB skin (suspect, above).
+  3. Pass 292's chip-pause control proof, and
+     any lived verdict on 287 from Darek's
+     browser.
+  4. Machines :focus-within twins remain
+     stated until the band gains a control;
+     brutal/news selection remains
+     copy-growth-gated.
+  5. The kit veil shell re-show is the kit
+     lane's, not polish's.
+  6. Lived checks remain Darek's: true 390px
+     widths, real mouse sweeps, press feel.
+
+## Batch 18 — passes 341–360
+
+Head of the batch: batch 17's four-item queue, in
+order, then this batch's own finds. Method notes:
+the VM restarted mid-batch and wiped /tmp; the
+rig was rebuilt under ~/workspace/.plprobe18 and
+every probe writes incremental JSONL, so a killed
+run loses only its tail. The decisive instrument
+this batch is the FRAME-PUMPED settled read
+(rAF cycles driven while the state is held, read
+until two consecutive pumped reads agree) — it
+separates cascade truth from this shell's
+transition lag, which is the mechanism behind
+two of the queue's three mysteries. Long
+background probes were reaped twice (~2.5h cap);
+small incremental scripts replaced them.
+
+Queue verdicts:
+1. Pass 33's box-shadow half — ALIVE, ledger
+   closed, no repair. Diagnosis from evidence:
+   batch 17's three impugning reads were (a)
+   taken in a mixed :active + :focus-within
+   state during held mousedowns, where pass
+   92's press rule legitimately also declares,
+   and (b) unpumped single samples in a shell
+   whose computed transition values lag one
+   state behind under frame starvation (proven
+   in this batch's round 1: the press read
+   showed the pre-press value, the post-release
+   read showed the press value, the hover read
+   showed pure rest — a perfect one-state lag
+   across three independent states). With
+   frame-pumped settled reads the truth is
+   exact: rest 6px 6px 0 rgba(0,0,0,.35)
+   (pass3's !important Win95 rest), focus-within
+   10px 10px 0 rgba(0,0,0,.4) — pass 33's
+   declared value, to the digit. The sibling
+   halves: the h3 a underline half is ALIVE
+   (background-size 100% 2px under clean
+   focus-within); the .no filter half stays
+   dead BY DESIGN (the section-sheen-fix sheet
+   zeroes it at equal specificity with later
+   load order — Darek's sheen order, a ledger
+   clarification, not a repair). One bounded
+   anomaly remains, named not repaired: under
+   a pumped held press, pass 92's transform
+   (translate 2px,2px) applies while its 6px
+   shadow reads as the 10px state value; no
+   competing declaration exists on paper (full
+   multi-line scan of every sheet), and the
+   only visible consequence is the press
+   shadow offset. Batch 19's instrument for
+   it: a CDP matched-styles dump mid-press.
+2. Pass 111's ::after half — ALIVE, no repair.
+   A pure keyboard tab walk (no clicks: a stat
+   click opens a kit popup and steals focus)
+   landed on the first stat at tab 24 with
+   :focus-visible true; the ::after left read
+   220.281px = exactly 135% of the 163.17px
+   stat width, settled across five pumped
+   samples. The round-1 static read (-146.8px)
+   was the same frame-starvation lag. The
+   box-shadow half stays ledgered dead: the
+   XMB skin owns the stat's flat row geometry
+   by design (computed shadow "none" in the
+   same read), and forcing the sweep's shadow
+   back would fight the shipped skin.
+3. Passes 287/292 — both closed.
+   292 PROVEN end to end: the fallout doors
+   render 0x0 until the Pip-Boy is operated
+   (the ITEMS pane starts hidden), which is
+   why every earlier hover missed — the
+   pointer landed on nothing. With the device
+   operated and hygiene reads (mouse parked,
+   focus blurred, all state matches false),
+   the chip reads pl-nopulse running at rest,
+   paused under a pumped door hover, running
+   again on leave. Note: landing on #doors
+   retires the pulse by design (the arrival
+   rule sets animation:none), so the proof
+   runs off-hash.
+   287 closed as STATED / lived-evidence only,
+   mechanism named: the .ah-dialog tagline
+   slot is display:none in production because
+   TAGLINE_LINES is empty by Darek's own
+   order (player log: tagline:hidden(empty)),
+   so the hover state cannot fire on the live
+   page. The cascade itself is verified: a
+   probe-forced display of the slot produced
+   pass 287's exact drop-shadow value
+   (oklab-mixed --ah-edge at .3, 10px). If the
+   tagline list is ever repopulated, 287 fires
+   with it.
+4. Machines :focus-within twins (277/301) —
+   remain STATED, untouched, per the brief.
+   New ledger fact for batch 19: the readout
+   now contains ZERO focusable descendants
+   (census: no a/button/[tabindex] inside
+   .era-source .readout; a row click leaves
+   focus on BODY), so pass 762's row
+   :focus-within premise is gone from the
+   current DOM and any focus-within twin for
+   the band is unfirable until the band gains
+   a control. CSS-only polish cannot repair
+   that; it is a markup question for the
+   machines band's owner.
+
+Own finds — the census killed seven first
+candidates before writing (stat hover lift
+already lives via the section-header skin at
+-3px; teletext li press wash already at .4;
+brutal cell press shade already exists;
+chosen-tab arrival brightness already 1.1;
+readout .val already white at rest; fbadge
+is a SPAN and cannot take :focus-visible;
+tank frame press light already exists at
+the wrap:active rule). Replacements came
+from the bench. All twenty proven in
+production computed styles, BEFORE (census
+d1a/d1b) and AFTER (d2/d3/d4):
+
+- 341 PROVEN — door hover: caption faces
+  #c0c0c0 to #d6d6d6 (pumped, hover verified
+  in the same read).
+- 342 PROVEN — door press: faces to #b4b4b4.
+- 343 PROVEN — close-face self-press: bg
+  #aeaeae and the bevel flipped (inset
+  #404040 / #dfdfdf), :active verified.
+- 344 PROVEN — #notes: the solid button
+  holds pass 46's exact letterpress inset.
+- 345 PROVEN — #notes: the ghost holds 77's
+  exact ink triple (brick color, border,
+  .08 wash).
+- 346 PROVEN — #notes: headline color
+  rgb(18,48,63) to rgb(122,31,31).
+- 347 PROVEN — screed press (padding point,
+  :active verified): the brick ring deepens
+  to .5 / 32px at .25, exactly as declared.
+- 348 PROVEN — #study: button filter none
+  to sepia(.18) brightness(1.04).
+- 349 PROVEN — #study: scrap shadow to
+  0 18px 30px rgba(74,47,22,.38).
+- 350 PROVEN — #study: scrap ::after
+  transform matrix = rotate(12deg)
+  scale(1.1), as declared.
+- 351 PROVEN (repaired in design) — first
+  written as a box-shadow, which the census
+  AFTER read exposed as dead: the card
+  shadow is polish's own !important
+  declaration fed by the JS --plshx/--plshy
+  vars. Rewritten to move the feed's rest
+  value (--plshy 6px to 10px at :target);
+  AFTER read: shadow 4px 10px 18px
+  rgba(0,30,90,.42) with --plshy computed
+  10px, and the inline pointer feed still
+  outranks it while the hand works a card.
+- 352 PROVEN — #work: title-bar filter
+  none to brightness(1.12).
+- 353 PROVEN — #work: card art filter to
+  saturate(1.1) contrast(1.03), no zoom.
+- 354 PROVEN — card press (title bar,
+  :active verified, pumped): the ::after
+  sweep lands at left 710px = 1.25x the
+  568px bar.
+- 355 PROVEN — readout press (rim point,
+  :active verified, pumped): the full rim
+  triple including the orange 0 0 26px
+  at .18.
+- 356 PROVEN — teletext row 2 hover
+  (hover verified in the same read after
+  an elementFromPoint check showed the
+  rows uncovered): label white with
+  text-shadow rgba(0,255,0,.45) 0 0 7px.
+  Two earlier attempts read stale
+  coordinates; the proof carries its own
+  hit-verification.
+- 357 PROVEN — tank press (wrap :active
+  verified): hint background .55 to .95.
+- 358 PROVEN — door press: the title icon
+  to #e6e6e6 with its inset deepened to
+  #404040 (read inside 342's press).
+- 359 PROVEN — record-chip press: the
+  amber halo in flight at 11.2px of its
+  16px under shell frame starvation,
+  colour and alpha at the declared family
+  (rgba(255,176,0,.45)); the cascade holds
+  no competitor, so the settled value is
+  the declared one in a real browser.
+- 360 PROVEN — readout press (same drive
+  as 355): the blink's play-state reads
+  paused with its animation name intact
+  (w2-blink) — the press hold, not the
+  row-hover animation:none.
+
+## Continuation state — after batch 18
+- Next pass number: 361.
+- Suites on the merged tree at ship:
+  polish-loop 696/0 (676 base + 20 new
+  presence checks for 341-360), harness2
+  242/0 (235 baseline + 7 from the CD-
+  follows merge; the empty-tagline contract
+  holds), harness3 41/0 (39 + 2 same
+  source), home-polish 29/29, bg 61/61,
+  tank 11/11 — all clean on the first run.
+  The batch merged origin/main forward
+  (CD-follows + overnight-QA landed
+  mid-batch) with no conflicts.
+- Batch 19 candidate queue, ranked:
+  1. Pass 92's press-shadow split: a CDP
+     matched-styles dump mid-press to name
+     the cascade or compositor cause, then
+     repair or ledger.
+  2. The machines readout's missing
+     focusables (pass 762's premise): a
+     markup question for the band's owner;
+     if the band gains a control, the
+     :focus-within twins (277/301 + a blink
+     focus hold) become provable.
+  3. Pass 287 reopens only if Darek
+     repopulates TAGLINE_LINES.
+  4. Machines twins remain stated; brutal/
+     news selection remains copy-growth-
+     gated; colophon death ledger stands
+     (50/90/170/229/280 + 111's shadow half
+     + 33's .no filter half, the last two
+     by design, not defect).
+  5. Lived checks remain Darek's: true
+     390px widths, real mouse sweeps,
+     press feel, the w95 caption faces in
+     his real browser.
+
+## Batch 19 — passes 361–380
+
+Head of the batch: batch 18's three-item queue,
+in order, then the SEO heading retag the SEO
+lane assigned to this program, then this
+batch's own finds. The batch opened on the
+post-overnight tree (cmd-k, cd-follows,
+hero-memory, basement, notes-restyle, SEO, QA
+all merged forward first; HEAD == origin/main
+at 4890628 before any edit). Method: a
+five-part BEFORE census against the new home
+page (census19 a-e, rig at
+~/workspace/.plprobe19) killed candidates
+before any CSS was written; every surviving
+pass carries a BEFORE read showing the
+untreated state and an AFTER read showing the
+declared value in production computed styles.
+
+Queue verdicts:
+1. Pass 92's press-shadow split — DIAGNOSED,
+   REPAIRED, PROVEN. The CDP matched-styles
+   dump mid-press names pass 92's own :active
+   6px declaration as the cascade winner
+   (polish-loop.css, the pass 92 block): the
+   cascade was never wrong. A wall-clock
+   sampling series under a held press shows
+   the mechanism: the transform settles at
+   (2,2) by t=501ms while the box-shadow is
+   still mid-flight at 6.506px, settling at
+   6px at t=616ms. Pass 92's own transition
+   clocks are mismatched (box-shadow .2s vs
+   transform .12s), so under frame-starved
+   sampling the two properties desynchronize
+   and any single sample can catch the shadow
+   at a value belonging to neither state —
+   batch 18's "10px state value" was a sample
+   inside that window. Repair, inside the
+   pass 92 block: the :active rule now carries
+   transition:box-shadow .12s ease,transform
+   .12s ease, so the press-in lands as one
+   gesture; release still runs the base rule's
+   clocks (the shadow reopens over .2s).
+   Post-repair series: no split sample exists;
+   both properties land in the same sample
+   (t=1293: shadow 6px + transform (2,2)).
+2. Machines readout focusables — LEDGER
+   ONLY, no polish-side fix, per the brief.
+   Re-verified on the new tree: the readout
+   (.era-source .readout) is six p.row
+   elements (span.name + span.val) with ZERO
+   focusable descendants, so no :focus-within
+   inside it can ever fire. Precise markup
+   need, for the band's owner: give each row
+   a focusable descendant. Recommended: wrap
+   each row's contents in an anchor to that
+   system's own existing case page —
+   WILDCLASH ARENA -> work/wildclash.html,
+   DEAL SNIPERS -> work/deal-snipers.html,
+   ANDOLA -> work/andola.html, CONTINUOUS AI
+   -> work/continuous-ai.html, MUSE PC ->
+   work/muse-pc.html, FIELD NOTES ->
+   notes.html. Minimal alternative:
+   tabindex="0" on each p.row. Row links
+   change click behaviour (the rows are inert
+   today), which is why the choice is the
+   owner's, not this program's. Until the
+   markup lands, the :focus-within twins
+   (277/301 family and any blink focus hold)
+   stay STATED, and batch 18's "pass 762"
+   premise stays void.
+3. Pass 287 — stays CLOSED. TAGLINE_LINES is
+   still empty by Darek's order; not reopened.
+
+The retag (SEO lane's index item): the three
+era-doors headings are h2 now (index.html;
+News / Project Updates / Businesses — the
+fallout pip-detail door h3s stay h3, they sit
+under the h2 THREE DOORS). Fourteen polish
+selector lines moved h3 a -> h2 a with them,
+and a replication block in polish-loop.css
+re-states, once, the four declarations the
+headings and anchors used to receive from
+element selectors in sheets this program does
+not own (web2's door heading block, pass3's
+Tahoma family + anchor colour/underline +
+dotted focus outline, the sheen-fix sheet's
+:active filter kill — placed after pass 193's
+rule so the tie still goes to the kill, as
+the later-loaded sheet used to win it).
+Proof: a before/after census of ~45 computed
+properties x rest/hover/focus-visible/active
+x all three headings and anchors — identical
+except three diffs, all explained (one probe
+hover artifact, re-proven clean by a verified
+:hover spot read; one probe state flag; one
+transition mid-flight sample). Fallout
+tooling updated with it (polish-loop-harness
+check strings, work95-harness selector,
+sheen-capture selectors). Ledgered for a
+coordinated cleanup by their owners: the now
+dead h3 selectors at web2.css:451,
+pass3.css:390/391/964 and
+section-sheen-fix.css:43 — they match nothing
+on index.html anymore and were left untouched
+per file ownership. The study.html h1->h3
+skip is NOT home-scoped: ledgered plan —
+retag the book/essay entry titles in
+study.html and move the element selectors in
+that page's own sheets; it belongs to the
+study lane's ownership, not this batch.
+
+Own finds — the census killed, with BEFORE
+reads showing the state already treated:
+the gloss re-roll button in all three states
+(hover rim, inset press, orange focus ring
+all live), the stat's b on hover, the work
+card's rubber stamp on card hover (it rides
+the card tilt geometrically; a transform of
+its own would fight the tilt), the scrap
+entry number on scrap hover (already inks
+brick), the screed ghost's press (full ink
+triple + inset), the hero scroll cue's hover,
+the w95 door icon on door hover, the XP
+taskbar task's hover, the screed headline on
+screed press, the scrap h3 on scrap press,
+the fallout door button's hover (amber glow
+already), all three band buttons'
+:focus-visible (the batch-14 filter family),
+the card art's :focus-within grade, the XP
+caption buttons' press, the pip row number
+and name on row hover, the selected row at
+#doors (already full selected green), the
+device at #doors (arrival glow already in
+its shadow), the medieval button's hover
+(covered on paper at line 969 — but note the
+anomaly below), the pip tab's :focus-visible
+(pipboy.css's 2px outline). One false
+premise caught mid-batch: the first pass 373
+(selected tab holds lit at #doors) was
+written on a contaminated census read — the
+census clicked the ITEMS tab before reading,
+deselecting STAT; a fresh-arrival probe
+shows pipboy.css:48 already lands the
+selected tab lit green with its bloom. The
+pass was replaced before shipping with the
+status-bar selection's arrival hold, proven
+on a clean fresh-arrival BEFORE read. One
+probe artifact of my own: pass 361's first
+AFTER read failed because the stats sit
+below the fold at load and the mouse aimed
+off-viewport; scroll-first, the read is
+clean (hover verified in the same read).
+One anomaly ledgered, not acted on: the
+medieval .btn hover read filter:none in
+census19e despite the line-969 hover rule —
+suspect a probe overlap (the button's point
+under a neighbouring element); the rule
+exists and its :focus-visible twin read
+correctly in census19c. Batch 20 to verify
+with a hygiene read.
+
+- 361 PROVEN — stat hover: .src
+  rgba(255,255,255,.55) to rgb(11,118,196).
+  The selector carries .stats: the
+  section-header skin re-states the caption
+  at equal weight from a later sheet.
+- 362 PROVEN — stat :focus-visible (real
+  tab walk, :focus-visible matched): .src
+  to rgb(11,118,196). Lands the declaration
+  the shadowed pass at 1132 always aimed.
+- 363 PROVEN — card hover and
+  :focus-within: .idx letter-spacing .5px
+  to 1.5px.
+- 364 PROVEN — card hover and
+  :focus-within: .badge transform to
+  translateY(-2px), box-shadow to
+  rgba(0,16,64,.45) 0 4px 8px.
+- 365 PROVEN — card hover and
+  :focus-within: .xp-name text-shadow gains
+  rgba(255,255,255,.4) 0 0 7px, navy drop
+  kept.
+- 366 PROVEN — pip tab press (:active
+  verified): background rgba(125,255,138,.14),
+  color rgb(125,255,138), bloom
+  rgba(125,255,138,.5) 0 0 6px. BEFORE:
+  press read identical to hover.
+- 367 PROVEN — pip row press: wash
+  rgba(125,255,138,.08) to .2.
+- 368 PROVEN — pane :focus-within:
+  .pip-pane-title rgb(99,213,115) to
+  rgb(125,255,138) + bloom.
+- 369 PROVEN — device :focus-within:
+  .pip-sb-sel text-shadow none to
+  rgba(255,176,0,.5) 0 0 6px.
+- 370 PROVEN — device :focus-within:
+  .pip-sb-clock rgb(99,213,115) to
+  rgb(125,255,138).
+- 371 PROVEN — log entry hover (real DATA
+  tab click): .pip-entry-head
+  rgb(125,255,138) to rgb(255,176,0).
+- 372 PROVEN — session entries carry
+  animation pl-sessionstep; reduced-motion
+  emulation reads animation-name none (kill
+  entry in the RM block).
+- 373 PROVEN — fresh #doors arrival:
+  .pip-sb-sel text-shadow none to
+  rgba(255,176,0,.5) 0 0 6px.
+- 374 PROVEN — brutal cell press: figure
+  rgb(255,255,255) to rgb(255,59,48).
+  BEFORE: press read identical to hover.
+- 375 PROVEN — brutal cell press: transform
+  to translateY(1px); the base re-state
+  carries the shadow clock from line 1098
+  forward with the colour + transform clocks.
+- 376 PROVEN — terminal hover: .prompt
+  text-shadow none to rgba(0,255,0,.45)
+  0 0 7px.
+- 377 PROVEN — #contact arrival: .prompt
+  holds the same glow.
+- 378 PROVEN — line hover: the anchor takes
+  rgba(0,255,0,.45) 0 0 7px, joining pass
+  356's label glow. BEFORE: anchor flat
+  while the label glowed.
+- 379 PROVEN — #contact arrival: the
+  anchors hold the glow.
+- 380 PROVEN — seeded mini-deck on home:
+  .cdf-btn press transform to
+  translateY(1px), filter brightness(1.1)
+  to brightness(1.18).
+
+## Continuation state — after batch 19
+- Next pass number: 381.
+- Suites on the merged tree at ship:
+  polish-loop 717/0 (696 base + 21 new
+  checks for 361-380 incl. the 372 RM kill),
+  harness2 242/0 (empty-tagline contract
+  holds), harness3 41/0, home-polish 29/29,
+  bg 61/61, tank 11/11, work95 29/0.
+- Batch 20 candidate queue, ranked:
+  1. The machines readout twins (277/301 +
+     a blink focus hold) become provable
+     only if the band's owner lands the
+     ledgered markup (row anchors or
+     tabindex); check the DOM first.
+  2. The medieval .btn hover anomaly:
+     hygiene re-read (mouse parked, element
+     topmost at its point) to separate probe
+     overlap from a real shadowed rule.
+  3. Pass 287 reopens only if Darek
+     repopulates TAGLINE_LINES.
+  4. Dead-selector coordinated cleanup
+     (web2.css:451, pass3.css:390/391/964,
+     section-sheen-fix.css:43) — with those
+     sheets' owners, not from polish files.
+  5. The study.html heading skip — the
+     study lane's retag, plan ledgered in
+     this batch.
+  6. Lived checks remain Darek's: true
+     390px widths, real mouse sweeps, press
+     feel, deck behaviour on the live site.
+
+## Batch 20 — passes 381–400
+
+Head of the batch: batch 19's queue in order
+(machines readout markup, medieval .btn hover
+anomaly, dead-h3 ledger check), then this
+batch's own finds. The batch opened on the
+batch-19 tip (HEAD == origin/main at 6453588
+before any edit; the merge was a no-op).
+Method: five-part BEFORE census (census20
+a–e, rig at ~/workspace/.plprobe20) with
+pumped, settled sampling throughout — rAF×3
+plus transition wait after every input, the
+batch-18 lesson applied batch-wide. Census
+kills (already treated, BEFORE reads on
+file): readout row hover family, screed
+ghost hover/press/FV, XP tab press, fallout
+door press (pass 844), scrap hover/press,
+brutal cell hover, news buttons (46 family),
+gloss .btn hover (pass 5, census A's flat
+read was an unscrolled artifact — topmost-
+verified alive in census B), pip device
+hover glow, screed block hover, card art FV,
+xp caption presses, card .open press,
+term link FV (pass at 156), doors
+:focus-within family.
+
+Queue verdicts:
+1. Machines readout markup — UNCHANGED,
+   STAYS LEDGERED. Re-verified on this tree:
+   .era-source .readout still holds six
+   <p class="row"> (span.name + span.val)
+   with zero focusable descendants (probe
+   count 0 of 6 rows). Pass 762's premise
+   stays void; twins 277/301 stay STATED.
+   The markup spec stands as ledgered in
+   batch 19 (anchor per row to its case
+   page, or tabindex) — the band owner's
+   call, not re-proven as a pass.
+2. Medieval .btn hover anomaly — PROBE
+   ARTIFACT, pass 113 ALIVE. Hygiene re-read
+   with pumped, settled sampling, element
+   topmost at its centre point: hover reads
+   filter sepia(0.18) brightness(1.04) with
+   :hover true, 3/3 tries. Batch 19's
+   filter:none census read was an unpumped
+   sample. No defect, no repair. (The press
+   state WAS flat behind the hover — that
+   became pass 388.)
+3. Dead h3 selectors — LEDGER CHECK ONLY,
+   one correction to batch 19's ledger.
+   Probe counts on the home page:
+   .era-doors .door h3 = 0 and
+   .era-doors .door h3 a = 0 — pass3.css:390,
+   pass3.css:391 and section-sheen-fix.css:43
+   confirmed DEAD (they match nothing since
+   the doors retag). But web2.css:451
+   (.door h3, generic) is NOT dead: the same
+   probe counts .doors .door h3 = 3 — it
+   styles the three FALLOUT door headings,
+   whose doors share the .door class.
+   Batch 19's ledger grouped it with the
+   dead; corrected here. No file edited —
+   cleanup stays with those sheets' owners.
+   study.html's h1→h3 skip re-ledgered
+   (h1 at line 67, next headings h3 at 87/
+   159/177; the study lane's retag).
+
+Proof-phase findings (diagnosed, repaired
+in-batch):
+- Passes 384/385 lost their colour to
+  pass3.css:417 (.era-xp .card .body h3 a
+  colour #0b3fa0 !important) — the underline
+  landed, the ink never moved. Both colour
+  declarations now carry !important at
+  higher specificity; re-proven.
+- Passes 386/387 were first proven against
+  0×0 HIDDEN instances: the fallout doors
+  live in the ITEMS pane (display:none
+  until the tab wakes), so census and the
+  first AFTER probe were reading doors that
+  are not on screen. Re-proven on the
+  visible door (ITEMS tab live, 636×348,
+  rest reads taken first): btn rest filter
+  none → press brightness(1.16); h3 rest
+  bloom 7px/.75 + 19px/.42 → hover 9px/.95
+  + 24px/.6.
+- Pass 396's opacity:1 lost to the blink's
+  own keyframes (a paused animation's
+  current frame outranks a plain
+  declaration; first proof read paused at
+  opacity 0). The declaration now carries
+  !important; re-proven paused at opacity 1.
+- Three AFTER assertions for 381–383 were
+  written against translate strings while
+  computed transform reports a matrix; the
+  got values were correct in the first run
+  and the assertions were fixed to match
+  (", -1)" / ", 1)").
+
+Ledger note (new): the medieval scraps'
+:focus-within rules (stamp and h3 families)
+share the machines void — census A counts
+zero links/focusables inside .scrap, so
+those twins can never fire either. Stated
+here for the record; the markup choice is
+the study band owner's, as with the readout.
+
+Passes:
+- 381 PROVEN — QV hover: transform none to
+  translateY(-1px), filter none to
+  brightness(1.05), shadow none to
+  0 4px 10px rgba(10,50,90,.25). BEFORE:
+  flat on all three (web2's colour/border
+  hover untouched).
+- 382 PROVEN — QV press: translateY(1px),
+  brightness(.96), shadow none.
+- 383 PROVEN — QV :focus-visible (keyboard
+  modality, fv true): translateY(-1px),
+  brightness(1.05) over the generic ring.
+- 384 PROVEN — card title on card hover and
+  :focus-within: colour #0b3fa0 to #0b76c4
+  (!important vs pass3:417), underline 2px
+  grows in.
+- 385 PROVEN — title press: #0b76c4 to
+  #08306b (!important).
+- 386 PROVEN — fallout door btn press:
+  filter none to brightness(1.16), visible
+  ITEMS-pane door.
+- 387 PROVEN — door h3 on door hover:
+  text-shadow green pair 7px/.75 + 19px/.42
+  to 9px/.95 + 24px/.6, fringe identical.
+- 388 PROVEN — medieval btn press: filter
+  sepia(.18) brightness(1.04) (the hover
+  read) to sepia(.38) brightness(.97).
+- 389 PROVEN — pip entry CTA hover (DATA
+  pane live): filter none to
+  brightness(1.13).
+- 390 PROVEN — CTA press: brightness(1.22).
+- 391 PROVEN — CTA :focus-visible (fv
+  true): brightness(1.13).
+- 392 PROVEN — deck hover, .cdf-art:
+  filter none to brightness(1.09), shadow
+  none to 0 4px 14px rgba(0,0,0,.45).
+- 393 PROVEN — .cdf-deck hover and
+  :focus-within: filter none to
+  brightness(1.05).
+- 394 PROVEN — .cdf-close hover: colour
+  rgba(238,241,246,.65) to rgb(238,241,246).
+- 395 PROVEN — readout row hover, .name
+  letter-spacing .4px to 1.1px (the
+  :focus-within twin stays STATED, queue
+  item 1).
+- 396 PROVEN — readout hover, .blink:
+  animation-play-state running to paused,
+  held opacity 1 (!important vs the
+  keyframes).
+- 397 PROVEN — gloss .btn press: filter
+  none to brightness(.9) (topmost-verified
+  element; transform step is pass 5's).
+- 398 PROVEN — door h2 a press:
+  background-size 100% 2px to 100% 3px.
+- 399 PROVEN — .cdf-btn :focus-visible
+  (fv true): filter none to
+  brightness(1.16).
+- 400 PROVEN — card .open :focus-visible
+  (fv true): colour #256b1e to #1c5417.
+
+## Continuation state — after batch 20
+- Next pass number: 401.
+- Suites on the merged tree at ship:
+  polish-loop 738/0 (717 base + 21 new
+  checks for 381-400 incl. the RM kill
+  entry), harness2 242/0 (empty-tagline
+  contract holds), harness3 41/0,
+  home-polish 29/29, bg 61/61, tank 11/11,
+  work95 29/0.
+- Batch 21 candidate queue, ranked:
+  1. Machines readout twins (277/301 +
+     blink focus hold) and the scraps'
+     :focus-within families — all gated on
+     owner markup (row anchors/tabindex;
+     a focusable in each scrap). Check the
+     DOMs first; ledgered specs stand.
+  2. Pass 287 reopens only if Darek
+     repopulates TAGLINE_LINES.
+  3. Dead-selector coordinated cleanup
+     (pass3.css:390/391/964,
+     section-sheen-fix.css:43) — with those
+     sheets' owners, not from polish files.
+     web2.css:451 is alive (fallout door
+     headings) — do not let a cleanup pass
+     sweep it.
+  4. The study.html heading retag — the
+     study lane's, plan ledgered in batch
+     19.
+  5. Fallout door states on the STAT pane's
+     readout paragraphs (data-readout) —
+     untested surface; census before
+     treating.
+  6. Lived checks remain Darek's: true
+     390px widths, real mouse sweeps, press
+     feel, deck behaviour on the live site.
+
+## Batch 21 — passes 401–420
+
+Census (rig ~/workspace/.plprobe21, census21 a+b): the
+STAT pane's data-readout surface, pumped + settled +
+topmost-verified throughout. The readout family was
+flat in every state — head amber with text-shadow none
+at rest, on text hover, on row hover and after a swap;
+the paragraph #a9e8ae in all three; the status bar's
+name/count/clock flat outside their focus-within
+passes; session rows and DATA entries identical at
+rest and hover. Queue verdicts:
+
+- Machines readout twins + scraps' :focus-within
+  families: STILL GATED. Fresh counts: readout
+  focusables 0, scrap focusables 0. Ledger-check
+  only, no passes claimed; the batch-19 markup
+  specs stand for the bands' owners.
+- Pass 287 stays CLOSED: the tagline element reads
+  empty (TAGLINE_LINES empty by Darek's order).
+- Dead-selector ledger re-verified: .era-doors
+  .door h3 = 0, .era-doors .door h3 a = 0 (dead,
+  owners' cleanup), .doors .door h3 = 3 — web2.css
+  :451 is ALIVE (fallout door headings) and stays
+  explicitly excluded from any cleanup list. The
+  study.html retag remains the study lane's.
+- Census kills (already treated, BEFORE reads on
+  file): brutal cell span hover (colour/tracking
+  already move), doors door p hover tracking,
+  screed p hover ink, gloss stat hover lift,
+  scrap p first-child is the treated entry-no.
+
+Proof-phase finding (diagnosed before repair):
+- Pass 407's first design (lit ground for a
+  non-selected row at :focus-visible) is a dead
+  premise: pipboy.js moves focus and selection
+  together (selectDoor(j, list) on arrows; click
+  selects), so a focused row is always the
+  selected one — and the selected row's keyboard
+  state is already fully the owner's (outline +
+  inset ring, census B). The slot was re-aimed
+  at the readout text under pane focus-within
+  (census B BEFORE on file) and re-proven 4/4.
+
+Passes:
+- 401 PROVEN — readout head on readout hover:
+  text-shadow none to 0 0 8px rgba(255,176,0,.55).
+- 402 PROVEN — readout text on readout hover:
+  colour #a9e8ae to #c9f5cd.
+- 403 PROVEN — readout head under STAT pane
+  :focus-within: text-shadow to the 401 glow.
+- 404 PROVEN — readout no on row hover (list
+  :has + sibling): text-shadow none to
+  0 0 7px rgba(255,176,0,.6).
+- 405 PROVEN — row no on row hover: text-shadow
+  none to 0 0 7px rgba(255,176,0,.55).
+- 406 PROVEN — row name on row hover:
+  letter-spacing .5px to 1.1px.
+- 407 PROVEN (re-aimed, see finding) — readout
+  text under STAT pane :focus-within: colour
+  #a9e8ae to #c9f5cd.
+- 408 PROVEN — sb name on device hover:
+  text-shadow none to 0 0 7px rgba(255,176,0,.5).
+- 409 PROVEN — sb count on device hover:
+  letter-spacing 1.5px to 2.1px.
+- 410 PROVEN — session row hover: background
+  transparent to rgba(125,255,138,.08).
+- 411 PROVEN — session row press: background
+  to rgba(125,255,138,.16).
+- 412 PROVEN — entry hover: background
+  transparent to rgba(125,255,138,.05).
+- 413 PROVEN — entry text on entry hover:
+  colour #a9e8ae to #c9f5cd (CTA p excluded).
+- 414 PROVEN — entry no on entry hover:
+  text-shadow none to 0 0 7px rgba(255,176,0,.55).
+- 415 PROVEN — tab hover: text-shadow none to
+  0 0 8px rgba(125,255,138,.5).
+- 416 PROVEN — tab :focus-visible (arrow-key
+  focus move, fv true): text-shadow to the
+  415 glow.
+- 417 PROVEN — readout box on hover: box-shadow
+  inset well only to well + 0 0 14px
+  rgba(125,255,138,.14) outer rim.
+- 418 PROVEN — xp tray hover: filter none to
+  brightness(1.07).
+- 419 PROVEN — sb clock on device hover:
+  text-shadow none to 0 0 7px rgba(125,255,138,.45).
+- 420 PROVEN — tab press: text-shadow to
+  0 0 10px rgba(125,255,138,.7).
+
+Regressions re-proven in the AFTER runs: row
+press wash still .2 (pass 367), entry head still
+amber on hover (pass 371), 403 holds alongside
+407, rest states byte-identical to census BEFORE
+after every blur/release.
+
+Reduced motion: all fifteen new transitioned
+selectors (readout family, row no/name, tab,
+sb name/count/clock, session row, entry family,
+xp tray) added to the RM transition kill list;
+no new animations were introduced this batch.
+
+## Continuation state — after batch 21
+- Next pass number: 421.
+- Suites on the merged tree at ship:
+  polish-loop 759/0 (738 base + 21 new checks
+  for 401-420 incl. the RM kill entry),
+  harness2 242/0 (empty-tagline contract
+  holds), harness3 41/0, home-polish 29/29,
+  bg 61/61, tank 11/11, work95 29/0.
+- Batch 22 candidate queue, ranked:
+  1. Machines readout twins (277/301 + blink
+     focus hold) and the scraps' :focus-within
+     families — still gated on owner markup
+     (row anchors/tabindex; a focusable per
+     scrap). Check the DOMs first; ledgered
+     specs stand.
+  2. Pass 287 reopens only if Darek
+     repopulates TAGLINE_LINES.
+  3. Dead-selector coordinated cleanup
+     (pass3.css:390/391/964,
+     section-sheen-fix.css:43) — with those
+     sheets' owners, not from polish files.
+     web2.css:451 is alive (fallout door
+     headings) — do not let a cleanup pass
+     sweep it.
+  4. The study.html heading retag — the
+     study lane's, plan ledgered in batch 19.
+  5. Pip-Boy ITEMS pane: the detail doors'
+     secondary text (door p beyond the
+     treated lines) and the pane's list-row
+     name at press — census before treating;
+     STAT list rows at press took only the
+     row ground (pass 367), the no/name press
+     reads are still open territory.
+  6. The readout swap itself: selection
+     changes swap the paragraph with no
+     transition hook CSS can reach — a
+     JS-side class in polish-loop.js (a
+     swap flash on the readout when its
+     hidden set changes) is the open design
+     question for a future batch.
+  7. Lived checks remain Darek's: true 390px
+     widths, real mouse sweeps, press feel,
+     deck behaviour on the live site.
+
+## Batch 22 — passes 421–440
+
+Census (rig ~/workspace/.plprobe22, census22 a/b/c/c2):
+the ITEMS pane woken by a verified tab click (door
+636x348, batch-20's figure) and read at rest, hover
+and press; STAT/ITEMS row no/name press reads; the
+swap sampled live across a real selection change;
+plus an outside bench. Census A's first run was
+contaminated and is NOT evidence: reads taken
+against a smooth scroll still in flight (the tab
+click landed at stale coordinates, the pane never
+woke, hover reads came back flat while press reads
+taken after the scroll settled were true). Census B
+re-took every read with the scroll slept out, the
+rect re-read, and elementFromPoint verifying the
+cursor before any value was trusted. Queue verdicts:
+
+- ITEMS census — DONE, and it carried the batch:
+  the door record's paragraphs were flat in every
+  state (#a9e8ae at rest, hover and press), the
+  door .no flat at its resting fringe composite,
+  the door ground press-flat beyond pass 15's
+  hover, the row no/name press-flat beyond their
+  hover treatments (both panes), the DATA entry
+  press-flat beyond pass 412's wash.
+- Swap flash — DESIGNED AND SHIPPED (passes
+  421/422): the BEFORE sample showed a live swap
+  changing nothing measurable (opacity 1, filter
+  none, animation none, shadow static, +130ms
+  identical). polish-loop.js observes the readout
+  texts' hidden flags only; the first observed
+  change is pipboy's init selection and is seeded
+  silently, a re-select of the standing door
+  changes no flag and cannot flash, and the whole
+  hook is unwired under reduced motion.
+- Machines readout twins + scraps' :focus-within
+  families: STILL GATED (ledger-check only; the
+  batch-19 markup specs stand for the owners).
+- Pass 287 stays CLOSED (tagline list empty by
+  Darek's order).
+- Dead-selector cleanup + study retag: other
+  owners' (ledger-check only). web2.css:451 is
+  ALIVE — excluded.
+- Census kills (already treated, BEFORE reads on
+  file): news ghost-button hover (colour + filter
+  move), brutal cell figure on cell hover (inks
+  red), medieval stamp on scrap hover (straightens
+  from its resting tilt), teletext fbadge hover
+  (lifts 2px), era-doors door press (the sheen
+  pop), pane title at press (its press read is
+  pass 368's focus-within state — mousedown
+  focuses the pane), machines value colour at row
+  press (turns white, owner's rule).
+
+Proof-phase findings (diagnosed before repair):
+- Passes 425/439 first read back at the resting
+  ink: pass3.css:459 locks the door ink with
+  color:#a9e8ae!important. Repaired by answering
+  the lock in kind (!important at higher
+  specificity, the pass-384 precedent) and
+  re-proven, rest state restored after blur.
+- Pass 434 first read back at pass 403's 8px:
+  403's keyboard glow is scoped through the pane
+  ID, and an ID-level rule masks a class-level
+  press rule whenever the pane holds focus.
+  Repaired by scoping 434 through the same ID
+  (+:active outranks :focus-within there) and
+  re-proven with the pane deliberately focused;
+  on release the head settles back to 403.
+
+Passes:
+- 421 PROVEN — the readout screen flashes on a
+  swap: .pl-swap lands on a real selection change
+  only, box animation pl-swapflash, class gone
+  after the settle; no flash at load, none on a
+  re-select, none under reduced motion.
+- 422 PROVEN — the swapped-in text settles:
+  pl-swapsettle on the visible paragraph and the
+  head; sampled opacity dips to .25 (the
+  keyframe's own from-value) mid-swap.
+- 423 PROVEN — row no at press (both panes):
+  text-shadow 7px/.55 to 0 0 10px
+  rgba(255,176,0,.8).
+- 424 PROVEN — row name at press (both panes):
+  letter-spacing 1.1px to 1.5px.
+- 425 PROVEN — door text on door hover: colour
+  #a9e8ae to #c9f5cd (!important, see findings).
+- 426 PROVEN — door text at press: pass3 fringe
+  restated + 0 0 9px rgba(125,255,138,.5)
+  appended.
+- 427 PROVEN — door .no on door hover: fringe
+  restated, glow layer to 0 0 11px
+  rgba(255,176,0,.9).
+- 428 PROVEN — door .no at press: glow layer to
+  0 0 14px rgba(255,176,0,.95).
+- 429 PROVEN — door ground at press: pass 15's
+  composite restated, outer rim .22 to .4
+  (!important answering !important).
+- 430 PROVEN — DATA entry at press: background
+  .05 to rgba(125,255,138,.13).
+- 431 PROVEN — entry head at press: text-shadow
+  none to 0 0 7px rgba(255,176,0,.55).
+- 432 PROVEN — status selection on device hover
+  (focus outside the device): text-shadow none
+  to 0 0 6px rgba(255,176,0,.5); both spans
+  inherit it (read on the no span).
+- 433 PROVEN — selection name on device hover:
+  letter-spacing 1.5px to 2.1px (pass 409's
+  step, the count's twin).
+- 434 PROVEN — readout head at press: text-shadow
+  8px/.55 to 0 0 11px rgba(255,176,0,.75)
+  (ID-scoped, see findings).
+- 435 PROVEN — readout box at press: pass 417's
+  composite restated, rim .14 to
+  rgba(125,255,138,.26) at 18px.
+- 436 PROVEN — readout text at press:
+  text-shadow none to 0 0 6px
+  rgba(125,255,138,.45).
+- 437 PROVEN — machines value on row hover:
+  text-shadow none to 0 0 7px
+  rgba(255,255,255,.45).
+- 438 PROVEN — XP OPEN line on hover: colour
+  #256b1e to #1c5417 (pass 400's ink, for the
+  hand as well as the keyboard).
+- 439 PROVEN — door text under door
+  :focus-within: colour to #c9f5cd (!important,
+  see findings); rest restored after blur.
+- 440 PROVEN — door h3 at press: 387's fringe
+  composite restated, glow layers to
+  0 0 12px rgba(125,255,138,1) +
+  0 0 30px rgba(125,255,138,.75).
+
+Reduced motion: the swap hook is never wired
+(the JS reduce guard) and .pip-readout.pl-swap
++ its text/head children joined the RM
+animation kill list; the batch's five new
+transition clocks (.pip-detail .door p,
+.pip-detail .door .no, .pip-sb-sel,
+.pip-sb-sel-name, .pip-entry-head) joined the
+RM transition kill list.
+
+## Continuation state — after batch 22
+- Next pass number: 441.
+- Suites on the merged tree at ship:
+  polish-loop 783/0 (759 base + 24 new checks
+  for 421-440 incl. the RM entries and the
+  stub-DOM swap grace), harness2 242/0
+  (empty-tagline contract holds), harness3
+  41/0, home-polish 29/29, bg 61/61, tank
+  11/11, work95 29/0.
+- Batch 23 candidate queue, ranked:
+  1. Session-row ink: the DATA session rows'
+     colour was flat #a9e8ae at rest, hover
+     and press (census C2) while their ground
+     took 410/411 — the ink brighten (to
+     #c9f5cd on hover) is censused and ready;
+     its clock re-state must preserve the
+     owner's background steps clock.
+  2. Machines readout twins (277/301 + blink
+     focus hold) and the scraps' :focus-within
+     families — still gated on owner markup
+     (row anchors/tabindex; a focusable per
+     scrap). Check the DOMs first; ledgered
+     specs stand.
+  3. Pass 287 reopens only if Darek
+     repopulates TAGLINE_LINES.
+  4. Dead-selector coordinated cleanup
+     (pass3.css:390/391/964,
+     section-sheen-fix.css:43) — with those
+     sheets' owners, not from polish files.
+     web2.css:451 is alive (fallout door
+     headings) — do not let a cleanup pass
+     sweep it.
+  5. The study.html heading retag — the
+     study lane's, plan ledgered in batch 19.
+  6. The readout head's no/name spans at
+     press (434 took the head as a block; the
+     spans' own press reads are uncensused),
+     and the status bar's selection spans at
+     device press — census before treating.
+  7. Lived checks remain Darek's: true 390px
+     widths, real mouse sweeps, press feel,
+     the swap flash's feel on a real click,
+     live deck behaviour.
+
+## Batch 23 — passes 441–460
+
+Census (rig ~/workspace/.plprobe23, census23 /
+23b / 23c): the queue's three heads plus a
+bench across the bands. One delivery of
+census23b's output arrived contaminated — a
+full second dataset whose values exist
+nowhere in the shipped sheets (a six-stop
+doors-bar gradient, a #ff5f45 cell ink, a
+hover-tracking cell label) — and was
+DISCARDED on that evidence; only the
+on-disk live JSON, consistent with the CSS
+on file, was used. Verdicts and findings:
+
+- Session-row ink — DONE (441/442): the
+  colour read flat #a9e8ae at rest, hover
+  and press (batch-22 C2, re-verified);
+  the ground had 410/411, the ink had
+  nothing. 441's clock re-state preserves
+  pass 410's background steps clock
+  verbatim and adds the colour clock.
+- Readout head spans at press — DONE
+  (447/448): the spans inherited pass
+  434's block burn exactly; their own
+  channels were flat (the number's colour
+  and the name's 1px tracking in every
+  state). The number now out-burns its
+  head on its own declaration; the name
+  tracks at the press.
+- Status selection spans at device press —
+  DONE (450/451), plus the count (449):
+  at the press the spans read their hover
+  values back unchanged (432/433/409);
+  the count had no shadow in any state.
+- Ledger checks, all standing: machines
+  readout rows carry 0 focusable
+  descendants and the medieval scraps 0
+  focusables (DOM counts, census23c) —
+  the twins and the scraps' :focus-within
+  families stay gated on owner markup.
+  Pass 287 stays CLOSED (the dialog reads
+  display:none, text empty). Dead
+  selectors re-verified: .era-doors .door
+  h3 counts 0 in the DOM (h2 counts 3)
+  while pass3.css:390/391 and
+  section-sheen-fix.css:43 still carry
+  the h3 rules — the owners' cleanup;
+  web2.css:451 (.door h3) is ALIVE on the
+  three fallout headings — excluded.
+- Doors-bar candidates WITHDRAWN: two
+  bench passes were designed against the
+  .era-doors .no bar (letters tracking,
+  a press hold of its wake) and killed
+  before shipping. The bar's flat reads
+  are section-sheen-fix.css doing its
+  job — Darek's Dec-2 order stripped
+  sheen and glow from those cards, and
+  the fix sheet (loaded after this one)
+  zeroes passes 11/33's filter bloom,
+  180/271's glow and 215's press glow by
+  name. The bar is the fix lane's
+  territory; no polish pass may re-light
+  it. (123's hover tracking is a computed
+  no-op today: the resting tracking is
+  already its .22em.)
+- Census kills (already treated, BEFORE
+  reads on file): the detail door's .btn
+  (rest/hover/press shadows all move —
+  the 389-391 + 386 families), the pane
+  titles (368's focus-within wake reads
+  at every pane), the scrap number's
+  press colour (deepens on its own
+  standing rule), the status clock at
+  device press (its colour steps to
+  #7dff8a). Left flat by design: the
+  doors body text (#111, pass3-locked,
+  no headroom) and the deck title (lit
+  white in every state).
+
+Passes:
+- 441 PROVEN — session row ink on hover:
+  colour #a9e8ae to #c9f5cd; the clock
+  re-state preserves the background steps
+  clock; rest ink returns on release.
+- 442 PROVEN — session row ink at press:
+  the brighten holds + text-shadow 0 0
+  7px rgba(125,255,138,.5); 411's ground
+  re-proven beneath it.
+- 443 PROVEN — session title under the
+  hand: colour #63d573 to #7dff8a +
+  0 0 6px rgba(125,255,138,.45).
+- 444 PROVEN — session box rim on hover:
+  border #3a5f3a to #4c7a4c + box-shadow
+  0 0 14px rgba(125,255,138,.12).
+- 445 PROVEN — entry text at press:
+  text-shadow none to 0 0 6px
+  rgba(125,255,138,.45) (CTA excluded,
+  as in 413); 413's ink re-proven.
+- 446 PROVEN — entry number at press:
+  text-shadow 7px/.55 to 0 0 11px
+  rgba(255,176,0,.8); 430's ground
+  re-proven.
+- 447 PROVEN — readout number at press:
+  the inherited 11px/.75 to its own
+  0 0 14px rgba(255,176,0,.95); 434's
+  head burn re-proven beside it.
+- 448 PROVEN — readout name at press:
+  letter-spacing 1px to 1.6px; releases
+  back to 1px.
+- 449 PROVEN — status count at device
+  press: text-shadow none to 0 0 7px
+  rgba(125,255,138,.5); 409's clock
+  preserved in the re-state.
+- 450 PROVEN — status selection number
+  at device press: the inherited 6px/.5
+  to its own 0 0 10px rgba(255,176,0,.8);
+  432's cell glow re-proven.
+- 451 PROVEN — status selection name at
+  device press: letter-spacing 2.1px to
+  2.5px; releases back to the hover 2.1.
+- 452 PROVEN — scrap body ink on scrap
+  hover: colour #12303f to #081a26.
+- 453 PROVEN — scrap number at press:
+  text-shadow none to 0 0 10px
+  rgba(146,64,14,.6); its press colour
+  deepen re-proven; the colour clock
+  (.25s) preserved in the re-state.
+- 454 PROVEN — cell label on cell hover:
+  letter-spacing 1.68px to 2.4px.
+- 455 PROVEN — cell label on cell hover:
+  colour #526d7d to #9db8c9; the spacing
+  clock preserved in the re-state.
+- 456 PROVEN — machines note on band
+  hover: colour #aaa to #e8e8e8.
+- 457 PROVEN — machines readout at
+  press: the rim composite restated,
+  outer orange .18 to .32 at 30px; the
+  inset pair untouched.
+- 458 PROVEN — stat label on stat hover:
+  letter-spacing 1.75px to 2.2px;
+  releases back to 1.75px.
+- 459 PROVEN — deck secondary line on
+  deck hover: artist .72 to .88, time
+  .6 to .8; 393's deck wake re-proven.
+- 460 PROVEN — screed body ink on screed
+  hover: colour #12303f to #081a26 (twin
+  to 452 in the same base ink; the drop
+  cap's pseudo rules keep its fill).
+
+Reduced motion: the batch's ten new
+transition clocks (.pip-session-title,
+.pip-session, .pip-readout-name,
+.pip-sb-sel-no, .scrap p, .entry-no,
+.cell span, .sec-note, .stat span,
+.cdf-sub/.cdf-time, .screed p) joined the
+RM transition kill list; live RM reads
+prove the session row, session title,
+selection number and cell label clocks
+read 0s under emulation while the ink
+state itself still applies instantly.
+
+## Continuation state — after batch 23
+- Next pass number: 461.
+- Suites on the merged tree at ship:
+  polish-loop 804/0 (783 base + 21 new
+  checks for 441-460 incl. the RM
+  entries), harness2 242/0 (empty-tagline
+  contract holds), harness3 41/0,
+  home-polish 29/29, bg 61/61, tank
+  11/11, work95 29/0. AFTER proof:
+  after23 35/35 + after23b (RM) 5/5 in
+  production computed styles.
+- Batch 24 candidate queue, ranked:
+  1. Machines/scrap focus families —
+     still gated on owner markup (row
+     anchors/tabindex; a focusable per
+     scrap). Check the DOMs first;
+     ledgered specs stand.
+  2. Pass 287 reopens only if Darek
+     repopulates TAGLINE_LINES.
+  3. Dead-selector coordinated cleanup
+     (pass3.css:390/391/964,
+     section-sheen-fix.css:43) — with
+     those sheets' owners, not from
+     polish files. web2.css:451 is alive
+     (fallout door headings) — do not let
+     a cleanup pass sweep it.
+  4. The study.html heading retag — the
+     study lane's, plan ledgered in
+     batch 19.
+  5. The doors bar (.era-doors .no) is
+     closed territory while the sheen
+     fix stands — batch-23 withdrawal;
+     do not re-census it for glow or
+     brightness passes.
+  6. Unprobed bench for 24: the pane
+     titles' own press (their wake is
+     focus-within; a pointer press on
+     the title itself is uncensused),
+     the session box at press (444 took
+     hover), the entry head at
+     focus-within (431 took press), the
+     deck's progress fill (never read),
+     the stat label at press (458 took
+     hover).
+  7. Lived checks remain Darek's: true
+     390px widths, real mouse sweeps,
+     press feel, the swap flash's feel
+     on a real click, live deck
+     behaviour.
+
+## Batch 24 — passes 461–480
+
+Census (rig ~/workspace/.plprobe24, census24 /
+24b / 24d / 24e): the batch-23 queue's five
+unprobed bench items plus a fresh sweep.
+Two evidence discards, per the program's
+contamination discipline: census24c's
+simplified-aim hover reads (its cell-label
+hover contradicted shipped passes 454/455;
+re-read with the verified aim in 24d, which
+governs), and after24d's stale-point cell
+read (after24e's verified-aim settled read
+governs: 2.4px + #9db8c9, PASS). One
+census casualty: the first census24 run's
+full click on a gloss stat fired its
+data-pop and navigated the probe page —
+presses thereafter released off-element.
+Verdicts and findings:
+
+- Bench, all five DONE: the pane title's
+  own press (461 — the press borrowed
+  pass 368's wake unchanged; the burn is
+  now its own, on a selector that
+  outranks the wake's), the session box
+  at press (464), the entry head at
+  focus-within (465, with its ground 466
+  and its number 480 completing the
+  entry's keyboard family), the deck's
+  progress fill (467, with its track
+  468 — the fill had never been read
+  before this batch), the stat label at
+  press (470, with its figure 471).
+- Press-flat sweep, treated: the status
+  name at the device press (462 — batch
+  23 took the count and selection spans,
+  the name was left), the row's name at
+  press (463 — it tracked without
+  lighting), the machines name (472) and
+  value (477) at the press, the scrap's
+  heading (473), the cell label at press
+  (475/476), the screed headline's
+  tracking (478), the OPEN line (479),
+  the deck's close button (469).
+- Pass 474 REDESIGNED mid-batch: the
+  stamp's colour/border deepen was
+  designed, shipped to the tree and
+  FAILED its AFTER read — pass3.css:447
+  holds the stamp's ink at #7a1f1f
+  !important, the same wall pass 126
+  documented and routed around through
+  the ink-bleed shadow. 474 now deepens
+  that bleed at :active instead; the
+  colour rule was removed, not forced.
+- Hero check (the straight-base rebuild,
+  main 5e5a9b4, merged in at batch
+  start): no polish rule fights the new
+  hero. The hero menu's press candidate
+  was KILLED on the evidence: xmb-ui.css
+  loads after polish-loop.css and skins
+  the menu (its body.t-gloss .ah-menu a
+  outranks polish's early :active rule),
+  and the press itself is the hero JS's
+  .ah-pressed class. Early polish hero
+  rules (1716/1717, 2628) are shadowed
+  by that skin by design — ledgered, no
+  action from polish files.
+- Ledger checks, all standing: machines
+  readout rows carry 0 focusable
+  descendants and the medieval scraps 0
+  focusables (DOM counts, census24) —
+  the focus families stay gated on owner
+  markup. Pass 287 stays CLOSED — the
+  rebuilt hero carries no .ah-tagline
+  element at all now; TAGLINE_LINES is
+  still empty by Darek's order.
+- Census kills (already treated):
+  the deck's play button at press
+  (brightness steps 1.1 to 1.18), the
+  deck title (flat by design, batch 23),
+  the stat's src line at press (its own
+  blue glow), the kit nav at press (its
+  glow pulse mid-flight), the tank hint
+  at press (the tank lane's furniture,
+  not a control), the era-doors h2 (flat
+  black in every state — the sheen-fix
+  lane's cards; left alone).
+- Observation, ledgered for the device
+  owner: pass 366's Pip-Boy tab press
+  wash did not appear in the census24e
+  computed read (the pressed tab read
+  its pipboy.css hover values) —
+  pipboy.css loads after polish-loop.css;
+  the layering is the device owner's,
+  not polish's to fight.
+
+Passes:
+- 461 PROVEN — pane title at its own
+  press: the borrowed wake (6px/.45) to
+  its own burn, 0 0 11px
+  rgba(125,255,138,.65); 368's wake
+  re-proven under plain focus-within.
+- 462 PROVEN — status name at device
+  press: 7px/.5 to 0 0 11px
+  rgba(255,176,0,.7).
+- 463 PROVEN — row name at press:
+  text-shadow none to 0 0 6px
+  rgba(125,255,138,.45); its 1.5px press
+  tracking re-proven beside it.
+- 464 PROVEN — session box at press:
+  border #4c7a4c to #5c8a5c + box-shadow
+  14px/.12 to 0 0 20px
+  rgba(125,255,138,.2); 444's hover
+  re-proven beneath it.
+- 465 PROVEN — entry head under
+  focus-within: colour #7dff8a to
+  #ffb000 (371's hover amber, for the
+  keyboard).
+- 466 PROVEN — entry ground under
+  focus-within: transparent to
+  rgba(125,255,138,.08).
+- 467 PROVEN — deck progress fill on
+  deck hover: box-shadow none to
+  0 0 8px rgba(11,118,196,.65); the
+  width stays out of the clock (the
+  player's track time owns it).
+- 468 PROVEN — deck progress track on
+  deck hover: background .14 to
+  rgba(255,255,255,.24).
+- 469 PROVEN — deck close button at
+  press: background rgba(255,255,255,.1)
+  to .2.
+- 470 PROVEN — stat label at press:
+  letter-spacing 2.2px to 2.6px; the
+  release returns through 458's hover.
+- 471 PROVEN — stat figure at press:
+  text-shadow 8px/.22 to 0 0 13px
+  rgba(11,118,196,.45).
+- 472 PROVEN — machines row name at
+  press: 9px/.75 to 0 0 13px
+  rgba(255,102,0,.9).
+- 473 PROVEN — scrap heading at press:
+  colour #7c2d12 to #5f2108.
+- 474 PROVEN (redesigned) — scrap stamp
+  at press: the ink-bleed shadow deepens,
+  ring .30 to .45, pool 14px/.16 to
+  18px/.24; 126's hover bleed re-proven.
+- 475 PROVEN — cell label at press:
+  letter-spacing 2.4px to 2.8px.
+- 476 PROVEN — cell label at press:
+  text-shadow none to 0 0 9px
+  rgba(157,184,201,.55); 454/455's hover
+  re-proven settled (2.4px + #9db8c9).
+- 477 PROVEN — machines value at press:
+  7px/.45 to 0 0 11px
+  rgba(255,255,255,.65); 437's hover
+  re-proven beneath it.
+- 478 PROVEN — screed headline at the
+  screed's press: letter-spacing 1px to
+  1.6px.
+- 479 PROVEN — OPEN line at press:
+  colour #1c5417 to #0f380c; 438's hover
+  re-proven beneath it.
+- 480 PROVEN — entry number under
+  focus-within: text-shadow none to
+  0 0 7px rgba(255,176,0,.55) (the
+  hover burn, for the keyboard).
+
+Reduced motion: the batch's new clocks
+(.pip-pane-title, .cdf-prog,
+.cdf-prog-fill) joined the RM transition
+kill list; the rest ride standing
+entries (.cdf-btn covers the close
+button, .era-medieval .stamp covers
+474's bleed). Live RM reads prove the
+pane title, prog fill, prog track,
+close button, stamp and cell label
+clocks read 0s under emulation while
+the pane title's press burn and the
+fill's hover glow still apply instantly
+(after24b 8/8).
+
+## Continuation state — after batch 24
+- Next pass number: 481.
+- Suites on the merged tree at ship:
+  polish-loop 825/0 (804 base + 21 new
+  checks for 461-480 incl. the RM
+  entry), harness2 249/0 (re-contracted
+  by the hero-straight lane; the
+  empty-tagline contract holds),
+  harness3 42/0 (same re-contract),
+  home-polish 29/29, bg 61/61, tank
+  11/11, work95 29/0. AFTER proof:
+  after24 19/19 + after24c 13/14 with
+  the one timing read settled PASS by
+  after24e + after24b (RM) 8/8, all in
+  production computed styles.
+- Batch 25 candidate queue, ranked:
+  1. Machines/scrap focus families —
+     still gated on owner markup (row
+     anchors/tabindex; a focusable per
+     scrap). Check the DOMs first;
+     ledgered specs stand.
+  2. Pass 287 reopens only if Darek
+     repopulates TAGLINE_LINES.
+  3. Dead-selector coordinated cleanup
+     (pass3.css:390/391/964,
+     section-sheen-fix.css:43) — with
+     those sheets' owners, not from
+     polish files. web2.css:451 is alive
+     (fallout door headings) — do not let
+     a cleanup pass sweep it.
+  4. The study.html heading retag — the
+     study lane's, plan ledgered in
+     batch 19.
+  5. The era-doors .no bar and the door
+     cards' headings stay closed
+     territory while the sheen fix
+     stands (batch-23 withdrawal;
+     batch-24 h2 read confirms flat by
+     the fix's design).
+  6. The Pip-Boy tab press layering
+     (pass 366 vs pipboy.css load order)
+     — the device owner's call, ledgered
+     in this batch's census.
+  7. Unprobed bench for 25: the deck's
+     state word (.cdf-state — flat in
+     every state, census24e), the
+     readout head spans at device hover
+     (their press is 447/448; the hover
+     inheritance was read in batch 23
+     but never treated as its own
+     channel), the session title at the
+     session box's press, the stat's
+     figure at focus-visible (its press
+     is 471; the keyboard state is
+     unread), the scrap's stamp at
+     focus-within beyond pass 126's
+     bleed (its grain ::after at press
+     is unread).
+  8. Lived checks remain Darek's: true
+     390px widths, real mouse sweeps,
+     press feel, the swap flash's feel
+     on a real click, live deck
+     behaviour.
+
+## Batch 25 — passes 481–500
+
+Census (rig ~/workspace/.plprobe25, census25 /
+25b / 25c / 25d / 25e): the batch-24 queue's
+three heads (the deck's .cdf-state word, the
+readout head spans at device hover, the stat
+figure at focus-visible) plus the unprobed
+bench. Evidence discipline (two discards,
+one redesign, one supersession):
+
+- census25's session section pressed a point
+  elementFromPoint proved was the BODY — the
+  session box lives in the hidden DATA pane
+  and read a zero rect — DISCARDED; census25b's
+  aim at the box failed the same way.
+  census25c activated the DATA pane first
+  (real tab click) and produced the first
+  valid session reads.
+- census25c's title-at-press read was then
+  itself contaminated: the press point ended
+  over the title (the smooth scroll still
+  gliding), so it read pass 443's own hover.
+  census25e pressed a session ROW with the
+  title's :hover proven false and the box's
+  :active proven true — and the title STILL
+  read #7dff8a + 6px/.45: pass 368's pane
+  focus-within wake (a press inside the pane
+  lands focus in it). The queue item was half
+  treated already; pass 493 deepens past it.
+- Pass 493 was REDESIGNED on a failed AFTER
+  read: as first written (.pip-session:active
+  .pip-session-title) it could never match —
+  the title is the box's SIBLING (the h3 sits
+  above .pip-session in the markup, not
+  inside it). diag25 proved it by matches()
+  during a live row press (pane-scoped form
+  true, box-scoped form false); 493 now keys
+  on #pip-pane-data:active, which also
+  outranks 368 outright.
+- after25's three press regressions
+  (447/448/424) read hover-only values in
+  sequence; diag25 + after25c's
+  immediate-press re-reads prove the rules
+  live on the shipped tree (447: 14px/.95;
+  448: 1.6px; 424: 1.5px + 6px/.45) — the
+  sequenced reads are superseded, the same
+  discipline as batch 24's after24d→after24e.
+- after25b's REG 337 check read FAIL on a
+  string test while its recorded value
+  (transform matrix ty = -3) proves the lift
+  landed; the check expression, not the
+  pass, was wrong.
+
+Verdicts and findings:
+
+- The deck's state word — DONE (481/482):
+  flat in every state (accent ink, no
+  shadow, census A). It now glows on deck
+  hover and burns at the press; the deck's
+  press family completed beside it: the
+  time line (483), the artist line (484),
+  the progress fill (485) — all three read
+  their hover values back at the press in
+  census A.
+- Readout head spans at device hover — DONE
+  (486/487), plus the readout text (488)
+  and the status count (489): under
+  .pip-device:hover with the readout proven
+  unhovered, the number, name and text all
+  read rest and the count read no shadow.
+  The number/name passes carry a
+  :not(:hover) guard so the head's own
+  hover burn (pass 434's inheritance) keeps
+  the last word on the readout itself —
+  proven in after25's guard reads.
+- Stat figure at focus-visible — the queue
+  item was a diagnosis, not a gap-fill:
+  passes 111/118/221's keyboard family has
+  been silently dead since the
+  section-header lane restyled the pills
+  into XMB rows. That sheet loads after
+  polish-loop.css and its .stats-carrying
+  rules tie each polish rule's specificity
+  exactly, so the later sheet wins: census
+  V's settled :focus-visible reads == rest
+  on the figure (221), the label (118) and
+  the pill's box-shadow (111), while a
+  mid-flight read caught the figure's
+  transition losing to the row sheet.
+  Restored on .stats selectors that outrank
+  it: the figure (490, pass 221's own 8px
+  at .45), the label (491, at the hover's
+  2.2px — 118's 1.6px predates the row
+  sheet's 1.75px rest and would now
+  contract), the pill (492, pass 111's
+  composite verbatim). :not(:active)
+  guards keep 470/471's press values the
+  last word during a keyboard activation.
+- Session title at the box's press — DONE
+  (493, redesigned; see above).
+- Stamp grain ::after at press — DONE
+  (494): the grain read the hover's .13 at
+  the press (census D) while its bleed
+  deepened (474); the grain now goes to
+  .22 at the press, past the tab's .19,
+  matching the bleed's own ruling (474's
+  ring .45 over 188's .38).
+- Bench treated: scrap body at press
+  (495), machines note at press (496),
+  counter figure hover + press (497/498 —
+  the figure recoloured on hover but never
+  lit in any state), screed headline
+  tracking on hover (499), row name
+  tracking on hover (500).
+- Census kills (already treated / not
+  polish's): the deck title at press (flat
+  by design, batch 23), the deck play
+  button (brightness 1.1 → 1.18 across
+  hover/press), the deck close button
+  (469 re-proven), the scrap heading on
+  hover (its own colour step; 473 holds
+  the press), the machines name on hover
+  (the standing 9px/.75; 472 holds the
+  press), the stat src at focus-visible
+  (full azure, settled), the XP OPEN line
+  at focus-visible (438's ink — for the
+  hand as well as the keyboard).
+- Ledger checks, all standing: machines
+  readout rows carry 0 focusable
+  descendants and the medieval scraps 0
+  focusables (DOM counts, census25) — the
+  focus families stay gated on owner
+  markup. Pass 287 stays CLOSED
+  (.ah-tagline count 0; TAGLINE_LINES still
+  empty by Darek's order). Doors h3 0 /
+  h2 3 — the dead h3 rules remain their
+  owners' cleanup; the pass-366 tab-press
+  layering remains the device owner's call.
+
+Passes:
+- 481 PROVEN — deck state word on deck
+  hover: text-shadow none to 0 0 7px
+  rgba(11,118,196,.5); a fresh shadow
+  clock stated for the word.
+- 482 PROVEN — state word at deck press:
+  to 0 0 11px rgba(11,118,196,.8).
+- 483 PROVEN — deck time line at press:
+  colour rgba(238,241,246,.8) to .95.
+- 484 PROVEN — deck artist line at press:
+  .88 to full rgb(238,241,246).
+- 485 PROVEN — deck progress fill at
+  press: halo 8px/.65 to 0 0 12px
+  rgba(11,118,196,.85); the width stays
+  out of the clock.
+- 486 PROVEN — readout number on device
+  hover (readout proven unhovered): none
+  to 0 0 7px rgba(255,176,0,.6); the
+  guard re-proven (readout hover reads
+  the inherited 8px/.55).
+- 487 PROVEN — readout name on device
+  hover: letter-spacing 1px to 1.3px;
+  the guard re-proven (1px on readout
+  hover).
+- 488 PROVEN — readout text on device
+  hover: colour #a9e8ae to #c9f5cd.
+- 489 PROVEN — status count on device
+  hover: none to 0 0 6px
+  rgba(125,255,138,.45); 449's press
+  (7px/.5) re-proven above it.
+- 490 PROVEN — stat figure at
+  :focus-visible, settled: the row sheet's
+  flat XMB shadow to 0 0 8px
+  rgba(11,118,196,.45) (pass 221
+  restored); 471's press re-proven.
+- 491 PROVEN — stat label at
+  :focus-visible, settled: 1.75px to
+  2.2px (pass 118 restored at the hover's
+  step); 458/470 re-proven.
+- 492 PROVEN — stat pill at
+  :focus-visible, settled: box-shadow
+  none to pass 111's full composite
+  (inset gloss, white ring, 18px palette
+  glow); 337's lift re-proven (matrix
+  ty -3).
+- 493 PROVEN (redesigned) — session title
+  at the pane's press: 368's wake (6px/
+  .45) to 0 0 10px rgba(125,255,138,.65),
+  the title's :hover proven false and the
+  pane's :active proven true; 464's box
+  rim re-proven beside it.
+- 494 PROVEN — stamp grain at press: the
+  ::after hatch alpha .13 to .22; 126's
+  hover grain and 474's press bleed
+  re-proven.
+- 495 PROVEN — scrap body at press:
+  colour #081a26 to #040c13.
+- 496 PROVEN — machines note at band
+  press: #e8e8e8 to #fff; 456's hover
+  re-proven beneath it.
+- 497 PROVEN — counter figure on cell
+  hover: text-shadow none to 0 0 6px
+  rgba(255,59,48,.35); a fresh clock
+  stated for the figure.
+- 498 PROVEN — counter figure at press:
+  to 0 0 10px rgba(255,59,48,.55);
+  475/476's label press re-proven.
+- 499 PROVEN — screed headline on screed
+  hover: letter-spacing 1px to 1.3px, its
+  red (pass 335) re-proven beside it;
+  478's press (1.6px) re-proven above it.
+- 500 PROVEN — row name on row hover:
+  letter-spacing 1.1px to 1.3px; 424's
+  press (1.5px) re-proven (after25c).
+
+Reduced motion: the batch's two new clocks
+(.cdf-state, .era-brutal .cell b) joined the
+RM transition kill list; the rest ride
+standing entries (.pip-device family,
+.pip-session-title, .scrap p, .sec-note,
+.cell b's sibling span entry, the screed's
+and row name's standing clocks). Live
+RM-emulated reads prove both new clocks at
+0s while the state word's hover glow and
+the cell figure's hover glow still apply
+instantly (after25b).
+
+## Continuation state — after batch 25
+- Next pass number: 501.
+- Suites on the merged tree at ship:
+  polish-loop 846/0 (825 base + 21 new
+  checks for 481-500 incl. the RM entry),
+  harness2 249/0, harness3 41/0,
+  home-polish 29/29, bg 61/61, tank 11/11,
+  work95 29/0. AFTER proof: after25 30/34
+  with the three press regressions
+  superseded by diag25 + after25c 4/4 and
+  493 redesigned and re-proven there;
+  after25b 12/13 with the one FAIL a
+  check-expression miss (337's lift
+  recorded as matrix ty -3).
+- Batch 26 candidate queue, ranked:
+  1. Machines/scrap focus families —
+     still gated on owner markup (row
+     anchors/tabindex; a focusable per
+     scrap). Check the DOMs first;
+     ledgered specs stand.
+  2. Pass 287 reopens only if Darek
+     repopulates TAGLINE_LINES.
+  3. Dead-selector coordinated cleanup
+     (pass3.css:390/391/964,
+     section-sheen-fix.css:43) — with
+     those sheets' owners, not from
+     polish files. web2.css:451 is alive
+     (fallout door headings) — do not let
+     a cleanup pass sweep it.
+  4. The study.html heading retag — the
+     study lane's, plan ledgered in
+     batch 19.
+  5. The era-doors .no bar and the door
+     cards' headings stay closed
+     territory while the sheen fix
+     stands.
+  6. The Pip-Boy tab press layering
+     (pass 366 vs pipboy.css load order)
+     — the device owner's call, ledgered
+     since batch 24.
+  7. Unprobed bench for 26: the deck's
+     art at deck press (flat at the
+     hover's brightness 1.09, census25b —
+     the deck's last flat press channel);
+     the pane title at its own hover (461
+     took its press; its hover read flat
+     in census B beside the session
+     title's 443); the readout head block
+     at device hover (its spans are
+     486-488; the head's own shadow under
+     device hover read rest in census B);
+     the session rows' ink at the box's
+     press read as a family (441/442 hold
+     the rows' own states).
+  8. Lived checks remain Darek's: true
+     390px widths, real mouse sweeps,
+     press feel, the swap flash's feel
+     on a real click, live deck behaviour.
+
+## Batch 26 — passes 501–520
+
+Census (rig ~/workspace/.plprobe26, census26 /
+diag26 / diag26b / diag26c): the batch-25
+queue's unprobed bench heads (the deck's art
+at press, the pane title at its own hover,
+the readout head block at device hover, the
+session rows' ink at the box's press) plus a
+fresh flat-channel sweep across the source,
+xp, news, medieval, brutal, teletext, aero
+and gloss bands. Evidence discipline (two
+contaminations caught, three redesigns, one
+queue item killed by its own census):
+
+- census26's B3 read (the readout head at
+  device hover) was contaminated: B2's press
+  on the pane title had left the STAT pane
+  :focus-within, so the head read pass 403's
+  keyboard glow (8px/.55) as its "rest".
+  diag26 re-probed on a clean session: true
+  rest is text-shadow none, device hover
+  (device proven hovered, readout and head
+  proven not) still none — the queue item
+  stood, pass 503 fills it.
+- census26's B4 press missed the box: the
+  session title is the box's SIBLING (batch
+  25's lesson), so pressing it never made
+  .pip-session :active, and a point scan
+  found no box surface (the single trail
+  row fills the box). diag26b seeded a
+  3-entry pip-trail and pressed row 0: the
+  box read :active true, siblings proven
+  neither hovered nor active, and their ink
+  read flat rest — the family gap was real;
+  pass 504 fills it.
+- Three passes were redesigned on failed
+  first AFTER reads, each a cascade loss
+  with the mechanism named: 516's unscoped
+  :active lost to pass 128's strip wash
+  (0,5,1) — rescoped through
+  .counter-strip:hover; 517's unscoped
+  :active lost to pass 376's term-hover
+  glow (0,5,1) — rescoped through .term;
+  520's background line lost to pass 357,
+  which already owns the hint's ground at
+  the wrap press (the queue's "flat"
+  premise was 357's transition mid-flight)
+  — the pass was re-aimed at the one flat
+  channel left, the glow.
+- 519's first AFTER read was a probe
+  artifact, not a cascade loss: diag26c's
+  poll shows the term's shadow reaching
+  the :active value and holding — headless
+  frames trickle, so a single read at
+  +300ms can catch a transition at
+  progress ~0 (it read the hover value
+  with interpolation dust, 6.00004px).
+  after26b re-proved 516/517/519/520 with
+  poll-until-settled reads (8/8, with the
+  neighbour re-proofs 128/376/357/518).
+- Census kills (already treated / not
+  polish's): the log entry's number at
+  press (census26 read it flat; diag26's
+  clean read proved pass 446 live at
+  11px/.8 — a sequencing artifact in the
+  sweep, the pass stands); the fallout
+  entry CTA wrapper (flat itself, but its
+  child .btn carries the full state
+  family at 4168-4183); the XP tabs
+  (inactive tab hover is the work95
+  sheet's — brightness + amber ring,
+  diag26 D5; the active tab's flatness
+  is its selected state); the burst
+  (its filter is a palette-driven
+  drop-shadow whose hue migrates with
+  the wave — redeclaring filter would
+  freeze the hue; a transform-channel
+  pass is batch 27's candidate); the
+  doors .no bar and the w95 caption
+  buttons (closed territory / treated);
+  the machines row name, the OPEN line,
+  the medieval entry-no and stamp (all
+  read treated channels).
+- Ledger checks, all standing: machines
+  readout rows carry 0 focusable
+  descendants and the medieval scraps 0
+  focusables (DOM counts, census26) —
+  the focus families stay gated on owner
+  markup. Pass 287 stays CLOSED
+  (.ah-tagline count 0; TAGLINE_LINES
+  still empty by Darek's order). Doors
+  h3 0 / h2 3 — the dead h3 rules remain
+  their owners' cleanup; the pass-366
+  tab-press layering remains the device
+  owner's call.
+
+Verdicts and findings:
+
+- Deck art at press — DONE (501): the
+  cover read its hover (1.09 + handled
+  shadow) back at the press (census B1);
+  it now steps to 1.17 with a deepened
+  shadow. The deck's press family is
+  complete (481-485 + 501).
+- Pane title at own hover — DONE (502):
+  flat rest under its own hand (census
+  B2, focus-within proven false); it now
+  takes the wake's values on :hover,
+  under 461's press.
+- Readout head block at device hover —
+  DONE (503): the head's spans answered
+  in 486-488 but the block itself read
+  none (diag D1); it now glows a step
+  under the device's hand, guarded
+  :not(:hover) so 401 keeps the readout
+  itself, with 403/434 ID-scoped above.
+- Session rows at the box's press —
+  DONE (504): siblings now brighten as a
+  family to 441's hover ink while the
+  pressed row keeps 442's glow.
+- Section titles — NEW FAMILY (505-510):
+  flat in every state in all three
+  probed bands (census C). Each band's
+  title now answers band hover and band
+  press in its own register: the console
+  title in pass 437's white glow, the
+  XP caption by tracking steps, the
+  manuscript title by its amber halo
+  deepening.
+- Section notes — NEW FAMILY (511-513):
+  flat at band hover in news, medieval
+  and xp (diag D4, notes proven
+  unhovered). The news note deepens
+  toward the screed's register, the
+  medieval note takes the title's halo
+  family, the XP note gains a white
+  halo behind its structural offset.
+- Bench treated: the card index at the
+  card press (514 — it tracked on hover
+  but never lit), the card badge at the
+  press (515 — it floated at its hover
+  lift), the brutal cell at the press
+  (516), the teletext prompt at the
+  press (517), the teletext terminal's
+  shadow at hover and press (518/519 —
+  the block sat flat while its rows and
+  badges answered), the tank hint's glow
+  at the wrap press (520).
+
+Passes:
+- 501 PROVEN — deck art at deck press:
+  filter brightness(1.09) to 1.17,
+  box-shadow 0 4px 14px/.45 to
+  0 6px 18px rgba(0,0,0,.55); 392's
+  hover re-proven beside it.
+- 502 PROVEN — pane title at own hover:
+  #63d573/none to #7dff8a + 0 0 6px
+  rgba(125,255,138,.45) (368's wake
+  values); 461's press re-proven above.
+- 503 PROVEN — readout head at device
+  hover (readout proven unhovered):
+  text-shadow none to 0 0 6px
+  rgba(255,176,0,.4); 401's readout
+  hover burn re-proven above it.
+- 504 PROVEN — session siblings at the
+  box's press: #a9e8ae to #c9f5cd, no
+  shadow, on a seeded 3-row trail with
+  the siblings' :hover/:active proven
+  false; 442's pressed-row values
+  re-proven beside them.
+- 505 PROVEN — machines title on band
+  hover: none to 0 0 10px
+  rgba(255,255,255,.35); a fresh shadow
+  clock stated.
+- 506 PROVEN — machines title at band
+  press: to 0 0 15px rgba(255,255,255,.55).
+- 507 PROVEN — work title on band hover:
+  letter-spacing .5px to .95px; a fresh
+  tracking clock stated.
+- 508 PROVEN — work title at band press:
+  to 1.3px.
+- 509 PROVEN — study title on band
+  hover: halo 0 0 14px rgba(255,170,40,.45)
+  to 0 0 18px rgba(255,170,40,.65); a
+  fresh shadow clock stated.
+- 510 PROVEN — study title at band
+  press: to 0 0 22px rgba(255,170,40,.85).
+- 511 PROVEN — news note on band hover:
+  #526d7d to #3d5569; a fresh colour
+  clock mirrors 456's.
+- 512 PROVEN — study note on band hover:
+  none to 0 0 10px rgba(255,170,40,.35);
+  a fresh shadow clock stated.
+- 513 PROVEN — work note on band hover:
+  the navy offset gains 0 0 12px
+  rgba(255,255,255,.35) behind it, the
+  resting layer re-stated verbatim; a
+  fresh shadow clock stated.
+- 514 PROVEN — card index at card press:
+  text-shadow none to 0 0 7px
+  rgba(37,107,30,.5); the clock re-state
+  preserves the owner's tracking clock;
+  the hover tracking (1.5px) re-proven.
+- 515 PROVEN — card badge at card press:
+  box-shadow 0 4px 8px/.45 to
+  0 7px 14px rgba(0,16,64,.55); the
+  hover lift re-proven.
+- 516 PROVEN (redesigned) — brutal cell
+  at press: pass 128's wash to inset
+  0 0 0 999px rgba(255,255,255,.1),
+  scoped through the strip's hover;
+  128's wash re-proven at hover in
+  after26b.
+- 517 PROVEN (redesigned) — teletext
+  prompt at press: 376's 7px/.45 to
+  0 0 11px rgba(0,255,0,.7), scoped
+  through the term; 376 re-proven.
+- 518 PROVEN — teletext terminal on
+  hover: box-shadow 0 4px 14px/.18 to
+  0 6px 20px rgba(18,48,63,.32); a fresh
+  shadow clock stated.
+- 519 PROVEN — teletext terminal at
+  press: to 0 8px 26px
+  rgba(18,48,63,.45) (settled reads,
+  after26b; diag26c's poll shows the
+  value reached and held).
+- 520 PROVEN (re-aimed) — tank hint's
+  glow at the wrap press: 22px/.5 to
+  0 0 30px rgba(64,171,216,.65); pass
+  357's ground flash (.95) re-proven in
+  the same read.
+
+Reduced motion: the batch's nine new
+clocks (the three sec-titles, the three
+sec-notes, the card index, the teletext
+term and prompt) joined the RM
+transition kill list, and two standing
+clocks the batch rides (the card badge,
+the brutal cell) were added beside
+them — they were missing from every
+kill list. Live RM-emulated reads prove
+all eleven at 0s while 505's glow still
+applies instantly (after26). The rest
+ride standing entries (.cdf-art, the
+pane title, the readout head, the
+session rows, the tank hint).
+
+## Continuation state — after batch 26
+- Next pass number: 521.
+- Suites on the edited tree at ship:
+  polish-loop 867/0 (846 base + 21 new
+  checks for 501-520 incl. the RM entry),
+  harness2 249/0, harness3 41/0,
+  home-polish 29/29, bg 61/61, tank
+  11/11, work95 29/0. AFTER proof:
+  after26 30/34 with the four press
+  reads (516/517/519/520) superseded by
+  after26b 8/8 (settled reads, neighbour
+  re-proofs included).
+- Batch 27 candidate queue, ranked:
+  1. Machines/scrap focus families —
+     still gated on owner markup (row
+     anchors/tabindex; a focusable per
+     scrap). Check the DOMs first;
+     ledgered specs stand.
+  2. Pass 287 reopens only if Darek
+     repopulates TAGLINE_LINES.
+  3. Dead-selector coordinated cleanup
+     (pass3.css:390/391/964,
+     section-sheen-fix.css:43) — with
+     those sheets' owners, not from
+     polish files. web2.css:451 is alive
+     (fallout door headings) — do not let
+     a cleanup pass sweep it.
+  4. The study.html heading retag — the
+     study lane's, plan ledgered in
+     batch 19.
+  5. The era-doors .no bar and the door
+     cards' headings stay closed
+     territory while the sheen fix
+     stands.
+  6. The Pip-Boy tab press layering
+     (pass 366 vs pipboy.css load order)
+     — the device owner's call, ledgered
+     since batch 24.
+  7. Unprobed bench for 27: the gloss
+     kicker at band hover (flat in
+     census26 C — white .8 ink, 4.08px
+     tracking, no state); the burst on
+     the transform channel (its filter
+     is palette-driven — a scale/rotate
+     step on hover is the safe channel,
+     if its standing animation leaves
+     room); the gloss band's btn-green /
+     btn-yellow at focus-visible (the
+     hand states are pass 5's; the
+     keyboard channel was not probed);
+     the source readout's .blink at the
+     row press (hover treated by the
+     owner; its press read changed only
+     the shadow — re-probe cleanly); the
+     sec-head .sec-note in the fallout
+     band at band hover (the fallout
+     band's own note was not in diag
+     D4's set); the doors band's door
+     body text at door press (pass 82's
+     hanging indent is static; the
+     press channel is unprobed).
+  8. Lived checks remain Darek's: true
+     390px widths, real mouse sweeps,
+     press feel, the swap flash's feel
+     on a real click, live deck behaviour.
+
+## Batch 27 — passes 521–540
+
+Census (rig ~/workspace/.plprobe27, census27 /
+diag27 / diag27b / diag27c, after27 /
+after27b): the batch-26 continuation's
+unprobed bench (the gloss kicker at band
+hover, the burst on the transform channel,
+the gloss buttons at :focus-visible, the
+source readout's .blink at the row press,
+the fallout band's sec-note, the doors
+band's door body text at door press) plus
+the fallout and news sec-titles, the four
+sec-notes at band press, and the stat and
+card press families. Evidence discipline
+(three contaminations/artifacts caught, one
+queue item killed by an owner's deliberate
+design, one pass redesigned on a failed
+AFTER read):
+
+- The burst queue item is KILLED, not
+  filled: the badge is display:none under
+  t-gloss (xmb-ui.css:136 — the XMB lane's
+  deliberate call, its comment: "the
+  rotating starburst badge has no XMB
+  analogue: negative space wins"). Its rect
+  reads 0x0, no grid point hit-tests to it,
+  and passes 31/41's filter family is inert
+  under this theme. A transform pass would
+  be a phantom; the two slots went to the
+  stat figure (536) and the card line
+  (538/539 bench).
+- census27's blink "rest" sample (opacity
+  0 / paused, six of six) was an off-screen
+  artifact: the readout had never been
+  scrolled into view, so w2-blink had not
+  started. diag27's in-view samples
+  alternate 1/0 running — the blink blinks.
+  The family's real gap was narrower than
+  the queue's framing: at its own row's
+  press the block flared only by
+  inheritance from the .val's press rule;
+  pass 525 gives it a burn of its own.
+- diag27's stat reads were taken with
+  focus held in the gloss band (that
+  probe never blurred the reroll), so the
+  stat figure's and source line's "rest"
+  glows were the :focus-within states
+  (passes 243/246), not rest. after27's
+  blurred plain-hover reads are the clean
+  ones; 536/537 are written and commented
+  against the corrected mechanism, and
+  after27b re-proved 246 under a
+  deliberate focus-within (the borrowed
+  azure returns exactly as pass 246
+  promises).
+- after27's first band-point helper
+  failed three re-proofs (505/496) and
+  two new passes (527/529): the point was
+  never verified, and pass 32's smooth
+  scroll drifts a mid-flight rect — the
+  fallout hover reads passed while its
+  press read no :active anywhere, and the
+  machines point missed the band
+  outright. after27b's verified point
+  (rect polled until stable, hit-tested
+  inside the band, the band's own
+  :hover/:active asserted at each state)
+  passes all five: the CSS was never
+  wrong. 523's first read was the
+  batch-26 artifact again — a single read
+  caught the focus transition at progress
+  ~0 (a transparent 0px third shadow
+  layer); settled reads pass both
+  buttons.
+- Pass 540 was redesigned on its first
+  AFTER read: the glow landed but the ink
+  held at the hover's #0b76c4 — the
+  standing hover rule carries color
+  !important (it answers pass3's locked
+  resting ink at its line 417), so the
+  press declaration carries !important
+  too. after27b passes it.
+
+Queue verdicts:
+
+1. Gloss kicker at band hover — DONE
+   (521 ink, 522 press burn + tracking).
+   Flat in all four states in census27 A
+   (white .8, the XMB grounding pair,
+   4.08px tracking).
+2. Burst on the transform channel —
+   KILLED (owner's display:none, above).
+3. Gloss btn-green / btn-yellow at
+   :focus-visible — DONE (523/524). The
+   diagnosis deepened the item: since
+   the section-header restyle the CTAs
+   are XMB rows, and that sheet's base
+   rule (0,4,1, loaded later) killed pass
+   101's rim shadow and pass 5's
+   box-shadow family on order at a tie —
+   the buttons' live hand states are the
+   XMB colour + text-glow, and pass 5's
+   transform survived alone. The passes
+   work in the live register: the lift
+   plus a text-glow stepped past the
+   hover's, scoped through the owner's
+   own href selectors at (0,6,2).
+4. The source readout's .blink at the
+   row press — DONE (525), narrowed as
+   above.
+5. The fallout band's sec-note at band
+   hover — DONE (526/527).
+6. The doors band's door body text at
+   door press — DONE (530; census G held
+   pass 82's 13.3px under :active).
+7. Bench — DONE: the fallout sec-title
+   (528/529, its five-layer CRT stack
+   flat in every state), the news
+   sec-title (531/532, flat #191713, no
+   shadow), the news/study/work sec-notes
+   at band press (533/534/535 — each read
+   its hover value back under :active in
+   census H; the machines note's press
+   was already pass 496, re-proven), the
+   stat figure under the hand (536), the
+   stat source line at the press (537),
+   the card body line (538/539 — flat in
+   every state in diag27c), the card
+   title at the press (540).
+8. Census kills (treated / not polish's):
+   the Win95 door block at the press
+   (shadow steps back to 6px/.4 and the
+   block dips translate(2,2) — diag27b),
+   the door title at the door press
+   (inverts navy/white — diag27b), the
+   machines row name at the press (glow
+   steps 9px/.75 to 13px/.9 — diag27b),
+   the teletext fbadge at the press (the
+   hover lift returns to 0, colours hold
+   — diag27c), the brutal cell label at
+   the press (glow + a further tracking
+   step — diag27c), the card title's
+   colour at the press before 540 (read
+   the hover ink back; its shadow was
+   flat — 540 took both channels).
+9. Ledger checks (standing): machines
+   readout rows 0 focusable descendants;
+   medieval scraps 0 focusables
+   (census27 L) — both focus families
+   stay gated on owner markup. Pass 287
+   stays closed: .ah-tagline count 0,
+   TAGLINE_LINES still empty by Darek's
+   order. Doors h3 0 / h2 3 — the
+   dead-selector cleanup and the study
+   retag remain their owners'; the
+   pass-366 tab-press layering remains
+   the device owner's call.
+
+Passes:
+- 521 PROVEN — gloss kicker on band
+  hover: colour rgba(255,255,255,.8) to
+  #fff; fresh clocks stated (colour
+  .18s, shadow .2s, tracking .22s).
+- 522 PROVEN — kicker at band press:
+  letter-spacing 4.08px to 4.7px; the
+  XMB grounding pair restated verbatim
+  plus 0 0 22px rgba(140,210,255,.45).
+- 523 PROVEN — btn-green at
+  :focus-visible: transform none to
+  translateY(-1px); text-shadow's glow
+  layer 16px/.55 to 22px/.75 (grounding
+  pair verbatim); the clock restate
+  adds text-shadow .2s to pass 5's pair
+  on the cta-row buttons (settled
+  reads, after27b).
+- 524 PROVEN — btn-yellow at
+  :focus-visible: the same lift and
+  glow step, mailto-scoped (settled
+  reads, after27b).
+- 525 PROVEN — the blink at its row's
+  press: colour inherits #e8e8e8 to its
+  own #ffa040, text-shadow none to
+  0 0 9px rgba(255,102,0,.85); 336's
+  hold re-proven in the same read
+  (opacity 1 while pressed); a fresh
+  ink clock stated on the block.
+- 526 PROVEN — fallout note on band
+  hover: colour #5cc46e to #7dff8a; the
+  CRT fringes restated verbatim, glow
+  0 0 5px/.4 to 0 0 8px rgba(125,255,
+  138,.55); fresh clocks stated.
+- 527 PROVEN — fallout note at band
+  press: colour to #a9ffc0, glow to
+  0 0 12px rgba(125,255,138,.7)
+  (verified band point, after27b).
+- 528 PROVEN — fallout title on band
+  hover: the three glow layers 8/.85,
+  22/.5, 48/.3 to 10/.9, 26/.6, 56/.38;
+  fringes verbatim; a fresh shadow
+  clock stated.
+- 529 PROVEN — fallout title at band
+  press: glow layers to 12/1, 32/.7,
+  64/.45; fringes verbatim (verified
+  band point, after27b).
+- 530 PROVEN — door body at door
+  press: pass 82's indent 13.3px to
+  18.2px (padding-left 1.3em,
+  text-indent -1.3em); 82's hover
+  re-proven beside it; 82's clock
+  carries it.
+- 531 PROVEN — news title on band
+  hover: colour #191713 to #7a1f1f;
+  fresh clocks stated (colour .18s,
+  tracking .2s).
+- 532 PROVEN — news title at band
+  press: colour to #5d1616,
+  letter-spacing .5px to .85px.
+- 533 PROVEN — news note at band
+  press: colour #3d5569 (511's hover)
+  to #2f4356; 511's hover re-proven;
+  511's clock carries it.
+- 534 PROVEN — study note at band
+  press: halo 0 0 10px/.35 (512's
+  hover) to 0 0 15px rgba(255,170,
+  40,.55); 512's hover re-proven;
+  512's clock carries it.
+- 535 PROVEN — work note at band
+  press: halo 0 0 12px/.35 (513's
+  hover) to 0 0 17px rgba(255,255,
+  255,.5), the navy offset layer
+  restated verbatim; 513's hover
+  re-proven; 513's clock carries it.
+- 536 PROVEN — stat figure under the
+  hand: text-shadow to 0 0 11px
+  rgba(11,118,196,.38) on
+  :hover:not(:active):not(:focus-
+  visible); the press burn (13px/.45)
+  re-proven above it in the same
+  session; pass 221's clock carries
+  it.
+- 537 PROVEN — stat source line at
+  the press: text-shadow to 0 0 10px
+  rgba(11,118,196,.45), outranking
+  pass 246's borrowed quarter at a tie
+  on order; the plain-hover read (the
+  XMB pair, no borrowed glow) and
+  246's focus-within read both
+  re-proven in after27b; pass 182's
+  clock carries it.
+- 538 PROVEN — card line on card
+  hover: colour #12303f to #0b2531;
+  a fresh colour clock stated.
+- 539 PROVEN — card line at card
+  press: colour to #061a24.
+- 540 PROVEN (redesigned) — card
+  title at card press: colour #0b76c4
+  to #0a5fa8 !important, text-shadow
+  none to 0 0 6px rgba(11,118,196,.35);
+  the clock restate adds text-shadow
+  to the standing colour clock; the
+  hover ink re-proven beside it.
+
+Reduced motion: the batch's six new
+clocks (the gloss kicker, the readout
+blink, the fallout title and note, the
+news title, the card line) joined the
+RM transition kill list on one line.
+The rest ride standing entries: the
+cta-row buttons under .btn, the stat
+figure and source line under their
+standing entries, the card title under
+its own, the three note presses under
+511/512/513's entries, the door body
+under pass 82's. Live RM-emulated reads
+prove all six at 0s while the fallout
+note's hover state still applies
+instantly (after27).
+
+## Continuation state — after batch 27
+- Next pass number: 541.
+- Suites on the edited tree at ship:
+  polish-loop 888/0 (867 base + 21 new
+  checks for 521-540 incl. the RM
+  entry), harness2 249/0, harness3
+  41/0, home-polish 29/29, bg 61/61,
+  tank 11/11, work95 29/0. AFTER proof:
+  after27 33/41 with the eight failures
+  superseded by after27b 15/15
+  (verified band points, settled focus
+  reads, the corrected 537 expectation,
+  246 re-proved, 540 fixed).
+- Batch 28 candidate queue, ranked:
+  1. Machines/scrap focus families —
+     still gated on owner markup (row
+     anchors/tabindex; a focusable per
+     scrap). Check the DOMs first;
+     ledgered specs stand.
+  2. Pass 287 reopens only if Darek
+     repopulates TAGLINE_LINES.
+  3. Dead-selector coordinated cleanup
+     (pass3.css:390/391/964,
+     section-sheen-fix.css:43) — with
+     those sheets' owners, not from
+     polish files. web2.css:451 is alive
+     (fallout door headings) — do not let
+     a cleanup pass sweep it.
+  4. The study.html heading retag — the
+     study lane's, plan ledgered in
+     batch 19.
+  5. The era-doors .no bar and the door
+     cards' headings stay closed
+     territory while the sheen fix
+     stands.
+  6. The Pip-Boy tab press layering
+     (pass 366 vs pipboy.css load order)
+     — the device owner's call, ledgered
+     since batch 24.
+  7. Unprobed bench for 28: the medieval
+     entry-no at the scrap press (flat
+     beyond hover in diag27c — the
+     scrap's number chip never answered
+     the push); the fallout title's
+     letter-spacing at the band press
+     (.5px in every state — the one flat
+     channel the heading has left); the
+     news title's shadow channel (none
+     in every state — a print register
+     may want a letterpress step at the
+     press, or none by design; probe
+     before deciding); the gloss
+     hero-sub at band states (body copy;
+     probe only if a register suggests
+     itself); the burst stays dead while
+     xmb-ui.css:136 stands.
+  8. Lived checks remain Darek's: true
+     390px widths, real mouse sweeps,
+     press feel, the swap flash's feel
+     on a real click, live deck behaviour.
+
+## Batch 28 — passes 541–560
+
+Census (rig ~/workspace/.plprobe28, census28 /
+diag28 / diag28b / diag28c / diag28d, after28 /
+after28b / after28c / after28d / after28e):
+the batch-27 continuation's unprobed bench —
+the medieval entry-no at the scrap press and
+the fallout title's letter-spacing at the band
+press (the two queue heads), the news title's
+shadow channel, the gloss hero-sub at band
+states — plus the machines head, the fallout
+note's tracking, the card idx/badge hover
+states, the stamp at the scrap press, the pip
+entry head/cta, the sec-note tracking channel,
+and the news buttons at :focus-visible.
+Evidence discipline (four probe artifacts
+caught and corrected; no queue item killed,
+one bench item deferred on a contradiction):
+
+- The queue's framing of the entry-no was
+  itself an artifact: diag27c's scrap-press
+  read (flat colour, a transparent 0px
+  shadow) caught passes 316/4977's
+  transitions at progress ~0. census28's
+  settled reads prove both land — the brick
+  #7c2d12 and the rust glow 0 0 10px
+  rgba(146,64,14,.6) — and the family's one
+  genuinely flat channel is the tracking
+  (1.5px in every state). 541 takes it.
+  diag27c's rest tracking (3.6px) was the
+  pl-settle animation mid-flight; the settled
+  rest is 1.5px.
+- census28's news band-press read showed
+  pass 532's values missing (hover ink back
+  under :active). diag28 re-proved 532 at
+  three press points with the band's own
+  :active asserted — #5d1616 and .85px land;
+  census28's sec-head point had not held the
+  press. 547's letterpress is written and
+  proven against the corrected mechanism.
+- diag28's news-button :focus-visible reads
+  (fv:false) were a modality artifact —
+  programmatic focus after mouse input does
+  not engage the heuristic. diag28b's real
+  Tabs first (the census27 method) read
+  fv:true on both buttons, byte-identical to
+  rest: 559/560 are real gaps, filled.
+- The pip entries live in the DATA pane
+  (.pip-log), display:none until the DATA
+  tab is clicked (diag28d): the DOM's first
+  .pip-entry reads rect 0x0, and census28's
+  B18 reads were of that hidden instance.
+  after28e opened the DATA pane and proved
+  555/556 on a visible entry. The entry
+  press could not be made :active through
+  the device in diag28, so the family is
+  built on the hover.
+- Deferral: the teletext fbadge at its own
+  press — pass 321 promises the dip back to
+  translateY(0) plus an inset shade, while
+  census28's settled press read held the
+  hover lift (-2px) and no shade. The two
+  probes contradict; the fbadge takes no
+  pass this batch and goes to the batch-29
+  bench for a dedicated diag. 553 took the
+  prompt's tracking channel instead (proven
+  at the term's centre in diag28c after
+  after28's aim point failed to hold
+  .term:active through the read).
+
+Queue verdicts:
+
+1. Medieval entry-no at the scrap press —
+   DONE (541), narrowed to the tracking
+   channel as above.
+2. Fallout sec-title letter-spacing at the
+   band press — DONE (542): .5px in every
+   state in census28, the heading's last
+   flat channel.
+3. Bench — DONE: the fallout note's
+   tracking (543), the machines title's
+   glow and tracking at the press (544/545),
+   the machines note's shadow channel
+   (546), the news title's letterpress
+   (547, the queue's probe-first item —
+   decided yes, a print register wants the
+   step), the work title's drop shadow
+   (548), the study title's tracking (549),
+   the hero-sub's grounding at the press
+   (550 — the register suggested itself
+   from the kicker's press burn above it),
+   the card idx on hover (551), the card
+   badge's ink at the press (552), the
+   teletext prompt at the terminal press
+   (553), the stamp's ring at the scrap
+   press (554), the pip entry head/cta on
+   hover (555/556), the study/work notes'
+   tracking at the press (557/558), the
+   news buttons at :focus-visible
+   (559/560).
+4. Census kills (treated / not polish's):
+   the machines row name and row val at
+   hover and press (glow and tracking step
+   through both — census28 B9/B10), the
+   pip row name (tracking on hover, glow +
+   tracking at the press — B12), the pip
+   readout name (glow on head hover, glow +
+   tracking at the head press — diag28),
+   the gloss stat label (CASE FILES —
+   tracking 1.75px to 2.2px to 2.6px
+   through rest/hover/press — diag28), the
+   brutal cell (wash + ink on hover, wash
+   step + dip at the press — B13), the
+   stamp's straighten-and-ring on hover
+   (89/201 — B11), the pip entry-no
+   (4472/4888/5342 family — diag28), the
+   teletext prompt's flip at term hover
+   (pass-17 family — B20).
+5. Ledger checks (standing): machines
+   readout rows 0 focusable descendants;
+   medieval scraps 0 focusables (census28
+   L) — both focus families stay gated on
+   owner markup. Pass 287 stays closed:
+   .ah-tagline count 0, TAGLINE_LINES
+   still empty by Darek's order. Doors
+   h3 0 / h2 3 — the dead-selector cleanup
+   and the study retag remain their
+   owners'; the pass-366 tab-press
+   layering remains the device owner's
+   call. The era-doors .no bar and the
+   door-card headings stay closed territory
+   while the sheen fix stands (the doors
+   h2's press inversion, diag27b, is the
+   owner's own).
+
+Passes:
+- 541 PROVEN — entry-no at scrap press:
+  letter-spacing 1.5px to 2.3px; 316's
+  brick and the press rust glow re-proven
+  in the same settled read; the clock
+  restate adds letter-spacing .2s to the
+  number's colour/shadow pair.
+- 542 PROVEN — fallout title at band
+  press: letter-spacing .5px to 1.15px;
+  529's press glow re-proven; the clock
+  restate adds letter-spacing .22s to
+  pass 528's shadow clock.
+- 543 PROVEN — fallout note at band
+  press: letter-spacing normal to .5px;
+  527's press ink re-proven; the clock
+  restate adds letter-spacing to 526's.
+- 544 PROVEN — machines title at band
+  press: text-shadow 0 0 10px/.35 (the
+  hover's) to 0 0 16px rgba(255,255,
+  255,.55); pass 5720's clock carries it.
+- 545 PROVEN — machines title at band
+  press: letter-spacing .5px to .95px;
+  the clock restate adds letter-spacing
+  .18s beside 5720's shadow clock.
+- 546 PROVEN — machines note at band
+  press: text-shadow none to 0 0 9px
+  rgba(255,255,255,.4); the press ink
+  (#fff, the pass at 5578) re-proven;
+  the clock restate adds text-shadow to
+  the note's colour clock.
+- 547 PROVEN — news title at band press:
+  text-shadow none to 0 1px 0 rgba(255,
+  255,255,.55), the letterpress line;
+  532's ink and tracking re-proven under
+  a verified press; the clock restate
+  adds text-shadow to 531's pair.
+- 548 PROVEN — work title at band press:
+  text-shadow 1px 1px 2px rgba(0,20,
+  80,.85) to 1px 2px 4px rgba(0,20,
+  80,.95); 508's press tracking
+  re-proven; the clock restate adds
+  text-shadow to 507's tracking clock.
+- 549 PROVEN — study title at band
+  press: letter-spacing .5px to 1.05px;
+  510's press halo re-proven; the clock
+  restate adds letter-spacing to 509's.
+- 550 PROVEN — hero-sub at band press:
+  text-shadow none to the grounding pair
+  0 1px 3px rgba(3,12,26,.5) + 0 0 16px
+  rgba(140,210,255,.25); the rest read
+  re-proven clean; a fresh shadow clock
+  stated.
+- 551 PROVEN — card idx on card hover:
+  letter-spacing 1.5px to 1.95px; 514's
+  press glow re-proven; 514's tracking
+  clock carries it.
+- 552 PROVEN — card badge at card press:
+  colour rgb(29,122,53) to #135c26;
+  515's press shadow re-proven; the
+  clock restate adds colour to the
+  badge's transform/shadow pair.
+- 553 PROVEN — teletext prompt at the
+  terminal press: letter-spacing normal
+  to .04em (0.56px at its 14px); the
+  clock restate adds letter-spacing to
+  517's shadow clock (proven at the
+  term's centre, diag28c/after28d).
+- 554 PROVEN — stamp at scrap press:
+  box-shadow inset ring rgba(122,31,
+  31,.30)/14px/.16 to .5/18px/.28;
+  pass 1069's box-shadow clock carries
+  it.
+- 555 PROVEN — pip entry head on entry
+  hover: text-shadow none to 0 0 8px
+  rgba(125,255,138,.55); a fresh clock
+  stated (proven on a visible DATA-pane
+  entry, after28e).
+- 556 PROVEN — pip entry cta on entry
+  hover: colour rgb(169,232,174) to
+  #d0ffd6; a fresh colour clock stated.
+- 557 PROVEN — study note at band press:
+  letter-spacing normal to .35px; the
+  clock restate adds letter-spacing to
+  512's shadow clock.
+- 558 PROVEN — work note at band press:
+  letter-spacing normal to .3px; the
+  clock restate adds letter-spacing to
+  513's shadow clock.
+- 559 PROVEN — news btn-yellow at
+  :focus-visible: transform none to
+  translateY(-1px); box-shadow's outer
+  layer 0 4px 14px/.18 to 0 6px 18px
+  rgba(18,48,63,.28) (the inset line
+  restated verbatim); text-shadow's
+  letterpress line restated verbatim
+  plus 0 0 14px rgba(255,190,60,.5);
+  fresh clocks stated (diag28b's
+  keyboard-modality reads are the
+  BEFORE).
+- 560 PROVEN — news btn-ghost at
+  :focus-visible: box-shadow none to
+  0 0 0 2px rgba(18,48,63,.35) + 0 0
+  14px rgba(18,48,63,.18); text-shadow
+  gains 0 0 10px rgba(255,255,255,.5)
+  over its restated letterpress line;
+  fresh clocks stated.
+
+Reduced motion: the batch's three new
+clocks on elements without a standing
+entry (the hero-sub, the pip entry cta,
+the two news buttons) joined the RM
+transition kill list on one line; the
+pip entry head rides its standing RM
+entry, and every other pass rides a
+standing entry (entry-no, the fallout
+head pair, the machines head pair, the
+news title, the work title and note,
+the study title and note, the card idx
+and badge, the teletext prompt, the
+stamp). Live RM-emulated reads prove
+the eight probed clocks at 0s while
+the hero-sub's press state still
+applies instantly (after28).
+
+## Continuation state — after batch 28
+- Next pass number: 561.
+- Batch 29 candidate queue, ranked:
+  1. The teletext fbadge press
+     contradiction (pass 321's promised
+     dip + inset shade vs census28's
+     settled read of the hover lift
+     held): a dedicated diag first —
+     press each badge index, settled,
+     with the press point verified
+     inside the badge — then either a
+     repair pass or the shadow channel
+     (none in every read) as a fresh
+     pass on a proven mechanism.
+  2. Machines/scrap focus families —
+     still owner-gated, ledgered specs
+     stand.
+  3. Pass 287 — tagline-gated.
+  4. Dead-selector cleanup with the
+     sheets' owners (web2:451 excluded —
+     alive).
+  5. study.html retag — the study
+     lane's.
+  6. The era-doors .no bar and door
+     cards' headings stay closed
+     territory while the sheen fix
+     stands.
+  7. The Pip-Boy tab press layering
+     (pass 366 vs pipboy.css load
+     order) — the device owner's call,
+     ledgered since batch 24.
+  8. Unprobed bench for 29: the pip
+     entry-no at entry hover in the
+     DATA pane's visible entries (the
+     4472 family was proven on hidden
+     instances in earlier batches — a
+     visible-instance re-proof is owed
+     before any new pip pass); the
+     fallout sec-head's own furniture
+     (the head rule lines) at band
+     states; the gloss stat's plain
+     span between figure and source
+     (unclassed — a polish rule would
+     need a structural selector, judge
+     carefully); the news screed's
+     .big headline at band states; the
+     burst stays dead while
+     xmb-ui.css:136 stands.
+  9. Lived checks remain Darek's: true
+     390px widths, real mouse sweeps,
+     press feel, the swap flash's feel
+     on a real click, live deck
+     behaviour.
+
+## Batch 29 — passes 561–580
+
+Census (rig ~/workspace/.plprobe29, diag29 /
+diag29b / census29, after29 / after29b):
+the batch-28 continuation's queue head —
+the teletext fbadge press contradiction as
+a dedicated diag — then the unprobed bench:
+the pip entry-no on a visible DATA-pane
+entry, the fallout sec-head's furniture
+(the pass-53 rule lines) at band states,
+the gloss stat's unclassed middle span,
+the news screed's .big headline, and a
+fresh bench (term rows, readout rows, xp
+qv/open, pip row-no, tank hint, door btn).
+Evidence discipline (the diag resolved the
+queue head with NO pass; two after-proof
+failures were probe artifacts, two were
+real and fixed):
+
+- THE FBADGE VERDICT: pass 321 is NOT
+  broken. diag29 pressed each badge index
+  with the point verified inside the badge
+  and sampled the press as a time series:
+  badges 1/2/3 at their centres and badge
+  0 at its quarter point all engage
+  :active and settle to translateY(0) with
+  the full inset shade (0 2px 5px
+  rgba(0,0,0,.45)). census28's contrary
+  read was the rig's intermittent :active
+  non-engagement — the press never engages
+  (element _act:false while BODY reads
+  :active), seen in diag29 on badge 0's
+  centre press (5/5 samples) and on the
+  medieval .btn control in two separate
+  sessions, roughly 1 in 4 presses. No CSS
+  defect, no repair pass. The batch's
+  press proofs now retry on engagement
+  (pressRetry) instead of reading a dead
+  press as a state.
+- The wiggle lead stays UNPROVEN:
+  diag29's single wiggle sample killed
+  the badge's :active (a selection drag
+  on the span's text is the candidate
+  mechanism), but diag29b's before/after
+  user-select test was contaminated —
+  its BEFORE aim failed outright and its
+  badge-0 AFTER failed on the engagement
+  artifact above. One sample each way is
+  not a mechanism; no user-select pass
+  was taken. It goes to the batch-30
+  bench as a multi-sample diag or not
+  at all.
+- census29 B6 read the pip row-no flat
+  at row hover — an aim artifact (the
+  press key never even recorded). The
+  family is in fact complete in the
+  sheet: 4361/4362 hover 7px/.55, 4589
+  press 10px/.8. Killed as a candidate
+  before any pass was written.
+- census29 B5 (fallout door .btn) never
+  probed: the aim failed and the hover
+  read is the mouse parked elsewhere.
+  Unprobed, not flat — batch-30 bench
+  with a dedicated aim.
+- after29 572 failed on a real cascade
+  tie: section-header.css:404 sets the
+  stat label's shadow (var(--sh-xmb-
+  shadow)) at (0,5,2), loading after
+  polish-loop.css, tying 572's first
+  selector. Rescoped through .stats
+  (0,6,2) — pass 523's outrank idiom —
+  and re-proven.
+- after29 578 caught a real regression
+  the batch itself introduced: 578's
+  hover rule ties 550's press rule at
+  (0,4,1) and sits later, and a press is
+  always also a hover, so the hover
+  swallowed the press. 550's rule is
+  restated verbatim after 578's, and
+  the press re-proven. (578's first
+  rest failure was an artifact of its
+  own: the mouse parked at 12,12 sits
+  inside the gloss band, so the band
+  was :hover throughout the "rest"
+  read; after29b read rest with the
+  band scrolled away.)
+
+Queue verdicts:
+
+1. Teletext fbadge press — DIAG DONE,
+   NO PASS (above). Pass 321 stands as
+   shipped; the contradiction was a
+   probe artifact, and the shadow
+   channel the queue offered as the
+   fallback pass already exists (it is
+   321's own shade).
+2. Pip entry-no visible re-proof —
+   DONE (census29 Q2): all three DATA-
+   pane entries visible (w 1055), the
+   4472 family landing on a visible
+   instance (hover 7px/.55, press
+   11px/.8). The re-proof unlocked the
+   family's one flat channel: 571.
+3. Fallout sec-head furniture — DONE
+   and generalised: the pass-53 rule
+   (::after) read flat in ALL FIVE
+   sec-head bands (opacity .55, shadow
+   none at rest/hover/press). 561–570
+   give every band's rule a hover light
+   and a press burn in its own colour.
+4. Gloss stat middle span — DONE,
+   judged: its tracking already steps
+   with the stat (its own rules at 999/
+   5037/5203 — not inheritance); its
+   shadow held the grounding pair in
+   every state. 572 takes the shadow
+   channel only, structurally scoped.
+5. News screed .big — DONE, narrowed:
+   ink and tracking already step
+   through the band states (census29
+   Q5); the letterpress was the flat
+   channel. 573.
+6. Census kills (treated / not
+   polish's): the pip row-no family
+   (4361/4589 — B6's flat read was an
+   aim artifact); the source readout
+   row name (glow + tracking through
+   hover and press — B2); the readout
+   val's colour and glow (B2; its
+   tracking is 576); the term label's
+   hover flip and glow and the term
+   link's hover glow (B1; their press
+   channels are 574/575); the xp qv's
+   own-state life (381/382/383 — B3's
+   card-state reads were flat because
+   the qv answers its own states; its
+   flat colour is 579); the open
+   link's arrow steps (57/1672/2912 —
+   its flat ink is 580); the stat
+   figure and source line (536/537,
+   re-proven in Q4); the medieval
+   .btn's hover lift (B4 — its press
+   stays unproven, the engagement
+   artifact's other victim; no press
+   pass on it).
+7. Ledger checks (standing): markup
+   untouched this batch, so the census
+   counts stand — machines readout
+   rows 0 focusable descendants,
+   medieval scraps 0 focusables; both
+   focus families stay gated on owner
+   markup. Pass 287 stays closed:
+   .ah-tagline count 0, TAGLINE_LINES
+   empty (android-hero.js:518-519),
+   harness2's tagline:hidden(empty)
+   contract green at 249/0. The
+   dead-selector cleanup and the
+   study retag remain their owners';
+   the pass-366 tab-press layering
+   remains the device owner's call.
+
+Passes:
+- 561 PROVEN — fallout head rule on
+  band hover: opacity .55 to .82,
+  box-shadow none to 0 0 6px
+  rgba(125,255,138,.45); the shared
+  ::after clock stated (opacity +
+  box-shadow .2s; transform stays the
+  scroll var's, untransitioned).
+- 562 PROVEN — fallout head rule at
+  band press: opacity 1, shadow
+  0 0 11px rgba(125,255,138,.7).
+- 563 PROVEN — machines head rule on
+  band hover: .82, 0 0 6px
+  rgba(255,102,0,.45).
+- 564 PROVEN — machines head rule at
+  band press: 1, 0 0 11px
+  rgba(255,102,0,.7).
+- 565 PROVEN — work head rule on band
+  hover: .82, 0 0 6px rgba(29,78,158,.5).
+- 566 PROVEN — work head rule at band
+  press: 1, 0 0 11px rgba(29,78,158,.78).
+- 567 PROVEN — news head rule on band
+  hover: .82, 0 0 6px rgba(122,31,31,.45).
+- 568 PROVEN — news head rule at band
+  press: 1, 0 0 11px rgba(122,31,31,.7).
+- 569 PROVEN — study head rule on band
+  hover: .82, 0 0 6px rgba(143,52,29,.45).
+- 570 PROVEN — study head rule at band
+  press: 1, 0 0 11px rgba(143,52,29,.7).
+- 571 PROVEN — pip entry-no at entry
+  press: letter-spacing 1px to 1.7px;
+  the 4472 hover glow and 4888 press
+  glow re-proven on the visible entry
+  in the same reads; the clock restate
+  adds letter-spacing .18s.
+- 572 PROVEN — stat label at stat
+  press: text-shadow gains 0 0 10px
+  rgba(11,118,196,.4) over the
+  grounding pair restated verbatim;
+  scoped through .stats to outrank
+  section-header:404; the clock
+  restate adds text-shadow .2s to
+  pass 5037's.
+- 573 PROVEN — screed .big at band
+  press: text-shadow 0 1px 0
+  rgba(255,255,255,.85) gains 0 0 14px
+  rgba(122,31,31,.35); the clock
+  restate adds text-shadow .18s to
+  pass 5315's pair.
+- 574 PROVEN — term label at row
+  press: text-shadow 0 0 7px
+  rgba(0,255,0,.45) to 0 0 12px
+  rgba(0,255,0,.7); pass 356's clock
+  carries it.
+- 575 PROVEN — term link at row
+  press: letter-spacing normal to
+  .05em; the clock restate adds
+  letter-spacing .15s.
+- 576 PROVEN — readout val at row
+  press: letter-spacing normal to
+  .5px; the clock restate adds
+  letter-spacing .18s to pass 1407's.
+- 577 PROVEN — tank hint at wrap
+  hover: opacity .82 to 1; the clock
+  restate adds opacity .3s. Wrap
+  chrome only.
+- 578 PROVEN — hero-sub on band
+  hover: text-shadow none to 0 1px
+  2px rgba(3,12,26,.35) + 0 0 10px
+  rgba(140,210,255,.18); 550's press
+  restated verbatim after it and
+  re-proven (the tie fix, above);
+  550's clock carries it.
+- 579 PROVEN — qv at its own press:
+  colour rgb(18,48,63) to #0a5fa8;
+  pass 381's colour clock carries it.
+- 580 PROVEN — open link at card
+  press: colour rgb(37,107,30) to
+  #1c5417; pass 4303's colour clock
+  carries it.
+
+Reduced motion: the batch's two new
+clocks on elements without a standing
+entry (the sec-head ::after, the term
+li a) joined the RM transition kill
+list on the closing lines; every other
+pass rides a standing entry (entry-no,
+the stat span, the screed p via
+.screed p, the val, the tank-hint,
+the hero-sub, the qv, the open). Live
+RM-emulated reads prove the rule and
+li-a clocks at 0s (after29).
+
+## Continuation state — after batch 29
+- Next pass number: 581.
+- Batch 30 candidate queue, ranked:
+  1. The fallout door .btn at door
+     states — census29 B5 never probed
+     it (aim failure); a dedicated aim
+     first, then its flat channels if
+     any. Its rest state is rich
+     (chromatic stack + amber glow), so
+     judge whether it needs anything.
+  2. The fbadge wiggle/selection lead —
+     only as a multi-sample diag (five
+     wiggle presses per badge, clean
+     aims); if the mechanism proves,
+     the user-select pass; if not, the
+     lead dies in the log.
+  3. The medieval .btn press — the
+     engagement artifact's other
+     victim; a dedicated diag with
+     engagement-verified presses before
+     any press pass on it. Its hover
+     channels (colour, tracking,
+     text-shadow) are separately
+     provable and unprobed as a set.
+  4. Machines/scrap focus families —
+     still owner-gated, ledgered specs
+     stand.
+  5. Pass 287 — tagline-gated.
+  6. Dead-selector cleanup with the
+     sheets' owners (web2:451 excluded —
+     alive).
+  7. study.html retag — the study
+     lane's.
+  8. The era-doors .no bar and door
+     cards' headings stay closed
+     territory while the sheen fix
+     stands.
+  9. The Pip-Boy tab press layering
+     (pass 366 vs pipboy.css load
+     order) — the device owner's call,
+     ledgered since batch 24.
+  10. Unprobed bench for 30: the pip
+     entry's own press on the visible
+     entries beyond the no (the head
+     and cta at entry press — 555/556
+     built the hover only, diag28
+     could not engage the entry press;
+     pressRetry now exists); the
+     gloss stat's div-stat (idx 3)
+     label under 572 (proven on the
+     button stat; the div stat's
+     :active engaged in census29 Q4,
+     so its label should ride — a
+     one-read confirmation); the
+     burst stays dead while
+     xmb-ui.css:136 stands.
+  11. Lived checks remain Darek's:
+     true 390px widths, real mouse
+     sweeps, press feel, the swap
+     flash's feel on a real click,
+     live deck behaviour.
+
+## Batch 30 — passes 581–600
+
+Census (rig ~/workspace/.plprobe30, diag30 /
+diag30b / census30, after30 / after30b):
+the batch-29 continuation's queue —
+the fallout door .btn with a dedicated
+aim, the fbadge wiggle lead as a
+multi-sample diag, the medieval .btn
+press diag, the pip entry head/cta at
+the entry press, the div-stat label
+confirmation under 572 — plus a fresh
+twenty-probe bench (census30 C1–C20).
+Evidence discipline (batch 29's lesson
+held throughout: every press proof
+retried on verified engagement; two
+queue items closed with NO pass; one
+after failure was a real cascade tie,
+one was a mid-flight read):
+
+- THE FBADGE WIGGLE LEAD DIES. diag30
+  ran five wiggle presses per badge
+  (twenty samples, clean aims) plus a
+  still control per badge. In all
+  twenty wiggle samples the badge held
+  :active with the full press state
+  (translateY(0) + the inset shade),
+  even in the samples where a text
+  selection demonstrably started
+  (selText non-empty, anchored in the
+  badge). Selection does not drop the
+  press. diag29's single contrary
+  sample is best explained by the
+  rig's non-engagement artifact — the
+  press never engaged in the first
+  place. No user-select pass; the lead
+  is closed, not re-queued.
+- THE MEDIEVAL .btn PRESS STAYS
+  UNPROVEN. diag30's dedicated diag:
+  hover fully proven (the lift and the
+  deepened drop land), but :active
+  never engaged in 4 attempts x 3
+  samples — 0/12, beyond the rig's
+  ~1-in-4 artifact rate, this button
+  its extreme case across two batches
+  now (diag29's control presses failed
+  the same way). No press pass was
+  taken on it, per the binding rule.
+  Its provable surface — the hover —
+  took the two ink passes (585/586).
+  The press goes to batch 31 with a
+  different engagement idea (keyboard
+  activation) or not at all.
+- THE DOOR .btn, JUDGED (diag30b).
+  diag30's first aim failed for a
+  structural reason: the doors live in
+  the pip ITEMS pane, only the
+  selected door unhidden — the aim was
+  probing display:none instances (pass
+  387's proof note records the same
+  trap). With ITEMS live, door 0
+  visible (636x348), the btn's own
+  states are fully alive: tracking
+  .26px to 1.82px, shadow and sink
+  stepping at hover and the verified
+  press. Its rest is the richest on
+  the page. The one flat channel: the
+  chromatic stack's amber bloom at the
+  DOOR's states — byte-identical at
+  door hover and the verified door
+  press. Taken as 600, one pass, no
+  more — the queue's "judge honestly"
+  honoured.
+- DIV-STAT LABEL UNDER 572 —
+  CONFIRMED, NO PASS OWED. diag30 Q5
+  pressed the div stat (idx 3) with
+  engagement verified: its label gains
+  572's blue burn (0 0 10px
+  rgba(11,118,196,.4)) and the 2.6px
+  press tracking. The one-read
+  confirmation the queue asked for.
+- PIP ENTRY HEAD/CTA PRESS — PROVEN
+  (diag30 Q4). The entry press engaged
+  on the first try through pressRetry
+  (diag28 could not engage it at all).
+  Head = hover values under the press
+  (shadow and tracking flat); cta =
+  hover ink, shadow none, tracking
+  normal. Taken as 581–584.
+- after30 ran 31/33. 597 failed on a
+  REAL cascade tie: section-header:408
+  sets the src line's .18em tracking at
+  (0,5,1) and loads later, tying the
+  pass's first selector — pass 572's
+  exact mechanism. Rescoped through
+  .stats (0,6,1) and re-proven in
+  after30b. 599's first read was a
+  mid-flight artifact (12.84px/.643 on
+  the .2s shadow clock); after30b's
+  true-settle read (40 polls) proved
+  13px/.65 exactly. Final: after30
+  31/33 + after30b 4/4.
+- census30 kills (already treated /
+  not polish's): brutal cell span
+  (colour, tracking, shadow all step —
+  C6); news screed p (573's family
+  complete — C12); machines title
+  (544/545 complete — C20); gloss src
+  colour and glow (537's family — its
+  tracking is 597); pip tab colour,
+  fill and glow (C11 — its tracking is
+  594); xp tab press and start press
+  (their own states complete — the
+  flat channels were the HOVERS,
+  taken as 589/590); the teletext
+  colophon reads null in the DOM
+  (C16 — no element to treat); the
+  pip-sb name's state selector was a
+  wrong guess (C15 aim fail — batch
+  31, selector discovery first).
+
+Queue verdicts:
+
+1. Fallout door .btn — DIAG DONE
+   (diag30b), ONE PASS (600). Its own
+   states needed nothing; the door-
+   state bloom was the flat channel.
+2. Fbadge wiggle/selection lead —
+   DIAG DONE, LEAD DEAD (above). No
+   pass; pass 321's family untouched.
+3. Medieval .btn press — DIAG DONE,
+   NO PRESS PASS (engagement never
+   verified). Hover ink passes taken
+   instead (585/586).
+4. Pip entry head/cta at entry press
+   — DONE (581–584).
+5. Div-stat label under 572 —
+   CONFIRMED (diag30 Q5), no pass.
+6. Machines/scrap focus families —
+   still owner-gated, ledgered specs
+   stand.
+7. Pass 287 — tagline-gated.
+8. Dead-selector cleanup — the
+   sheets' owners' (web2:451 excluded
+   — alive).
+9. study.html retag — the study
+   lane's.
+10. Era-doors .no bar and door-card
+    headings — closed while the sheen
+    fix stands.
+11. Pip-Boy tab press layering (pass
+    366) — the device owner's call;
+    594 took a new channel only and
+    does not touch the question.
+12. Fresh bench (census30) — DONE:
+    blink (587/588), xp tab hover
+    (589), start hover (590), kicker
+    hover (591, with 522's press
+    restated after it — the 578 tie
+    idiom), prompt press burn (592),
+    machines note tracking (593, the
+    557/558 family's missing third),
+    idx press ink (595), badge hover
+    seat (596), scrap h3 glow pair
+    (598/599).
+
+Passes:
+- 581 PROVEN — pip entry head at the
+  entry press: text-shadow 0 0 8px
+  rgba(125,255,138,.55) to 0 0 12px
+  rgba(125,255,138,.8); 555's clock
+  carries it.
+- 582 PROVEN — pip entry head at the
+  entry press: letter-spacing 1px to
+  1.7px; the clock restate adds
+  letter-spacing to 555's.
+- 583 PROVEN — pip entry cta at the
+  entry press: text-shadow none to
+  0 0 8px rgba(125,255,138,.45); the
+  clock restate adds text-shadow and
+  letter-spacing to 556's.
+- 584 PROVEN — pip entry cta at the
+  entry press: letter-spacing normal
+  to .5px; 583's clock carries it.
+- 585 PROVEN — medieval .btn on hover:
+  text-shadow none to 0 0 8px
+  rgba(255,176,0,.45); the clock
+  restate adds text-shadow and
+  letter-spacing to pass 4155's.
+- 586 PROVEN — medieval .btn on hover:
+  letter-spacing .5px to .9px; 585's
+  clock carries it.
+- 587 PROVEN — readout blink on band
+  hover: text-shadow none to 0 0 9px
+  rgba(255,255,255,.5); the pass at
+  5993's clock carries it.
+- 588 PROVEN — readout blink at the
+  band press: 0 0 14px
+  rgba(255,255,255,.75).
+- 589 PROVEN — xp tab on hover:
+  box-shadow 0 3px 7px rgba(0,25,70,.35)
+  to 0 4px 9px rgba(0,25,70,.45); the
+  pass at 1468's clock carries it.
+- 590 PROVEN — xp start on hover: the
+  rest shadow stack restated verbatim
+  plus 0 0 16px rgba(110,255,150,.4);
+  the clock restate adds box-shadow.
+- 591 PROVEN — gloss kicker on band
+  hover: the grounding pair plus
+  0 0 14px rgba(140,210,255,.25);
+  522's press shadow restated after
+  it and re-proven (the tie fix).
+- 592 PROVEN — teletext prompt at the
+  term press: text-shadow 0 0 7px
+  rgba(0,255,0,.45) to 0 0 12px
+  rgba(0,255,0,.7); the pass at
+  6374's clock carries it.
+- 593 PROVEN — machines sec-note at
+  the band press: letter-spacing
+  normal to .3px; the clock restate
+  adds letter-spacing to the pass at
+  6275's pair.
+- 594 PROVEN — pip tab at its press:
+  letter-spacing 3px to 3.6px; the
+  clock restate adds letter-spacing
+  to pass 4485's pair.
+- 595 PROVEN — xp card idx at the
+  card press: colour rgb(37,107,30)
+  to #1c5417; the clock restate adds
+  colour to the pass at 5829's pair.
+- 596 PROVEN — xp card badge on card
+  hover: box-shadow 0 4px 8px
+  rgba(0,16,64,.45) to 0 6px 12px
+  rgba(0,16,64,.5); the pass at
+  6357's clocks carry it.
+- 597 PROVEN — gloss stat src at the
+  stat press: letter-spacing 1.89px
+  to 2.35px; scoped through .stats
+  (the tie fix, above); the clock
+  restate adds letter-spacing to the
+  pass at 1558's pair.
+- 598 PROVEN — medieval scrap h3 on
+  scrap hover: text-shadow none to
+  0 0 9px rgba(146,64,14,.45); the
+  clock restate adds text-shadow to
+  the pass at 1274's pair.
+- 599 PROVEN — medieval scrap h3 at
+  the scrap press: 0 0 13px
+  rgba(146,64,14,.65) (after30b's
+  settled read).
+- 600 PROVEN — fallout door .btn on
+  door hover: the chromatic stack's
+  amber layers deepen (0 0 8px/.55 to
+  0 0 11px/.7, 0 0 20px/.3 to
+  0 0 24px/.4), fringe offsets
+  verbatim; the clock restate adds
+  text-shadow to pass 4124's pair.
+
+Reduced motion: no new RM entries —
+every batch-30 clock rides an element
+already on the kill list (pip-entry
+head/cta, medieval .btn, readout
+.blink, xp .tab, xp-start, gloss
+.kicker, teletext .prompt, source
+.sec-note, pip-tab, card .idx/.badge,
+stat .src, scrap h3, door .btn).
+Live RM-emulated reads prove the
+batch's restated clocks at 0s
+(after30: pip-tab, medBtn, doorBtn,
+head, cta, src, note all 0s).
+
+## Continuation state — after batch 30
+- Next pass number: 601.
+- Batch 31 candidate queue, ranked:
+  1. The medieval .btn press — still
+     unproven after two batches of
+     dedicated diags (0/12 samples in
+     diag30). One more idea only:
+     keyboard activation (focus the
+     button, Space/Enter, read
+     :active during the key press).
+     If that cannot prove engagement
+     either, the press is declared
+     rig-unprovable and the queue item
+     closes — no pass is ever taken
+     on it.
+  2. The pip-sb name at its row's
+     states — census30 C15's state
+     selector was a wrong guess (aim
+     fail). Discover the status-bar
+     row structure first, then probe.
+  3. The fallout door h3 tracking at
+     door states — its bloom steps at
+     door hover (pass ~131/387); its
+     letter-spacing read normal in
+     every state diag30b touched.
+     Dedicated reads on the visible
+     door (ITEMS method).
+  4. The fallout door p at door
+     states — census30 C17's aim
+     failed standalone (hidden pane);
+     its chromatic stack (4px green
+     bloom at rest) at door hover and
+     the verified door press, ITEMS
+     method.
+  5. The brutal cell b tracking at
+     the cell press — -2px in every
+     state (census30 C5); the pass
+     batch 30 judged weakest and cut
+     for 600. Colour and glow already
+     step; tracking is the flat one.
+  6. Machines/scrap focus families —
+     still owner-gated, ledgered specs
+     stand.
+  7. Pass 287 — tagline-gated.
+  8. Dead-selector cleanup with the
+     sheets' owners (web2:451 excluded
+     — alive).
+  9. study.html retag — the study
+     lane's.
+  10. The era-doors .no bar and door
+      cards' headings stay closed
+      territory while the sheen fix
+      stands.
+  11. The Pip-Boy tab press layering
+      (pass 366 vs pipboy.css load
+      order) — the device owner's
+      call, ledgered since batch 24.
+  12. The burst stays dead while
+      xmb-ui.css:136 stands.
+  13. Lived checks remain Darek's:
+      true 390px widths, real mouse
+      sweeps, press feel, the swap
+      flash's feel on a real click,
+      live deck behaviour.
+
+## Batch 31 — passes 601–620
+
+Census (rig ~/workspace/.plprobe31,
+diag31 / diag31b / census31, after31 /
+after31b): the batch-30 continuation's
+queue — the medieval .btn keyboard-
+activation diag (its last engagement
+idea), the pip-sb name with selector
+discovery first, the door h3 tracking
+and door p at door states via the
+ITEMS method, the brutal cell b press
+tracking — plus a fresh seventeen-
+probe bench (census31 D0–D16).
+Evidence discipline (the batches
+29/30 lesson held throughout: every
+press proof retried on verified
+engagement; the queue's first item
+closed with NO pass; two after
+failures were real, diagnosed, and
+fixed or re-proven):
+
+- THE MEDIEVAL .btn PRESS IS DECLARED
+  RIG-UNPROVABLE; THE QUEUE ITEM
+  CLOSES. diag31's keyboard diag, the
+  item's last idea: the button is a
+  real link (A, href study.html,
+  tabIndex 0) and focus() engages
+  :focus-visible cleanly — but Space
+  held 0/3 and Enter held 0/3, :active
+  never matched in any sample. With
+  diag30's mouse record (0/12) the
+  press has now failed three dedicated
+  diags across three mechanisms. No
+  press pass was taken or ever will be
+  on this evidence. (One rig note:
+  diag31's Enter series navigated the
+  page to study.html — Enter fires an
+  anchor's click on keydown — which
+  voided that run's Q2–Q5; they were
+  re-run clean as diag31b.) What the
+  keyboard DID prove is a flat channel
+  of its own: under :focus-visible the
+  button read byte-identical to rest.
+  Taken as 619/620 — the keyboard hand
+  now gets the button's waking state.
+- THE PIP-SB NAME, DISCOVERED. The
+  bar is .pip-statusbar (census30
+  C15's .pip-sb-row guess never
+  existed). diag31b + census31 D0:
+  the name's shadow family is complete
+  (7px/.5 at bar hover, 11px/.7 at
+  bar press, via the device rules);
+  its tracking held 1.5px in every
+  state read. Taken as 601/602 at the
+  device's states.
+- THE DOOR, READ WHOLE (diag31b,
+  ITEMS live, door press verified).
+  h3: ink and fringe step, tracking
+  normal in all three states —
+  603/604. p: ink steps at hover, the
+  stack gains its fourth layer at the
+  press, but the bloom read identical
+  at hover and tracking read normal
+  everywhere — 605 (bloom at hover,
+  press stack restated after it),
+  606/607 (tracking).
+- THE CELL FIGURE, AT LAST (diag31b,
+  cell press verified). Colour and
+  burn step; tracking held -2px in
+  every state since census30 C5.
+  Taken as 608.
+- after31 ran 37/42. 610/611 failed
+  on a REAL cascade tie: the header
+  sheet's .cta-row .reroll sets
+  letter-spacing:.05em at (0,4,1)
+  and loads later (section-header:356)
+  — pass 572's exact mechanism.
+  Rescoped through .cta-row at
+  (0,5,1); after31b re-proved both.
+  619/620's first read failed on the
+  rig, not the rules: script focus()
+  after a mouse-heavy session read
+  :focus-visible false (diag31's
+  fresh page had read it true).
+  after31b's real-Tab walk (genuine
+  keyboard modality) reached the
+  button and matched :focus-visible
+  in-read; both passes proven there.
+- census31 kills (already treated /
+  no element / no channel): brutal
+  sec-title and news entry-no and
+  source card badge and source card
+  name (null — no such elements);
+  teletext term span (its colour,
+  glow and tracking all step — the
+  prompt's family, complete); brutal
+  cell own (inverts and sinks; its
+  text channels are the b/span
+  families'); pip-list press (flat —
+  became 618); the brutal counter-
+  strip (every channel flat at band
+  hover and the verified band press,
+  BUT its letter-spacing inherits
+  into its cells, whose families are
+  treated — benched for batch 32
+  with the caution, no blunt pass);
+  the gloss CTA at band states (flat
+  — benched with the counter-strip;
+  whether a button should answer its
+  band at all is a judgment call for
+  the next census, its own states
+  are treated).
+
+Queue verdicts:
+
+1. Medieval .btn press — DIAG DONE
+   (diag31 keyboard), ITEM CLOSED as
+   rig-unprovable (above). No press
+   pass. The focus family opened in
+   its place (619/620).
+2. Pip-sb name — DISCOVERY DONE
+   (.pip-statusbar), passes taken
+   (601/602).
+3. Door h3 tracking — DONE (603/604).
+4. Door p at door states — DONE
+   (605–607).
+5. Brutal cell b press tracking —
+   DONE (608).
+6. Fresh bench (census31) — DONE:
+   readout name press tracking (609),
+   reroll tracking pair (610/611),
+   row name hover light (612), row
+   no press tracking (613), card copy
+   and rule grounds (614/615), scrap
+   copy hover warmth (616), list well
+   glow pair (617/618).
+7. Machines/scrap focus families —
+   still owner-gated, ledgered specs
+   stand.
+8. Pass 287 — tagline-gated.
+9. Dead-selector cleanup — the
+   sheets' owners' (web2:451 excluded
+   — alive).
+10. study.html retag — the study
+    lane's.
+11. Era-doors .no bar and door-card
+    headings — closed while the sheen
+    fix stands.
+12. Pip-Boy tab press layering (pass
+    366) — the device owner's call.
+13. The burst stays dead while
+    xmb-ui.css:136 stands.
+
+Passes:
+- 601 PROVEN — pip-sb name at device
+  hover: letter-spacing 1.5px to
+  1.85px; the clock restate adds
+  letter-spacing to the 4404 clock.
+- 602 PROVEN — pip-sb name at the
+  device press: to 2.2px, the shadow
+  family's own step measure.
+- 603 PROVEN — door h3 at door hover:
+  letter-spacing normal to .3px; the
+  clock restate adds letter-spacing
+  to the pass at 4139's clock.
+- 604 PROVEN — door h3 at the door
+  press: to .65px (after31's settled
+  read under the verified press).
+- 605 PROVEN — door p at door hover:
+  the green bloom layer 0 0 4px/.32
+  to 0 0 6px/.45, fringe verbatim;
+  the 4-layer press stack restated
+  after it and re-proven in the same
+  read. Clock new to the element in
+  this sheet.
+- 606 PROVEN — door p at door hover:
+  letter-spacing normal to .2px;
+  605's clock carries it.
+- 607 PROVEN — door p at the door
+  press: to .45px.
+- 608 PROVEN — brutal cell b at the
+  cell press: letter-spacing -2px to
+  -1.4px; the clock restate writes
+  the full clock (colour 2900, shadow
+  5592) plus letter-spacing; the
+  press burn re-proven beside it.
+- 609 PROVEN — readout name at the
+  row press: letter-spacing 1.1px to
+  1.5px (census31 D4: the hover's
+  step held under the verified
+  press).
+- 610 PROVEN — reroll on hover:
+  letter-spacing .8px to 1.05px;
+  scoped through .cta-row after
+  after31's tie (above); the clock
+  restate adds text-shadow and
+  letter-spacing.
+- 611 PROVEN — reroll at its press:
+  to 1.3px (after31b, rescoped).
+- 612 PROVEN — pip row name at row
+  hover: text-shadow none to 0 0 6px
+  rgba(125,255,138,.3), scoped
+  :hover:not(:active) so 5110's press
+  burn keeps the last word —
+  re-proven in the same read.
+- 613 PROVEN — pip row no at the row
+  press: letter-spacing 1px to
+  1.4px; the clock restate adds
+  letter-spacing to the 4361 clock.
+- 614 PROVEN — xp card p at card
+  hover: text-shadow none to 0 0 8px
+  rgba(37,107,30,.35); clock new to
+  the element in this sheet. Built
+  on the hover — the card press
+  stayed unproven in census31.
+- 615 PROVEN — xp card .line at card
+  hover: text-shadow none to 0 0 7px
+  rgba(18,48,63,.35); the clock
+  restate adds text-shadow to the
+  pass at 6167's clock.
+- 616 PROVEN — medieval scrap p at
+  scrap hover: text-shadow none to
+  0 0 8px rgba(146,64,14,.4); the
+  press burn (10px/.6) restated
+  after it and re-proven.
+- 617 PROVEN — pip-list at device
+  hover: box-shadow none to inset
+  0 0 18px rgba(125,255,138,.16);
+  clock new to the element in this
+  sheet.
+- 618 PROVEN — pip-list at the
+  device press: to inset 0 0 26px
+  rgba(125,255,138,.24) (census31
+  D16's press verified, every
+  channel flat).
+- 619 PROVEN — medieval .btn at
+  :focus-visible: text-shadow none
+  to 0 0 8px rgba(255,176,0,.45)
+  (585's hover light), proven by
+  after31b's real-Tab walk with
+  :focus-visible matched in-read.
+- 620 PROVEN — medieval .btn at
+  :focus-visible: letter-spacing
+  .5px to .9px (586's hover
+  measure), same proof.
+
+Reduced motion: three new clocks
+joined the kill list (door p, card
+p, pip-list — batch-31 additions to
+the transition:none group); the rest
+ride standing entries (sb-name,
+door h3, cell b, readout name,
+reroll, row name/no, card line,
+scrap p, medieval .btn). RM-emulated
+reads in after31 prove the new
+clocks at 0s with the sb-name's
+device-hover tracking still applying
+instantly.
+
+## Continuation state — after batch 31
+- Next pass number: 621.
+- Batch 32 candidate queue, ranked:
+  1. The brutal counter-strip — every
+     channel flat (census31 D2), but
+     its letter-spacing inherits into
+     treated cell families. Diag
+     first: find the strip's own text
+     or label element and treat that,
+     or find an inheritance-safe
+     channel. No blunt strip pass.
+  2. The gloss CTA at band states —
+     flat in census31 D14 while the
+     kicker and hero-sub answer the
+     band. Judge honestly whether a
+     button answers its band; if yes,
+     one channel, scoped like 610's
+     (.cta-row, (0,5,1) or above).
+  3. The XP card press — pressRetry
+     never engaged the card in
+     census31 (D3/D10 probes); 614/615
+     were built on the hover. One
+     dedicated diag aiming at the
+     card's own ground away from its
+     links (the ITEMS lesson), or the
+     card family stays hover-only and
+     the item closes.
+  4. Machines/scrap focus families —
+     still owner-gated, ledgered specs
+     stand.
+  5. Pass 287 — tagline-gated.
+  6. Dead-selector cleanup with the
+     sheets' owners (web2:451 excluded
+     — alive).
+  7. study.html retag — the study
+     lane's.
+  8. The era-doors .no bar and door
+     cards' headings stay closed
+     territory while the sheen fix
+     stands.
+  9. The Pip-Boy tab press layering
+     (pass 366 vs pipboy.css load
+     order) — the device owner's
+     call, ledgered since batch 24.
+  10. The burst stays dead while
+      xmb-ui.css:136 stands.
+  11. Lived checks remain Darek's:
+      true 390px widths, real mouse
+      sweeps, press feel, the swap
+      flash's feel on a real click,
+      live deck behaviour.
+
+## Batch 32 — passes 621–640
+
+Census (rig ~/workspace/.plprobe32,
+diag32 / diag32b / diag32c / census32,
+after32 / after32b): the batch-31
+continuation's queue — the brutal
+counter-strip diag, the gloss CTA band
+judgment, the XP card press diag — plus
+a fresh seventeen-probe bench
+(census32 E1–E17). Evidence discipline
+(the standing lessons held throughout:
+every press proof retried on verified
+engagement; selector discovery before
+any pass; the medieval .btn press item
+NOT reopened — it stays closed as
+rig-unprovable):
+
+- THE COUNTER-STRIP HAS NO TEXT OF ITS
+  OWN (diag32 A). Its child nodes are
+  four cells and whitespace; a
+  letter-spacing pass on the strip would
+  be a blunt inheritance into the cells'
+  treated b/span families — the queue's
+  caution, proven, and no such pass was
+  taken. The strip's own channels read
+  flat at band hover and the verified
+  band press in EVERY channel (diag32
+  FULL reads). Taken on the channels
+  that cannot inherit: the strip's frame
+  shadow (621 hover, 622 press) and its
+  block cursor's halo (623, band hover
+  only — the cursor's opacity read 0 in
+  the press sample, its alive-blink, so
+  a press glow is unprovable). The
+  inheritance guard was proven in
+  after32: under the band press the
+  cell figure still reads -2px and the
+  cell label 2px.
+- THE GLOSS CTA ANSWERS ITS BAND
+  (diag32 B). Both buttons read
+  byte-identical at band rest, band
+  hover and the verified band press in
+  every channel, while the kicker
+  (521/522/591) and hero-sub (550/578)
+  answer the band around them. Judgment:
+  the hero's action row answers its
+  band, in ONE channel (letter-spacing,
+  the reroll's 610/611 measures),
+  href-scoped at (0,6,2) per 523
+  (624–627).
+- THE XP CARD HAS NO OWN GROUND
+  (diag32 C). A point scan of the card's
+  face (24x32 grid) found ZERO points
+  where the card itself is the hit
+  target — its children tile it
+  completely. The press was engaged
+  through the index line (595's method,
+  the card's :active verified in-read),
+  so the card family does NOT stay
+  hover-only: under the verified press,
+  the index's tracking held its hover
+  step (628), the rule's ground held
+  615's hover value (629) and its
+  tracking read normal (630).
+- after32 ran 43/45. Both failures
+  were the rig, diagnosed not weakened:
+  the strip's hover reads starved the
+  frame clock (settled() accepted two
+  equal pre-transition reads at rest;
+  the ::after read caught the flight's
+  transparent zero). diag32c's time
+  series showed both values landing
+  within one 300ms sample and holding
+  for eleven; after32b re-proved
+  621/622/623 under pumped polling
+  (4/4). The batch-26 frame-starvation
+  note, now with a named fix: press
+  and hover proofs on clocked elements
+  poll with frames pumped.
+- census32 kills (families complete /
+  no safe channel): teletext term own
+  (its shadow steps at hover AND press
+  — E5), news screed .big (colour,
+  tracking and letterpress all step —
+  E6), source readout .val (576's
+  family complete — E7), medieval stamp
+  own (ring, glow and sink all step —
+  E8), source readout own (its orange
+  outer layer steps at band hover and
+  press — E12), medieval scrap own
+  (shadow and lift step — E13), brutal
+  cell at band states (pass 128/516's
+  wash is the whole read — E14), xp art
+  img (scale and filter step at hover
+  and press — E16), gloss stat own (E9:
+  box-shadow would draw a rectangle
+  around a transparent text block, and
+  its letter-spacing would inherit into
+  treated children — no safe channel).
+  Benched for batch 33: the news
+  btn-ghost at band states (diag32b:
+  byte-identical flat, exactly like its
+  yellow sibling before 639/640 — pair
+  symmetry owed, probed not guessed);
+  the xp rubber at card hover (E2: its
+  shadow/tracking flat but the stamp
+  rides a wobble animation, and its
+  press never engaged — hover-only
+  build or closure, decided on a
+  dedicated read); the gloss .stats
+  strip at band states (E11: every
+  channel flat at band hover and the
+  verified press — a container-channel
+  judgment, inset edge vs no pass);
+  the brutal cell span at band press
+  (diag32 A read it flat, but the strip
+  passes now own the band gesture —
+  re-probe before any cell claim).
+
+Queue verdicts:
+
+1. Brutal counter-strip — DIAG DONE
+   (diag32 A), passes taken on the
+   inheritance-safe channels only
+   (621–623). No strip letter-spacing
+   rule exists; the harness now guards
+   that.
+2. Gloss CTA at band states — JUDGED
+   YES, one channel, both buttons
+   (624–627).
+3. XP card press — DIAG DONE (diag32
+   C): no own ground exists; the press
+   proven via the index; passes taken
+   (628–630, with the title bar's pair
+   631/632 from census32 E1).
+4. Fresh bench (census32) — DONE:
+   sb-count press tracking (633),
+   sb-clock tracking pair (634/635),
+   pip-entry well glow pair (636/637),
+   term label press tracking (638),
+   news btn-yellow band pair (639/640).
+5. Medieval .btn press — CLOSED,
+   not reopened (standing).
+6. Machines/scrap focus families —
+   still owner-gated, ledgered specs
+   stand.
+7. Pass 287 — tagline-gated.
+8. Dead-selector cleanup — the
+   sheets' owners' (web2:451 excluded
+   — alive).
+9. study.html retag — the study
+   lane's.
+10. Era-doors .no bar and door-card
+    headings — closed while the sheen
+    fix stands.
+11. Pip-Boy tab press layering (pass
+    366) — the device owner's call.
+12. The burst stays dead while
+    xmb-ui.css:136 stands.
+
+Passes:
+- 621 PROVEN — counter strip at band
+  hover: box-shadow slate 4px/14px/.18
+  to 7px/22px/.3; clock new to the
+  strip in this sheet (after32b's
+  pumped read; after32's first read
+  was frame-starved, see above).
+- 622 PROVEN — counter strip at the
+  band press: to 3px/10px/.38 (proven
+  in after32 and again in after32b).
+- 623 PROVEN — the strip's block
+  cursor at band hover: box-shadow
+  none to 0 0 9px rgba(18,48,63,.55);
+  its clock stated beside 621's. No
+  press step (blink, above).
+- 624 PROVEN — gloss btn-green at band
+  hover: letter-spacing .8px to
+  1.05px; the clock restate adds
+  letter-spacing to 523's triple and
+  carries 625–627.
+- 625 PROVEN — btn-green at the band
+  press: to 1.3px.
+- 626 PROVEN — gloss btn-yellow
+  (mailto) at band hover: to 1.05px.
+- 627 PROVEN — btn-yellow at the band
+  press: to 1.3px.
+- 628 PROVEN — xp card idx at the
+  verified card press (via the idx):
+  letter-spacing 1.95px to 2.2px;
+  595's colour re-proven beside it;
+  595's clock already carries the
+  channel.
+- 629 PROVEN — xp card .line at the
+  card press: text-shadow 7px/.35 to
+  8px/.5 in its own ink.
+- 630 PROVEN — xp card .line at the
+  card press: letter-spacing normal
+  to .3px; the clock restate adds
+  letter-spacing to 615's pair.
+- 631 PROVEN — xp card .xp-name at
+  card hover: letter-spacing .4px to
+  .6px; the clock restate adds
+  letter-spacing to the pass at
+  3897's shadow clock.
+- 632 PROVEN — xp-name at the card
+  press: to .85px; its hover halo
+  holds (E1).
+- 633 PROVEN — pip-sb-count at the
+  device press: letter-spacing 2.1px
+  to 2.45px; the hover's 2.1px
+  re-proven in the same session; the
+  clock at 4924 carries the channel.
+- 634 PROVEN — pip-sb-clock at device
+  hover: letter-spacing 1.5px to
+  1.85px (601's measure); the clock
+  restate adds letter-spacing to
+  4536's shadow clock.
+- 635 PROVEN — pip-sb-clock at the
+  device press: to 2.2px (602's
+  measure).
+- 636 PROVEN — pip-entry at entry
+  hover (DATA pane, visible entry):
+  box-shadow none to inset 0 0 10px
+  rgba(125,255,138,.08); the clock
+  restate adds box-shadow to the pass
+  at 4448's background clock.
+- 637 PROVEN — pip-entry at the entry
+  press: to inset 0 0 16px/.14.
+- 638 PROVEN — teletext term li b at
+  the row press: letter-spacing .5px
+  to .85px; 574's press burn
+  re-proven beside it; the clock
+  restate adds letter-spacing to
+  pass 356's pair.
+- 639 PROVEN — news btn-yellow at band
+  hover: letter-spacing .5px to
+  .75px; the clock restate adds
+  letter-spacing to the pass at
+  6452's triple.
+- 640 PROVEN — news btn-yellow at the
+  band press: to 1px.
+
+Reduced motion: four selectors joined
+the kill list's transition group
+(counter-strip, counter-strip::after,
+card .xp-name, term li b); the rest
+ride standing entries (cta-row .btn
+under the .btn entry, sb-count and
+sb-clock, pip-entry, card idx/.line,
+news btn-yellow). RM-emulated reads
+in after32 prove the new clocks at 0s
+with the strip's band-hover shadow
+still applying instantly.
+
+## Continuation state — after batch 32
+- Next pass number: 641.
+- Batch 33 candidate queue, ranked:
+  1. The news btn-ghost at band states
+     — probed flat (diag32b), pair
+     symmetry with 639/640 owed: the
+     tracking pair at band hover/press,
+     its own clock restated (the ghost's
+     clock is its own rule, beside
+     6452's).
+  2. The xp rubber at card hover — E2's
+     flat shadow/tracking on a wobbling
+     stamp: one dedicated read to decide
+     a hover-only ground (text-shadow)
+     or closure; its press stays
+     unproven and is not required.
+  3. The gloss .stats strip at band
+     states — E11's full flat: judge a
+     container channel (an inset edge in
+     the pip-list register) against the
+     no-pass call, honestly.
+  4. The brutal cell span at band press
+     — re-probe now that 621/622 own the
+     strip's band gesture; a cell claim
+     only on a fresh flat read.
+  5. Machines/scrap focus families —
+     still owner-gated, ledgered specs
+     stand.
+  6. Pass 287 — tagline-gated.
+  7. Dead-selector cleanup with the
+     sheets' owners (web2:451 excluded
+     — alive).
+  8. study.html retag — the study
+     lane's.
+  9. The era-doors .no bar and door
+     cards' headings stay closed
+     territory while the sheen fix
+     stands.
+  10. The Pip-Boy tab press layering
+      (pass 366 vs pipboy.css load
+      order) — the device owner's
+      call, ledgered since batch 24.
+  11. The burst stays dead while
+      xmb-ui.css:136 stands.
+  12. Lived checks remain Darek's:
+      true 390px widths, real mouse
+      sweeps, press feel, the swap
+      flash's feel on a real click,
+      live deck behaviour.
+
+## Batch 33 — passes 641–660
+
+Method: dedicated diags first for
+every queue head (rig
+~/workspace/.plprobe33: diag33 for
+the ghost pair / cell span re-probe /
+stats container / rubber; census33
+F1–F18 and census33b G1–G10 for the
+fresh bench), then AFTER proof on
+the edited tree (after33 46/48, both
+failures diagnosed as the probe's own
+aim and re-proven in after33b 5/5),
+all in production computed styles,
+settled reads with frames pumped,
+every press proof retried on verified
+engagement. Selector and channel
+discovery preceded every pass; no
+pass was taken on a guessed selector
+or an unproven mechanism. The
+medieval .btn press item was NOT
+reopened — it stays closed.
+
+Queue verdicts:
+
+1. News btn-ghost band pair — DONE
+   (diag33 A re-proved diag32b fresh:
+   the ghost flat at .5px in every
+   channel at band hover and the
+   verified band press, its yellow
+   sibling stepping .75/1px beside
+   it). Pair symmetry taken at the
+   sibling's measures (641/642); the
+   clock restate stands on pass 77's
+   screed-scoped rule — the winning
+   clock at (0,4,1) over pass 560's
+   (0,3,1) — as the full union with
+   text-shadow and letter-spacing
+   added.
+2. XP rubber at card hover — DONE,
+   hover-only (diag33 D): the stamp
+   rides web2's w2-bob (3.2s); its
+   transform is animation-owned and
+   untouched. Every other channel
+   read flat at card hover and at
+   its own hover; it takes the
+   queue's named ground, a text-
+   shadow seat in its own red
+   register (645). Its press stays
+   unproven and untaken.
+3. Gloss .stats container — JUDGED
+   NO PASS, honestly (diag33 C:
+   every channel flat at band hover
+   and the verified band press;
+   padding 0, gap 8px, no border).
+   The strip is type on the hero
+   ground with no ground of its own:
+   a box-shadow would invent a
+   rectangle (pass E9's objection,
+   extended), a background would
+   invent a panel, and letter-
+   spacing would inherit into
+   treated children — barred by the
+   counter-strip rule. No safe
+   channel exists. The strip
+   answers the band press through
+   its children instead, on their
+   own flat channels (655/656).
+   The harness now guards the
+   no-pass: no box-shadow rule may
+   target the container.
+4. Brutal cell span at band press —
+   RE-PROBED, claim taken (diag33
+   B: fresh flat read at band hover
+   and the verified band press —
+   colour #526d7d, tracking 2px, no
+   shadow — now that 621/622 own
+   the strip's band gesture). The
+   label answers on its own
+   channels (643 colour at band
+   hover, 644 halo at band press),
+   guarded :not(:hover) so the
+   cell's own states keep the last
+   word; the cell figure read flat
+   beside it and takes nothing —
+   the inheritance guard holds
+   (after33b asserts the read
+   cell's own :hover/:active
+   false in the same sample).
+5. Medieval .btn press — CLOSED,
+   not reopened (standing).
+6. Machines/scrap focus families —
+   still owner-gated, ledgered
+   specs stand.
+7. Pass 287 — tagline-gated.
+8. Dead-selector cleanup — the
+   sheets' owners' (web2:451
+   excluded — alive).
+9. study.html retag — the study
+   lane's.
+10. Era-doors .no bar and door-card
+    headings — closed while the
+    sheen fix stands.
+11. Pip-Boy tab press layering
+    (pass 366) — the device owner's
+    call.
+12. The burst stays dead while
+    xmb-ui.css:136 stands.
+
+Bench (census33/33b, taken):
+reroll band pair (646/647 — flat
+in G1; the 624 judgment extended
+to the row's third element, at its
+own measures), scrap band pair
+(648/649 — flat in F8; guarded),
+pip-device band-press halo
+(650 — F10: the hover layer held
+at the press; the stack restated
+with the halo stepped), xp-btns
+card-hover light (651 — F11 flat),
+open band pair (652/653 — F12
+flat), term link band-press glow
+(654 — F14 flat), entry-no band
+pair (657/658 — G7 flat; steps
+held under 541's scrap-press
+2.3px, re-proven in after33),
+idx band pair (659/660 — G4 flat;
+guarded under 595's card-hover
+1.95px, re-proven).
+
+Census kills (families complete,
+treated in channels the census
+did not first read, or no safe
+channel): reroll own states
+(F1: tracking and shadow step at
+hover and press), news screed own
+(F2: shadow steps at band hover,
+the brick ring at band press),
+teletext term own (F3: shadow
+steps at both band states),
+teletext prompt (F4: steps at row
+hover and band press), tank frame
+(F5: the palette catch-light
+steps at wrap hover and press),
+tank glass (F6: flat in the
+census's channels, but its sheen
+background is treated by the
+302/303 line — the flat read was
+a channel miss, recorded as
+such), fallout door own (F7: the
+doors answer through their
+children; the frame's inset shade
+is the device register), pip list
+own (F9: inset glow steps at
+device hover and press), filter
+tab at band states (G2: flat, but
+the tabs are work95's furniture —
+owner territory, as batch 28
+recorded), tank wrap own (G5:
+flat; a plain container — the
+window carries the room), pip
+entry at device press (G6: flat;
+in practice the device press is
+an entry's own press, and the
+list glow already answers),
+fallout door h3 at band press
+(G8: flat; the underline draw
+stays the door hover's word),
+news btn-yellow own press (G9:
+treated — the sink, the drop and
+the tracking all step), hero h1
+at band press (F16: flat; its
+depth pair is its standing
+register — not taken, benched
+for a judgment read), card
+titles at band states (G3: flat;
+benched for a dedicated read at
+the titles' own measures).
+
+Evidence discipline: after33 ran
+46/48. Both failures were the
+rig, diagnosed not weakened:
+aiming at the brutal section's
+centre lands on a counter cell,
+so cell 2's span read its own
+cell-hover colour and cell-press
+halo while the new guards stood
+down exactly as designed (both
+guard controls passed in the same
+run). after33b re-proved 643/644
+with the band states engaged
+through cell 0 and cell 3 read,
+its own :hover/:active asserted
+false in-sample (5/5). One
+census correction is recorded
+above (F6's channel miss).
+
+Passes:
+- 641 PROVEN — news btn-ghost at
+  band hover: letter-spacing .5px
+  to .75px; the clock restate on
+  pass 77's screed rule adds
+  text-shadow and letter-spacing
+  to its union.
+- 642 PROVEN — btn-ghost at the
+  band press: to 1px.
+- 643 PROVEN — brutal cell span at
+  band hover (cells the hand is
+  not on): colour #526d7d to
+  #6d889c; its colour clock at
+  5287 carries it.
+- 644 PROVEN — cell span at the
+  band press (same guard):
+  text-shadow none to 0 0 9px
+  rgba(157,184,201,.3).
+- 645 PROVEN — xp card rubber at
+  card hover: text-shadow none to
+  0 1px 0 rgba(90,10,0,.45); fresh
+  clock.
+- 646 PROVEN — reroll at band
+  hover: letter-spacing .8px to
+  1.05px (its own hover measure);
+  the clock at 7020 carries it.
+- 647 PROVEN — reroll at the band
+  press: to 1.3px (its own press
+  measure).
+- 648 PROVEN — medieval scrap at
+  band hover (scraps the hand is
+  not on): box-shadow 0 10px 22px
+  rgba(74,47,22,.3) to 0 12px 26px
+  rgba(74,47,22,.38); the clock at
+  121 carries it.
+- 649 PROVEN — scrap at the band
+  press (same guard): to
+  0 8px 18px rgba(74,47,22,.44).
+- 650 PROVEN — pip-device at the
+  band press: the rest stack
+  restated with the outer halo
+  rgba(125,255,138,.1) 0 0 14px to
+  rgba(125,255,138,.2) 0 0 22px;
+  fresh clock.
+- 651 PROVEN — xp-btns i at card
+  hover: the rest stack restated
+  with the top light
+  rgba(255,255,255,.65) to .85;
+  fresh clock.
+- 652 PROVEN — card .open at band
+  hover: letter-spacing normal to
+  .5px; the clock restate adds
+  letter-spacing to 4303's pair.
+- 653 PROVEN — .open at the band
+  press: to .8px.
+- 654 PROVEN — teletext term li a
+  at the band press: text-shadow
+  none to 0 0 8px
+  rgba(0,255,255,.5); the clock
+  restate adds text-shadow to
+  6576's.
+- 655 PROVEN — gloss stat .src at
+  the band press (stats the hand
+  is not on): colour
+  rgba(255,255,255,.55) to .8; the
+  clock at 6854 carries it.
+- 656 PROVEN — gloss stat b at the
+  band press (stats not being
+  pressed): the depth pair
+  restated with a third layer,
+  0 0 12px rgba(11,118,196,.4);
+  the clock at 1950 carries it.
+- 657 PROVEN — medieval entry-no
+  at band hover: letter-spacing
+  1.5px to 1.7px; the clock
+  restate adds letter-spacing to
+  4976's pair.
+- 658 PROVEN — entry-no at the
+  band press: to 1.95px (541's
+  scrap-press 2.3px re-proven
+  above it).
+- 659 PROVEN — xp card idx at band
+  hover (cards the hand is not
+  on): letter-spacing .5px to
+  .75px; the clock at 6819
+  carries it.
+- 660 PROVEN — idx at the band
+  press (same guard): to 1px.
+
+Reduced motion: three selectors
+joined the kill list's transition
+group (card .rubber, card
+.xp-btns i, pip-device); the rest
+ride standing entries (btn-ghost
+and .reroll under their entries,
+cell span, scrap, card .open,
+card h3 a's neighbours, term li
+a, stat .src, stat b, entry-no,
+card .idx). RM-emulated reads in
+after33 prove the new clocks at
+0s with the ghost's band-hover
+opening and the scrap's band-
+hover shadow still applying
+instantly.
+
+## Continuation state — after batch 33
+- Next pass number: 661.
+- Batch 34 candidate queue, ranked:
+  1. Card titles at band states —
+     flat in census33b G3; a
+     dedicated read at the titles'
+     own measures (30px display
+     type: tracking steps sized to
+     the type, ink left to the
+     skins), hover/press pair if
+     the read carries it.
+  2. The reroll at :focus-visible —
+     its keyboard state unprobed;
+     the CTA buttons took theirs
+     in 523/524's family. One read:
+     proven step or closure.
+  3. The hero h1 at band press —
+     F16's flat read, judgment
+     deferred: a depth-pair step
+     or closure, decided on the
+     read, honestly.
+  4. The pip-entry at device
+     press — G6's flat read;
+     closure unless a dedicated
+     read finds the gesture real
+     (the list glow already
+     answers the device press).
+  5. Machines/scrap focus families —
+     still owner-gated, ledgered
+     specs stand.
+  6. Pass 287 — tagline-gated.
+  7. Dead-selector cleanup with the
+     sheets' owners (web2:451
+     excluded — alive).
+  8. study.html retag — the study
+     lane's.
+  9. The era-doors .no bar and door
+     cards' headings stay closed
+     territory while the sheen fix
+     stands.
+  10. The Pip-Boy tab press layering
+      (pass 366 vs pipboy.css load
+      order) — the device owner's
+      call, ledgered since batch 24.
+  11. The burst stays dead while
+      xmb-ui.css:136 stands.
+  12. Lived checks remain Darek's:
+      true 390px widths, real mouse
+      sweeps, press feel, the swap
+      flash's feel on a real click,
+      live deck behaviour.
+
+## Batch 34 — passes 661–680
+
+Method: dedicated diags first for
+every queue head (rig
+~/workspace/.plprobe34: diag34 for
+the card titles / reroll focus /
+h1 / pip entry; diag34b for the
+reroll Tab walk and the pip
+re-probe; census34 H1–H15 and
+census34b J1–J8 for the fresh
+bench; census34c for the three
+reads census34b lost when the VM
+restart killed its browser after
+J8), then AFTER proof on the
+edited tree (after34 45 pass /
+5 fail, all five failures the
+rig's own engagement mechanics —
+the Tab walk's contaminated start,
+two press points gone stale or
+off-viewport — each re-proven
+with the corrected method in
+after34b 10/10), all in production
+computed styles, settled reads
+with frames pumped, every press
+proof retried on verified
+engagement, guard controls
+asserted in-sample throughout.
+No pass was taken on a guessed
+selector or an unproven mechanism.
+The medieval .btn press item was
+NOT reopened — it stays closed.
+
+Queue verdicts:
+
+1. Card titles at band states —
+   DONE as a pair (661/662). The
+   dedicated read corrected the
+   queue's estimate: the titles
+   measure 21px at weight 900 (not
+   30px), all eleven at the link
+   blue the skins own, flat at band
+   hover and the verified band
+   press in every channel, guards
+   clean on three sampled titles
+   (0, 5, 10) read from the sec-head
+   ground. They answer in tracking
+   (.5px / .8px), ink left to the
+   skins. The clock restate stands
+   on the card-press pass's base
+   rule as the full union.
+
+2. The reroll at :focus-visible —
+   DONE as a proven step (663).
+   diag34's 70-tab walk missed it
+   (focus started contaminated);
+   diag34b's fresh walk lands on
+   the button at tab 24 and reads
+   it with the hand off: pass 141's
+   rim fires in full, the white
+   glow joins the depth pair, but
+   tracking held its resting .8px
+   while hover takes 1.05px (610).
+   The keyboard takes the hover's
+   measure, guarded :not(:active)
+   so 611's press keeps the last
+   word during a keyboard press.
+
+3. The hero h1 at band press —
+   JUDGED AND TAKEN as a single
+   press step (664). The fresh read
+   (diag34 C) re-proved F16's flat:
+   the depth pair held at rest,
+   band hover, the verified band
+   press, and the h1's own hover.
+   No hover step — the hand is over
+   the hero near-constantly, and a
+   hover change would be noise.
+   The press is the deliberate
+   gesture, the same press the
+   android answers; the headline
+   settles with it, its pair
+   deepened (.55/12px/.35/40px to
+   .7/16px/.45/48px). Fresh clock,
+   RM-killed. after34 re-proved
+   the hover holding the rest pair
+   beside the press step.
+
+4. The pip-entry at device press —
+   CLOSED, proven on a visible
+   entry. census34c D3 (and the
+   after34b re-proof on the edited
+   tree): the DATA tab clicked, a
+   visible entry read at rest, the
+   press landed on the status bar
+   (device ground, device :active
+   verified, the entry's own
+   :hover/:active false in-sample)
+   — the entry held byte-identical
+   flat in every channel while the
+   control, the pip list's inset
+   glow, stepped .16/18px to
+   .24/26px beside it. The gesture
+   is real and the list answers
+   it; the entry takes nothing.
+   The harness now carries a
+   negative check that no
+   device-press rule targets the
+   entry. (diag34's first attempt
+   and diag34b's both failed
+   mechanically — hidden-pane
+   entries at 0x0, a status-bar
+   point taken before its scroll —
+   and are recorded as rig misses,
+   not evidence.)
+
+Bench (from census34/34b/34c):
+door titles pair (665/666 — H2:
+24px Tahoma 900, flat in every
+channel; the clock restate stands
+on the 1679 union), readout
+values pair (667/668 — H3: flat;
+the 6587 clock already carries
+tracking), readout names pair
+(669/670 — H4: .4px held through
+both band states; fresh clock),
+medieval stamp seat pair
+(671/672 — H8: glyphs bare in
+every band state, transform the
+wobble's and untouched; 645's
+seat register at band hover, a
+step deeper at press; the clock
+restate stands on the 1069
+union), door body text pair
+(673/674 — H10: 13.5px, flat;
+its press family is the drawer's
+padding, not its letters; the
+clock restate stands on pass
+82's union, on p:last-of-type),
+scrap heading halo pair
+(675/676 — J1: ink held in every
+band state; guarded to unhovered
+scraps, the hovered scrap's own
+deepened ink re-proven as the
+control), card art band pair
+(677/678 — H1: filter none
+through both band states; a
+gentler grade than pass 8's,
+filter only, no scale, guarded
+:not(:hover):not(:focus-within),
+pass 8's hover grade re-proven
+above it), rubber band pair
+(679/680 — J3: stamps bare at
+band states, 645's seat re-proven
+at card hover beside them;
+guarded :not(:hover)).
+
+Census kills: pane title at band
+states (H5 — its press steps
+through the device family, its
+hover is its own at 502; no clean
+channel of its own), teletext
+prompt (H7 — steps at band hover
+and press already), card body
+text (H9 — tracking steps
+.5/.75/1 already), source blink
+(H11 — its glow steps at band
+hover and press), sb count and
+sb name (H12/H13 — the device
+family fires under the band aim;
+treated), screed paragraph and
+headline (F13/J4 — treated; J4's
+aim lands on the screed itself),
+source sec-note (J2 — brightens
+at band hover, whites with a
+glow at press; treated), door /
+term / readout boxes (J5/J7/J8 —
+the band aim lands on the
+containers themselves and their
+own shadows step; treated through
+their own states), brutal cell
+box at band press (H15 — the
+band-hover wash holds at press;
+the wash is pass 128's ground and
+516's rescope stands — benched,
+not taken), teletext alt (H14 —
+selector miss, no such element),
+fbadge at band press (census34
+H6 — its tracking sits at the
+term family's uniform .06em in
+every engaged state, five rules
+deep; a deviating press step
+would break the register —
+killed on the mechanism).
+
+Evidence discipline: after34 ran
+45/50. The five failures were
+the rig, diagnosed not weakened:
+the reroll walk started from a
+focus the release-off click had
+moved (diag34b's fresh walk hits
+tab 24); the second doors press
+would not engage after the first
+band sequence (re-proven by the
+re-aim method 666 itself used);
+the closure's status-bar point
+was read after the DATA-tab
+click had scrolled it below the
+viewport (y 920 of 900 — the
+device is re-aimed after the
+click in after34b, the point
+fresh at y 787). after34b ran
+10/10 on the same edited tree.
+census34b's browser died in a VM
+restart after J8; its three
+remaining reads were re-run as
+census34c rather than assumed.
+
+Passes:
+- 661 PROVEN — card titles at
+  band hover: letter-spacing
+  normal to .5px; the clock
+  restate on the card-press base
+  rule adds letter-spacing to
+  its union.
+- 662 PROVEN — titles at the
+  band press: to .8px.
+- 663 PROVEN — reroll at
+  :focus-visible (not :active):
+  letter-spacing .8px to 1.05px,
+  the hover's measure (610);
+  141's rim re-proven firing
+  beside it.
+- 664 PROVEN — hero h1 at the
+  band press: the depth pair
+  restated deepened, rgba(3,12,26,
+  .7) 0 2px 16px over rgba(3,12,26,
+  .45) 0 0 48px; fresh clock.
+  Band hover re-proven holding
+  the rest pair.
+- 665 PROVEN — door titles at
+  band hover: letter-spacing
+  normal to .35px; the clock
+  restate on the 1679 rule adds
+  letter-spacing to its union.
+- 666 PROVEN — door titles at
+  the band press: to .6px.
+- 667 PROVEN — readout values at
+  band hover: letter-spacing
+  normal to .3px; the clock at
+  6587 carries it.
+- 668 PROVEN — values at the
+  band press: to .55px.
+- 669 PROVEN — readout names at
+  band hover: letter-spacing
+  .4px to .55px; fresh clock.
+- 670 PROVEN — names at the band
+  press: to .7px.
+- 671 PROVEN — medieval stamp at
+  band hover: text-shadow none to
+  0 1px 0 rgba(90,10,0,.45),
+  645's seat register; the clock
+  restate on the 1069 rule adds
+  text-shadow to its union.
+- 672 PROVEN — stamp at the band
+  press: the seat to
+  rgba(90,10,0,.65).
+- 673 PROVEN — door body text at
+  band hover: letter-spacing
+  normal to .3px; the clock
+  restate on pass 82's rule adds
+  letter-spacing to its union.
+- 674 PROVEN — door text at the
+  band press: to .5px (engagement
+  re-proven in after34b).
+- 675 PROVEN — scrap headings at
+  band hover (scraps the hand is
+  not on): text-shadow none to
+  0 0 8px rgba(124,45,18,.28);
+  the clock at 6867 carries it.
+- 676 PROVEN — headings at the
+  band press (same guard): to
+  0 0 10px rgba(124,45,18,.42).
+- 677 PROVEN — card art at band
+  hover (cards the hand is not on
+  and the keyboard is not in):
+  filter none to saturate(1.05)
+  contrast(1.015); pass 8's clock
+  carries it, pass 8's hover
+  grade re-proven above it.
+- 678 PROVEN — art at the band
+  press (same guards): to
+  saturate(1.08) contrast(1.02).
+- 679 PROVEN — rubber stamps at
+  band hover (cards the hand is
+  not on): text-shadow none to
+  0 1px 0 rgba(90,10,0,.45),
+  645's seat; its clock carries
+  it.
+- 680 PROVEN — stamps at the
+  band press (same guard): the
+  seat to rgba(90,10,0,.6).
+
+Reduced motion: two selectors
+joined the kill list on fresh
+entries (hero h1, readout name);
+the rest ride standing entries
+(card h3 a, door h2 a, readout
+val, stamp, door p:last-of-type,
+scrap h3, reroll, card art img,
+rubber — each verified present in
+the block). RM-emulated reads in
+after34 prove the h1 and name
+clocks at 0s, the standing title
+and stamp clocks at 0s, the
+title's band-hover opening
+applying instantly, and the h1's
+band-press settle applying
+instantly.
+
+## Continuation state — after batch 34
+- Next pass number: 681.
+- Batch 35 candidate queue, ranked:
+  1. Gloss stat labels at band
+     states — census34c J6: flat
+     in every channel (tracking
+     1.75px held, depth pair held)
+     at band hover and the verified
+     band press; a tracking pair
+     at the label's own measures
+     (1.95px / 2.2px, the family
+     register), the figure and
+     .src guards from 655/656/
+     572 respected.
+  2. Brutal cell box at the band
+     press — census34 H15: the
+     band-hover wash (pass 128's
+     inset) holds at press; a
+     dedicated read decides
+     whether a press channel
+     exists that does not fight
+     516's rescope.
+  3. Fallout pane title at band
+     hover, re-read from ground
+     off the device (census34 H5's
+     aim landed on the device, so
+     its "band hover" was device
+     hover) — proven channel or
+     the kill stands.
+  4. Machines/scrap focus families —
+     still owner-gated, ledgered
+     specs stand.
+  5. Pass 287 — tagline-gated.
+  6. Dead-selector cleanup with the
+     sheets' owners (web2:451
+     excluded — alive).
+  7. study.html retag — the study
+     lane's.
+  8. The era-doors .no bar and door
+     cards' headings stay closed
+     territory while the sheen fix
+     stands.
+  9. The Pip-Boy tab press layering
+     (pass 366 vs pipboy.css load
+     order) — the device owner's
+     call, ledgered since batch 24.
+  10. The burst stays dead while
+     xmb-ui.css:136 stands.
+  11. Lived checks remain Darek's:
+     true 390px widths, real mouse
+     sweeps, press feel, the swap
+     flash's feel on a real click,
+     live deck behaviour.
+
+## Batch 35 — passes 681–700
+
+Method: dedicated diag first for
+every queue head (rig
+~/workspace/.plprobe35: diag35
+for the three heads; census35
+K1–K16 and census35b for the
+fresh bench and the reads
+census35 lost; diag35b for the
+fallout door/button DOM
+diagnosis the first AFTER run
+forced), then AFTER proof on
+the edited tree (after35 run 1:
+the 698/699 flat reads and a
+crash at the door controls, both
+diagnosed to mechanism below;
+run 2: 76 pass / 2 fail, the two
+failures the pane-title controls
+run under the wrong pane, each
+re-proven under the right one in
+after35c 5/5), all in production
+computed styles, settled reads
+with frames pumped, every press
+proof retried on verified
+engagement, guard controls
+asserted in-sample throughout.
+No pass was taken on a guessed
+selector or an unproven
+mechanism. The medieval .btn
+press item was NOT reopened —
+it stays closed.
+
+Queue verdicts:
+
+1. Gloss stat labels at band
+   states (census34c J6) — DONE
+   as a pair (681/682). diag35
+   confirmed the flat: from the
+   gloss right-edge ground (top
+   element the band's own kicker,
+   the stat's own :hover/:active
+   false in-sample) the label
+   held 1.75px and its depth pair
+   at band hover and the verified
+   band press, while its own
+   states re-proved beside it
+   (hover 2.2px, press 2.6px with
+   pass 572's blue burn). The
+   band takes the steps below
+   the stat's own: 1.95px at
+   hover, 2.2px at press, on
+   572's clock.
+
+2. Brutal cell box at the band
+   press (census34 H15) — A
+   PRESS CHANNEL EXISTS, DONE
+   as a single press step (683).
+   census34's band-centre aim had
+   landed ON a cell (idx 2
+   flashed pass 516's white while
+   its siblings held the wash),
+   so its "holds at press" read
+   was a cell press, not a strip
+   press. diag35 found true strip
+   ground (elementFromPoint ===
+   the strip itself): pressing it
+   left all four cells at pass
+   128's .05 wash, flat. The
+   strip press now deepens the
+   unpressed cells' wash to .09;
+   the pressed cell is held out
+   by the guard and 516's flash
+   re-proved beside a sibling's
+   deepening.
+
+3. Fallout pane title at band
+   states (census34 H5) — THE
+   KILL IS LIFTED, DONE as a
+   pair (684/685). census34's aim
+   had landed on the device, so
+   its reads were device states.
+   diag35 read from the sec-head
+   ground, off the device (device
+   :hover/:active false in-sample
+   at both ground states): the
+   visible title sat flat in
+   every channel at band hover
+   and the verified band press —
+   and its tracking held 4px
+   through ALL states, its own
+   included: no rule anywhere
+   steps it. The title now opens
+   in tracking alone (4.3px /
+   4.6px), colour and glow left
+   to 502/461/368; the clock
+   restate stands on 461's rule
+   as the full union. Controls
+   re-proven in after35c: own
+   hover wakes (502), device
+   press wakes with the band
+   press's 4.6px beside it (368).
+
+Bench (from census35/35b):
+stat .src at band hover (692 —
+its press already steps at 655,
+so the hover step is scoped
+band:not(:active) and 655 keeps
+the last word), stat figure at
+band hover (693 — its press
+burn already steps at 656; the
+hover takes a fainter third
+layer on the same clock), xp
+card rule pair (686/687 — flat
+at band states; under 630's
+card-press .3px), fallout door
+line pair (688/689 — flat; under
+606/607), xp title-bar pair
+(690/691 — .4px held; under
+631/632), xp badge pair
+(694/695 — .5px held; clock
+restate on the 6357 rule), xp
+quick-view pair (696/697 — flat;
+its own states never touch
+tracking; clock restate on
+381's rule as the full union),
+fallout door button pair
+(698/699 — the resting amber
+glow steps 12px/.25 to 16px/.32
+to 20px/.4, inset restated),
+teletext row label at the band
+press (700 — press-only single
+in pass 664's shape; the label's
+band-hover step is benched to
+batch 36 so the pair is taken
+together there).
+
+Census kills: news sec-title
+(K3 — treated: 531/532 step its
+colour and tracking at band
+states and a batch-28 pass
+letterpresses it at the press),
+medieval scrap paragraph (K5 —
+treated: its tracking steps
+1.5/1.7/1.95 at band states),
+news btn-ghost (K9 — treated:
+tracking steps .5/.75/1), gloss
+CTA button and reroll (treated:
+one band rule steps both
+.8/1.05/1.3), news btn-yellow
+(treated: .5/.75/1), stat box
+(K1 — flat at band states in
+every channel, killed on the
+standing rule: its only channels
+are ground channels and the
+stats stay glassy by design; no
+invented ground, no panels),
+teletext row (K11 — killed: its
+channels are its children's,
+already taken; no blunt
+inheritance into treated
+families), K7/K10/K12/K13/K14/
+K16 (exists=0 — kills by
+absence). Benched, not killed:
+the tank wrap (census35b: the
+aero right-edge point never
+engaged .era-aero:active in
+five press tries — a rig miss,
+not evidence; re-read in batch
+36 with a working ground point)
+and the doors' first paragraph
+(doorP0: flat at band states,
+12px at 1px, but its own-state
+family was never read — only
+p:last-of-type rules exist in
+this sheet and its 1px comes
+from a skin sheet; batch 36
+takes a dedicated own-states
+read before any step is
+written).
+
+Evidence discipline: after35
+run 1 failed three checks and
+crashed, all diagnosed before
+any fix. (a) 698/699 read flat
+at the band states while their
+sibling line rule (688) fired
+in the same sample: diag35b's
+rule census found pass3.css
+line 841 locking this button's
+box-shadow with !important, so
+the passes as written were dead
+rules. The fix follows the
+program's own precedent —
+passes 137 and 333-334 carry
+!important against this exact
+lock, named in their comments;
+698/699 now hold the same
+terms, their comments amended
+to say so, and the harness
+checks updated to the shipped
+strings (the checks were wrong
+with the rules, not weakened).
+(b) The crash: the fallout doors
+live inside the Pip-Boy device's
+ITEMS pane at 0x0 until the pane
+opens (diag35b's ancestor
+chains), so the door aim
+returned null. The controls now
+open the ITEMS pane first; the
+door then aims, and 606/607
+re-proved on it. (c) Run 2's two
+failures were the pane-title
+controls run after that pane
+switch: 502/368 are scoped to
+the active pane's title, and
+idx 0's pane was hidden by
+then. after35c re-ran both
+under diag35's conditions
+(STAT pane, the default) — 5/5.
+census35's gloss triple was
+lost to a ground miss (the
+gloss band has no .sec-head, so
+its ground read null) and was
+recovered in census35b rather
+than assumed.
+
+Passes:
+- 681 PROVEN — stat labels at
+  band hover: letter-spacing
+  1.75px to 1.95px, guarded off
+  the stat the hand is on; 572's
+  clock carries it.
+- 682 PROVEN — labels at the
+  band press: to 2.2px; the
+  stat's own press (2.6px +
+  burn) re-proven above it.
+- 683 PROVEN — brutal cells at
+  the strip press: the paper
+  wash deepens .05 to .09 on
+  all four cells from true strip
+  ground; the pressed cell's
+  white flash (516) re-proven
+  with a sibling deepened
+  beside it.
+- 684 PROVEN — pane title at
+  band hover: letter-spacing
+  4px to 4.3px from ground off
+  the device; the clock restate
+  on 461's rule adds
+  letter-spacing to its union.
+- 685 PROVEN — title at the
+  band press: to 4.6px; 368's
+  device-press wake re-proven
+  firing with the 4.6px beside
+  it (after35c).
+- 686 PROVEN — xp card rule at
+  band hover: letter-spacing
+  normal to .2px, guarded off
+  the hovered card.
+- 687 PROVEN — card rule at the
+  band press: to .25px, under
+  630's card-press .3px
+  re-proven above it.
+- 688 PROVEN — fallout door
+  line at band hover:
+  letter-spacing normal to
+  .15px, guarded; 606's door
+  hover (.2px) re-proven on
+  the opened pane.
+- 689 PROVEN — door line at the
+  band press: to .3px, under
+  607's door press (.45px)
+  re-proven beside it.
+- 690 PROVEN — xp title bar at
+  band hover: letter-spacing
+  .4px to .55px, guarded.
+- 691 PROVEN — title bar at the
+  band press: to .7px, under
+  631/632 (.6px/.85px)
+  re-proven above it.
+- 692 PROVEN — stat source line
+  at band hover: colour
+  rgba(255,255,255,.55) to .68,
+  midway to 655's press .8,
+  which re-proved sovereign at
+  the press in the same sample.
+- 693 PROVEN — stat figure at
+  band hover: the depth pair
+  gains a faint blue burn,
+  0 0 8px rgba(11,118,196,.22);
+  656's press burn (12px/.4)
+  re-proven above it.
+- 694 PROVEN — xp card badge at
+  band hover: letter-spacing
+  .5px to .65px, guarded; the
+  clock restate on the 6357
+  rule adds letter-spacing.
+- 695 PROVEN — badge at the
+  band press: to .8px.
+- 696 PROVEN — xp quick-view at
+  band hover: letter-spacing
+  normal to .25px, guarded; the
+  clock restate on 381's rule
+  adds letter-spacing to its
+  union; 381's own hover rise
+  re-proven with letters at
+  rest.
+- 697 PROVEN — quick-view at
+  the band press: to .45px.
+- 698 PROVEN — fallout door
+  button at band hover: the
+  amber glow widens 12px to
+  16px and deepens .25 to .32,
+  inset restated, !important
+  against pass3's line-841
+  lock; a door-family shade
+  re-proven on the button at
+  door hover, not the band
+  value.
+- 699 PROVEN — door button at
+  the band press: to 20px
+  at .4 on the same terms.
+- 700 PROVEN — teletext row
+  labels at the band press:
+  text-shadow none to
+  0 0 9px rgba(0,255,255,.55),
+  press-only (band hover
+  re-proven flat), guarded off
+  the pressed row, whose own
+  burn (574) re-proved above
+  it; the standing clock at
+  7348 already carries
+  text-shadow, no restate.
+
+Reduced motion: every batch-35
+clock was already in the kill
+list by its standing group
+entry — no new entries needed.
+after35's RM section proves
+nine of the batch's clocks at
+0s under emulation, the label's
+band-hover opening applying
+instantly, and the cells' strip
+press deepening instantly.
+
+## Continuation state — after batch 35
+- Next pass number: 701.
+- Batch 36 candidate queue, ranked:
+  1. Teletext label at band
+     hover — pass 700's pair
+     partner, benched so the
+     pair is taken together:
+     a hover step under the
+     press's 9px/.55 burn, in
+     the label's own cyan.
+  2. Doors' first paragraph —
+     dedicated own-states read
+     (doorP0: flat at band
+     states, 12px at 1px from a
+     skin sheet; only
+     p:last-of-type rules exist
+     in this sheet) before any
+     band step is written.
+  3. Tank wrap re-read — with a
+     ground point that verifiably
+     engages .era-aero:active
+     (census35b's right-edge
+     point never did; rig miss,
+     not evidence).
+  4. Machines/scrap focus families —
+     still owner-gated, ledgered
+     specs stand.
+  5. Pass 287 — tagline-gated.
+  6. Dead-selector cleanup with the
+     sheets' owners (web2:451
+     excluded — alive).
+  7. study.html retag — the study
+     lane's.
+  8. The era-doors .no bar and door
+     cards' headings stay closed
+     territory while the sheen fix
+     stands.
+  9. The Pip-Boy tab press layering
+     (pass 366 vs pipboy.css load
+     order) — the device owner's
+     call, ledgered since batch 24.
+  10. The burst stays dead while
+     xmb-ui.css:136 stands.
+  11. Lived checks remain Darek's:
+     true 390px widths, real mouse
+     sweeps, press feel, the swap
+     flash's feel on a real click,
+     live deck behaviour.
+
+## Batch 36 — passes 701–720
+
+Method: dedicated diag first for
+every queue head (rig
+~/workspace/.plprobe36: diag36
+for the three heads; diag36b
+for the doors press pin-down;
+diag36c for the own-state
+controls and the news press
+re-probe; diag36d for the
+computed-transition audit the
+clock decisions needed), then
+AFTER proof on the edited tree
+(after36: 61 pass / 10 fail,
+every failure diagnosed to
+mechanism below and re-proven
+in after36b, 13/0; diag36e for
+the prompt-ink diagnosis), all
+in production computed styles,
+settled reads with frames
+pumped, every press proof
+retried on verified engagement,
+guard controls asserted
+in-sample throughout. No pass
+was taken on a guessed selector
+or an unproven mechanism. The
+medieval .btn press item was
+NOT reopened — it stays closed.
+
+Queue verdicts:
+
+1. Teletext label at band hover
+   (pass 700's pair partner) —
+   DONE as pass 701. diag36
+   confirmed the flat from true
+   footer ground: band :hover
+   engaged, no row hovered, the
+   label held its rest face
+   while 700 fired at the
+   verified band press in the
+   same sample. The pair is now
+   complete: 6px at .35 on the
+   hover under 700's 9px at .55
+   burn, the label's own cyan,
+   the hovered row guarded out
+   so 356 keeps it.
+2. Doors' first paragraph,
+   dedicated own-states read —
+   the read found the queue
+   item is the .no "SECTION 1"
+   bar itself (doorP0: white,
+   12px, tracking 1px, no
+   shadow; flat at band hover
+   AND at a verified band
+   press, diag36b, the press
+   pinned at (134,411) with
+   .era-doors:active engaged on
+   try 1 and a body-paragraph
+   sibling firing in the same
+   sample). Taken as a
+   tracking-only band pair
+   (702/703): the closed
+   territory on the era-doors
+   bars and headings covers the
+   sheen/glow family; this pair
+   touches letter-spacing only
+   — the bar's glow stack,
+   box-shadow and the pl-nopulse
+   animation are untouched —
+   and the reasoning is recorded
+   here, per the territory's
+   terms. Diag36's apparent
+   2.64px "band hover" reads
+   were pass 123 latched by
+   :focus-within after the diag
+   pressed the door's own link
+   — a rig artefact, named here
+   so it is never re-chased;
+   exactly one .era-doors band
+   exists in the served DOM.
+3. Tank wrap re-read — DONE.
+   diag36's ground scan found
+   true section ground
+   (elementFromPoint === the
+   section) engaging the band's
+   :hover/:active with the wrap
+   untouched: census35b's
+   engagement miss was its
+   point, not the family. The
+   wrap's own states proved
+   sovereign in-sample (313 at
+   wrap hover, 303 at wrap
+   press, both re-asserted in
+   the AFTER runs), and the
+   family's band pair was taken
+   on the frame's catch-light —
+   the third box-shadow
+   component, the channel the
+   family's own states move —
+   as 704/705, with the rivets'
+   filter as the second pair,
+   719/720. The glass gradient
+   was NOT taken (gradients do
+   not transition smoothly; a
+   step would jump, not dial)
+   and the hint was killed (its
+   shadow channel is a primed
+   zeroed pair — a step there
+   is not visible to a
+   designer's eye).
+
+Passes, each proven in the
+AFTER runs with its guard
+controls in-sample:
+
+701 PROVEN — the teletext
+terminal's row labels wake on
+the band hover (cyan 6px at
+.35), the hovered row held out
+for 356's green; 700 still
+sovereign at the band press.
+702/703 PROVEN — the doors'
+SECTION bar opens on the band
+hover (1.3px) and further at
+the band press (1.6px), the
+hovered door guarded out; 123
+sovereign on the hovered door
+at 2.64px in the same samples.
+704/705 PROVEN — the tank
+frame's catch-light wakes on
+the band hover (palette alpha
+.22) and deepens at the band
+press (.5), the wrap held out;
+313 (.3) and 303 (.7)
+sovereign at the wrap's own
+states beside them.
+706/707 PROVEN — the teletext
+prompt wakes on the band hover
+(green 5px at .3) and burns at
+the band press (8px at .5),
+under the term's own glow:
+376 (7px/.45) and 517 (12px/.7)
+sovereign on the worked term.
+708/709 PROVEN — the teletext
+footer badges seat on the band
+hover (0 2px 6px at .28) and
+settle at the band press
+(0 1px 3px at .42), the
+hovered/pressed badge guarded
+out for its own Ceefax flip and
+159's settle; the badge clock
+already carried box-shadow, so
+no clock was stated.
+710/711 PROVEN — the brutal
+counter figures glow on the
+band hover (blue 8px at .25)
+and deeper at the band press
+(12px at .4), the worked cell
+guarded out; 497/498's red
+register sovereign on the
+hovered/pressed cell.
+712/713 PROVEN — the fallout
+door headings open on the band
+hover (.15px) and further at
+the band press (.25px), proven
+with the Pip-Boy ITEMS pane
+opened first; the door's own
+.3px/.65px sovereign on the
+worked door.
+714/715 PROVEN — the fallout
+door numbers open on the band
+hover (1.2px) and further at
+the band press (1.45px) over
+the bar's rest 1px, the clock
+union restated (its computed
+transition carried text-shadow
+only); on the worked door the
+number's tracking holds 1px —
+its glow family only.
+716 PROVEN — the source
+console's rim deepens at the
+band press (.14) over 302's
+band-hover .09, the landing
+(:target) and the readout's
+own hover/press held out; the
+readout's own press rim (.32
+at 30px, the later restatement
+at polish-loop.css:5025)
+sovereign in-sample.
+717/718 PROVEN — the news
+screed's body paragraph opens
+on the band hover (.3px) and
+further at the band press
+(.55px), the clock union
+restated (color only before);
+the .big headline's 357 halo
+and the paragraph's own
+hover ink sovereign beside
+them. The band press was
+verified multi-point at
+(134,319) — census36's press
+point never engaged, and its
+"band press" reads were rest
+in disguise; named here as a
+rig miss, not evidence.
+719/720 PROVEN — with 704/705
+above (the rivets pair).
+
+Census kills, recorded so they
+are not re-proposed: teletext
+colophon (zero occurrences in
+the served DOM — killed by
+absence), teletext term box
+(its channels are its
+children's; the batch-35 K11
+precedent), brutal strip
+(box-shadow steps at band
+states — treated), brutal
+cell span (colour/shadow step
+— treated), source value
+(tracking steps — treated),
+source blink (shadow steps —
+treated), xp tray (flat at
+band states; benched to
+batch 37 as a re-read, not a
+step), xp rubber (treated by
+679/680), xp card art box (the
+image is treated by 677/678;
+the link box not taken), xp
+card heading link (treated),
+news screed box (flat; not
+taken), medieval stamp
+(textShadow steps — treated),
+medieval scrap heading
+(675/676 halo steps —
+treated), fallout tab stat
+(flat; the tabs are device
+furniture and their press
+layering is the device
+owner's call), gloss kicker
+(treated by 521/522; census36's
+gloss ground point sat under
+the fixed kit nav, so its
+gloss reads were invalid —
+named, not used), gloss stat
+source (692/655 — treated),
+aero glass and aero hint
+(killed above, with 704).
+
+Evidence discipline: after36's
+ten failures were each
+diagnosed before any re-proof,
+and no proof was weakened.
+(a) The source and aero
+sections' ground points landed
+at the viewport's top edge
+(y=140, y=60): the bands were
+not in fact hovered at read
+time (hover reads came back
+rest, presses never engaged).
+after36b restricted ground to
+mid-viewport and asserted the
+band's :hover in-sample before
+reading; all seven checks
+passed there. (b) The readout
+own-press control asserted an
+earlier rule's .18 rim; the
+sovereign value is .32 at 30px
+(the later restatement), and
+the control now asserts the
+true value. (c) The prompt's
+term-hover ink read black in
+diag36c and yellow in after36:
+diag36e caught both phases in
+one run (black, black, yellow)
+with focus ruled out — the ink
+rotates with the band's page
+cycle, the site's own
+behaviour; the 376 control
+asserts its own channel, the
+glow, which held 7px at .45 in
+every read.
+
+Reduced motion: two new
+kill-list entries were needed —
+the frame's and the rivets'
+clocks are new with this batch
+(body.t-gloss .era-aero
+.tank-frame and .tank-rivets,
+transition:none!important);
+every other batch-36 clock was
+already in the list by its
+standing group entry, each
+verified present (term li b,
+doors .no, prompt, fbadge,
+cell b, door h3, door .no,
+screed p). after36's RM
+section proves ten clocks at
+0s under emulation, with 701
+applying instantly at the band
+hover.
+
+Suites (edited tree): polish
+1087/0, harness2 249/0,
+harness3 41/0, home-polish
+29/29, bg 61/61, tank 11/11,
+work95 29/0.
+
+## Continuation state — after batch 36
+- Next pass number: 721.
+- Batch 37 candidate queue, ranked:
+  1. Teletext term headline at
+     band states — flat in
+     census36; its colour flip
+     is the term's own family
+     (specificity (0,5,1)), so a
+     band pair must sit under
+     it; the tracking channel
+     is free. The batch-36
+     bench item, now the head.
+  2. Fallout device band-hover
+     partner — the device's
+     band-press green glow
+     (0 0 22px at .2) exists;
+     its band hover read flat.
+     A hover step under the
+     press, if the read holds.
+  3. News screed button press
+     re-probe — its band-hover
+     tracking step is treated;
+     the press was unproven in
+     census36. Diag36c's
+     multi-point ground method
+     now applies.
+  4. XP tray re-read — flat in
+     census36; re-read from
+     verified ground before any
+     step is proposed.
+  5. Machines/scrap focus families —
+     still owner-gated, ledgered
+     specs stand.
+  6. Pass 287 — tagline-gated.
+  7. Dead-selector cleanup with the
+     sheets' owners (web2:451
+     excluded — alive).
+  8. study.html retag — the study
+     lane's.
+  9. The era-doors .no bar and door
+     cards' headings stay closed
+     territory for the sheen/glow
+     family while the sheen fix
+     stands (batch 36's
+     tracking-only pair on the
+     bar is recorded above, with
+     its reasoning).
+  10. The Pip-Boy tab press layering
+     (pass 366 vs pipboy.css load
+     order) — the device owner's
+     call, ledgered since batch 24.
+  11. The burst stays dead while
+     xmb-ui.css:136 stands.
+  12. Lived checks remain Darek's:
+     true 390px widths, real mouse
+     sweeps, press feel, the swap
+     flash's feel on a real click,
+     live deck behaviour.

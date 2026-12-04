@@ -1,0 +1,54 @@
+{
+  "errors": [],
+  "dayDrive": {
+    "medianMs": 4.1,
+    "p90Ms": 39.4,
+    "alive": 2023,
+    "draws": 30,
+    "params": {
+      "brightness": 0.701917,
+      "fresnel": 0.638971,
+      "mipBias": 1.86707,
+      "exposure": 1.05,
+      "white": 0.999878,
+      "angRot": 18.1208,
+      "ffdP1": -1.33509,
+      "scale2": [
+        3.2,
+        1.27579,
+        2.88782
+      ],
+      "pGlare": 0.201367
+    },
+    "sim": {
+      "clock": 0.10760000000000103,
+      "share": 0
+    }
+  },
+  "seqStats": [],
+  "nightDrive": {
+    "medianMs": 2.9,
+    "p90Ms": 55.4,
+    "alive": 2030,
+    "draws": 30,
+    "params": {
+      "brightness": 0.9,
+      "fresnel": 0.52,
+      "mipBias": 1.86707,
+      "exposure": 1.41,
+      "white": 0.999878,
+      "angRot": 10,
+      "ffdP1": -1.83395,
+      "scale2": [
+        3.2,
+        1.2,
+        3
+      ],
+      "pGlare": 0.159705
+    },
+    "sim": {
+      "clock": 0.1660000000000027,
+      "share": 0
+    }
+  }
+}

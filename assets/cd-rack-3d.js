@@ -15,7 +15,22 @@
    Boot contract (see cds.html): start() resolves true when the
    scene is running; any failure resolves false and the caller
    falls back to the 2D player. Reduced-motion / no-WebGL visitors
-   never reach this module. */
+   never reach this module.
+   CD-PANEL pass (2026-12-02, later): the DOM deck bar and album
+   side panel are gone. All controls live on a floating panel
+   INSIDE the room (canvas-texture screen on a furniture-scale
+   stand right of the deck, raycast buttons, camera flies to face
+   it). Boot is also instrumented: init() reports milestones on
+   window.__cdrBoot.stage so the cds.html watchdog can name the
+   step a stalled boot died on, and the data fetch is abort-timed
+   so it can never hang the boot again (see CD_PANEL_REPORT.md).
+   CD-R3 pass (2026-12-02, later still): the panel texture is
+   2048-class and the stand moved right, clear of the deck; the
+   tower speakers became an 80s veneer stack (15" sub + mains
+   with 10" woofers) whose exposed cones pump from the same
+   analyser as the window visualizer; and the rack's frame now
+   opens a full-collection library bookcase in the room (see
+   CD_ROOM_R3_REPORT.md). */
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -55,6 +70,7 @@ export function start() {
   if (!startPromise) {
     startPromise = init().catch(function (err) {
       if (window.console) console.error("CD 3D failed, falling back:", err);
+      if (window.__cdrBoot) window.__cdrBoot.error = String((err && err.message) || err).slice(0, 220);
       const s = document.getElementById("cdr3d-stage");
       if (s) s.hidden = true;
       return false;
@@ -62,6 +78,8 @@ export function start() {
   }
   return startPromise;
 }
+/* boot milestones for the cds.html watchdog */
+function bootMark(stage) { if (window.__cdrBoot) window.__cdrBoot.stage = stage; }
 
 async function init() {
   const $ = (id) => document.getElementById(id);
@@ -70,14 +88,15 @@ async function init() {
   const core = window.CDRackCore && window.CDRackCore.createPlayerCore;
   if (!stage || !mount || !core) return false;
   stage.hidden = false;
+  bootMark("module");
 
-  /* ---------------- data ---------------- */
+  /* ---------------- data ----------------
+     Fetched AFTER the renderer exists (below, just before the
+     discs are built) and abort-timed: the original boot fetched
+     first, so a never-settling fetch left an open, canvas-less
+     stage behind the veil forever. Albums default to empty and
+     the rack simply reads empty if the data never lands. */
   let albums = [];
-  try {
-    const r = await fetch("assets/cds-data.json", { cache: "no-cache" });
-    const data = r.ok ? await r.json() : { albums: [] };
-    albums = (data && data.albums) || [];
-  } catch (e) { albums = []; }
 
   /* ---------------- constants ---------------- */
   const CONSOLE_TOP = 2.2;
@@ -108,6 +127,7 @@ async function init() {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.domElement.setAttribute("aria-hidden", "true");
   mount.appendChild(renderer.domElement);
+  bootMark("renderer");
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x0d0a07);
@@ -120,6 +140,7 @@ async function init() {
 
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  bootMark("scene");
 
   /* ---------------- lights ---------------- */
   scene.add(new THREE.HemisphereLight(0x2e3c5c, 0x180f06, 0.5));
@@ -346,24 +367,130 @@ async function init() {
   rug.receiveShadow = true;
   scene.add(rug);
 
-  function towerSpeaker(x) {
+  /* ---- the speaker stack (CD-R3) ----
+     Darek's lived notes: the old towers were sunk into the
+     credenza sides (their inner edges overlapped its volume),
+     and he asked for a real 80s stack — Pioneer/Kenwood-era
+     wood-veneer cabinets, exposed drivers, a 15" sub and 10"
+     woofers, cones that pump with the music. The mains stand
+     on the FLOOR flanking the credenza with clear air between
+     (asserted in the harness); the sub is one big floor
+     cabinet centred in front of the credenza. Driver cones
+     are separate moving groups driven from the SAME analyser
+     that feeds the window visualizer (see drawViz + the loop):
+     low-band energy moves the sub most, the 10" woofers less,
+     the mids least; silence or the state-driven fallback
+     leaves every cone at rest — they never fake-pump. */
+  const veneerTex = canvasTex(512, 512, (ctx, w, h) => {
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, "#77522e"); g.addColorStop(0.5, "#654324"); g.addColorStop(1, "#54371d");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 210; i++) {
+      ctx.strokeStyle = "rgba(30,16,4," + (0.05 + Math.random() * 0.13) + ")";
+      ctx.lineWidth = 0.6 + Math.random() * 2.2;
+      ctx.beginPath();
+      const y = Math.random() * h;
+      ctx.moveTo(0, y);
+      ctx.bezierCurveTo(w * 0.3, y + 5 - Math.random() * 10, w * 0.7, y + 5 - Math.random() * 10, w, y);
+      ctx.stroke();
+    }
+    for (let i = 0; i < 46; i++) {
+      ctx.strokeStyle = "rgba(255,214,150," + (0.03 + Math.random() * 0.05) + ")";
+      ctx.lineWidth = 0.8 + Math.random() * 1.4;
+      ctx.beginPath();
+      const y = Math.random() * h;
+      ctx.moveTo(0, y); ctx.lineTo(w, y + 3 - Math.random() * 6); ctx.stroke();
+    }
+    for (let i = 0; i < 5; i++) { // a few darker knots, sparingly
+      const x = Math.random() * w, y = Math.random() * h;
+      const rg = ctx.createRadialGradient(x, y, 1, x, y, 9 + Math.random() * 10);
+      rg.addColorStop(0, "rgba(24,12,2,0.5)"); rg.addColorStop(1, "rgba(24,12,2,0)");
+      ctx.fillStyle = rg; ctx.fillRect(x - 20, y - 20, 40, 40);
+    }
+  });
+  veneerTex.wrapS = veneerTex.wrapT = THREE.RepeatWrapping;
+  const veneerMat = new THREE.MeshStandardMaterial({ map: veneerTex, roughness: 0.48, metalness: 0.05, envMapIntensity: 0.4 });
+  const baffleMat = new THREE.MeshStandardMaterial({ color: 0x17130e, roughness: 0.85, metalness: 0.05 });
+  const silverMat = new THREE.MeshStandardMaterial({ color: 0xd6d9de, metalness: 1, roughness: 0.3, envMapIntensity: 0.9 });
+  const surroundMat = new THREE.MeshStandardMaterial({ color: 0x0b0b0d, roughness: 0.92, metalness: 0 });
+  const coneMat = new THREE.MeshStandardMaterial({ color: 0x232327, roughness: 0.85, metalness: 0.05, side: THREE.DoubleSide });
+  const capMat = new THREE.MeshStandardMaterial({ color: 0x2e2e33, roughness: 0.6, metalness: 0.2 });
+
+  const drivers = []; // { cone, baseZ, kind, exc } — cone groups the loop pumps
+  const bandDrive = { sub: 0, woofer: 0, mid: 0, tSub: 0, tWoofer: 0, tMid: 0 };
+  let coneTestHold = 0; // harness hook window: hold driven targets against drawViz
+  function makeDriver(r, kind, exc) {
+    const g = new THREE.Group();
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(r, Math.max(0.03, r * 0.07), 10, 44), silverMat);
+    ring.castShadow = true;
+    g.add(ring);
+    const surround = new THREE.Mesh(new THREE.TorusGeometry(r * 0.9, r * 0.13, 10, 44), surroundMat);
+    surround.position.z = 0.01;
+    g.add(surround);
+    const cone = new THREE.Group();
+    const depth = r * 0.55;
+    const coneMesh = new THREE.Mesh(new THREE.ConeGeometry(r * 0.9, depth, 44, 1, true), coneMat);
+    coneMesh.rotation.x = -Math.PI / 2; // apex into the cabinet, rim toward the room
+    coneMesh.position.z = -depth / 2 + 0.02;
+    coneMesh.castShadow = true;
+    cone.add(coneMesh);
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(r * 0.34, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), capMat);
+    cap.rotation.x = Math.PI / 2;
+    cap.position.z = -depth + 0.03;
+    cone.add(cap);
+    g.add(cone);
+    drivers.push({ cone, baseZ: 0, kind, exc });
+    return g;
+  }
+  function badgePlate(lines, w) {
+    const t = canvasTex(256, 64, (ctx, cw, ch) => {
+      ctx.fillStyle = "#c9ccd2"; ctx.fillRect(0, 0, cw, ch);
+      ctx.fillStyle = "#26221a"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = "900 25px Arial, sans-serif";
+      ctx.fillText(lines[0], cw / 2, lines[1] ? 21 : ch / 2 + 1);
+      if (lines[1]) { ctx.font = "700 17px Arial, sans-serif"; ctx.fillText(lines[1], cw / 2, 45); }
+    });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w / 4),
+      new THREE.MeshStandardMaterial({ map: t, metalness: 0.7, roughness: 0.35, envMapIntensity: 0.7 }));
+    return m;
+  }
+  function speakerMain(x) {
     const g = new THREE.Group();
     g.position.set(x, 0, 0.7);
     scene.add(g);
-    rbox(1.15, 3.6, 1.05, 0.03, blackPlastic, 0, 1.8, 0, g);
-    const driverMat = new THREE.MeshStandardMaterial({ color: 0x2b2b30, roughness: 0.55, metalness: 0.3 });
-    const coneMat = new THREE.MeshStandardMaterial({ color: 0x17171a, roughness: 0.8, metalness: 0.1 });
-    [[0.36, 0.95], [0.20, 1.95], [0.10, 2.75]].forEach(([r, y]) => {
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.028, 8, 28), driverMat);
-      ring.position.set(0, y, 0.53);
-      g.add(ring);
-      const cone = new THREE.Mesh(new THREE.CircleGeometry(r, 28), coneMat);
-      cone.position.set(0, y, 0.525);
-      g.add(cone);
-    });
+    rbox(1.7, 3.5, 1.25, 0.04, veneerMat, 0, 1.75, 0, g);
+    box(1.56, 3.36, 0.05, baffleMat, 0, 1.75, 0.63, g, false); // front baffle
+    const woofer = makeDriver(0.56, "woofer", 0.10);
+    woofer.position.set(0, 1.02, 0.66); g.add(woofer);
+    const mid = makeDriver(0.20, "mid", 0.04);
+    mid.position.set(0, 2.12, 0.66); g.add(mid);
+    // tweeter: silver ring + dome, static (tweeters don't pump)
+    const twRing = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.024, 8, 28), silverMat);
+    twRing.position.set(0, 2.78, 0.66); g.add(twRing);
+    const twDome = new THREE.Mesh(new THREE.SphereGeometry(0.062, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), capMat);
+    twDome.rotation.x = Math.PI / 2; twDome.position.set(0, 2.78, 0.65); g.add(twDome);
+    const badge = badgePlate(["SOUNDWAVE", "SW-10 · 3-WAY"], 0.62);
+    badge.position.set(0, 0.30, 0.66); g.add(badge);
     return g;
   }
-  const speakers = [towerSpeaker(-5.85), towerSpeaker(5.85)];
+  const speakers = [speakerMain(-6.7), speakerMain(6.7)];
+
+  /* the 15" sub: one wide floor cabinet in front of the
+     credenza, driver facing the room. Foreground dressing —
+     deliberately OUT of the camera fit union (documented in
+     CD_ROOM_R3_REPORT.md); the fit boxes still expose it so
+     the harness can assert it stands on the floor. */
+  const subGroup = new THREE.Group();
+  subGroup.position.set(0, 0, 2.9);
+  scene.add(subGroup);
+  rbox(2.7, 1.75, 1.55, 0.04, veneerMat, 0, 0.875, 0, subGroup);
+  box(2.56, 1.61, 0.05, baffleMat, 0, 0.875, 0.78, subGroup, false);
+  const subDriver = makeDriver(0.78, "sub", 0.16);
+  subDriver.position.set(0, 0.92, 0.81);
+  subGroup.add(subDriver);
+  const subBadge = badgePlate(["SOUNDWAVE", "SW-15 · SUBWOOFER"], 0.7);
+  subBadge.position.set(0, 0.22, 0.81);
+  subGroup.add(subBadge);
 
   function artPanel(w, h, x, y, draw) {
     const t = canvasTex(512, Math.round(512 * h / w), draw);
@@ -408,6 +535,7 @@ async function init() {
   });
 
   /* ================= THE PLAYER (SOUNDWAVE KV-9000) ================= */
+  bootMark("room");
   const playerGroup = new THREE.Group();
   playerGroup.position.copy(PLAYER_POS);
   scene.add(playerGroup);
@@ -768,6 +896,18 @@ async function init() {
     return { root, spinner, mesh, labelMat, labelTex, album, index: idx, state: "rack", spinSpeed: 0, slotPos: null, slotQuat: null };
   }
 
+  /* ---------------- album data (abort-timed; see boot note) ---------------- */
+  bootMark("build");
+  try {
+    const ctl = ("AbortController" in window) ? new AbortController() : null;
+    const killer = ctl ? setTimeout(() => ctl.abort(), 6000) : null;
+    const r = await fetch("assets/cds-data.json", { cache: "no-cache", signal: ctl ? ctl.signal : undefined });
+    if (killer) clearTimeout(killer);
+    const data = r.ok ? await r.json() : { albums: [] };
+    albums = (data && data.albums) || [];
+  } catch (e) { albums = []; }
+  bootMark("data");
+
   const discs = albums.map((album, i) => makeDisc(album, i));
 
   /* ---- the window is a spectrum analyzer now (round 2) ----
@@ -802,12 +942,28 @@ async function init() {
   const rackRows = RACK.rows;
   const rackH = 0.30 + rackRows * RACK.rowH + 0.42;
   const rackW = RACK.spacingX + DISC_R * 2 + 0.34;
-  box(0.08, rackH, 1.30, woodMat, -(rackW / 2 - 0.04), rackH / 2, 0, rack);          // left cheek
-  box(0.08, rackH, 1.30, woodMat, rackW / 2 - 0.04, rackH / 2, 0, rack);            // right cheek
-  box(0.05, rackH - 0.2, 1.24, darkMetal, 0, rackH / 2, 0, rack);                   // center divider
+  /* CD-R3: the rack's frame is the library door — clicking a
+     cheek, the divider, the top cap or the plinth (or the
+     LIBRARY plaque) flies the camera to the full-collection
+     bookcase. The discs themselves keep their own clicks. */
+  const rackFrameParts = [];
+  rackFrameParts.push(box(0.08, rackH, 1.30, woodMat, -(rackW / 2 - 0.04), rackH / 2, 0, rack));          // left cheek
+  rackFrameParts.push(box(0.08, rackH, 1.30, woodMat, rackW / 2 - 0.04, rackH / 2, 0, rack));            // right cheek
+  rackFrameParts.push(box(0.05, rackH - 0.2, 1.24, darkMetal, 0, rackH / 2, 0, rack));                   // center divider
   box(rackW, rackH, 0.06, blackPlastic, 0, rackH / 2, -0.62, rack);                 // back panel
-  box(rackW + 0.10, 0.10, 1.40, darkMetal, 0, rackH + 0.03, 0, rack);               // top cap
-  box(rackW + 0.10, 0.14, 1.40, darkMetal, 0, 0.07, 0, rack);                       // plinth
+  rackFrameParts.push(box(rackW + 0.10, 0.10, 1.40, darkMetal, 0, rackH + 0.03, 0, rack));               // top cap
+  rackFrameParts.push(box(rackW + 0.10, 0.14, 1.40, darkMetal, 0, 0.07, 0, rack));                       // plinth
+  rackFrameParts.forEach((m) => { m.userData.library = true; clickables.push(m); });
+  const libPlaque = textPlane(1.5, 0.115, (ctx, w, h) => {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#ffb300"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "900 40px Arial, sans-serif";
+    ctx.fillText("LIBRARY — ALL " + albums.length + " ALBUMS", w / 2, h / 2 + 1);
+  });
+  libPlaque.position.set(0, 0.07, 0.705);
+  libPlaque.userData.library = true;
+  rack.add(libPlaque);
+  clickables.push(libPlaque);
   for (let r = 0; r < rackRows; r++) {
     const shelfY = 0.14 + r * RACK.rowH;
     box(rackW - 0.10, 0.055, 1.26, darkMetal, 0, shelfY, 0, rack);                  // shelf ledge
@@ -896,6 +1052,356 @@ async function init() {
     scene.add(m);
   });
 
+  /* ================= THE PANEL (cd-panel pass) =================
+     A floating control panel inside the room: a furniture-scale
+     screen on a stand at the credenza's right end, angled toward
+     the deck. Everything the deleted DOM deck bar + album side
+     panel did — transport, now-playing, track list, album
+     library, genre filter, sort — is drawn on its canvas texture
+     and hit-tested by raycast UV. Clicking a button works from
+     the room view; clicking the panel's background flies the
+     camera in to face it, and the ROOM button (or a click on
+     empty room, or Esc) flies back. State mirrors CDRackCore
+     snapshots, same as the DOM UI did. */
+  /* CD-R3: the canvas texture is now rendered at PANEL_SCALE x
+     the logical layout size — at 1024x672 the panel's text was
+     mush at the focused camera distance ("can't read anything").
+     All layout, fonts and hit-testing stay in logical 1024x672
+     coordinates; drawPanel() applies the scale transform, and
+     the texture carries the renderer's max anisotropy so the
+     face stays crisp at glancing angles too. */
+  const PANEL_W = 1024, PANEL_H = 672, PANEL_SCALE = 2;
+  const panelGroup = new THREE.Group();
+  /* CD-R3: the stand moved right (3.42 -> 4.28): the screen's
+     lower-left corner used to clip into the deck's top-right.
+     At 4.28 the panel's bounding box clears the deck, the lamp,
+     the tower and both speaker stacks (asserted in the harness). */
+  panelGroup.position.set(4.28, CONSOLE_TOP, 0.55);
+  scene.add(panelGroup);
+  const panelPole = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1.66, 12), darkMetal);
+  panelPole.position.y = 0.83; panelPole.castShadow = true; panelGroup.add(panelPole);
+  const panelFoot = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.34, 0.05, 20), darkMetal);
+  panelFoot.position.y = 0.025; panelGroup.add(panelFoot);
+  const panelTilt = new THREE.Group();
+  panelTilt.position.y = 1.98;
+  panelTilt.rotation.y = -0.38;
+  panelTilt.rotation.x = -0.05;
+  panelGroup.add(panelTilt);
+  rbox(3.06, 2.04, 0.07, 0.03, chassisMat, 0, 0, 0, panelTilt);
+  const panelCanvas = document.createElement("canvas");
+  panelCanvas.width = PANEL_W * PANEL_SCALE;
+  panelCanvas.height = PANEL_H * PANEL_SCALE;
+  const pctx = panelCanvas.getContext("2d");
+  const panelTex = new THREE.CanvasTexture(panelCanvas);
+  panelTex.colorSpace = THREE.SRGBColorSpace;
+  panelTex.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy());
+  const panelMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.94, 1.93),
+    new THREE.MeshBasicMaterial({ map: panelTex }));
+  panelMesh.position.z = 0.045;
+  panelMesh.userData.panel = true;
+  panelTilt.add(panelMesh);
+  clickables.push(panelMesh);
+
+  let panelPage = "tracks";           // "tracks" | "library"
+  let panelAlbum = -1;                // album whose tracks are listed
+  let panelTrackPage = 0, panelLibPage = 0;
+  let panelHoverId = null, panelPressedId = null;
+  let panelVersion = 0;
+  let panelHits = [];                 // rebuilt by every drawPanel()
+  const PANEL_PAGE_SIZES = { tracks: 6, library: 5 };
+
+  function panelGenres() {
+    const counts = new Map();
+    albums.forEach((a) => { const g = a.genre || "Other"; counts.set(g, (counts.get(g) || 0) + 1); });
+    const rest = Array.from(counts.entries()).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]));
+    return [["All", albums.length]].concat(rest);
+  }
+  function broadcastFilter() {
+    if (window.__cdrFilter) { window.__cdrFilter.genre = filterState.genre; window.__cdrFilter.sort = filterState.sort; }
+    window.dispatchEvent(new CustomEvent("cdr:filter", { detail: { genre: filterState.genre, sort: filterState.sort } }));
+  }
+  function pRR(x, y, w, h, r) {
+    pctx.beginPath();
+    pctx.moveTo(x + r, y);
+    pctx.arcTo(x + w, y, x + w, y + h, r); pctx.arcTo(x + w, y + h, x, y + h, r);
+    pctx.arcTo(x, y + h, x, y, r); pctx.arcTo(x, y, x + w, y, r);
+    pctx.closePath();
+  }
+  function pText(text, x, y, maxW) {
+    let t = String(text == null ? "" : text);
+    if (pctx.measureText(t).width <= maxW) { pctx.fillText(t, x, y); return; }
+    while (t.length && pctx.measureText(t + "…").width > maxW) t = t.slice(0, -1);
+    pctx.fillText(t + "…", x, y);
+  }
+  function pButton(b, label, opts) {
+    opts = opts || {};
+    const hot = panelHoverId === b.id, pressed = panelPressedId === b.id;
+    const g = pctx.createLinearGradient(0, b.y, 0, b.y + b.h);
+    if (opts.amber) { g.addColorStop(0, pressed ? "#c77f00" : "#eda812"); g.addColorStop(1, pressed ? "#a86e00" : "#c77f00"); }
+    else if (opts.active) { g.addColorStop(0, "#57451a"); g.addColorStop(1, "#3a2d0e"); }
+    else { g.addColorStop(0, hot ? "#4a4d52" : "#3a3c40"); g.addColorStop(1, hot ? "#333539" : "#26272a"); }
+    pctx.fillStyle = g; pRR(b.x, b.y + (pressed ? 2 : 0), b.w, b.h, 8); pctx.fill();
+    pctx.strokeStyle = opts.amber ? "#4a3200" : "#101114"; pctx.lineWidth = 2; pctx.stroke();
+    pctx.fillStyle = opts.amber ? "#2a1c00" : (opts.active ? "#ffe1a0" : "#ece7da");
+    pctx.font = "700 " + (opts.font || 19) + "px Arial, sans-serif";
+    pctx.textAlign = "center"; pctx.textBaseline = "middle";
+    pctx.fillText(label, b.x + b.w / 2, b.y + b.h / 2 + (pressed ? 2 : 0) + 1);
+    pctx.textAlign = "left";
+    panelHits.push(b);
+  }
+  function pGlyph(kind, cx, cy, s, color) {
+    pctx.fillStyle = color; pctx.strokeStyle = color;
+    if (kind === "play") { pctx.beginPath(); pctx.moveTo(cx - s * 0.5, cy - s * 0.62); pctx.lineTo(cx - s * 0.5, cy + s * 0.62); pctx.lineTo(cx + s * 0.66, cy); pctx.closePath(); pctx.fill(); }
+    else if (kind === "pause") { pctx.fillRect(cx - s * 0.55, cy - s * 0.6, s * 0.38, s * 1.2); pctx.fillRect(cx + s * 0.17, cy - s * 0.6, s * 0.38, s * 1.2); }
+    else if (kind === "stop") { pctx.fillRect(cx - s * 0.55, cy - s * 0.55, s * 1.1, s * 1.1); }
+    else if (kind === "prev" || kind === "next") {
+      const d = kind === "prev" ? -1 : 1;
+      pctx.fillRect(cx + d * s * 0.42 - 2, cy - s * 0.6, 4, s * 1.2);
+      pctx.beginPath(); pctx.moveTo(cx - d * s * 0.55, cy); pctx.lineTo(cx + d * s * 0.38, cy - s * 0.6); pctx.lineTo(cx + d * s * 0.38, cy + s * 0.6); pctx.closePath(); pctx.fill();
+    }
+    else if (kind === "eject") {
+      pctx.beginPath(); pctx.moveTo(cx, cy - s * 0.55); pctx.lineTo(cx + s * 0.6, cy + s * 0.18); pctx.lineTo(cx - s * 0.6, cy + s * 0.18); pctx.closePath(); pctx.fill();
+      pctx.fillRect(cx - s * 0.6, cy + s * 0.42, s * 1.2, 4);
+    }
+  }
+
+  function drawPanel() {
+    panelHits = [];
+    pctx.setTransform(PANEL_SCALE, 0, 0, PANEL_SCALE, 0, 0); // CD-R3: logical -> texture pixels
+    const snap = player.snapshot();
+    const W = PANEL_W, M = 28, IW = W - M * 2;
+    // smoked metal-glass body, echoing the deleted DOM side panel
+    const bg = pctx.createLinearGradient(0, 0, 0, PANEL_H);
+    bg.addColorStop(0, "#2b2d31"); bg.addColorStop(1, "#141518");
+    pctx.fillStyle = bg; pctx.fillRect(0, 0, W, PANEL_H);
+    pctx.fillStyle = "rgba(255,255,255,0.016)";
+    for (let x = 0; x < W; x += 3) pctx.fillRect(x, 0, 1, PANEL_H);
+    pctx.strokeStyle = "#55585e"; pctx.lineWidth = 3; pctx.strokeRect(1.5, 1.5, W - 3, PANEL_H - 3);
+    // header
+    pctx.fillStyle = "#d8c491"; pctx.font = "900 24px Arial, sans-serif"; pctx.textBaseline = "middle";
+    pctx.fillText("SOUNDWAVE KV-9000", M, 40);
+    pctx.fillStyle = "#8d8271"; pctx.font = "700 15px Arial, sans-serif";
+    pctx.fillText("CONTROL PANEL", M + 302, 41);
+    pButton({ id: "tab:tracks", kind: "tab", data: "tracks", x: 648, y: 18, w: 158, h: 46 }, "TRACKS", { active: panelPage === "tracks", font: 18 });
+    pButton({ id: "tab:library", kind: "tab", data: "library", x: 818, y: 18, w: 178, h: 46 }, "LIBRARY", { active: panelPage === "library", font: 18 });
+    pctx.fillStyle = "rgba(255,225,170,0.18)"; pctx.fillRect(M, 72, IW, 1);
+    // now playing
+    const npY = 104;
+    if (snap.album && snap.status !== "EMPTY") {
+      pctx.fillStyle = "#f6ecd2"; pctx.font = "700 27px Arial, sans-serif";
+      pText((snap.album.artist || "") + " — " + (snap.album.album || ""), M, npY, IW - 190);
+      pctx.fillStyle = "#bfae8b"; pctx.font = "400 21px Arial, sans-serif";
+      pText(snap.track ? snap.track.title : "", M, npY + 34, IW - 190);
+      const st = dispState.standby ? "STANDBY" : snap.status === "PLAYING" ? "PLAY" : snap.status === "PAUSED" ? "PAUSE" : "STOP";
+      pctx.fillStyle = snap.status === "PLAYING" && !dispState.standby ? "#8dffce" : "#bfae8b";
+      pctx.font = "700 20px 'Courier New', monospace"; pctx.textAlign = "right";
+      pctx.fillText(st + "  TRK " + (snap.trackIndex + 1) + "/" + snap.album.tracks.length, W - M, npY);
+      pctx.fillText(P.fmtTime(dispState.elapsed) + " / " + P.fmtTime(dispState.duration || 30), W - M, npY + 34);
+      pctx.textAlign = "left";
+      const pw = IW, filled = Math.round(22 * Math.min(1, (dispState.elapsed || 0) / (dispState.duration || 30)));
+      for (let i = 0; i < 22; i++) {
+        pctx.fillStyle = i < filled ? "#8dffce" : "rgba(140,255,200,0.16)";
+        pctx.fillRect(M + i * (pw / 22), 152, pw / 22 - 4, 9);
+      }
+    } else {
+      pctx.fillStyle = "#f6ecd2"; pctx.font = "700 27px Arial, sans-serif";
+      pctx.fillText(dispState.standby ? "STANDBY" : "READY", M, npY);
+      pctx.fillStyle = "#bfae8b"; pctx.font = "400 21px Arial, sans-serif";
+      pctx.fillText(albums.length ? "Pick a disc from the tower, or open the LIBRARY." : "THE RACK IS EMPTY — ALBUMS GO HERE", M, npY + 34);
+    }
+    // content
+    if (panelPage === "tracks") drawPanelTracks(snap);
+    else drawPanelLibrary(snap);
+    // transport row (always present)
+    const ty = 578, th = 76, gap = 8;
+    const defs = [
+      { id: "t:open", action: "open", label: "OPEN", glyph: "eject" },
+      { id: "t:prev", action: "prev", label: "PREV", glyph: "prev" },
+      { id: "t:play", action: "play", label: snap.status === "PLAYING" ? "PAUSE" : "PLAY", glyph: snap.status === "PLAYING" ? "pause" : "play", amber: true },
+      { id: "t:next", action: "next", label: "NEXT", glyph: "next" },
+      { id: "t:stop", action: "stop", label: "STOP", glyph: "stop" },
+      { id: "t:eject", action: "eject", label: "EJECT", glyph: "eject" }
+    ];
+    const bw = (IW - 150 - gap * 6) / 6;
+    defs.forEach((d, i) => {
+      const b = { id: d.id, kind: "transport", data: d.action, x: M + i * (bw + gap), y: ty, w: bw, h: th };
+      pButton(b, "", { amber: !!d.amber });
+      pGlyph(d.glyph, b.x + b.w / 2, ty + 27, 17, d.amber ? "#2a1c00" : "#ece7da");
+      pctx.fillStyle = d.amber ? "#2a1c00" : "#b9bdc4"; pctx.font = "700 15px Arial, sans-serif";
+      pctx.textAlign = "center"; pctx.fillText(d.label, b.x + b.w / 2, ty + 58); pctx.textAlign = "left";
+    });
+    pButton({ id: "t:room", kind: "room", x: M + 6 * (bw + gap), y: ty, w: 150, h: th },
+      camMode === "panel" ? "ROOM VIEW" : "FACE IT", { font: 17 });
+    panelVersion++;
+    panelTex.needsUpdate = true;
+  }
+  function drawPanelTracks(snap) {
+    const M = 28, IW = PANEL_W - M * 2;
+    const album = albums[panelAlbumIndex()];
+    pctx.fillStyle = "#8d8271"; pctx.font = "700 15px Arial, sans-serif"; pctx.textBaseline = "middle";
+    if (!album) { pctx.fillStyle = "#bfae8b"; pctx.font = "400 21px Arial, sans-serif"; pctx.fillText("No album selected.", M, 210); return; }
+    pctx.fillText("TRACKS — " + String(album.album || "").toUpperCase().slice(0, 44) + " · " + album.tracks.length + (album.tracks.length === 1 ? " TRACK" : " TRACKS"), M, 186);
+    const size = PANEL_PAGE_SIZES.tracks;
+    const pages = Math.max(1, Math.ceil(album.tracks.length / size));
+    panelTrackPage = Math.min(panelTrackPage, pages - 1);
+    const y0 = 206, rh = 50;
+    album.tracks.slice(panelTrackPage * size, panelTrackPage * size + size).forEach((t, k) => {
+      const ti = panelTrackPage * size + k, y = y0 + k * (rh + 4);
+      const isLoadedAlbum = !!(loadedDisc && loadedDisc.index === panelAlbumIndex());
+      const playing = isLoadedAlbum && ti === snap.trackIndex && (snap.status === "PLAYING" || snap.status === "PAUSED");
+      const b = { id: "track:" + ti, kind: "track", data: ti, x: M, y, w: IW, h: rh };
+      pctx.fillStyle = playing ? "#0a1f13" : (panelHoverId === b.id ? "rgba(255,220,150,0.10)" : "rgba(255,255,255,0.025)");
+      pRR(b.x, b.y, b.w, b.h, 6); pctx.fill();
+      if (playing) { pctx.fillStyle = "#2bff9d"; pctx.fillRect(b.x, b.y + 6, 3, rh - 12); }
+      pctx.fillStyle = "#8d8271"; pctx.font = "700 18px 'Courier New', monospace";
+      pctx.fillText(String(ti + 1).padStart(2, "0"), b.x + 14, y + rh / 2);
+      pctx.fillStyle = playing ? "#8dffce" : "#e6d9ba"; pctx.font = "400 20px Arial, sans-serif";
+      pText(t.title, b.x + 58, y + rh / 2, IW - 150);
+      pctx.fillStyle = "#8d8271"; pctx.font = "400 17px 'Courier New', monospace"; pctx.textAlign = "right";
+      pctx.fillText(P.fmtTime(t.ms / 1000), b.x + b.w - 14, y + rh / 2);
+      pctx.textAlign = "left";
+      panelHits.push(b);
+    });
+    drawPanelPager("tracks", pages, panelTrackPage);
+  }
+  function drawPanelLibrary(snap) {
+    const M = 28, IW = PANEL_W - M * 2;
+    // genre chips + sort, same state the DOM filter owned
+    let cx = M;
+    pctx.font = "700 16px Arial, sans-serif"; pctx.textBaseline = "middle";
+    panelGenres().forEach(([g, n]) => {
+      const label = (g === "All" ? "ALL" : g.toUpperCase()) + " (" + n + ")";
+      const w = pctx.measureText(label).width + 26;
+      if (cx + w > PANEL_W - M - 190) return;
+      const b = { id: "genre:" + g, kind: "genre", data: g, x: cx, y: 180, w, h: 40 };
+      const active = filterState.genre === g;
+      pctx.fillStyle = active ? "#ffb300" : (panelHoverId === b.id ? "#4a3b12" : "#241a0c");
+      pRR(b.x, b.y, b.w, b.h, 20); pctx.fill();
+      pctx.strokeStyle = "#6b5a38"; pctx.lineWidth = 1.5; pctx.stroke();
+      pctx.fillStyle = active ? "#241a02" : "#f3e5c3"; pctx.font = "700 16px Arial, sans-serif";
+      pctx.textAlign = "center"; pctx.fillText(label, b.x + b.w / 2, b.y + b.h / 2 + 1); pctx.textAlign = "left";
+      panelHits.push(b);
+      cx += w + 8;
+    });
+    const sortLabel = "SORT: " + (filterState.sort === "artist" ? "ARTIST A-Z" : filterState.sort === "year" ? "YEAR" : "RACK");
+    pButton({ id: "sort", kind: "sort", x: PANEL_W - M - 178, y: 180, w: 178, h: 40 }, sortLabel, { font: 15 });
+    // album rows (ordered + filtered, same semantics as the tower)
+    const list = orderedEntries();
+    const size = PANEL_PAGE_SIZES.library;
+    const pages = Math.max(1, Math.ceil(list.length / size));
+    panelLibPage = Math.min(panelLibPage, pages - 1);
+    const y0 = 238, rh = 52;
+    if (!list.length) {
+      pctx.fillStyle = "#bfae8b"; pctx.font = "400 21px Arial, sans-serif";
+      pctx.fillText("No albums in this genre.", M, y0 + 26);
+    }
+    list.slice(panelLibPage * size, panelLibPage * size + size).forEach((e, k) => {
+      const y = y0 + k * (rh + 4), album = e.album, idx = e.index;
+      const isLoaded = !!(loadedDisc && loadedDisc.index === idx);
+      const onRack = !!(discs[idx] && discs[idx].state === "rack");
+      const b = { id: "album:" + idx, kind: "album", data: idx, x: M, y, w: IW, h: rh };
+      pctx.fillStyle = isLoaded ? "#0a1f13" : (panelHoverId === b.id ? "rgba(255,220,150,0.10)" : "rgba(255,255,255,0.025)");
+      pRR(b.x, b.y, b.w, b.h, 6); pctx.fill();
+      if (album.featured) { pctx.fillStyle = "#ffb300"; pctx.fillRect(b.x, b.y + 6, 3, rh - 12); }
+      pctx.fillStyle = "#f6ecd2"; pctx.font = "700 20px Arial, sans-serif";
+      pText(album.album, b.x + 14, y + 19, IW - 190);
+      pctx.fillStyle = "#bfae8b"; pctx.font = "400 16px Arial, sans-serif";
+      pText((album.artist || "") + " · " + (album.year || "") + (album.genre ? " · " + album.genre : ""), b.x + 14, y + 41, IW - 190);
+      pctx.font = "700 14px Arial, sans-serif"; pctx.textAlign = "right";
+      pctx.fillStyle = isLoaded ? "#8dffce" : album.featured ? "#ffb300" : "#8d8271";
+      pctx.fillText(isLoaded ? "LOADED — TAP TO EJECT" : album.featured ? "TOP SONG THIS WEEK" : onRack ? "ON THE TOWER" : "IN THE LIBRARY", b.x + b.w - 14, y + 28);
+      pctx.textAlign = "left";
+      panelHits.push(b);
+    });
+    drawPanelPager("library", pages, panelLibPage);
+  }
+  function drawPanelPager(which, pages, page) {
+    const M = 28;
+    pctx.fillStyle = "#8d8271"; pctx.font = "700 16px 'Courier New', monospace"; pctx.textBaseline = "middle";
+    pctx.textAlign = "center";
+    pctx.fillText("PAGE " + (page + 1) + " / " + pages, PANEL_W / 2, 552);
+    pctx.textAlign = "left";
+    if (pages > 1) {
+      pButton({ id: "page:" + which + ":-1", kind: "page", data: { which, dir: -1 }, x: PANEL_W / 2 - 130, y: 534, w: 62, h: 36 }, "◀", { font: 16 });
+      pButton({ id: "page:" + which + ":1", kind: "page", data: { which, dir: 1 }, x: PANEL_W / 2 + 68, y: 534, w: 62, h: 36 }, "▶", { font: 16 });
+    }
+  }
+  function panelAlbumIndex() { return panelAlbum >= 0 ? panelAlbum : (loadedDisc ? loadedDisc.index : 0); }
+  function panelHitAt(uv) {
+    const px = uv.x * PANEL_W, py = (1 - uv.y) * PANEL_H;
+    for (const b of panelHits) if (px >= b.x && px <= b.x + b.w && py >= b.y && py <= b.y + b.h) return b;
+    return null;
+  }
+  function runPanelAction(b) {
+    if (b.kind === "tab") { panelPage = b.data; drawPanel(); }
+    else if (b.kind === "transport") doAction(b.data, null);
+    else if (b.kind === "room") unfocusPanel();
+    else if (b.kind === "track") {
+      const ai = panelAlbumIndex();
+      const album = albums[ai], ti = b.data;
+      if (!album) return;
+      if (loadedDisc && loadedDisc.index === ai) { player.insert(album, ti); player.play(); }
+      else if (discs[ai] && discs[ai].state === "rack") insertFlow(discs[ai], ti, true);
+      else loadAlbumDirect(ai, ti, true);
+    }
+    else if (b.kind === "album") {
+      const idx = b.data, d = discs[idx];
+      selectAlbum(idx);
+      panelPage = "tracks";
+      if (loadedDisc && loadedDisc.index === idx) ejectFlow();
+      else if (d && d.state === "rack") insertFlow(d, 0, false);
+      else loadAlbumDirect(idx, 0, false);
+      drawPanel();
+    }
+    else if (b.kind === "genre") {
+      filterState = { genre: b.data, sort: filterState.sort };
+      panelLibPage = 0;
+      broadcastFilter();
+      drawPanel();
+    }
+    else if (b.kind === "sort") {
+      const order = ["rack", "artist", "year"];
+      filterState = { genre: filterState.genre, sort: order[(order.indexOf(filterState.sort) + 1) % order.length] };
+      panelLibPage = 0;
+      broadcastFilter();
+      drawPanel();
+    }
+    else if (b.kind === "page") {
+      if (b.data.which === "tracks") panelTrackPage = Math.max(0, panelTrackPage + b.data.dir);
+      else panelLibPage = Math.max(0, panelLibPage + b.data.dir);
+      drawPanel();
+    }
+  }
+  function handlePanelHit(uv) {
+    const b = panelHitAt(uv);
+    if (!b) { focusPanel(); return "focus"; }
+    panelPressedId = b.id; drawPanel();
+    setTimeout(() => { if (panelPressedId === b.id) { panelPressedId = null; drawPanel(); } }, 160);
+    runPanelAction(b);
+    if (b.kind !== "room" && camMode !== "panel") focusPanel();
+    return b.id;
+  }
+
+  /* ---- camera focus: fly to face the panel, fly back ---- */
+  let camMode = "room";               // "room" | "panel"
+  let camAnim = null;                 // {t, dur, fromPos, toPos, fromTg, toTg, toMode}
+  const panelCamPos = new THREE.Vector3(), panelCamTg = new THREE.Vector3();
+  const curTg = camTarget.clone();
+  const _ap = new THREE.Vector3(), _at = new THREE.Vector3();
+  function focusPanel() {
+    if (camMode === "panel" || (camAnim && camAnim.toMode === "panel")) return;
+    const wp = new THREE.Vector3(); panelMesh.getWorldPosition(wp);
+    const n = new THREE.Vector3(0, 0, 1).applyQuaternion(panelMesh.getWorldQuaternion(new THREE.Quaternion()));
+    panelCamTg.copy(wp);
+    panelCamPos.copy(wp).addScaledVector(n, 3.05).add(new THREE.Vector3(0, 0.10, 0));
+    camAnim = { t: 0, dur: 0.9, fromPos: camera.position.clone(), toPos: panelCamPos.clone(), fromTg: curTg.clone(), toTg: panelCamTg.clone(), toMode: "panel", voFrom: lastVO, voTo: null };
+  }
+  function unfocusPanel() {
+    if (camMode === "room" && !camAnim) return;
+    frameCamera(); // refresh camBase/lastVO for the current size (applies nothing while panel-focused)
+    camAnim = { t: 0, dur: 0.9, fromPos: camera.position.clone(), toPos: camBase.clone(), fromTg: curTg.clone(), toTg: lookTarget.clone(), toMode: "room", voFrom: null, voTo: lastVO };
+  }
+
   /* ================= tween system ================= */
   const tweens = new Set();
   function tween(o) {
@@ -943,6 +1449,7 @@ async function init() {
   let loadedDisc = null, opBusy = false, selected = -1;
   const player = core(adapter, renderUI);
 
+  const srStatus = $("cdr3d-sr-status");
   function renderUI(snap) {
     dispState.album = snap.album;
     dispState.track = snap.track;
@@ -951,18 +1458,24 @@ async function init() {
     dispState.elapsed = audio.currentTime || 0;
     dispState.duration = (audio.duration && isFinite(audio.duration)) ? audio.duration : 30;
     drawDisplay();
-    const np = $("cdr3d-nowplaying"), npText = $("cdr3d-np-text");
-    if (snap.album && snap.status !== "EMPTY") {
-      np.hidden = false;
-      npText.textContent = (snap.status === "PLAYING" ? "▶ " : "❚❚ ") + snap.album.artist + " — " + (snap.track ? snap.track.title : snap.album.album);
-    } else np.hidden = true;
+    /* the visible readout is the in-scene panel now; this hidden
+       DOM node is the minimal accessibility mirror of it */
+    if (srStatus) {
+      srStatus.textContent = (snap.album && snap.status !== "EMPTY")
+        ? (snap.status === "PLAYING" ? "Playing: " : "Loaded: ") + snap.album.artist + " — " + (snap.track ? snap.track.title : snap.album.album)
+        : "";
+    }
     markPlayingTrack();
     refreshBar();
   }
+  let lastPanelSec = -1;
   audio.addEventListener("timeupdate", () => {
     dispState.elapsed = audio.currentTime || 0;
     dispState.duration = (audio.duration && isFinite(audio.duration)) ? audio.duration : 30;
     if (dispState.album) drawDisplay();
+    /* the panel's clock/progress moves at 1Hz, not per frame */
+    const sec = Math.floor(dispState.elapsed);
+    if (sec !== lastPanelSec) { lastPanelSec = sec; if (uiReady) drawPanel(); }
   });
   audio.addEventListener("ended", () => player.trackEnded());
 
@@ -1003,6 +1516,7 @@ async function init() {
     const playing = !dispState.standby && dispState.status === "PLAYING" && !audio.paused;
     const paused = !dispState.standby && dispState.album && dispState.status === "PAUSED";
     const levels = new Float32Array(VIZ_BARS);
+    let ltSub = 0, ltWoofer = 0, ltMid = 0; // CD-R3 cone-drive targets (live spectrum only)
     if (playing && vizMode === "live" && analyser) {
       analyser.getByteFrequencyData(freqData);
       let sum = 0;
@@ -1015,6 +1529,10 @@ async function init() {
         levels[i] = mx / 255;
         sum += levels[i];
       }
+      // CD-R3: band energies for the speaker cones, taken from
+      // the same levels the bars draw — one analyser, one truth.
+      const bandAvg = (a, b) => { let s = 0; for (let i = a; i < b; i++) s += levels[i]; return s / (b - a); };
+      ltSub = bandAvg(0, 3); ltWoofer = bandAvg(2, 7); ltMid = bandAvg(6, 12);
       if (sum < 0.004) {
         if (!vizSilentSince) vizSilentSince = now;
         else if (now - vizSilentSince > 2) vizMode = "sim"; // tainted source: stop faking it
@@ -1034,6 +1552,11 @@ async function init() {
         levels[i] = vizSim[i];
       }
     }
+    // CD-R3: publish cone targets — zero unless the spectrum is
+    // live and playing, so the cones rest on silence, on pause,
+    // and under the state-driven fallback (never fake-pumped).
+    // coneTestHold lets the harness hold a driven state steady.
+    if (coneTestHold <= 0) { bandDrive.tSub = ltSub; bandDrive.tWoofer = ltWoofer; bandDrive.tMid = ltMid; }
     // paint segmented bars + peak caps
     const w = vizCanvas.width, h = vizCanvas.height;
     vctx.fillStyle = dispState.standby ? "#04070a" : "#050a07";
@@ -1191,109 +1714,148 @@ async function init() {
       case "eject": ejectFlow(); break;
     }
   }
-  ["play", "prev", "next", "stop", "open", "eject"].forEach((a) => {
-    const b = $("cdr3-btn-" + a);
-    if (b) b.addEventListener("click", () => doAction(a));
-  });
-
-  /* ================= side panel + album bar ================= */
-  const sideImg = $("cdr3d-side-img"), sideAlbum = $("cdr3d-side-album"),
-        sideMeta = $("cdr3d-side-meta"), sideNote = $("cdr3d-side-note"), sideTracks = $("cdr3d-tracks");
-  const barBtns = $("cdr3d-album-btns");
-  albums.forEach((album, i) => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "cdr3d-album-btn" + (album.featured ? " is-featured" : "");
-    b.dataset.idx = i;
-    b.setAttribute("aria-pressed", "false");
-    b.setAttribute("aria-label", "Load " + album.album + " by " + album.artist + " (" + album.year + ") into the CD player");
-    const nm = document.createElement("span");
-    nm.textContent = album.album;
-    const ar = document.createElement("span");
-    ar.className = "cdr3d-album-btn-artist";
-    ar.textContent = album.artist;
-    b.append(nm, ar);
-    if (album.featured) {
-      const tag = document.createElement("span");
-      tag.className = "cdr3d-album-btn-tag";
-      tag.textContent = album.badge || "FEATURED";
-      b.appendChild(tag);
-    }
-    b.addEventListener("click", () => {
-      const d = discs[i];
-      if (loadedDisc && loadedDisc.index === i) ejectFlow();
-      else if (d && d.state === "rack") insertFlow(d, 0, false);
-      else loadAlbumDirect(i, 0, false);
-    });
-    barBtns.appendChild(b);
-  });
-  function refreshBar() {
-    Array.prototype.forEach.call(barBtns.children, (el) => {
-      const i = Number(el.dataset.idx);
-      el.setAttribute("aria-pressed", (loadedDisc && loadedDisc.index === i) || i === selected ? "true" : "false");
-    });
-  }
-
-  /* Genre filter + sort (assets/cd-filter.js broadcasts cdr:filter).
-     This listener owns the BAR: non-matching albums' buttons hide,
-     sort reorders them (featured stays pinned first). The discs
-     themselves are shelved by applyShelf() in the rack section,
-     which listens for the same event. */
-  window.addEventListener("cdr:filter", (e) => {
-    const { genre, sort } = e.detail || { genre: "All", sort: "rack" };
-    const ordered = window.__cdrOrderAlbums ? window.__cdrOrderAlbums(albums, sort) : null;
-    Array.prototype.forEach.call(barBtns.children, (el) => {
-      const album = albums[Number(el.dataset.idx)];
-      const match = genre === "All" || (album.genre || "Other") === genre;
-      el.style.display = match ? "" : "none";
-    });
-    if (ordered) {
-      const byIdx = {};
-      Array.prototype.forEach.call(barBtns.children, (el) => { byIdx[el.dataset.idx] = el; });
-      ordered.forEach((entry) => { const el = byIdx[entry.index]; if (el) barBtns.appendChild(el); });
-    }
-  });
-  function markPlayingTrack() {
-    const snap = player.snapshot();
-    Array.prototype.forEach.call(sideTracks.children, (li, ti) => {
-      const isLoadedAlbum = !!(snap.album && selected >= 0 && albums[selected] === snap.album);
-      li.classList.toggle("is-playing", !!(isLoadedAlbum && ti === snap.trackIndex && (snap.status === "PLAYING" || snap.status === "PAUSED")));
-      li.classList.toggle("is-loaded", !!(isLoadedAlbum && ti === snap.trackIndex));
-    });
-  }
+  /* ================= panel-backed selection state =================
+     The DOM side panel + album bar that used to implement these
+     three functions were deleted in the cd-panel pass; the
+     in-scene panel (above) renders everything they showed, so
+     selection state is just panel state now. */
+  function refreshBar() { drawPanel(); }
+  function markPlayingTrack() { /* the panel redraw in renderUI carries the highlight */ }
   function selectAlbum(i) {
-    selected = i;
-    const album = albums[i];
-    if (!album) return;
-    sideImg.src = album.artwork || "";
-    sideImg.alt = "Album art for " + album.album + " by " + album.artist;
-    sideAlbum.textContent = album.album;
-    sideMeta.textContent = album.artist + " · " + album.year + (album.genre ? " · " + album.genre : "") +
-      " · " + album.tracks.length + (album.tracks.length === 1 ? " track" : " tracks");
-    if (album.note) { sideNote.textContent = album.note; sideNote.hidden = false; }
-    else sideNote.hidden = true;
-    const sideSpotify = $("cdr3d-side-spotify");
-    if (sideSpotify) {
-      if (album.spotifyUrl) { sideSpotify.href = album.spotifyUrl; sideSpotify.hidden = false; }
-      else sideSpotify.hidden = true;
+    if (!albums[i]) return;
+    panelAlbum = i;
+    panelTrackPage = 0;
+    drawPanel();
+  }
+
+  /* ================= THE LIBRARY (CD-R3) =================
+     The tower shows 8 discs; the whole collection lives in a
+     hutch on the credenza behind the deck — every album from
+     cds-data.json as a cover on a shelf. Clicking the rack's
+     frame or its LIBRARY plaque flies the camera over; a cover
+     click loads that album through the exact paths the panel's
+     library rows use (tower flight if shelved, direct load if
+     not, eject if loaded) and flies back to the room. The
+     panel's LIBRARY page is unchanged — Darek praised it as
+     the simple UI; this is the visual one. The hutch is
+     fitted by the room solver's corner list (not the fit
+     union — see the framing section) and also has its own
+     camera. See CD_ROOM_R3_REPORT.md. */
+  const libraryGroup = new THREE.Group();
+  /* a hutch on the credenza's back edge, centred behind the
+     deck. Placement took three tries (documented in the R3
+     report): a left-wall bookcase — straight or corner-angled —
+     always loses some bottom covers behind the 3.5-tall left
+     main from any camera in the room. The hutch's shelves all
+     sit above the credenza, and every sight line from its
+     camera passes over the deck, so all 26 covers are visible
+     and clickable. It is fitted by the room solver's corner
+     list below: unlike the sub it must always be in frame,
+     but union membership would raise the fit centre and push
+     the sub out of the bottom of the frame. The 5mm lift keeps its base clear of the credenza
+     box by a hair the intersection assertion can measure. */
+  libraryGroup.position.set(0, CONSOLE_TOP + 0.005, -1.55);
+  scene.add(libraryGroup);
+  const LIB = { w: 3.6, h: 6.4, d: 1.1, cols: 5, rows: 6 };
+  const libPitch = (LIB.h - 0.55) / LIB.rows;
+  box(0.09, LIB.h, LIB.d, veneerMat, -(LIB.w / 2 - 0.045), LIB.h / 2, 0, libraryGroup);
+  box(0.09, LIB.h, LIB.d, veneerMat, LIB.w / 2 - 0.045, LIB.h / 2, 0, libraryGroup);
+  box(LIB.w, 0.09, LIB.d, veneerMat, 0, LIB.h - 0.045, 0, libraryGroup);
+  box(LIB.w, 0.16, LIB.d, veneerMat, 0, 0.08, 0, libraryGroup);
+  box(LIB.w, LIB.h, 0.05, blackPlastic, 0, LIB.h / 2, -LIB.d / 2 + 0.025, libraryGroup);
+  for (let r = 0; r < LIB.rows; r++)
+    box(LIB.w - 0.18, 0.05, LIB.d - 0.12, veneerMat, 0, 0.32 + r * libPitch, 0.02, libraryGroup);
+  const libBadge = badgePlate(["THE LIBRARY", "ALL " + albums.length + " ALBUMS"], 0.9);
+  libBadge.position.set(0, LIB.h - 0.32, LIB.d / 2 + 0.01);
+  libraryGroup.add(libBadge);
+
+  function paintCover(ctx, album, img) {
+    const S = 256;
+    if (img) {
+      const sc = Math.max(S / img.width, S / img.height);
+      ctx.drawImage(img, (S - img.width * sc) / 2, (S - img.height * sc) / 2, img.width * sc, img.height * sc);
+      return;
     }
-    sideTracks.innerHTML = "";
-    album.tracks.forEach((t, ti) => {
-      const li = document.createElement("li");
-      li.textContent = t.title;
-      const d = document.createElement("span");
-      d.className = "cdr-track-dur";
-      d.textContent = P.fmtTime(t.ms / 1000);
-      li.appendChild(d);
-      li.addEventListener("click", () => {
-        if (loadedDisc && loadedDisc.index === i) { player.insert(album, ti); player.play(); }
-        else if (discs[i] && discs[i].state === "rack") insertFlow(discs[i], ti, true);
-        else loadAlbumDirect(i, ti, true);
-      });
-      sideTracks.appendChild(li);
-    });
-    markPlayingTrack();
-    refreshBar();
+    let hh = 0; const gs = String(album.genre || "Other");
+    for (let i = 0; i < gs.length; i++) hh = (hh * 31 + gs.charCodeAt(i)) % 360;
+    const g = ctx.createLinearGradient(0, 0, S, S);
+    g.addColorStop(0, "hsl(" + hh + ",42%,30%)"); g.addColorStop(1, "hsl(" + ((hh + 40) % 360) + ",48%,16%)");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, S, S);
+    ctx.fillStyle = "rgba(255,255,255,0.85)";
+    ctx.fillRect(18, 20, S - 36, 7);
+    ctx.fillStyle = "#f2e9d4"; ctx.textAlign = "center";
+    const words = String(album.album || "").toUpperCase().split(" ");
+    let line = "", lines = [];
+    words.forEach((wd) => { if ((line + " " + wd).trim().length > 12) { lines.push(line.trim()); line = wd; } else line += " " + wd; });
+    if (line.trim()) lines.push(line.trim());
+    ctx.font = "900 30px Arial, sans-serif";
+    lines.slice(0, 4).forEach((ln, i) => ctx.fillText(ln, S / 2, 92 + i * 36));
+    ctx.font = "700 19px Arial, sans-serif"; ctx.fillStyle = "rgba(242,233,212,0.8)";
+    ctx.fillText(String(album.artist || "").toUpperCase().slice(0, 22), S / 2, 216);
+    ctx.font = "400 16px Arial, sans-serif";
+    ctx.fillText(String(album.year || ""), S / 2, 240);
+  }
+  function makeCoverTexture(album) {
+    const c = document.createElement("canvas");
+    c.width = c.height = 256;
+    const ctx = c.getContext("2d");
+    paintCover(ctx, album, null);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 8;
+    if (album.artwork) {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => { paintCover(ctx, album, img); tex.needsUpdate = true; };
+      img.onerror = () => { /* procedural cover stays */ };
+      img.src = album.artwork;
+    }
+    return tex;
+  }
+  const coverMeshes = [];
+  const coverSpineMat = new THREE.MeshStandardMaterial({ color: 0x1a1a1e, roughness: 0.6, metalness: 0.1 });
+  albums.forEach((album, i) => {
+    const col = i % LIB.cols, row = Math.floor(i / LIB.cols); // bottom shelf first, like the tower
+    const coverMat = new THREE.MeshStandardMaterial({ map: makeCoverTexture(album), roughness: 0.45, metalness: 0.08, envMapIntensity: 0.4 });
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.60, 0.60, 0.05),
+      [coverSpineMat, coverSpineMat, coverSpineMat, coverSpineMat, coverMat, coverSpineMat]);
+    m.position.set((col - (LIB.cols - 1) / 2) * 0.665, 0.345 + row * libPitch + 0.30, LIB.d / 2 - 0.30);
+    m.castShadow = true;
+    m.userData.albumIndex = i;
+    libraryGroup.add(m);
+    clickables.push(m);
+    coverMeshes.push(m);
+  });
+  // a ROOM plaque on the bookcase: the way back, in the scene
+  const libRoomPlaque = textPlane(1.1, 0.13, (ctx, w, h) => {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#ffb300"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "900 42px Arial, sans-serif";
+    ctx.fillText("◂ ROOM VIEW", w / 2, h / 2 + 1);
+  });
+  libRoomPlaque.position.set(0, 0.24, LIB.d / 2 + 0.01);
+  libRoomPlaque.userData.room = true;
+  libraryGroup.add(libRoomPlaque);
+  clickables.push(libRoomPlaque);
+
+  const libCamPos = new THREE.Vector3(), libCamTg = new THREE.Vector3();
+  function focusLibrary() {
+    if (camMode === "library" || (camAnim && camAnim.toMode === "library")) return;
+    libCamTg.copy(libraryGroup.localToWorld(new THREE.Vector3(0, LIB.h / 2 + 0.1, LIB.d / 2)));
+    const tanH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    const dist = Math.max((LIB.h / 2 + 0.5) / tanH, (LIB.w / 2 + 0.5) / (tanH * camera.aspect)) + 0.6;
+    const n = new THREE.Vector3(0, 0, 1).applyQuaternion(libraryGroup.quaternion);
+    libCamPos.copy(libCamTg).addScaledVector(n, dist);
+    libCamPos.y += 0.25;
+    camAnim = { t: 0, dur: 1.0, fromPos: camera.position.clone(), toPos: libCamPos.clone(), fromTg: curTg.clone(), toTg: libCamTg.clone(), toMode: "library", voFrom: camMode === "room" ? lastVO : null, voTo: null };
+  }
+  function runCoverAction(idx) {
+    const d = discs[idx];
+    selectAlbum(idx);
+    if (loadedDisc && loadedDisc.index === idx) ejectFlow();
+    else if (d && d.state === "rack") insertFlow(d, 0, false);
+    else loadAlbumDirect(idx, 0, false);
+    unfocusPanel(); // back to the room to watch it load
   }
 
   /* ================= pointer interaction: drag, click, knob ================= */
@@ -1386,7 +1948,13 @@ async function init() {
     }
     if (downInfo && downInfo.hit && performance.now() - downInfo.t < 500) {
       const obj = downInfo.hit.object;
-      if (obj.userData.action && obj.userData.action !== "knob") doAction(obj.userData.action, obj);
+      if (obj === panelMesh && downInfo.hit.uv) handlePanelHit(downInfo.hit.uv);
+      else if (obj.userData.library) focusLibrary();
+      else if (obj.userData.room) unfocusPanel();
+      else if (obj.userData.albumIndex !== undefined) runCoverAction(obj.userData.albumIndex);
+      else if (obj.userData.action && obj.userData.action !== "knob") doAction(obj.userData.action, obj);
+    } else if (downInfo && !downInfo.hit && (camMode === "panel" || camMode === "library") && performance.now() - downInfo.t < 500) {
+      unfocusPanel(); // a tap on empty room flies the camera back
     }
     downInfo = null;
   }
@@ -1403,6 +1971,7 @@ async function init() {
     }
   }, { passive: false });
   mount.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { unfocusPanel(); return; }
     // keyboard walks the discs actually on the tower
     const rackDiscs = discs.filter((d) => d.state === "rack");
     if (!rackDiscs.length) return;
@@ -1426,22 +1995,22 @@ async function init() {
      1600x1000. On real windows the room's furniture fell out of
      the visible area: the deck bar (~310px of album bank), the
      floating kit nav and the side panel occlude large parts of
-     the full-viewport canvas, and the fit never knew. At
-     1438x848 the deck landed exactly on the bar's top edge and
-     its lower half, the credenza and the floor went behind the
-     bar; the tower's top row went behind the nav.
-     Now: measure the UNOCCLUDED rectangle of the canvas (below
-     the nav, above the bar, left of the side panel), fit the
-     furniture's real bounding boxes into THAT rectangle by
-     solving camera distance (and, when the window is short, a
-     wider fov so the camera stays out of the fog) against
-     projected box corners, and shift the frustum with
-     setViewOffset so the composition lands in the visible rect
-     while the scene still renders edge to edge behind the
+     the full-viewport canvas, and the fit never knew.
+     CD-PANEL UPDATE (same day): the deck bar and side panel are
+     deleted — the controls are a panel inside the room now — so
+     the only DOM chrome left over the canvas is the floating kit
+     nav. The unoccluded rectangle is the full canvas below the
+     nav; the fit boxes gained the panel itself. The solver is
+     unchanged: fit the furniture's real bounding boxes into the
+     visible rectangle by solving camera distance (and, when the
+     window is short, a wider fov so the camera stays out of the
+     fog) against projected box corners, and shift the frustum
+     with setViewOffset so the composition lands in the visible
+     rect while the scene still renders edge to edge behind the
      translucent chrome. Portrait keeps the old cinematic deal:
      height fits everything, width fits the deck and crops the
      room sides. */
-  const fitGroups = { deck: playerGroup, tower: rack, credenza: console_, lamp, speakers };
+  const fitGroups = { deck: playerGroup, tower: rack, credenza: console_, lamp, speakers, panel: panelGroup };
   const fitBoxes = {};
   {
     scene.updateMatrixWorld(true);
@@ -1449,11 +2018,22 @@ async function init() {
     fitBoxes.tower = new THREE.Box3().setFromObject(rack);
     fitBoxes.credenza = new THREE.Box3().setFromObject(console_);
     fitBoxes.lamp = new THREE.Box3().setFromObject(lamp);
+    fitBoxes.panel = new THREE.Box3().setFromObject(panelGroup);
     fitBoxes.speakers = speakers.map((s) => new THREE.Box3().setFromObject(s));
+    /* CD-R3: the sub stays OUT of fitUnion (foreground
+       dressing) and is exposed only for the harness's
+       placement assertions. The library hutch is fitted via
+       the corner list in frameCamera but kept OUT of the
+       union: union membership would raise the fit centre and
+       push the foreground sub out of the bottom of the frame
+       (see CD_ROOM_R3_REPORT.md). */
+    fitBoxes.sub = new THREE.Box3().setFromObject(subGroup);
+    fitBoxes.library = new THREE.Box3().setFromObject(libraryGroup);
   }
   const fitUnion = new THREE.Box3();
-  [fitBoxes.deck, fitBoxes.tower, fitBoxes.credenza, fitBoxes.lamp, ...fitBoxes.speakers]
+  [fitBoxes.deck, fitBoxes.tower, fitBoxes.credenza, fitBoxes.lamp, fitBoxes.panel, ...fitBoxes.speakers]
     .forEach((b) => fitUnion.union(b));
+  let lastVO = null; // last view offset frameCamera computed (applied only in room mode)
   const fitCx = (fitUnion.min.x + fitUnion.max.x) / 2;
   const fitCy = (fitUnion.min.y + fitUnion.max.y) / 2;
   let lastVis = { x: 0, y: 0, w: 0, h: 0 };
@@ -1475,7 +2055,8 @@ async function init() {
        disc column off-frame on phones.) Wider canvases fall
        through to the visible-rect solver. */
     if (w / h < 0.75) {
-      camera.clearViewOffset();
+      lastVO = null;
+      if ((camMode !== "room") && !camAnim) camera.clearViewOffset();
       camera.fov = 38;
       camera.aspect = w / h;
       const ntV = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
@@ -1486,14 +2067,24 @@ async function init() {
       camTarget.set(-0.2, 3.8, 0);
       camBase.set(-0.85, camTarget.y + 1.1, ndist);
       lookTarget.set(-0.85, camTarget.y, 0);
-      camera.position.copy(camBase);
-      camera.lookAt(lookTarget);
+      if (camMode === "room" && !camAnim) {
+        camera.position.copy(camBase);
+        camera.lookAt(lookTarget);
+      }
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld();
       lastVis = { x: 0, y: 0, w, h };
       return;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    /* CD-R3: the landscape path never called setSize — the
+       renderer kept its constructor's 300x150 default buffer
+       and CSS stretched it across the whole stage, so the room
+       (and the panel texture, however large) rendered soft at
+       any viewport. That, more than the old 1024 panel canvas,
+       is why the panel could not be read. Size the buffer to
+       the mount like the portrait path already does. */
+    renderer.setSize(w, h, false);
     /* ---- the unoccluded rectangle, in canvas pixels ---- */
     const mR = mount.getBoundingClientRect();
     let vL = 0, vT = 0, vR = w, vB = h;
@@ -1510,24 +2101,6 @@ async function init() {
         const hit = document.elementFromPoint(hx, hy);
         if (hit && (hit === nav || nav.contains(hit)))
           vT = Math.max(vT, Math.min(h * 0.4, r.bottom - mR.top + 8));
-      }
-    }
-    const barEl = stage.querySelector(".cdr3d-bar");
-    if (barEl) {
-      const r = barEl.getBoundingClientRect();
-      if (r.height && r.top > mR.top) vB = Math.min(vB, Math.max(vT + 140, r.top - mR.top - 8));
-    }
-    const sideEl = stage.querySelector(".cdr3d-side");
-    if (sideEl && getComputedStyle(sideEl).display !== "none") {
-      const r = sideEl.getBoundingClientRect();
-      if (r.width && r.height) {
-        if (r.left > mR.left + w * 0.45 && r.top < mR.top + h * 0.5) {
-          // right rail: composition ends at its left edge
-          vR = Math.min(vR, Math.max(vL + 200, r.left - mR.left - 8));
-        } else if (r.width > w * 0.5 && r.top > mR.top + vT) {
-          // bottom sheet (narrow screens): composition ends above it
-          vB = Math.min(vB, Math.max(vT + 140, r.top - mR.top - 8));
-        }
       }
     }
     const vis = { x: vL, y: vT, w: Math.max(160, vR - vL), h: Math.max(140, vB - vT) };
@@ -1550,6 +2123,8 @@ async function init() {
     boxCorners(fitBoxes.tower, portrait ? "y" : "xy", corners);
     boxCorners(fitBoxes.credenza, portrait ? "y" : "xy", corners);
     boxCorners(fitBoxes.lamp, portrait ? "y" : "xy", corners);
+    boxCorners(fitBoxes.panel, portrait ? "y" : "xy", corners);
+    boxCorners(fitBoxes.library, portrait ? "y" : "xy", corners);
     fitBoxes.speakers.forEach((b) => boxCorners(b, portrait ? "y" : "xy", corners));
     // crop bounds in NDC, shrunk 4% as parallax/rounding guard
     const nx0 = (vis.x / w) * 2 - 1, nx1 = ((vis.x + vis.w) / w) * 2 - 1;
@@ -1584,9 +2159,14 @@ async function init() {
       if (d <= 15.5) break;
     }
     camera.fov = chosen.fov;
-    camera.position.set(fitCx, fitCy + 1.1, chosen.d);
-    camera.lookAt(fitCx, fitCy, 0);
-    camera.setViewOffset(VW, VH, VOX, VOY, w, h);
+    lastVO = { VW, VH, VOX, VOY, w, h };
+    if (camMode === "room" && !camAnim) {
+      camera.position.set(fitCx, fitCy + 1.1, chosen.d);
+      camera.lookAt(fitCx, fitCy, 0);
+      camera.setViewOffset(VW, VH, VOX, VOY, w, h);
+    } else if (camMode !== "room" && !camAnim) {
+      camera.clearViewOffset(); // undo the solver's scratch offset; panel/library frame unshifted
+    }
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
     camTarget.set(fitCx, fitCy, 0);
@@ -1595,10 +2175,6 @@ async function init() {
   }
 
   new ResizeObserver(frameCamera).observe(mount);
-  const barEl0 = stage.querySelector(".cdr3d-bar");
-  const sideEl0 = stage.querySelector(".cdr3d-side");
-  if (barEl0) new ResizeObserver(frameCamera).observe(barEl0);
-  if (sideEl0) new ResizeObserver(frameCamera).observe(sideEl0);
   window.addEventListener("resize", frameCamera);
   window.addEventListener("load", frameCamera);
   frameCamera();
@@ -1620,11 +2196,44 @@ async function init() {
     if (!inView) return;
     par.x += (parTarget.x - par.x) * (1 - Math.exp(-dt * 3));
     par.y += (parTarget.y - par.y) * (1 - Math.exp(-dt * 3));
-    camera.position.set(camBase.x + par.x * 0.55, camBase.y - par.y * 0.32, camBase.z);
-    camera.lookAt(lookTarget);
+    /* camera anchor: the room frame (frameCamera), the panel
+       face-on view, or a tween between them */
+    let anchorPos = camBase, anchorTg = lookTarget, parAmt = 1;
+    if (camAnim) {
+      camAnim.t += dt;
+      const k = P.easeInOutCubic(Math.min(1, camAnim.t / camAnim.dur));
+      anchorPos = _ap.lerpVectors(camAnim.fromPos, camAnim.toPos, k);
+      anchorTg = _at.lerpVectors(camAnim.fromTg, camAnim.toTg, k);
+      parAmt = camAnim.toMode === "panel" ? 1 - k : k;
+      /* the room composition rides on a setViewOffset; the panel
+         must be framed WITHOUT it, so the offset interpolates to
+         identity on the way in and back to the room's on return */
+      {
+        const cw = mount.clientWidth, ch = mount.clientHeight;
+        const A = camAnim.voFrom || { VW: cw, VH: ch, VOX: 0, VOY: 0, w: cw, h: ch };
+        const B = camAnim.voTo || { VW: cw, VH: ch, VOX: 0, VOY: 0, w: cw, h: ch };
+        camera.setViewOffset(
+          A.VW + (B.VW - A.VW) * k, A.VH + (B.VH - A.VH) * k,
+          A.VOX + (B.VOX - A.VOX) * k, A.VOY + (B.VOY - A.VOY) * k, cw, ch);
+      }
+      if (camAnim.t >= camAnim.dur) {
+        camMode = camAnim.toMode; camAnim = null;
+        if (camMode === "room") frameCamera();
+        else camera.clearViewOffset(); // panel + library frame unshifted
+      }
+    } else if (camMode === "panel") { anchorPos = panelCamPos; anchorTg = panelCamTg; parAmt = 0.12; }
+    else if (camMode === "library") { anchorPos = libCamPos; anchorTg = libCamTg; parAmt = 0.12; }
+    camera.position.set(anchorPos.x + par.x * 0.55 * parAmt, anchorPos.y - par.y * 0.32 * parAmt, anchorPos.z);
+    curTg.copy(anchorTg);
+    camera.lookAt(anchorTg);
     if (hoverXY && !drag && !knobDrag) {
       const hit = pick(hoverXY.x, hoverXY.y);
       mount.style.cursor = hit ? (hit.object.userData.discIndex !== undefined ? "grab" : "pointer") : "default";
+      if (hit && hit.object === panelMesh && hit.uv) {
+        const b = panelHitAt(hit.uv);
+        const id = b ? b.id : null;
+        if (id !== panelHoverId) { panelHoverId = id; drawPanel(); }
+      } else if (panelHoverId !== null) { panelHoverId = null; drawPanel(); }
       hoverXY = null;
     }
     if (drag && drag.moved) {
@@ -1638,6 +2247,20 @@ async function init() {
     }
     vizTimer += dt;
     if (vizTimer >= 1 / 30) { drawViz(vizTimer, elapsed); vizTimer = 0; }
+    /* CD-R3: speaker cones pump with the music — fast attack,
+       slower release, like a real driver's suspension. The
+       drive values come only from the live analyser path in
+       drawViz; at rest every target is 0 and the cones settle
+       exactly on their baffles. */
+    if (coneTestHold > 0) coneTestHold -= dt;
+    for (const [cur, tgt] of [["sub", "tSub"], ["woofer", "tWoofer"], ["mid", "tMid"]]) {
+      const c = bandDrive[cur], t = bandDrive[tgt];
+      bandDrive[cur] = c + (t - c) * (1 - Math.exp(-dt * (t > c ? 20 : 6.5)));
+    }
+    for (const d of drivers) {
+      const e = d.kind === "sub" ? bandDrive.sub : d.kind === "woofer" ? bandDrive.woofer : bandDrive.mid;
+      d.cone.position.z = d.baseZ + e * d.exc;
+    }
     const pos = dustGeo.attributes.position;
     for (let i = 0; i < DUST; i++) {
       const b = dustBase[i];
@@ -1650,13 +2273,58 @@ async function init() {
   }
   loop();
 
-  /* framing test hook (cd-framing-harness.js): live camera, the
-     furniture fit boxes, and the current unoccluded rect, with a
-     projector that maps box corners to canvas pixels. */
+  /* framing + panel test hook (cd-framing-harness.js): live
+     camera, the furniture fit boxes, the current unoccluded
+     rect, a projector that maps box corners to canvas pixels,
+     and the in-scene panel's state + a UV click that runs the
+     exact handler a raycast hit runs. */
   window.__cdr3dTest = {
     camera, scene, fitBoxes,
     visibleRect: () => ({ ...lastVis }),
     frameCamera,
+    /* CD-R3: plain copies of every fit box for geometry
+       assertions (panel clearance, speaker/sub placement) */
+    boxes: () => {
+      const plain = (b) => ({ min: { x: b.min.x, y: b.min.y, z: b.min.z }, max: { x: b.max.x, y: b.max.y, z: b.max.z } });
+      const o = {};
+      for (const [k, b] of Object.entries(fitBoxes)) o[k] = Array.isArray(b) ? b.map(plain) : plain(b);
+      return o;
+    },
+    /* CD-R3: cone-drive proof — drive() holds band targets
+       against drawViz for a couple of seconds so the harness
+       can watch the cones travel; state() reads real positions */
+    cones: {
+      drive: (s, w2, m) => { bandDrive.tSub = s; bandDrive.tWoofer = w2; bandDrive.tMid = m; coneTestHold = 2.5; },
+      state: () => drivers.map((d) => ({ kind: d.kind, z: d.cone.position.z })),
+      band: () => ({ sub: bandDrive.sub, woofer: bandDrive.woofer, mid: bandDrive.mid })
+    },
+    library: {
+      mode: () => camMode,
+      open: () => focusLibrary(),
+      close: () => unfocusPanel(),
+      count: () => coverMeshes.length,
+      covers: () => coverMeshes.map((m) => m.userData.albumIndex),
+      clickCover: (idx) => runCoverAction(idx),
+      loadedIndex: () => (loadedDisc ? loadedDisc.index : -1)
+    },
+    panel: {
+      page: () => panelPage,
+      mode: () => camMode,
+      animating: () => !!camAnim,
+      textureVersion: () => panelVersion,
+      albumIndex: () => panelAlbumIndex(),
+      snapshot: () => player.snapshot(),
+      loadedIndex: () => (loadedDisc ? loadedDisc.index : -1),
+      clickUV: (u, v) => handlePanelHit(new THREE.Vector2(u, v)),
+      focus: () => focusPanel(),
+      unfocus: () => unfocusPanel(),
+      buttonCenterUV: (id) => {
+        const b = panelHits.find((h) => h.id === id);
+        if (!b) return null;
+        return { u: (b.x + b.w / 2) / PANEL_W, v: 1 - (b.y + b.h / 2) / PANEL_H };
+      },
+      hitIds: () => panelHits.map((h) => h.id)
+    },
     projectBox: (box) => {
       const w = mount.clientWidth, h = mount.clientHeight, pts = [];
       const { min, max } = box;
@@ -1673,10 +2341,108 @@ async function init() {
     }
   };
 
+  /* cd-follows integration surface (2026-12-03): when a visitor
+     returns to the room with a live mini-deck session saved, the
+     room takes the session over through here — the room's own
+     load paths (tray flight for a tower disc, the direct load
+     otherwise), the shared element for the seek, the knob for
+     the inherited volume. Nothing in the room calls this; it is
+     purely the door assets/cd-follows.js knocks on. The core
+     and the panel are untouched. */
+  window.__cdrFollow = {
+    snapshot: () => {
+      const s = player.snapshot();
+      return {
+        status: s.status,
+        albumIndex: s.album ? albums.indexOf(s.album) : -1,
+        trackIndex: s.trackIndex,
+        position: audio.currentTime || 0,
+        volume
+      };
+    },
+    takeover: async (st) => {
+      if (!st || !albums[st.albumIndex]) return false;
+      const idx = st.albumIndex;
+      const ti = Math.min(Math.max(st.trackIndex | 0, 0), albums[idx].tracks.length - 1);
+      if (typeof st.volume === "number") {
+        volume = Math.min(1, Math.max(0, st.volume));
+        audio.volume = volume;
+        knobGroup.rotation.z = P.angleFromVolume(volume);
+      }
+      const cur = player.snapshot();
+      if (cur.album !== albums[idx]) {
+        const disc = discs[idx];
+        if (disc && disc.state === "rack") insertFlow(disc, ti, false);
+        else await loadAlbumDirect(idx, ti, false);
+        /* the load can be slow (a tray flight is seconds of
+           tween time, longer under load): wait generously for
+           the core to land on the requested album + track. */
+        for (let i = 0; i < 200; i++) {
+          const s2 = player.snapshot();
+          if (s2.album === albums[idx] && s2.trackIndex === ti) break;
+          await wait(0.15);
+        }
+      } else if (cur.trackIndex !== ti) {
+        player.insert(albums[idx], ti);
+      }
+      if (player.snapshot().album !== albums[idx]) return false;
+      const pos = Math.max(0, st.position || 0);
+      if (pos > 0) {
+        const seekNow = () => { try { audio.currentTime = pos; } catch (e) {} };
+        if (audio.readyState >= 1) seekNow();
+        else {
+          /* Wait for metadata before seeking — but never give
+             the seek up: the listener stays armed past the wait,
+             so a slow metadata load still lands the track at the
+             saved position instead of starting it over from 0.
+             It is NOT a once listener: a load can fire metadata
+             for an intermediate src before the target track's
+             own load lands (the seek would be consumed by the
+             wrong load and the real one would start at 0), so
+             it re-seeks on every metadata event until a seeked
+             event confirms the position actually stuck. */
+          const onMetaSeek = () => seekNow();
+          const onSeeked = () => {
+            if (Math.abs((audio.currentTime || 0) - pos) < 0.5) {
+              audio.removeEventListener("loadedmetadata", onMetaSeek);
+              audio.removeEventListener("seeked", onSeeked);
+            }
+          };
+          audio.addEventListener("loadedmetadata", onMetaSeek);
+          audio.addEventListener("seeked", onSeeked);
+          for (let i = 0; i < 40 && audio.readyState < 1; i++) await wait(0.2);
+          if (audio.readyState >= 1 && audio.currentTime < pos - 0.5) seekNow();
+        }
+      }
+      if (st.playing) {
+        player.play();
+        /* Seek insurance: if the metadata wait timed out under
+           load, the element can start from 0 — the moment it is
+           actually playing, jump to the saved position if we are
+           still behind it. A no-op when the seek already landed. */
+        if (pos > 0) {
+          audio.addEventListener("playing", () => {
+            if (audio.currentTime < pos - 0.5) { try { audio.currentTime = pos; } catch (e) {} }
+          }, { once: true });
+        }
+        /* Honesty sync: a play() with no gesture in this
+           document yet can be refused, leaving the core saying
+           PLAYING over a paused element. Land on PAUSED at the
+           position instead — one panel press then resumes, and
+           the panel never claims sound that is not playing. */
+        await wait(0.4);
+        if (audio.paused && player.snapshot().status === "PLAYING") player.pause();
+      }
+      return true;
+    }
+  };
+
+  bootMark("ready");
   uiReady = true;
   applyShelf(false);
   renderUI(player.snapshot());
   if (veil) veil.classList.add("is-off");
+  bootMark("running");
   if (veilText && !albums.length) veilText.textContent = "THE RACK IS EMPTY — ALBUMS GO HERE";
   return true;
 }

@@ -1,0 +1,160 @@
+{
+ "rest": {
+  "st": {
+   "current": "idle",
+   "busy": false,
+   "pending": null,
+   "queued": null,
+   "bridging": false,
+   "pstate": 0,
+   "spokesStarted": 0,
+   "dropped": 0,
+   "stillOn": true,
+   "onA": false,
+   "onB": false,
+   "outPaused": true,
+   "lastAmbient": null,
+   "lastPokeEnd": 0,
+   "reach": {
+    "startedAt": 0,
+    "contactAt": 0,
+    "ended": false
+   },
+   "aim": {
+    "x": 0,
+    "y": 0,
+    "z": 1.05,
+    "on": false
+   },
+   "playing": false,
+   "src": "",
+   "restIdx": 0,
+   "hubSeg": "idle",
+   "stillSrc": "android-base-real.webp"
+  },
+  "life": {
+   "on": true,
+   "amp": 0.9012239160523314,
+   "breath": 0.8271064844679306,
+   "parX": 0,
+   "parY": 0,
+   "el": true
+  },
+  "op": "1"
+ },
+ "samples": [
+  {
+   "phase": 3387,
+   "amp": 0.9041871985707615,
+   "breathV": 0.9289652157671807,
+   "transform": "translateY(-2.94px) scale(1.0168)",
+   "glow": "0.051",
+   "current": "idle"
+  },
+  {
+   "phase": 4488,
+   "amp": 0.9177222873150753,
+   "breathV": 0.9713644246093782,
+   "transform": "translateY(-3.12px) scale(1.0178)",
+   "glow": "0.045",
+   "current": "idle"
+  },
+  {
+   "phase": 5609,
+   "amp": 0.9249073531307117,
+   "breathV": 0.6778389743134511,
+   "transform": "translateY(-2.19px) scale(1.0125)",
+   "glow": "0.032",
+   "current": "idle"
+  },
+  {
+   "phase": 6617,
+   "amp": 0.9355153890534676,
+   "breathV": 0.273354717549128,
+   "transform": "translateY(-0.9px) scale(1.0051)",
+   "glow": "0.018",
+   "current": "idle"
+  },
+  {
+   "phase": 7828,
+   "amp": 0.9429122375733876,
+   "breathV": 0.012041619030626394,
+   "transform": "translateY(-0.04px) scale(1.0002)",
+   "glow": "0.01",
+   "current": "idle"
+  },
+  {
+   "phase": 1102,
+   "amp": 0.9524474920745942,
+   "breathV": 0.15317334709359753,
+   "transform": "translateY(-0.51px) scale(1.0029)",
+   "glow": "0.018",
+   "current": "idle"
+  },
+  {
+   "phase": 2303,
+   "amp": 0.9566001099341961,
+   "breathV": 0.6102210417194162,
+   "transform": "translateY(-2.04px) scale(1.0117)",
+   "glow": "0.038",
+   "current": "idle"
+  },
+  {
+   "phase": 3325,
+   "amp": 0.9603900921339725,
+   "breathV": 0.8822357657115458,
+   "transform": "translateY(-2.97px) scale(1.0169)",
+   "glow": "0.052",
+   "current": "idle"
+  },
+  {
+   "phase": 4489,
+   "amp": 0.9638491065581891,
+   "breathV": 0.9721451203942066,
+   "transform": "translateY(-3.28px) scale(1.0187)",
+   "glow": "0.066",
+   "current": "idle"
+  },
+  {
+   "phase": 5818,
+   "amp": 0.967006055629782,
+   "breathV": 0.5824807677883865,
+   "transform": "translateY(-1.97px) scale(1.0113)",
+   "glow": "0.068",
+   "current": "idle"
+  },
+  {
+   "phase": 7111,
+   "amp": 0.9707906982755061,
+   "breathV": 0.12390753146794453,
+   "transform": "translateY(-0.42px) scale(1.0024)",
+   "glow": "0.066",
+   "current": "idle"
+  },
+  {
+   "phase": 187,
+   "amp": 0.974141215198185,
+   "breathV": 0.0025640568925020535,
+   "transform": "translateY(-0.01px) scale(1)",
+   "glow": "0.07",
+   "current": "idle"
+  },
+  {
+   "phase": 1194,
+   "amp": 0.9784603561786046,
+   "breathV": 0.18371491904343779,
+   "transform": "translateY(-0.63px) scale(1.0036)",
+   "glow": "0.08",
+   "current": "idle"
+  },
+  {
+   "phase": 2196,
+   "amp": 0.9831184471903283,
+   "breathV": 0.5540864330680247,
+   "transform": "translateY(-1.91px) scale(1.0109)",
+   "glow": "0.095",
+   "current": "idle"
+  }
+ ],
+ "errs": []
+}

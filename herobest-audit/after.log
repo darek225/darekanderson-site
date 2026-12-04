@@ -1,0 +1,31 @@
+burst breath phases: 1, 0.01, 0.94, 0.53, 0, 0.55, 0.91, 0.05, 0.43, 0.83, 0, 0.95
+seam-id-on.png         mad_vs_ref=  3.10
+samples: 00-rest(idle) p1-poke(poke-nose,br) p2-poke(idle) r01(idle) b0(idle) b1(idle) b2(idle) b3(idle) b4(idle) b5(idle) b6(idle) b7(idle) b8(idle) b9(idle) b10(idle) b11(idle)
+seam-00-rest.png       mad_vs_rest=  0.00 jump_from_prev=  0.00
+seam-p1-poke.png       mad_vs_rest= 23.16 jump_from_prev= 23.16
+seam-p2-poke.png       mad_vs_rest=  1.50 jump_from_prev= 23.11
+seam-r01.png           mad_vs_rest=  7.54 jump_from_prev=  7.34
+seam-b0.png            mad_vs_rest= 16.05 jump_from_prev= 11.42
+seam-b1.png            mad_vs_rest=  4.10 jump_from_prev= 13.94
+seam-b2.png            mad_vs_rest= 18.31 jump_from_prev= 16.72
+seam-b3.png            mad_vs_rest= 10.60 jump_from_prev= 11.68
+seam-b4.png            mad_vs_rest=  1.50 jump_from_prev= 11.08
+seam-b5.png            mad_vs_rest= 14.72 jump_from_prev= 15.13
+seam-b6.png            mad_vs_rest= 17.55 jump_from_prev=  5.62
+seam-b7.png            mad_vs_rest=  4.58 jump_from_prev= 16.29
+seam-b8.png            mad_vs_rest= 15.39 jump_from_prev= 13.28
+seam-b9.png            mad_vs_rest= 18.38 jump_from_prev=  6.02
+seam-b10.png           mad_vs_rest=  4.40 jump_from_prev= 15.81
+seam-b11.png           mad_vs_rest= 19.63 jump_from_prev= 18.15
+poke MAD vs rest=23.16 | return max MAD=7.54 | return max jump=7.34 | settled burst min vs rest=1.5 | identity (stack on vs off) MAD=3.1 | poke caught=true
+PASS  seam: settled rest is the photograph (still up, nothing playing, stack on)  [{"tag":"r01","file":"/home/hatch/workspace/darekanderson-site-wt/herobest/herobest-audit/after/seam-r01.png","current":"idle","bridging":false,"stillOn":true,"playing":false,"src":"poke-nose.mp4"}]
+seam: identity measurement (stack on vs off, face-box MAD — phase-lottery in this renderer, see header): 3.1
+PASS  desktop: no page errors  []
+PASS  390px: rest is the photograph  [{"current":"idle","busy":false,"pending":null,"queued":null,"bridging":false,"pstate":0,"spokesStarted":0,"dropped":0,"stillOn":true,"onA":false,"onB":false,"outPaused":true,"lastAmbient":null,"lastPokeEnd":0,"reach":{"startedAt":0,"contactAt":0,"ended":false},"aim":{"x":0,"y":0,"z":1.05,"on":false},"playing":false,"src":"","restIdx":0,"hubSeg":"idle","stillSrc":"android-base-real.webp"}]
+PASS  390px: no horizontal overflow  [scrollWidth 390]
+PASS  390px: poke returns to the photograph rest  [{"current":"idle","busy":false,"pending":null,"queued":null,"bridging":false,"pstate":0,"spokesStarted":1,"dropped":0,"stillOn":true,"onA":false,"onB":false,"outPaused":true,"lastAmbient":null,"lastPokeEnd":1796324005289,"reach":{"startedAt":0,"contactAt":0,"ended":false},"aim":{"x":0,"y":0,"z":1.05,"on":false},"playing":false,"src":"poke-nose.mp4","restIdx":0,"hubSeg":"idle","stillSrc":"android-base-real.webp"}]
+PASS  390px: no page errors  []
+PASS  reduced-motion: poster only (still up, nothing playing)  [{"current":"idle","busy":false,"pending":null,"queued":null,"bridging":false,"pstate":0,"spokesStarted":0,"dropped":0,"stillOn":true,"onA":false,"onB":false,"outPaused":true,"lastAmbient":null,"lastPokeEnd":0,"reach":{"startedAt":0,"contactAt":0,"ended":false},"aim":{"x":0,"y":0,"z":1.05,"on":false},"playing":false,"src":"","restIdx":0,"hubSeg":"idle","stillSrc":"android-base-real.webp"}]
+PASS  reduced-motion: the stack is frozen (no breath transform, amp 0)  [{"on":true,"amp":0,"breath":0,"parX":0,"parY":0,"el":true}]
+PASS  reduced-motion: no page errors  []
+SEAM ALL PASS

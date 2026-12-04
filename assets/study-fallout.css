@@ -1,0 +1,847 @@
+/* STUDY — THE STUDY TERMINAL (Fallout build, page layer, loads last on
+   study.html only). See STUDY_FALLOUT_PLAN.md v2. The page is a
+   cassette-futurism desk terminal you sit at and read: a chunky beige
+   hardware unit (case, top plate, deep bezel, lamps, detent knob,
+   speaker grille) standing on a printed manual spread (cream stock,
+   vault-blue raygun ornaments). ALL reading happens on the unit's
+   phosphor screen: contents index -> entry -> back, the found-text
+   terminal pattern. No brand fiction anywhere: labels are
+   generic-technical apparatus only (FIG., SPEC, RETURN TO INDEX).
+   Palette/type are the plan's locked values (F3/NV phosphor #1aff80
+   14.11:1 on the screen black-green; Share Tech Mono is the served
+   screen face, Monofonto matches only where locally installed).
+   NOTE: pass2.css carries a brutalist-era universal reset
+   (body.t-textbook *{box-shadow:none!important;border-radius:0!important})
+   that silently kills every shadow and rounded corner on this page;
+   the declarations this design depends on are re-asserted with
+   !important at higher specificity below. pass2.css is shared and is
+   NOT edited. Motion is transform/opacity only, plus the one stated
+   M5 exception (a 180ms brightness settle on the screen layer at view
+   change). prefers-reduced-motion removes every animation. */
+
+body.t-textbook{
+  --fm-cream:#f3e9d2; --fm-aged:#e9dcbc; --fm-ink:#221d15;
+  --fm-vault:#1d4e89; --fm-stamp:#b3352b;
+  --fm-beige:#cfc4a5; --fm-beige-dk:#b3a67f; --fm-caseink:#3a332a;
+  --fm-screen:#04140a; --fm-phos:#1aff80; --fm-phos-dim:#63d573;
+  --fm-amber:#ffb641; --fm-butter:#ffe29a;
+  --fm-disp:'Oswald',Arial,sans-serif;
+  --fm-cond:'Roboto Condensed',Arial,sans-serif;
+  --fm-mono:'Monofonto','Share Tech Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --bg:#e9dcbc; --panel:#f3e9d2; --panel2:#e9dcbc;
+  --ink:#221d15; --muted:#3a332a; --accent:#1d4e89; --accent2:#1d4e89;
+  --line:#c9b98d; --link:#1d4e89; --rad:0; --pagew:980px;
+  --fd:'Oswald',Arial,sans-serif;
+  --fb:'Monofonto','Share Tech Mono',ui-monospace,monospace;
+  --fm:'Roboto Condensed',Arial,sans-serif;
+  --shadow:none;
+  font-size:16.5px; line-height:1.62;
+  overflow-x:clip;
+  background-color:#e9dcbc;
+  background-image:
+    radial-gradient(rgba(29,78,137,.055) 1.2px,transparent 1.7px),
+    radial-gradient(rgba(34,29,21,.05) 1.2px,transparent 1.7px);
+  background-size:26px 26px,26px 26px;
+  background-position:0 0,13px 13px;
+}
+/* ---------- bleed seals (bug pass, Dec 3) ----------
+   Shared sheets and shared scripts reach this page carrying
+   furniture the design never specced. Each seal names its source;
+   all are page-layer only — no shared file is edited. */
+body.t-textbook #bg-canvas{display:none}
+/* The shared XMB wave canvas: study.html loads no background script
+   today, and this page's ground is the paper spread — if a shared
+   loader ever adds the canvas here, it does not paint. */
+body.t-textbook .kit-marquee,
+body.t-textbook .p3-secindex,
+body.t-textbook .p3-otp{display:none}
+/* kit.js's status ticker line and pass3.js's SECTIONS / ON THIS PAGE
+   panels are site chrome injected into the middle of the spread.
+   The terminal's own CONTENTS is this page's index; nothing is lost. */
+body.t-textbook .site-nav .nav-search,
+body.t-textbook .site-nav .nav-cds,
+body.t-textbook .site-nav .nav-arcade,
+body.t-textbook .site-nav .cmdk-trigger,
+body.t-textbook .site-nav .p3-clock,
+body.t-textbook .site-nav .p3-progress,
+body.t-textbook .site-nav .p3-glyph{display:none}
+/* The binder strip carries the page's five shipped links (plan
+   §5.1). kit.js appends SEARCH / CD RACK / ARCADE links and the
+   Cmd+K trigger; pass3.js appends a clock chip, a scroll-progress
+   line and per-link glyphs. Together they stretched the strip to
+   three rows (188px at desktop, 294px at 390px). The features are
+   untouched — Cmd+K still opens the palette from the keyboard. */
+body.t-textbook .entry-no{background:transparent; padding:0}
+/* web2.css's LMS-era .entry-no chip (accent fill, white text,
+   4px 10px padding) painted a vault-blue band behind every kicker
+   on this page — dark case-ink text on the blue in the opener
+   (about 2.2:1), a blue chip behind the phosphor screen kickers.
+   Each context's own rule below re-states the padding it needs. */
+body.t-textbook .screen .entry-no::after,
+body.t-textbook .ch-contact .entry-no::after{content:none}
+/* alive.css stamps a small accent square after every .entry-no;
+   on the screen kickers it survived as a vault-blue block after
+   the phosphor text. The opener's rivet dots are its own rules. */
+
+body.t-textbook ::selection{background:var(--fm-amber); color:#140f04}
+body.t-textbook a:focus-visible,
+body.t-textbook button:focus-visible{outline:2.5px solid var(--fm-vault); outline-offset:2px}
+body.t-textbook .screen a:focus-visible,
+body.t-textbook .screen button:focus-visible{outline-color:var(--fm-amber)}
+
+/* ---------- the printed spread ---------- */
+body.t-textbook .page{
+  position:relative;
+  background:var(--fm-cream);
+  border:2px solid var(--fm-vault);
+  box-shadow:0 0 0 4px var(--fm-cream),0 0 0 5.5px var(--fm-vault),0 24px 55px rgba(34,29,21,.30)!important;
+  margin-top:16px; margin-bottom:20px;
+  padding:30px 40px 38px;
+}
+body.t-textbook .page::before{ /* atom orbit, top-right margin */
+  content:""; position:absolute; top:6px; right:14px; z-index:0;
+  width:96px; height:96px; pointer-events:none; opacity:.55;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%231d4e89' stroke-width='2'%3E%3Ccircle cx='50' cy='50' r='7'/%3E%3Cellipse cx='50' cy='50' rx='44' ry='17'/%3E%3Cellipse cx='50' cy='50' rx='44' ry='17' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='44' ry='17' transform='rotate(120 50 50)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
+}
+body.t-textbook .page::after{ /* starburst, left margin beside the unit (M7) */
+  content:""; position:absolute; left:-8px; bottom:230px; z-index:0;
+  width:104px; height:104px; pointer-events:none; opacity:.5;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%231d4e89' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M50 6v16M50 78v16M6 50h16M78 50h16M19 19l11 11M70 70l11 11M81 19L70 30M30 70L19 81'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='9' fill='none' stroke='%231d4e89' stroke-width='2.5'/%3E%3C/svg%3E") center/contain no-repeat;
+  animation:fm-spin 120s linear infinite;
+}
+@keyframes fm-spin{from{transform:rotate(0deg)} to{transform:rotate(360deg)}}
+
+/* ---------- top nav: the binder strip ---------- */
+body.t-textbook .site-nav{
+  position:relative; z-index:1;
+  background:linear-gradient(180deg,#dcd2b0,#c9bb97);
+  border:2px solid #a2936c; border-radius:12px!important;
+  box-shadow:inset 0 1px 0 #efe8cf,inset 0 -2px 5px rgba(58,51,42,.20),0 4px 12px rgba(58,51,42,.18)!important;
+  padding:10px 44px; margin:0 0 4px;
+  display:flex; align-items:center; gap:10px 22px; flex-wrap:wrap;
+}
+body.t-textbook .site-nav::before,
+body.t-textbook .site-nav::after{ /* rivets */
+  content:""; position:absolute; top:50%; width:11px; height:11px; margin-top:-5.5px;
+  border-radius:50%!important;
+  background:
+    linear-gradient(45deg,transparent 44%,#5c5339 44%,#5c5339 56%,transparent 56%),
+    radial-gradient(circle at 35% 35%,#e6ddc0,#9a8c64 62%,#6f6549);
+  box-shadow:inset 0 -1px 2px rgba(0,0,0,.35)!important;
+}
+body.t-textbook .site-nav::before{left:14px}
+body.t-textbook .site-nav::after{right:14px}
+body.t-textbook .nav-brand{
+  font-family:var(--fm-disp); font-weight:700; font-size:19px;
+  letter-spacing:.05em; text-transform:uppercase; color:var(--fm-caseink);
+  text-decoration:none; text-shadow:0 1px 0 rgba(255,255,255,.4);
+}
+body.t-textbook .nav-links{display:flex; gap:4px 16px; flex-wrap:wrap; margin-left:auto}
+body.t-textbook .nav-link{
+  display:inline-flex; align-items:center; min-height:40px; padding:6px 4px;
+  font-family:var(--fm-cond); font-weight:700; font-size:13.5px;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--fm-caseink);
+  text-decoration:none;
+  /* web2.css's base .nav-link is a pill (panel fill, full border,
+     20px radius) — the binder strip's links are engraved labels on
+     the strip (plan §5.1), not buttons. Reset the pill away. */
+  background:none; border:0; border-radius:0;
+  border-bottom:3px solid transparent;
+}
+body.t-textbook .nav-link::before{ /* the link's lamp */
+  content:""; width:9px; height:9px; margin-right:8px; flex:none;
+  border-radius:50%!important;
+  background:radial-gradient(circle at 35% 35%,#e8dfc4,#8f8465 68%,#6f6549);
+  box-shadow:inset 0 -1px 2px rgba(0,0,0,.35)!important;
+}
+body.t-textbook .nav-link:hover{color:#221d15}
+body.t-textbook .nav-link.active{
+  /* web2.css's generic .nav-link.active paints the old LMS theme's
+     blue button gradient (--btn1a/--btn1b #4a7de0 -> #1d4ed8) behind
+     the current link. The strip announces state with the lit lamp
+     and the amber underline only. */
+  background:none;
+  border-bottom-color:var(--fm-amber); color:#221d15;
+}
+body.t-textbook .site-nav .nav-link.p3-active{outline:none}
+/* pass3.css outlines the current link (.p3-active) in --accent —
+   on this page a vault-blue box drawn around the STUDY label, one
+   more foreign line in the strip. Same seal as the gradient above:
+   lamp + amber underline carry the state. */
+body.t-textbook .nav-link.active::before{ /* STUDY lamp: lit amber (M2) */
+  background:radial-gradient(circle at 40% 40%,#ffe1a8,var(--fm-amber) 62%,#b57a1e);
+  box-shadow:0 0 9px rgba(255,182,65,.85),inset 0 -1px 2px rgba(0,0,0,.25)!important;
+  animation:fm-lamp 2.4s ease-in-out infinite;
+}
+@keyframes fm-lamp{0%,100%{opacity:1} 50%{opacity:.72}}
+
+/* ---------- the unit: case, top plate, bezel, screen ---------- */
+body.t-textbook .unit{
+  position:relative; z-index:1; margin-top:20px;
+  background:linear-gradient(180deg,#dcd2b0,#cfc4a5 55%,#c2b48c);
+  border:2px solid #a2936c; border-radius:26px!important;
+  box-shadow:inset 0 2px 0 #efe8cf,inset 0 -3px 8px rgba(58,51,42,.25),0 24px 50px rgba(34,29,21,.28)!important;
+  padding:22px 22px 16px;
+}
+body.t-textbook .unit::before,
+body.t-textbook .unit::after{ /* case screws, top corners */
+  content:""; position:absolute; top:11px; width:14px; height:14px; z-index:2;
+  border-radius:50%!important;
+  background:
+    linear-gradient(45deg,transparent 44%,#5c5339 44%,#5c5339 56%,transparent 56%),
+    radial-gradient(circle at 35% 35%,#e6ddc0,#9a8c64 62%,#6f6549);
+  box-shadow:inset 0 -1px 2px rgba(0,0,0,.35)!important;
+}
+body.t-textbook .unit::before{left:11px}
+body.t-textbook .unit::after{right:11px}
+
+/* top plate: the opener, engraved */
+body.t-textbook .unit .opener{
+  position:relative; text-align:center;
+  background:linear-gradient(180deg,#c9bc95,#bfb088);
+  border:2px solid #a2936c; border-radius:14px!important;
+  box-shadow:inset 0 1px 0 #efe8cf,inset 0 -2px 6px rgba(58,51,42,.22)!important;
+  padding:20px 20px 14px; margin:0 0 18px;
+}
+body.t-textbook .unit .opener .entry-no{
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  font-family:var(--fm-cond); font-weight:700; font-size:12px;
+  letter-spacing:.32em; text-transform:uppercase; color:var(--fm-caseink);
+  margin:0 0 10px;
+}
+body.t-textbook .unit .opener .entry-no::before,
+body.t-textbook .unit .opener .entry-no::after{
+  content:""; width:8px; height:8px; flex:none;
+  border-radius:50%!important;
+  background:radial-gradient(circle at 35% 35%,#e8dfc4,#8f8465 68%,#6f6549);
+  box-shadow:inset 0 -1px 2px rgba(0,0,0,.35)!important;
+}
+body.t-textbook .unit .chapter-title{
+  font-family:var(--fm-disp); font-weight:700; text-transform:uppercase;
+  font-size:clamp(40px,8vw,72px); line-height:1.05; letter-spacing:.04em;
+  color:var(--fm-caseink); border-bottom:0; padding-bottom:0; margin:0;
+  text-shadow:0 1px 0 rgba(255,255,255,.42),0 -1px 1px rgba(0,0,0,.28);
+}
+body.t-textbook .unit .opener::after{ /* the script decal: the page's own title */
+  content:"From the Study"; position:absolute; right:20px; bottom:2px;
+  font-family:'Yellowtail',cursive; font-size:29px; color:var(--fm-stamp);
+  transform:rotate(-4deg); opacity:.85; pointer-events:none;
+}
+body.t-textbook .unit .chapter-gloss{
+  display:inline-block; max-width:56ch; margin:12px auto 4px;
+  background:var(--fm-aged); border:1.5px solid #a2936c; border-radius:8px!important;
+  box-shadow:inset 0 1px 0 #f7efdb!important;
+  color:var(--fm-ink); font-family:'PT Serif',Georgia,serif; font-style:italic;
+  font-size:15.5px; line-height:1.5; padding:9px 18px; text-align:center;
+}
+body.t-textbook .unit .double-rule{ /* the dimension rule */
+  display:block; /* web2.css's t-textbook rule sets .double-rule to
+     display:none — the plan §5.2 dimension rule never rendered. */
+  position:relative; height:0; max-width:520px; margin:16px auto 2px;
+  border-top:2px solid var(--fm-caseink);
+}
+body.t-textbook .unit .double-rule::before,
+body.t-textbook .unit .double-rule::after{
+  content:""; position:absolute; top:-6px; width:2px; height:12px;
+  background:var(--fm-caseink);
+}
+body.t-textbook .unit .double-rule::before{left:0}
+body.t-textbook .unit .double-rule::after{right:0}
+
+/* bezel + screen */
+body.t-textbook .screen-bezel{
+  background:linear-gradient(180deg,#b3a67f,#9a8c64);
+  border:2px solid #877a52; border-radius:22px!important;
+  box-shadow:inset 0 2px 0 #d8cdae,inset 0 -3px 8px rgba(58,51,42,.30),0 4px 14px rgba(58,51,42,.25)!important;
+  padding:16px;
+}
+body.t-textbook .screen{
+  position:relative; overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 0%,#07271a 0%,var(--fm-screen) 56%);
+  border-radius:14px!important;
+  box-shadow:inset 0 0 70px rgba(0,0,0,.62),inset 0 0 6px #000!important;
+  padding:28px 32px 30px;
+  color:var(--fm-phos); font-family:var(--fm-mono);
+}
+body.t-textbook .screen > *:not(.rollbar){position:relative; z-index:1}
+body.t-textbook .rollbar{ /* M1: the CRT roll bar, inside the screen only */
+  position:absolute; left:0; right:0; top:-150px; height:140px; z-index:5;
+  pointer-events:none;
+  background:linear-gradient(180deg,rgba(190,255,215,0),rgba(190,255,215,.05) 55%,rgba(190,255,215,.09) 82%,rgba(190,255,215,0));
+  animation:fm-roll 9s linear infinite;
+}
+@keyframes fm-roll{from{transform:translateY(0)} to{transform:translateY(1500px)}}
+body.t-textbook .screen.view-in{animation:fm-settle .18s ease} /* M5 */
+@keyframes fm-settle{from{opacity:.4; filter:brightness(1.6)} to{opacity:1; filter:brightness(1)}}
+body.t-textbook .screen p{font-size:16.5px; line-height:1.65; max-width:68ch}
+body.t-textbook .screen a{color:var(--fm-phos)}
+
+/* case foot: grille, state lamps, detent knob */
+body.t-textbook .case-foot{
+  display:flex; align-items:center; gap:16px; margin-top:16px; padding:2px 10px 0;
+}
+body.t-textbook .grille{
+  width:110px; height:26px; flex:none; border-radius:4px!important;
+  background:repeating-linear-gradient(90deg,rgba(58,51,42,.55) 0 4px,rgba(58,51,42,0) 4px 10px);
+}
+body.t-textbook .lamp{
+  width:13px; height:13px; flex:none; border-radius:50%!important;
+  background:radial-gradient(circle at 35% 35%,#e8dfc4,#8f8465 68%,#6f6549);
+  box-shadow:inset 0 -1px 2px rgba(0,0,0,.35)!important;
+}
+body.t-textbook .lamp-index{ /* lit at rest / no-JS: you are at the index */
+  background:radial-gradient(circle at 40% 40%,#ffe1a8,var(--fm-amber) 62%,#b57a1e);
+  box-shadow:0 0 9px rgba(255,182,65,.85),inset 0 -1px 2px rgba(0,0,0,.25)!important;
+  animation:fm-lamp 2.4s ease-in-out infinite;
+}
+body.t-textbook.term-entry .lamp-index{
+  background:radial-gradient(circle at 35% 35%,#e8dfc4,#8f8465 68%,#6f6549);
+  box-shadow:inset 0 -1px 2px rgba(0,0,0,.35)!important; animation:none;
+}
+body.t-textbook.term-entry .lamp-entry{
+  background:radial-gradient(circle at 40% 40%,#c9ffdc,var(--fm-phos) 62%,#0d9d4e);
+  box-shadow:0 0 9px rgba(26,255,128,.85),inset 0 -1px 2px rgba(0,0,0,.25)!important;
+  animation:fm-lamp 2.4s ease-in-out infinite;
+}
+body.t-textbook .knob{
+  margin-left:auto; width:44px; height:44px; flex:none; position:relative;
+  border-radius:50%!important;
+  background:radial-gradient(circle at 35% 30%,#e8dfc4,#b3a67f 55%,#8f8465);
+  box-shadow:0 2px 5px rgba(58,51,42,.4),inset 0 -2px 4px rgba(58,51,42,.35)!important;
+  transform:rotate(var(--knob,0deg));
+}
+body.t-textbook .knob::before{
+  content:""; position:absolute; left:50%; top:4px; width:4px; height:12px;
+  margin-left:-2px; border-radius:2px!important; background:var(--fm-caseink);
+}
+
+/* ---------- the INDEX: contents as the terminal entry list ---------- */
+body.t-textbook .scraps{display:contents}
+body.t-textbook .study-contents{max-width:720px; margin:8px auto 12px}
+body.t-textbook .contents-label{
+  display:flex; align-items:center; gap:14px; margin:0 0 6px;
+  font-family:var(--fm-cond); font-weight:700; font-size:14px;
+  letter-spacing:.32em; color:var(--fm-phos);
+}
+body.t-textbook .contents-label::before,
+body.t-textbook .contents-label::after{
+  content:""; flex:1; height:1px; background:rgba(99,213,115,.5);
+}
+body.t-textbook .contents-rows{list-style:none; margin:0; padding:0}
+body.t-textbook .contents-rows li{border-top:1px solid rgba(99,213,115,.22)}
+body.t-textbook .contents-rows li:last-child{border-bottom:1px solid rgba(99,213,115,.22)}
+body.t-textbook .contents-rows a{
+  display:flex; align-items:baseline; gap:12px; padding:13px 6px;
+  text-decoration:none; transition:transform .12s ease,background .12s ease;
+}
+body.t-textbook .contents-rows a::before{ /* the prompt glyph (M4) */
+  content:">"; font-family:var(--fm-mono); font-weight:700;
+  color:rgba(255,182,65,0); transition:color .12s ease;
+}
+body.t-textbook .contents-rows a:hover,
+body.t-textbook .contents-rows a:focus-visible{
+  transform:translateX(3px); background:rgba(26,255,128,.05);
+}
+body.t-textbook .contents-rows a:hover::before,
+body.t-textbook .contents-rows a:focus-visible::before{color:var(--fm-amber)}
+body.t-textbook .contents-rows .c-name{font-family:var(--fm-mono); font-size:17.5px; color:var(--fm-phos)}
+body.t-textbook .contents-rows .c-leader{flex:1; border-bottom:2px dotted rgba(99,213,115,.45); transform:translateY(-4px)}
+body.t-textbook .contents-rows .c-no{
+  font-family:var(--fm-cond); font-weight:700; font-size:12px;
+  letter-spacing:.18em; color:var(--fm-phos-dim); white-space:nowrap;
+}
+
+/* ---------- entries on screen ---------- */
+body.t-textbook .screen .scrap{margin:0; padding:2px 0 6px; border:0; background:none}
+body.t-textbook .screen .entry-no{
+  font-family:var(--fm-cond); font-weight:700; font-size:12px;
+  letter-spacing:.30em; text-transform:uppercase; color:var(--fm-phos-dim);
+  border-bottom:1px solid rgba(99,213,115,.35); padding-bottom:9px; margin:0 0 14px;
+}
+body.t-textbook .screen h3{
+  font-family:var(--fm-mono); font-weight:400; text-transform:uppercase;
+  font-size:clamp(24px,4.5vw,32px); line-height:1.2; letter-spacing:.06em;
+  color:var(--fm-phos); margin:0 0 12px;
+  text-shadow:0 0 12px rgba(26,255,128,.35);
+}
+body.t-textbook .screen .stamp{
+  display:inline-block; font-family:var(--fm-cond); font-weight:700;
+  font-size:11px; letter-spacing:.18em; color:var(--fm-phos-dim);
+  background:transparent; border:2px solid var(--fm-phos-dim);
+  outline:1px solid var(--fm-phos-dim); outline-offset:-6px;
+  padding:7px 12px; transform:rotate(-1.5deg);
+}
+/* view headings take programmatic focus on open (tabindex -1, never in
+   the tab order); the focus ring there is noise, links/keys keep theirs */
+body.t-textbook .screen [data-view] h2:focus,
+body.t-textbook .screen [data-view] h3:focus{outline:none}
+body.t-textbook .term-back{ /* generated by study-fallout.js */
+  font-family:var(--fm-cond); font-weight:700; font-size:12px;
+  letter-spacing:.2em; color:var(--fm-phos); background:transparent;
+  border:1.5px solid var(--fm-phos-dim); border-radius:8px!important;
+  padding:10px 16px; min-height:44px; cursor:pointer; margin:0 0 20px;
+}
+body.t-textbook .term-back::before{content:"< "; color:var(--fm-amber)}
+body.t-textbook .term-back:hover{background:rgba(26,255,128,.06)}
+body.t-textbook .term-back.end{margin:20px 0 0}
+
+/* spec table (FIG. 1 entry) */
+body.t-textbook .spec-table{list-style:none; margin:14px 0 6px; padding:0; max-width:560px}
+body.t-textbook .spec-table li{display:flex; align-items:baseline; gap:12px; padding:6px 2px}
+body.t-textbook .spec-k{
+  font-family:var(--fm-cond); font-weight:700; font-size:12px;
+  letter-spacing:.2em; color:var(--fm-phos-dim);
+}
+body.t-textbook .spec-leader{flex:1; border-bottom:2px dotted rgba(99,213,115,.4); transform:translateY(-3px)}
+body.t-textbook .spec-v{
+  font-family:var(--fm-cond); font-weight:700; font-size:12px;
+  letter-spacing:.14em; color:var(--fm-phos);
+}
+
+/* consult key + drawers */
+body.t-textbook .consult-row{margin:12px 0 4px}
+body.t-textbook .consult-btn{
+  display:inline-flex; align-items:center; gap:10px;
+  font-family:var(--fm-cond); font-weight:700; font-size:12px; letter-spacing:.2em;
+  color:var(--fm-phos); background:#07271a;
+  border:1.5px solid var(--fm-phos-dim); border-radius:8px!important;
+  box-shadow:0 2px 0 #02130a,inset 0 1px 0 rgba(190,255,215,.15)!important;
+  padding:11px 18px 11px 14px; min-height:44px; cursor:pointer;
+  transition:transform .12s ease,background .12s ease;
+}
+body.t-textbook .consult-btn::before{ /* the key's lamp */
+  content:""; width:9px; height:9px; flex:none; border-radius:50%!important;
+  background:radial-gradient(circle at 35% 35%,#9fb8a4,#39543f 70%);
+  box-shadow:inset 0 0 2px rgba(0,0,0,.5)!important;
+}
+body.t-textbook .consult-btn[aria-expanded="true"]::before{
+  background:radial-gradient(circle at 40% 40%,#ffe1a8,var(--fm-amber) 65%,#b57a1e);
+  box-shadow:0 0 8px rgba(255,182,65,.8)!important;
+}
+body.t-textbook .consult-btn:hover{background:#0a3520}
+body.t-textbook .consult-btn:active{transform:translateY(1px)} /* M8 */
+body.t-textbook .consult-btn .consult-mark{display:inline-block; transition:transform .25s ease}
+body.t-textbook .consult-btn[aria-expanded="true"] .consult-mark{transform:rotate(45deg)}
+body.t-textbook .drawer{
+  border:1px solid rgba(99,213,115,.35); border-left:4px solid var(--fm-phos-dim);
+  border-radius:0 10px 10px 0!important; background:rgba(26,255,128,.04);
+  padding:16px 18px 12px; margin:10px 0 16px;
+}
+body.t-textbook .drawer.drawer-in{animation:fm-drawer-in .18s ease}
+@keyframes fm-drawer-in{from{opacity:.4} to{opacity:1}}
+body.t-textbook .drawer-quote{margin:0}
+body.t-textbook .drawer-quote p{font-size:16.5px; margin:0 0 8px}
+body.t-textbook .drawer-quote .drawer-attrib{
+  font-family:var(--fm-cond); font-weight:700; font-size:11px;
+  letter-spacing:.22em; color:var(--fm-phos-dim);
+}
+body.t-textbook .drawer-attrib a{color:var(--fm-phos)}
+body.t-textbook .drawer-quote.excerpt{
+  border:1px solid var(--fm-phos-dim); background:rgba(0,0,0,.25);
+  padding:16px 18px 10px; margin-top:16px;
+}
+body.t-textbook .drawer-quote.excerpt .excerpt-label{
+  font-family:var(--fm-cond); font-weight:700; font-size:11px;
+  letter-spacing:.22em; color:var(--fm-phos-dim); margin:0 0 10px;
+}
+body.t-textbook .drawer-quote.excerpt p{font-size:15.5px; line-height:1.6}
+
+/* register rows (xrefs + field-notes log) */
+body.t-textbook .xref-list{list-style:none; margin:0; padding:0}
+body.t-textbook .xref-list li{border-top:1px solid rgba(99,213,115,.18)}
+body.t-textbook .xref-list a{
+  display:flex; align-items:baseline; gap:12px; padding:12px 6px;
+  text-decoration:none; transition:transform .12s ease,background .12s ease;
+}
+body.t-textbook .xref-list a::before{
+  content:">"; font-family:var(--fm-mono); font-weight:700;
+  color:rgba(255,182,65,0); transition:color .12s ease;
+}
+body.t-textbook .xref-list a:hover,
+body.t-textbook .xref-list a:focus-visible{
+  transform:translateX(3px); background:rgba(26,255,128,.05);
+}
+body.t-textbook .xref-list a:hover::before,
+body.t-textbook .xref-list a:focus-visible::before{color:var(--fm-amber)}
+body.t-textbook .xref-name{font-family:var(--fm-mono); font-size:16.5px; color:var(--fm-phos)}
+body.t-textbook .xref-leader{flex:1; border-bottom:2px dotted rgba(99,213,115,.4); transform:translateY(-4px)}
+body.t-textbook .xref-where{
+  font-family:var(--fm-cond); font-weight:700; font-size:11.5px;
+  letter-spacing:.16em; color:var(--fm-phos-dim); white-space:nowrap;
+}
+body.t-textbook .xref-log{max-width:760px}
+body.t-textbook .xref-log .xref-all .xref-name{
+  font-family:var(--fm-cond); font-weight:700; font-size:12px;
+  letter-spacing:.2em; color:var(--fm-phos);
+}
+
+/* section heads inside views (LATEST / FIELD NOTES) + the readout */
+body.t-textbook .screen .subhead{
+  display:flex; align-items:center; gap:16px;
+  font-family:var(--fm-mono); font-weight:400; font-size:22px;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--fm-phos);
+  background:none; border:0; padding:0; margin:4px 0 16px;
+  text-shadow:0 0 12px rgba(26,255,128,.35);
+}
+body.t-textbook .screen .subhead::before,
+body.t-textbook .screen .subhead::after{
+  content:""; flex:1; height:1px; background:rgba(99,213,115,.4);
+}
+body.t-textbook .study-empty{
+  font-family:var(--fm-cond); font-weight:500; font-size:13.5px;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--fm-phos-dim);
+  border:1px dashed rgba(99,213,115,.45); background:rgba(26,255,128,.03);
+  text-align:center; padding:16px; max-width:640px; margin:0 auto;
+}
+
+/* ---------- FIG. 1: the book, dimensioned (on screen) ---------- */
+body.t-textbook .fig{margin:0}
+body.t-textbook .fig-book{position:relative; margin:32px 10px 10px}
+body.t-textbook .fig-tag{position:absolute; top:-15px; left:-10px; z-index:4; margin:0}
+body.t-textbook .fig-tag::before{
+  display:inline-block; padding:4px 10px;
+  font-family:var(--fm-cond); font-weight:700; font-size:11px; letter-spacing:.18em;
+  color:#04140a; background:var(--fm-phos-dim);
+}
+body.t-textbook .fig-book .fig-tag::before{content:"FIG. 1"}
+body.t-textbook .fig-photo .fig-tag::before{content:"FIG. 2"}
+/* The dimension lines hang on .book-wrap, the box that is exactly
+   the book (150 x 210): as shipped they were drawn on the whole
+   figure, so the "150" line spanned ~656px of stage and the "210"
+   line ~294px of figure height — both measuring the stage, not the
+   object (bug pass 2). */
+body.t-textbook .book-wrap{position:relative}
+body.t-textbook .book-wrap::before{ /* top dimension line: spans the book's 150 */
+  content:"150 · PLATE UNITS"; position:absolute; top:-34px; left:0; right:0; height:22px;
+  text-align:center; font-family:var(--fm-cond); font-weight:500; font-size:11px;
+  letter-spacing:.14em; color:var(--fm-phos-dim);
+  background:
+    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) left bottom/100% 1px no-repeat,
+    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) left bottom/1px 7px no-repeat,
+    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) right bottom/1px 7px no-repeat;
+}
+body.t-textbook .book-wrap::after{ /* left dimension line: spans the book's 210 */
+  content:"210"; position:absolute; left:-40px; top:0; bottom:0; width:14px;
+  display:flex; align-items:center; justify-content:flex-end; padding-bottom:26px;
+  /* The value rides the line's lower stretch: centered, it would sit
+     behind the SPINE callout chip (.book3d::before, top:46%). */
+  writing-mode:vertical-rl; transform:rotate(180deg);
+  font-family:var(--fm-cond); font-weight:500; font-size:11px;
+  letter-spacing:.2em; color:var(--fm-phos-dim);
+  background:
+    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) center top/1px calc(100% - 48px) no-repeat,
+    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) center bottom/1px 22px no-repeat;
+}
+body.t-textbook .book-stage{
+  position:relative; overflow:hidden;
+  border:1px solid rgba(99,213,115,.45); background:#02130a;
+  background-image:radial-gradient(ellipse 65% 85% at 50% 8%,rgba(26,255,128,.10),rgba(26,255,128,0) 60%);
+  margin:0; padding:36px 16px 46px;
+  display:flex; justify-content:center;
+  perspective:1100px;
+}
+body.t-textbook .book-stage::before{ /* the stage disc */
+  content:""; position:absolute; left:50%; top:50%;
+  width:320px; height:320px; border-radius:50%!important;
+  transform:translate(-50%,-54%);
+  background:
+    repeating-conic-gradient(from -90deg at 50% 50%,rgba(99,213,115,.16) 0deg 9deg,rgba(99,213,115,0) 9deg 18deg),
+    radial-gradient(circle,rgba(99,213,115,.12) 0 42%,rgba(99,213,115,0) 70%);
+  border:1px solid rgba(99,213,115,.3);
+}
+body.t-textbook .book-stage::after{ /* callout tag: the cover device */
+  content:"COVER DEVICE"; position:absolute; top:10px; right:12px; z-index:3;
+  font-family:var(--fm-cond); font-weight:500; font-size:10.5px; letter-spacing:.18em;
+  color:var(--fm-phos-dim); border:1px solid rgba(99,213,115,.5);
+  padding:3px 8px; background:rgba(2,19,10,.85);
+}
+body.t-textbook .book-tilt{
+  position:relative; z-index:1; transform-style:preserve-3d;
+  transform:rotateY(calc(-17deg + var(--bx,0)*7deg)) rotateX(calc(3deg + var(--by,0)*-5deg)) scale(var(--bs,1));
+  transition:transform .35s ease-out;
+}
+body.t-textbook .book3d{
+  position:relative; width:150px; height:210px; transform-style:preserve-3d;
+  animation:fm-float 7s ease-in-out infinite alternate;
+}
+@keyframes fm-float{from{transform:translateY(-3px)} to{transform:translateY(4px)}}
+body.t-textbook .book3d::before{ /* callout tag: the spine */
+  content:"SPINE"; position:absolute; left:-64px; top:46%; z-index:2;
+  font-family:var(--fm-cond); font-weight:500; font-size:10.5px; letter-spacing:.18em;
+  color:var(--fm-phos-dim); border:1px solid rgba(99,213,115,.5);
+  padding:3px 8px; background:rgba(2,19,10,.85);
+}
+body.t-textbook .book-back{
+  position:absolute; inset:0; border-radius:2px 7px 7px 2px!important;
+  background:#082635; transform:translateZ(-13px);
+}
+body.t-textbook .book-spine{
+  position:absolute; top:0; left:-13px; width:26px; height:210px;
+  transform:rotateY(90deg);
+  background:linear-gradient(180deg,#0d4258,#082635);
+}
+body.t-textbook .book-pages{
+  position:absolute; top:3px; right:-12px; width:24px; height:204px;
+  transform:rotateY(90deg);
+  background:repeating-linear-gradient(90deg,#f3e9cf 0 2px,#d8c9a4 2px 3.5px);
+}
+body.t-textbook .book-cover{
+  position:absolute; inset:0; border-radius:2px 7px 7px 2px!important; overflow:hidden;
+  transform:translateZ(13px);
+  box-shadow:inset 4px 0 10px rgba(0,0,0,.35)!important;
+}
+body.t-textbook .book-cover svg{display:block}
+body.t-textbook .book-cover::after{
+  content:""; position:absolute; inset:0;
+  background:
+    linear-gradient(100deg,rgba(255,255,255,.2),rgba(255,255,255,0) 42%),
+    linear-gradient(90deg,rgba(0,0,0,.38),rgba(0,0,0,0) 14%);
+}
+body.t-textbook .book-shadow{
+  position:absolute; left:50%; bottom:24px; z-index:0;
+  width:190px; height:30px; transform:translateX(-50%);
+  background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(0,0,0,.55),rgba(0,0,0,0) 70%);
+}
+
+/* ---------- FIG. 2: the photo plate, dimensioned (on screen) ---------- */
+body.t-textbook .fig-photo{position:relative; margin:36px 10px 18px 44px}
+body.t-textbook .photo-frame{
+  background:#02130a; border:1px solid rgba(99,213,115,.5); border-radius:0;
+  box-shadow:inset 0 0 30px rgba(0,0,0,.4)!important;
+  padding:12px 12px 0; overflow:visible;
+}
+/* The FIG. 2 dimension lines hang on .fig-imgwrap, the box that is
+   exactly the photo: as shipped they spanned the whole figure, so
+   the height line ran ~112px past the photo it measures, down
+   alongside the caption and the plate button (bug pass 2). */
+body.t-textbook .fig-imgwrap{position:relative}
+body.t-textbook .fig-imgwrap::before{ /* top dimension line: 1120 */
+  content:"1120 · PX"; position:absolute; top:-26px; left:0; right:0;
+  text-align:center; font-family:var(--fm-cond); font-weight:500; font-size:11px;
+  letter-spacing:.2em; color:var(--fm-phos-dim);
+  background:
+    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) left center/calc(50% - 48px) 1px no-repeat,
+    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) right center/calc(50% - 48px) 1px no-repeat,
+    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) left center/1px 7px no-repeat,
+    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) right center/1px 7px no-repeat;
+}
+body.t-textbook .fig-imgwrap::after{ /* left dimension line: 840 */
+  content:"840 · PX"; position:absolute; left:-36px; top:0; bottom:0; width:14px;
+  display:flex; align-items:center; justify-content:center;
+  writing-mode:vertical-rl; transform:rotate(180deg);
+  font-family:var(--fm-cond); font-weight:500; font-size:11px;
+  letter-spacing:.2em; color:var(--fm-phos-dim);
+  background:
+    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) center top/1px calc(50% - 30px) no-repeat,
+    linear-gradient(var(--fm-phos-dim),var(--fm-phos-dim)) center bottom/1px calc(50% - 30px) no-repeat;
+}
+body.t-textbook .photo-frame img{
+  display:block; width:100%; height:auto;
+  border:1px solid rgba(99,213,115,.35);
+}
+body.t-textbook .photo-caption{
+  position:relative; background:transparent; border-top:0;
+  font-family:var(--fm-cond); font-weight:500; font-size:11.5px;
+  letter-spacing:.14em; color:var(--fm-phos-dim);
+  text-align:center; padding:11px 6px 13px; margin:0;
+}
+body.t-textbook .photo-caption::after{ /* callout tag: the truck */
+  content:"1988 CHEVROLET S10 — SEE TEXT"; position:absolute; right:2px; top:-40px;
+  font-family:var(--fm-cond); font-weight:500; font-size:10.5px; letter-spacing:.16em;
+  color:var(--fm-phos-dim); border:1px solid rgba(99,213,115,.5);
+  padding:3px 8px; background:rgba(2,19,10,.88); white-space:nowrap;
+}
+body.t-textbook .plate-frame{position:relative}
+body.t-textbook .plate-frame.loupe-on img{cursor:zoom-in}
+body.t-textbook .loupe{
+  position:absolute; width:150px; height:150px; border-radius:50%!important;
+  border:2px solid var(--fm-phos);
+  box-shadow:0 6px 24px rgba(0,0,0,.5),inset 0 0 0 3px rgba(190,255,215,.35)!important;
+  background-repeat:no-repeat; pointer-events:none; display:none; z-index:3;
+}
+body.t-textbook .plate-actions{margin:0; padding:0 6px 12px; text-align:center}
+body.t-textbook .plate-btn{
+  font-family:var(--fm-cond); font-weight:700; font-size:11px; letter-spacing:.2em;
+  color:var(--fm-phos); background:#07271a; border:1.5px solid var(--fm-phos-dim);
+  border-radius:8px!important; padding:10px 16px; min-height:44px; cursor:pointer;
+  transition:background .12s ease;
+}
+body.t-textbook .plate-btn:hover{background:#0a3520}
+
+/* ---------- plate viewer overlay (built by study.js) ---------- */
+.plate-viewer{
+  position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center;
+  background:rgba(2,16,8,.92); padding:18px;
+}
+.plate-viewer[hidden]{display:none}
+.plate-viewer .pv-frame{
+  background:linear-gradient(180deg,#dcd2b0,#c9bb97);
+  border:2px solid #877a52; border-radius:14px;
+  padding:16px 16px 10px; max-width:min(920px,94vw); max-height:94vh;
+  display:flex; flex-direction:column;
+  box-shadow:inset 0 1px 0 #efe8cf,0 24px 70px rgba(0,0,0,.55);
+}
+.plate-viewer .pv-stage{overflow:hidden; display:flex; align-items:center; justify-content:center; background:#02130a}
+.plate-viewer .pv-stage img{max-width:100%; max-height:74vh; display:block; transition:transform .25s ease}
+.plate-viewer .pv-stage.pv-zoom{cursor:grab}
+.plate-viewer .pv-stage.pv-zoom img{transition:none}
+.plate-viewer .pv-cap{
+  font-family:'Roboto Condensed',Arial,sans-serif; font-weight:500; font-size:11.5px;
+  letter-spacing:.14em; color:#3a332a; text-align:center; padding:11px 6px 4px; margin:0;
+}
+.plate-viewer .pv-bar{display:flex; gap:10px; justify-content:center; padding:8px 0 4px; flex-wrap:wrap}
+.plate-viewer .pv-btn{
+  font-family:'Roboto Condensed',Arial,sans-serif; font-weight:700; font-size:11px; letter-spacing:.18em;
+  color:#3a332a; background:transparent; border:2px solid #3a332a; border-radius:8px;
+  padding:10px 16px; min-height:44px; cursor:pointer;
+}
+.plate-viewer .pv-btn:hover{background:#3a332a; color:#f3e9d2}
+.plate-viewer .pv-btn:focus-visible{outline:2.5px solid #1d4e89; outline-offset:2px}
+.plate-viewer .pv-btn[hidden]{display:none}
+
+/* ---------- contact: the back plate (on paper, below the unit) ---------- */
+body.t-textbook .ch-contact{
+  position:relative; z-index:1; margin-top:26px;
+  background-color:var(--fm-vault); border-radius:18px!important;
+  box-shadow:0 18px 40px rgba(29,78,137,.35)!important;
+  padding:28px 34px 0; color:var(--fm-cream);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%23f3e9d2' stroke-width='3' stroke-linecap='round' opacity='.55'%3E%3Cpath d='M50 6v16M50 78v16M6 50h16M78 50h16M19 19l11 11M70 70l11 11M81 19L70 30M30 70L19 81'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='9' fill='none' stroke='%23f3e9d2' stroke-width='2.5' opacity='.55'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23f3e9d2' stroke-width='2' opacity='.5'%3E%3Ccircle cx='50' cy='50' r='7'/%3E%3Cellipse cx='50' cy='50' rx='44' ry='17'/%3E%3Cellipse cx='50' cy='50' rx='44' ry='17' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='44' ry='17' transform='rotate(120 50 50)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:92px 92px,96px 96px;
+  background-position:left 10px top 10px,right 12px bottom 12px;
+  background-repeat:no-repeat;
+}
+body.t-textbook .ch-contact::before,
+body.t-textbook .ch-contact::after{ /* plate rivets */
+  content:""; position:absolute; top:11px; width:11px; height:11px;
+  border-radius:50%!important;
+  background:
+    linear-gradient(45deg,transparent 44%,rgba(34,29,21,.55) 44%,rgba(34,29,21,.55) 56%,transparent 56%),
+    radial-gradient(circle at 35% 35%,#fdf6e0,#cbbd93 62%,#9a8c64);
+}
+body.t-textbook .ch-contact::before{left:11px}
+body.t-textbook .ch-contact::after{right:11px}
+body.t-textbook .ch-contact .opener{
+  background:none; border:0; border-radius:0; box-shadow:none!important;
+  padding:0; margin:0 0 6px; text-align:left;
+}
+body.t-textbook .ch-contact .opener::after{content:none}
+body.t-textbook .ch-contact .entry-no{
+  font-family:var(--fm-cond); font-weight:700; font-size:12px;
+  letter-spacing:.3em; text-transform:uppercase; color:var(--fm-butter); margin:0 0 8px;
+}
+body.t-textbook .ch-contact .chapter-title{
+  font-family:var(--fm-disp); font-weight:700; text-transform:uppercase;
+  font-size:clamp(34px,6vw,52px); line-height:1.05; letter-spacing:.03em;
+  color:var(--fm-cream); border-bottom:0; padding-bottom:0; margin:0;
+  text-shadow:none;
+}
+body.t-textbook .ch-contact .chapter-gloss{
+  display:block; background:none; border:0; border-radius:0; box-shadow:none!important;
+  color:var(--fm-cream); font-family:'PT Serif',Georgia,serif; font-style:italic;
+  font-size:15.5px; padding:0; margin:8px 0 0; text-align:left; max-width:none;
+}
+body.t-textbook .ch-contact .double-rule{display:none}
+body.t-textbook .ch-contact .chapter-body{max-width:680px}
+body.t-textbook .ch-contact .chapter-body p{
+  font-family:'PT Serif',Georgia,serif; font-size:16px; color:var(--fm-cream); margin:10px 0 0;
+}
+body.t-textbook .contact-list{list-style:none; margin:12px 0 0; padding:0; max-width:640px}
+body.t-textbook .contact-list li{display:flex; align-items:baseline; gap:12px; padding:8px 0}
+body.t-textbook .contact-list li::after{ /* the dotted leader */
+  content:""; order:2; flex:1; border-bottom:2px dotted rgba(243,233,210,.45);
+  transform:translateY(-4px);
+}
+body.t-textbook .link-label{
+  order:1; font-family:var(--fm-cond); font-weight:700; font-size:11.5px;
+  letter-spacing:.2em; text-transform:uppercase; color:var(--fm-butter);
+  min-width:104px;
+}
+body.t-textbook .contact-list a{
+  order:3; font-family:var(--fm-cond); font-weight:500; font-size:15.5px;
+  letter-spacing:.04em; color:var(--fm-cream); text-underline-offset:3px;
+}
+body.t-textbook .foot-nav{
+  display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0;
+  background:none; border:0; box-shadow:none!important;
+}
+body.t-textbook .foot-nav a{
+  background:var(--fm-beige); color:var(--fm-caseink);
+  font-family:var(--fm-cond); font-weight:700; font-size:11.5px;
+  letter-spacing:.16em; text-transform:uppercase; text-decoration:none;
+  padding:11px 14px 13px; min-height:42px; display:inline-flex; align-items:center;
+  border-radius:8px 8px 0 0!important;
+}
+body.t-textbook .foot-nav a:hover{background:var(--fm-cream)}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  body.t-textbook .page{padding:24px 18px 30px}
+  body.t-textbook .page::before{width:72px; height:72px}
+  body.t-textbook .page::after{display:none}
+}
+@media (max-width:700px){
+  /* dimension callouts collapse: numerals move into the FIG. tag line */
+  body.t-textbook .fig-book{margin:30px 6px 10px}
+  body.t-textbook .fig-photo{margin:32px 6px 18px}
+  body.t-textbook .book-wrap::before,
+  body.t-textbook .book-wrap::after,
+  body.t-textbook .fig-imgwrap::before,
+  body.t-textbook .fig-imgwrap::after,
+  body.t-textbook .book-stage::after,
+  body.t-textbook .book3d::before{display:none}
+  body.t-textbook .fig-tag{position:static; margin:0 0 10px}
+  body.t-textbook .fig-book .fig-tag::before{content:"FIG. 1 — 150 × 210 · PLATE UNITS"}
+  body.t-textbook .fig-photo .fig-tag::before{content:"FIG. 2 — 1120 × 840 · PX"}
+  body.t-textbook .photo-caption::after{
+    position:static; display:inline-block; margin-top:9px; white-space:normal;
+  }
+  body.t-textbook .unit .opener::after{font-size:23px; right:12px}
+  body.t-textbook .ch-contact{padding:24px 20px 0}
+  body.t-textbook .link-label{min-width:0}
+  body.t-textbook .contact-list li{flex-wrap:wrap}
+  body.t-textbook .contact-list li::after{display:none}
+  body.t-textbook .contact-list a{flex-basis:100%}
+}
+@media (max-width:560px){
+  body.t-textbook .knob,
+  body.t-textbook .grille{display:none}
+  body.t-textbook .site-nav{padding:10px 36px}
+  body.t-textbook .nav-links{margin-left:0}
+}
+@media (max-width:480px){
+  body.t-textbook .page{padding:18px 10px 24px; margin-top:10px}
+  body.t-textbook .unit{padding:14px 12px 12px; border-radius:20px!important}
+  body.t-textbook .screen-bezel{padding:10px; border-radius:16px!important}
+  body.t-textbook .screen{padding:20px 16px 22px; border-radius:10px!important}
+  body.t-textbook .screen p{font-size:16px}
+  body.t-textbook .unit .chapter-title{font-size:38px}
+  body.t-textbook .unit .opener{padding:16px 12px 12px}
+  body.t-textbook .unit .opener::after{display:none}
+  body.t-textbook .contents-rows .c-name{font-size:16px}
+  body.t-textbook .contents-rows a{padding:12px 2px}
+}
+
+/* ---------- reduced motion: every fallback, named in the plan ---------- */
+@media (prefers-reduced-motion: reduce){
+  body.t-textbook .rollbar{display:none}                 /* M1: static screen */
+  body.t-textbook .nav-link.active::before,
+  body.t-textbook .lamp-index,
+  body.t-textbook.term-entry .lamp-entry{animation:none} /* M2: steady lamps */
+  body.t-textbook .knob{transform:none}                   /* M3: knob parked */
+  body.t-textbook .contents-rows a,
+  body.t-textbook .xref-list a{transition:none}           /* M4: no translation */
+  body.t-textbook .contents-rows a:hover,
+  body.t-textbook .contents-rows a:focus-visible,
+  body.t-textbook .xref-list a:hover,
+  body.t-textbook .xref-list a:focus-visible{transform:none}
+  body.t-textbook .screen.view-in{animation:none}         /* M5: instant */
+  body.t-textbook .book-tilt{transition:none}             /* M6: no tilt drift */
+  body.t-textbook .book3d{animation:none}
+  body.t-textbook .page::after{animation:none}            /* M7: static burst */
+  body.t-textbook .consult-btn{transition:none}           /* M8: no press travel */
+  body.t-textbook .consult-btn:active{transform:none}
+  body.t-textbook .drawer.drawer-in{animation:none}
+  body.t-textbook .consult-btn .consult-mark{transition:none}
+}

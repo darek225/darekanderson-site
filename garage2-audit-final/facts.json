@@ -1,0 +1,355 @@
+{
+  "w1440": {
+    "innerW": 1440,
+    "overflow": -15,
+    "garageW": 1212,
+    "boardW": 884,
+    "gutterL": 164,
+    "gutterR": 164,
+    "shelf": {
+      "x": 119,
+      "y": 302,
+      "w": 128,
+      "h": 61,
+      "display": "flex",
+      "vis": "visible"
+    },
+    "tools": {
+      "x": 1171,
+      "y": 294,
+      "w": 136,
+      "h": 899,
+      "display": "flex",
+      "vis": "visible"
+    },
+    "crates": {
+      "x": 1165,
+      "y": 5346,
+      "w": 124,
+      "h": 124,
+      "display": "block",
+      "vis": "visible"
+    },
+    "bulb": {
+      "x": 691,
+      "y": 254,
+      "w": 44,
+      "h": 44,
+      "display": "block",
+      "vis": "visible"
+    },
+    "chain": {
+      "x": 765,
+      "y": 144,
+      "w": 53,
+      "h": 187,
+      "display": "flex",
+      "vis": "visible"
+    },
+    "floor": {
+      "x": 107,
+      "y": 5352,
+      "w": 1212,
+      "h": 128,
+      "display": "block",
+      "vis": "visible"
+    },
+    "bench": {
+      "x": 223,
+      "y": 4145,
+      "w": 980,
+      "h": 137,
+      "display": "block",
+      "vis": "visible"
+    },
+    "sheets": 17,
+    "garageTest": {
+      "sheets": 17,
+      "dim": {},
+      "drawerOpen": {}
+    }
+  },
+  "dim": true,
+  "drawerAfterClose": true,
+  "drawerAfterLid": false,
+  "w1280": {
+    "innerW": 1280,
+    "overflow": -15,
+    "garageW": 1212,
+    "boardW": 884,
+    "gutterL": 164,
+    "gutterR": 164,
+    "shelf": {
+      "x": 39,
+      "y": 302,
+      "w": 128,
+      "h": 61,
+      "display": "flex",
+      "vis": "visible"
+    },
+    "tools": {
+      "x": 1091,
+      "y": 294,
+      "w": 136,
+      "h": 899,
+      "display": "flex",
+      "vis": "visible"
+    },
+    "crates": {
+      "x": 1085,
+      "y": 5346,
+      "w": 124,
+      "h": 124,
+      "display": "block",
+      "vis": "visible"
+    },
+    "bulb": {
+      "x": 611,
+      "y": 254,
+      "w": 44,
+      "h": 44,
+      "display": "block",
+      "vis": "visible"
+    },
+    "chain": {
+      "x": 685,
+      "y": 144,
+      "w": 53,
+      "h": 187,
+      "display": "flex",
+      "vis": "visible"
+    },
+    "floor": {
+      "x": 27,
+      "y": 5352,
+      "w": 1212,
+      "h": 128,
+      "display": "block",
+      "vis": "visible"
+    },
+    "bench": {
+      "x": 143,
+      "y": 4145,
+      "w": 980,
+      "h": 137,
+      "display": "block",
+      "vis": "visible"
+    },
+    "sheets": 17,
+    "garageTest": {
+      "sheets": 17,
+      "dim": {},
+      "drawerOpen": {}
+    }
+  },
+  "w1100": {
+    "innerW": 1100,
+    "overflow": -15,
+    "garageW": 1057,
+    "boardW": 800,
+    "gutterL": 129,
+    "gutterR": 129,
+    "shelf": {
+      "x": 0,
+      "y": 480,
+      "w": 0,
+      "h": 0,
+      "display": "none",
+      "vis": "visible"
+    },
+    "tools": {
+      "x": 0,
+      "y": 480,
+      "w": 0,
+      "h": 0,
+      "display": "none",
+      "vis": "visible"
+    },
+    "crates": {
+      "x": 917,
+      "y": 5420,
+      "w": 124,
+      "h": 124,
+      "display": "block",
+      "vis": "visible"
+    },
+    "bulb": {
+      "x": 521,
+      "y": 254,
+      "w": 44,
+      "h": 44,
+      "display": "block",
+      "vis": "visible"
+    },
+    "chain": {
+      "x": 595,
+      "y": 144,
+      "w": 53,
+      "h": 187,
+      "display": "flex",
+      "vis": "visible"
+    },
+    "floor": {
+      "x": 14,
+      "y": 5426,
+      "w": 1057,
+      "h": 128,
+      "display": "block",
+      "vis": "visible"
+    },
+    "bench": {
+      "x": 53,
+      "y": 4218,
+      "w": 980,
+      "h": 137,
+      "display": "block",
+      "vis": "visible"
+    },
+    "sheets": 17,
+    "garageTest": {
+      "sheets": 17,
+      "dim": {},
+      "drawerOpen": {}
+    }
+  },
+  "w900": {
+    "innerW": 900,
+    "overflow": -15,
+    "garageW": 857,
+    "boardW": 800,
+    "gutterL": 29,
+    "gutterR": 29,
+    "shelf": {
+      "x": 0,
+      "y": 1396,
+      "w": 0,
+      "h": 0,
+      "display": "none",
+      "vis": "visible"
+    },
+    "tools": {
+      "x": 0,
+      "y": 1396,
+      "w": 0,
+      "h": 0,
+      "display": "none",
+      "vis": "visible"
+    },
+    "crates": {
+      "x": 0,
+      "y": 1396,
+      "w": 0,
+      "h": 0,
+      "display": "none",
+      "vis": "visible"
+    },
+    "bulb": {
+      "x": 421,
+      "y": 254,
+      "w": 44,
+      "h": 44,
+      "display": "block",
+      "vis": "visible"
+    },
+    "chain": {
+      "x": 495,
+      "y": 144,
+      "w": 53,
+      "h": 187,
+      "display": "flex",
+      "vis": "visible"
+    },
+    "floor": {
+      "x": 14,
+      "y": 5426,
+      "w": 857,
+      "h": 128,
+      "display": "block",
+      "vis": "visible"
+    },
+    "bench": {
+      "x": 30,
+      "y": 4218,
+      "w": 825,
+      "h": 137,
+      "display": "block",
+      "vis": "visible"
+    },
+    "sheets": 17,
+    "garageTest": {
+      "sheets": 17,
+      "dim": {},
+      "drawerOpen": {}
+    }
+  },
+  "w390": {
+    "innerW": 390,
+    "overflow": 0,
+    "garageW": 362,
+    "boardW": 346,
+    "gutterL": 8,
+    "gutterR": 8,
+    "shelf": {
+      "x": 0,
+      "y": 793,
+      "w": 0,
+      "h": 0,
+      "display": "none",
+      "vis": "visible"
+    },
+    "tools": {
+      "x": 0,
+      "y": 793,
+      "w": 0,
+      "h": 0,
+      "display": "none",
+      "vis": "visible"
+    },
+    "crates": {
+      "x": 0,
+      "y": 793,
+      "w": 0,
+      "h": 0,
+      "display": "none",
+      "vis": "visible"
+    },
+    "bulb": {
+      "x": 173,
+      "y": 362,
+      "w": 44,
+      "h": 44,
+      "display": "block",
+      "vis": "visible"
+    },
+    "chain": {
+      "x": 312,
+      "y": 252,
+      "w": 53,
+      "h": 187,
+      "display": "flex",
+      "vis": "visible"
+    },
+    "floor": {
+      "x": 14,
+      "y": 7183,
+      "w": 362,
+      "h": 128,
+      "display": "block",
+      "vis": "visible"
+    },
+    "bench": {
+      "x": 22,
+      "y": 5800,
+      "w": 346,
+      "h": 158,
+      "display": "block",
+      "vis": "visible"
+    },
+    "sheets": 17,
+    "garageTest": {
+      "sheets": 17,
+      "dim": {},
+      "drawerOpen": {}
+    }
+  }
+}

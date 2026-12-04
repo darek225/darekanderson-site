@@ -1,0 +1,90 @@
+{
+  "scrollW": 1280,
+  "innerW": 1280,
+  "docOverflow": 0,
+  "resultCount": 0,
+  "statusText": "No results for “zzzzqqq”. Try a project name (Dowser, Bookvera) or a single word.",
+  "rects": {
+    "h1": {
+      "x": 64,
+      "y": 161.03125,
+      "width": 1152,
+      "height": 64
+    },
+    "gloss": {
+      "x": 64,
+      "y": 233.03125,
+      "width": 517.21875,
+      "height": 46.5
+    },
+    "label": {
+      "x": 64,
+      "y": 303.53125,
+      "width": 1152,
+      "height": 23.25
+    },
+    "input": {
+      "x": 64,
+      "y": 334.78125,
+      "width": 1033.78125,
+      "height": 52.40625
+    },
+    "btn": {
+      "x": 1105.78125,
+      "y": 334.78125,
+      "width": 110.21875,
+      "height": 52.40625
+    },
+    "status": {
+      "x": 64,
+      "y": 402.1875,
+      "width": 1152,
+      "height": 23.25
+    },
+    "hint": {
+      "x": 64,
+      "y": 457.4375,
+      "width": 1152,
+      "height": 21.8125
+    },
+    "firstTitle": null,
+    "firstExcerpt": null,
+    "firstKind": null,
+    "firstCard": null,
+    "navBrand": {
+      "x": 62,
+      "y": 42.265625,
+      "width": 168.4375,
+      "height": 32.546875
+    },
+    "navLink": {
+      "x": 385.5625,
+      "y": 41.25,
+      "width": 69.203125,
+      "height": 34.59375
+    }
+  },
+  "styles": {
+    "body": {
+      "background-color": "rgb(11, 110, 194)",
+      "font-family": "Verdana, Geneva, Tahoma, sans-serif"
+    },
+    "input": {
+      "color": "rgb(18, 48, 63)",
+      "background-color": "rgb(255, 255, 255)"
+    },
+    "title": null,
+    "excerpt": null,
+    "kind": null,
+    "status": {
+      "color": "rgb(82, 109, 125)"
+    },
+    "hint": {
+      "color": "rgb(82, 109, 125)"
+    },
+    "h1": {
+      "color": "rgb(18, 48, 63)",
+      "font-size": "64px"
+    }
+  }
+}

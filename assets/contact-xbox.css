@@ -1,0 +1,291 @@
+/* CONTACT // ORIGINAL XBOX DASHBOARD — FIDELITY BUILD (xbox-fidelity lane,
+   2026-12-03). Rebuilt from XBOX_DASH_RESEARCH.md: the real 2001 MS Dash.
+   A green wireframe-web void; the translucent reactor orb (WebGL, CSS
+   still behind it) with its cells, rings and X at the left; the menu
+   hanging right of it on a node chain; bars of translucent green that
+   turn YELLOW with dark text when selected, exactly like the dash; a
+   Memory-screen readout panel whose contents follow the selection; and
+   the A/B controller-prompt bar along the bottom. No boot intro, by
+   Darek's standing order: the page opens on the dashboard.
+   Palette sampled from a genuine dash capture (see the dossier);
+   text colors contrast-checked (ratios in XBOX_FIDELITY_REPORT.md). */
+
+body.t-xbox {
+  --xb-ink: #eaf7e0;
+  --xb-value: #d3efc0;
+  --xb-note: #b3d1a6;
+  --xb-green: #93d95f;
+  --xb-bright: #b6ff9e;
+  --xb-line: rgba(130, 220, 95, 0.32);
+  --xb-sel-ink: #14260a;
+  --xb-font: "Orbitron", "Segoe UI", "Trebuchet MS", Verdana, sans-serif;
+  background: #04140a;
+  color: var(--xb-ink);
+}
+
+/* ---------- the space: void, wireframe web, orb, satellites ---------- */
+/* NOTE: pass2.css carries `body > :not(#bg-canvas) { position: relative;
+   z-index: 1 }` at ID-level specificity — this rule needs the ID selector
+   below to keep the space fixed, or the whole scene collapses to 0 height. */
+body.t-xbox > #xb-space {
+  position: fixed; inset: 0; z-index: 0; overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(90% 70% at 24% 46%, rgba(46, 120, 26, 0.34), rgba(4, 20, 10, 0) 58%),
+    radial-gradient(120% 90% at 85% -10%, rgba(28, 84, 20, 0.25), rgba(4, 20, 10, 0) 55%),
+    linear-gradient(180deg, #0a2405 0%, #061a06 52%, #04140a 100%);
+}
+.xb-web { position: absolute; inset: 0; width: 100%; height: 100%; }
+.xb-web g { stroke: rgba(120, 210, 80, 0.1); }
+
+.xb-orb-wrap {
+  --s: 1;
+  position: absolute; left: 1vw; top: 48%;
+  width: 56vmin; height: 56vmin; max-width: 580px; max-height: 580px;
+  transform: translateY(-50%) scale(var(--s));
+  transition: transform 480ms cubic-bezier(0.22, 0.9, 0.3, 1);
+}
+.xb-orb-wrap.xb-push { --s: 1.045; }
+.xb-orb-css, .xb-orb-gl {
+  position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%;
+}
+.xb-orb-css {
+  /* Sized to the GL disc (0.86 of the wrap) and graded to the sampled
+     dash profile (XBOX_REACTOR_REPORT.md): broad #f9ff6d plateau,
+     falloff through mid-green, near-void at the edge, glow outside. */
+  inset: 7%; width: auto; height: auto;
+  background:
+    radial-gradient(circle at 58% 60%, rgba(190, 255, 150, 0.28) 0 8%, rgba(0, 0, 0, 0) 15%),
+    radial-gradient(circle at 38% 66%, rgba(170, 250, 150, 0.2) 0 6%, rgba(0, 0, 0, 0) 12%),
+    radial-gradient(circle at 68% 36%, rgba(180, 255, 160, 0.18) 0 5%, rgba(0, 0, 0, 0) 11%),
+    /* Stop positions are pre-divided by ~1.7: a radial-gradient's
+       percentages run along the ray to the farthest corner, not the
+       disc radius, so radius-true stops would land ~1.7x too late. */
+    radial-gradient(circle at 44% 36%, #f9ff6d 0%, #f9ff6d 6%, #dce84e 18%, #a3c91f 31%, #4d8a1c 42%, #1c500c 51%, #092a04 59%, #092a04 100%);
+  box-shadow: inset -3vmin -4vmin 9vmin rgba(0, 24, 2, 0.5), inset 1.5vmin 2vmin 6vmin rgba(220, 255, 190, 0.22), 0 0 11vmin rgba(105, 195, 55, 0.36);
+  transition: opacity 300ms ease;
+}
+.xb-gl-live .xb-orb-css { opacity: 0; }
+.xb-orb-gl { display: block; }
+.xb-rings {
+  /* Sized so the arcs ride at ~1.1 disc radii now that the GL disc
+     renders at 0.86 of the wrap (reactor fix; was inset -9% when the
+     disc filled the wrap). */
+  position: absolute; inset: 1.5%; width: 97%; height: 97%;
+  animation: xb-spin 90s linear infinite;
+}
+.xb-x {
+  position: absolute; left: 26%; top: 26%; width: 48%; height: 48%;
+  filter: drop-shadow(0 2px 6px rgba(0, 30, 0, 0.55));
+}
+@keyframes xb-spin { to { transform: rotate(360deg); } }
+
+.xb-sat {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle at 40% 36%, #eaff9e 0%, #a5d84e 30%, #5ca534 62%, #1d4d0e 100%);
+  box-shadow: inset -2px -3px 6px rgba(0, 24, 2, 0.5), 0 0 14px rgba(90, 180, 50, 0.35);
+  animation: xb-float 8s ease-in-out infinite alternate;
+}
+.xb-sat-1 { width: 34px; height: 34px; left: 35vw; top: 19%; }
+.xb-sat-2 { width: 20px; height: 20px; left: 5vw; top: 76%; animation-duration: 10.5s; }
+.xb-sat-3 { width: 48px; height: 48px; left: 31vw; top: 74%; animation-duration: 12s; opacity: 0.85; }
+@keyframes xb-float { from { transform: translateY(-7px); } to { transform: translateY(9px); } }
+
+body.t-xbox .page { position: relative; z-index: 1; }
+
+/* ---------- shared nav, dashboard colors ---------- */
+body.t-xbox .site-nav {
+  background: linear-gradient(180deg, rgba(10, 38, 12, 0.9), rgba(4, 18, 6, 0.9));
+  border-bottom: 1px solid var(--xb-line);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+}
+body.t-xbox .nav-brand { color: var(--xb-ink); }
+body.t-xbox .nav-link {
+  background: rgba(14, 46, 16, 0.55); color: var(--xb-value);
+  border-color: rgba(130, 220, 95, 0.3);
+}
+body.t-xbox .nav-link:hover { border-color: var(--xb-green); color: var(--xb-bright); }
+body.t-xbox .nav-link.active {
+  background: linear-gradient(180deg, #cde62f, #8fa80c); color: var(--xb-sel-ink);
+  border-color: rgba(240, 255, 170, 0.6);
+  box-shadow: 0 0 14px rgba(170, 220, 60, 0.4);
+}
+body.t-xbox .p3-clock { color: var(--xb-green); }
+body.t-xbox .skip-link { background: #8fa80c; color: var(--xb-sel-ink); }
+
+/* ---------- dashboard frame ---------- */
+.xb-dash {
+  max-width: 1180px; margin: 0 auto; padding: 36px 20px 30px;
+}
+.xb-head { margin-left: min(410px, 40%); }
+.xb-kicker {
+  margin: 0 0 8px; font-family: var(--xb-font); font-size: 13px; font-weight: 700;
+  letter-spacing: 0.5em; text-transform: uppercase; color: var(--xb-green);
+}
+.xb-title {
+  margin: 0 0 10px; font-family: var(--xb-font);
+  font-size: clamp(34px, 5.2vw, 54px); line-height: 1.05;
+  font-weight: 700; letter-spacing: 0.05em; color: var(--xb-ink);
+  text-shadow: 0 0 26px rgba(120, 230, 80, 0.35);
+}
+.xb-lede { margin: 0 0 8px; max-width: 58ch; font-size: 16.5px; line-height: 1.55; color: var(--xb-value); }
+
+/* ---------- the stage: menu right of the orb ---------- */
+.xb-stage { margin-top: 26px; }
+.xb-menu {
+  position: relative;
+  margin-left: min(410px, 40%);
+}
+.xb-menu::before { /* the node chain's spine */
+  content: ""; position: absolute; left: 22px; top: 34px; bottom: 34px; width: 2px;
+  background: linear-gradient(180deg, rgba(140, 225, 95, 0.05), rgba(140, 225, 95, 0.4) 18%, rgba(140, 225, 95, 0.4) 82%, rgba(140, 225, 95, 0.05));
+}
+.xb-item {
+  display: flex; align-items: center; margin: 0 0 14px;
+  text-decoration: none; color: var(--xb-value);
+}
+.xb-item:last-child { margin-bottom: 0; }
+.xb-node {
+  position: relative; z-index: 1; flex: 0 0 auto;
+  width: 46px; height: 46px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--xb-font); font-size: 15px; font-weight: 700; color: #dff5cf;
+  background: radial-gradient(circle at 34% 30%, #c9f79e, #69a83e 52%, #2c6414 82%, #17420a);
+  box-shadow: inset 0 -3px 7px rgba(6, 30, 2, 0.55), inset 0 2px 4px rgba(230, 255, 200, 0.35), 0 2px 10px rgba(0, 0, 0, 0.55);
+  transition: background 160ms ease, box-shadow 160ms ease, color 160ms ease;
+}
+.xb-bar {
+  position: relative; flex: 1 1 auto; min-width: 0; min-height: 60px;
+  display: flex; flex-direction: column; justify-content: center; gap: 1px;
+  margin-left: 16px; padding: 9px 30px 10px 24px;
+  background: linear-gradient(90deg, rgba(52, 124, 32, 0.88), rgba(24, 72, 16, 0.5) 52%, rgba(12, 38, 7, 0.16) 88%);
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%);
+  transition: background 160ms ease, filter 160ms ease;
+}
+.xb-bar::before { /* node-to-bar connector */
+  content: ""; position: absolute; left: -16px; top: 50%; width: 16px; height: 2px;
+  background: rgba(140, 225, 95, 0.45);
+}
+.xb-item:hover .xb-bar { filter: brightness(1.22); }
+.xb-item:focus-visible { outline: 2px solid var(--xb-bright); outline-offset: 3px; }
+.xb-item-name {
+  font-family: var(--xb-font); font-size: 21px; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase; line-height: 1.15;
+  color: var(--xb-ink);
+}
+.xb-item-value { font-size: 13.5px; color: var(--xb-value); overflow-wrap: anywhere; }
+
+/* the selected bar: the dash's yellow, with dark text */
+.xb-item.xb-sel .xb-bar {
+  background: linear-gradient(90deg, #cde62f, #9db812 55%, rgba(140, 165, 15, 0.55));
+  filter: drop-shadow(0 0 14px rgba(190, 230, 60, 0.4));
+}
+.xb-item.xb-sel .xb-item-name { color: var(--xb-sel-ink); }
+.xb-item.xb-sel .xb-item-value { color: #24380f; }
+.xb-item.xb-sel .xb-node {
+  color: var(--xb-sel-ink);
+  background: radial-gradient(circle at 34% 30%, #f6ffa8, #c3dc2c 52%, #7d9106 85%, #4d5c04);
+  box-shadow: inset 0 -3px 7px rgba(40, 52, 2, 0.5), inset 0 2px 4px rgba(255, 255, 220, 0.5), 0 0 18px rgba(200, 235, 70, 0.55);
+}
+
+/* ---------- the Memory-screen readout ---------- */
+.xb-readout {
+  margin: 26px 0 0 min(410px, 40%);
+  display: flex; align-items: stretch; gap: 18px;
+  padding: 16px 20px;
+  background: linear-gradient(180deg, rgba(10, 36, 12, 0.85), rgba(5, 20, 7, 0.88));
+  border: 1px solid var(--xb-line);
+  box-shadow: inset 0 0 26px rgba(40, 130, 40, 0.12), 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+.xb-ports { display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.xb-ports i {
+  display: block; width: 34px; height: 15px; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 42%, #b9ec8e, #4d8a26 60%, #1d4d0e);
+  box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.5), 0 0 8px rgba(120, 220, 80, 0.25);
+}
+.xb-readout-main { flex: 1 1 auto; min-width: 0; transition: opacity 150ms ease, transform 150ms ease; }
+.xb-readout-main.xb-swap { opacity: 0.2; transform: translateX(7px); }
+.xb-readout-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin: 0 0 9px; padding-bottom: 8px; border-bottom: 1px solid var(--xb-line);
+  font-family: var(--xb-font); font-size: 11.5px; font-weight: 700;
+  letter-spacing: 0.32em; text-transform: uppercase;
+}
+.xb-readout-tag { color: var(--xb-green); }
+.xb-readout-slot { color: var(--xb-note); letter-spacing: 0.16em; }
+.xb-detail-name {
+  margin: 0; font-family: var(--xb-font); font-size: 20px; font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--xb-ink);
+}
+.xb-detail-value { margin: 3px 0 6px; font-size: 15.5px; color: var(--xb-bright); overflow-wrap: anywhere; }
+.xb-detail-note { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--xb-note); }
+
+/* ---------- the A / B prompt bar ---------- */
+.xb-prompts {
+  margin: 22px 0 0 min(410px, 40%);
+  padding-top: 16px; border-top: 1px solid var(--xb-line);
+  display: flex; flex-wrap: wrap; gap: 14px 22px;
+  align-items: center; justify-content: space-between;
+}
+.xb-identity {
+  margin: 0; font-family: var(--xb-font); font-size: 12.5px; font-weight: 600;
+  letter-spacing: 0.3em; text-transform: uppercase; color: var(--xb-green);
+}
+.xb-status-sep { color: var(--xb-note); }
+.xb-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.xb-prompt {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 7px 16px 7px 7px; text-decoration: none;
+  font-family: var(--xb-font); font-size: 13px; font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase; color: var(--xb-value);
+  background: rgba(10, 36, 12, 0.55); border: 1px solid rgba(130, 220, 95, 0.38);
+  transition: box-shadow 140ms ease, border-color 140ms ease;
+}
+.xb-prompt:hover { border-color: var(--xb-green); box-shadow: 0 0 16px rgba(120, 230, 80, 0.35); }
+.xb-prompt:focus-visible { outline: 2px solid var(--xb-bright); outline-offset: 2px; }
+.xb-btn-orb {
+  flex: 0 0 auto; width: 27px; height: 27px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: #dff5cf;
+  background: radial-gradient(circle at 34% 30%, #c9f79e, #69a83e 55%, #2c6414);
+  box-shadow: inset 0 -2px 5px rgba(6, 30, 2, 0.55), 0 1px 6px rgba(0, 0, 0, 0.5);
+}
+.xb-prompt-primary { border-color: rgba(220, 245, 120, 0.55); color: var(--xb-ink); }
+.xb-prompt-primary .xb-btn-orb {
+  color: var(--xb-sel-ink);
+  background: radial-gradient(circle at 34% 30%, #f6ffa8, #c3dc2c 55%, #7d9106);
+}
+
+/* ---------- footer ---------- */
+body.t-xbox .foot { border-top: 1px solid var(--xb-line); }
+body.t-xbox .foot-nav a { color: var(--xb-value); }
+body.t-xbox .foot-nav a:hover { color: var(--xb-bright); }
+
+/* ---------- mid + small screens: orb becomes the backdrop ---------- */
+@media (max-width: 1020px) {
+  .xb-head, .xb-menu, .xb-readout, .xb-prompts { margin-left: 34%; }
+}
+@media (max-width: 700px) {
+  .xb-orb-wrap {
+    left: auto; right: -24vmin; top: -12vmin;
+    width: 72vmin; height: 72vmin; opacity: 0.55;
+    transform: scale(var(--s));
+  }
+  .xb-sat { opacity: 0.5; }
+  .xb-sat-1 { left: auto; right: 8vw; top: 30%; }
+  .xb-sat-3 { display: none; }
+  .xb-dash { padding: 28px 14px 22px; }
+  .xb-head, .xb-menu, .xb-readout, .xb-prompts { margin-left: 0; }
+  .xb-item-name { font-size: 17px; letter-spacing: 0.16em; }
+  .xb-bar { padding: 8px 24px 9px 16px; min-height: 54px; }
+  .xb-node { width: 40px; height: 40px; font-size: 13px; }
+  .xb-menu::before { left: 19px; }
+  .xb-readout { padding: 14px 14px; gap: 12px; }
+  .xb-ports i { width: 26px; height: 12px; }
+  .xb-prompts { justify-content: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xb-rings, .xb-sat { animation: none; }
+  .xb-orb-wrap, .xb-bar, .xb-node, .xb-prompt, .xb-readout-main { transition: none; }
+}

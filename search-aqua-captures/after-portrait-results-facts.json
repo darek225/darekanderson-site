@@ -1,0 +1,116 @@
+{
+  "scrollW": 390,
+  "innerW": 390,
+  "docOverflow": 0,
+  "resultCount": 22,
+  "statusText": "22 results for “dowser”.",
+  "rects": {
+    "h1": {
+      "x": 29,
+      "y": 312,
+      "width": 332,
+      "height": 38
+    },
+    "gloss": {
+      "x": 29,
+      "y": 358,
+      "width": 332,
+      "height": 69.75
+    },
+    "label": {
+      "x": 29,
+      "y": 451.75,
+      "width": 332,
+      "height": 25.28125
+    },
+    "input": {
+      "x": 38,
+      "y": 494.03125,
+      "width": 314,
+      "height": 52
+    },
+    "btn": {
+      "x": 38,
+      "y": 554.03125,
+      "width": 314,
+      "height": 50
+    },
+    "status": {
+      "x": 29,
+      "y": 628.03125,
+      "width": 332,
+      "height": 23.25
+    },
+    "hint": {
+      "x": 29,
+      "y": 6542.1875,
+      "width": 332,
+      "height": 65.4375
+    },
+    "firstTitle": {
+      "x": 48.390625,
+      "y": 743.4375,
+      "width": 293.21875,
+      "height": 23.921875
+    },
+    "firstExcerpt": {
+      "x": 48.390625,
+      "y": 772.15625,
+      "width": 293.21875,
+      "height": 116.25
+    },
+    "firstKind": {
+      "x": 48.390625,
+      "y": 684.28125,
+      "width": 85.5625,
+      "height": 28.4375
+    },
+    "firstCard": {
+      "x": 29,
+      "y": 667.28125,
+      "width": 332,
+      "height": 238.921875
+    },
+    "navBrand": {
+      "x": 12.1875,
+      "y": 41.4375,
+      "width": 140.90625,
+      "height": 44
+    },
+    "navLink": {
+      "x": 12.1875,
+      "y": 91.4375,
+      "width": 63.203125,
+      "height": 44
+    }
+  },
+  "styles": {
+    "body": {
+      "background-color": "rgba(0, 0, 0, 0)",
+      "font-family": "\"Segoe UI\", Frutiger, \"Frutiger LT Std\", \"Myriad Pro\", \"Helvetica Neue\", Helvetica, Arial, sans-serif"
+    },
+    "input": {
+      "color": "rgb(6, 42, 68)",
+      "background-color": "rgba(255, 255, 255, 0.45)"
+    },
+    "title": {
+      "color": "rgb(7, 90, 143)"
+    },
+    "excerpt": {
+      "color": "rgb(13, 58, 88)"
+    },
+    "kind": {
+      "color": "rgb(255, 255, 255)"
+    },
+    "status": {
+      "color": "rgb(13, 58, 88)"
+    },
+    "hint": {
+      "color": "rgb(46, 84, 110)"
+    },
+    "h1": {
+      "color": "rgb(6, 42, 68)",
+      "font-size": "38px"
+    }
+  }
+}

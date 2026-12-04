@@ -72,9 +72,15 @@ function buildWorld() {
   const els = {};
   const win = makeEl("div"); win._rect = WIN; els["ah-window"] = win;
   const screen = makeEl("div"); screen._rect = WIN; els["ah-screen"] = screen;
-  const va = makeEl("video"); va._src = "assets/video/hero-clips/idle.mp4"; va.readyState = 4; va.duration = 20; va._cls = "ah-vid ah-on"; va.classList = classList(va); els["ah-vid-a"] = va;
+  const va = makeEl("video"); va._cls = "ah-vid"; va.classList = classList(va); els["ah-vid-a"] = va;
   const vb = makeEl("video"); vb._cls = "ah-vid"; vb.classList = classList(vb); els["ah-vid-b"] = vb;
-  const still = makeEl("img"); els["ah-still"] = still;
+  const still = makeEl("img"); still._src = "assets/photos/android-base-real.webp"; still._cls = "ah-on"; still.classList = classList(still); els["ah-still"] = still;
+  /* still-life: the living stack mirrors the shipped markup */
+  const life = makeEl("div"); els["ah-life"] = life;
+  const lifeBg = makeEl("img"); lifeBg._src = "assets/photos/android-backdrop.webp"; els["ah-life-bg"] = lifeBg;
+  const lifeSubj = makeEl("div"); els["ah-life-subj"] = lifeSubj;
+  const lifeBreath = makeEl("div"); els["ah-life-breath"] = lifeBreath;
+  const lifeGlow = makeEl("div"); els["ah-life-glow"] = lifeGlow;
   /* hero-ui: ah-status / ah-mode elements no longer exist in index.html;
      getElementById returns null for them, as in production */
   const line = makeEl("p"); els["ah-line"] = line;
@@ -124,31 +130,72 @@ let w = buildWorld();
 let T = loadPlayer(w);
 let S = () => T.state();
 
-/* tagline: seeded line renders as a link, slot visible */
-eq(w.dialog.style.display, "", "tagline slot visible with seeded line");
-eq(w.line.children.length, 1, "tagline line has one child (the link)");
-const tagA = w.line.children[0] || {};
-eq(tagA.tagName, "A", "tagline renders as <a>");
-eq(tagA.href, "https://x.com/nayibbukele/status/2121033839468306541", "tagline href exact");
-eq(tagA.target, "_blank", "tagline opens in new tab");
-eq(tagA.textContent, "They're deploying armed robot dogs in Haiti", "tagline text exact");
-ok((tagA.className || "").includes("ah-tag-link"), "tagline link class ah-tag-link");
+/* tagline: TAGLINE_LINES is EMPTY by Darek's order (Dec 2, the
+   robot-dogs line removed) — the slot hides and the log records
+   tagline:hidden(empty). That hiding is the designed behavior
+   (see the TAGLINE_LINES contract in android-hero.js); the
+   empty-list contract is what is asserted here. */
+eq(w.dialog.style.display, "none", "tagline slot hidden with empty list (Darek's removal)");
+eq(w.line.children.length, 0, "tagline line renders nothing with empty list");
+ok(T.log().join(" ").includes("tagline:hidden(empty)"), "tagline log records tagline:hidden(empty)");
 
 /* init */
 eq(S().current, "idle", "init current=idle");
 advance(4600); /* preload fallback timers -> clipsReady */
 ok(T.log().join(" ").includes("spokes-preloaded"), "spokes preloaded");
 
-/* hero-calm contracts: single-segment rest, rare ambient, whisper gaze */
+/* hero-straight contracts (supersede hero-best's, which restored
+   the held photograph): Darek's verdict — the photo rest "is
+   still again" and the FIRST-generation idle (wide2, from the
+   straight generated still) "was fine... use that one for all
+   of them". REST_SEQ is the single wide2 ping-pong idle; the
+   gate is ON; the rest is the playing clip, and the straight
+   poster + its still-life stack are the load-in face, the
+   reduced-motion rest and the clip-failure fallback (the stack's
+   at-still behaviour is proven in the browser by
+   still-audit/life-smoke.js). Ambient spacing is unchanged. */
 const CALM = T.calm();
-eq(CALM.seq.length, 1, "calm: rest state is exactly one segment");
-eq(CALM.seq[0], "idle", "calm: the one rest segment is idle");
+eq(CALM.seq.length, 1, "family: REST_SEQ is the single unified rest segment (hero-straight)");
+eq(CALM.seq.join(","), "idle", "family: the rest segment is the wide2 idle (hero-straight)");
 eq(CALM.ambientMin, 75000, "calm: ambient spacing min is 75s");
 eq(CALM.ambientMax, 150000, "calm: ambient spacing max is 150s");
-ok(CALM.gazeRot <= 0.8, "calm: gaze rotation capped at 0.8deg (got " + CALM.gazeRot + ")");
-ok(CALM.gazeTrans <= 2, "calm: gaze translate capped at 2px (got " + CALM.gazeTrans + ")");
-ok(CALM.gazeLerp <= 0.04, "calm: gaze lerp at most 0.04 (got " + CALM.gazeLerp + ")");
-eq(w.va.loop, true, "calm: hub video loops natively from init");
+/* hero-animated: the gaze is retired — the calm surface no longer
+   reports gaze fields (behavioral hover-inert block below) */
+eq(CALM.gazeRot, undefined, "calm: gaze rotation field retired from the test surface (hero-animated)");
+eq(CALM.gazeTrans, undefined, "calm: gaze translate field retired (hero-animated)");
+eq(CALM.gazeLerp, undefined, "calm: gaze lerp field retired (hero-animated)");
+eq(S().stillOn, false, "rest: the still is down over the playing idle (hero-straight)");
+eq(S().playing, true, "rest: the idle clip is playing at rest (hero-straight)");
+eq(S().stillSrc, "android-darek-straight-poster.webp", "rest: still is the straight poster (hero-straight)");
+ok(S().onA !== S().onB, "rest: exactly one video is on at rest (hero-straight)");
+eq(S().hubSeg, "idle", "rest: hub segment is the plain idle state (hero-best)");
+eq(S().restIdx, 0, "rest: rotation index never advances for a one-segment sequence (hero-straight)");
+
+/* still-life contract under the unified rest: while a clip is
+   the face, the stack is DOWN and its amplitude is frozen out —
+   the stack belongs to the still states (load-in, reduced
+   motion, clip-failure fallback), where it composites the
+   straight poster (browser-proven by still-audit/life-smoke.js
+   under reduced-motion emulation). */
+ok(T.life && typeof T.life === "function", "life: test hook exposed");
+eq(T.life().el, true, "life: stack element found");
+eq(T.life().on, false, "life: stack is down while the idle clip plays (hero-straight)");
+T.step(120);
+ok(T.life().amp < 0.1, "life: amplitude frozen out while a clip is the rest (got " + T.life().amp + ")");
+ok(T.life().breath >= 0 && T.life().breath <= 1, "life: breath phase within [0,1] (got " + T.life().breath + ")");
+eq(T.life().parX, 0, "life: parallax retired with the gaze — subject offset is zero (hero-animated)");
+eq(T.life().parY, 0, "life: parallax retired with the gaze — backdrop offset is zero (hero-animated)");
+
+/* hero-animated hover-inert: pointer movement over any part of the
+   window — including every former look zone — starts nothing.
+   Only clicks react (the zone block further down proves clicks). */
+w.win.fire("pointermove", { target: { closest: () => null }, clientX: 100, clientY: 400 });
+w.win.fire("pointermove", { target: { closest: () => null }, clientX: 1200, clientY: 60 });
+w.win.fire("pointermove", { target: { closest: () => null }, clientX: 640, clientY: 790 });
+T.step(30);
+eq(S().current, "idle", "hover: pointer sweeps across every former zone start no look");
+eq(S().spokesStarted, 0, "hover: no spoke of any kind from pointer movement");
+eq(T.life().on, false, "hover: the video rest is undisturbed by pointer movement (stack stays down)");
 
 /* hero-ui ambient light: sampler guards + contrast clamp */
 ok(T.ambient && typeof T.ambient.clamp === "function", "ambient clamp exposed");
@@ -165,6 +212,7 @@ eq(T.ambient.state(), null, "ambient state null before first sample");
 
 /* bridge entry: look */
 T.look("left");
+eq(T.life().on, false, "life: stack leaves the moment a bridge starts (still-life)");
 eq(S().stillOn, true, "bridge: still fades in on look request");
 eq(S().current, "idle", "bridge: still idle during fade-in");
 advance(FWD);
@@ -172,12 +220,18 @@ eq(S().current, "look-left", "bridge: look-left playing after swap");
 eq(S().src, "look-left-pp.mp4", "bridge: ping-pong file");
 eq(S().stillOn, false, "bridge: still faded out over spoke");
 eq(S().bridging, false, "bridge: bridge complete");
+T.step(90);
+ok(T.life().amp < 0.1, "life: amplitude frozen out while a spoke plays (got " + T.life().amp + ")");
+eq(T.life().on, false, "life: stack stays down while a spoke plays");
 /* spoke end -> bridge home */
 w.sandbox.window.__activeEl = null;
 (function () { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; a.fire("ended"); })();
 eq(S().stillOn, true, "exit bridge: still in at spoke end");
 advance(FWD);
 eq(S().current, "idle", "exit bridge: back on idle");
+eq(T.life().on, false, "life: stack stays down — the idle clip is the rest the spoke returns to (hero-straight)");
+eq(S().playing, true, "rest: the idle clip is playing again after the spoke (hero-straight)");
+eq(S().stillOn, false, "rest: the still is down again after the spoke (hero-straight)");
 
 /* hero-regen state machine: one spoke at a time; a poke during a
    spoke BUFFERS (queue depth 1) and plays the moment the spoke ends;
@@ -222,28 +276,34 @@ pd(717, 400); advance(FWD); eq(S().current, "poke-right", "screen-right cheek ->
    own; if so, drain that spoke and re-arm past the cooldown
    before the direct call. */
 advance(80000);
+for (let i = 0; i < 4 && S().bridging; i++) advance(1200); /* settle any in-flight bridge (family rotation / timer-fired ambient) */
 if (S().current !== "idle") { endActive(); advance(6000); }
+for (let i = 0; i < 4 && S().bridging; i++) advance(1200); /* settle the bridge home from the drain */
 const pick = T.ambientNow();
-ok(["look-down", "look-up", "smirk", "stare", "cock", "nod", "laugh"].includes(pick), "ambient pick valid (weighted pool)");
+ok(["look-down", "look-up", "look-left", "look-right", "smirk", "stare", "cock", "nod", "laugh"].includes(pick), "ambient pick valid (hero-straight pool: the full nine, all straight-base)");
 advance(FWD); eq(S().current, pick, "ambient plays via bridge");
 eq(T.ambientNow(), null, "ambient blocked while busy");
 endActive();
 
-/* hero-calm rest state: ONE segment, looping natively. The hub
-   never advances, never changes file, and an "ended" event on the
-   hub element changes nothing (no handler is attached; loop=true
-   means a real browser never fires it at rest). */
-eq(S().hubSeg, "idle", "rest: hub segment is idle");
-eq(S().src, "idle.mp4", "rest: idle file playing");
-eq(S().restIdx, 0, "rest: cycle index pinned at 0");
-eq(S().stillSrc, "android-neutral.jpg", "rest: still wears new base on idle");
+/* hero-straight rest state: the hub is the playing idle loop.
+   It loops natively, so no "ended" handler rides it: a stray
+   "ended" event on either element changes nothing (the loop
+   neither advances nor parks), and the rotation index stays
+   pinned at 0 for the one-segment sequence. */
+eq(S().hubSeg, "idle", "rest: hub segment is the plain idle state (got " + S().hubSeg + ")");
+eq(S().playing, true, "rest: the idle clip is playing at rest (hero-straight)");
+ok(S().onA !== S().onB, "rest: exactly one video on at rest (hero-straight)");
+eq(S().restIdx, 0, "rest: rotation index stays 0 for a one-segment sequence (got " + S().restIdx + ")");
+eq(S().stillOn, false, "rest: the still is down over the idle loop (hero-straight)");
+eq(S().stillSrc, "android-darek-straight-poster.webp", "rest: still is the straight poster");
+const segBefore = S().hubSeg, idxBefore = S().restIdx;
 (function () { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; a.fire("ended"); })();
 advance(FWD);
-eq(S().hubSeg, "idle", "rest: hub 'ended' changes nothing (native loop)");
-eq(S().src, "idle.mp4", "rest: still the idle file after hub 'ended'");
+eq(S().hubSeg, segBefore, "rest: a stray 'ended' does not move the hub");
 eq(S().current, "idle", "rest: logical state stays idle in hub");
-eq(S().restIdx, 0, "rest: index still 0 after hub 'ended'");
-(function () { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; eq(a.loop, true, "rest: the active hub video has loop=true"); })();
+eq(S().restIdx, idxBefore, "rest: rotation index unchanged by stray 'ended'");
+eq(S().stillOn, false, "rest: still stays down after stray 'ended'");
+eq(S().playing, true, "rest: the loop keeps playing after stray 'ended'");
 
 /* aim table at full-bleed geometry */
 const expectZ = [1.36, 1.46, 1.57, 1.67, 1.78, 1.88, 1.98, 2.09];
@@ -318,24 +378,36 @@ eq(S().outPaused, true, "ghost: outgoing video stays paused after swap");
 endActive4();
 eq(S().current, "idle", "ghost: clean return to idle");
 
-/* REPLAY + CALM REST: a poke returns to the idle segment; the hub
-   has no cycle to resume (restIdx pinned at 0, the hub never leaves
-   idle.mp4, a hub "ended" is a no-op); ambient may not fire inside
-   the full 75s post-poke spacing window and re-arms after it */
+/* REPLAY + UNIFIED REST: a poke returns through the poster
+   bridge to the idle loop — the bridge still it crosses is the
+   straight poster and the loop it lands on is the straight
+   base's own neutral frame, so the return lands on the same
+   face it left (the family build landed on a rotating redrawn
+   variant instead; that landing was Darek's "shifting and
+   fading back"). A stray "ended" at rest is a no-op (the hub
+   loops natively and carries no ended handler); ambient may
+   not fire inside the full 75s post-poke spacing window and
+   re-arms after it */
 T.poke("left"); advance(FWD);
 eq(S().current, "poke-left", "replay: poke plays from the hub");
 endActive4();
-eq(S().hubSeg, "idle", "replay: post-poke hub is the idle segment");
-eq(S().src, "idle.mp4", "replay: idle file playing after poke");
-eq(S().restIdx, 0, "replay: no cycle index exists to advance");
+eq(S().hubSeg, "idle", "replay: post-poke hub is the plain idle state (hero-best)");
+eq(S().playing, true, "replay: the idle loop resumes after the poke (hero-straight)");
+ok(S().onA !== S().onB, "replay: exactly one video on after poke (hero-straight)");
+eq(S().stillOn, false, "replay: the still is down after the poke (hero-straight)");
+eq(S().stillSrc, "android-darek-straight-poster.webp", "replay: the bridge still is the straight poster (hero-straight)");
+eq(S().restIdx, 0, "replay: rotation index stays 0 (got " + S().restIdx + ")");
+const rSeg = S().hubSeg, rIdx = S().restIdx;
 (function () { const a = w.va.classList.contains("ah-on") ? w.va : w.vb; a.fire("ended"); })();
 advance(FWD);
-eq(S().hubSeg, "idle", "replay: hub 'ended' is a no-op (native loop)");
-eq(S().src, "idle.mp4", "replay: still idle.mp4 after hub 'ended'");
-eq(S().restIdx, 0, "replay: index still pinned at 0");
+eq(S().hubSeg, rSeg, "replay: a stray 'ended' does not move the hub");
+eq(S().stillOn, false, "replay: still stays down after stray 'ended'");
+eq(S().restIdx, rIdx, "replay: rotation index unchanged by stray 'ended'");
 eq(T.ambientNow(), null, "replay: ambient disarmed inside the post-poke spacing window");
 advance(80000); /* spacing window lapses */
+for (let i = 0; i < 4 && S().bridging; i++) advance(1200); /* settle any in-flight bridge (family rotation / timer-fired ambient) */
 if (S().current !== "idle") { endActive4(); advance(6000); } /* drain a timer-fired ambient if one raced in */
+for (let i = 0; i < 4 && S().bridging; i++) advance(1200); /* settle the bridge home from the drain */
 const pick4 = T.ambientNow();
 ok(pick4 !== null, "replay: ambient re-arms after the spacing window");
 advance(FWD);
@@ -343,10 +415,13 @@ eq(S().current, pick4, "replay: ambient plays after the window");
 endActive4();
 eq(S().current, "idle", "replay: back to the calm hub after ambient");
 
-/* LEFT CHEEK: a click landing during a hover-look buffers and the
-   poke plays when the look ends (the dead-cheek watch scenario) */
+/* LEFT CHEEK: a click landing during a playing look buffers and the
+   poke plays when the look ends (the dead-cheek watch scenario).
+   Hero-animated: hover no longer starts the look, so the scenario
+   stages it through the test surface; the buffer mechanism it
+   proves is unchanged. */
 T.look("left"); advance(FWD);
-eq(S().current, "look-left", "cheek: hover-look playing");
+eq(S().current, "look-left", "cheek: look playing (staged via the test surface)");
 pd4(563, 400); /* screen-left cheek coords */
 eq(S().queued, "poke-left", "cheek: click during the look buffers as poke-left");
 eq(S().current, "look-left", "cheek: look finishes first");
@@ -376,20 +451,28 @@ eq(w.locationStub._href, "news.html", "reach: navigation proceeds after contact 
 ok(now >= S().reach.contactAt, "reach: navigation timestamp is at/after the contact timestamp");
 
 /* ================= static checks: files, durations, CSS, HTML ================= */
-const clips = ["idle", "look-left-pp", "look-right-pp", "poke-left", "poke-right", "poke-nose", "poke-top", "look-down", "look-up", "smirk", "reach-poke", "laugh", "stare", "cock", "nod"];
+const clips = ["idle", "idle-b", "idle-c", "look-left-pp", "look-right-pp", "poke-left", "poke-right", "poke-nose", "poke-top", "look-down", "look-up", "smirk", "reach-poke", "laugh", "stare", "cock", "nod"];
 clips.forEach(c => ok(fs.existsSync(ROOT + "/assets/video/hero-clips/" + c + ".mp4"), "file exists " + c));
 function dur(f) { return parseFloat(cp.execSync("ffprobe -v error -show_entries format=duration -of csv=p=0 " + f).toString()); }
 clips.forEach(c => {
+  if (c === "idle" || c === "idle-b" || c === "idle-c") return; /* hub files: not spokes, the ~3s spoke cap does not apply (sane-duration checks below) */
   const d = dur(ROOT + "/assets/video/hero-clips/" + c + ".mp4");
-  if (c === "idle") ok(d >= 5 && d <= 6.5, "idle calm loop ~5.6s ping-pong at 0.85x (hero-calm) (got " + d + ")");
-  else ok(d <= 3.55, "duration cap " + c + " (got " + d + ")");
+  ok(d <= 3.55, "duration cap " + c + " (got " + d + ")");
 });
-/* hero-calm: the rest state is the idle file ALONE, looping
-   natively. There is no cycle to measure any more; the loop's own
-   duration is the repeat period, and its ping-pong construction
-   makes the wrap frame-identical (seam MAD measured in
-   HERO_CALM_REPORT.md). */
-ok(dur(ROOT + "/assets/video/hero-clips/idle.mp4") >= 5, "rest: the single calm loop is >= 5s");
+/* hero-straight: idle is the live rest — the wide2 ping-pong
+   build, a 20s native loop whose wrap is frame-identical. The
+   real-base idle builds (idle-b / idle-c) stay on disk dormant;
+   their durations just need to stay sane. */
+(function () { const d = dur(ROOT + "/assets/video/hero-clips/idle.mp4"); ok(d > 19 && d <= 21, "rest: the unified idle is the 20s ping-pong loop (got " + d + ")"); })();
+["idle-b", "idle-c"].forEach(c => {
+  const d = dur(ROOT + "/assets/video/hero-clips/" + c + ".mp4");
+  ok(d > 3 && d <= 6.5, "dormant real-base build duration sane " + c + " (got " + d + ")");
+});
+/* hero-straight: the resting still's contract — the aligned
+   straight poster is the bridge still, the load-in face and
+   the fallback rest (asserted in the HTML/JS checks below),
+   and it exists. */
+ok(fs.existsSync(ROOT + "/assets/photos/android-darek-straight-poster.webp"), "rest: the straight poster exists (it is the resting still)");
 const css = fs.readFileSync(ROOT + "/assets/pass3.css", "utf8");
 ok(css.includes("width:100vw"), "CSS: hero window 100vw full-bleed");
 ok(css.includes("max-width:none"), "CSS: pagew cap overridden");
@@ -415,8 +498,10 @@ ok(css.includes("z-index:5"), "CSS: overlays above video/still");
 ok(css.includes(".ah-tag-link"), "CSS: tagline link affordance");
 const html = fs.readFileSync(ROOT + "/index.html", "utf8");
 ok(html.includes('id="ah-still"'), "HTML: still img present");
+ok(html.includes('id="ah-still" class="ah-on" src="assets/photos/android-darek-straight-poster.webp"'), "HTML: the straight poster is the resting layer, up by default (hero-straight)");
+ok(!html.includes('src="assets/video/hero-clips/idle.mp4"'), "HTML: markup loads no rest clip (idle-likeness)");
 ok(html.includes('id="ah-gaze"'), "HTML: gaze wrapper present");
-ok(html.includes("android-neutral.jpg"), "HTML: neutral poster used");
+ok(html.includes('poster="assets/photos/android-darek-straight-poster.webp"'), "HTML: video poster is the straight poster (hero-straight)");
 ok(html.includes('class="ah-blend"'), "HTML: blend div present");
 ok(!html.includes('id="ah-status"'), "HTML: STATUS readout removed");
 ok(!html.includes('id="ah-mode"'), "HTML: MODE readout removed");
@@ -431,11 +516,35 @@ ok(js.includes("AMBIENT_MIN_MS=75000") && js.includes("AMBIENT_MAX_MS=150000"), 
 ok(js.includes("AMBIENT_MIN_MS+Math.random()*(AMBIENT_MAX_MS-AMBIENT_MIN_MS)"), "JS: ambient arm draws from the 75-150s window");
 ok(!js.includes("glitchLoop"), "JS: the randomized glitch scheduler is gone (hero-calm)");
 ok(!js.includes("Math.random()<0.3"), "JS: no glitch rides bridge transitions (hero-calm)");
-ok(js.includes('REST_SEQ=["idle"]'), "JS: REST_SEQ is the single idle segment (hero-calm)");
+ok(js.includes('REST_SEQ=["idle"]'), "JS: REST_SEQ is the single unified segment (hero-straight)");
+ok(js.includes("FAMILY_ON=true"), "JS: the video rest gate is ON — the unified idle plays (hero-straight)");
+ok(js.includes('AMBIENT=[["look-down",3],["look-up",3],["look-left",3],["look-right",3],["smirk",3],["stare",2],["cock",2],["nod",2],["laugh",1]]'), "JS: ambient pool is the full nine, all straight-base (hero-straight)");
+ok(js.includes('"look-up",3'), "JS: look-up is back in the ambient pool (hero-straight)");
+ok(js.includes('new:"assets/photos/android-darek-straight-poster.webp"'), "JS: bridge/rest still is the straight poster (hero-straight)");
 ok(js.includes("TAGLINE_LINES"), "JS: TAGLINE_LINES list present");
-ok(js.includes("armed robot dogs in Haiti"), "JS: seeded tagline present");
+ok(!js.includes("armed robot dogs in Haiti"), "JS: removed tagline line absent (Darek's removal)");
+ok(/var TAGLINE_LINES=\[\s*\];/.test(js), "JS: TAGLINE_LINES is the empty list (Darek's removal)");
 ok(/TAGLINE_LINES\.length\)\{[^}]*display="none"/.test(js.replace(/\s+/g, " ")), "JS: empty list hides slot");
-ok(fs.existsSync(ROOT + "/assets/photos/android-neutral.jpg"), "poster file exists");
+ok(fs.existsSync(ROOT + "/assets/photos/android-darek-straight-poster.webp"), "poster file exists");
+/* still-life statics: the layer files exist, the markup carries the
+   stack inside #ah-gaze, the CSS carries the layer rules, and the
+   JS carries the life module (1.020 breath ceiling, 8s breath;
+   the gaze-driven parallax is retired at zero offset,
+   hero-animated). hero-straight: the layers are the straight
+   poster's own split (same method), so the stack composites the
+   straight still, never the photograph. */
+ok(fs.existsSync(ROOT + "/assets/photos/android-straight-backdrop.webp"), "life: straight backdrop plate exists");
+ok(fs.existsSync(ROOT + "/assets/photos/android-straight-subject.webp"), "life: straight subject cutout exists");
+ok(html.includes('id="ah-life"'), "HTML: living stack present");
+ok(html.includes('id="ah-life-bg" src="assets/photos/android-straight-backdrop.webp"'), "HTML: backdrop layer wired");
+ok(html.includes('src="assets/photos/android-straight-subject.webp"'), "HTML: subject layer wired");
+ok(css.includes("#ah-life"), "CSS: living stack rule");
+ok(css.includes("#ah-life-breath"), "CSS: breath layer rule (low origin)");
+ok(js.includes("function setLife") && js.includes("function lifeStep"), "JS: life module present");
+ok(js.includes("0.02*lifeAmp"), "JS: breath ceiling is 1.020 (hero-life strengthened)");
+ok(!js.includes("gz.") && !js.includes("function evalZone") && !js.includes("GAZE_ROT") && !js.includes("zoneCand"), "JS: gaze state, zone-entry eval and gaze constants are deleted (hero-animated)");
+ok(js.includes("lifePar stays {0,0}"), "JS: life parallax retired at zero offset (hero-animated)");
+ok(js.includes("setLife(false)") && js.includes("setLife(true)"), "JS: bridges drop the stack, rest restores it");
 
 console.log("PASS " + PASS + " FAIL " + FAIL);
 process.exit(FAIL ? 1 : 0);

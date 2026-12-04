@@ -1,0 +1,90 @@
+{
+  "scrollW": 390,
+  "innerW": 390,
+  "docOverflow": 0,
+  "resultCount": 0,
+  "statusText": "Type to search pages, sections, and field notes.",
+  "rects": {
+    "h1": {
+      "x": 14,
+      "y": 268.4375,
+      "width": 362,
+      "height": 38
+    },
+    "gloss": {
+      "x": 14,
+      "y": 314.4375,
+      "width": 362,
+      "height": 69.75
+    },
+    "label": {
+      "x": 14,
+      "y": 408.1875,
+      "width": 362,
+      "height": 23.25
+    },
+    "input": {
+      "x": 14,
+      "y": 439.4375,
+      "width": 362,
+      "height": 256
+    },
+    "btn": {
+      "x": 14,
+      "y": 703.4375,
+      "width": 362,
+      "height": 49.625
+    },
+    "status": {
+      "x": 14,
+      "y": 768.0625,
+      "width": 362,
+      "height": 23.25
+    },
+    "hint": {
+      "x": 14,
+      "y": 823.3125,
+      "width": 362,
+      "height": 65.4375
+    },
+    "firstTitle": null,
+    "firstExcerpt": null,
+    "firstKind": null,
+    "firstCard": null,
+    "navBrand": {
+      "x": 12,
+      "y": 41.25,
+      "width": 145.375,
+      "height": 44
+    },
+    "navLink": {
+      "x": 12,
+      "y": 91.25,
+      "width": 65.203125,
+      "height": 44
+    }
+  },
+  "styles": {
+    "body": {
+      "background-color": "rgb(11, 110, 194)",
+      "font-family": "Verdana, Geneva, Tahoma, sans-serif"
+    },
+    "input": {
+      "color": "rgb(18, 48, 63)",
+      "background-color": "rgb(255, 255, 255)"
+    },
+    "title": null,
+    "excerpt": null,
+    "kind": null,
+    "status": {
+      "color": "rgb(82, 109, 125)"
+    },
+    "hint": {
+      "color": "rgb(82, 109, 125)"
+    },
+    "h1": {
+      "color": "rgb(18, 48, 63)",
+      "font-size": "38px"
+    }
+  }
+}

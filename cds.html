@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The CD Rack: Darek Anderson</title>
 <meta name="description" content="A listening-room corner in 3D: a tower rack of shiny CDs and a big 80s/90s component CD player. Drag a disc into the tray, press play: 30-second previews, real tracklists, real album art.">
+<link rel="canonical" href="https://www.darekanderson.me/cds.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Darek Anderson">
+<meta property="og:title" content="The CD Rack: Darek Anderson">
+<meta property="og:description" content="A listening-room corner in 3D: a tower rack of shiny CDs and a big 80s/90s component CD player. Drag a disc into the tray, press play: 30-second previews, real tracklists, real album art.">
+<meta property="og:url" content="https://www.darekanderson.me/cds.html">
+<meta property="og:image" content="https://www.darekanderson.me/assets/og/og-index.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Darek_225">
+<meta name="twitter:title" content="The CD Rack: Darek Anderson">
+<meta name="twitter:description" content="A listening-room corner in 3D: a tower rack of shiny CDs and a big 80s/90s component CD player. Drag a disc into the tray, press play: 30-second previews, real tracklists, real album art.">
+<meta name="twitter:image" content="https://www.darekanderson.me/assets/og/og-index.jpg">
 <link rel="stylesheet" href="assets/web2.css"><link rel="stylesheet" href="assets/pass2.css"><link rel="stylesheet" href="assets/pass3.css"><link rel="stylesheet" href="assets/cd-rack.css">
 <script type="importmap">
 { "imports": {
@@ -23,7 +37,7 @@
     <a class="nav-link" href="notes.html">Notes</a>
     <a class="nav-link" href="study.html">Study</a>
     <a class="nav-link" href="story.html">Story</a>
-    <a class="nav-link" href="#contact">Contact</a>
+    <a class="nav-link" href="contact.html">Contact</a>
   </nav>
 </header>
 <main id="main">
@@ -37,52 +51,18 @@
   <section class="cdr3d-stage" id="cdr3d-stage" aria-label="3D CD player scene" hidden>
     <div class="cdr3d-view" id="cdr3d-view">
       <div class="cdr3d-mount" id="cdr3d-mount" tabindex="0" role="application"
-           aria-label="3D listening room. Use the album buttons below the scene, or focus here and use left and right arrow keys to pick a disc, Enter to load it."></div>
+           aria-label="3D listening room. Click a disc to load it, or drag it into the player. Click the floating control panel in the room to face it and use its buttons. With this scene focused, use left and right arrow keys to pick a disc and Enter to load it."></div>
       <div class="cdr3d-veil" id="cdr3d-veil"><span id="cdr3d-veil-text">WARMING UP THE AMP…</span></div>
       <div class="cdr3d-vignette" aria-hidden="true"></div>
       <div class="cdr3d-grain" aria-hidden="true"></div>
-      <p class="cdr3d-hint" id="cdr3d-hint">Drag a disc into the player &middot; click a disc to load it &middot; drag the volume knob</p>
-    </div>
-    <aside class="cdr3d-side" aria-label="Album details">
-      <h2 class="cdr-h" id="cdr3d-side-h">NOW IN THE ROOM</h2>
-      <div class="cdr3d-side-art"><img id="cdr3d-side-img" alt="" width="300" height="300" loading="lazy"></div>
-      <h3 class="cdr3d-side-title" id="cdr3d-side-album">Pick a disc</h3>
-      <p class="cdr3d-side-meta" id="cdr3d-side-meta">Drag one into the tray, or click it.</p>
-      <p class="cdr-info-note" id="cdr3d-side-note" hidden></p>
-      <p class="cdr-side-spotify"><a id="cdr3d-side-spotify" href="#" target="_blank" rel="noopener" hidden>Listen on Spotify &#8599;</a></p>
-      <ol class="cdr-tracks" id="cdr3d-tracks"></ol>
-    </aside>
-    <div class="cdr3d-bar" aria-label="CD player controls">
-      <div class="cdr3d-lcd" role="status" aria-live="polite">
-        <div class="cdr3d-nowplaying" id="cdr3d-nowplaying" hidden>
-          <span class="cdr3d-np-dot" aria-hidden="true"></span><span id="cdr3d-np-text"></span>
-        </div>
-        <span class="cdr3d-lcd-idle" id="cdr3d-lcd-idle">SOUNDWAVE KV-9000 &middot; READY</span>
-      </div>
-      <div class="cdr3d-bar-group" role="group" aria-label="Albums">
-        <span class="cdr3d-bar-label">DISCS</span>
-        <span id="cdr3d-album-btns"></span>
-      </div>
-      <div class="cdr3d-bar-group" role="group" aria-label="Genre filter">
-        <span class="cdr3d-bar-label">GENRE</span>
-        <span id="cdr3d-genre-chips"></span>
-        <button class="cdr-btn cdr-sort-btn" id="cdr3d-sort-btn" type="button" aria-label="Change album sort order">SORT: RACK</button>
-      </div>
-      <div class="cdr3d-bar-group" role="group" aria-label="Transport">
-        <span class="cdr3d-bar-label">PLAYER</span>
-        <button class="cdr-btn" id="cdr3-btn-open" type="button" aria-label="Open or close the tray">&#9167;<span>OPEN</span></button>
-        <button class="cdr-btn" id="cdr3-btn-prev" type="button" aria-label="Previous track">&#9198;<span>PREV</span></button>
-        <button class="cdr-btn cdr-btn--play" id="cdr3-btn-play" type="button" aria-label="Play or pause">&#9654;<span>PLAY</span></button>
-        <button class="cdr-btn" id="cdr3-btn-next" type="button" aria-label="Next track">&#9197;<span>NEXT</span></button>
-        <button class="cdr-btn" id="cdr3-btn-stop" type="button" aria-label="Stop">&#9209;<span>STOP</span></button>
-        <button class="cdr-btn" id="cdr3-btn-eject" type="button" aria-label="Eject the disc">&#9167;<span>EJECT</span></button>
-      </div>
-      <p class="cdr3d-bar-note">Previews are 30 seconds per track, streamed from Apple Music. The rack mixes a hand-picked shelf with albums from Darek's Spotify library and recent Liked Songs.</p>
+      <p class="cdr3d-hint" id="cdr3d-hint">Drag a disc into the player &middot; click a disc to load it &middot; click the panel to face the controls &middot; drag the volume knob</p>
+      <p class="cdr3d-sr" id="cdr3d-sr-status" role="status" aria-live="polite"></p>
     </div>
   </section>
 
   <!-- ============ 2D FALLBACK (no WebGL / reduced motion / 3D failed) ============ -->
   <section class="cdr-stage" id="cdr-fallback-stage" aria-label="CD rack and player" hidden>
+    <p class="cdr-boot-note" id="cdr-boot-note" hidden></p>
     <div class="cdr-rack-wrap">
       <h2 class="cdr-h">THE RACK</h2>
       <div class="cdr-filterbar" role="group" aria-label="Genre filter">
@@ -135,7 +115,7 @@
   </section>
 
   <section class="cdr-info" id="cdr-info" aria-label="Album information" hidden>
-    <div class="cdr-info-art"><img id="cdr-info-img" alt="" width="300" height="300" loading="lazy"></div>
+    <div class="cdr-info-art"><img id="cdr-info-img" alt="Album cover art" width="300" height="300" loading="lazy" decoding="async"></div>
     <div class="cdr-info-body">
       <h2 class="cdr-info-title"><span id="cdr-info-album"></span></h2>
       <p class="cdr-info-meta"><span id="cdr-info-artist"></span> &middot; <span id="cdr-info-year"></span> &middot; <span id="cdr-info-genre"></span> &middot; <span id="cdr-info-count"></span> &middot; <a id="cdr-info-spotify" href="#" target="_blank" rel="noopener" hidden>Listen on Spotify &#8599;</a></p>
@@ -155,8 +135,30 @@
 <script>
 /* CD RACK BOOT: try the 3D scene first; any failure (no WebGL,
    reduced motion, CDN/module trouble) lands on the 2D player,
-   which is the same code path this page shipped with. */
+   which is the same code path this page shipped with.
+   HARDENED (cd-panel pass, 2026-12-02): the first version of this
+   boot stranded a real visitor on a black stage with a pulsing
+   "WARMING UP THE AMP…" veil — the 3D module's init() unhid the
+   stage, then stalled on a promise that never settled, and the
+   single 12s timer was the only rescue (on his machine it never
+   visibly landed). Now: the module reports progress milestones
+   on window.__cdrBoot, a watchdog forces the fallback if the
+   scene is not running in 10s and says where boot stopped, the
+   first page error during boot is captured and shown in the
+   fallback's note, and the fallback stage is unhidden by THIS
+   script directly (not only via cd-rack.js), so no single
+   stalled script can leave the page with nothing. */
 (function () {
+  var bootState = window.__cdrBoot = { stage: "probe", error: null, done: false };
+  function noteError(msg) {
+    if (!bootState.error && msg) bootState.error = String(msg).slice(0, 220);
+  }
+  window.addEventListener("error", function (e) {
+    if (!bootState.done) noteError(e.message || (e.error && e.error.message));
+  });
+  window.addEventListener("unhandledrejection", function (e) {
+    if (!bootState.done) noteError(e.reason && (e.reason.message || e.reason));
+  });
   function webglOK() {
     try {
       var c = document.createElement("canvas");
@@ -165,25 +167,67 @@
   }
   function boot() {
     var fellBack = false;
-    function fallback() {
+    function fallback(reason) {
       if (fellBack) return;
       fellBack = true;
+      bootState.done = true;
       document.body.classList.remove("cdr3d-full");
       var s3 = document.getElementById("cdr3d-stage");
       if (s3) s3.hidden = true;
+      /* unhide the fallback stage here, ourselves: the 2D wiring
+         (window.__CDStartFallback, from deferred cd-rack.js) fills
+         it in, but the stage must exist on screen even if that
+         script was blocked or is still in flight. */
+      var fb = document.getElementById("cdr-fallback-stage");
+      if (fb) fb.hidden = false;
+      if (reason) {
+        var note = document.getElementById("cdr-boot-note");
+        if (note) {
+          note.textContent = "The 3D room didn't start (" + reason + "), so you're on the 2D player — same discs, same previews." +
+            (bootState.error ? " Error caught: " + bootState.error : "");
+          note.hidden = false;
+        }
+      }
       if (window.__CDStartFallback) window.__CDStartFallback();
+      else window.addEventListener("load", function () {
+        if (window.__CDStartFallback) window.__CDStartFallback();
+      });
     }
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce || !webglOK()) { fallback(); return; }
-    var timer = setTimeout(fallback, 12000);
+    /* watchdog: milestones are set by cd-rack-3d.js ("module",
+       "renderer", "scene", "room", "build", "data", "ready",
+       "running"). This is
+       a PROGRESS watchdog, not a deadline: a slow device may take
+       a while to boot, but a boot step that makes no progress
+       for 10 seconds is a hang, and where it stopped is the
+       diagnosis the fallback note reports. */
+    var lastStage = bootState.stage, lastAdvance = Date.now();
+    var watchdog = setInterval(function () {
+      if (bootState.done) { clearInterval(watchdog); return; }
+      if (bootState.stage !== lastStage) { lastStage = bootState.stage; lastAdvance = Date.now(); return; }
+      if (Date.now() - lastAdvance > 10000) {
+        clearInterval(watchdog);
+        fallback("no progress past boot step '" + lastStage + "' for 10 seconds");
+      }
+    }, 1000);
     import("./assets/cd-rack-3d.js")
-      .then(function (m) { return m.start(); })
+      .then(function (m) { bootState.stage = "module"; return m.start(); })
       .then(function (ok) {
-        clearTimeout(timer);
-        if (!ok) fallback();
+        clearInterval(watchdog);
+        bootState.done = true;
+        /* if the watchdog already put the visitor on the 2D
+           player, a late-resolving 3D boot must not resurrect
+           the 3D stage state over it */
+        if (fellBack) return;
+        if (!ok) fallback("the 3D module reported a failure" + (bootState.error ? ": " + bootState.error : ""));
         else document.body.classList.add("cdr3d-full");
       })
-      .catch(function () { clearTimeout(timer); fallback(); });
+      .catch(function (err) {
+        clearInterval(watchdog);
+        noteError(err && (err.message || err));
+        fallback("the 3D module failed to load");
+      });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();

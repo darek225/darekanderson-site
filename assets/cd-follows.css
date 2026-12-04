@@ -1,0 +1,128 @@
+/* THE CD PLAYER FOLLOWS YOU (cd-follows pass, 2026-12-03).
+   The mini-deck that assets/cd-follows.js builds on every page
+   except the CD Room itself, when a listening session is live.
+   Era-neutral dark glass; the accent is fed from the page's own
+   --accent custom property by the script (--cdf-accent), with
+   the deck's amber as the fallback.
+
+   Corner contract (see CD_FOLLOWS_REPORT.md for the full table):
+   the fixed chrome already owns bottom-right (.hire-pill at
+   bottom:14, .to-top above it at bottom:70) and bottom-left's
+   floor (.p3-orbit badge, 70px at bottom:14). The deck stacks
+   ABOVE the orbit badge on the left: bottom:96px leaves a 12px
+   gap over the badge's top edge (84px). On notes.html the Win95
+   taskbar owns the bottom 34px and the badge is raised, so the
+   deck rises with it. z-index 150: above page chrome, below the
+   kit popup veil (200) and the notes start menu (200), so modal
+   UI always covers the deck, never the other way round. */
+.cdf-deck {
+  --cdf-accent: #ffc93c;
+  position: fixed;
+  left: 14px;
+  bottom: 96px;
+  z-index: 150;
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  width: 324px;
+  max-width: calc(100vw - 28px);
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  background: rgba(10, 12, 18, .86);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .08);
+  color: #eef1f6;
+  font: 13px/1.35 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  box-sizing: border-box;
+}
+.cdf-deck *, .cdf-deck *::before, .cdf-deck *::after { box-sizing: border-box; }
+
+.cdf-art {
+  flex: 0 0 auto;
+  width: 54px; height: 54px;
+  border-radius: 7px;
+  object-fit: cover;
+  background: #1a1e28;
+  align-self: center;
+}
+.cdf-meta { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 1px; }
+.cdf-title {
+  font-weight: 650; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cdf-sub {
+  font-size: 11.5px; color: rgba(238, 241, 246, .72);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cdf-time {
+  font-size: 11px; color: rgba(238, 241, 246, .6);
+  font-variant-numeric: tabular-nums; letter-spacing: .02em;
+}
+.cdf-time .cdf-state { color: var(--cdf-accent); font-weight: 650; letter-spacing: .06em; }
+.cdf-prog {
+  margin-top: 4px; height: 3px; border-radius: 2px;
+  background: rgba(255, 255, 255, .14); overflow: hidden;
+}
+.cdf-prog-fill {
+  height: 100%; width: 0%;
+  background: var(--cdf-accent);
+  border-radius: 2px;
+}
+
+.cdf-btns { flex: 0 0 auto; display: flex; align-items: center; gap: 2px; }
+.cdf-btn {
+  appearance: none; border: 0; margin: 0; padding: 0;
+  width: 40px; height: 40px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; color: #eef1f6; cursor: pointer;
+  font-size: 15px; line-height: 1;
+}
+.cdf-btn:hover { background: rgba(255, 255, 255, .1); }
+.cdf-btn:focus-visible { outline: 2px solid var(--cdf-accent); outline-offset: 1px; }
+.cdf-btn.cdf-play { background: var(--cdf-accent); color: #14161c; font-size: 14px; }
+.cdf-btn.cdf-play:hover { background: var(--cdf-accent); filter: brightness(1.1); }
+.cdf-btn.cdf-close { width: 32px; height: 32px; font-size: 12px; color: rgba(238, 241, 246, .65); align-self: flex-start; }
+
+/* Blocked-autoplay state: the browser refused the cross-page
+   resume, so the deck says so and the whole bar is the button. */
+.cdf-resume {
+  appearance: none; border: 0; margin: 0;
+  display: none;
+  position: absolute; inset: 0;
+  border-radius: 12px;
+  background: rgba(10, 12, 18, .55);
+  color: var(--cdf-accent);
+  font: 700 12.5px/1 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  letter-spacing: .14em;
+  align-items: center; justify-content: center; gap: 8px;
+  cursor: pointer;
+}
+.cdf-deck.is-blocked .cdf-resume { display: flex; }
+.cdf-deck.is-blocked .cdf-btns, .cdf-deck.is-blocked .cdf-meta { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .cdf-deck.is-blocked .cdf-resume { animation: cdf-pulse 1.6s ease-in-out infinite; }
+  @keyframes cdf-pulse { 0%, 100% { color: var(--cdf-accent); } 50% { color: #fff; } }
+}
+
+/* notes.html: the Win95 taskbar owns the bottom (34px) and the
+   orbit badge rides above it (bottom:46 desktop / 60 small). */
+body.t-forum .cdf-deck { bottom: 130px; }
+@media (max-width: 640px) {
+  .cdf-deck { bottom: 90px; }
+  body.t-forum .cdf-deck { bottom: 136px; }
+}
+
+@media print {
+  .cdf-deck { display: none !important; }
+}
+
+/* pass2.css pins every direct body child with
+   body>*:not(#bg-canvas){position:relative;z-index:1} at ID-level
+   specificity (1,0,2) — the same rule pass3.css had to override
+   for .pop-veil / .hire-pill / .p3-orbit / .to-top. The deck is
+   injected the same way (a direct body child), so it takes the
+   same medicine, in its own sheet: without this it lands in
+   flow at the end of the document (on notes.html, ~44,000px
+   down) instead of in its corner. */
+body > #cdf-deck { position: fixed !important; z-index: 150 !important; }
