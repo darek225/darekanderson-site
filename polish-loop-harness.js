@@ -1198,6 +1198,35 @@ ok("tray clock burns at the band press, tray held out, clock stated (pass 740)",
 ok("batch-37 new clocks die under reduced motion (headline, screed, big, tray clock)", rm.includes("body.t-gloss .era-teletext .term>p:first-of-type,")
   && rm.includes("body.t-gloss .era-news .screed,body.t-gloss .era-news .screed .big,")
   && rm.includes("body.t-gloss .era-xp .xp-tray .pl-clock{transition:none!important}"));
+ok("term rows wash green on band hover, hovered row held out (pass 741)", css.includes(".era-teletext:hover .term li:not(:hover){background:rgba(0,255,0,.08)}"));
+ok("term rows deepen at the band press, pressed row held out (pass 742)", css.includes(".era-teletext:active .term li:not(:hover):not(:active){background:rgba(0,255,0,.14)}"));
+ok("pip readout opens on band hover, device held out, clock union restated (pass 743)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-readout{letter-spacing:.3px}")
+  && css.includes(".era-fallout .pip-readout{transition:box-shadow .2s ease,letter-spacing .18s ease}"));
+ok("pip readout opens further at the band press (pass 744)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-readout{letter-spacing:.55px}"));
+ok("XP cards lift a step on band hover, hovered card held out, !important over pass 7's lock (pass 745)", css.includes(".era-xp:hover .card:not(:hover){box-shadow:6px 9px 22px rgba(0,30,90,.5)!important}"));
+ok("XP cards seat at the band press, pressed card held out (pass 746)", css.includes(".era-xp:active .card:not(:hover):not(:active){box-shadow:2px 3px 12px rgba(0,30,90,.56)!important}"));
+ok("footer badges' borders step on band hover, hovered badge held out (pass 747)", css.includes(".era-teletext:hover .fbadge:not(:hover){border-color:rgb(190,224,246)}"));
+ok("stamp gains a shadow on band hover (pass 748)", css.includes(".era-medieval:hover .stamp{box-shadow:0 5px 12px rgba(74,47,22,.3)}"));
+ok("stamp settles at the band press (pass 749)", css.includes(".era-medieval:active .stamp{box-shadow:0 2px 6px rgba(74,47,22,.42)}"));
+ok("tank frame border steps on band hover, wrap held out, clock union restated (pass 750)", css.includes(".era-aero:hover .tank-wrap:not(:hover) .tank-frame{border-color:rgb(43,58,88)")
+  && css.includes("transition:box-shadow .4s ease,border-color .4s ease"));
+ok("readout text wakes a step on band hover, device held out (pass 751)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-readout-text{color:#baf1c0}"));
+ok("readout text stands lit at the band press (pass 752)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-readout-text{color:#c9f5cd}"));
+ok("readout head glows on band hover, device held out (pass 753)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-readout-head{text-shadow:0 0 7px rgba(255,176,0,.35)}"));
+ok("readout head burns at the band press (pass 754)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-readout-head{text-shadow:0 0 10px rgba(255,176,0,.5)}"));
+ok("cell captions glow on band hover, hovered cell held out, press step restated after it (pass 755)", css.includes(".era-brutal:hover .cell:not(:hover) span{text-shadow:0 0 7px rgba(157,184,201,.18)}")
+  && css.lastIndexOf(".era-brutal:active .cell:not(:hover) span{text-shadow:0 0 9px rgba(157,184,201,.3)}") > css.indexOf(".era-brutal:hover .cell:not(:hover) span{text-shadow:0 0 7px rgba(157,184,201,.18)}"));
+ok("ghost border inks a step on band hover, hovered ghost held out (pass 756)", css.includes(".era-news:hover .screed .btn-ghost:not(:hover){border-color:rgb(139,115,129)}"));
+ok("ghost border inks further at the band press, pressed ghost held out (pass 757)", css.includes(".era-news:active .screed .btn-ghost:not(:hover):not(:active){border-color:rgb(131,73,80)}"));
+ok("tray clock opens on band hover, tray held out, clock union restated (pass 758)", css.includes(".era-xp:hover .xp-tray:not(:hover) .pl-clock{letter-spacing:.55px}")
+  && css.includes(".era-xp .xp-tray .pl-clock{transition:text-shadow .18s ease,letter-spacing .18s ease}"));
+ok("tray clock opens further at the band press (pass 759)", css.includes(".era-xp:active .xp-tray:not(:hover) .pl-clock{letter-spacing:.7px}"));
+ok("card bars lift on band hover, hovered card held out, clock stated (pass 760)", css.includes(".era-xp:hover .card:not(:hover) .xp-bar{box-shadow:0 3px 8px rgba(0,30,90,.28)}")
+  && css.includes(".era-xp .card .xp-bar{transition:box-shadow .18s ease}"));
+ok("batch-38 new clock dies under reduced motion (card bar)", rm.includes("body.t-gloss .era-xp .card .xp-bar{transition:none!important}"));
+ok("batch-38 standing clocks die under reduced motion (readout, clock, frame)", rm.includes("body.t-gloss .era-fallout .pip-readout,")
+  && rm.includes("body.t-gloss .era-xp .xp-tray .pl-clock{transition:none!important}")
+  && rm.includes("body.t-gloss .era-aero .tank-frame,"));
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
