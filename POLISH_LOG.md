@@ -10017,3 +10017,370 @@ press deepening instantly.
      sweeps, press feel, the swap
      flash's feel on a real click,
      live deck behaviour.
+
+## Batch 36 — passes 701–720
+
+Method: dedicated diag first for
+every queue head (rig
+~/workspace/.plprobe36: diag36
+for the three heads; diag36b
+for the doors press pin-down;
+diag36c for the own-state
+controls and the news press
+re-probe; diag36d for the
+computed-transition audit the
+clock decisions needed), then
+AFTER proof on the edited tree
+(after36: 61 pass / 10 fail,
+every failure diagnosed to
+mechanism below and re-proven
+in after36b, 13/0; diag36e for
+the prompt-ink diagnosis), all
+in production computed styles,
+settled reads with frames
+pumped, every press proof
+retried on verified engagement,
+guard controls asserted
+in-sample throughout. No pass
+was taken on a guessed selector
+or an unproven mechanism. The
+medieval .btn press item was
+NOT reopened — it stays closed.
+
+Queue verdicts:
+
+1. Teletext label at band hover
+   (pass 700's pair partner) —
+   DONE as pass 701. diag36
+   confirmed the flat from true
+   footer ground: band :hover
+   engaged, no row hovered, the
+   label held its rest face
+   while 700 fired at the
+   verified band press in the
+   same sample. The pair is now
+   complete: 6px at .35 on the
+   hover under 700's 9px at .55
+   burn, the label's own cyan,
+   the hovered row guarded out
+   so 356 keeps it.
+2. Doors' first paragraph,
+   dedicated own-states read —
+   the read found the queue
+   item is the .no "SECTION 1"
+   bar itself (doorP0: white,
+   12px, tracking 1px, no
+   shadow; flat at band hover
+   AND at a verified band
+   press, diag36b, the press
+   pinned at (134,411) with
+   .era-doors:active engaged on
+   try 1 and a body-paragraph
+   sibling firing in the same
+   sample). Taken as a
+   tracking-only band pair
+   (702/703): the closed
+   territory on the era-doors
+   bars and headings covers the
+   sheen/glow family; this pair
+   touches letter-spacing only
+   — the bar's glow stack,
+   box-shadow and the pl-nopulse
+   animation are untouched —
+   and the reasoning is recorded
+   here, per the territory's
+   terms. Diag36's apparent
+   2.64px "band hover" reads
+   were pass 123 latched by
+   :focus-within after the diag
+   pressed the door's own link
+   — a rig artefact, named here
+   so it is never re-chased;
+   exactly one .era-doors band
+   exists in the served DOM.
+3. Tank wrap re-read — DONE.
+   diag36's ground scan found
+   true section ground
+   (elementFromPoint === the
+   section) engaging the band's
+   :hover/:active with the wrap
+   untouched: census35b's
+   engagement miss was its
+   point, not the family. The
+   wrap's own states proved
+   sovereign in-sample (313 at
+   wrap hover, 303 at wrap
+   press, both re-asserted in
+   the AFTER runs), and the
+   family's band pair was taken
+   on the frame's catch-light —
+   the third box-shadow
+   component, the channel the
+   family's own states move —
+   as 704/705, with the rivets'
+   filter as the second pair,
+   719/720. The glass gradient
+   was NOT taken (gradients do
+   not transition smoothly; a
+   step would jump, not dial)
+   and the hint was killed (its
+   shadow channel is a primed
+   zeroed pair — a step there
+   is not visible to a
+   designer's eye).
+
+Passes, each proven in the
+AFTER runs with its guard
+controls in-sample:
+
+701 PROVEN — the teletext
+terminal's row labels wake on
+the band hover (cyan 6px at
+.35), the hovered row held out
+for 356's green; 700 still
+sovereign at the band press.
+702/703 PROVEN — the doors'
+SECTION bar opens on the band
+hover (1.3px) and further at
+the band press (1.6px), the
+hovered door guarded out; 123
+sovereign on the hovered door
+at 2.64px in the same samples.
+704/705 PROVEN — the tank
+frame's catch-light wakes on
+the band hover (palette alpha
+.22) and deepens at the band
+press (.5), the wrap held out;
+313 (.3) and 303 (.7)
+sovereign at the wrap's own
+states beside them.
+706/707 PROVEN — the teletext
+prompt wakes on the band hover
+(green 5px at .3) and burns at
+the band press (8px at .5),
+under the term's own glow:
+376 (7px/.45) and 517 (12px/.7)
+sovereign on the worked term.
+708/709 PROVEN — the teletext
+footer badges seat on the band
+hover (0 2px 6px at .28) and
+settle at the band press
+(0 1px 3px at .42), the
+hovered/pressed badge guarded
+out for its own Ceefax flip and
+159's settle; the badge clock
+already carried box-shadow, so
+no clock was stated.
+710/711 PROVEN — the brutal
+counter figures glow on the
+band hover (blue 8px at .25)
+and deeper at the band press
+(12px at .4), the worked cell
+guarded out; 497/498's red
+register sovereign on the
+hovered/pressed cell.
+712/713 PROVEN — the fallout
+door headings open on the band
+hover (.15px) and further at
+the band press (.25px), proven
+with the Pip-Boy ITEMS pane
+opened first; the door's own
+.3px/.65px sovereign on the
+worked door.
+714/715 PROVEN — the fallout
+door numbers open on the band
+hover (1.2px) and further at
+the band press (1.45px) over
+the bar's rest 1px, the clock
+union restated (its computed
+transition carried text-shadow
+only); on the worked door the
+number's tracking holds 1px —
+its glow family only.
+716 PROVEN — the source
+console's rim deepens at the
+band press (.14) over 302's
+band-hover .09, the landing
+(:target) and the readout's
+own hover/press held out; the
+readout's own press rim (.32
+at 30px, the later restatement
+at polish-loop.css:5025)
+sovereign in-sample.
+717/718 PROVEN — the news
+screed's body paragraph opens
+on the band hover (.3px) and
+further at the band press
+(.55px), the clock union
+restated (color only before);
+the .big headline's 357 halo
+and the paragraph's own
+hover ink sovereign beside
+them. The band press was
+verified multi-point at
+(134,319) — census36's press
+point never engaged, and its
+"band press" reads were rest
+in disguise; named here as a
+rig miss, not evidence.
+719/720 PROVEN — with 704/705
+above (the rivets pair).
+
+Census kills, recorded so they
+are not re-proposed: teletext
+colophon (zero occurrences in
+the served DOM — killed by
+absence), teletext term box
+(its channels are its
+children's; the batch-35 K11
+precedent), brutal strip
+(box-shadow steps at band
+states — treated), brutal
+cell span (colour/shadow step
+— treated), source value
+(tracking steps — treated),
+source blink (shadow steps —
+treated), xp tray (flat at
+band states; benched to
+batch 37 as a re-read, not a
+step), xp rubber (treated by
+679/680), xp card art box (the
+image is treated by 677/678;
+the link box not taken), xp
+card heading link (treated),
+news screed box (flat; not
+taken), medieval stamp
+(textShadow steps — treated),
+medieval scrap heading
+(675/676 halo steps —
+treated), fallout tab stat
+(flat; the tabs are device
+furniture and their press
+layering is the device
+owner's call), gloss kicker
+(treated by 521/522; census36's
+gloss ground point sat under
+the fixed kit nav, so its
+gloss reads were invalid —
+named, not used), gloss stat
+source (692/655 — treated),
+aero glass and aero hint
+(killed above, with 704).
+
+Evidence discipline: after36's
+ten failures were each
+diagnosed before any re-proof,
+and no proof was weakened.
+(a) The source and aero
+sections' ground points landed
+at the viewport's top edge
+(y=140, y=60): the bands were
+not in fact hovered at read
+time (hover reads came back
+rest, presses never engaged).
+after36b restricted ground to
+mid-viewport and asserted the
+band's :hover in-sample before
+reading; all seven checks
+passed there. (b) The readout
+own-press control asserted an
+earlier rule's .18 rim; the
+sovereign value is .32 at 30px
+(the later restatement), and
+the control now asserts the
+true value. (c) The prompt's
+term-hover ink read black in
+diag36c and yellow in after36:
+diag36e caught both phases in
+one run (black, black, yellow)
+with focus ruled out — the ink
+rotates with the band's page
+cycle, the site's own
+behaviour; the 376 control
+asserts its own channel, the
+glow, which held 7px at .45 in
+every read.
+
+Reduced motion: two new
+kill-list entries were needed —
+the frame's and the rivets'
+clocks are new with this batch
+(body.t-gloss .era-aero
+.tank-frame and .tank-rivets,
+transition:none!important);
+every other batch-36 clock was
+already in the list by its
+standing group entry, each
+verified present (term li b,
+doors .no, prompt, fbadge,
+cell b, door h3, door .no,
+screed p). after36's RM
+section proves ten clocks at
+0s under emulation, with 701
+applying instantly at the band
+hover.
+
+Suites (edited tree): polish
+1087/0, harness2 249/0,
+harness3 41/0, home-polish
+29/29, bg 61/61, tank 11/11,
+work95 29/0.
+
+## Continuation state — after batch 36
+- Next pass number: 721.
+- Batch 37 candidate queue, ranked:
+  1. Teletext term headline at
+     band states — flat in
+     census36; its colour flip
+     is the term's own family
+     (specificity (0,5,1)), so a
+     band pair must sit under
+     it; the tracking channel
+     is free. The batch-36
+     bench item, now the head.
+  2. Fallout device band-hover
+     partner — the device's
+     band-press green glow
+     (0 0 22px at .2) exists;
+     its band hover read flat.
+     A hover step under the
+     press, if the read holds.
+  3. News screed button press
+     re-probe — its band-hover
+     tracking step is treated;
+     the press was unproven in
+     census36. Diag36c's
+     multi-point ground method
+     now applies.
+  4. XP tray re-read — flat in
+     census36; re-read from
+     verified ground before any
+     step is proposed.
+  5. Machines/scrap focus families —
+     still owner-gated, ledgered
+     specs stand.
+  6. Pass 287 — tagline-gated.
+  7. Dead-selector cleanup with the
+     sheets' owners (web2:451
+     excluded — alive).
+  8. study.html retag — the study
+     lane's.
+  9. The era-doors .no bar and door
+     cards' headings stay closed
+     territory for the sheen/glow
+     family while the sheen fix
+     stands (batch 36's
+     tracking-only pair on the
+     bar is recorded above, with
+     its reasoning).
+  10. The Pip-Boy tab press layering
+     (pass 366 vs pipboy.css load
+     order) — the device owner's
+     call, ledgered since batch 24.
+  11. The burst stays dead while
+     xmb-ui.css:136 stands.
+  12. Lived checks remain Darek's:
+     true 390px widths, real mouse
+     sweeps, press feel, the swap
+     flash's feel on a real click,
+     live deck behaviour.
