@@ -11685,3 +11685,439 @@ re-run reads 61/61), tank
      sweeps, press feel, the swap
      flash's feel on a real click,
      live deck behaviour.
+
+## Batch 41 — passes 801–820
+
+RECOVERY BATCH. The first
+batch-41 agent ended without
+a final answer, leaving the
+whole batch uncommitted in
+this worktree (+282 lines of
+CSS, +40 lines of harness).
+The recovery audited the diff
+before anything else: all 20
+passes present (801–820), the
+queue order kept (sb-count
+pair at the head), and 23 new
+harness checks matching the
+shipped rules one for one,
+including the tray-filter
+negative check and the
+reduced-motion entries. The
+work was sound and was kept;
+what was missing was the
+proof, this log section, the
+report, and the ship. All of
+that is the recovery's work,
+recorded below — including
+one real defect the proof
+caught in the kept work.
+
+Method: the first agent's
+diags stand as the design
+evidence (diag41 the queue
+heads + census, diag41b the
+verified re-reads, diag41c
+the status-bar read, diag41d
+the fallout census 2 — every
+pass comment cites its diag),
+then AFTER proof on the
+edited tree in three runs:
+after41 the full slate,
+after41b the targeted
+re-proofs with in-sample
+state assertions, after41d
+the fallout section under
+the veil protocol (below).
+Mechanism evidence from file
+greps and computed reads; no
+cssRules walk was used.
+
+THE VEIL — a rig hazard every
+later batch inherits. kit.js
+opens a WELCOME popup on the
+home page once per session,
+1100ms after it runs; the
+popup's .pop-veil is a fixed
+full-viewport overlay
+(pass3.css:310, z-index 200)
+that intercepts every hit
+test while it stands. It
+poisoned the fallout hover
+reads in after41, after41b
+and after41c: the band's
+ground points hit the veil,
+the band never hovered
+during the read window, and
+the fallout band family read
+at rest — while the presses
+appeared to pass, because a
+press landing on the veil
+dismisses the popup
+(veil click = closePop), so
+pressAt's retries reached
+the band underneath. Diag41e
+caught it in the act:
+elementFromPoint returning
+DIV.pop-veil over band
+ground, band :hover false at
+every sample. The protocol
+now: after each navigation,
+poll for .pop-veil and
+dismiss it by the site's own
+Escape path (escClose),
+assert its absence before
+any read. after41d ran the
+fallout section under the
+protocol: 16/16, device-free
+ground, device :not(:hover)
+asserted in-sample at hover
+and at press.
+
+One real defect, repaired
+before shipping — pass 809's
+press rung. As first written,
+the standing press rule was
+restated verbatim after the
+new hover rung. The rung
+carries a :not(:hover) point
+the press rule lacks, so the
+rung stands at (0,5,3) over
+the restate's (0,4,3), and
+position cannot cure a
+specificity deficit:
+after41's band-press read
+held the hover value (6px
+at .3) where the press's
+8px at .5 belonged — a
+regression of the standing
+press, caught by the proof,
+not by the static harness
+(whose position check passed
+on the losing rule). The
+repair restates the press
+rule carrying the rung's own
+guard, tying the two at
+(0,5,3) so position gives
+the press the held state;
+a press on the link itself
+still lands on the standing
+unguarded rule at 7533.
+after41b proves both roads:
+band press reads 8px at .5,
+and the own-press control,
+link :hover asserted
+in-sample, reads 8px at .5
+by the standing rule. The
+harness check now asserts
+the guarded restate and its
+position. The pass comment
+in the sheet records the
+repair.
+
+Rig misses named, none of
+them evidence against the
+work: after41's 814 guard
+read (the button's own
+:hover was never asserted;
+after41b asserts it in-sample
+immediately before the read
+and the guard holds — the
+seat reads at its rest
+.18/4px/14px under the
+button's own hover); the
+tray-dot control (after41's
+XP ground point sat on the
+tray, whose :not(:hover)
+guard correctly stood 761
+down; after41b's
+tray-avoiding ground proves
+the dot at brightness(1.3)
+with the tray's own filter
+at none); 807's first-run
+timing miss (after41b's
+longer pumped poll with
+cell-1 :not(:hover) asserted
+in-sample proves 807/808);
+and after41b's first fallout
+attempt, whose ground sat on
+the device, so the device
+states (7px at .5) read
+where band states were
+sought — the guarded family
+standing down exactly as
+designed, superseded by
+after41d.
+
+Queue item 1 — the pip
+sb-count band shadow pair
+(801/802), its last flat
+channel. Diag40 §2 and diag41
+both read the count's shadow
+at none through both band
+states while its tracking
+opened by the band road
+(783/784) and its device
+family burns above (489:
+6px at .45; 449: 7px at .5,
+the press re-proven in
+diag41b). On 785's idiom in
+the count's green, guarded
+through the device: 5px at
+.3 on band hover, 6px at .4
+at the band press — the
+ladder reads band, device,
+press in ascending heat.
+The clock is the count's
+standing union.
+
+Queue item 2 — the source
+readout row name census pair
+(803/804). The census the
+queue ordered: the names
+read white ink, tracking
+.4px, shadow none at rest,
+band hover and the verified
+band press (their tracking
+steps to .55px at the press
+by another road), while the
+row's own hover burns orange
+above them (pass 12: 9px at
+.75) and the values beside
+them took the band's white
+pair in 781/782. The names
+now take the band's orange
+at the low rung: 5px at .3
+on band hover, 8px at .48
+at the band press, the
+worked and pressed rows
+held out. The clock is the
+name's standing .15s.
+
+Queue item 3 — the tank
+frame filter pair (805/806).
+The designer's-eye census
+first: diag41 read the
+frame's filter at none
+through rest, band hover
+and the verified band press
+while its catch-light
+stepped by the window lane's
+road (704/705, controls).
+The frame is drawn metal,
+and a brightness step lifts
+the whole fitting as the
+room wakes: 1.05 on band
+hover, 1.1 at the band
+press, guarded through the
+wrap on 750's selector
+shape. The compounding is
+priced in the open: the
+rivets inside carry their
+own ladder (719/720:
+1.1/1.24), which this step
+multiplies to 1.155/1.364 —
+their rungs keep their order
+and spacing. The clock
+restate adds filter .4s to
+750's union.
+
+Queue item 4 — the brutal
+cell filter pair (807/808),
+proven flat on the verified
+re-read (diag41b: filter
+none at rest, band hover
+with :hover asserted
+in-sample, and the verified
+band press) while 728/729
+own the shadow road. A
+brightness step clips on
+the cells' white ground, so
+the lift runs on saturation:
+saturate(1.15) on band
+hover, saturate(1.3) at the
+band press, each unworked
+cell guarded by its own
+:not(:hover) / :not(:active)
+so the worked cell's
+inversion and press family
+keep their word. The
+captions' glow (755) renders
+inside the cell and
+saturates with it — priced
+in the pass comment. The
+clock restate adds filter
+.18s to the union at 3998.
+
+Queue item 5 — the XP tray
+filter: NO PASS, killed with
+mechanism. The dots' and
+the tray clock's own filter
+families ride inside the
+tray (761/762, 758/759,
+218); a tray-level step
+would compound over them —
+the double-step price the
+queue named as the kill
+condition. The label beside
+it, a leaf, carries no such
+price and took the pair
+instead (819/820). The
+harness carries the negative
+check: no filter rule on
+the tray itself at band
+states.
+
+Bench (809–820), each from
+its diag41 census read:
+809 the terminal links'
+missing hover rung (6px at
+.3 under their standing
+press — the defect and
+repair above; the clock
+restate adds text-shadow
+.15s to the link's union at
+154). 810/811 the Pip-Boy
+readout name's band tracking
+pair (1.15px / 1.3px,
+guarded through the device,
+under the device hover's
+1.3px at the band press and
+the readout press's 1.6px).
+812/813 the STAT row names'
+band tracking pair (.8px /
+1px, device-guarded, under
+the row hover's 1.1px).
+814 the medieval button's
+band-hover lift, a SINGLE
+by the closed item's
+discipline: its seat lifts
+to 0 6px 18px at .24 on
+band hover with its own
+hover held out; no band
+press rung was taken and no
+:active rule was added —
+the button's own press stays
+closed as rig-unprovable
+(batch 31), and the harness
+counts the standing
+.btn:active rules at exactly
+two. 815/816 the Pip-Boy
+status bar's under-glow
+pair (inset green .12 /
+.2, device-guarded) — a
+bordered strip of the
+device's own furniture, no
+ground invented; its clock
+is stated here (box-shadow
+.2s) and joins the kill list
+with this batch. 817/818
+the XP card index glow pair
+(5px at .25 / 8px at .4 in
+its own green, card-guarded;
+its tracking already stepped
+by the band road, read as
+the control). 819/820 the
+XP task label's filter pair
+(brightness 1.08 / 1.16,
+its own states held out, a
+quieter sibling to the
+start pill's 296).
+
+Reduced motion: one new
+kill-list entry — the
+status bar (815's stated
+clock), added in this batch
+and asserted by harness.
+Every other touched clock
+was already in the list by
+its standing entry (count,
+source name, frame, cell,
+term link, readout name,
+row name, card idx, task —
+each verified present and
+asserted by the batch's
+harness checks). after41's
+RM section proves ten
+touched clocks at 0s under
+emulation, with 801 and 815
+applying instantly at the
+band hover.
+
+Suites (edited tree): polish
+1196/0 (1173 + 23 new),
+harness2 249/0, harness3
+41/0, home-polish 29/29,
+bg 61/61, tank 11/11,
+work95 29/0.
+
+## Continuation state — after batch 41
+- Next pass number: 821.
+- The veil protocol is now
+  part of the proof method:
+  dismiss the kit welcome
+  popup by Escape after each
+  navigation and assert
+  .pop-veil's absence before
+  reads (batch 41's record).
+- Batch 42 candidate queue, ranked:
+  1. Brutal cell caption
+     tracking census — 755
+     owns the captions' glow;
+     their tracking at band
+     states is unread. Census
+     first; design only on
+     proven flats, per cell,
+     the 807/808 saturation
+     compounding priced in.
+  2. Pip readout text tracking
+     census — 751/752 took its
+     colour pair; its tracking
+     at band states is unread.
+     Device-guarded design if
+     flat.
+  3. Tank frame border-color
+     census — 750 owns a step
+     and 805/806 the filter;
+     whether the frame's
+     border colour itself
+     steps at band states is
+     unread. Census first,
+     guarded through the wrap.
+  4. Source readout row name
+     tracking verification —
+     diag41 read it stepping
+     to .55px at the band
+     press "by another road";
+     name the road in the
+     census, and if a band
+     hover channel is flat,
+     design the pair under
+     803/804's glow ladder.
+  5. Machines/scrap focus families —
+     still owner-gated, ledgered
+     specs stand.
+  6. Pass 287 — tagline-gated.
+  7. Dead-selector cleanup with the
+     sheets' owners (web2:451
+     excluded — alive).
+  8. study.html retag — the study
+     lane's.
+  9. The era-doors .no bar and door
+     cards' headings stay closed
+     territory for the sheen/glow
+     family while the sheen fix
+     stands.
+  10. The Pip-Boy tab press layering
+     (pass 366 vs pipboy.css load
+     order) — the device owner's
+     call, ledgered since batch 24.
+  11. The burst stays dead while
+     xmb-ui.css:136 stands.
+  12. The medieval .btn press item
+     stays closed as rig-unprovable.
+  13. Lived checks remain Darek's:
+     true 390px widths, real mouse
+     sweeps, press feel, the swap
+     flash's feel on a real click,
+     live deck behaviour.
