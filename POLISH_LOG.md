@@ -12500,3 +12500,391 @@ ranked:
      swap flash's feel on a
      real click, live deck
      behaviour.
+
+## Batch 43 — passes 841–860
+
+Method: diag43 the census
+(the four queue heads plus a
+bench sweep), diag43b/43c
+the two mechanism hunts
+below, then the design,
+then AFTER proof on the
+edited tree in one run —
+after43, 74/74, every pass
+proven in production
+computed styles with guard
+controls in-sample.
+Mechanism evidence from
+file greps and computed
+reads; no cssRules walk was
+used.
+
+Two rig findings, now
+standing method. (1) The
+veil protocol was racy:
+kit.js can execute seconds
+after Page.navigate in this
+rig (the heavy page streams
+through the Fetch pipe), so
+its 1100ms popup timer can
+fire AFTER an absence check
+has already passed —
+diag43's first run and
+diag43b both caught the
+WELCOME veil standing over
+the page after veilClear
+had returned true. The
+deterministic witness is
+kit's own once() key:
+kit sets w2-welcome (home)
+or kit-notice (notices) in
+sessionStorage the moment
+it executes. navClear is
+the protocol from this
+batch: poll for the key,
+Escape any veil on sight,
+and require 1.6s of
+sustained absence past the
+key's first sighting before
+any read is trusted.
+(2) A tall DATA pane fills
+the ground scan's window:
+three seeded session rows
+grow the device ~76px, its
+top (148) rises above the
+scan's 160 floor and its
+body fills every scan row,
+so the fallout ground scan
+returned NONE (diag43c,
+reproduced and measured).
+With the DATA pane open the
+ground now shifts the band
+down 150px (scrollBy after
+centering) so the sec-head
+strip enters the scan
+range; the strip is the
+ground after43 proved from.
+
+Queue item 1 — the DATA-
+pane session rows census,
+the head. Seeding: index ->
+notes -> index lays three
+trail entries; the pane was
+opened by the tab's click()
+and witnessed by rects
+(pane 682px, 3 rows, row 0
+38px). Proven flat at the
+verified band hover and
+band press from device-free
+ground: the rows' colour
+(#a9e8ae), background
+(transparent), shadow
+(none) and tracking (1px);
+the session box's border
+(#3a5f3a) and shadow
+(none). Taken: 841/842 the
+rows' colour pair (the
+halfway ink #baf1c0, 827's
+value read across; the full
+lit #c9f5cd at the press,
+493's value by the band's
+road), 843/844 the rows'
+glow pair (791/792's
+measures in the rows'
+green), 845/846 the session
+box's border pair (the
+exact halfway #436c43 at
+hover; its own hover ink
+#4c7a4c at the press).
+Bench from the same census:
+847/848 the plain pane
+titles' glow pair (the
+session title scoped out,
+791/792 re-proven as
+controls; the titles'
+tracking ladder 7862/7869
+the second control),
+849/850 the selected
+number's tracking pair
+(1.5px flat; clock restated
+with letter-spacing; its
+glow pair 8899/8909 the
+control), 851/852 the door
+numbers' glow pair (their
+row family 4362/4589
+sovereign by guard). The
+readout number read treated
+in the same census (its
+band ladder fires: tracking
+1.2/1.4px, shadow 7px at
+.6 / 12px at .8).
+
+Queue item 2 — the XP card
+.line box-shadow census.
+Proven flat: none at rest,
+band hover and band press.
+The box channel is judged
+NO PASS: a block shadow on
+the copy paragraph would
+draw a rectangle edge
+around the text block
+inside the card, an
+invented sub-panel — in
+this program boxes take box
+shadows and text takes
+grounds. The line's honest
+channel, its text-shadow
+ground (615/629's family),
+read flat at the band
+states and is taken
+instead: 853/854 (6px at
+.18 / 7px at .28, under
+615/629, the worked card
+held out; 615 re-proven
+sovereign as the guard
+control). The harness
+carries the negative check
+on the box channel. Bench
+from the same census:
+855/856 the OPEN links'
+filter pair (none flat;
+829/830's measures read
+across; clock restated with
+filter; their tracking
+ladder 7515/7519 the
+control).
+
+Queue item 3 — the teletext
+.term container judgment.
+Judged PASS, on the
+opposite fact pattern from
+batch 34's .stats no-pass:
+the stats strip is type on
+hero ground with no ground
+of its own, while the
+terminal box owns its
+ground outright — a black
+field inside a 4px double
+blue border (pass3:479) —
+and its shadow ladder is
+already treated (779/780,
+re-proven as controls).
+The border is the
+container's own furniture;
+it held flat rgb(0,0,255)
+through both band states.
+Taken: 857/858 the border
+pair (brightens rgb(64,64,
+255) at band hover on 779's
+selector shape; seats
+rgb(0,0,180) at the press
+with 780's shadow; clock
+restated with border-
+color). The prompt, the
+badges' shadow ladder and
+the row labels' glow read
+treated in the same census.
+
+Queue item 4 — the gloss
+stat figure tracking
+census. Proven flat:
+'normal' through both band
+states while the figure's
+glow ladder stepped beside
+it (7950/7561, controls in
+the gloss sections of
+batches 40/43 censuses).
+The queue's designer's-eye
+test, priced honestly: the
+figure stands at 26px in
+the current layout, and the
+taken steps (.4px / .7px)
+are the same proportion the
+sources took at their size
+(832/833: +.16/+.31px on
+~11px), landing beside a
+glow step the eye already
+reads — the numerals
+breathe as the band wakes.
+Taken: 859/860 on 7821/
+7829's guard shapes, clock
+restated with letter-
+spacing. Judged a pass, not
+a kill; the reasoning is
+recorded here and in the
+pass comment so a later
+batch can reverse it on
+lived evidence.
+
+Census kills and benches,
+recorded: treated at band
+states (no pass owed) —
+xp-name tracking, card h3
+link glow, xp-bar shadow,
+rubber shadow, source
+blink glow, source val
+tracking, tank rivets
+filter, hero-sub shadow.
+Benched to batch 44, not
+killed: the fbadge tracking
+(flat .5px; its shadow
+ladder treated), the rubber
+tracking (flat 1px; tie
+check against 645's own
+hover first), the tank
+hint tracking (flat .4px;
+the sub-visible question
+priced in the open), the
+hero-sub tracking (flat
+.24px; a dedicated read at
+its own measures — the
+gloss ground lands on the
+kicker), the source row
+box-shadow (flat none; the
+.term precedent cuts both
+ways and the row's own
+furniture is uncensused).
+
+Reduced motion: no new
+kill-list entries — every
+clock this batch touches or
+restates (session row,
+session box, pane title,
+sel-no, row-no, line, open,
+term, figure) already dies
+by its standing entry, each
+asserted by the batch's
+harness checks. after43's
+RM section proves nine
+touched clocks at 0s under
+emulation, with 841 applying
+instantly at the band hover.
+
+Suites (edited tree): polish
+1248/0 (1221 + 27 new),
+harness2 249/0, harness3
+41/0, home-polish 29/29, bg
+61/61, tank 11/11, work95
+29/0; after43 browser proof
+74/74 in a single run, no
+re-proofs needed.
+
+## Continuation state — after batch 43
+
+- Next pass number: 861.
+
+- Standing proof method,
+added this batch: navClear
+(witness kit's execution by
+its once() sessionStorage
+key, Escape any veil on
+sight, require 1.6s of
+sustained absence past the
+key before trusting a read)
+replaces the naive veil
+check — the batch-41
+protocol's Escape step
+stands, its absence test
+does not. And: with the
+DATA pane open, the fallout
+ground scan shifts the band
+down 150px after centering
+(a tall pane fills the scan
+window). Value-polling
+(batch 42) and the DATA-
+pane click() setup (batch
+42) stand.
+
+- Batch 44 candidate queue,
+ranked:
+
+  1. Teletext fbadge
+     letter-spacing band
+     pair — flat .5px in
+     diag43 while its shadow
+     ladder stepped
+     (708/709); design on
+     the proven flat, its
+     border family (747/768)
+     checked for ties first.
+
+  2. XP rubber letter-
+     spacing pair — flat 1px
+     at band states in
+     diag43; the tie check
+     against its own hover
+     (645's ground family)
+     comes first.
+
+  3. Tank hint letter-
+     spacing judgment —
+     flat .4px at band
+     states; price the sub-
+     visible question
+     honestly beside its two
+     treated channels
+     (736/737 opacity,
+     797/798 ink).
+
+  4. Hero-sub letter-
+     spacing census — flat
+     .24px in diag43 but the
+     gloss ground landed on
+     the kicker; a dedicated
+     read at the sub's own
+     measures before any
+     design.
+
+  5. Source readout row
+     box-shadow judgment —
+     flat none in diag43;
+     census the row's own
+     furniture first, then
+     judge against the .term
+     precedent both ways.
+
+  6. Machines/scrap focus
+     families — still owner-
+     gated, ledgered specs
+     stand.
+
+  7. Pass 287 — tagline-
+     gated.
+
+  8. Dead-selector cleanup
+     with the sheets' owners
+     (web2:451 excluded —
+     alive).
+
+  9. study.html retag — the
+     study lane's.
+
+  10. The era-doors .no bar
+     and door cards'
+     headings stay closed
+     territory for the
+     sheen/glow family while
+     the sheen fix stands.
+
+  11. The Pip-Boy tab press
+     layering (pass 366 vs
+     pipboy.css load order)
+     — the device owner's
+     call, ledgered since
+     batch 24.
+
+  12. The burst stays dead
+     while xmb-ui.css:136
+     stands.
+
+  13. The medieval .btn
+     press item stays closed
+     as rig-unprovable.
+
+  14. Lived checks remain
+     Darek's: true 390px
+     widths, real mouse
+     sweeps, press feel, the
+     swap flash's feel on a
+     real click, live deck
+     behaviour.
