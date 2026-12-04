@@ -1227,6 +1227,37 @@ ok("batch-38 new clock dies under reduced motion (card bar)", rm.includes("body.
 ok("batch-38 standing clocks die under reduced motion (readout, clock, frame)", rm.includes("body.t-gloss .era-fallout .pip-readout,")
   && rm.includes("body.t-gloss .era-xp .xp-tray .pl-clock{transition:none!important}")
   && rm.includes("body.t-gloss .era-aero .tank-frame,"));
+ok("tray middle light wakes on band hover, tray held out, 218's clock standing (pass 761)", css.includes(".era-xp:hover .xp-tray:not(:hover) .xp-tdot:nth-child(2){filter:brightness(1.3)}"));
+ok("tray middle light stands lit at the band press, press rule after the hover rung (pass 762)", css.includes(".era-xp:active .xp-tray:not(:hover) .xp-tdot:nth-child(2){filter:brightness(1.6)}")
+  && css.indexOf(".era-xp:active .xp-tray:not(:hover) .xp-tdot:nth-child(2){filter:brightness(1.6)}") > css.indexOf(".era-xp:hover .xp-tray:not(:hover) .xp-tdot:nth-child(2){filter:brightness(1.3)}"));
+ok("card bars seat at the band press, hovered and pressed cards held out (pass 763)", css.includes(".era-xp:active .card:not(:hover):not(:active) .xp-bar{box-shadow:0 1px 4px rgba(0,30,90,.34)}"));
+ok("readout number burns on band hover, device held out (pass 764)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-readout-no{text-shadow:0 0 7px rgba(255,176,0,.6)}"));
+ok("readout number burns further at the band press (pass 765)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-readout-no{text-shadow:0 0 12px rgba(255,176,0,.8)}"));
+ok("stat label takes the blue on band hover, stat's own press held out, grounding pair verbatim (pass 766)", css.includes(".era-gloss:hover .stats .stat:not(:active) span:not(.src){text-shadow:0 1px 3px rgba(3,12,26,.65),0 0 16px rgba(3,12,26,.3),0 0 8px rgba(11,118,196,.18)}"));
+ok("stat label's blue deepens at the band press (pass 767)", css.includes(".era-gloss:active .stats .stat:not(:active) span:not(.src){text-shadow:0 1px 3px rgba(3,12,26,.65),0 0 16px rgba(3,12,26,.3),0 0 10px rgba(11,118,196,.3)}"));
+ok("footer badges' borders deepen at the band press, hovered and pressed badges held out (pass 768)", css.includes(".era-teletext:active .fbadge:not(:hover):not(:active){border-color:rgb(214,238,252)}"));
+ok("task title glows on band hover, clock unions restated with the asymmetry kept (pass 769)", css.includes(".era-xp:hover .xp-task:not(:hover){text-shadow:1px 1px 1px rgba(0,30,90,.6),0 0 6px rgba(255,255,255,.25)}")
+  && css.includes(".era-xp .xp-task{transition:box-shadow .18s ease,filter .18s ease,text-shadow .18s ease}")
+  && css.includes(".era-xp .xp-task:not(.pl-pressed){transition:box-shadow .07s ease,filter .07s ease,text-shadow .07s ease}"));
+ok("task title's halo deepens at the band press (pass 770)", css.includes(".era-xp:active .xp-task:not(:hover){text-shadow:1px 1px 1px rgba(0,30,90,.6),0 0 9px rgba(255,255,255,.4)}"));
+ok("card window buttons wake on band hover, hovered card held out (pass 771)", css.includes(".era-xp:hover .card:not(:hover) .xp-b{filter:brightness(1.15)}"));
+ok("window buttons brighten further at the band press (pass 772)", css.includes(".era-xp:active .card:not(:hover):not(:active) .xp-b{filter:brightness(1.28)}"));
+ok("status selection number glows on band hover, device held out (pass 773)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-sb-sel-no{text-shadow:0 0 5px rgba(255,176,0,.35)}"));
+ok("selection number burns at the band press (pass 774)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-sb-sel-no{text-shadow:0 0 7px rgba(255,176,0,.55)}"));
+ok("status clock glows on band hover, device held out (pass 775)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-sb-clock{text-shadow:0 0 5px rgba(125,255,138,.3)}"));
+ok("status clock burns at the band press (pass 776)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-sb-clock{text-shadow:0 0 7px rgba(125,255,138,.45)}"));
+ok("tank glass sheen wakes on band hover, wrap and landing held out (pass 777)", css.includes(".era-aero:hover:not(:target) .tank-wrap:not(:hover) .tank-glass{background:linear-gradient(112deg,rgba(225,240,255,.14) 0%,rgba(225,240,255,.045) 26%,rgba(225,240,255,0) 48%)}"));
+ok("glass sheen deepens at the band press (pass 778)", css.includes(".era-aero:active:not(:target) .tank-wrap:not(:hover) .tank-glass{background:linear-gradient(112deg,rgba(225,240,255,.16) 0%,rgba(225,240,255,.055) 26%,rgba(225,240,255,0) 48%)}"));
+ok("terminal box lifts on band hover (pass 779)", css.includes(".era-teletext:hover .term{box-shadow:0 6px 18px rgba(18,48,63,.26)}"));
+ok("terminal box seats at the band press (pass 780)", css.includes(".era-teletext:active .term{box-shadow:0 2px 8px rgba(18,48,63,.32)}"));
+ok("batch-39 new clocks die under reduced motion (task, term)", rm.includes("body.t-gloss .era-xp .xp-task{transition:none!important}")
+  && rm.includes("body.t-gloss .era-teletext .term{transition:none!important}"));
+ok("batch-39 standing clocks die under reduced motion (dot, buttons, readout-no, sb cells, span)", rm.includes("body.t-gloss .era-xp .xp-tray .xp-tdot:nth-child(2),")
+  && rm.includes("body.t-gloss .era-xp .xp-b{transition:none!important}")
+  && rm.includes("body.t-gloss .era-fallout .pip-readout-no,")
+  && rm.includes("body.t-gloss .era-fallout .pip-sb-sel-no,")
+  && rm.includes("body.t-gloss .era-fallout .pip-sb-clock,")
+  && rm.includes("body.t-gloss .era-gloss .stats .stat span,"));
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
