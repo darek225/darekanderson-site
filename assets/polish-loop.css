@@ -10741,6 +10741,272 @@ body.t-gloss .era-news:active .screed .btn-yellow:not(:hover):not(:active){text-
    at 884 already carries box-shadow. */
 body.t-gloss .era-xp:hover .tab.pl-chosen:not(:hover){box-shadow:0 4px 9px rgba(0,25,70,.42)}
 
+/* ===== PASS 921 — the chosen tab seats at the band press =====
+   Queue head, 920's benched half, taken
+   as promised. Diag47: the chosen tab's
+   drop held 920's lift byte-flat through
+   the verified band press (the full held
+   series), while its tracking stepped
+   beside it (884/885). The tab's own
+   press sink is its background (pass3's
+   dip, diag47b's own-press control: the
+   shadow read the rest drop there) — the
+   gesture's other half is the band's:
+   the lifted tab sets down to 0 2px 5px
+   at .38 while the hand is down on the
+   band. The rung carries one guard more
+   than 920 (the tab's own :not(:active))
+   so it wins the press on specificity,
+   not position, and stands down for the
+   tab's own press. The tab clock already
+   carries box-shadow (884's restate). */
+body.t-gloss .era-xp:active .tab.pl-chosen:not(:hover):not(:active){box-shadow:0 2px 5px rgba(0,25,70,.38)}
+
+/* ===== PASS 922 — the unchosen tabs' inset light spreads on band hover =====
+   Queue item 2. Diag47: the unchosen
+   tabs' only shadow is the white inset
+   top light (0 1px 0, full white), byte-
+   flat at band hover and through the
+   held press while their tracking
+   stepped (884/885, controls). The light
+   is already full white — it cannot
+   brighten, so it spreads: the line kept
+   verbatim and a soft inner glow wakes
+   beneath it as the band wakes. The
+   hovered tab is held out — its own
+   hover owns a drop (diag47b's control:
+   0 4px 9px at .45), a different channel
+   on a different road. The unchosen
+   clock already carries box-shadow. */
+body.t-gloss .era-xp:hover .tab:not(.pl-chosen):not(:hover){box-shadow:inset 0 1px 0 rgb(255,255,255),inset 0 4px 6px -2px rgba(255,255,255,.55)}
+
+/* ===== PASS 923 — the unchosen light seats at the band press =====
+   Pass 922's press step: the line dims
+   to .72 and the glow seats to .35 while
+   the hand is down on the band — the
+   bevel's light pressed flat. One guard
+   more than 922 (the tab's :not(:active))
+   so the press wins on specificity; the
+   tab's own press (pass3's background
+   dip) is stood down by the same guard. */
+body.t-gloss .era-xp:active .tab:not(.pl-chosen):not(:hover):not(:active){box-shadow:inset 0 1px 0 rgba(255,255,255,.72),inset 0 3px 4px -2px rgba(255,255,255,.35)}
+
+/* ===== PASS 924 — the open links' ink deepens on band hover =====
+   Queue item 4, the .open census.
+   Diag47: the OPEN links' colour held
+   #256b1e through both band states
+   while their tracking and filter
+   stepped beside them (the 7515/7519
+   tracking and 855/856 filter pairs,
+   controls). The band road steps the
+   ink toward its own-hover green
+   (#1c5417, at 4787): the hover rung
+   takes the midpoint #20631c, on 855's
+   card guard shape, the keyboard ink
+   (4304's focus-visible #1c5417) guarded
+   out so focus keeps its own value. The
+   colour clock (.15s) already stands in
+   the link's union. */
+body.t-gloss .era-xp:hover .card:not(:hover) .open:not(:focus-visible){color:#20631c}
+
+/* ===== PASS 925 — the open ink reaches its green at the band press =====
+   Pass 924's press step: the full own-
+   hover green #1c5417 while the hand is
+   down on the band, on 856's guard shape
+   (the pressed card stood down by its
+   :not(:active), the link's focus ink by
+   its :not(:focus-visible)) — one guard
+   more than 924, so the press wins on
+   specificity. */
+body.t-gloss .era-xp:active .card:not(:hover):not(:active) .open:not(:focus-visible){color:#1c5417}
+
+/* ===== PASS 926 — the open links take a letterpress ground on band hover =====
+   The .open census's second flat
+   channel: text-shadow none at every
+   band state (diag47). A white
+   letterpress ground wakes under the
+   ink on the card's pale plate, on 924's
+   guard shape. The clock restate adds
+   text-shadow .18s to the union at 9922,
+   restated in full. */
+body.t-gloss .era-xp .card .open{transition:transform .2s ease,color .15s ease,letter-spacing .18s ease,filter .15s ease,text-shadow .18s ease}
+body.t-gloss .era-xp:hover .card:not(:hover) .open:not(:focus-visible){text-shadow:0 1px 0 rgba(255,255,255,.4)}
+
+/* ===== PASS 927 — the open letterpress firms at the band press =====
+   Pass 926's press step: the ground at
+   .6 while the hand is down on the band,
+   on 925's guard shape. */
+body.t-gloss .era-xp:active .card:not(:hover):not(:active) .open:not(:focus-visible){text-shadow:0 1px 0 rgba(255,255,255,.6)}
+
+/* ===== PASS 928 — the start button's green spill widens on band hover =====
+   Bench, diag47: the start button's
+   three-layer stack held byte-flat
+   through both band states while its
+   filter and tracking stepped (296 and
+   871/883, controls). Only the outer
+   layer moves — the green spill beside
+   the button widens and deepens as the
+   band wakes; the inset moulding is
+   restated verbatim. On 871/883's plain
+   shape (the button's own states own no
+   shadow in any case). The standing
+   box-shadow clock (.3s, computed
+   diag47b) carries it. */
+body.t-gloss .era-xp:hover .xp-start{box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -8px 12px rgba(0,60,0,.3),3px 0 9px rgba(0,40,0,.45)}
+
+/* ===== PASS 929 — the start spill tightens at the band press =====
+   Pass 928's press step: the spill pulls
+   in to 2px at 5px and .5 while the hand
+   is down on the band — the emblem's
+   halo pressed close. Stated after 928
+   on the plain shape, so the press wins
+   the tie on position (the pair carries
+   no guards to miscount). */
+body.t-gloss .era-xp:active .xp-start{box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -8px 12px rgba(0,60,0,.3),2px 0 5px rgba(0,40,0,.5)}
+
+/* ===== PASS 930 — the task's inset light brightens on band hover =====
+   Bench, diag47: the task button's inset
+   top light held its .35 through both
+   band states while its halo and
+   tracking stepped (769/770 and 897/898,
+   controls). The light brightens to .55
+   as the band wakes, on 8853's guard
+   shape. The task's standing box-shadow
+   clock (the .07s leave-state tempo,
+   pass 68's asymmetry) carries it — the
+   family's own fast clock. */
+body.t-gloss .era-xp:hover .xp-task:not(:hover){box-shadow:inset 0 1px 1px rgba(255,255,255,.55)}
+
+/* ===== PASS 931 — the task light stands at the band press =====
+   Pass 930's press step: the light at
+   .7 with a 2px spread while the hand
+   is down on the band, on 8864's guard
+   shape — stated after 930 at equal
+   specificity, so position decides, the
+   pair carrying the same guards. */
+body.t-gloss .era-xp:active .xp-task:not(:hover){box-shadow:inset 0 1px 2px rgba(255,255,255,.7)}
+
+/* ===== PASS 932 — the card name's halo wakes on band hover =====
+   Bench, diag47: the card name's navy
+   ground (1px 1px 1px at .9) held byte-
+   flat through both band states while
+   its tracking stepped (.55/.7px,
+   controls). A sky halo wakes behind
+   the ground as the band wakes — the
+   name lit inside its title bar — on
+   the card guard shape. 793/794's glow
+   is a different element (the h3 link)
+   and stands as the in-family control.
+   The name's text-shadow clock (.18s)
+   already stands. */
+body.t-gloss .era-xp:hover .card:not(:hover) .xp-name{text-shadow:1px 1px 1px rgba(0,16,64,.9),0 0 6px rgba(140,200,255,.35)}
+
+/* ===== PASS 933 — the name's halo deepens at the band press =====
+   Pass 932's press step: the halo at
+   9px and .5 while the hand is down on
+   the band, the navy ground verbatim
+   beneath it, on 856's guard shape. */
+body.t-gloss .era-xp:active .card:not(:hover):not(:active) .xp-name{text-shadow:1px 1px 1px rgba(0,16,64,.9),0 0 9px rgba(140,200,255,.5)}
+
+/* ===== PASS 934 — the screed box's border deepens on band hover =====
+   Queue item 5: 732/733 took the screed
+   box's shadow; its border was never
+   read. Diag47: the border held
+   rgb(156,200,228) byte-flat through
+   both band states, the shadow stepping
+   beside it as the control. The box
+   owns its ground (the batch-43
+   container judgment), so the border
+   takes the band steps: #8dbbdb as the
+   band wakes. The clock restate adds
+   border-color .2s to the union stated
+   at 3421, restated in full. */
+body.t-gloss .era-news .screed{transition:box-shadow .2s ease,transform .2s ease,border-color .2s ease}
+body.t-gloss .era-news:hover .screed{border-color:#8dbbdb}
+
+/* ===== PASS 935 — the screed border seats at the band press =====
+   Pass 934's press step: the border at
+   #7aaacf while the hand is down on the
+   band — the sky pressed a step deeper,
+   on 858's plain container shape (stated
+   after 934 at equal specificity). The
+   box's own hover (3423's lift) owns no
+   border in any case. */
+body.t-gloss .era-news:active .screed{border-color:#7aaacf}
+
+/* ===== PASS 936 — the stamp's ink ring warms on band hover =====
+   Bench, diag47: the stamp's border held
+   its ink #7a1f1f through both band
+   states while its filter and shadow
+   stepped (914/915 and 748/749,
+   controls). The ring warms to #922828
+   as the band wakes, on 748's unguarded
+   shape (the stamp has no own-state
+   border rule to stand down). The clock
+   restate adds border-color .18s to the
+   union at 10653, restated in full; the
+   rock keeps transform. The steps carry
+   !important: pass3:447 locks the ring
+   at #7a1f1f!important (the wall pass
+   126 documented for the ink; the
+   after47 proof read the lock holding
+   against the plain writing) — the 323
+   precedent governs, as at 698/699. */
+body.t-gloss .era-medieval .stamp{transition:transform .3s ease,box-shadow .3s ease,text-shadow .18s ease,letter-spacing .18s ease,filter .3s ease,border-color .18s ease}
+body.t-gloss .era-medieval:hover .stamp{border-color:#922828!important}
+
+/* ===== PASS 937 — the stamp ring seats at the band press =====
+   Pass 936's press step: the ring at
+   #681919 while the hand is down on the
+   band — darker than rest, the ink
+   pressed into the parchment (474's
+   press-deepening read across to the
+   border). Stated after 936 at equal
+   specificity, on 749's shape. */
+body.t-gloss .era-medieval:active .stamp{border-color:#681919!important}
+
+/* ===== PASS 938 — the study button lifts a breath on band hover =====
+   Bench, diag47b: the medieval button's
+   filter held none through both band
+   states while its shadow stepped at
+   band hover (814's family, control).
+   The parchment lifts a breath on the
+   band road — brightness 1.05, the tank
+   glass's measure (916) read across —
+   the worked button held out: its own
+   hover light (585) keeps its gesture,
+   and the closed press item is not
+   touched. The button's filter clock
+   (.15s) already stands in its union. */
+body.t-gloss .era-medieval:hover .btn:not(:hover){filter:brightness(1.05)}
+
+/* ===== PASS 939 — the button's breath deepens at the band press =====
+   Pass 938's press step: brightness
+   1.09 while the hand is down on the
+   band (917's measure), the pressed
+   button stood down by its :not(:active)
+   — one guard more than 938, so the
+   press wins on specificity. */
+body.t-gloss .era-medieval:active .btn:not(:hover):not(:active){filter:brightness(1.09)}
+
+/* ===== PASS 940 — the news note takes its ground on band hover =====
+   Bench, diag47b: the news sec-note's
+   shadow held none through both band
+   states while its ink deepened by its
+   own road (the 5788 family, controls)
+   and its tracking stepped (795/796). A
+   white letterpress ground wakes under
+   the ink as the band wakes — the
+   broadsheet register the screed family
+   speaks. Hover rung only: the press
+   rung is benched to batch 48, priced
+   against this rung (the 920
+   discipline). The clock restate adds
+   text-shadow .18s to the union at
+   9182, restated in full. */
+body.t-gloss .era-news .sec-note{transition:color .15s ease,letter-spacing .18s ease,text-shadow .18s ease}
+body.t-gloss .era-news:hover .sec-note{text-shadow:0 1px 0 rgba(255,255,255,.5)}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,

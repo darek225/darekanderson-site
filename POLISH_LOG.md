@@ -13961,3 +13961,340 @@ failures diagnosed above.
      swap flash's feel on a
      real click, live deck
      behaviour.
+
+## Batch 47 — passes 921–940
+
+Method: diag47 the census (the
+five queue heads plus a bench
+sweep across seven bands,
+navClear throughout, ground
+scans rejecting interactive
+points, rect-stability waits
+before every scan), diag47b the
+clock unions, the bench fillers
+and the tabs' own-state
+controls (own press behind a
+one-shot click swallow). Then
+the design, then AFTER proof on
+the edited tree: after47 48/50,
+both failures the stamp pair —
+diagnosed to pass3:447's
+!important lock and repaired on
+the 323 precedent, re-proven in
+after47b 3/3. Mechanism evidence
+from greps and computed reads;
+no cssRules walk was used.
+
+Queue heads, as ordered:
+
+1. XP tab press rung (921) —
+   920's benched half. Diag47's
+   held series: the chosen tab's
+   drop held the lift (0 4px 9px
+   at .42) byte-flat through the
+   verified band press, its
+   tracking stepping beside it
+   (884/885, controls). Diag47b's
+   own-press control read the
+   rest drop (0 3px 7px at .35)
+   on the hovered, pressed tab —
+   the tab's own sink is its
+   background (pass3's dip), so
+   the pair is completed on the
+   band road: the seat 0 2px 5px
+   at .38, the rung carrying one
+   guard more than 920 (the tab's
+   :not(:active)) so it wins on
+   specificity and stands down
+   for the tab's own press (re-
+   proven in after47).
+
+2. The unchosen tabs' inset top
+   light (922/923) — diag46e's
+   flat confirmed in diag47:
+   inset 0 1px 0, full white, in
+   every band state. Full white
+   cannot brighten, so the light
+   spreads: the line verbatim
+   plus an inner glow (4px/6px
+   at .55) at band hover, seating
+   at the press (line .72, glow
+   .35). The hovered tab's own
+   drop (0 4px 9px at .45,
+   diag47b) is sovereign by the
+   :not(:hover) guard, re-proven
+   in after47.
+
+3. Source .blink band states —
+   CLOSED as ALREADY TREATED, no
+   pass taken. The rig question
+   was the point: batch 46's
+   three methods failed outside
+   the readout; diag47's ground
+   scan hit the SECTION element
+   itself at the band's left
+   edge (outside the readout,
+   non-interactive), engagement
+   asserted in-sample, and
+   587/588's ladder fired exactly
+   as written (9px at .5 hover,
+   14px at .75 press, re-proven
+   again in after47 as controls).
+   The colour channel is killed
+   with mechanism: colour held
+   rgb(232,232,232) in every
+   state and 525 owns the
+   cursor's only colour move (the
+   orange burn at its row's
+   press); a band tint would sit
+   under 525 at row presses and
+   read as dirt on the console's
+   white cursor at every other
+   press. The glow ladder is the
+   blink's band answer.
+
+4. XP card .open census (924–
+   927) — two flat channels.
+   Colour: #256b1e in every band
+   state (tracking and the
+   855/856 filter pair stepping,
+   controls); the band road steps
+   toward the own-hover green
+   (4787's #1c5417) — midpoint
+   #20631c at hover, the full
+   value at press, on 855/856's
+   card guard shape, the focus
+   ink guarded out. Text-shadow:
+   none in every state; a white
+   letterpress ground (.4/.6)
+   wakes on the card's pale
+   plate. The clock restate adds
+   text-shadow to the union at
+   9922, in full.
+
+5. News screed box border (934/
+   935) — rgb(156,200,228) byte-
+   flat through both band states
+   in diag47, 732/733's shadow
+   stepping as the control. The
+   box owns its ground (batch
+   43's container judgment), so
+   the border steps: #8dbbdb at
+   hover, #7aaacf at press. The
+   clock restate adds border-
+   color to 3421's union.
+
+Bench (928–933, 936–940):
+
+- 928/929 the start button's
+  outer spill — the three-layer
+  stack byte-flat at band states
+  (296/871/883 controls); only
+  the outer layer moves (3px/
+  9px/.45 at hover, 2px/5px/.5
+  at press), the moulding
+  verbatim, on 871/883's plain
+  shape.
+- 930/931 the task's inset
+  light — flat .35; brightens
+  .55/.7 on 8853/8864's guard
+  shape, the family's .07s
+  clock carrying it.
+- 932/933 the card name's halo
+  — the navy ground byte-flat;
+  a sky halo (6px/.35, 9px/.5)
+  wakes behind it on the card
+  guard shape. 793/794 are the
+  h3 link, a different element,
+  re-proven as the control.
+- 936/937 the stamp's ink ring
+  — #7a1f1f flat at band states
+  (914/915, 748/749 controls);
+  warms #922828 at hover, seats
+  #681919 at press (474's press-
+  deepening read across). ONE
+  REAL DEFECT, caught by the
+  proof: as first written the
+  pair was dead — pass3:447
+  locks the ring at
+  #7a1f1f!important (the wall
+  pass 126 documented for the
+  ink). The steps now carry
+  !important on the 323
+  precedent (as at 698/699);
+  after47b re-proves both rungs
+  over the lock. The static
+  harness passed the dead
+  writing; the browser proof
+  caught it.
+- 938/939 the medieval button's
+  filter — none at every band
+  state (diag47b; its shadow
+  stepping, 814's family, as
+  control); brightness 1.05/
+  1.09 on the band road (the
+  glass measures, 916/917, read
+  across), the worked button
+  held out; the closed .btn
+  press item untouched.
+- 940 the news note's ground —
+  text-shadow none at every band
+  state (diag47b; ink and
+  tracking controls stepping);
+  a white letterpress ground
+  (.5) wakes at band hover.
+  Hover rung only: the press
+  rung is benched to batch 48,
+  priced against this rung (the
+  920 discipline). Clock restate
+  adds text-shadow to 9182's
+  union.
+
+Census kills, with mechanism:
+the tank wrap's filter and
+shadow (a wrap filter compounds
+over the glass's own 916/917
+filter through the subtree —
+the XP-flag kill; a wrap shadow
+would draw a second rectangle
+under the frame, which owns the
+window's shadow); the tank
+frame border press step (batch
+44's kill stands — 750's design,
+its press register being the
+catch-light's); the readout
+border (rgb(90,90,90) flat, but
+716's rim and the orange glow
+ladder already answer the
+console's band states; a border
+tint has no register beside
+them). Benched to batch 48: the
+news note's press rung (940's
+pair partner); the XP tabs
+container border pair (flat
+rgb(143,143,122) and flat inset
+stack in diag47b — the batch-43
+container judgment says the box
+may take it; its clock was not
+in this batch's unions, so the
+pair is priced with its clock
+question in batch 48); the XP
+bar's filter (none at band
+states in diag47b while its
+shadow steps — a saturate
+breath is a judgment call for
+the next census, not a proven
+flat worth a pass here).
+
+Evidence: polish 1372/0 (1339 +
+33 new), harness2 249/0,
+harness3 41/0, home-polish
+29/29, bg 61/61, tank 11/11,
+work95 29/0; after47 48/50 +
+after47b 3/3, every failure
+diagnosed above. Reduced
+motion: no new kill-list
+entries needed — every touched
+or restated clock (tabs, open,
+start, task, name, screed,
+stamp, medieval btn, news note)
+already dies by its standing
+entry, each asserted by the
+batch's harness check; after47's
+RM section proves five touched
+clocks at 0s with 922 applying
+instantly.
+
+## Continuation state — after batch 47
+
+- Next pass number: 941.
+
+- Standing proof method,
+  added this batch: a ground
+  scan may land on the section
+  element itself — for bands
+  whose interior is one treated
+  surface (the source readout),
+  the section's own edge is the
+  ground that engages the band
+  outside the surface. navClear,
+  value-polling, the visible-
+  instance rule, the guard-count
+  tie check (both rungs, before
+  writing), the interactive-
+  point rejection, the click
+  swallow and the held-press
+  series all stand.
+
+- Batch 48 candidate queue,
+  ranked:
+
+  1. News note text-shadow
+     press rung — 940's benched
+     half, priced against the
+     hover rung: the ground
+     firms while the hand is
+     down on the band.
+
+  2. XP tabs container border
+     pair — flat in diag47b
+     (border rgb(143,143,122),
+     inset stack flat); the
+     batch-43 judgment admits
+     the box; its clock union
+     read first, restated if
+     border-color is absent.
+
+  3. XP bar filter census —
+     filter none at band states
+     while its shadow steps
+     (diag47b); a dedicated read
+     decides whether a saturate
+     breath has a register on
+     the meter.
+
+  4. Machines/scrap focus
+     families — still owner-
+     gated, ledgered specs
+     stand.
+
+  5. Pass 287 — tagline-
+     gated.
+
+  6. Dead-selector cleanup
+     with the sheets' owners
+     (web2:451 excluded —
+     alive).
+
+  7. study.html retag — the
+     study lane's.
+
+  8. The era-doors .no bar
+     and door cards' headings
+     stay closed territory for
+     the sheen/glow family
+     while the sheen fix
+     stands.
+
+  9. The Pip-Boy tab press
+     layering (pass 366 vs
+     pipboy.css load order)
+     — the device owner's
+     call, ledgered since
+     batch 24.
+
+  10. The burst stays dead
+     while xmb-ui.css:136
+     stands.
+
+  11. The medieval .btn
+     press item stays closed
+     as rig-unprovable.
+
+  12. Lived checks remain
+     Darek's: true 390px
+     widths, real mouse
+     sweeps, press feel, the
+     swap flash's feel on a
+     real click, live deck
+     behaviour.

@@ -1542,5 +1542,48 @@ ok("batch-46 touched clocks die under reduced motion (buttons, reroll, src, ghos
   && rm.includes("body.t-gloss .era-news .btn-yellow,body.t-gloss .era-news .btn-ghost,")
   && rm.includes("body.t-gloss .era-xp .tab,"));
 
+/* ---------- batch 47: chosen-tab press seat (queue head, 920's benched half; diag47 held series flat at the press, diag47b's own-press control read the rest drop — the tab's own sink is its background; the rung carries one guard more than 920 so it wins on specificity) + unchosen inset pair (the light is full white — it spreads, not brightens: line verbatim + inner glow, seating at the press; the hovered tab's own drop stood down by guard) + open colour pair (flat #256b1e in diag47; steps toward the own-hover green on 855/856's card guard shape, focus ink guarded out) + open letterpress pair (none at every band state; clock restated with text-shadow) + start spill pair (stack byte-flat in diag47; only the outer layer moves, on 871/883's plain shape) + task inset pair (flat .35; on 8853/8864's guard shape, the family's .07s clock) + xp-name halo pair (navy ground flat; sky halo wakes behind it, card guard shape; 793/794 are the h3 link, a different element) + screed border pair (queue item 5; flat rgb(156,200,228) in diag47, the box owning its ground per batch 43; clock restated with border-color) + stamp border pair (flat #7a1f1f; warms/seats on 748/749's unguarded shape; clock restated) + medieval btn filter pair (none at every band state in diag47b; the glass measures read across, worked button held out, the closed press item untouched) + news note ground hover rung (none at every band state; press rung benched to batch 48 on the 920 discipline; clock restated). Queue item 3 (source .blink band states) closed ALREADY TREATED: 587/588's ladder re-proven on verified engagement by the section-ground method (ground hit the section itself, outside the readout); its colour channel killed — 525 owns the cursor's only colour move. Kills: tank wrap filter/shadow (compounding over 916/917's glass; the frame owns the window's shadow), tank frame border press (batch-44 kill stands), tabs container border (benched to batch 48 with its clock question) ---------- */
+ok("chosen tab seats at the band press, one guard more than 920 (pass 921)", css.includes(".era-xp:active .tab.pl-chosen:not(:hover):not(:active){box-shadow:0 2px 5px rgba(0,25,70,.38)}"));
+ok("no unguarded band box-shadow rule reaches the chosen tab (its own press keeps the rest drop)", !/\.era-xp:active \.tab\.pl-chosen\{box-shadow/.test(css));
+ok("unchosen inset light spreads on band hover, line verbatim (pass 922)", css.includes(".era-xp:hover .tab:not(.pl-chosen):not(:hover){box-shadow:inset 0 1px 0 rgb(255,255,255),inset 0 4px 6px -2px rgba(255,255,255,.55)}"));
+ok("unchosen light seats at the band press (pass 923)", css.includes(".era-xp:active .tab:not(.pl-chosen):not(:hover):not(:active){box-shadow:inset 0 1px 0 rgba(255,255,255,.72),inset 0 3px 4px -2px rgba(255,255,255,.35)}"));
+ok("pass 923 carries one guard more than 922 so the press wins on specificity", css.indexOf(".era-xp:active .tab:not(.pl-chosen):not(:hover):not(:active){box-shadow") > css.indexOf(".era-xp:hover .tab:not(.pl-chosen):not(:hover){box-shadow"));
+ok("open ink deepens on band hover on 855's card guard shape (pass 924)", css.includes(".era-xp:hover .card:not(:hover) .open:not(:focus-visible){color:#20631c}"));
+ok("open ink reaches its green at the band press on 856's guard shape (pass 925)", css.includes(".era-xp:active .card:not(:hover):not(:active) .open:not(:focus-visible){color:#1c5417}"));
+ok("open clock restated in full with text-shadow added (pass 926 clock)", css.includes(".era-xp .card .open{transition:transform .2s ease,color .15s ease,letter-spacing .18s ease,filter .15s ease,text-shadow .18s ease}"));
+ok("open letterpress ground wakes on band hover (pass 926)", css.includes(".era-xp:hover .card:not(:hover) .open:not(:focus-visible){text-shadow:0 1px 0 rgba(255,255,255,.4)}"));
+ok("open letterpress firms at the band press (pass 927)", css.includes(".era-xp:active .card:not(:hover):not(:active) .open:not(:focus-visible){text-shadow:0 1px 0 rgba(255,255,255,.6)}"));
+ok("start spill widens on band hover, moulding verbatim (pass 928)", css.includes(".era-xp:hover .xp-start{box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -8px 12px rgba(0,60,0,.3),3px 0 9px rgba(0,40,0,.45)}"));
+ok("start spill tightens at the band press (pass 929)", css.includes(".era-xp:active .xp-start{box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -8px 12px rgba(0,60,0,.3),2px 0 5px rgba(0,40,0,.5)}"));
+ok("pass 929 is stated after 928's hover rung so the press wins the tie", css.indexOf(".era-xp:active .xp-start{box-shadow") > css.indexOf(".era-xp:hover .xp-start{box-shadow"));
+ok("task inset light brightens on band hover on 8853's guard shape (pass 930)", css.includes(".era-xp:hover .xp-task:not(:hover){box-shadow:inset 0 1px 1px rgba(255,255,255,.55)}"));
+ok("task light stands at the band press on 8864's guard shape (pass 931)", css.includes(".era-xp:active .xp-task:not(:hover){box-shadow:inset 0 1px 2px rgba(255,255,255,.7)}"));
+ok("pass 931 is stated after 930's hover rung so the press wins the tie", css.indexOf(".era-xp:active .xp-task:not(:hover){box-shadow") > css.indexOf(".era-xp:hover .xp-task:not(:hover){box-shadow"));
+ok("card name's halo wakes on band hover, navy ground verbatim (pass 932)", css.includes(".era-xp:hover .card:not(:hover) .xp-name{text-shadow:1px 1px 1px rgba(0,16,64,.9),0 0 6px rgba(140,200,255,.35)}"));
+ok("name's halo deepens at the band press (pass 933)", css.includes(".era-xp:active .card:not(:hover):not(:active) .xp-name{text-shadow:1px 1px 1px rgba(0,16,64,.9),0 0 9px rgba(140,200,255,.5)}"));
+ok("screed clock restated in full with border-color added (pass 934 clock)", css.includes(".era-news .screed{transition:box-shadow .2s ease,transform .2s ease,border-color .2s ease}"));
+ok("screed border deepens on band hover (pass 934)", css.includes(".era-news:hover .screed{border-color:#8dbbdb}"));
+ok("screed border seats at the band press (pass 935)", css.includes(".era-news:active .screed{border-color:#7aaacf}"));
+ok("pass 935 is stated after 934's hover rung so the press wins the tie", css.indexOf(".era-news:active .screed{border-color") > css.indexOf(".era-news:hover .screed{border-color"));
+ok("stamp clock restated in full with border-color added (pass 936 clock)", css.includes(".era-medieval .stamp{transition:transform .3s ease,box-shadow .3s ease,text-shadow .18s ease,letter-spacing .18s ease,filter .3s ease,border-color .18s ease}"));
+ok("stamp ink ring warms on band hover on 748's shape, !important over pass3:447's lock (pass 936)", css.includes(".era-medieval:hover .stamp{border-color:#922828!important}"));
+ok("stamp ring seats at the band press on 749's shape, !important (pass 937)", css.includes(".era-medieval:active .stamp{border-color:#681919!important}"));
+ok("pass 937 is stated after 936's hover rung so the press wins the tie", css.indexOf(".era-medieval:active .stamp{border-color") > css.indexOf(".era-medieval:hover .stamp{border-color"));
+ok("study button lifts a breath on band hover, worked button held out (pass 938)", css.includes(".era-medieval:hover .btn:not(:hover){filter:brightness(1.05)}"));
+ok("button's breath deepens at the band press, pressed button stood down (pass 939)", css.includes(".era-medieval:active .btn:not(:hover):not(:active){filter:brightness(1.09)}"));
+ok("news note clock restated in full with text-shadow added (pass 940 clock)", css.includes(".era-news .sec-note{transition:color .15s ease,letter-spacing .18s ease,text-shadow .18s ease}"));
+ok("news note takes its letterpress ground on band hover, hover rung only (pass 940)", css.includes(".era-news:hover .sec-note{text-shadow:0 1px 0 rgba(255,255,255,.5)}"));
+ok("no band text-shadow press rung on the news note yet (benched to batch 48)", !/\.era-news:active \.sec-note\{text-shadow/.test(css));
+ok("no band filter or shadow rule reaches the tank wrap (916/917 compounding kill)", !/\.era-aero:(?:hover|active)[^{]*\.tank-wrap\{/.test(css));
+ok("batch-47 touched clocks die under reduced motion (tabs, open, start, task, name, screed, stamp, medieval btn, news note)", rm.includes("body.t-gloss .era-xp .tab,")
+  && rm.includes("body.t-gloss .era-xp .card .open,")
+  && rm.includes("body.t-gloss .era-xp .xp-start,")
+  && rm.includes("body.t-gloss .era-xp .xp-task{transition:none!important}")
+  && rm.includes("body.t-gloss .era-xp .card .xp-name,")
+  && rm.includes("body.t-gloss .era-news .screed,body.t-gloss .era-news .screed .big,")
+  && rm.includes("body.t-gloss .era-medieval .stamp,")
+  && rm.includes("body.t-gloss .era-medieval .btn,")
+  && rm.includes("body.t-gloss .era-medieval .sec-title,body.t-gloss .era-news .sec-note,"));
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
