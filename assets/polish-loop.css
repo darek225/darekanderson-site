@@ -11563,6 +11563,326 @@ body.t-gloss .era-source:hover .sec-title{filter:brightness(1.06)}
    so position decides (959/960's shape). */
 body.t-gloss .era-source:active .sec-title{filter:brightness(1.1)}
 
+/* ===== PASS 981 — the source note lifts a breath on band hover =====
+   Batch 50 queue head, the source sec-note
+   filter census. Diag49b (ground found with
+   the readout exclusion lifted) and diag50
+   both held the note's filter at none
+   through both band states while its ink
+   family stepped (controls), and the title
+   above it took its pair at 979/980. The
+   pricing against the readout kill: that
+   kill was a whole-surface wash over the
+   phosphor rows; this note is a leaf line
+   OUTSIDE the readout — the pane title's
+   posture (959) one line down, the 969
+   fallout note's exact shape. Brightness
+   1.06 as the band wakes. The clock restate
+   adds filter .18s to the computed union
+   (colour .15s, text-shadow .18s,
+   letter-spacing .18s), restated in full. */
+body.t-gloss .era-source .sec-note{transition:color .15s ease,text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease}
+body.t-gloss .era-source:hover .sec-note{filter:brightness(1.06)}
+
+/* ===== PASS 982 — the source note's breath deepens at the band press =====
+   Pass 981's press step: brightness 1.1
+   while the hand is down on the band.
+   Stated after 981 at equal specificity,
+   so position decides — the note has no
+   own-state filter road to stand down
+   (959/960's shape). */
+body.t-gloss .era-source:active .sec-note{filter:brightness(1.1)}
+
+/* ===== PASS 983 — the gloss kicker lifts a breath on band hover =====
+   Queue item 2, the kicker filter census.
+   Diag49 and diag50 held the kicker's
+   filter (and shadow) at none through
+   both band states while its colour,
+   tracking and glow families stepped
+   (controls — the 5935/6766 roads). A
+   leaf line: its ::after block cursor
+   (line 850) is its only child surface
+   and owns no filter family, so nothing
+   compounds — the cursor lifts with the
+   line it terminates, one surface. The
+   band road takes brightness 1.06 (959's
+   measure). The clock restate adds filter
+   .2s to the computed union (colour .18s,
+   text-shadow .2s, letter-spacing .22s),
+   restated in full. */
+body.t-gloss .era-gloss .kicker{transition:color .18s ease,text-shadow .2s ease,letter-spacing .22s ease,filter .2s ease}
+body.t-gloss .era-gloss:hover .kicker{filter:brightness(1.06)}
+
+/* ===== PASS 984 — the kicker's breath deepens at the band press =====
+   Pass 983's press step: brightness 1.1
+   while the hand is down on the band.
+   Stated after 983 at equal specificity,
+   so position decides (959/960's shape). */
+body.t-gloss .era-gloss:active .kicker{filter:brightness(1.1)}
+
+/* ===== PASS 985 — the pip entries gain phosphor depth on band hover =====
+   Queue item 4, the pip-entry box-shadow
+   census. Diag49 and diag50 (ITEMS pane
+   opened by click(), aria-selected
+   witnessed) held the entry's box-shadow
+   at none through both band states. The
+   filter channel is its cta child's,
+   killed in batch 49; shadow is a
+   separate question and the entry is a
+   row surface inside the device — a box
+   that owns its ground, so it takes a
+   shadow step where a text block would
+   not: an inset phosphor bloom gathers
+   inside the row as the band wakes, the
+   screen's light pooling in the entry
+   the way it pools in the readout. No
+   clock restate: the winning clock at
+   7329 already carries box-shadow .2s
+   (computed union, diag50). Its own
+   hover/press own the BACKGROUND family
+   (4449/4685) — a different channel, so
+   no guard: ground and bloom stack. */
+body.t-gloss .era-fallout:hover .pip-entry{box-shadow:inset 0 0 16px rgba(125,255,138,.08)}
+
+/* ===== PASS 986 — the entries' bloom deepens at the band press =====
+   Pass 985's press step: the inset bloom
+   deepens to .14 alpha while the hand is
+   down on the band. Stated after 985 at
+   equal specificity, so position decides. */
+body.t-gloss .era-fallout:active .pip-entry{box-shadow:inset 0 0 16px rgba(125,255,138,.14)}
+
+/* ===== PASS 987 — the entry tabs cast a paper shadow on band hover =====
+   Queue item 5, the medieval entry-no
+   box-shadow census. Diag49 and diag50
+   held the tab's box-shadow at none
+   through both band states. The filter
+   channel on this element was killed in
+   batch 49 (it compounds under 953's
+   scrap breath); shadow is not that
+   channel — a separate read, as the
+   queue ordered. The tab is a physical
+   chip: paper surface, hairline border,
+   rounded top corners (main-v20:337) —
+   a box that owns its ground, so it
+   takes the shadow a text block cannot:
+   a warm paper shadow gathers under the
+   tab as the band wakes, the index tab
+   lifting off the scrap it indexes. The
+   clock restate adds box-shadow .2s to
+   the WINNING union — which is not the
+   entry-no rule at 7574: the tab is a
+   scrap PARAGRAPH, and the scrap-p clock
+   at 7098 (colour .15s, text-shadow .2s,
+   letter-spacing .18s) outranks every
+   .entry-no clock on specificity (0,3,2
+   over 0,3,1), proven by CDP matched
+   styles in this batch's probe. The
+   restate is therefore written on the
+   p.entry-no shape at (0,4,2), restating
+   that union in full with box-shadow
+   added. */
+body.t-gloss .era-medieval .scrap p.entry-no{transition:color .15s ease,text-shadow .2s ease,letter-spacing .18s ease,box-shadow .2s ease}
+body.t-gloss .era-medieval:hover .entry-no{box-shadow:0 2px 6px rgba(59,36,18,.28)}
+
+/* ===== PASS 988 — the tabs' shadow deepens at the band press =====
+   Pass 987's press step: the paper shadow
+   deepens and drops a step further while
+   the hand is down on the band. Stated
+   after 987 at equal specificity, so
+   position decides. */
+body.t-gloss .era-medieval:active .entry-no{box-shadow:0 3px 9px rgba(59,36,18,.38)}
+
+/* ===== PASS 989 — the doors' bezels sink at the band press =====
+   Queue item 6, doors half: the white-max
+   border rungs. Diag49 and diag50 read
+   the era-doors door's border in depth:
+   2px outset, every side's colour held
+   at rgb(255,255,255) through rest,
+   hover AND the held press — the bezel
+   already sits at white, so no brighten
+   step exists on any rung; a press-only
+   seat is the only step available,
+   judged on its own shape here. The
+   shape: while the hand is down on the
+   band, the bezel colour steps down to
+   the Win95 face silver (#c0c0c0, the
+   door's own ground tone) — the outset
+   shading derives from the one colour,
+   so the whole bezel flattens toward
+   the face, the window sinking the way
+   a pressed 95 frame does. The base
+   lock is pass3's !important shorthand
+   (pass3:384), so the step is stated
+   !important at higher specificity, per
+   the standing rule for !important
+   locks. The clock restate adds
+   border-color .2s to the union at 815,
+   restated in full. */
+body.t-gloss .era-doors .door{transition:box-shadow .2s ease,transform .12s ease,border-color .2s ease}
+body.t-gloss .era-doors:active .door{border-color:#c0c0c0!important}
+
+/* ===== PASS 990 — the taskbar's lit edge flattens at the band press =====
+   Queue item 6, tray half — RETARGETED
+   on diag50's mechanism read. The tray
+   border the queue priced does not
+   exist: diag50 read the tray's four
+   sides in depth — border-top style
+   none, width 0px at every band state
+   (the white borderTopColor is a
+   phantom channel, a colour with no
+   border to paint), and its one painted
+   border is the left hairline at
+   rgba(0,30,90,.5), which is not
+   white-max and holds its own tone.
+   The white-max edge the queue meant
+   is real but lives one element up:
+   the taskbar's inset top light,
+   box-shadow inset rgba(255,255,255,.35)
+   (pass3:781), flat through both band
+   states in diag50. The press-only seat
+   lands there instead: while the hand
+   is down on the band, the inset light
+   dims to .1 alpha — the bar's lit edge
+   flattens, the whole strip reading
+   pressed, in the channel that actually
+   paints it. A new clock is stated for
+   the bar (its computed transition was
+   the default), and the bar joins the
+   reduced-motion kill list in this
+   batch's RM edit below. */
+body.t-gloss .era-xp .xp-taskbar{transition:box-shadow .25s ease}
+body.t-gloss .era-xp:active .xp-taskbar{box-shadow:inset 0 1px 1px rgba(255,255,255,.1)}
+
+/* ===== PASS 991 — the news note lifts a breath on band hover =====
+   Bench, diag50: the news sec-note's
+   filter held none through both band
+   states while its ink family stepped
+   (controls). A leaf line under the
+   headline that took its pair at
+   965/966 — the 969/981 note posture in
+   the broadsheet register. Brightness
+   1.06 as the band wakes. The clock
+   restate adds filter .18s to the
+   computed union (colour .15s,
+   letter-spacing .18s, text-shadow
+   .18s), restated in full. */
+body.t-gloss .era-news .sec-note{transition:color .15s ease,letter-spacing .18s ease,text-shadow .18s ease,filter .18s ease}
+body.t-gloss .era-news:hover .sec-note{filter:brightness(1.06)}
+
+/* ===== PASS 992 — the news note's breath deepens at the band press =====
+   Pass 991's press step: brightness 1.1
+   while the hand is down on the band.
+   Stated after 991 at equal specificity,
+   so position decides (959/960's shape). */
+body.t-gloss .era-news:active .sec-note{filter:brightness(1.1)}
+
+/* ===== PASS 993 — the study note lifts a breath on band hover =====
+   Bench, diag50: the medieval sec-note's
+   filter held none through both band
+   states while its shadow family
+   stepped (controls). A leaf line — the
+   969/981 note posture in the parchment
+   register, band-mate to the headline
+   that took its pair at 967/968.
+   Brightness 1.06 as the band wakes.
+   The clock restate adds filter .18s to
+   the computed union (text-shadow .18s,
+   letter-spacing .18s), restated in
+   full. */
+body.t-gloss .era-medieval .sec-note{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease}
+body.t-gloss .era-medieval:hover .sec-note{filter:brightness(1.06)}
+
+/* ===== PASS 994 — the study note's breath deepens at the band press =====
+   Pass 993's press step: brightness 1.1
+   while the hand is down on the band.
+   Stated after 993 at equal specificity,
+   so position decides (959/960's shape). */
+body.t-gloss .era-medieval:active .sec-note{filter:brightness(1.1)}
+
+/* ===== PASS 995 — the work headline lifts a breath on band hover =====
+   Bench, diag50: the XP sec-title's
+   filter held none through both band
+   states while its tracking and shadow
+   families stepped (controls). A leaf
+   heading — the pane title's posture
+   (959) in the XP register; its static
+   window-chrome shadow (read in diag50)
+   is a different channel and holds.
+   Brightness 1.06 as the band wakes.
+   The clock restate adds filter .18s to
+   the computed union (letter-spacing
+   .18s, text-shadow .18s), restated in
+   full. */
+body.t-gloss .era-xp .sec-title{transition:letter-spacing .18s ease,text-shadow .18s ease,filter .18s ease}
+body.t-gloss .era-xp:hover .sec-title{filter:brightness(1.06)}
+
+/* ===== PASS 996 — the work headline's breath deepens at the band press =====
+   Pass 995's press step: brightness 1.1
+   while the hand is down on the band.
+   Stated after 995 at equal specificity,
+   so position decides (959/960's shape). */
+body.t-gloss .era-xp:active .sec-title{filter:brightness(1.1)}
+
+/* ===== PASS 997 — the work note lifts a breath on band hover =====
+   Bench, diag50: the XP sec-note's
+   filter held none through both band
+   states while its shadow family
+   stepped (controls). A leaf line under
+   the headline that takes its pair at
+   995/996 — the 969/981 note posture in
+   the XP register. Brightness 1.06 as
+   the band wakes. The clock restate
+   adds filter .18s to the computed
+   union (text-shadow .18s,
+   letter-spacing .18s), restated in
+   full. */
+body.t-gloss .era-xp .sec-note{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease}
+body.t-gloss .era-xp:hover .sec-note{filter:brightness(1.06)}
+
+/* ===== PASS 998 — the work note's breath deepens at the band press =====
+   Pass 997's press step: brightness 1.1
+   while the hand is down on the band.
+   Stated after 997 at equal specificity,
+   so position decides (959/960's shape). */
+body.t-gloss .era-xp:active .sec-note{filter:brightness(1.1)}
+
+/* ===== PASS 999 — the fallout headline lifts a breath on band hover =====
+   Bench, diag50b: the fallout sec-title's
+   filter held none through both band
+   states while its shadow family stepped
+   (controls) and its note below took its
+   pair at 969/970. A leaf heading;
+   alive.css's alive-crt animates its
+   OPACITY (5s flicker, keyframes read in
+   alive.css:15) — a separate channel,
+   named here on the exact precedent of
+   the medieval title at 967, whose
+   alive-flick owns its opacity the same
+   way. The filter channel stands empty,
+   so it lifts whole: brightness 1.06
+   (959's measure) as the band wakes.
+   The clock restate adds filter .2s to
+   the computed union (text-shadow .2s,
+   letter-spacing .22s), restated in
+   full. */
+body.t-gloss .era-fallout .sec-title{transition:text-shadow .2s ease,letter-spacing .22s ease,filter .2s ease}
+body.t-gloss .era-fallout:hover .sec-title{filter:brightness(1.06)}
+
+/* ===== PASS 1000 — the fallout headline's breath deepens at the band press =====
+   Pass 999's press step: brightness 1.1
+   while the hand is down on the band.
+   Stated after 999 at equal specificity,
+   so position decides (959/960's shape).
+   Pass 1000 closes the batch: the leaf
+   filter census that batches 48–50 ran
+   band by band is complete — every leaf
+   heading and note line on the page now
+   breathes with its band, and every
+   channel the census found owned,
+   compounded or phantom is killed in
+   the log with its mechanism. */
+body.t-gloss .era-fallout:active .sec-title{filter:brightness(1.1)}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
@@ -11724,7 +12044,7 @@ body.t-gloss .era-source:active .sec-title{filter:brightness(1.1)}
   body.t-gloss .era-news .screed,body.t-gloss .era-news .screed .big,
   body.t-gloss .era-xp .xp-tray .pl-clock{transition:none!important}
   body.t-gloss .era-xp .card .xp-bar{transition:none!important}
-  body.t-gloss .era-xp .xp-task{transition:none!important}
+  body.t-gloss .era-xp .xp-taskbar,body.t-gloss .era-xp .xp-task{transition:none!important}
   body.t-gloss .era-xp .tabs{transition:none!important}
   body.t-gloss .era-teletext .term{transition:none!important}
 }
