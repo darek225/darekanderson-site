@@ -1573,7 +1573,7 @@ ok("study button lifts a breath on band hover, worked button held out (pass 938)
 ok("button's breath deepens at the band press, pressed button stood down (pass 939)", css.includes(".era-medieval:active .btn:not(:hover):not(:active){filter:brightness(1.09)}"));
 ok("news note clock restated in full with text-shadow added (pass 940 clock)", css.includes(".era-news .sec-note{transition:color .15s ease,letter-spacing .18s ease,text-shadow .18s ease}"));
 ok("news note takes its letterpress ground on band hover, hover rung only (pass 940)", css.includes(".era-news:hover .sec-note{text-shadow:0 1px 0 rgba(255,255,255,.5)}"));
-ok("no band text-shadow press rung on the news note yet (benched to batch 48)", !/\.era-news:active \.sec-note\{text-shadow/.test(css));
+/* batch 47's negative check ("no band text-shadow press rung on the news note yet") is retired in batch 48: the rung it guarded is pass 941, checked in the batch-48 section below. */
 ok("no band filter or shadow rule reaches the tank wrap (916/917 compounding kill)", !/\.era-aero:(?:hover|active)[^{]*\.tank-wrap\{/.test(css));
 ok("batch-47 touched clocks die under reduced motion (tabs, open, start, task, name, screed, stamp, medieval btn, news note)", rm.includes("body.t-gloss .era-xp .tab,")
   && rm.includes("body.t-gloss .era-xp .card .open,")
@@ -1584,6 +1584,53 @@ ok("batch-47 touched clocks die under reduced motion (tabs, open, start, task, n
   && rm.includes("body.t-gloss .era-medieval .stamp,")
   && rm.includes("body.t-gloss .era-medieval .btn,")
   && rm.includes("body.t-gloss .era-medieval .sec-title,body.t-gloss .era-news .sec-note,"));
+
+/* ---------- batch 48: news note press rung (queue head, 940's benched half; diag48 held series flat at .5 through the press, ink/tracking stepping as controls; firms to .7 on 940's plain shape) + tabs border pair (flat rgb(143,143,122) in diag48; the box owns its ground per batch 43; the clock question answered — no sheet set a tabs transition, computed all/0s, so the clock is stated carrying border-color + box-shadow) + tabs inset pair (pass3:766's stack flat in every state; the 922/923 idiom read across to the box) + xp-bar filter pair (queue item 3's census: filter none at band states on a non-hovered card, shadow pair stepping as control; the bar's own roads own brightness — card hover 1.09 proven in diag48e, focus-within, :target — so the band road takes saturate on the brutal measures, all three sovereign roads guarded out; clock restated with filter) + card border pair (flat at band states and at the card's own hover/press in diag48e's scanned control; !important over pass3:736's lock on the 323 precedent; clock restated with border-color; no skin owns a card border) + row wash press rung (284's .025 flat through diag48's held press; deepens to .04 on 284's shape plus one guard; 194's own .05 sovereign by the hover guard, diag48e) + pip-device border pair (flat rgb(58,95,58) in diag48; the device owns its ground; clock restated with border-color; :target owns shadow only) + scrap filter pair (none at band states and at its own hover/press in diag48e's corrected-point control; no scrap child owns a filter family; clock restated with filter) + medieval btn ground pair (text-shadow none at band states; the hovered button's own amber glow guarded out, diag48e; the closed .btn press item untouched) + btn-yellow saturate pair (filter none at band states; its own hover owns brightness 1.05, diag48e, so the band road takes saturate, hovered button guarded out; clock restated with filter) + pane-title filter pair (none at band states; a leaf heading, nothing compounds; clock restated with filter). Kills: qv filter (381/382/383 own it — brightness 1.05/.96 proven alive in diag48e; diag48b's none read was the smooth-scroll stale-point artifact, mechanism diagnosed in diag48d), card .line filter/shadow (batch 43's rectangle judgment stands), readout filter (whole-surface lift washes the phosphor register; the console answers through its rows and cursor), pip-device filter (compounding over the device's treated children — the XP-flag doctrine), tank frame border press (re-proven flat by design in diag48: 750's hover value holds through the press while the catch-light steps — batch 44's kill stands), brutal cell background (white in every state; its saturate/wash families are the answer), teletext term filter/opacity (compounding over the terminal's treated children), stamp opacity (a fading stamp is the wrong register). Method note: diag48b/48c's own-state reads were invalidated by the smooth-scroll stale-point mechanism (points read mid-flight at page-depth coordinates, hover never engaged); diag48e's instant-scroll + rect-stability method supersedes them and is standing method from this batch. ---------- */
+ok("news note ground firms at the band press (pass 941)", css.includes(".era-news:active .sec-note{text-shadow:0 1px 0 rgba(255,255,255,.7)}"));
+ok("pass 941 is stated after 940's hover rung so the press wins the tie", css.indexOf(".era-news:active .sec-note{text-shadow") > css.indexOf(".era-news:hover .sec-note{text-shadow"));
+ok("tabs clock stated carrying border-color and box-shadow (pass 942 clock)", css.includes(".era-xp .tabs{transition:border-color .2s ease,box-shadow .2s ease}"));
+ok("tabs border brightens on band hover (pass 942)", css.includes(".era-xp:hover .tabs{border-color:#a3a38b}"));
+ok("tabs border seats at the band press (pass 943)", css.includes(".era-xp:active .tabs{border-color:#74745e}"));
+ok("pass 943 is stated after 942's hover rung so the press wins the tie", css.indexOf(".era-xp:active .tabs{border-color") > css.indexOf(".era-xp:hover .tabs{border-color"));
+ok("tabs etched light spreads on band hover, stack in full (pass 944)", css.includes(".era-xp:hover .tabs{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1px 0 rgba(255,255,255,.55)}"));
+ok("tabs etched light seats at the band press (pass 945)", css.includes(".era-xp:active .tabs{box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),inset 0 1px 0 rgba(255,255,255,.3)}"));
+ok("xp-bar clock restated in full with filter added (pass 946 clock)", css.includes(".era-xp .card .xp-bar{transition:box-shadow .18s ease,filter .18s ease}"));
+ok("title bars saturate on band hover, sovereign roads guarded out (pass 946)", css.includes(".era-xp:not(:target):hover .card:not(:hover):not(:focus-within) .xp-bar{filter:saturate(1.15)}"));
+ok("bars' colour deepens at the band press (pass 947)", css.includes(".era-xp:not(:target):active .card:not(:hover):not(:active):not(:focus-within) .xp-bar{filter:saturate(1.3)}"));
+ok("pass 947 carries one guard more than 946 (the card's :not(:active))", css.includes(".era-xp:not(:target):active .card:not(:hover):not(:active):not(:focus-within) .xp-bar") && !css.includes(".era-xp:not(:target):hover .card:not(:hover):not(:active)"));
+ok("card clock restated in full with border-color added (pass 948 clock)", css.includes(".era-xp .card{transition:box-shadow .18s ease,border-color .18s ease}"));
+ok("card frames brighten on band hover, !important over pass3:736's lock (pass 948)", css.includes(".era-xp:hover .card:not(:hover){border-color:#265cff!important}"));
+ok("frames seat at the band press, !important (pass 949)", css.includes(".era-xp:active .card:not(:hover):not(:active){border-color:#0626b8!important}"));
+ok("row wash deepens at the band press on 284's shape plus one guard (pass 950)", css.includes(".era-source:active:not(:target) .readout .row:not(:hover):not(:active){background:rgba(255,102,0,.04)}"));
+ok("no band background rule reaches the hovered row (194's own wash sovereign)", !/\.era-source:(?:hover|active)[^{]*\.row:hover\)\{background/.test(css));
+ok("pip-device clock restated in full with border-color added (pass 951 clock)", css.includes(".era-fallout .pip-device{transition:box-shadow .25s ease,border-color .25s ease}"));
+ok("device bezel brightens on band hover (pass 951)", css.includes(".era-fallout:hover .pip-device{border-color:#568056}"));
+ok("bezel seats at the band press (pass 952)", css.includes(".era-fallout:active .pip-device{border-color:#2b4a2b}"));
+ok("pass 952 is stated after 951's hover rung so the press wins the tie", css.indexOf(".era-fallout:active .pip-device{border-color") > css.indexOf(".era-fallout:hover .pip-device{border-color"));
+ok("scrap clock restated in full with filter added (pass 953 clock)", css.includes(".era-medieval .scrap{transition:transform .3s ease,box-shadow .3s ease,filter .3s ease}"));
+ok("scraps lift a breath on band hover, hovered scrap stood down (pass 953)", css.includes(".era-medieval:hover .scrap:not(:hover){filter:brightness(1.05)}"));
+ok("scraps' breath deepens at the band press (pass 954)", css.includes(".era-medieval:active .scrap:not(:hover):not(:active){filter:brightness(1.08)}"));
+ok("study button takes a cream ground on band hover, its own glow guarded out (pass 955)", css.includes(".era-medieval:hover .btn:not(:hover){text-shadow:0 1px 0 rgba(255,244,214,.4)}"));
+ok("button's ground firms at the band press (pass 956)", css.includes(".era-medieval:active .btn:not(:hover):not(:active){text-shadow:0 1px 0 rgba(255,244,214,.6)}"));
+ok("btn-yellow clock restated in full with filter added (pass 957 clock)", css.includes(".era-news .btn-yellow{transition:transform .16s ease,box-shadow .16s ease,text-shadow .2s ease,letter-spacing .18s ease,filter .16s ease}"));
+ok("yellow button saturates on band hover, hovered button stood down (pass 957)", css.includes(".era-news:hover .btn-yellow:not(:hover){filter:saturate(1.15)}"));
+ok("yellow deepens at the band press (pass 958)", css.includes(".era-news:active .btn-yellow:not(:hover):not(:active){filter:saturate(1.3)}"));
+ok("pane-title clock restated in full with filter added (pass 959 clock)", css.includes(".era-fallout .pip-pane-title{transition:color .15s ease,text-shadow .15s ease,letter-spacing .18s ease,filter .15s ease}"));
+ok("pane title lifts a breath on band hover (pass 959)", css.includes(".era-fallout:hover .pip-pane-title{filter:brightness(1.06)}"));
+ok("title's breath deepens at the band press (pass 960)", css.includes(".era-fallout:active .pip-pane-title{filter:brightness(1.1)}"));
+ok("pass 960 is stated after 959's hover rung so the press wins the tie", css.indexOf(".era-fallout:active .pip-pane-title{filter") > css.indexOf(".era-fallout:hover .pip-pane-title{filter"));
+ok("no band filter rule reaches the qv (381/382 own its filter)", !/\.era-xp:(?:hover|active)[^{]*\.qv\{[^}]*filter/.test(css));
+ok("no filter rule reaches the pip-device (compounding kill)", !/\.pip-device\{[^}]*filter/.test(css));
+ok("batch-48 touched clocks die under reduced motion (tabs, xp-bar, card, device, scrap, medieval btn, btn-yellow, pane title, news note, readout row)", rm.includes("body.t-gloss .era-xp .tabs{transition:none!important}")
+  && rm.includes("body.t-gloss .era-xp .card .xp-bar{transition:none!important}")
+  && rm.includes("body.t-gloss .era-xp .card,")
+  && rm.includes("body.t-gloss .era-fallout .pip-device{transition:none!important}")
+  && rm.includes("body.t-gloss .era-medieval .scrap,")
+  && rm.includes("body.t-gloss .era-medieval .btn,")
+  && rm.includes("body.t-gloss .era-news .btn-yellow,")
+  && rm.includes("body.t-gloss .era-fallout .pip-pane-title,")
+  && rm.includes("body.t-gloss .era-medieval .sec-title,body.t-gloss .era-news .sec-note,")
+  && rm.includes("body.t-gloss .era-source .readout .row,"));
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

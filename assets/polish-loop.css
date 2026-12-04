@@ -11007,6 +11007,293 @@ body.t-gloss .era-medieval:active .btn:not(:hover):not(:active){filter:brightnes
 body.t-gloss .era-news .sec-note{transition:color .15s ease,letter-spacing .18s ease,text-shadow .18s ease}
 body.t-gloss .era-news:hover .sec-note{text-shadow:0 1px 0 rgba(255,255,255,.5)}
 
+/* ===== PASS 941 — the news note's ground firms at the band press =====
+   Queue head, 940's benched half, taken
+   as promised. Diag48: the note's ground
+   held 940's .5 byte-flat through the
+   whole held press series (7/7 samples)
+   while its ink and tracking stepped
+   beside it (5788/6093 and 795/796,
+   controls). The ground firms to .7
+   while the hand is down on the band —
+   the letterpress pressed into the
+   broadsheet. On 940's plain shape,
+   stated after it, so the press wins
+   the tie on position (the pair carries
+   no guards to miscount). The clock at
+   11007 already carries text-shadow. */
+body.t-gloss .era-news:active .sec-note{text-shadow:0 1px 0 rgba(255,255,255,.7)}
+
+/* ===== PASS 942 — the tabs box border brightens on band hover =====
+   Queue item 2. Diag48: the filter tabs'
+   etched group box held its border
+   rgb(143,143,122) byte-flat through
+   both band states (its inset stack
+   flat beside it, the tabs' tracking
+   stepping as the control). The box owns
+   its ground (pass3:766's etched plate;
+   the batch-43 container judgment), so
+   the border takes the band steps: it
+   brightens to #a3a38b as the band
+   wakes. The clock question the queue
+   carried is answered first: no sheet
+   sets a tabs transition (the computed
+   union reads the initial all/0s), so
+   the clock is stated here, carrying
+   border-color and box-shadow at the
+   family's .2s. */
+body.t-gloss .era-xp .tabs{transition:border-color .2s ease,box-shadow .2s ease}
+body.t-gloss .era-xp:hover .tabs{border-color:#a3a38b}
+
+/* ===== PASS 943 — the tabs border seats at the band press =====
+   Pass 942's press step: the border at
+   #74745e while the hand is down on the
+   band — the etched line pressed a step
+   below rest. Stated after 942 at equal
+   specificity, so position decides (the
+   .term pair's shape, 857/858). */
+body.t-gloss .era-xp:active .tabs{border-color:#74745e}
+
+/* ===== PASS 944 — the tabs box's etched light spreads on band hover =====
+   The census's second flat channel on
+   the same box: pass3:766's inset stack
+   (ring .55, top line .4) held byte-flat
+   through both band states in diag48.
+   The light spreads as the band wakes —
+   ring to .7, line to .55 — the 922/923
+   idiom read across from the tabs
+   themselves to the box that holds them.
+   On 942's plain shape; 942's clock
+   carries box-shadow. */
+body.t-gloss .era-xp:hover .tabs{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),inset 0 1px 0 rgba(255,255,255,.55)}
+
+/* ===== PASS 945 — the etched light seats at the band press =====
+   Pass 944's press step: ring to .45,
+   line to .3 while the hand is down on
+   the band — the bevel's light pressed
+   flat, a step below rest on both
+   layers. Stated after 944 at equal
+   specificity. */
+body.t-gloss .era-xp:active .tabs{box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),inset 0 1px 0 rgba(255,255,255,.3)}
+
+/* ===== PASS 946 — the title bars breathe colour on band hover =====
+   Queue item 3, the XP bar filter
+   census. Diag48: a non-hovered card's
+   bar held filter none through both
+   band states while its shadow pair
+   stepped beside it (8727/8766,
+   controls). The bar's own roads own
+   brightness (the hovered card's 1.09,
+   diag48e's control; focus-within's
+   1.09; :target's 1.12) — the band road
+   takes the other register: the Luna
+   blue saturates a breath (1.15, the
+   brutal cell's measure) on the cards
+   the hand is not on. The guards stand
+   the sovereign roads down: the band's
+   :not(:target), the card's :not(:hover)
+   and :not(:focus-within). The clock
+   restate adds filter .18s to the bar's
+   union at 8726, restated in full. */
+body.t-gloss .era-xp .card .xp-bar{transition:box-shadow .18s ease,filter .18s ease}
+body.t-gloss .era-xp:not(:target):hover .card:not(:hover):not(:focus-within) .xp-bar{filter:saturate(1.15)}
+
+/* ===== PASS 947 — the bars' colour deepens at the band press =====
+   Pass 946's press step: saturate 1.3
+   while the hand is down on the band
+   (the brutal cell's press measure), on
+   946's shape plus the card's
+   :not(:active) — one guard more, so
+   the press wins on specificity and the
+   pressed card's own bar keeps its
+   road. */
+body.t-gloss .era-xp:not(:target):active .card:not(:hover):not(:active):not(:focus-within) .xp-bar{filter:saturate(1.3)}
+
+/* ===== PASS 948 — the card frames brighten on band hover =====
+   Bench, diag48 + diag48e: the cards'
+   frame border held rgb(8,49,217)
+   byte-flat at the band states and at
+   the card's own hover and press (the
+   scanned own-state control) — no road
+   owns it. The frames brighten together
+   to #265cff as the band wakes, the
+   hovered card stood down by its guard.
+   The steps carry !important: pass3:736
+   locks the frame at #0831d9!important
+   (the 323 precedent, as at 936/937).
+   The clock restate adds border-color
+   .18s to the card's union (computed
+   box-shadow .18s, diag48f), restated
+   in full. No skin owns a card border
+   (grep-verified; the bookvera skin's
+   border is its .art's, a different
+   element). */
+body.t-gloss .era-xp .card{transition:box-shadow .18s ease,border-color .18s ease}
+body.t-gloss .era-xp:hover .card:not(:hover){border-color:#265cff!important}
+
+/* ===== PASS 949 — the frames seat at the band press =====
+   Pass 948's press step: the frames at
+   #0626b8 while the hand is down on the
+   band — a step below rest, the blue
+   pressed deep. One guard more than
+   948 (the card's :not(:active)), so
+   the press wins on specificity and a
+   pressed card keeps its rest frame. */
+body.t-gloss .era-xp:active .card:not(:hover):not(:active){border-color:#0626b8!important}
+
+/* ===== PASS 950 — the readout rows' wash deepens at the band press =====
+   Bench, diag48: the rows' band wash
+   held pass 284's .025 byte-flat
+   through the held press series while
+   the name glow stepped beside it
+   (9290/9300, controls). The wash
+   deepens to .04 at the band press —
+   the phosphor warming under the hand —
+   on 284's own shape (:not(:target) on
+   the band, :not(:hover) on the row)
+   plus the row's :not(:active): one
+   guard more, so the press wins on
+   specificity. Pass 194's own wash (.05
+   at the row's own hover and press,
+   diag48e's control) stays sovereign by
+   the hover guard. Pass 194's
+   background-color clock carries it. */
+body.t-gloss .era-source:active:not(:target) .readout .row:not(:hover):not(:active){background:rgba(255,102,0,.04)}
+
+/* ===== PASS 951 — the device bezel brightens on band hover =====
+   Bench, diag48: the Pip-Boy's case
+   border held rgb(58,95,58) byte-flat
+   through both band states (its shadow
+   family stepping as controls). The
+   device owns its ground (pipboy.css:15's
+   3px case; the batch-43 judgment), so
+   the bezel takes the band steps:
+   #568056 as the band wakes. The clock
+   restate adds border-color .25s to the
+   device's union at 7489, restated in
+   full. The :target rule (3406) owns
+   shadow only — no border conflict. */
+body.t-gloss .era-fallout .pip-device{transition:box-shadow .25s ease,border-color .25s ease}
+body.t-gloss .era-fallout:hover .pip-device{border-color:#568056}
+
+/* ===== PASS 952 — the bezel seats at the band press =====
+   Pass 951's press step: the bezel at
+   #2b4a2b while the hand is down on the
+   band — the case pressed a step darker
+   than rest. Stated after 951 at equal
+   specificity, so position decides (the
+   container pair shape, 857/858). */
+body.t-gloss .era-fallout:active .pip-device{border-color:#2b4a2b}
+
+/* ===== PASS 953 — the scraps lift a breath on band hover =====
+   Bench, diag48 + diag48e: a scrap's
+   filter held none at the band states
+   and at its own hover and press (the
+   corrected-point control) — no road
+   owns it, and no scrap child owns a
+   filter family (grep-verified across
+   the sheets), so the parchment lifts
+   whole: brightness 1.05, the medieval
+   button's measure (938), the hovered
+   scrap stood down by its guard (its
+   own lift keeps its gesture). The
+   clock restate adds filter .3s to the
+   scrap's union at line 121, restated
+   in full. */
+body.t-gloss .era-medieval .scrap{transition:transform .3s ease,box-shadow .3s ease,filter .3s ease}
+body.t-gloss .era-medieval:hover .scrap:not(:hover){filter:brightness(1.05)}
+
+/* ===== PASS 954 — the scraps' breath deepens at the band press =====
+   Pass 953's press step: brightness
+   1.08 while the hand is down on the
+   band, one guard more than 953 (the
+   scrap's :not(:active)), so the press
+   wins on specificity. */
+body.t-gloss .era-medieval:active .scrap:not(:hover):not(:active){filter:brightness(1.08)}
+
+/* ===== PASS 955 — the study button takes a ground on band hover =====
+   Bench, diag48: the medieval button's
+   text-shadow held none through both
+   band states while its tracking
+   stepped (889/890, controls). A cream
+   letterpress line wakes under the
+   label as the band wakes — the
+   parchment register (910's idiom) —
+   the hovered button stood down by its
+   guard: its own amber glow (diag48e's
+   control, .45 at 8px, sovereign at its
+   hover and press) keeps its gesture.
+   The button's clock at 6698 already
+   carries text-shadow. */
+body.t-gloss .era-medieval:hover .btn:not(:hover){text-shadow:0 1px 0 rgba(255,244,214,.4)}
+
+/* ===== PASS 956 — the button's ground firms at the band press =====
+   Pass 955's press step: the line at
+   .6 while the hand is down on the
+   band, one guard more than 955 (the
+   button's :not(:active)), so the
+   press wins on specificity. The
+   closed .btn press item is untouched
+   — this is the band road, not the
+   button's own press. */
+body.t-gloss .era-medieval:active .btn:not(:hover):not(:active){text-shadow:0 1px 0 rgba(255,244,214,.6)}
+
+/* ===== PASS 957 — the yellow button's colour breathes on band hover =====
+   Bench, diag48 + diag48e: the news
+   btn-yellow's filter held none through
+   both band states while its shadow
+   stepped (controls); its own hover
+   owns brightness 1.05 (diag48e's
+   control). The band road takes the
+   other register, as at 946: the
+   yellow saturates a breath (1.15) on
+   the button the hand is not on, the
+   hovered button stood down by its
+   guard so its brightness keeps its
+   gesture. The clock restate adds
+   filter .16s to the union at 7366,
+   restated in full. */
+body.t-gloss .era-news .btn-yellow{transition:transform .16s ease,box-shadow .16s ease,text-shadow .2s ease,letter-spacing .18s ease,filter .16s ease}
+body.t-gloss .era-news:hover .btn-yellow:not(:hover){filter:saturate(1.15)}
+
+/* ===== PASS 958 — the yellow deepens at the band press =====
+   Pass 957's press step: saturate 1.3
+   while the hand is down on the band,
+   one guard more than 957 (the button's
+   :not(:active)), so the press wins on
+   specificity and stands down for the
+   button's own press. (The rig cannot
+   latch the button's own :active —
+   diag48e's press read is its hover
+   read; the stand-down is by
+   construction, named here as at 883.) */
+body.t-gloss .era-news:active .btn-yellow:not(:hover):not(:active){filter:saturate(1.3)}
+
+/* ===== PASS 959 — the pane title lifts a breath on band hover =====
+   Bench, diag48: the pane title's
+   filter held none through both band
+   states while its glow family stepped
+   (847/848, controls). The title is a
+   leaf heading — no children carry
+   channels a filter would compound —
+   so it lifts whole: brightness 1.06
+   as the band wakes, the glass measure
+   (916) read across to the phosphor.
+   The clock restate adds filter .15s
+   to the union at 7861, restated in
+   full. */
+body.t-gloss .era-fallout .pip-pane-title{transition:color .15s ease,text-shadow .15s ease,letter-spacing .18s ease,filter .15s ease}
+body.t-gloss .era-fallout:hover .pip-pane-title{filter:brightness(1.06)}
+
+/* ===== PASS 960 — the title's breath deepens at the band press =====
+   Pass 959's press step: brightness
+   1.1 while the hand is down on the
+   band. Stated after 959 at equal
+   specificity, so position decides —
+   the title has no own-state filter
+   road to stand down. */
+body.t-gloss .era-fallout:active .pip-pane-title{filter:brightness(1.1)}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
@@ -11169,5 +11456,6 @@ body.t-gloss .era-news:hover .sec-note{text-shadow:0 1px 0 rgba(255,255,255,.5)}
   body.t-gloss .era-xp .xp-tray .pl-clock{transition:none!important}
   body.t-gloss .era-xp .card .xp-bar{transition:none!important}
   body.t-gloss .era-xp .xp-task{transition:none!important}
+  body.t-gloss .era-xp .tabs{transition:none!important}
   body.t-gloss .era-teletext .term{transition:none!important}
 }
