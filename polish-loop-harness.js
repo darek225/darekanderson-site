@@ -1730,5 +1730,51 @@ ok("batch-50 touched clocks die under reduced motion (source note, kicker, pip-e
   && rm.includes("body.t-gloss .era-fallout .sec-title,body.t-gloss .era-fallout .sec-note,")
   && rm.includes("body.t-gloss .era-xp .xp-taskbar,body.t-gloss .era-xp .xp-task{transition:none!important}"));
 
+ok("sb-cell clock restated on the shared cell shape with filter added (pass 1001 clock)", css.includes(".era-fallout .pip-sb-cell{transition:text-shadow .15s ease,letter-spacing .15s ease,filter .15s ease}"));
+ok("statusbar cells lift a breath on band hover (pass 1001)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-sb-cell{filter:brightness(1.06)}"));
+ok("statusbar cells' breath deepens at the band press (pass 1002)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-sb-cell{filter:brightness(1.1)}"));
+ok("pass 1002 is stated after 1001's hover rung so the press wins the tie", css.indexOf(".era-fallout:active .pip-device:not(:hover) .pip-sb-cell{filter") > css.indexOf(".era-fallout:hover .pip-device:not(:hover) .pip-sb-cell{filter"));
+ok("val clock restated in full with filter added (pass 1003 clock)", css.includes(".era-source .readout .val{transition:color .2s ease,text-shadow .2s ease,letter-spacing .18s ease,filter .2s ease}"));
+ok("readout values lift a breath on band hover (pass 1003)", css.includes(".era-source:hover .readout .val{filter:brightness(1.06)}"));
+ok("readout values' breath deepens at the band press (pass 1004)", css.includes(".era-source:active .readout .val{filter:brightness(1.1)}"));
+ok("big clock restated in full with filter added (pass 1005 clock)", css.includes(".era-news .screed .big{transition:color .25s ease,letter-spacing .18s ease,text-shadow .18s ease,filter .18s ease}"));
+ok("big line lifts a breath on band hover (pass 1005)", css.includes(".era-news:hover .screed .big{filter:brightness(1.06)}"));
+ok("big line's breath deepens at the band press (pass 1006)", css.includes(".era-news:active .screed .big{filter:brightness(1.1)}"));
+ok("entry-head clock restated in full with filter added (pass 1007 clock)", css.includes(".era-fallout .pip-entry-head{transition:text-shadow .15s ease,letter-spacing .18s ease,filter .15s ease}"));
+ok("entry heads lift a breath on band hover (pass 1007)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) .pip-entry-head{filter:brightness(1.06)}"));
+ok("entry heads' breath deepens at the band press (pass 1008)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) .pip-entry-head{filter:brightness(1.1)}"));
+ok("readout-no clock restated in full with filter added (pass 1009 clock)", css.includes(".era-fallout .pip-readout-no{transition:text-shadow .15s ease,filter .15s ease}"));
+ok("readout number lifts a breath on band hover (pass 1009)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-readout-no{filter:brightness(1.06)}"));
+ok("readout number's breath deepens at the band press (pass 1010)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-readout-no{filter:brightness(1.1)}"));
+ok("readout-name clock restated in full with filter added (pass 1011 clock)", css.includes(".era-fallout .pip-readout-name{transition:letter-spacing .15s ease,filter .15s ease}"));
+ok("readout name lifts a breath on band hover (pass 1011)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-readout-name{filter:brightness(1.06)}"));
+ok("readout name's breath deepens at the band press (pass 1012)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-readout-name{filter:brightness(1.1)}"));
+ok("badges cast their shadow on band hover, hovered card held out (pass 1013)", css.includes(".era-xp:hover .card:not(:hover) .badge{box-shadow:0 3px 7px rgba(0,16,64,.3)}"));
+ok("badges' shadow deepens at the band press (pass 1014)", css.includes(".era-xp:active .card:not(:hover):not(:active) .badge{box-shadow:0 4px 9px rgba(0,16,64,.42)}"));
+ok("pass 1014 is stated after 1013's hover rung so the press wins the tie", css.indexOf(".era-xp:active .card:not(:hover):not(:active) .badge{box-shadow") > css.indexOf(".era-xp:hover .card:not(:hover) .badge{box-shadow"));
+ok("start clock restated on the winning :not(:active) shape with text-shadow added (pass 1015 clock, CDP-named winner)", css.includes(".era-xp .xp-start:not(:active){transition:transform .18s ease,filter .5s ease,box-shadow .3s ease,text-shadow .3s ease}"));
+ok("start clock restated on the plain shape with text-shadow added (pass 1015 clock, press-state shape)", css.includes(".era-xp .xp-start{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease,letter-spacing .18s ease,text-shadow .18s ease}"));
+ok("start label's shadow deepens on band hover (pass 1015)", css.includes(".era-xp:hover .xp-start{text-shadow:1px 1px 3px rgba(0,40,0,.85)}"));
+ok("start label's shadow deepens further at the band press (pass 1016)", css.includes(".era-xp:active .xp-start{text-shadow:1px 1px 4px rgba(0,30,0,.95)}"));
+ok("entry-no clock restated in full with filter added (pass 1017 clock)", css.includes(".era-fallout .pip-entry-no{transition:text-shadow .15s ease,letter-spacing .18s ease,filter .15s ease}"));
+ok("entry numbers lift a breath on band hover (pass 1017)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) .pip-entry-no{filter:brightness(1.06)}"));
+ok("entry numbers' breath deepens at the band press (pass 1018)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) .pip-entry-no{filter:brightness(1.1)}"));
+ok("art clock stated for the artwork link (pass 1019 clock)", css.includes(".era-xp .card .art{transition:filter .18s ease}"));
+ok("card artwork lifts a breath on band hover, hovered card held out (pass 1019)", css.includes(".era-xp:hover .card:not(:hover) .art{filter:brightness(1.05)}"));
+ok("artwork's breath deepens at the band press (pass 1020)", css.includes(".era-xp:active .card:not(:hover):not(:active) .art{filter:brightness(1.09)}"));
+ok("no border press rung reaches the tank-frame (batch-44/48 kill stands, diag51 re-proof)", !/\.era-aero:active[^{]*\.tank-frame\{[^}]*border-color:/.test(css));
+ok("batch-51 touched clocks die under reduced motion (sb cells by their named entries, val, big, entry head/no, readout no/name, badge, xp-start, art by its new entry)", rm.includes("body.t-gloss .era-fallout .pip-sb-name,")
+  && rm.includes("body.t-gloss .era-fallout .pip-sb-count,")
+  && rm.includes("body.t-gloss .era-fallout .pip-sb-clock,")
+  && rm.includes("body.t-gloss .era-source .readout .val,")
+  && rm.includes("body.t-gloss .era-news .screed .big,")
+  && rm.includes("body.t-gloss .era-fallout .pip-entry-head,")
+  && rm.includes("body.t-gloss .era-fallout .pip-entry-no,")
+  && rm.includes("body.t-gloss .era-fallout .pip-readout-no,")
+  && rm.includes("body.t-gloss .era-fallout .pip-readout-name,")
+  && rm.includes("body.t-gloss .era-xp .card .idx,body.t-gloss .era-xp .card .badge,")
+  && rm.includes("body.t-gloss .era-xp .xp-start,")
+  && rm.includes("body.t-gloss .era-xp .card .art,"));
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
