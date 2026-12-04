@@ -8593,3 +8593,307 @@ instantly.
       sweeps, press feel, the swap
       flash's feel on a real click,
       live deck behaviour.
+
+## Batch 32 — passes 621–640
+
+Census (rig ~/workspace/.plprobe32,
+diag32 / diag32b / diag32c / census32,
+after32 / after32b): the batch-31
+continuation's queue — the brutal
+counter-strip diag, the gloss CTA band
+judgment, the XP card press diag — plus
+a fresh seventeen-probe bench
+(census32 E1–E17). Evidence discipline
+(the standing lessons held throughout:
+every press proof retried on verified
+engagement; selector discovery before
+any pass; the medieval .btn press item
+NOT reopened — it stays closed as
+rig-unprovable):
+
+- THE COUNTER-STRIP HAS NO TEXT OF ITS
+  OWN (diag32 A). Its child nodes are
+  four cells and whitespace; a
+  letter-spacing pass on the strip would
+  be a blunt inheritance into the cells'
+  treated b/span families — the queue's
+  caution, proven, and no such pass was
+  taken. The strip's own channels read
+  flat at band hover and the verified
+  band press in EVERY channel (diag32
+  FULL reads). Taken on the channels
+  that cannot inherit: the strip's frame
+  shadow (621 hover, 622 press) and its
+  block cursor's halo (623, band hover
+  only — the cursor's opacity read 0 in
+  the press sample, its alive-blink, so
+  a press glow is unprovable). The
+  inheritance guard was proven in
+  after32: under the band press the
+  cell figure still reads -2px and the
+  cell label 2px.
+- THE GLOSS CTA ANSWERS ITS BAND
+  (diag32 B). Both buttons read
+  byte-identical at band rest, band
+  hover and the verified band press in
+  every channel, while the kicker
+  (521/522/591) and hero-sub (550/578)
+  answer the band around them. Judgment:
+  the hero's action row answers its
+  band, in ONE channel (letter-spacing,
+  the reroll's 610/611 measures),
+  href-scoped at (0,6,2) per 523
+  (624–627).
+- THE XP CARD HAS NO OWN GROUND
+  (diag32 C). A point scan of the card's
+  face (24x32 grid) found ZERO points
+  where the card itself is the hit
+  target — its children tile it
+  completely. The press was engaged
+  through the index line (595's method,
+  the card's :active verified in-read),
+  so the card family does NOT stay
+  hover-only: under the verified press,
+  the index's tracking held its hover
+  step (628), the rule's ground held
+  615's hover value (629) and its
+  tracking read normal (630).
+- after32 ran 43/45. Both failures
+  were the rig, diagnosed not weakened:
+  the strip's hover reads starved the
+  frame clock (settled() accepted two
+  equal pre-transition reads at rest;
+  the ::after read caught the flight's
+  transparent zero). diag32c's time
+  series showed both values landing
+  within one 300ms sample and holding
+  for eleven; after32b re-proved
+  621/622/623 under pumped polling
+  (4/4). The batch-26 frame-starvation
+  note, now with a named fix: press
+  and hover proofs on clocked elements
+  poll with frames pumped.
+- census32 kills (families complete /
+  no safe channel): teletext term own
+  (its shadow steps at hover AND press
+  — E5), news screed .big (colour,
+  tracking and letterpress all step —
+  E6), source readout .val (576's
+  family complete — E7), medieval stamp
+  own (ring, glow and sink all step —
+  E8), source readout own (its orange
+  outer layer steps at band hover and
+  press — E12), medieval scrap own
+  (shadow and lift step — E13), brutal
+  cell at band states (pass 128/516's
+  wash is the whole read — E14), xp art
+  img (scale and filter step at hover
+  and press — E16), gloss stat own (E9:
+  box-shadow would draw a rectangle
+  around a transparent text block, and
+  its letter-spacing would inherit into
+  treated children — no safe channel).
+  Benched for batch 33: the news
+  btn-ghost at band states (diag32b:
+  byte-identical flat, exactly like its
+  yellow sibling before 639/640 — pair
+  symmetry owed, probed not guessed);
+  the xp rubber at card hover (E2: its
+  shadow/tracking flat but the stamp
+  rides a wobble animation, and its
+  press never engaged — hover-only
+  build or closure, decided on a
+  dedicated read); the gloss .stats
+  strip at band states (E11: every
+  channel flat at band hover and the
+  verified press — a container-channel
+  judgment, inset edge vs no pass);
+  the brutal cell span at band press
+  (diag32 A read it flat, but the strip
+  passes now own the band gesture —
+  re-probe before any cell claim).
+
+Queue verdicts:
+
+1. Brutal counter-strip — DIAG DONE
+   (diag32 A), passes taken on the
+   inheritance-safe channels only
+   (621–623). No strip letter-spacing
+   rule exists; the harness now guards
+   that.
+2. Gloss CTA at band states — JUDGED
+   YES, one channel, both buttons
+   (624–627).
+3. XP card press — DIAG DONE (diag32
+   C): no own ground exists; the press
+   proven via the index; passes taken
+   (628–630, with the title bar's pair
+   631/632 from census32 E1).
+4. Fresh bench (census32) — DONE:
+   sb-count press tracking (633),
+   sb-clock tracking pair (634/635),
+   pip-entry well glow pair (636/637),
+   term label press tracking (638),
+   news btn-yellow band pair (639/640).
+5. Medieval .btn press — CLOSED,
+   not reopened (standing).
+6. Machines/scrap focus families —
+   still owner-gated, ledgered specs
+   stand.
+7. Pass 287 — tagline-gated.
+8. Dead-selector cleanup — the
+   sheets' owners' (web2:451 excluded
+   — alive).
+9. study.html retag — the study
+   lane's.
+10. Era-doors .no bar and door-card
+    headings — closed while the sheen
+    fix stands.
+11. Pip-Boy tab press layering (pass
+    366) — the device owner's call.
+12. The burst stays dead while
+    xmb-ui.css:136 stands.
+
+Passes:
+- 621 PROVEN — counter strip at band
+  hover: box-shadow slate 4px/14px/.18
+  to 7px/22px/.3; clock new to the
+  strip in this sheet (after32b's
+  pumped read; after32's first read
+  was frame-starved, see above).
+- 622 PROVEN — counter strip at the
+  band press: to 3px/10px/.38 (proven
+  in after32 and again in after32b).
+- 623 PROVEN — the strip's block
+  cursor at band hover: box-shadow
+  none to 0 0 9px rgba(18,48,63,.55);
+  its clock stated beside 621's. No
+  press step (blink, above).
+- 624 PROVEN — gloss btn-green at band
+  hover: letter-spacing .8px to
+  1.05px; the clock restate adds
+  letter-spacing to 523's triple and
+  carries 625–627.
+- 625 PROVEN — btn-green at the band
+  press: to 1.3px.
+- 626 PROVEN — gloss btn-yellow
+  (mailto) at band hover: to 1.05px.
+- 627 PROVEN — btn-yellow at the band
+  press: to 1.3px.
+- 628 PROVEN — xp card idx at the
+  verified card press (via the idx):
+  letter-spacing 1.95px to 2.2px;
+  595's colour re-proven beside it;
+  595's clock already carries the
+  channel.
+- 629 PROVEN — xp card .line at the
+  card press: text-shadow 7px/.35 to
+  8px/.5 in its own ink.
+- 630 PROVEN — xp card .line at the
+  card press: letter-spacing normal
+  to .3px; the clock restate adds
+  letter-spacing to 615's pair.
+- 631 PROVEN — xp card .xp-name at
+  card hover: letter-spacing .4px to
+  .6px; the clock restate adds
+  letter-spacing to the pass at
+  3897's shadow clock.
+- 632 PROVEN — xp-name at the card
+  press: to .85px; its hover halo
+  holds (E1).
+- 633 PROVEN — pip-sb-count at the
+  device press: letter-spacing 2.1px
+  to 2.45px; the hover's 2.1px
+  re-proven in the same session; the
+  clock at 4924 carries the channel.
+- 634 PROVEN — pip-sb-clock at device
+  hover: letter-spacing 1.5px to
+  1.85px (601's measure); the clock
+  restate adds letter-spacing to
+  4536's shadow clock.
+- 635 PROVEN — pip-sb-clock at the
+  device press: to 2.2px (602's
+  measure).
+- 636 PROVEN — pip-entry at entry
+  hover (DATA pane, visible entry):
+  box-shadow none to inset 0 0 10px
+  rgba(125,255,138,.08); the clock
+  restate adds box-shadow to the pass
+  at 4448's background clock.
+- 637 PROVEN — pip-entry at the entry
+  press: to inset 0 0 16px/.14.
+- 638 PROVEN — teletext term li b at
+  the row press: letter-spacing .5px
+  to .85px; 574's press burn
+  re-proven beside it; the clock
+  restate adds letter-spacing to
+  pass 356's pair.
+- 639 PROVEN — news btn-yellow at band
+  hover: letter-spacing .5px to
+  .75px; the clock restate adds
+  letter-spacing to the pass at
+  6452's triple.
+- 640 PROVEN — news btn-yellow at the
+  band press: to 1px.
+
+Reduced motion: four selectors joined
+the kill list's transition group
+(counter-strip, counter-strip::after,
+card .xp-name, term li b); the rest
+ride standing entries (cta-row .btn
+under the .btn entry, sb-count and
+sb-clock, pip-entry, card idx/.line,
+news btn-yellow). RM-emulated reads
+in after32 prove the new clocks at 0s
+with the strip's band-hover shadow
+still applying instantly.
+
+## Continuation state — after batch 32
+- Next pass number: 641.
+- Batch 33 candidate queue, ranked:
+  1. The news btn-ghost at band states
+     — probed flat (diag32b), pair
+     symmetry with 639/640 owed: the
+     tracking pair at band hover/press,
+     its own clock restated (the ghost's
+     clock is its own rule, beside
+     6452's).
+  2. The xp rubber at card hover — E2's
+     flat shadow/tracking on a wobbling
+     stamp: one dedicated read to decide
+     a hover-only ground (text-shadow)
+     or closure; its press stays
+     unproven and is not required.
+  3. The gloss .stats strip at band
+     states — E11's full flat: judge a
+     container channel (an inset edge in
+     the pip-list register) against the
+     no-pass call, honestly.
+  4. The brutal cell span at band press
+     — re-probe now that 621/622 own the
+     strip's band gesture; a cell claim
+     only on a fresh flat read.
+  5. Machines/scrap focus families —
+     still owner-gated, ledgered specs
+     stand.
+  6. Pass 287 — tagline-gated.
+  7. Dead-selector cleanup with the
+     sheets' owners (web2:451 excluded
+     — alive).
+  8. study.html retag — the study
+     lane's.
+  9. The era-doors .no bar and door
+     cards' headings stay closed
+     territory while the sheen fix
+     stands.
+  10. The Pip-Boy tab press layering
+      (pass 366 vs pipboy.css load
+      order) — the device owner's
+      call, ledgered since batch 24.
+  11. The burst stays dead while
+      xmb-ui.css:136 stands.
+  12. Lived checks remain Darek's:
+      true 390px widths, real mouse
+      sweeps, press feel, the swap
+      flash's feel on a real click,
+      live deck behaviour.
