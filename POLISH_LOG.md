@@ -14641,3 +14641,334 @@ instantly at band hover.
      swap flash's feel on a
      real click, live deck
      behaviour.
+
+## Batch 49 — passes 961–980
+
+Method: diag49 the census (the
+four queue heads in depth plus a
+bench sweep across nine bands,
+navClear throughout, ground scans
+rejecting interactive points,
+rect-stability waits, held-press
+time-series), diag49b the
+follow-up own-state reads —
+centre-point reads for the
+targets that are themselves
+interactive (the stat pill is a
+button, so diag49's scanned point
+rejected every point inside it;
+its MISSING is named not-evidence
+and superseded), the source band
+re-read with its readout ground
+exclusion lifted, and the
+fallout door's dedicated method
+(filter channel sampled in a held
+series while its alive-glow
+opacity cycle ran as the
+control). Then the design, then
+AFTER proof on the edited tree:
+after49 79/79 in a single run,
+every pass proven in production
+computed styles with guard
+controls in-sample. Mechanism
+evidence from greps and computed
+reads; no cssRules walk was used.
+
+Queue heads, as ordered:
+
+1. btn-ghost filter census →
+   saturate pair (961/962) —
+   diag49: filter none through
+   both band states. Its own
+   states, read with the
+   instant-scroll method, own
+   brightness: hover 1.04 (pass
+   46's screed .btn road), press
+   brightness(.95) saturate(.9)
+   (the .btn:active road, css
+   line 400). The band road takes
+   the other register, as at
+   957: saturate 1.15/1.3 on
+   957/958's shape, the hovered
+   button stood down by its
+   guard, the pressed button by
+   one guard more — the
+   stand-down is by construction
+   on a proven channel, named in
+   the pass. No clock restate:
+   the winning clock (7389)
+   already carries filter .16s,
+   computed-verified in diag49.
+
+2. The gloss .stat filter
+   judgment → brightness pair
+   (963/964) — the batch-34
+   no-pass judged the strip; the
+   individual pill is a fresh
+   question, answered here: the
+   pill owns its ground. No
+   child owns a filter family
+   (grep: colour, text-shadow,
+   letter-spacing only), its own
+   hover and press held filter
+   none (diag49b's centre-point
+   read), so nothing compounds —
+   the scrap doctrine (953)
+   applied to glass. Brightness
+   1.05/1.08, clock restated
+   with filter.
+
+3. Fallout door filter re-read
+   — KILLED with mechanism. The
+   dedicated method: filter held
+   none at rest across ten
+   samples while the door's
+   opacity swung .55–.99 on its
+   alive-glow cycle (the cycle
+   named as the control, proving
+   the series really sampled
+   across it); at band states
+   filter none on both doors.
+   Two owners bar the channel:
+   the door's own hover owns
+   brightness(1.15) (pass3:845),
+   read alive in the own-hover
+   series, and its .btn child
+   owns a filter family
+   (transitions plus an :active
+   brightness), so a band filter
+   compounds over a treated
+   child — the pip-device
+   doctrine from batch 48.
+
+4. News sec-title filter census
+   → brightness pair (965/966) —
+   flat in diag49. Priced
+   against the h1 hesitation:
+   the hero headline's wash
+   stays killed (treated,
+   animated), but this title is
+   a leaf heading — no children,
+   no animation on the title
+   itself — the pane title's
+   exact posture (959).
+   Brightness 1.06/1.1, clock
+   restated with filter.
+
+Bench (967–980), all filter
+pairs on the leaf doctrine
+(brightness 1.06/1.1 unless
+noted, clocks restated with
+filter, guards counted on both
+rungs before writing):
+
+- 967/968 the medieval
+  sec-title — flat in diag49;
+  alive-flick owns its opacity,
+  a separate channel, named in
+  the pass.
+- 969/970 the fallout sec-note
+  — flat in diag49, the pane
+  title's band-mate.
+- 971/972 the teletext prompt
+  — filter and shadow both flat
+  in diag49.
+- 973/974 the tank hint —
+  flat in diag49 while the
+  glass stepped (916/917,
+  controls); its clock restated
+  on its own plain shape.
+- 975/976 the foot badges —
+  flat at band states and at
+  their own hover (diag49b);
+  brightness pair, hovered
+  badge guarded out; its own
+  press unlatched in diag49b,
+  stand-down by construction
+  as at 958.
+- 977/978 RE-ROLL saturate —
+  flat at band states and at
+  its own hover and press
+  (diag49b): the channel is
+  unowned, so the band road
+  takes saturate 1.15/1.3 on
+  the 946/957 idiom.
+- 979/980 the source sec-title
+  — flat in diag49b, the pane
+  title's posture in the
+  console register.
+
+Census kills, with mechanism:
+the fallout door filter (queue
+item 3, above); the screed
+filter (compounding over its
+buttons' filter families —
+961's ghost and 957's yellow
+own them); the XP tray filter
+(its start and task children
+own band filter pairs, read
+stepping in diag49); the era-
+doors door filter (its .no
+child owns filter, the closed
+territory's own channel); the
+pip-entry filter (its cta .btn
+owns a filter family, with its
+own band pair already standing
+at 9630's family); the entry-no
+filter (compounds under 953's
+scrap breath); the brutal cell
+span filter (compounds under
+the cell's own saturate pair);
+the hero h1 filter (the
+hesitation stands: a wash over
+the treated, animated
+headline); the readout blink
+filter (its blink is its life;
+a wash is the wrong register).
+
+Evidence: polish 1445/0 (1407 +
+38 new), harness2 249/0,
+harness3 41/0, home-polish
+29/29, bg 61/61, tank 11/11,
+work95 29/0; after49 79/79 in a
+single run. Reduced motion: no
+new kill-list entries — every
+touched or restated clock
+already dies by its standing
+entry, each asserted by the
+batch's harness check; after49's
+RM section proves the stat clock
+at none with 963 applying
+instantly at band hover.
+
+## Continuation state — after batch 49
+
+- Next pass number: 981.
+
+- Standing proof method,
+  added this batch: a target
+  that is itself interactive
+  (a button, a link) takes the
+  CENTRE-point own-state read,
+  not the scanned point — the
+  scan rejects interactive
+  points, so inside such a
+  target it finds nothing and
+  the read is not-evidence
+  (diag49's stat MISSING,
+  superseded by diag49b). A
+  cycling target is read by
+  sampling the channel in
+  question in a held series
+  with the cycle itself named
+  as the control (the fallout
+  door's opacity). The
+  instant-scroll method,
+  navClear, value-polling, the
+  visible-instance rule, the
+  guard-count tie check (both
+  rungs, before writing), the
+  interactive-point rejection,
+  the click swallow, the
+  held-press series and the
+  section-edge ground all stand.
+
+- Batch 50 candidate queue,
+  ranked:
+
+  1. Source sec-note filter
+     census — flat in diag49b;
+     a leaf line, the 979/980
+     title's band-mate; priced
+     against the readout filter
+     kill (a whole-surface lift
+     washes the phosphor — a
+     leaf line outside the
+     readout is a different
+     posture).
+
+  2. Gloss kicker filter
+     census — flat in diag49
+     (filter and box-shadow);
+     a leaf line whose ::after
+     cursor is its only child
+     surface.
+
+  3. Hero-sub filter census —
+     flat in diag49 while its
+     text-shadow stepped
+     (control); a text block,
+     priced against the
+     text-blocks-take-grounds
+     doctrine.
+
+  4. Pip-entry box-shadow
+     census — flat in diag49;
+     a row surface inside the
+     device (the filter channel
+     is its cta child's, killed
+     this batch; shadow is a
+     separate question).
+
+  5. Medieval entry-no
+     box-shadow census — flat
+     in diag49; shadow is not
+     the filter channel 953
+     compounds, a separate
+     read.
+
+  6. White-max border press
+     rungs — the era-doors door
+     border and the XP tray
+     border both read white at
+     rest and hover in diag49
+     (no brighten step exists);
+     a press-only seat is the
+     only step available,
+     judged on its own shape.
+
+  7. Machines/scrap focus
+     families — still owner-
+     gated, ledgered specs
+     stand.
+
+  8. Pass 287 — tagline-
+     gated.
+
+  9. Dead-selector cleanup
+     with the sheets' owners
+     (web2:451 excluded —
+     alive).
+
+  10. study.html retag — the
+      study lane's.
+
+  11. The era-doors .no bar
+      and door cards' headings
+      stay closed territory for
+      the sheen/glow family
+      while the sheen fix
+      stands.
+
+  12. The Pip-Boy tab press
+      layering (pass 366 vs
+      pipboy.css load order)
+      — the device owner's
+      call, ledgered since
+      batch 24.
+
+  13. The burst stays dead
+      while xmb-ui.css:136
+      stands.
+
+  14. The medieval .btn
+      press item stays closed
+      as rig-unprovable.
+
+  15. Lived checks remain
+      Darek's: true 390px
+      widths, real mouse
+      sweeps, press feel, the
+      swap flash's feel on a
+      real click, live deck
+      behaviour.
