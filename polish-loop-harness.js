@@ -928,5 +928,42 @@ ok("open link inks at the card press (pass 580)", css.includes(".era-xp .card:ac
 ok("batch-29 transitions die under reduced motion", rm.includes("body.t-gloss .era-band .sec-head::after,")
   && rm.includes("body.t-gloss .era-teletext .term li a{transition:none!important}"));
 
+/* ---------- batch 30: fbadge wiggle lead dies (20/20 multi-sample diag, no pass) + medieval btn press unproven (hover passes only) + pip entry head/cta press + door btn judged + div-stat 572 confirmed + census flat channels ---------- */
+ok("pip entry head burns at the entry press (pass 581)", css.includes(".era-fallout .pip-entry:active .pip-entry-head{text-shadow:0 0 12px rgba(125,255,138,.8)}"));
+ok("pip entry head tracks out at the press (pass 582)", css.includes(".era-fallout .pip-entry:active .pip-entry-head{letter-spacing:1.7px}")
+  && css.includes(".era-fallout .pip-entry-head{transition:text-shadow .15s ease,letter-spacing .18s ease}"));
+ok("pip entry call glows at the entry press (pass 583)", css.includes(".era-fallout .pip-entry:active .pip-entry-cta{text-shadow:0 0 8px rgba(125,255,138,.45)}")
+  && css.includes(".era-fallout .pip-entry-cta{transition:color .15s ease,text-shadow .15s ease,letter-spacing .18s ease}"));
+ok("pip entry call tracks out at the press (pass 584)", css.includes(".era-fallout .pip-entry:active .pip-entry-cta{letter-spacing:.5px}"));
+ok("study button ink catches light on hover (pass 585)", css.includes(".era-medieval .btn:hover{text-shadow:0 0 8px rgba(255,176,0,.45)}")
+  && css.includes(".era-medieval .btn{transition:transform .16s ease,box-shadow .16s ease,filter .15s ease,text-shadow .18s ease,letter-spacing .18s ease}"));
+ok("study button label opens on hover (pass 586)", css.includes(".era-medieval .btn:hover{letter-spacing:.9px}"));
+ok("readout blink wakes on band hover (pass 587)", css.includes(".era-source:hover .readout .blink{text-shadow:0 0 9px rgba(255,255,255,.5)}"));
+ok("readout blink burns at the band press (pass 588)", css.includes(".era-source:active .readout .blink{text-shadow:0 0 14px rgba(255,255,255,.75)}"));
+ok("work tab seat deepens on hover (pass 589)", css.includes(".era-xp .tab:hover{box-shadow:0 4px 9px rgba(0,25,70,.45)}"));
+ok("start button glows on hover (pass 590)", css.includes(".era-xp .xp-start:hover{box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -8px 12px rgba(0,60,0,.3),2px 0 6px rgba(0,40,0,.35),0 0 16px rgba(110,255,150,.4)}")
+  && css.includes(".era-xp .xp-start{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}"));
+ok("gloss kicker grounds on band hover (pass 591)", css.includes(".era-gloss:hover .kicker{text-shadow:0 1px 3px rgba(3,12,26,.65),0 0 16px rgba(3,12,26,.3),0 0 14px rgba(140,210,255,.25)}"));
+ok("gloss kicker press burn survives its hover (pass 591 restate)", css.includes(".era-gloss:active .kicker{text-shadow:0 1px 3px rgba(3,12,26,.65),0 0 16px rgba(3,12,26,.3),0 0 22px rgba(140,210,255,.45)}"));
+ok("terminal prompt burns at the press (pass 592)", css.includes(".era-teletext .term:active .prompt{text-shadow:0 0 12px rgba(0,255,0,.7)}"));
+ok("machines note tracks out at the band press (pass 593)", css.includes(".era-source:active .sec-note{letter-spacing:.3px}")
+  && css.includes(".era-source .sec-note{transition:color .15s ease,text-shadow .18s ease,letter-spacing .18s ease}"));
+ok("pip tab tracks out at its press (pass 594)", css.includes(".era-fallout .pip-tab:active{letter-spacing:3.6px}")
+  && css.includes(".era-fallout .pip-tab{transition:color .12s steps(2,end),text-shadow .15s ease,letter-spacing .15s ease}"));
+ok("card index inks at the card press (pass 595)", css.includes(".era-xp .card:active .idx{color:#1c5417}")
+  && css.includes(".era-xp .card .idx{transition:letter-spacing .18s ease,text-shadow .15s ease,color .18s ease}"));
+ok("card badge seat deepens on card hover (pass 596)", css.includes(".era-xp .card:hover .badge{box-shadow:0 6px 12px rgba(0,16,64,.5)}"));
+ok("stat source line tracks out at the press (pass 597)", css.includes(".era-gloss .stats .stat:active .src{letter-spacing:2.35px}")
+  && css.includes(".era-gloss .stat .src{transition:color .25s ease,text-shadow .25s ease,letter-spacing .18s ease}"));
+ok("scrap heading catches warmth on scrap hover (pass 598)", css.includes(".era-medieval .scrap:hover h3{text-shadow:0 0 9px rgba(146,64,14,.45)}")
+  && css.includes(".era-medieval .scrap h3{transition:background-size .3s ease,color .3s ease,text-shadow .2s ease}"));
+ok("scrap heading burns at the scrap press (pass 599)", css.includes(".era-medieval .scrap:active h3{text-shadow:0 0 13px rgba(146,64,14,.65)}"));
+ok("door button amber deepens on door hover (pass 600)", css.includes(".era-fallout .door:hover .btn{text-shadow:-0.6px 0 0 rgba(255,45,85,.4),0.6px 0 0 rgba(45,255,230,.3),0 0 11px rgba(255,176,0,.7),0 0 24px rgba(255,176,0,.4)}")
+  && css.includes(".era-fallout .door .btn{transition:box-shadow .2s ease,filter .15s ease,text-shadow .2s ease}"));
+ok("batch-30 transitions die under reduced motion (standing entries)", rm.includes("body.t-gloss .era-fallout .pip-tab,")
+  && rm.includes("body.t-gloss .era-medieval .btn,")
+  && rm.includes("body.t-gloss .era-fallout .door .btn,")
+  && rm.includes("body.t-gloss .era-gloss .kicker,body.t-gloss .era-source .readout .blink,"));
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
