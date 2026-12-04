@@ -1,0 +1,59 @@
+# Polish Batch 54 — Passes 1061–1080
+
+Batch 54 of the standing polish program: 20 passes on the home page, implementation only in `assets/polish-loop.css` (index.html only), copy and facts unchanged, no first-person text, AA holds, visible by default, reduced motion respected, transform/opacity-only animation. `polish-loop.js` untouched this batch.
+
+Method: diag54 the queue census (item 1 the pip-tab own-state read — instant scroll, rect-stable, centre point, held-press series; item 2's bench — the session rows' box-shadow, the entry lines' text-shadow, the term labels'/links' box-shadow) plus a fresh sweep of flat second channels across all ten bands, diag54b the second sweep (XP headline, sb-sel, pip-row, screed and readout boxes, tank frame and glass, gloss stat and CTA buttons via the hero-sub centre point), diag54c the XP headline's visibility probe, diag54d the CDP matched-styles probe that named the entry button's box-shadow lock. Every candidate was priced against the full kill ledger (all past census kills in POLISH_LOG.md plus the harness's standing negative checks) before drafting, and every candidate channel was grepped for keyframe ownership first. Then the design, then AFTER proof: after54's first run exposed one real defect in the draft (below), diagnosed to mechanism and repaired before shipping; its two remaining failures were proof artifacts, each closed by a focused re-proof (after54b 10/10, after54c 10/10). All rig scripts and outputs are kept in `~/workspace/polish-b54/`.
+
+## Draft defect, diagnosed and repaired before shipping
+
+**The entry button's halo pair (1071/1072) was dead writing as first drafted.** After54 run 1: the band engaged, the entry glow beside the button stepped, the button's own breath stepped — yet its computed box-shadow held the rest stack through both band states. Diag54d's CDP probe named the mechanism: the rest stack is set by a base lock, `.era-fallout .btn{box-shadow:0 0 12px rgba(255,176,0,.25),inset 0 0 8px rgba(255,176,0,.12)!important}`, and the new rule matched in-state and still lost. The pair now carries `!important` (specificity (0,9,1) over the lock's (0,2,0) in band states; the lock stands alone at rest), and after54b proves the bloom and the seat computed past the lock, with the rest stack asserted intact at rest. Standing lesson restated in the log: grep a candidate channel for `!important` locks as well as keyframes before pricing it.
+
+## Proof artifacts, closed by focused re-proofs (not defects)
+
+1. **The term-label kill control's single hover read caught a re-render.** After54 run 1 read the label's hover breath at brightness(1): the teletext term re-renders on its page cycle, and the read caught a fresh node's transition at its start. After54b re-proved the control by the cycling-target range method: box-shadow none in all 26 rest+hover samples, the breath reaching brightness(1.06) inside the hover window with the cycle itself as control.
+2. **Run 2's gloss rests were hover reads.** The gloss section's scrollIntoView brought the band to the page top, where the pointer parked at (2,2) sat inside the band, so the buttons' "rest" box-shadow and the h1's rest tracking returned hover values. After54c re-proved the section with the rests read while the page stood scrolled to the aero band and the gloss band's `:hover` asserted false in-sample: 10/10.
+
+## Queue disposition
+
+Queue item 1 (pip-tab own-state filter) was treated as census/judgment only, per the queue: diag54's own-state read of the ITEMS tab (centre point, held-press series) found filter none at rest, at own hover and through the press series, while its own glow (.5/8px at hover) and press background (.14 green) answer. The channel is unowned; the pass-366 layering stays the device owner's call — no pair written, none priced as a band pair. Item 2's bench: the entry lines' text-shadow is taken at 1061/1062; the session rows' box-shadow and the term labels'/links' box-shadow are killed (below). Items 3–14 carry forward unchanged; the batch-49 h1 hesitation and XP tray kills and the batch-53 blink and hint-ground kills were re-proven in-sample as controls.
+
+## Passes
+
+- **1061/1062** — the entry lines' phosphor glow pair: text-shadow none through both band states in diag53c/diag54 (DATA pane, click(), aria witnessed) while their colour stepped the readout ladder and their breath stepped at 1045/1046. The pane title's measures (0 0 5px rgba(125,255,138,.3) / 0 0 8px rgba(125,255,138,.5)) on 1045/1046's shapes. No clock restate: 1045's union already carries text-shadow .15s.
+- **1063/1064** — the fallout headline's box-shadow pair: the rest stack (inset 0 1px 0 #fff, 0 4px 14px rgba(18,48,63,.18)) flat through both band states in diag54 while breath/glow/tracking stepped. The term box's arc (.26/6px/18px hover, .32/2px/8px press) on 999/1000's plain shapes; clock restated on 11868's union with box-shadow .2s. No keyframe owns the channel (pl-rise owns opacity/transform, alive-flick owns opacity).
+- **1065/1066** — the study headline's box-shadow pair: the identical rest stack, flat in diag54; same posture, same arc, on 967/968's plain shapes; clock restated on 11405's union with box-shadow .18s.
+- **1067/1068** — the work headline's box-shadow pair: its own rest stack (inset 0 1px 1px rgba(255,255,255,.55), 2px 3px 8px rgba(0,25,90,.45)) flat in diag54b; diag54c proved the title real and hit-testable (256x92, elementFromPoint returns the title). The blue drop deepens in its own register (.55/2px/5px/12px, .62/2px/2px/6px) on 995/996's plain shapes; clock restated on 11816's union with box-shadow .18s.
+- **1069/1070** — the news headline's text-shadow ladder: the ground held none at rest AND at band hover in diag54, stepping only at the press (6292's .55) — the hover rung was missing. The note's measures complete it (.5 at hover, 940's measure; the press firmed to .7, 941's measure, on 6292's own selector stated after it so position decides). No clock restate: 11381's union already carries text-shadow .18s.
+- **1071/1072** — the entry CTA button's box-shadow pair: the rest stack flat through both band states in diag54 while its breath stepped at 9630/9636. The halo blooms (0 0 18px rgba(255,176,0,.4)) at hover and seats (0 0 9px /.34, inset firmed to .18) at press, on 9630/9636's shapes, carrying `!important` over the base lock (see defect above). No clock restate: 4168's clock already carries box-shadow .16s.
+- **1073/1074** — the selected cell's box-shadow pair: `.pip-sb-sel` box-shadow none through both band states in diag54b while its breath stepped on the shared `.pip-sb-cell` pair. The sel is the statusbar's one boxed cell (its bar-mates are bare text), so it takes the bar's own inset ladder as inset 0 0 16px rgba(125,255,138,.12/.2), scoped to `.pip-sb-sel` alone; clock restated on that selector carrying 11908's union plus box-shadow .15s (after54 asserts the sb-name clock still has no box-shadow). Box-shadow does not compound over the sel's children — the batch-53 children kill was filter-specific and stands.
+- **1075/1076** — the tray clock's filter pair: `.pl-clock` filter none through both band states in diag54 while its tracking opened (.4/.55/.7px) and its press glow stepped. Brightness 1.06/1.1 on the clock family's own shapes (8709's hover, 8516's press; tray held out of hover on both rungs); clock restated on 8708's union with filter .18s. The tray itself stays killed (batch 49).
+- **1077/1078** — the gloss call button's box-shadow pair: box-shadow none through both band states in diag54b (hero-sub centre point) while its warmth stepped at 1029/1030. 0 4px 14px rgba(3,12,26,.35) at hover, 0 2px 7px rgba(3,12,26,.45) at press, on 1029/1030's guarded shapes. No clock restate: 1029's union already carries box-shadow .16s.
+- **1079/1080** — the gloss mail button's box-shadow pair: the same read, the same seat, on 1031/1032's guarded shapes.
+
+## Census kills
+
+Killed with mechanism: the session rows' box-shadow (no ground owned — a borderless, transparent text row in the session log; its glow family answers; the entry container owns a ground because it is a bordered box, the row is not); the term labels'/links' box-shadow (text takes grounds via text-shadow, and theirs already step; a box-shadow would box bare glyphs — the xp-btns i judgment); the tank-hint box-shadow (NOT flat — the census read was corrected by grep before pricing: the wrap family owns the channel at 1399/1583 hover and 5920 press, and the band-ground point sat outside `.tank-wrap`); the hero h1 filter (batch 49's hesitation kill stands, re-proven in after54c); the XP tray filter (batch 49's kill stands, re-proven in after54); the source sec-title box-shadow (no shadow register — none in every state; its glow family answers); the statusbar filter (container over the treated sb cells — compounding; its inset shadow family already steps); the counter-strip filter (container; its shadow family steps .18/.3/.38); the teletext term filter (container over the 1049–1052 pairs — compounding; its shadow family steps); the pip-row box-shadow (the inset ring is the fixed selection register — fixed furniture); the tank-glass box-shadow (the fixed inset shading stack — fixed furniture; its breath owns the gesture); the tank-frame box-shadow (the catch-light component already steps in-state — .28 → .22 → .5 blue, read in after54 as a control; the same mechanism that keeps the frame's border press rung closed); the gloss stat box-shadow (no ground owned — transparent and borderless; its breath owns the gesture); the doors body lines' box-shadow (a text block takes grounds, not box shadows — its ground was taken at 1057/1058); the screed and readout box-shadows (both already step — complete, read as controls); the xp-start (complete — both families step); the teletext sec-title/sec-note (ABSENT — no such elements in the band); the pip-tab own-state filter (queue item 1 — census/judgment only, ledgered). Batch-55 queue is written into POLISH_LOG.md's continuation state. Next pass: 1081.
+
+## Evidence
+
+| Suite / run | Result |
+|---|---|
+| polish-loop harness | 1632/0 (1587 + 45 new) |
+| harness2 | 249/0 |
+| harness3 | 41/0 (one randomized clip-order check failed on the first combined run, passed 41/0 on three consecutive re-runs — pre-existing flake, unrelated to this diff) |
+| home-polish | 29/29 |
+| bg | 61/61 |
+| tank | 11/11 |
+| work95 | 29/0 |
+| after54 run 1 (pre-repair draft) | 72 pass, 3 fail (the CTA lock defect ×2 + the term-label cycling read) |
+| after54 run 2 (final tree) | 72 pass, 3 fail (all three the gloss parked-pointer rest contamination) |
+| after54b (CTA pair post-repair + term-label range proof) | 10/10 |
+| after54c (gloss section, rests asserted unhovered in-sample) | 10/10 |
+
+Reduced motion: no new kill-list entries — every touched or restated clock already dies by its standing entry (entry p, the three sec-titles, the news title, the entry CTA btn, sb-sel, pl-clock, the gloss .btn), each asserted by the batch's harness check. After54's RM section proves eight of the touched clocks at none under emulation with 1063 applying instantly at band hover.
+
+Standing ledger unchanged: machines rows + medieval scraps focus families owner-gated; pass 287 closed (tagline); dead-selector cleanup and the study retag are their owners'; pass-366 layering is the device owner's call; the medieval .btn press item stays closed; the doors territory stays closed for the sheen/glow family while the sheen fix stands; the tank-frame border press rung and the fallout door filter both stay closed, each reopenable only on mechanism-overturning evidence; the tank-hint text-shadow ground stays closed (reopenable only if pl-hintshimmer stops filling its end state into the channel); the hint's box-shadow is not a queue item (the wrap family owns it, proven batch 54).
+
+## Ship record
+
+Pending — merge and live proof follow.
