@@ -1099,5 +1099,41 @@ ok("stamps seat deepens at the band press, guarded (pass 680)", css.includes(".e
 ok("no device-press rule on the pip entry (closure, batch 34)", !/\.pip-device:active \.pip-entry/.test(css));
 ok("batch-34 new clocks die under reduced motion", rm.includes("body.t-gloss .hero h1,body.t-gloss .era-source .readout .name{transition:none!important}"));
 
+/* ---------- batch 35: stat label band pair (queue head, dedicated read) + brutal strip-press wash (dedicated read) + pane title band pair (kill lifted on the off-device re-read) + stat src/figure band-hover steps + card line / fallout door line / title bar band pairs (guarded) + badge / quick-view band pairs (clock restates) + door button glow pair + terminal label band-press burn ---------- */
+ok("stat labels open on band hover, guarded (pass 681)", css.includes(".era-gloss:hover .stats .stat:not(:hover):not(:focus-visible) span:not(.src){letter-spacing:1.95px}"));
+ok("stat labels open further at the band press, guarded (pass 682)", css.includes(".era-gloss:active .stats .stat:not(:hover):not(:focus-visible) span:not(.src){letter-spacing:2.2px}"));
+ok("cells' paper deepens at the strip press, pressed cell held out (pass 683)", css.includes(".era-brutal .counter-strip:active .cell:not(:active){box-shadow:inset 0 0 0 999px rgba(0,0,0,.09)}"));
+ok("pane title opens on band hover (pass 684)", css.includes(".era-fallout:hover .pip-pane-title{letter-spacing:4.3px}")
+  && css.includes(".era-fallout .pip-pane-title{transition:color .15s ease,text-shadow .15s ease,letter-spacing .18s ease}"));
+ok("pane title opens further at the band press (pass 685)", css.includes(".era-fallout:active .pip-pane-title{letter-spacing:4.6px}"));
+ok("card rule opens on band hover, guarded (pass 686)", css.includes(".era-xp:hover .card:not(:hover) .line{letter-spacing:.2px}"));
+ok("card rule opens further at the band press, guarded (pass 687)", css.includes(".era-xp:active .card:not(:hover) .line{letter-spacing:.25px}"));
+ok("door line opens on band hover, guarded (pass 688)", css.includes(".era-fallout:hover .door:not(:hover) p{letter-spacing:.15px}"));
+ok("door line opens further at the band press, guarded (pass 689)", css.includes(".era-fallout:active .door:not(:hover) p{letter-spacing:.3px}"));
+ok("title bar opens on band hover, guarded (pass 690)", css.includes(".era-xp:hover .card:not(:hover) .xp-name{letter-spacing:.55px}"));
+ok("title bar opens further at the band press, guarded (pass 691)", css.includes(".era-xp:active .card:not(:hover) .xp-name{letter-spacing:.7px}"));
+ok("source line brightens on band hover, press scoped out (pass 692)", css.includes(".era-gloss:hover:not(:active) .stats .stat:not(:hover):not(:focus-visible) .src{color:rgba(255,255,255,.68)}"));
+ok("figure's burn wakes on band hover, press scoped out (pass 693)", css.includes(".era-gloss:hover:not(:active) .stats .stat:not(:hover):not(:focus-visible) b{text-shadow:0 1px 3px rgba(3,12,26,.65),0 0 16px rgba(3,12,26,.3),0 0 8px rgba(11,118,196,.22)}"));
+ok("card badge opens on band hover, guarded (pass 694)", css.includes(".era-xp:hover .card:not(:hover) .badge{letter-spacing:.65px}")
+  && css.includes(".era-xp .card .badge{transition:transform .18s ease,box-shadow .18s ease,color .18s ease,letter-spacing .18s ease}"));
+ok("badge opens further at the band press, guarded (pass 695)", css.includes(".era-xp:active .card:not(:hover) .badge{letter-spacing:.8px}"));
+ok("quick-view opens on band hover, guarded (pass 696)", css.includes(".era-xp:hover .card:not(:hover) .qv{letter-spacing:.25px}")
+  && css.includes(".era-xp .card .qv{transition:transform .15s ease,filter .15s ease,box-shadow .15s ease,border-color .15s ease,color .15s ease,letter-spacing .18s ease}"));
+ok("quick-view opens further at the band press, guarded (pass 697)", css.includes(".era-xp:active .card:not(:hover) .qv{letter-spacing:.45px}"));
+ok("door button's glow deepens on band hover, guarded (pass 698)", css.includes(".era-fallout:hover .door:not(:hover) .btn{box-shadow:0 0 16px rgba(255,176,0,.32),inset 0 0 8px rgba(255,176,0,.12)!important}"));
+ok("door button's glow deepens at the band press, guarded (pass 699)", css.includes(".era-fallout:active .door:not(:hover) .btn{box-shadow:0 0 20px rgba(255,176,0,.4),inset 0 0 8px rgba(255,176,0,.12)!important}"));
+ok("terminal label burns at the band press, rows held out (pass 700)", css.includes(".era-teletext:active .term li:not(:hover):not(:active) b{text-shadow:0 0 9px rgba(0,255,255,.55)}"));
+ok("batch-35 standing clocks die under reduced motion (labels, title, cells)", rm.includes("body.t-gloss .era-gloss .stats .stat span,")
+  && rm.includes("body.t-gloss .era-fallout .pip-pane-title,")
+  && rm.includes("body.t-gloss .era-brutal .cell,body.t-gloss .era-teletext .term,"));
+ok("batch-35 standing clocks die under reduced motion (cards, doors, terminal)", rm.includes("body.t-gloss .era-xp .card .line{transition:none!important}")
+  && rm.includes("body.t-gloss .era-fallout .door p,")
+  && rm.includes("body.t-gloss .era-xp .card .xp-name,body.t-gloss .era-teletext .term li b{transition:none!important}")
+  && rm.includes("body.t-gloss .era-xp .card .badge,")
+  && rm.includes("body.t-gloss .era-xp .card .qv,")
+  && rm.includes("body.t-gloss .era-fallout .door .btn,")
+  && rm.includes("body.t-gloss .era-gloss .stat .src,")
+  && rm.includes("body.t-gloss .era-gloss .stat b,"));
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
