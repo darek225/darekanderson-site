@@ -1413,5 +1413,49 @@ ok("batch-43 touched clocks die under reduced motion (session row/box, pane titl
   && rm.includes("body.t-gloss .era-teletext .term{transition:none!important}")
   && rm.includes("body.t-gloss .era-gloss .stat b,"));
 
+/* ---------- batch 44: fbadge tracking pair (queue head: flat .5px in diag44 from footer ground outside the term; tie check first — the .06em family (.72px at the proven 12px) stands on own hover, term hover/press, focus-within and the landing, so the band steps guard the term out and sit a rung under .72px; clock restated with letter-spacing) + rubber tracking pair (tie check vs 645 clean: shadow channel only; 7799/7806's guard shape) + tank hint tracking pair (judgment priced in the open: flat .4px at 12.5px, steps at the 859/860 proportion beside its two treated channels) + hero-sub tracking pair (the dedicated read: ground on the band itself, sub unhovered, .015em flat; 6609's plain shape, 6613's restate order) + readout row bar pair (judgment: the row owns one box-shadow idiom, pass 68's inset bar; the band step extends it on 284's guards — no new channel) + start hover single (press rung benched) + medieval stamp tracking pair (the ribbons' ladder on the page's other stamp) + six sec-head hover rungs (545/593/549/557/542/543 built press-only ladders in batch 28; diag44 proves the hover rung missing in all six; clocks already carry letter-spacing) + headline hover single (press rung benched). Kills: frame border press (750's recorded design — the press register is the catch-light's, 805/806 proven), rivets box-shadow, brutal cell border, strip tracking (no text of its own), kicker box-shadow ---------- */
+ok("fbadge clock restated in full with letter-spacing added (pass 861 clock)", css.includes(".era-teletext .fbadge{transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,letter-spacing .16s ease}"));
+ok("fbadges track out on band hover, term + landing + hovered badge stood down (pass 861)", css.includes(".era-teletext:not(:target):hover .term:not(:hover):not(:focus-within) .fbadge:not(:hover){letter-spacing:.6px}"));
+ok("fbadges open further at the band press, term press stood down (pass 862)", css.includes(".era-teletext:not(:target):active .term:not(:active):not(:focus-within) .fbadge:not(:hover):not(:active){letter-spacing:.68px}"));
+ok("no unguarded band letter-spacing rule on the fbadges (the .06em term family stays sovereign)", !/\.era-teletext:(?:hover|active) \.fbadge[^{]*\{[^}]*letter-spacing/.test(css));
+ok("rubber clock restated in full with letter-spacing added (pass 863 clock)", css.includes(".era-xp .card .rubber{transition:text-shadow .18s ease,letter-spacing .18s ease}"));
+ok("ribbon stamps track out on band hover, worked card held out (pass 863)", css.includes(".era-xp:hover .card:not(:hover) .rubber{letter-spacing:1.15px}"));
+ok("ribbon stamps open further at the band press (pass 864)", css.includes(".era-xp:active .card:not(:hover) .rubber{letter-spacing:1.3px}"));
+ok("tank hint clock restated in full with letter-spacing added (pass 865 clock)", css.includes(".tank-hint{transition:background .3s ease,border-color .45s ease,color .3s ease,opacity .3s ease,letter-spacing .3s ease}"));
+ok("tank hint tracks out on band hover on 797's shape (pass 865)", css.includes(".era-aero:hover .tank-wrap:not(:hover) .tank-hint{letter-spacing:.55px}"));
+ok("tank hint opens further at the band press on 798's shape (pass 866)", css.includes(".era-aero:active .tank-wrap:not(:hover):not(:active) .tank-hint{letter-spacing:.7px}"));
+ok("hero-sub clock restated in full with letter-spacing added (pass 867 clock)", css.includes(".era-gloss .hero-sub{transition:text-shadow .2s ease,letter-spacing .2s ease}"));
+ok("hero sub tracks out on band hover on 6609's plain shape (pass 867)", css.includes(".era-gloss:hover .hero-sub{letter-spacing:.4px}"));
+ok("hero sub opens further at the band press, stated after the hover rung (pass 868)", css.includes(".era-gloss:active .hero-sub{letter-spacing:.55px}"));
+ok("readout rows take the faint bar on band hover on 284's guards (pass 869)", css.includes(".era-source:hover:not(:target) .readout .row:not(:hover){box-shadow:inset 3px 0 0 rgba(255,102,0,.3)}"));
+ok("readout rows' bar deepens at the band press (pass 870)", css.includes(".era-source:active:not(:target) .readout .row:not(:hover):not(:active){box-shadow:inset 3px 0 0 rgba(255,102,0,.5)}"));
+ok("no non-inset band box-shadow on the readout rows (68's idiom only, no invented block shadow)", !/\.era-source:(?:hover|active)[^{]*\.row[^{]*\{box-shadow:0/.test(css));
+ok("start clock restated in full with letter-spacing added (pass 871 clock)", css.includes(".era-xp .xp-start{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease,letter-spacing .18s ease}"));
+ok("start word tracks out on band hover, hover rung only (pass 871)", css.includes(".era-xp:hover .xp-start{letter-spacing:.55px}"));
+ok("medieval stamp clock restated in full with letter-spacing added (pass 872 clock)", css.includes(".era-medieval .stamp{transition:transform .3s ease,box-shadow .3s ease,text-shadow .18s ease,letter-spacing .18s ease}"));
+ok("medieval stamp tracks out on band hover on 748's shape (pass 872)", css.includes(".era-medieval:hover .stamp{letter-spacing:1.15px}"));
+ok("medieval stamp opens further at the band press (pass 873)", css.includes(".era-medieval:active .stamp{letter-spacing:1.3px}"));
+ok("machines title takes its hover rung under 545's press (pass 874)", css.includes(".era-source:hover:not(:active) .sec-title{letter-spacing:.7px}"));
+ok("machines note takes its hover rung under 593's press (pass 875)", css.includes(".era-source:hover:not(:active) .sec-note{letter-spacing:.15px}"));
+ok("study title takes its hover rung under 549's press (pass 876)", css.includes(".era-medieval:hover:not(:active) .sec-title{letter-spacing:.75px}"));
+ok("study note takes its hover rung under 557's press (pass 877)", css.includes(".era-medieval:hover:not(:active) .sec-note{letter-spacing:.18px}"));
+ok("fallout title takes its hover rung under 542's press (pass 878)", css.includes(".era-fallout:hover:not(:active) .sec-title{letter-spacing:.8px}"));
+ok("fallout note takes its hover rung under 543's press (pass 879)", css.includes(".era-fallout:hover:not(:active) .sec-note{letter-spacing:.25px}"));
+ok("headline widens a step on band hover, hover rung only (pass 880)", css.includes(".era-gloss:hover h1{letter-spacing:1.05px}"));
+ok("batch-44 touched clocks die under reduced motion (fbadge, rubber, hint, hero-sub, row, start, stamp, six sec-heads, h1)", rm.includes("body.t-gloss .era-teletext .fbadge,")
+  && rm.includes("body.t-gloss .era-xp .card .rubber,")
+  && rm.includes(".tank-wrap,.kit-top nav a,.tank-hint,")
+  && rm.includes("body.t-gloss .era-gloss .hero-sub,")
+  && rm.includes("body.t-gloss .era-source .readout .row,")
+  && rm.includes("body.t-gloss .era-xp .xp-start,")
+  && rm.includes("body.t-gloss .era-medieval .stamp,")
+  && rm.includes("body.t-gloss .era-source .sec-title,")
+  && rm.includes("body.t-gloss .era-medieval .sec-title,")
+  && rm.includes("body.t-gloss .era-fallout .sec-title,")
+  && rm.includes("body.t-gloss .era-source .sec-note,")
+  && rm.includes("body.t-gloss .era-medieval .sec-note,")
+  && rm.includes("body.t-gloss .era-fallout .sec-note,")
+  && rm.includes("body.t-gloss .hero h1,"));
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
