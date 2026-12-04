@@ -9250,3 +9250,376 @@ instantly.
       sweeps, press feel, the swap
       flash's feel on a real click,
       live deck behaviour.
+
+## Batch 34 — passes 661–680
+
+Method: dedicated diags first for
+every queue head (rig
+~/workspace/.plprobe34: diag34 for
+the card titles / reroll focus /
+h1 / pip entry; diag34b for the
+reroll Tab walk and the pip
+re-probe; census34 H1–H15 and
+census34b J1–J8 for the fresh
+bench; census34c for the three
+reads census34b lost when the VM
+restart killed its browser after
+J8), then AFTER proof on the
+edited tree (after34 45 pass /
+5 fail, all five failures the
+rig's own engagement mechanics —
+the Tab walk's contaminated start,
+two press points gone stale or
+off-viewport — each re-proven
+with the corrected method in
+after34b 10/10), all in production
+computed styles, settled reads
+with frames pumped, every press
+proof retried on verified
+engagement, guard controls
+asserted in-sample throughout.
+No pass was taken on a guessed
+selector or an unproven mechanism.
+The medieval .btn press item was
+NOT reopened — it stays closed.
+
+Queue verdicts:
+
+1. Card titles at band states —
+   DONE as a pair (661/662). The
+   dedicated read corrected the
+   queue's estimate: the titles
+   measure 21px at weight 900 (not
+   30px), all eleven at the link
+   blue the skins own, flat at band
+   hover and the verified band
+   press in every channel, guards
+   clean on three sampled titles
+   (0, 5, 10) read from the sec-head
+   ground. They answer in tracking
+   (.5px / .8px), ink left to the
+   skins. The clock restate stands
+   on the card-press pass's base
+   rule as the full union.
+
+2. The reroll at :focus-visible —
+   DONE as a proven step (663).
+   diag34's 70-tab walk missed it
+   (focus started contaminated);
+   diag34b's fresh walk lands on
+   the button at tab 24 and reads
+   it with the hand off: pass 141's
+   rim fires in full, the white
+   glow joins the depth pair, but
+   tracking held its resting .8px
+   while hover takes 1.05px (610).
+   The keyboard takes the hover's
+   measure, guarded :not(:active)
+   so 611's press keeps the last
+   word during a keyboard press.
+
+3. The hero h1 at band press —
+   JUDGED AND TAKEN as a single
+   press step (664). The fresh read
+   (diag34 C) re-proved F16's flat:
+   the depth pair held at rest,
+   band hover, the verified band
+   press, and the h1's own hover.
+   No hover step — the hand is over
+   the hero near-constantly, and a
+   hover change would be noise.
+   The press is the deliberate
+   gesture, the same press the
+   android answers; the headline
+   settles with it, its pair
+   deepened (.55/12px/.35/40px to
+   .7/16px/.45/48px). Fresh clock,
+   RM-killed. after34 re-proved
+   the hover holding the rest pair
+   beside the press step.
+
+4. The pip-entry at device press —
+   CLOSED, proven on a visible
+   entry. census34c D3 (and the
+   after34b re-proof on the edited
+   tree): the DATA tab clicked, a
+   visible entry read at rest, the
+   press landed on the status bar
+   (device ground, device :active
+   verified, the entry's own
+   :hover/:active false in-sample)
+   — the entry held byte-identical
+   flat in every channel while the
+   control, the pip list's inset
+   glow, stepped .16/18px to
+   .24/26px beside it. The gesture
+   is real and the list answers
+   it; the entry takes nothing.
+   The harness now carries a
+   negative check that no
+   device-press rule targets the
+   entry. (diag34's first attempt
+   and diag34b's both failed
+   mechanically — hidden-pane
+   entries at 0x0, a status-bar
+   point taken before its scroll —
+   and are recorded as rig misses,
+   not evidence.)
+
+Bench (from census34/34b/34c):
+door titles pair (665/666 — H2:
+24px Tahoma 900, flat in every
+channel; the clock restate stands
+on the 1679 union), readout
+values pair (667/668 — H3: flat;
+the 6587 clock already carries
+tracking), readout names pair
+(669/670 — H4: .4px held through
+both band states; fresh clock),
+medieval stamp seat pair
+(671/672 — H8: glyphs bare in
+every band state, transform the
+wobble's and untouched; 645's
+seat register at band hover, a
+step deeper at press; the clock
+restate stands on the 1069
+union), door body text pair
+(673/674 — H10: 13.5px, flat;
+its press family is the drawer's
+padding, not its letters; the
+clock restate stands on pass
+82's union, on p:last-of-type),
+scrap heading halo pair
+(675/676 — J1: ink held in every
+band state; guarded to unhovered
+scraps, the hovered scrap's own
+deepened ink re-proven as the
+control), card art band pair
+(677/678 — H1: filter none
+through both band states; a
+gentler grade than pass 8's,
+filter only, no scale, guarded
+:not(:hover):not(:focus-within),
+pass 8's hover grade re-proven
+above it), rubber band pair
+(679/680 — J3: stamps bare at
+band states, 645's seat re-proven
+at card hover beside them;
+guarded :not(:hover)).
+
+Census kills: pane title at band
+states (H5 — its press steps
+through the device family, its
+hover is its own at 502; no clean
+channel of its own), teletext
+prompt (H7 — steps at band hover
+and press already), card body
+text (H9 — tracking steps
+.5/.75/1 already), source blink
+(H11 — its glow steps at band
+hover and press), sb count and
+sb name (H12/H13 — the device
+family fires under the band aim;
+treated), screed paragraph and
+headline (F13/J4 — treated; J4's
+aim lands on the screed itself),
+source sec-note (J2 — brightens
+at band hover, whites with a
+glow at press; treated), door /
+term / readout boxes (J5/J7/J8 —
+the band aim lands on the
+containers themselves and their
+own shadows step; treated through
+their own states), brutal cell
+box at band press (H15 — the
+band-hover wash holds at press;
+the wash is pass 128's ground and
+516's rescope stands — benched,
+not taken), teletext alt (H14 —
+selector miss, no such element),
+fbadge at band press (census34
+H6 — its tracking sits at the
+term family's uniform .06em in
+every engaged state, five rules
+deep; a deviating press step
+would break the register —
+killed on the mechanism).
+
+Evidence discipline: after34 ran
+45/50. The five failures were
+the rig, diagnosed not weakened:
+the reroll walk started from a
+focus the release-off click had
+moved (diag34b's fresh walk hits
+tab 24); the second doors press
+would not engage after the first
+band sequence (re-proven by the
+re-aim method 666 itself used);
+the closure's status-bar point
+was read after the DATA-tab
+click had scrolled it below the
+viewport (y 920 of 900 — the
+device is re-aimed after the
+click in after34b, the point
+fresh at y 787). after34b ran
+10/10 on the same edited tree.
+census34b's browser died in a VM
+restart after J8; its three
+remaining reads were re-run as
+census34c rather than assumed.
+
+Passes:
+- 661 PROVEN — card titles at
+  band hover: letter-spacing
+  normal to .5px; the clock
+  restate on the card-press base
+  rule adds letter-spacing to
+  its union.
+- 662 PROVEN — titles at the
+  band press: to .8px.
+- 663 PROVEN — reroll at
+  :focus-visible (not :active):
+  letter-spacing .8px to 1.05px,
+  the hover's measure (610);
+  141's rim re-proven firing
+  beside it.
+- 664 PROVEN — hero h1 at the
+  band press: the depth pair
+  restated deepened, rgba(3,12,26,
+  .7) 0 2px 16px over rgba(3,12,26,
+  .45) 0 0 48px; fresh clock.
+  Band hover re-proven holding
+  the rest pair.
+- 665 PROVEN — door titles at
+  band hover: letter-spacing
+  normal to .35px; the clock
+  restate on the 1679 rule adds
+  letter-spacing to its union.
+- 666 PROVEN — door titles at
+  the band press: to .6px.
+- 667 PROVEN — readout values at
+  band hover: letter-spacing
+  normal to .3px; the clock at
+  6587 carries it.
+- 668 PROVEN — values at the
+  band press: to .55px.
+- 669 PROVEN — readout names at
+  band hover: letter-spacing
+  .4px to .55px; fresh clock.
+- 670 PROVEN — names at the band
+  press: to .7px.
+- 671 PROVEN — medieval stamp at
+  band hover: text-shadow none to
+  0 1px 0 rgba(90,10,0,.45),
+  645's seat register; the clock
+  restate on the 1069 rule adds
+  text-shadow to its union.
+- 672 PROVEN — stamp at the band
+  press: the seat to
+  rgba(90,10,0,.65).
+- 673 PROVEN — door body text at
+  band hover: letter-spacing
+  normal to .3px; the clock
+  restate on pass 82's rule adds
+  letter-spacing to its union.
+- 674 PROVEN — door text at the
+  band press: to .5px (engagement
+  re-proven in after34b).
+- 675 PROVEN — scrap headings at
+  band hover (scraps the hand is
+  not on): text-shadow none to
+  0 0 8px rgba(124,45,18,.28);
+  the clock at 6867 carries it.
+- 676 PROVEN — headings at the
+  band press (same guard): to
+  0 0 10px rgba(124,45,18,.42).
+- 677 PROVEN — card art at band
+  hover (cards the hand is not on
+  and the keyboard is not in):
+  filter none to saturate(1.05)
+  contrast(1.015); pass 8's clock
+  carries it, pass 8's hover
+  grade re-proven above it.
+- 678 PROVEN — art at the band
+  press (same guards): to
+  saturate(1.08) contrast(1.02).
+- 679 PROVEN — rubber stamps at
+  band hover (cards the hand is
+  not on): text-shadow none to
+  0 1px 0 rgba(90,10,0,.45),
+  645's seat; its clock carries
+  it.
+- 680 PROVEN — stamps at the
+  band press (same guard): the
+  seat to rgba(90,10,0,.6).
+
+Reduced motion: two selectors
+joined the kill list on fresh
+entries (hero h1, readout name);
+the rest ride standing entries
+(card h3 a, door h2 a, readout
+val, stamp, door p:last-of-type,
+scrap h3, reroll, card art img,
+rubber — each verified present in
+the block). RM-emulated reads in
+after34 prove the h1 and name
+clocks at 0s, the standing title
+and stamp clocks at 0s, the
+title's band-hover opening
+applying instantly, and the h1's
+band-press settle applying
+instantly.
+
+## Continuation state — after batch 34
+- Next pass number: 681.
+- Batch 35 candidate queue, ranked:
+  1. Gloss stat labels at band
+     states — census34c J6: flat
+     in every channel (tracking
+     1.75px held, depth pair held)
+     at band hover and the verified
+     band press; a tracking pair
+     at the label's own measures
+     (1.95px / 2.2px, the family
+     register), the figure and
+     .src guards from 655/656/
+     572 respected.
+  2. Brutal cell box at the band
+     press — census34 H15: the
+     band-hover wash (pass 128's
+     inset) holds at press; a
+     dedicated read decides
+     whether a press channel
+     exists that does not fight
+     516's rescope.
+  3. Fallout pane title at band
+     hover, re-read from ground
+     off the device (census34 H5's
+     aim landed on the device, so
+     its "band hover" was device
+     hover) — proven channel or
+     the kill stands.
+  4. Machines/scrap focus families —
+     still owner-gated, ledgered
+     specs stand.
+  5. Pass 287 — tagline-gated.
+  6. Dead-selector cleanup with the
+     sheets' owners (web2:451
+     excluded — alive).
+  7. study.html retag — the study
+     lane's.
+  8. The era-doors .no bar and door
+     cards' headings stay closed
+     territory while the sheen fix
+     stands.
+  9. The Pip-Boy tab press layering
+     (pass 366 vs pipboy.css load
+     order) — the device owner's
+     call, ledgered since batch 24.
+  10. The burst stays dead while
+     xmb-ui.css:136 stands.
+  11. Lived checks remain Darek's:
+     true 390px widths, real mouse
+     sweeps, press feel, the swap
+     flash's feel on a real click,
+     live deck behaviour.
