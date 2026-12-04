@@ -19570,3 +19570,390 @@ rig scripts and outputs are kept in
       sweeps, press feel, the swap
       flash's feel on a real click,
       live deck behaviour.
+
+## Batch 60 — passes 1181–1200
+
+Method: diag60, the full census on diag59's
+selectors plus batch-60 extras (gradient-image
+reads for every priced ground, the xp title-bar
+construction read, statusbar cell geometry for
+the name and sel cells, the body-copy separating
+read, sec-note box reads), then diag60b for the
+focused confirms (computed winning clocks for all
+ten targets, centre-point own-state ground reads
+with engagement asserted in-sample, the brutal
+cell's inversion re-proved). Every candidate was
+priced against the full kill ledger before
+drafting, and every taken channel was grepped for
+keyframe ownership and !important locks across
+all sheets. after60 ran clean on the first run
+(57/0). One harness failure mid-batch, diagnosed
+and repaired without narrowing any check: the
+w95-b's new RM kill-list entry was first inserted
+inside an existing RM group line, which broke
+batch 50's exact-string RM check; the entry now
+stands as its own rule at the block's end (an
+addition only — no prior entry reworded, no check
+changed for it; the batch-60 RM check asserts the
+standalone form). All rig scripts and outputs are
+kept in ~/workspace/polish-b60/.
+
+Queue item 1 (pip-tab own-state filter) stayed
+census/judgment only, per the queue: batch 54's
+census stands; the pass-366 layering stays the
+device owner's call — no pair written, none
+priced.
+
+Queue item 2 — the fallout door h3's ground:
+TAKEN (1181/1182). Diag60 (ITEMS pane, device
+held out): transparent flat through both band
+states while its breath pair (1087/1088) and
+tracking pair stepped. bgimg60 separates the
+channels: the h3's backgroundImage is the 2px
+underline gradient at background-size 0% 2px
+(the growing rule under the heading), not a
+surface — the ground paints the heading's box
+behind the rule, no phantom. A leaf heading on
+the treated door (ground pair 1141/1142), priced
+on the pane-title posture. The closed door-h3
+text-shadow item (batch 56) is a different
+channel; the closure is untouched.
+
+Queue item 3 — the sb-name and sb-sel grounds:
+TAKEN (1183–1186). sbbox60 extends the batch-59
+geometry proof to both cells: the name is a
+block flex item 116x24, the sel 336x24 — a
+ground paints the whole cell. Both held
+transparent flat through both band states
+(name's glow pair 9049/9058 and tracking pair
+stepping; the sel's inset shadow pair
+12871/12880 stepping — the shadow family
+counted first, per the queue, and the pair
+steps the ground only). Diag60b holds both
+flat at the device's own hover. The sel's
+children (sel name, sel no) take no ground:
+the cell's ground owns the surface — kill
+ledgered below.
+
+Queue item 4 — the body-copy grounds, one
+family item: KILLED in full, on the separating
+read the queue demanded. copybox60 reads all
+three copies (pip-entry p, fallout door p,
+teletext term p — plus the xp card p and the
+screed p as family witnesses) with zero
+padding, no own surface, and a parent box
+whose ground pair already steps beneath them
+(the pip-entry's own wash pair .04/.06, the
+door's 1141/1142, the term's 1155/1156). No
+read separates a copy block from its box; the
+readout-text kill (batch 59) governs. The
+family joins the ledger below.
+
+Queue item 5 — the xp name's ground: KILLED on
+the construction read, and the card's ground
+channel settled elsewhere (1195/1196).
+bgimg60 + xpbar60: the xp-bar's surface is its
+opaque XP gradient image — the bar's own
+backgroundColor is a phantom under it (kill),
+and the name is a flex box 486x20 painting a
+sub-rectangle over that gradient inside the
+568x29 bar, so a name ground would double-
+answer the bar's surface on a patch (kill).
+The xp sec-title carries the same gradient —
+its ground is a phantom too (kill). The
+card's flat ground channel is the index's:
+transparent flat, no image over it, its glow,
+tracking and filter pairs stepping, flat at
+the card's own hover (diag60b) — TAKEN
+(1195/1196).
+
+Queue item 6 — the sec-note grounds: the test
+case TAKEN (1197/1198, the news note only).
+notebox60 reads the notes as block lines
+(180x20 news); the news note held transparent
+flat through both band states while its
+colour, tracking, glow and filter pairs
+stepped, and it takes the news sec-title's
+own measures (1173/1174). No family claim is
+made: the source, xp, medieval and fallout
+notes stay unpriced and queued for batch 61,
+each to be priced on its own band's read.
+
+Four further ground pairs landed on the
+census's flat channels:
+
+- The pip list's ground (1187/1188): rgb(13,
+  24,13) flat through both band states while
+  its inset shadow pair (13307/13314)
+  stepped, flat at the device's own hover,
+  no image over it. A box that owns its
+  ground; it takes the session box's own
+  ground measures (17,30,17)/(21,36,21).
+- The w95 buttons' band ground (1189/1190):
+  rgb(192,192,192) flat through both band
+  states; diag60b's centre-point read holds
+  the door states owned by the early pair
+  (3622's #d6d6d6 at door hover), so the band
+  rung is written under that value
+  (199/205) with the worked door held out.
+  3621's clock already carries background
+  .15s; the button joins the RM kill list
+  this batch with its own entry.
+- The brutal cells' ground (1191/1192):
+  white flat through both band states;
+  bgimg60 separates the ruled-line gradient
+  (transparent bands — the ground shows
+  between the rules, no phantom). The cell's
+  own hover is its pass-16 inversion (#000),
+  re-proved at the centre point in diag60b
+  and held out on both rungs.
+- The counter strip's ground (1199/1200):
+  white flat while its shadow pair
+  (7168/7176) stepped; the sheet the cells
+  sit on, tinted one step behind the cells'
+  pair so sheet and cells read as one
+  warming surface.
+
+One candidate priced and killed on AA: the
+teletext prompt's ground. Its blue ink reads
+4.40:1 at rest over the term's black (a
+pre-existing rest value); any designer-
+visible wash over the stepped term ground
+(1155/1156) drops it — the priced cyan wash
+computed 3.92:1 / 3.47:1. The channel is
+unpriceable at visible steps and joins the
+ledger below.
+
+Passes, in order: 1181/1182 door h3 ground
+(rgba(125,255,138,.05/.08) on 1087/1088's
+shapes; clock restated with background-color
+.18s); 1183/1184 sb-name ground (rgba(255,
+176,0,.05/.08) on 9049/9058's shapes; clock
+restated); 1185/1186 sb-sel ground (rgba(125,
+255,138,.05/.08) on 12871/12880's shapes;
+clock restated); 1187/1188 pip-list ground
+(rgb(17,30,17)/rgb(21,36,21) on 13307/13314's
+shapes; clock restated); 1189/1190 w95-b band
+ground (rgb(199,199,199)/rgb(205,205,205),
+new band shapes under 3622's door pair; no
+restate); 1191/1192 brutal cell ground
+(rgb(245,241,230)/rgb(236,229,208) on
+728/729's shapes; no restate, the computed
+clock already carries background-color);
+1193/1194 stamp ground (rgba(190,140,60,
+.1/.16) !important over pass3.css:447's lock
+at higher specificity, on 8603/8611's shapes;
+clock restated; its keyframes named clear —
+alive-stampin and p3-stampin own transform/
+opacity only); 1195/1196 xp idx ground
+(rgba(37,107,30,.06/.1) on 9493/9500's
+shapes; clock restated); 1197/1198 news
+sec-note ground (rgba(245,164,0,.08/.12) on
+the plain band shape; clock restated);
+1199/1200 counter-strip ground (rgb(250,248,
+243)/rgb(245,241,230) on 7168/7176's shapes;
+clock restated at the shadow pair's .25s).
+
+Evidence: polish-loop harness 1899/0 (1855 +
+44 new), harness2 249/0, harness3 41/0,
+home-polish 29/29, bg 61/61, tank 11/11,
+work95 29/0, after60 57/0 (first run clean).
+AA computed in after60 from the proven
+values: door h3 12.4:1, sb-name 9.66:1,
+pip-list 13.59:1 / 12.77:1, stamp 7.59:1 /
+7.25:1, idx 5.63:1 / 5.34:1, news note
+6.63:1 / 8.49:1, cell 18.61:1 / 16.69:1.
+Reduced motion: nine of the ten touched
+elements already sat on the kill list; the
+w95-b joins it with its own entry this
+batch; after60's RM section asserts all ten
+clocks read transition:none under emulation.
+
+## Continuation state — after batch 60
+
+- Next pass number: 1201.
+
+- Standing proof methods, added this batch:
+  (1) The RM-list addition discipline: a
+  newly touched element not yet on the kill
+  list joins it as its OWN rule at the
+  block's end — never inserted inside an
+  existing group line, because older batches'
+  harness checks assert those group lines as
+  exact strings (batch 60's first insertion
+  broke batch 50's check and was moved).
+  (2) The AA pre-price: a ground candidate
+  whose ink already sits near the floor at
+  rest is computed BEFORE drafting — a wash
+  over a stepped dark ground only lowers a
+  dark-on-light ratio or raises a
+  light-on-dark one; the prompt kill was
+  priced and rejected on arithmetic, not on
+  a drafted rule. All prior standing methods
+  carry forward unchanged.
+
+- New kills ledgered batch 60: the body-copy
+  ground family (pip-entry p, fallout door
+  p, teletext term p, and by the same read
+  the xp card p and the screed p — parent
+  grounds own the surfaces, no separating
+  read exists); the xp name's ground
+  (sub-rectangle over the bar's opaque
+  gradient — the bar's surface double-
+  answered); the xp-bar's ground and the xp
+  sec-title's ground (gradient phantoms —
+  backgroundColor under the opaque XP
+  gradient image); the sb-sel children's
+  grounds (the cell's ground owns the
+  surface); the teletext prompt's ground
+  (AA — priced wash drops its ink from a
+  4.40:1 rest to 3.92:1 / 3.47:1).
+
+- Batch 61 candidate queue, ranked:
+
+  1. The pip-tab own-state filter —
+     still the device owner's item
+     (pass-366 territory), census/
+     judgment only unless the owner
+     rules; batch 54's census stands.
+     Do not price as a band pair.
+
+  2. The remaining sec-note grounds —
+     the source, xp, medieval and
+     fallout notes, each unpriced:
+     transparent flat everywhere in
+     diag60. Batch 60's news test case
+     landed; price each remaining note
+     on its own band's read (its ink
+     pair's direction first — the
+     fallout note's ink lightens on its
+     steps, the xp note sits over the
+     band's blue ground), no family
+     claim until each is read.
+
+  3. The doors door p ground — read
+     flat in diag60's doors census but
+     not priced (it was not in batch
+     60's queue item 4, whose family
+     was the fallout/data/teletext
+     copies). The body-copy kill's read
+     covers its construction (zero
+     padding, the card's ground beneath
+     it); enter only to confirm the
+     kill on its own band's read, or
+     on a separating read if one
+     appears.
+
+  4. The tank-frame and tank-wrap
+     grounds — unpriced: transparent
+     flat in diag60. The frame's border
+     press rung and box-shadow stay
+     closed (ledgered); the ground is a
+     different channel, but the wrap is
+     a groundless container over the
+     glass and the frame is furniture
+     around the live canvas — price
+     only on a read that separates the
+     frame's own surface from the
+     canvas view.
+
+  5. The medieval entry-no ground —
+     unpriced: transparent flat in
+     diag60. The scraps' focus families
+     stay owner-gated; the ground is a
+     different channel — price against
+     the scrap's own ground pair first.
+
+  6. Machines/scrap focus families —
+     still owner-gated, ledgered
+     specs stand.
+
+  7. Pass 287 — tagline-gated.
+
+  8. Dead-selector cleanup with the
+     sheets' owners (web2:451
+     excluded — alive).
+
+  9. study.html retag — the study
+     lane's.
+
+  10. The era-doors .no bar and door
+      cards' headings stay closed
+      territory for the sheen/glow
+      family while the sheen fix
+      stands; the .no filter breath
+      stays unpriced under the same
+      closure.
+
+  11. The Pip-Boy tab press layering
+      (pass 366 vs pipboy.css load
+      order) — the device owner's
+      call, ledgered since batch 24.
+
+  12. The burst stays dead while
+      xmb-ui.css:136 stands.
+
+  13. The medieval .btn own-press
+      item stays closed as
+      rig-unprovable.
+
+  14. The tank-frame border press
+      rung stays CLOSED (killed
+      batches 44 and 48, re-proven
+      every batch since by its sibling
+      mechanism): it re-enters a queue
+      only on evidence that overturns
+      the mechanism.
+
+  15. The fallout door filter stays
+      CLOSED (killed batch 49,
+      re-proven batches 52, 53, 54).
+
+  16. The tank-hint text-shadow
+      ground stays CLOSED (killed
+      batch 53).
+
+  17. The hero h1 text-shadow hover
+      rung stays CLOSED (killed
+      batch 55 on pass 664's
+      mechanism).
+
+  18. The door h3 text-shadow band
+      rung stays CLOSED (killed
+      batch 56). (Batch 60's 1181/1182
+      pair is the h3's GROUND — a
+      different channel; the closure
+      is untouched.)
+
+  19. Batch 57's closures stand: the
+      door buttons' text-shadow band
+      rung, the tank-glass box-shadow,
+      the source readout filter.
+
+  20. Batch 58's judgment kills stand:
+      the pip-sb-sel letter-spacing,
+      the source row's letter-spacing
+      and color, the news screed's
+      letter-spacing, the xp card's
+      background, the doors door card's
+      letter-spacing.
+
+  21. Batch 59's kills stand: the
+      pip-readout-text ground, the
+      source row name/val grounds, the
+      tank-glass background, the six
+      gradient phantoms, the pip-row
+      ground, the groundless containers.
+
+  22. Batch 60's kills stand (above):
+      the body-copy ground family, the
+      xp name ground, the xp-bar and
+      xp sec-title gradient phantoms,
+      the sb-sel children's grounds,
+      the teletext prompt ground (AA).
+
+  23. Lived checks remain Darek's:
+      true 390px widths, real mouse
+      sweeps, press feel, the swap
+      flash's feel on a real click,
+      live deck behaviour.

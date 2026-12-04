@@ -14284,6 +14284,316 @@ body.t-gloss .era-aero:hover .tank-wrap:not(:hover) .tank-hint{background-color:
    channels. */
 body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active) .tank-hint{background-color:rgba(190,233,255,.55)}
 
+/* ===== PASS 1181 — the fallout door heading gains its ground on band hover =====
+   Batch 60 queue item 2. Diag60 (ITEMS pane,
+   band ground on the sec-head, device held
+   out): the door h3's backgroundColor held
+   transparent through both band states while
+   its breath pair (1087/1088) and tracking
+   pair stepped. bgimg60 separates the
+   channels: its backgroundImage is the 2px
+   underline gradient (background-size 0% 2px
+   at rest, the growing rule under the
+   heading), not a surface — a ground paints
+   the heading's box behind the rule, no
+   phantom. A leaf heading on the treated
+   door (whose ground pair is 1141/1142),
+   priced on the pane-title posture: the
+   phosphor wash wakes at rgba(125,255,138,
+   .05) as the band wakes, on 1087's band
+   shape (the door held out). The closed
+   door-h3 text-shadow item (batch 56) is a
+   different channel and stays closed; the
+   fringe stack is untouched. Clock restated
+   on 1087's selector with background-color
+   .18s added. Ink AA 12.4:1 composited over
+   the door's ground (after60). */
+body.t-gloss .era-fallout .door h3{transition:background-size .3s ease,color .3s ease,text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,background-color .18s ease}
+body.t-gloss .era-fallout:hover .door:not(:hover) h3{background-color:rgba(125,255,138,.05)}
+
+/* ===== PASS 1182 — the door heading's ground deepens at the band press =====
+   Pass 1181's press step: the wash deepens to
+   .08 while the hand is down on the band, on
+   1088's press shape (guard count matches
+   1181's, as 1088's matches 1087's). */
+body.t-gloss .era-fallout:active .door:not(:hover) h3{background-color:rgba(125,255,138,.08)}
+
+/* ===== PASS 1183 — the status name cell gains its ground on band hover =====
+   Batch 60 queue item 3, first sibling of the
+   batch-59 cell settlement. sbbox60 holds
+   the geometry proof for the name cell too:
+   a block flex item, 116x24 — a ground
+   paints the whole cell, not a glyph patch.
+   Diag60 (STAT pane, device held out): its
+   backgroundColor held transparent through
+   both band states while its glow pair
+   (9049/9058) and tracking pair stepped;
+   diag60b holds it flat at the device's own
+   hover too. The amber cell takes an amber
+   wash, rgba(255,176,0,.05), on 9049's
+   device-held-out shape, inside the status
+   bar whose own ground pair (1127/1128)
+   steps beneath it. Clock restated with
+   background-color .15s added. Amber ink AA
+   9.66:1 composited (after60). */
+body.t-gloss .era-fallout .pip-sb-name{transition:text-shadow .15s ease,letter-spacing .15s ease,filter .15s ease,background-color .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-sb-name{background-color:rgba(255,176,0,.05)}
+
+/* ===== PASS 1184 — the status name cell's ground deepens at the band press =====
+   Pass 1183's press step: the wash deepens
+   to .08 while the hand is down on the band,
+   on 9058's press shape (guard count matches
+   1183's). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-sb-name{background-color:rgba(255,176,0,.08)}
+
+/* ===== PASS 1185 — the status selection cell gains its ground on band hover =====
+   Batch 60 queue item 3, second sibling.
+   sbbox60: the sel cell is a block flex item,
+   336x24 — the ground paints the cell.
+   Diag60: its backgroundColor held
+   transparent through both band states while
+   its inset shadow pair (12871/12880)
+   stepped — the shadow family counted first,
+   per the queue: an inset glow inside the
+   cell and a ground under it are different
+   axes, and the pair steps the ground only.
+   Diag60b holds the ground flat at the
+   device's own hover. The wash wakes at
+   rgba(125,255,138,.05) on 12871's
+   device-held-out shape; its children (the
+   sel name and no) take no ground of their
+   own — the cell's ground owns the surface
+   (kill ledgered in the log). Clock restated
+   on 12870's selector with background-color
+   .15s added. Pale ink AA holds (after60). */
+body.t-gloss .era-fallout .pip-sb-sel{transition:text-shadow .15s ease,letter-spacing .15s ease,filter .15s ease,box-shadow .15s ease,background-color .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-sb-sel{background-color:rgba(125,255,138,.05)}
+
+/* ===== PASS 1186 — the selection cell's ground deepens at the band press =====
+   Pass 1185's press step: the wash deepens
+   to .08 while the hand is down on the band,
+   on 12880's press shape (guard count
+   matches 1185's). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-sb-sel{background-color:rgba(125,255,138,.08)}
+
+/* ===== PASS 1187 — the pip list's ground lifts on band hover =====
+   Diag60 (STAT pane, device held out): the
+   list box's backgroundColor held
+   rgb(13,24,13) through both band states
+   while its inset shadow pair (13307/13314)
+   stepped; diag60b holds it flat at the
+   device's own hover too, and bgimg60 reads
+   no image over it. The list is a box that
+   owns its ground (a bordered surface, not
+   a groundless container), and it takes the
+   session box's own ground measures
+   (17,30,17)/(21,36,21): the surface lifts
+   a step as the band wakes, on 13307's
+   device-held-out shape. The selected row's
+   full-phosphor fill is a different element
+   and is untouched. Clock restated with
+   background-color .2s added. Row ink AA
+   13.59:1 / 12.77:1 on the steps (after60). */
+body.t-gloss .era-fallout .pip-list{transition:box-shadow .2s ease,background-color .2s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-list{background-color:rgb(17,30,17)}
+
+/* ===== PASS 1188 — the pip list's ground lifts further at the band press =====
+   Pass 1187's press step: rgb(21,36,21) while
+   the hand is down on the band, on 13314's
+   press shape (guard count matches 1187's). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-list{background-color:rgb(21,36,21)}
+
+/* ===== PASS 1189 — the unworked doors' buttons lift on band hover =====
+   Diag60 (doors band): the w95 button's
+   backgroundColor held rgb(192,192,192)
+   through both band states while its
+   tracking pair stepped; diag60b's
+   centre-point read holds the button's own
+   door states owned by its early pair
+   (3622's #d6d6d6 at door hover) — the band
+   rung is the missing one, and this pair
+   writes it UNDER the door pair's value:
+   the unworked doors' buttons lift to
+   rgb(199,199,199) as the band wakes, the
+   hovered door held out so 3622 keeps sole
+   ownership of the worked door. No clock
+   restate: 3621's clock already carries
+   background .15s. The button was not on
+   the RM kill list; it joins it this batch
+   with its own entry at the block's end
+   (an addition, no prior entry reworded). */
+body.t-gloss .era-doors:hover .door:not(:hover) .w95-b{background-color:rgb(199,199,199)}
+
+/* ===== PASS 1190 — the unworked doors' buttons lift further at the band press =====
+   Pass 1189's press step: rgb(205,205,205)
+   while the hand is down on the band, still
+   under 3622's door-hover value, the pressed
+   door held out as well. */
+body.t-gloss .era-doors:active .door:not(:hover):not(:active) .w95-b{background-color:rgb(205,205,205)}
+
+/* ===== PASS 1191 — the unworked cells' ground warms on band hover =====
+   Diag60 (brutal band): the cell's
+   backgroundColor held white through both
+   band states while its shadow pair
+   (728/729) and filter pair stepped.
+   bgimg60 separates the channels: the
+   repeating-linear-gradient over it is the
+   ruled-line furniture (transparent bands
+   over the white), so the ground shows
+   between the rules — no phantom. The
+   cell's own hover is its inversion
+   (pass 16, #000), held out on both rungs;
+   diag60b re-proved the inversion at the
+   centre point. The unworked cells warm to
+   rgb(245,241,230) as the band wakes, on
+   728's held-out shape. No clock restate:
+   the computed clock already carries
+   background-color .18s (diag60b). Black
+   ink AA 18.61:1 on the tint (after60). */
+body.t-gloss .era-brutal:hover .cell:not(:hover){background-color:rgb(245,241,230)}
+
+/* ===== PASS 1192 — the unworked cells' ground warms further at the band press =====
+   Pass 1191's press step: rgb(236,229,208)
+   while the hand is down on the band, on
+   729's press shape (the pressed cell held
+   out as well, guard count matching 1191's). */
+body.t-gloss .era-brutal:active .cell:not(:hover):not(:active){background-color:rgb(236,229,208)}
+
+/* ===== PASS 1193 — the stamp gains its ground on band hover =====
+   Diag60 (medieval band): the stamp's
+   backgroundColor held transparent through
+   both band states while its shadow pair
+   (8603/8611), tracking pair and border
+   pair stepped; diag60b holds it flat at
+   the stamp's own hover. Its keyframes are
+   named and clear of the channel:
+   alive-stampin and p3-stampin own
+   transform/opacity only. One lock stands
+   in the way: pass3.css:447 holds the
+   stamp's background transparent with
+   !important — the pair carries !important
+   at higher specificity (body + the band
+   shape), the fbadge precedent (1163/1164
+   over pass3.css:460). The wash is the
+   parchment's own ochre, rgba(190,140,60,
+   .1), on 8603's plain band shape. Clock
+   restated on 10955's selector with
+   background-color .18s added. Red ink AA
+   7.59:1 composited over the scrap
+   (after60). */
+body.t-gloss .era-medieval .stamp{transition:transform .3s ease,box-shadow .3s ease,text-shadow .18s ease,letter-spacing .18s ease,filter .3s ease,border-color .18s ease,background-color .18s ease}
+body.t-gloss .era-medieval:hover .stamp{background-color:rgba(190,140,60,.1)!important}
+
+/* ===== PASS 1194 — the stamp's ground deepens at the band press =====
+   Pass 1193's press step: the wash deepens
+   to .16 while the hand is down on the
+   band, on 8611's press shape. Red ink AA
+   7.25:1 at the press (after60). */
+body.t-gloss .era-medieval:active .stamp{background-color:rgba(190,140,60,.16)!important}
+
+/* ===== PASS 1195 — the xp card index gains its ground on band hover =====
+   Batch 60 queue item 5's family, settled
+   on the construction read: bgimg60 proves
+   the xp-bar's surface is its opaque XP
+   gradient (the bar's own ground is a
+   phantom, and the name's box paints a
+   486x20 sub-rectangle over that gradient —
+   both killed in the log), so the card's
+   flat ground channel is the index's.
+   Diag60: the idx's backgroundColor held
+   transparent through both band states
+   while its glow pair (9493/9500),
+   tracking pair and filter pair stepped;
+   diag60b holds it flat at the card's own
+   hover; bgimg60 reads no image over it.
+   The small green index takes a green wash,
+   rgba(37,107,30,.06), on 9493's
+   card-held-out shape. Clock restated on
+   12243's selector with background-color
+   .18s added. Green ink AA 5.63:1
+   composited over the card (after60). */
+body.t-gloss .era-xp .card .idx{transition:letter-spacing .18s ease,text-shadow .15s ease,color .18s ease,filter .18s ease,background-color .18s ease}
+body.t-gloss .era-xp:hover .card:not(:hover) .idx{background-color:rgba(37,107,30,.06)}
+
+/* ===== PASS 1196 — the card index's ground deepens at the band press =====
+   Pass 1195's press step: the wash deepens
+   to .1 while the hand is down on the band,
+   on 9500's press shape (guard count
+   matches 1195's, the pressed card held
+   out as well). Green ink AA 5.34:1 at the
+   press (after60). */
+body.t-gloss .era-xp:active .card:not(:hover):not(:active) .idx{background-color:rgba(37,107,30,.1)}
+
+/* ===== PASS 1197 — the news note gains its ground on band hover =====
+   Batch 60 queue item 6's test case, one
+   band only. Diag60: the news sec-note's
+   backgroundColor held transparent through
+   both band states while its colour pair,
+   tracking pair, glow pair and filter pair
+   stepped; notebox60 reads it as a block
+   line, 180x20 — the wash paints the
+   note's own line box on the paper, the
+   leaf-line posture of the pane-title
+   family. It takes the news sec-title's
+   own measures (1173/1174): the amber wash
+   wakes at rgba(245,164,0,.08) as the band
+   wakes, on the plain band shape the note's
+   pairs already use. No family claim is
+   made for the other bands' notes; they
+   stay queued for batch 61. Clock restated
+   on 11769's selector with background-color
+   .18s added. Slate ink AA 6.63:1
+   composited over the washed paper
+   (after60). */
+body.t-gloss .era-news .sec-note{transition:color .15s ease,letter-spacing .18s ease,text-shadow .18s ease,filter .18s ease,background-color .18s ease}
+body.t-gloss .era-news:hover .sec-note{background-color:rgba(245,164,0,.08)}
+
+/* ===== PASS 1198 — the news note's ground deepens at the band press =====
+   Pass 1197's press step: the wash deepens
+   to .12 while the hand is down on the
+   band. The note's ink pair darkens faster
+   than the wash, so AA rises to 8.49:1 at
+   the press (after60). */
+body.t-gloss .era-news:active .sec-note{background-color:rgba(245,164,0,.12)}
+
+/* ===== PASS 1199 — the counter strip's ground warms on band hover =====
+   Diag60 (brutal band): the strip's
+   backgroundColor held white through both
+   band states while its shadow pair
+   (7168/7176) stepped. The strip is the
+   sheet the cells sit on — a box that owns
+   its ground — and its tint runs one step
+   behind the cells' (1191/1192), so sheet
+   and cells read as one warming surface
+   with the cells ahead: the sheet warms to
+   rgb(250,248,243) as the band wakes, on
+   7168's plain band shape. Clock restated
+   on 7166's selector with background-color
+   .25s added (the shadow pair's own
+   duration). Black ink AA holds trivially
+   on the tint (after60). */
+body.t-gloss .era-brutal .counter-strip{transition:box-shadow .25s ease,background-color .25s ease}
+body.t-gloss .era-brutal:hover .counter-strip{background-color:rgb(250,248,243)}
+
+/* ===== PASS 1200 — the counter strip's ground warms further at the band press =====
+   Pass 1199's press step: rgb(245,241,230)
+   — the cells' hover tint — while the hand
+   is down on the band, on 7176's press
+   shape. Batch 60 closes: the queue's door
+   heading, both status cells and the list
+   take their grounds, the xp title-bar
+   family settles as kills on the gradient
+   read with the index taking the card's
+   ground instead, the body-copy family is
+   killed on the separating read, the news
+   note lands as the sec-note test case,
+   and three further ground pairs (w95
+   buttons, brutal cells, counter strip)
+   land on the census's flat channels. The
+   teletext prompt's ground is killed on
+   AA in the log. */
+body.t-gloss .era-brutal:active .counter-strip{background-color:rgb(245,241,230)}
+
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
   body.t-gloss .hero h1 .alt,.reroll.pl-spin,#grid.pl-shuffle .card,
@@ -14451,4 +14761,5 @@ body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active) .tank-hint{bac
   body.t-gloss .era-xp .xp-taskbar,body.t-gloss .era-xp .xp-task{transition:none!important}
   body.t-gloss .era-xp .tabs{transition:none!important}
   body.t-gloss .era-teletext .term{transition:none!important}
+  body.t-gloss .era-doors .w95-b{transition:none!important}
 }
