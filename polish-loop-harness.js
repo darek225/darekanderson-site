@@ -1135,5 +1135,37 @@ ok("batch-35 standing clocks die under reduced motion (cards, doors, terminal)",
   && rm.includes("body.t-gloss .era-gloss .stat .src,")
   && rm.includes("body.t-gloss .era-gloss .stat b,"));
 
+/* ---------- batch 36: terminal label band-hover step (700's pair partner) + SECTION bar band pair (own-states read; 123's latch named) + tank frame catch-light band pair (the wrap re-read on true ground) + prompt / badge band pairs (term family kept sovereign) + counter figure band pair + fallout door heading / number band pairs + console rim band-press step + screed body band pair (press re-probed) + rivets band pair ---------- */
+ok("terminal label wakes on band hover, hovered row held out (pass 701)", css.includes(".era-teletext:hover .term li:not(:hover) b{text-shadow:0 0 6px rgba(0,255,255,.35)}"));
+ok("SECTION bar opens on band hover, guarded (pass 702)", css.includes(".era-doors:hover .door:not(:hover) .no{letter-spacing:1.3px}"));
+ok("SECTION bar opens further at the band press, guarded (pass 703)", css.includes(".era-doors:active .door:not(:hover) .no{letter-spacing:1.6px}"));
+ok("tank frame's catch-light wakes on band hover, wrap held out (pass 704)", css.includes(".era-aero:hover .tank-wrap:not(:hover) .tank-frame{")
+  && css.includes("inset 0 1px 0 hsl(var(--plx-hW) var(--plx-s) var(--plx-l) / .22)"));
+ok("frame's catch-light deepens at the band press, wrap held out (pass 705)", css.includes(".era-aero:active .tank-wrap:not(:hover):not(:active) .tank-frame{")
+  && css.includes("inset 0 1px 0 hsl(var(--plx-hW) var(--plx-s) var(--plx-l) / .5)"));
+ok("prompt wakes on band hover, under the term's own glow (pass 706)", css.includes(".era-teletext:hover .prompt{text-shadow:0 0 5px rgba(0,255,0,.3)}"));
+ok("prompt burns deeper at the band press (pass 707)", css.includes(".era-teletext:active .prompt{text-shadow:0 0 8px rgba(0,255,0,.5)}"));
+ok("footer badges seat on band hover, hovered badge held out (pass 708)", css.includes(".era-teletext:hover .fbadge:not(:hover){box-shadow:0 2px 6px rgba(18,48,63,.28)}"));
+ok("badges settle at the band press, pressed badge held out (pass 709)", css.includes(".era-teletext:active .fbadge:not(:hover):not(:active){box-shadow:0 1px 3px rgba(18,48,63,.42)}"));
+ok("counter figures glow on band hover, hovered cell held out (pass 710)", css.includes(".era-brutal:hover .cell:not(:hover) b{text-shadow:0 0 8px rgba(11,118,196,.25)}"));
+ok("counter figures glow deeper at the band press, pressed cell held out (pass 711)", css.includes(".era-brutal:active .cell:not(:hover):not(:active) b{text-shadow:0 0 12px rgba(11,118,196,.4)}"));
+ok("door heading opens on band hover, guarded (pass 712)", css.includes(".era-fallout:hover .door:not(:hover) h3{letter-spacing:.15px}"));
+ok("door heading opens further at the band press, guarded (pass 713)", css.includes(".era-fallout:active .door:not(:hover) h3{letter-spacing:.25px}"));
+ok("door number opens on band hover, guarded, clock union restated (pass 714)", css.includes(".era-fallout:hover .door:not(:hover) .no{letter-spacing:1.2px}")
+  && css.includes(".era-fallout .door .no{transition:text-shadow .15s ease,letter-spacing .18s ease}"));
+ok("door number opens further at the band press, guarded (pass 715)", css.includes(".era-fallout:active .door:not(:hover) .no{letter-spacing:1.45px}"));
+ok("console rim deepens at the band press, landing and own press held out (pass 716)", css.includes(".era-source:active:not(:target) .readout:not(:hover):not(:active){")
+  && css.includes("0 0 26px rgba(255,102,0,.14)"));
+ok("screed body opens on band hover, clock union restated (pass 717)", css.includes(".era-news:hover .screed p:nth-of-type(2){letter-spacing:.3px}")
+  && css.includes(".era-news .screed p:nth-of-type(2){transition:color .15s ease,letter-spacing .18s ease}"));
+ok("screed body opens further at the band press (pass 718)", css.includes(".era-news:active .screed p:nth-of-type(2){letter-spacing:.55px}"));
+ok("rivets brighten on band hover, wrap held out (pass 719)", css.includes(".era-aero:hover .tank-wrap:not(:hover) .tank-rivets{filter:brightness(1.1);transition:filter .4s ease}"));
+ok("rivets brighten further at the band press, wrap held out (pass 720)", css.includes(".era-aero:active .tank-wrap:not(:hover):not(:active) .tank-rivets{filter:brightness(1.24);transition:filter .4s ease}"));
+ok("batch-36 new clocks die under reduced motion (frame, rivets)", rm.includes("body.t-gloss .era-aero .tank-frame,")
+  && rm.includes("body.t-gloss .era-aero .tank-rivets{transition:none!important}"));
+ok("batch-36 standing clocks die under reduced motion (label, doors bar, prompt)", rm.includes("body.t-gloss .era-teletext .term li b{transition:none!important}")
+  && rm.includes("body.t-gloss .era-doors .door .no{transition:none!important}")
+  && rm.includes("body.t-gloss .era-teletext .prompt,"));
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

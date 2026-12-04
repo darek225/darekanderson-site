@@ -8032,6 +8032,253 @@ body.t-gloss .era-fallout:active .door:not(:hover) .btn{box-shadow:0 0 20px rgba
    text-shadow. */
 body.t-gloss .era-teletext:active .term li:not(:hover):not(:active) b{text-shadow:0 0 9px rgba(0,255,255,.55)}
 
+/* ===== PASS 701 — the terminal label wakes on band hover =====
+   Pass 700's pair partner, benched from batch
+   35 so the pair is taken together. Diag36 A,
+   from footer ground (band :hover true, no row
+   hovered, asserted in-sample): the labels sat
+   flat at band hover — shadow none, tracking
+   .5px — while 700 fired at the verified band
+   press and 356/574 re-proved on their row
+   (green 7px at .45, 12px at .7). The hover
+   step sits under 700's burn in the label's own
+   cyan; 700 outranks it at the press on
+   specificity, and the hovered row is held out
+   for 356. The clock at 7348 already carries
+   text-shadow. */
+body.t-gloss .era-teletext:hover .term li:not(:hover) b{text-shadow:0 0 6px rgba(0,255,255,.35)}
+
+/* ===== PASS 702 — the SECTION bar opens on band hover =====
+   The batch-36 queue's dedicated own-states
+   read (diag36, corrected by diag36b): the
+   doors' first paragraph is the .no bar.
+   From verified section ground it sat flat at
+   both band states — white at 1px, no shadow —
+   while the sibling body text fired its .5px
+   band press in the same sample (7747). Its
+   door family is carried by pass 123 (.22em on
+   door hover and focus-within; diag36's 2.64px
+   reads were 123 latched by :focus-within
+   after a press on the door's own link, named
+   here so no later census chases it). The band
+   steps sit under 123's, guarded off the door
+   the hand is on; the bar's sheen and glow —
+   the sheen fix's surface — are untouched, this
+   is tracking only. The clock at 1540 carries
+   letter-spacing. */
+body.t-gloss .era-doors:hover .door:not(:hover) .no{letter-spacing:1.3px}
+
+/* ===== PASS 703 — the SECTION bar opens further at the band press =====
+   Pass 702's press step on the same terms:
+   1.6px while the hand is down on the band,
+   still under pass 123's .22em (2.64px) for
+   the door the hand is on, which the guard
+   holds out. */
+body.t-gloss .era-doors:active .door:not(:hover) .no{letter-spacing:1.6px}
+
+/* ===== PASS 704 — the tank frame's catch-light wakes on band hover =====
+   The tank-wrap re-read the queue ordered
+   (diag36 C): a ground scan found true section
+   ground — top element the section itself —
+   engaging the band's :hover and :active with
+   the wrap untouched, the engagement census35b's
+   right-edge point never made (its miss was the
+   point, not the family). Every tank channel
+   sat flat at both band states. The frame's
+   catch-light is the family's moving channel
+   (302's arrival .55, 313's wrap hover .3,
+   303's wrap press .7): at band hover it takes
+   the palette tint at .22, a step under the
+   wrap hover's, the full stack restated with
+   only the catch-light changed, guarded off
+   the wrap so 313 keeps its word there. The
+   transition restates the family's own .4s. */
+body.t-gloss .era-aero:hover .tank-wrap:not(:hover) .tank-frame{
+  box-shadow:0 12px 26px rgba(3,6,16,.5), 0 2px 7px rgba(3,6,16,.55),
+    inset 0 1px 0 hsl(var(--plx-hW) var(--plx-s) var(--plx-l) / .22);
+  transition:box-shadow .4s ease}
+
+/* ===== PASS 705 — the frame's catch-light deepens at the band press =====
+   Pass 704's press step: the tint deepens to
+   .5 while the hand is down on the room, under
+   the wrap press's .7 (303), which the guards
+   keep sovereign — the pressed wrap is both
+   hovered and active, so this rule never
+   reaches it. */
+body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active) .tank-frame{
+  box-shadow:0 12px 26px rgba(3,6,16,.5), 0 2px 7px rgba(3,6,16,.55),
+    inset 0 1px 0 hsl(var(--plx-hW) var(--plx-s) var(--plx-l) / .5);
+  transition:box-shadow .4s ease}
+
+/* ===== PASS 706 — the prompt wakes on band hover =====
+   Census36: the footer prompt sat flat at band
+   hover and the band press. Its term family
+   re-proved in diag36c T — pass 376's term-hover
+   glow (green 7px at .45) and 517's term-press
+   burn (12px at .7 computed), both scoped
+   through the term at (0,5,1). From band ground
+   the prompt now wakes a step under them, in
+   the family's green; these rules sit at
+   (0,4,1), so the term's own states outrank
+   them whenever the term itself is worked. The
+   computed clock already carries text-shadow
+   (517's .15s, diag36d). */
+body.t-gloss .era-teletext:hover .prompt{text-shadow:0 0 5px rgba(0,255,0,.3)}
+
+/* ===== PASS 707 — the prompt burns deeper at the band press =====
+   Pass 706's press step: 8px at .5 while the
+   hand is down on the band, still under 517's
+   term-press burn, which the specificity
+   keeps sovereign on the term itself. */
+body.t-gloss .era-teletext:active .prompt{text-shadow:0 0 8px rgba(0,255,0,.5)}
+
+/* ===== PASS 708 — the footer badges seat on band hover =====
+   Census36: the teletext badges sat flat at
+   band states — shadow none in every state —
+   while their own family re-proved in diag36c
+   T (the hovered badge flips to its Ceefax
+   block and lifts -2px; its sibling held rest
+   in every channel but the term's tracking).
+   The unworked badges now take a seat shadow
+   in their own ink as the band wakes, guarded
+   off the hovered badge so the flips keep
+   their ground. No clock is stated: the
+   computed transition already carries
+   box-shadow at .16s (diag36d's audit). */
+body.t-gloss .era-teletext:hover .fbadge:not(:hover){box-shadow:0 2px 6px rgba(18,48,63,.28)}
+
+/* ===== PASS 709 — the badges settle at the band press =====
+   Pass 708's press step: the seat tightens
+   (2px/6px to 1px/3px) and deepens (.28 to
+   .42) while the hand is down — the badges
+   set into the page under the press, the
+   pressed badge held out for pass 159's
+   own settle. */
+body.t-gloss .era-teletext:active .fbadge:not(:hover):not(:active){box-shadow:0 1px 3px rgba(18,48,63,.42)}
+
+/* ===== PASS 710 — the counter figures glow on band hover =====
+   Census36: the brutal cells' figures (blue,
+   tracking -2px) sat flat at band states.
+   Controls in diag36c B: the worked cell's
+   figure turns red — 497's glow (6px at .35)
+   on hover, 498's (10px at .55, tracking
+   opened to -1.4px) at the press — and its
+   sibling held rest through both. The
+   unworked cells' figures now glow in their
+   own blue as the band wakes, a register
+   under the red; the clock at 6989 carries
+   text-shadow. */
+body.t-gloss .era-brutal:hover .cell:not(:hover) b{text-shadow:0 0 8px rgba(11,118,196,.25)}
+
+/* ===== PASS 711 — the counter figures glow deeper at the band press =====
+   Pass 710's press step: 12px at .4 while the
+   hand is down on the band — the strip press
+   included, where 683 deepens the cells' paper
+   in the same gesture — the pressed cell held
+   out for 498's red. */
+body.t-gloss .era-brutal:active .cell:not(:hover):not(:active) b{text-shadow:0 0 12px rgba(11,118,196,.4)}
+
+/* ===== PASS 712 — the door heading opens on band hover =====
+   Census36 (ITEMS pane opened first, per
+   diag35b's lesson): the fallout door heading
+   sat flat at band states — tracking normal —
+   while its own family re-proved in diag36c F
+   (.3px on door hover, .65px at the door
+   press, the glow deepening beside both). The
+   band steps mirror the door line's 688/689
+   placement under the door's own: .15px on
+   band hover, guarded off the door the hand
+   is on. The clock at 6931 carries
+   letter-spacing. */
+body.t-gloss .era-fallout:hover .door:not(:hover) h3{letter-spacing:.15px}
+
+/* ===== PASS 713 — the door heading opens further at the band press =====
+   Pass 712's press step: .25px, still under
+   the door press's .65px, which the guard
+   keeps sovereign on its own door. */
+body.t-gloss .era-fallout:active .door:not(:hover) h3{letter-spacing:.25px}
+
+/* ===== PASS 714 — the door number opens on band hover =====
+   The fallout door's number held its tracking
+   at 1px through every state diag36c F read —
+   rest, door hover, door press; what steps
+   there is its glow stack, and its box-shadow
+   is the pl-nopulse animation's channel. The
+   free channel is tracking: the number opens
+   a step on band hover, guarded like its
+   siblings. The clock restates the computed
+   union (text-shadow .15s, diag36d) with
+   letter-spacing added. */
+body.t-gloss .era-fallout .door .no{transition:text-shadow .15s ease,letter-spacing .18s ease}
+body.t-gloss .era-fallout:hover .door:not(:hover) .no{letter-spacing:1.2px}
+
+/* ===== PASS 715 — the door number opens further at the band press =====
+   Pass 714's press step: 1.45px while the hand
+   is down on the band, the door the hand is on
+   held out by the same guard. */
+body.t-gloss .era-fallout:active .door:not(:hover) .no{letter-spacing:1.45px}
+
+/* ===== PASS 716 — the console's rim deepens at the band press =====
+   Census36: the readout takes pass 302's rim
+   at band hover (.09) and holds it, byte-flat,
+   at the verified band press — the press had
+   no step of its own. It deepens now to .14
+   while the hand is down on the band, under
+   the landing's full rim (252) and the
+   readout's own press, both kept sovereign:
+   :not(:target) holds the landing out, and
+   the readout's own :active is guarded off.
+   Pass 80's box-shadow clock (line 691)
+   carries it; the stack restates 302's with
+   only the rim changed. */
+body.t-gloss .era-source:active:not(:target) .readout:not(:hover):not(:active){
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 0 42px rgba(0,0,0,.5),
+    0 0 26px rgba(255,102,0,.14)}
+
+/* ===== PASS 717 — the screed's body opens on band hover =====
+   Census36's news press never engaged from
+   its ground point, so its press reads were
+   rest in disguise; diag36c re-probed
+   multi-point and verified the press at
+   (134,319). There the second paragraph sat
+   flat — and at band hover — while the first
+   proved to be the .big headline (357's halo
+   fired on it in the same sample; recorded
+   as a kill, not a candidate). The body
+   paragraph's own hover deepens its ink from
+   a skin sheet. Its tracking now opens a
+   step at band states; the clock restates
+   the computed union (colour .15s, diag36d)
+   with letter-spacing added, so the ink's
+   own wake keeps its clock. */
+body.t-gloss .era-news .screed p:nth-of-type(2){transition:color .15s ease,letter-spacing .18s ease}
+body.t-gloss .era-news:hover .screed p:nth-of-type(2){letter-spacing:.3px}
+
+/* ===== PASS 718 — the screed's body opens further at the band press =====
+   Pass 717's press step: .55px at the verified
+   band press, the drop cap's own family
+   (105/124, on its ::first-letter) untouched. */
+body.t-gloss .era-news:active .screed p:nth-of-type(2){letter-spacing:.55px}
+
+/* ===== PASS 719 — the rivets brighten on band hover =====
+   Diag36 C's re-read: the tank's rivets sat
+   flat at band states (filter none), while
+   their family steps at the wrap's states —
+   313's brightness 1.18 on wrap hover, 302's
+   1.35 on arrival. At band hover the rivets
+   brighten a step under the wrap hover's,
+   guarded off the wrap so 313 keeps its word;
+   the transition restates the family's .4s,
+   as 302/313 state theirs. */
+body.t-gloss .era-aero:hover .tank-wrap:not(:hover) .tank-rivets{filter:brightness(1.1);transition:filter .4s ease}
+
+/* ===== PASS 720 — the rivets brighten further at the band press =====
+   Pass 719's press step: 1.24 while the hand
+   is down on the room, under the arrival's
+   1.35 and clear of the wrap's own press,
+   which the guards hold out. */
+body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active) .tank-rivets{filter:brightness(1.24);transition:filter .4s ease}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
@@ -8127,6 +8374,8 @@ body.t-gloss .era-teletext:active .term li:not(:hover):not(:active) b{text-shado
   body.t-gloss .era-fallout .door h3,body.t-gloss .era-gloss .stat .src,
   body.t-gloss .era-gloss .stat b,
   .tank-wrap::before,.era-aero::before{transition:none!important}
+  body.t-gloss .era-aero .tank-frame,
+  body.t-gloss .era-aero .tank-rivets{transition:none!important}
   body.t-gloss .era-source .readout .row .name,
   body.t-gloss .era-fallout .door .no,
   .ah-dialog,.ah-menu,.ah-scroll,
