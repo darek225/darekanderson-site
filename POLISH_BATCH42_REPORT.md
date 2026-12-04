@@ -60,5 +60,5 @@ Batch-43 queue is written into POLISH_LOG.md's continuation state (head: the DAT
 
 ## Ship record
 
-- Code + harness: `TBD`; log: `TBD`; report: this file (branch polish-loop). Merge to main via a clean detached worktree; the main checkout (hero lane's clip-v3 branch, its uncommitted files, and the unstaged `work/wildclash.html` modification) and this worktree's pre-existing `work95-captures/*.png` modifications were never touched.
-- Live proof: TBD — production `assets/polish-loop.css` sha256 compared byte-identical to the shipped file; home 200. Deploy inspection from the VM remains unavailable (stored Vercel CLI token invalid); production bytes are the verification, per the standing rule.
+- Code + harness: `128357b`; log: `46e4b29`; report: `67c8cd4` (branch polish-loop). Merge to main: `91c0275`, made in a clean detached worktree; the main checkout (hero lane's clip-v3 branch, its uncommitted files, and the unstaged `work/wildclash.html` modification) and this worktree's pre-existing `work95-captures/*.png` modifications were never touched. `git ls-remote` confirms origin main `91c0275`, origin polish-loop `67c8cd4` (before this addendum). All commits authored darek225.
+- Live proof: production `assets/polish-loop.css` returned sha256 `0a004598…` on the second poll (~30s after push), byte-identical to the shipped file; the first poll still served batch 41's `da8f451b…`. Home 200. No re-trigger needed. Deploy inspection from the VM remains unavailable (stored Vercel CLI token invalid); production bytes are the verification, per the standing rule.
