@@ -1166,6 +1166,38 @@ ok("batch-36 new clocks die under reduced motion (frame, rivets)", rm.includes("
 ok("batch-36 standing clocks die under reduced motion (label, doors bar, prompt)", rm.includes("body.t-gloss .era-teletext .term li b{transition:none!important}")
   && rm.includes("body.t-gloss .era-doors .door .no{transition:none!important}")
   && rm.includes("body.t-gloss .era-teletext .prompt,"));
+ok("term headline opens on band hover, term guarded, clock stated (pass 721)", css.includes(".era-teletext:hover .term:not(:hover)>p:first-of-type{letter-spacing:.45px}")
+  && css.includes(".era-teletext .term>p:first-of-type{transition:letter-spacing .18s ease}"));
+ok("term headline opens further at the band press, term guarded (pass 722)", css.includes(".era-teletext:active .term:not(:hover)>p:first-of-type{letter-spacing:.75px}"));
+ok("device takes a halo whisper on band hover, press/landing/own-hover held out (pass 723)", css.includes(".era-fallout:hover:not(:active):not(:target) .pip-device:not(:hover){")
+  && css.includes("0 0 16px rgba(125,255,138,.08)"));
+ok("screed button shadow lifts on band hover, button held out (pass 724)", css.includes(".era-news:hover .screed .btn:not(:hover){")
+  && css.includes("0 6px 18px rgba(18,48,63,.22)"));
+ok("screed button seats at the band press, button held out (pass 725)", css.includes(".era-news:active .screed .btn:not(:hover):not(:active){")
+  && css.includes("0 2px 7px rgba(18,48,63,.26)"));
+ok("tray inset light wakes on band hover, tray held out, clock union restated (pass 726)", css.includes(".era-xp:hover .xp-tray:not(:hover){")
+  && css.includes("1px 0 1px rgba(255,255,255,.55) inset")
+  && css.includes(".era-xp .xp-tray{transition:filter .15s ease,box-shadow .25s ease}"));
+ok("tray inset deepens at the band press, tray held out (pass 727)", css.includes(".era-xp:active .xp-tray:not(:hover):not(:active){")
+  && css.includes("1px 0 1px rgba(255,255,255,.7) inset,0 2px 4px rgba(0,35,95,.6) inset"));
+ok("unworked cells take a seat shadow on band hover (pass 728)", css.includes(".era-brutal:hover .cell:not(:hover){box-shadow:0 3px 10px rgba(18,48,63,.14)}"));
+ok("cells settle at the band press, pressed cell held out (pass 729)", css.includes(".era-brutal:active .cell:not(:hover):not(:active){box-shadow:0 1px 4px rgba(18,48,63,.22)}"));
+ok("unworked doors' rims green up on band hover, !important over pass3's lock, clock union restated (pass 730)", css.includes(".era-fallout:hover .door:not(:hover){border-color:rgb(84,120,84)!important}")
+  && css.includes(".era-fallout .door{transition:box-shadow .25s ease,transform .14s ease,border-color .2s ease}"));
+ok("rims green further at the band press (pass 731)", css.includes(".era-fallout:active .door:not(:hover){border-color:rgb(104,148,104)!important}"));
+ok("screed shadow lifts on band hover, screed held out (pass 732)", css.includes(".era-news:hover .screed:not(:hover){box-shadow:0 6px 18px rgba(18,48,63,.21)}"));
+ok("screed seats at the band press, screed held out (pass 733)", css.includes(".era-news:active .screed:not(:hover):not(:active){box-shadow:0 2px 8px rgba(18,48,63,.25)}"));
+ok("screed headline opens on band hover (pass 734)", css.includes(".era-news:hover .screed .big{letter-spacing:1.2px}"));
+ok("screed headline opens further at the band press (pass 735)", css.includes(".era-news:active .screed .big{letter-spacing:1.45px}"));
+ok("tank hint rises on band hover, wrap held out (pass 736)", css.includes(".era-aero:hover .tank-wrap:not(:hover) .tank-hint{opacity:.9}"));
+ok("tank hint at full strength at the band press, wrap held out (pass 737)", css.includes(".era-aero:active .tank-wrap:not(:hover):not(:active) .tank-hint{opacity:1}"));
+ok("door cards lift a step on band hover, hovered card held out, !important over pass3's lock (pass 738)", css.includes(".era-doors:hover .door:not(:hover){box-shadow:8px 8px 0 rgba(0,0,0,.38)!important}"));
+ok("door cards seat at the band press, pressed card held out (pass 739)", css.includes(".era-doors:active .door:not(:hover):not(:active){box-shadow:4px 4px 0 rgba(0,0,0,.42)!important}"));
+ok("tray clock burns at the band press, tray held out, clock stated (pass 740)", css.includes(".era-xp:active .xp-tray:not(:hover) .pl-clock{text-shadow:0 0 9px rgba(255,255,255,.55)}")
+  && css.includes(".era-xp .xp-tray .pl-clock{transition:text-shadow .18s ease}"));
+ok("batch-37 new clocks die under reduced motion (headline, screed, big, tray clock)", rm.includes("body.t-gloss .era-teletext .term>p:first-of-type,")
+  && rm.includes("body.t-gloss .era-news .screed,body.t-gloss .era-news .screed .big,")
+  && rm.includes("body.t-gloss .era-xp .xp-tray .pl-clock{transition:none!important}"));
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
