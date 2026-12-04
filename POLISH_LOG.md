@@ -11374,3 +11374,314 @@ tank 11/11, work95 29/0.
      sweeps, press feel, the swap
      flash's feel on a real click,
      live deck behaviour.
+
+## Batch 40 — passes 781–800
+
+Method: dedicated diags first
+(diag40 the five queue heads
+with the mid-viewport ground
+method — ground points y in
+[150,850], band states asserted
+in-sample, presses retried on
+verified engagement, guard
+controls in-sample; census40
+the fresh slate across ten
+bands), then AFTER proof on
+the edited tree (after40
+82/82, rests on fresh navs per
+band, sovereign controls
+aimed and asserted). Mechanism
+evidence from file greps and
+computed reads; no cssRules
+walk was used.
+
+One evidence note: diag40's
+statSpan rest2 read is
+contaminated — after the
+stat-hover control, the parked
+pointer at (12,12) sat inside
+the gloss band, so rest2 shows
+766's band-hover shadow and
+the 1.95px band tracking. The
+session's first reads stand as
+the rest evidence (ink .88,
+grounding pair alone, 1.75px);
+after40 took its rests on
+fresh navs per band.
+
+Queue item 1 — the source
+readout val text-shadow pair
+(781/782). Diag40 §1, colour
+read first as ordered: the
+values carry rgb(232,232,232)
+in every state and no shadow
+of their own at rest, band
+hover or the verified band
+press, while their tracking
+steps .3/.55 by the band road
+and the row's own states burn
+above (row hover 7px/.45 with
+the ink #fff, row press
+11px/.65, focus-within 7px/
+.45 — controls in-sample).
+The values now glow in the
+band's ink: 5px at .3 on band
+hover, 8px at .48 at the band
+press. The row rules stand at
+(0,6,1) over the pair's
+(0,5,1); the clock is the
+val's standing union.
+
+Queue item 2 — the pip
+sb-count band pair (783/784).
+Diag40 §2 proves every channel
+flat at band states (tracking
+1.5px, shadow none) while the
+device family breathes (2.1px
++ 6px/.45 on device hover,
+controls in-sample). As the
+queue prescribed, the pair is
+tracking on pass 433's idiom:
+1.8px on band hover, 2px at
+the band press, guarded
+through the device, under the
+device's 2.1/2.45 ladder. Its
+shadow stays flat at band
+states — the count's last
+flat channel, queued for
+batch 41.
+
+Queue item 3 — the pip
+sb-name band pair (785/786).
+Diag40 §3: shadow none through
+both band states; the device
+family burns amber above
+(7px/.5 hover, 11px/.7 press,
+controls in-sample). A guarded
+band pair under it on 773's
+idiom: 5px at .3 on band
+hover, 7px at .45 at the band
+press. The clock is 4404's
+standing text-shadow .15s.
+
+Queue item 4 — the gloss stat
+span colour step (787/788).
+The census the queue ordered:
+section-header:404 holds the
+label at white .88 by its own
+rule in EVERY state — rest,
+band hover, band press, even
+the stat's own hover, where
+the sheet's .stat:hover #fff
+never reaches the span (its
+own declaration beats
+inheritance) — while the src
+climbs .55/.68/.8 by the band
+road (controls in-sample).
+The step climbs the owner's
+ladder without fighting it:
+.94 on band hover, #fff at
+the band press, scoped
+through .stats at (0,7,2) on
+766's :not(:active) idiom.
+The clock restate adds color
+.2s to pass 572's union.
+
+Queue item 5 — the XP flag
+segment pair: NO PASS, killed
+with mechanism. Diag40 §5:
+the segments' own channels
+are flat in every state
+(filter none, opacity 1,
+colours constant), but the
+flag is a child of the start
+pill, and the pill's filter
+steps by the band road (pass
+296: brightness(1.15) at band
+hover, held through the band
+press — read as the control).
+An ancestor's filter renders
+the whole subtree, so the
+flag already wakes with the
+pill; a segment-level step
+would compound through it
+(double brightness against
+the pill face) and there is
+no press differential to
+mirror. after40 re-proves
+the ride in the edited tree.
+
+Bench (789–800), from
+census40's proven flats:
+789/790 — the sb selection's
+name takes the count's band
+tracking ladder (1.8/2px,
+guarded through the device),
+its device family being 433's
+tracking (2.1/2.5); census40
+proved its band tracking flat
+at 1.5px. 791/792 — the DATA
+pane's session title glows
+green at band states (5px/.3,
+8px/.5), held out of its own
+hover (4850's 6px/.45 stays
+sovereign) and under the pane
+press's ID-scoped 10px/.65
+(5538). 793/794 — the XP card
+title glows in its resting
+blue at band states (6px/.3,
+10px/.45), guarded through
+the card so 384's ink +
+underline and 385's press ink
+keep their states; the clock
+restate adds text-shadow .18s
+to 384's. 795/796 — the news
+sec-note opens by the band
+road (.3/.55px), beside its
+own ink deepening (5788's
+family); the clock restate
+adds letter-spacing .18s to
+5787's. 797/798 — the tank
+hint's ink deepens at band
+states (#094f6e, #07405a),
+guarded through the wrap so
+the wrap hover's inversion
+(1243) stays sovereign; the
+opacity road (736/737) reads
+as the in-sample control.
+799/800 — the screed's lead
+paragraph (nth-of-type(2),
+717/718's family) takes the
+newsprint letterpress at band
+states (0 1px 0 white .5,
+then .75), under the
+headline's .85 rest line
+(573); the clock restate adds
+text-shadow .18s to 717's
+union.
+
+Census kills: gloss sec-title
+and sec-note (the selectors
+do not exist in the gloss
+band — null reads, no such
+elements), pip tab channels
+(all flat at band states but
+the tab family is the device
+owner's ground under the
+pass-366 ledger item — not
+taken), teletext term li text
+pair (the rows' band answer
+is 741/742's background wash;
+the Ceefax register is flat
+colour and a text-shadow
+would inherit into the rows'
+coloured b's and muddy the
+palette), sb-sel cell shadow
+(a cell-level shadow would
+inherit into the count, whose
+band shadow is deliberately
+untreated this batch), xp
+tray filter and stamp opacity
+(flat, but the tray's filter
+compounds over its children's
+own filter families and the
+stamp already answers on two
+channels — neither is a
+designer's-eye catch).
+
+Reduced motion: no new
+kill-list entries — every
+clock batch 40 rides or
+restates was already in the
+list by its standing entry
+(val, sb-count, sb-name,
+sb-sel-name, session title,
+stat span, card title, news
+note, screed p, tank hint —
+each verified present).
+after40's RM section proves
+all ten touched clocks at 0s
+under emulation, with 781 and
+787 applying instantly at the
+band hover.
+
+Suites (edited tree): polish
+1173/0 (1152 + 21 new),
+harness2 249/0, harness3 41/0,
+home-polish 29/29, bg 61/61
+(a first back-to-back run
+flaked one stub check at
+60/61 under load; the clean
+re-run reads 61/61), tank
+11/11, work95 29/0.
+
+## Continuation state — after batch 40
+- Next pass number: 801.
+- Batch 41 candidate queue, ranked:
+  1. Pip sb-count band shadow
+     pair — its last flat
+     channel (diag40 §2: shadow
+     none at band states; the
+     device family runs 6px/.45
+     hover, 7px/.5 press). A
+     guarded band pair under
+     those rungs, on 785's
+     idiom in the count's green.
+  2. Source readout row name
+     census — diag40 read its
+     rest only (white ink,
+     tracking .4px, shadow
+     none); its band states are
+     unread. Census first; its
+     family is the row states
+     (574/576), design only on
+     proven flats.
+  3. Tank frame filter pair —
+     census40: filter flat at
+     band states while its
+     catch-light shadow warms
+     by the window lane's road.
+     Census the designer's-eye
+     question first; guarded
+     through the wrap if taken.
+  4. Brutal cell filter pair —
+     census40: filter flat at
+     band states (728/729 own
+     the shadow road). A surface
+     lift pair, guarded per
+     cell, the span glow's
+     compounding priced in.
+  5. XP tray filter — flat, but
+     compounding over the dots'
+     and clock's own filter
+     families must be priced
+     before any design; kill
+     if the price is a double
+     step.
+  6. Machines/scrap focus families —
+     still owner-gated, ledgered
+     specs stand.
+  7. Pass 287 — tagline-gated.
+  8. Dead-selector cleanup with the
+     sheets' owners (web2:451
+     excluded — alive).
+  9. study.html retag — the study
+     lane's.
+  10. The era-doors .no bar and door
+     cards' headings stay closed
+     territory for the sheen/glow
+     family while the sheen fix
+     stands.
+  11. The Pip-Boy tab press layering
+     (pass 366 vs pipboy.css load
+     order) — the device owner's
+     call, ledgered since batch 24.
+  12. The burst stays dead while
+     xmb-ui.css:136 stands.
+  13. The medieval .btn press item
+     stays closed as rig-unprovable.
+  14. Lived checks remain Darek's:
+     true 390px widths, real mouse
+     sweeps, press feel, the swap
+     flash's feel on a real click,
+     live deck behaviour.
