@@ -51,4 +51,5 @@ Batch-48 queue is written into POLISH_LOG.md's continuation state (head: the new
 
 ## Ship record
 
-(pending live proof)
+- Code + harness: `4ba9000`; log: `bf0fbe8`; report: `fa0f3ed` (branch polish-loop). Merge to main: `93eef7b`, made in a clean detached worktree; the main checkout (hero lane's clip-v3 branch, its uncommitted files, and the unstaged `work/wildclash.html` modification) and this worktree's pre-existing `work95-captures/*.png` modifications were never touched. All commits authored darek225.
+- Live proof: production `assets/polish-loop.css` returned sha256 `4d20a383…`, byte-identical to the shipped file; home 200. The deploy stalled worse than the batch-45/46 pattern: the merge push went unbuilt through a full 40-poll file-backed round (~30 minutes, every poll serving batch 46's `625f8e9c…`; the poll process itself was killed by a runtime restart at the round's end, its file-backed log intact). One empty re-trigger (`e13b33c`) was pushed and the second poll round matched on its second cycle. Deploy inspection from the VM remains unavailable (stored Vercel CLI token invalid); production bytes are the verification, per the standing rule.
