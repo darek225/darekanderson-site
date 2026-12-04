@@ -8977,6 +8977,272 @@ body.t-gloss .era-teletext:hover .term{box-shadow:0 6px 18px rgba(18,48,63,.26)}
    the press as one object. */
 body.t-gloss .era-teletext:active .term{box-shadow:0 2px 8px rgba(18,48,63,.32)}
 
+/* ===== PASS 781 — the machines values glow on band hover =====
+   Diag40 §1: the readout's values carry the
+   source band's pale ink (rgb(232,232,232),
+   read first as the queue ordered) and no
+   shadow of their own in any band state —
+   none at rest, band hover and the verified
+   band press — while their tracking steps by
+   the band road (.3/.55, passes 7690/7694's
+   family) and the row's own states burn
+   above them (row hover 7px at .45 with the
+   ink turned #fff, row press 11px at .65,
+   focus-within 7px at .45 — all read as
+   in-sample controls). The values now take
+   a low white rung on band hover, 5px at
+   .3, in the band's own ink. The row rules
+   stand at (0,6,1) over this pair's (0,5,1),
+   so the worked row keeps its hotter glow;
+   the clock is the val's standing union
+   (text-shadow .2s, pass at 6587). */
+body.t-gloss .era-source:hover .readout .val{text-shadow:0 0 5px rgba(255,255,255,.3)}
+
+/* ===== PASS 782 — the values' glow deepens at the band press =====
+   Pass 781's press rung: 8px at .48 while
+   the hand is down on the band, under the
+   row press's 11px at .65 and above the
+   hover rung, the ladder reading rest /
+   band / row in ascending heat. Appended
+   after 781 at equal specificity so the
+   press wins the held state. */
+body.t-gloss .era-source:active .readout .val{text-shadow:0 0 8px rgba(255,255,255,.48)}
+
+/* ===== PASS 783 — the status count opens on band hover =====
+   Diag40 §2: the status bar's count held
+   every channel flat at band states —
+   tracking at its 1.5px rest, shadow none —
+   while its device family breathes (pass
+   409's tracking step to 2.1px and 5453's
+   6px at .45 glow on device hover, read as
+   in-sample controls). The queue prescribed
+   the tracking channel on pass 433's idiom:
+   the count now opens a step by the band
+   road, 1.8px on band hover, guarded
+   through the device so the device's own
+   steps stay sovereign. The clock is the
+   count's standing letter-spacing .15s
+   (pass at 4415). */
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-sb-count{letter-spacing:1.8px}
+
+/* ===== PASS 784 — the count opens further at the band press =====
+   Pass 783's press rung: 2px while the hand
+   is down on the band, a step under the
+   device hover's 2.1px and well under its
+   press (2.45px, pass at 7296) — the band
+   road stays the quieter approach, the
+   device the destination. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-sb-count{letter-spacing:2px}
+
+/* ===== PASS 785 — the status name glows on band hover =====
+   Diag40 §3: the status bar's name held its
+   shadow at none through both band states
+   while its device family burns amber
+   (4405: 7px at .5 on device hover; 5097:
+   11px at .7 at the device press — read as
+   in-sample controls). Guarded through the
+   device on the selection number's idiom
+   (773/774), the name now takes its low
+   amber rung on band hover, 5px at .3. The
+   clock is the name's standing text-shadow
+   .15s (pass at 4404). */
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-sb-name{text-shadow:0 0 5px rgba(255,176,0,.3)}
+
+/* ===== PASS 786 — the status name burns at the band press =====
+   Pass 785's press rung: 7px at .45 while
+   the hand is down on the band — the device
+   hover's own blur at a step under its
+   alpha (.5), and well under the device
+   press's 11px at .7, so the ladder reads
+   band, device, press in ascending heat. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-sb-name{text-shadow:0 0 7px rgba(255,176,0,.45)}
+
+/* ===== PASS 787 — the stat label's ink rises on band hover =====
+   Diag40 §4, the census the queue ordered:
+   the header sheet's colour family holds
+   the label at white .88 by its own rule
+   (section-header:404) in EVERY state —
+   rest, band hover, band press, even the
+   stat's own hover, where the sheet's
+   .stat:hover #fff never reaches the span
+   because the span's own declaration beats
+   inheritance — while the source line
+   beside it climbs .55/.68/.8 by the band
+   road (read as controls) and the label's
+   shadow pair shipped in 766/767. The
+   colour is the open channel, and it does
+   not fight the owner's family: the step
+   climbs the owner's own ladder toward
+   the #fff the sheet already intends for
+   the worked stat. Band hover: white .94,
+   scoped through .stats at (0,7,2) over
+   the sheet's (0,5,2), the stat held out
+   of its own press on 766's idiom. The
+   clock restate adds color .2s to pass
+   572's union. */
+body.t-gloss .era-gloss .stats .stat span:not(.src){transition:letter-spacing .18s ease,text-shadow .2s ease,color .2s ease}
+body.t-gloss .era-gloss:hover .stats .stat:not(:active) span:not(.src){color:rgba(255,255,255,.94)}
+
+/* ===== PASS 788 — the label stands at full white at the band press =====
+   Pass 787's press rung: the label reaches
+   #fff while the hand is down on the band,
+   the top of the owner's ladder and the
+   figure's own altitude, with 572's burn
+   kept sovereign on the stat itself by the
+   :not(:active) guard. */
+body.t-gloss .era-gloss:active .stats .stat:not(:active) span:not(.src){color:#fff}
+
+/* ===== PASS 789 — the selection's name opens on band hover =====
+   Census40: the status selection's name
+   held every channel flat at band states —
+   tracking at its 1.5px rest, shadow none —
+   while its device family tracks out on
+   pass 433's idiom (2.1px on device hover,
+   2.5px at the device press, pass at 4948).
+   It takes the count's band ladder beside
+   it (783): 1.8px on band hover, guarded
+   through the device, the bar's two
+   readouts opening together by the band
+   road as they do by the device. The clock
+   is pass 433's standing letter-spacing
+   .15s. */
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-sb-sel-name{letter-spacing:1.8px}
+
+/* ===== PASS 790 — the selection's name opens further at the band press =====
+   Pass 789's press rung: 2px while the hand
+   is down on the band, under the device
+   hover's 2.1px and its press's 2.5px, the
+   same ladder as the count's (784). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-sb-sel-name{letter-spacing:2px}
+
+/* ===== PASS 791 — the session title glows on band hover =====
+   Census40: the DATA pane's session title
+   held its shadow at none through both
+   band states while its tracking stepped
+   by another road (4.3/4.6px). Its own
+   family burns green above it — its hover
+   at 6px at .45 with the ink turned
+   #7dff8a (pass at 4850), the pane's press
+   at 10px at .65 (pass at 5538, ID-scoped).
+   The title now takes its low green rung
+   on band hover, 5px at .3, held out of
+   its own hover so 4850's register stays
+   sovereign under the pointer. The clock
+   is the title's standing text-shadow .15s
+   (pass at 4849). */
+body.t-gloss .era-fallout:hover .pip-session-title:not(:hover){text-shadow:0 0 5px rgba(125,255,138,.3)}
+
+/* ===== PASS 792 — the session title burns at the band press =====
+   Pass 791's press rung: 8px at .5 while
+   the hand is down on the band, under the
+   pane press's ID-scoped 10px at .65 and
+   above the title's own hover — when the
+   press lands on the pane itself, 5538
+   outranks this rung and keeps its place. */
+body.t-gloss .era-fallout:active .pip-session-title:not(:hover){text-shadow:0 0 8px rgba(125,255,138,.5)}
+
+/* ===== PASS 793 — the card title glows on band hover =====
+   Census40: the XP card's title held its
+   shadow at none through both band states
+   while its tracking stepped by the band
+   road (.5/.8px). Its own family is ink:
+   the card hover turns it #0b76c4 with a
+   2px underline (384, !important over
+   pass3's lock) and its own press deepens
+   to #08306b (385). Guarded through the
+   card, the title now takes a low glow in
+   its resting blue on band hover, 6px at
+   .3 — the name warming before the card is
+   ever touched. The clock restate adds
+   text-shadow .18s to pass 384's colour
+   clock. */
+body.t-gloss .era-xp .card h3 a{transition:color .15s ease,text-shadow .18s ease}
+body.t-gloss .era-xp:hover .card:not(:hover) h3 a{text-shadow:0 0 6px rgba(11,63,160,.3)}
+
+/* ===== PASS 794 — the card title's glow deepens at the band press =====
+   Pass 793's press rung: 10px at .45 while
+   the hand is down on the band, the worked
+   and pressed cards held out so 384's
+   underline and 385's deep ink keep their
+   states untouched. */
+body.t-gloss .era-xp:active .card:not(:hover):not(:active) h3 a{text-shadow:0 0 10px rgba(11,63,160,.45)}
+
+/* ===== PASS 795 — the news note opens on band hover =====
+   Census40: the news band's sec-note held
+   its tracking at normal and its shadow at
+   none through both band states, while its
+   ink deepens by its own road (pass at
+   5788: #3d5569 on band hover, darker at
+   the press). The note now opens a step as
+   the band wakes — .3px on band hover, the
+   readout ladder's low rung — the small
+   print breathing with the band it heads.
+   The clock restate adds letter-spacing
+   .18s to pass 5787's colour clock. */
+body.t-gloss .era-news .sec-note{transition:color .15s ease,letter-spacing .18s ease}
+body.t-gloss .era-news:hover .sec-note{letter-spacing:.3px}
+
+/* ===== PASS 796 — the news note opens further at the band press =====
+   Pass 795's press rung: .55px while the
+   hand is down on the band, the ladder's
+   top step, beside the note ink's own
+   press deepening in the same gesture. */
+body.t-gloss .era-news:active .sec-note{letter-spacing:.55px}
+
+/* ===== PASS 797 — the tank hint's ink deepens on band hover =====
+   Census40: the tank hint's ink held at
+   rgb(11,95,134) through both band states
+   while its strength rose by the opacity
+   road (736/737: .9 at band hover, full at
+   the band press). The hint's own house is
+   colour: the wrap hover inverts the pill
+   wholesale (pass at 1243 — dark ground,
+   #eafffb ink), a state this pair never
+   touches behind the wrap guard. Guarded
+   through the wrap, the ink now deepens a
+   step on band hover, #094f6e, the words
+   standing darker against the pale pill as
+   the band wakes. The clock is the hint's
+   standing colour .3s (pass at 1398). */
+body.t-gloss .era-aero:hover .tank-wrap:not(:hover) .tank-hint{color:#094f6e}
+
+/* ===== PASS 798 — the hint's ink deepens further at the band press =====
+   Pass 797's press rung: #07405a while the
+   hand is down on the band, the wrap held
+   out of its own hover and press so the
+   inversion (1243) and the ripple family
+   keep their states. */
+body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active) .tank-hint{color:#07405a}
+
+/* ===== PASS 799 — the screed's lead paragraph letterpresses on band hover =====
+   Census40: the screed's lead paragraph —
+   the drop-cap paragraph, nth-of-type(2),
+   whose tracking already opens by the band
+   road (717/718) — held its text-shadow at
+   none through both band states. The news
+   band's register is letterpress: the
+   headline carries 0 1px 0 white .85 at
+   rest and gains its brick at the press
+   (573). The lead paragraph now takes the
+   letterpress line on band hover at .5,
+   a step under the headline's .85 — the
+   body type pressed into the newsprint as
+   the band wakes. The clock restate adds
+   text-shadow .18s to pass 717's union;
+   the drop cap's own family rides on its
+   ::first-letter, untouched. */
+body.t-gloss .era-news .screed p:nth-of-type(2){transition:color .15s ease,letter-spacing .18s ease,text-shadow .18s ease}
+body.t-gloss .era-news:hover .screed p:nth-of-type(2){text-shadow:0 1px 0 rgba(255,255,255,.5)}
+
+/* ===== PASS 800 — the lead paragraph's letterpress deepens at the band press =====
+   Pass 799's press rung: the line deepens
+   to .75 while the hand is down on the
+   band, still under the headline's .85
+   rest line — the paragraph pressed
+   harder into the sheet in the same
+   gesture that seats the screed (733). */
+body.t-gloss .era-news:active .screed p:nth-of-type(2){text-shadow:0 1px 0 rgba(255,255,255,.75)}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
