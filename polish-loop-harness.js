@@ -1002,5 +1002,40 @@ ok("no new medieval button press rule in batch 31 (press unproven; only the two 
 ok("batch-31 new clocks die under reduced motion", rm.includes("body.t-gloss .era-fallout .door p,body.t-gloss .era-xp .card p,")
   && rm.includes("body.t-gloss .era-fallout .pip-list{transition:none!important}"));
 
+/* ---------- batch 32: counter-strip diag (no own text; shadow + cursor channels only) + gloss CTA band judgment + XP card press via idx (own-ground scan: zero points) + census flat channels ---------- */
+ok("counter table shadow deepens on band hover (pass 621)", css.includes(".era-brutal:hover .counter-strip{box-shadow:0 7px 22px rgba(18,48,63,.3)}")
+  && css.includes(".era-brutal .counter-strip{transition:box-shadow .25s ease}"));
+ok("counter table settles at the band press (pass 622)", css.includes(".era-brutal:active .counter-strip{box-shadow:0 3px 10px rgba(18,48,63,.38)}"));
+ok("counter cursor glows on band hover (pass 623)", css.includes(".era-brutal:hover .counter-strip::after{box-shadow:0 0 9px rgba(18,48,63,.55)}")
+  && css.includes(".era-brutal .counter-strip::after{transition:box-shadow .25s ease}"));
+ok("no letter-spacing rule on the counter strip itself (inheritance guard, batch 32)", !/\.counter-strip\{[^}]*letter-spacing/.test(css)
+  && !/\.counter-strip::after\{[^}]*letter-spacing/.test(css));
+ok("green CTA opens on band hover (pass 624)", css.includes(".era-gloss:hover .cta-row a.btn[href=\"#doors\"]{letter-spacing:1.05px}")
+  && css.includes(".era-gloss .cta-row .btn{transition:transform .16s ease,box-shadow .16s ease,text-shadow .2s ease,letter-spacing .18s ease}"));
+ok("green CTA opens further at the band press (pass 625)", css.includes(".era-gloss:active .cta-row a.btn[href=\"#doors\"]{letter-spacing:1.3px}"));
+ok("yellow CTA opens on band hover (pass 626)", css.includes(".era-gloss:hover .cta-row a.btn[href^=\"mailto:\"]{letter-spacing:1.05px}"));
+ok("yellow CTA opens further at the band press (pass 627)", css.includes(".era-gloss:active .cta-row a.btn[href^=\"mailto:\"]{letter-spacing:1.3px}"));
+ok("card index opens at the card press (pass 628)", css.includes(".era-xp .card:active .idx{letter-spacing:2.2px}"));
+ok("card rule deepens at the card press (pass 629)", css.includes(".era-xp .card:active .line{text-shadow:0 0 8px rgba(18,48,63,.5)}"));
+ok("card rule tracks out at the card press (pass 630)", css.includes(".era-xp .card:active .line{letter-spacing:.3px}")
+  && css.includes(".era-xp .card .line{transition:color .18s ease,text-shadow .18s ease,letter-spacing .18s ease}"));
+ok("title bar tracks out on card hover (pass 631)", css.includes(".era-xp .card:hover .xp-name{letter-spacing:.6px}")
+  && css.includes(".era-xp .card .xp-name{transition:text-shadow .18s ease,letter-spacing .18s ease}"));
+ok("title bar opens further at the card press (pass 632)", css.includes(".era-xp .card:active .xp-name{letter-spacing:.85px}"));
+ok("status count opens at the device press (pass 633)", css.includes(".era-fallout .pip-device:active .pip-sb-count{letter-spacing:2.45px}"));
+ok("status clock tracks out on device hover (pass 634)", css.includes(".era-fallout .pip-device:hover .pip-sb-clock{letter-spacing:1.85px}")
+  && css.includes(".era-fallout .pip-sb-clock{transition:text-shadow .15s ease,letter-spacing .15s ease}"));
+ok("status clock opens further at the device press (pass 635)", css.includes(".era-fallout .pip-device:active .pip-sb-clock{letter-spacing:2.2px}"));
+ok("entry well glows on entry hover (pass 636)", css.includes(".era-fallout .pip-entry:hover{box-shadow:inset 0 0 10px rgba(125,255,138,.08)}")
+  && css.includes(".era-fallout .pip-entry{transition:background-color .15s ease,box-shadow .2s ease}"));
+ok("entry well deepens at the entry press (pass 637)", css.includes(".era-fallout .pip-entry:active{box-shadow:inset 0 0 16px rgba(125,255,138,.14)}"));
+ok("terminal label tracks out at the row press (pass 638)", css.includes(".era-teletext .term li:active b{letter-spacing:.85px}")
+  && css.includes(".era-teletext .term li b{transition:color .15s ease,text-shadow .15s ease,letter-spacing .15s ease}"));
+ok("news button opens on band hover (pass 639)", css.includes(".era-news:hover .btn-yellow{letter-spacing:.75px}")
+  && css.includes(".era-news .btn-yellow{transition:transform .16s ease,box-shadow .16s ease,text-shadow .2s ease,letter-spacing .18s ease}"));
+ok("news button opens further at the band press (pass 640)", css.includes(".era-news:active .btn-yellow{letter-spacing:1px}"));
+ok("batch-32 new clocks die under reduced motion", rm.includes("body.t-gloss .era-brutal .counter-strip,body.t-gloss .era-brutal .counter-strip::after,")
+  && rm.includes("body.t-gloss .era-xp .card .xp-name,body.t-gloss .era-teletext .term li b{transition:none!important}"));
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

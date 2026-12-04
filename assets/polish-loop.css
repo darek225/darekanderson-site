@@ -7145,6 +7145,233 @@ body.t-gloss .era-medieval .btn:focus-visible{text-shadow:0 0 8px rgba(255,176,0
    of the press itself. */
 body.t-gloss .era-medieval .btn:focus-visible{letter-spacing:.9px}
 
+/* ===== PASS 621 — the counter table's shadow deepens on band hover =====
+   The queue's caution was exact, and diag32
+   proved it: the strip holds NO text of its
+   own (its child nodes are four cells and
+   whitespace), so a letter-spacing pass on
+   the strip would be a blunt inheritance
+   into the cells' treated families — not
+   taken. What the strip owns outright is
+   its frame shadow (web2's var(--shadow),
+   read 4px/14px at .18) and it read
+   byte-identical at band hover and the
+   verified band press, while its cells
+   answered their own states inside it.
+   Box-shadow does not inherit: the table
+   itself deepens its seat as the hand
+   crosses its band. The clock is new to
+   the strip in this sheet; pass 623's
+   cursor clock is stated beside it. */
+body.t-gloss .era-brutal .counter-strip{transition:box-shadow .25s ease}
+body.t-gloss .era-brutal .counter-strip::after{transition:box-shadow .25s ease}
+body.t-gloss .era-brutal:hover .counter-strip{box-shadow:0 7px 22px rgba(18,48,63,.3)}
+
+/* ===== PASS 622 — the counter table settles at the band press =====
+   Pass 621's press step: while the hand is
+   down on the band the table's shadow
+   tightens and deepens a step further —
+   the block pressed onto the page, in the
+   slate of its own rest shadow. */
+body.t-gloss .era-brutal:active .counter-strip{box-shadow:0 3px 10px rgba(18,48,63,.38)}
+
+/* ===== PASS 623 — the counter cursor glows on band hover =====
+   The strip's only own furniture besides
+   its frame is its block cursor (alive's
+   ::after, the slate block after the last
+   cell): its box-shadow read none at rest,
+   band hover and the band press (diag32).
+   On band hover the block takes a low
+   slate halo. No press step is taken: the
+   block's opacity read 0 in the press
+   sample (its blink), so a press glow
+   cannot be proven visible. Pass 621's
+   clock statement carries the channel. */
+body.t-gloss .era-brutal:hover .counter-strip::after{box-shadow:0 0 9px rgba(18,48,63,.55)}
+
+/* ===== PASS 624 — COMBINE RESOURCES opens on band hover =====
+   The judgment the queue asked for, on
+   diag32's evidence: both gloss CTAs read
+   byte-identical at band rest, band hover
+   and the verified band press in every
+   channel, while the kicker above them
+   (521/522/591) and the hero-sub below
+   (550/578) answer the band around them —
+   the hero's action row was its only
+   silent furniture. It answers, in one
+   channel: the label opens a step on band
+   hover, at the reroll's hover measure
+   (610). Scoped through the owner's href
+   at (0,6,2), pass 523's outrank idiom.
+   The clock restate adds letter-spacing
+   to 523's triple; passes 625–627 ride it. */
+body.t-gloss .era-gloss .cta-row .btn{transition:transform .16s ease,box-shadow .16s ease,text-shadow .2s ease,letter-spacing .18s ease}
+body.t-gloss .era-gloss:hover .cta-row a.btn[href="#doors"]{letter-spacing:1.05px}
+
+/* ===== PASS 625 — COMBINE RESOURCES opens further at the band press =====
+   Pass 624's press step, at the reroll's
+   press measure (611): the label opens
+   again while the hand is down anywhere
+   on its band. */
+body.t-gloss .era-gloss:active .cta-row a.btn[href="#doors"]{letter-spacing:1.3px}
+
+/* ===== PASS 626 — WORK WITH ME opens on band hover =====
+   The yellow call takes its green
+   sibling's band state (624): the pair
+   answers its band together, scoped
+   through the owner's mailto selector. */
+body.t-gloss .era-gloss:hover .cta-row a.btn[href^="mailto:"]{letter-spacing:1.05px}
+
+/* ===== PASS 627 — WORK WITH ME opens further at the band press =====
+   Pass 626's press step (625's measure). */
+body.t-gloss .era-gloss:active .cta-row a.btn[href^="mailto:"]{letter-spacing:1.3px}
+
+/* ===== PASS 628 — the card index opens at the card press =====
+   The XP card press, proven at last
+   (diag32): a point scan of the card's
+   face found ZERO points where the card
+   itself is the hit target — its children
+   tile it completely — so the press was
+   engaged through the index line (pass
+   595's method, the card's :active
+   verified in-read). Under that press the
+   index holds its hover tracking (1.95px,
+   the pass at 6345) while its colour and
+   shadow step (595/5829). It opens a step
+   while the card is down. Pass 595's
+   clock restate already carries
+   letter-spacing. */
+body.t-gloss .era-xp .card:active .idx{letter-spacing:2.2px}
+
+/* ===== PASS 629 — the card rule deepens at the card press =====
+   The card's rule line inks deeper at the
+   verified card press (diag32: #12303f to
+   #061a24) over the ground 615 laid at
+   hover, which read back byte-identical
+   under the press. The ground deepens a
+   step in its own ink while the card is
+   down. Pass 615's clock carries
+   text-shadow; pass 630's restate widens it. */
+body.t-gloss .era-xp .card:active .line{text-shadow:0 0 8px rgba(18,48,63,.5)}
+
+/* ===== PASS 630 — the card rule tracks out at the card press =====
+   The rule's tracking read normal at rest,
+   card hover and the verified card press
+   (census31 D10, diag32) — its last flat
+   channel. It opens a step at the press.
+   The clock restate adds letter-spacing
+   to 615's pair. */
+body.t-gloss .era-xp .card .line{transition:color .18s ease,text-shadow .18s ease,letter-spacing .18s ease}
+body.t-gloss .era-xp .card:active .line{letter-spacing:.3px}
+
+/* ===== PASS 631 — the card's title bar tracks out on card hover =====
+   The XP window's name sits in its blue
+   bar with a hard drop shade that gains
+   a white halo at card hover (census32
+   E1) over tracking that held .4px at
+   rest, hover and the verified press.
+   It opens a step as the card wakes.
+   The clock restate adds letter-spacing
+   to the pass at 3897's shadow clock. */
+body.t-gloss .era-xp .card .xp-name{transition:text-shadow .18s ease,letter-spacing .18s ease}
+body.t-gloss .era-xp .card:hover .xp-name{letter-spacing:.6px}
+
+/* ===== PASS 632 — the title bar opens further at the card press =====
+   Pass 631's press step: the name opens
+   again while the card is down, its halo
+   holding (E1's press read). */
+body.t-gloss .era-xp .card:active .xp-name{letter-spacing:.85px}
+
+/* ===== PASS 633 — the status count opens at the device press =====
+   The status bar's count steps its glow
+   at the device press (449) and its
+   tracking at device hover (the pass at
+   4416: 2.1px), but under the verified
+   press the tracking held the hover's
+   step (census32 E3) — its last flat
+   channel. It opens a step while the
+   hand is down on the device, beside the
+   name's 2.2px (602). The clock at 4924
+   already carries letter-spacing. */
+body.t-gloss .era-fallout .pip-device:active .pip-sb-count{letter-spacing:2.45px}
+
+/* ===== PASS 634 — the status clock tracks out on device hover =====
+   The bar's clock cell glows at device
+   hover (the pass at 4536) over tracking
+   that held 1.5px at rest, hover and the
+   verified device press (census32 E4) —
+   the name beside it took this exact
+   step in 601 and the clock was left
+   standing still. It opens on device
+   hover at the name's measure. The clock
+   restate adds letter-spacing to 4536's
+   shadow clock. */
+body.t-gloss .era-fallout .pip-sb-clock{transition:text-shadow .15s ease,letter-spacing .15s ease}
+body.t-gloss .era-fallout .pip-device:hover .pip-sb-clock{letter-spacing:1.85px}
+
+/* ===== PASS 635 — the status clock opens further at the device press =====
+   Pass 634's press step, at the name's
+   press measure (602): the whole status
+   bar now breathes in one register. */
+body.t-gloss .era-fallout .pip-device:active .pip-sb-clock{letter-spacing:2.2px}
+
+/* ===== PASS 636 — the entry well glows on entry hover =====
+   The DATA entry's ground steps at its
+   hover and press (census32 E10: the
+   phosphor wash .05 to .13) over a
+   box-shadow that held none in every
+   state — the row itself was edgeless.
+   On hover the well takes a low inset
+   breath, in the list well's register
+   (617) at a step under its depth. The
+   clock restate adds box-shadow to the
+   pass at 4448's background clock. */
+body.t-gloss .era-fallout .pip-entry{transition:background-color .15s ease,box-shadow .2s ease}
+body.t-gloss .era-fallout .pip-entry:hover{box-shadow:inset 0 0 10px rgba(125,255,138,.08)}
+
+/* ===== PASS 637 — the entry well deepens at the entry press =====
+   Pass 636's press step: the well's
+   breath deepens while the entry is
+   down, under its .13 wash. */
+body.t-gloss .era-fallout .pip-entry:active{box-shadow:inset 0 0 16px rgba(125,255,138,.14)}
+
+/* ===== PASS 638 — the terminal label tracks out at the row press =====
+   The footer terminal's row label flips
+   white and glows at its row's hover and
+   burns at the press (574) over tracking
+   that held .5px in every state
+   (census32 E15) — the label's last flat
+   channel, beside its link's press step
+   (575). It opens at the press. The
+   clock restate adds letter-spacing to
+   pass 356's pair. */
+body.t-gloss .era-teletext .term li b{transition:color .15s ease,text-shadow .15s ease,letter-spacing .15s ease}
+body.t-gloss .era-teletext .term li:active b{letter-spacing:.85px}
+
+/* ===== PASS 639 — the news button opens on band hover =====
+   The same judgment as 624, on this
+   batch's own census: the news screed's
+   yellow button read byte-identical at
+   band hover and the verified band press
+   in every channel (census32 E17), while
+   its band's head (531–535) and headline
+   (573) answer the band around it. One
+   channel: the label opens a step on
+   band hover. The clock restate adds
+   letter-spacing to the pass at 6452's
+   triple. Its ghost sibling probed
+   equally flat (diag32b) and is benched
+   for batch 33 — pair symmetry owed,
+   not guessed. */
+body.t-gloss .era-news .btn-yellow{transition:transform .16s ease,box-shadow .16s ease,text-shadow .2s ease,letter-spacing .18s ease}
+body.t-gloss .era-news:hover .btn-yellow{letter-spacing:.75px}
+
+/* ===== PASS 640 — the news button opens further at the band press =====
+   Pass 639's press step: the label opens
+   again while the hand is down on its
+   band. */
+body.t-gloss .era-news:active .btn-yellow{letter-spacing:1px}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
@@ -7293,4 +7520,6 @@ body.t-gloss .era-medieval .btn:focus-visible{letter-spacing:.9px}
   body.t-gloss .era-news .btn-yellow,body.t-gloss .era-news .btn-ghost,
   body.t-gloss .era-band .sec-head::after,
   body.t-gloss .era-teletext .term li a{transition:none!important}
+  body.t-gloss .era-brutal .counter-strip,body.t-gloss .era-brutal .counter-strip::after,
+  body.t-gloss .era-xp .card .xp-name,body.t-gloss .era-teletext .term li b{transition:none!important}
 }
