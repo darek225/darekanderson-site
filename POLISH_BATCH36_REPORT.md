@@ -50,4 +50,6 @@ Head: the teletext term headline's band pair (flat at band states; its colour fl
 
 ## Ship record
 
-(filled in at ship time)
+- Code + harness: `1c4b68e` (polish-loop). Log: `1e62e91`. Report: `44ec2bb`. Merge to main: `021cae8`. All commits authored as darek225 <darek225@users.noreply.github.com>. `git ls-remote` confirms origin main at `021cae8` and origin polish-loop at `44ec2bb`.
+- The merge was made in a clean detached worktree, not the main checkout: the main checkout currently sits on the hero lane's `clip-v3` branch with that lane's uncommitted WildClash terminator files and the pre-existing unstaged `work/wildclash.html` modification in its tree, which block a direct merge there. Nothing in that tree was moved, stashed, or touched; the pre-existing unstaged `work95-captures/*.png` modifications in the polish worktree were likewise left untouched.
+- Live proof: production `assets/polish-loop.css` returned sha256 `8aad94d9…` on the second poll (~30s after push), byte-identical to the shipped file (the first poll still served batch 35's `54a032e0…`); home 200. No re-trigger needed.
