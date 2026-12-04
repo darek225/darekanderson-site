@@ -1336,5 +1336,44 @@ ok("batch-41 standing clocks die under reduced motion (count, names, frame, cell
   && rm.includes("body.t-gloss .era-xp .card .idx,")
   && rm.includes("body.t-gloss .era-xp .xp-task{transition:none!important}"));
 
+/* ---------- batch 42: brutal caption tracking pair (queue head census: 2px flat at verified band states) + entry number/head/body/button band pairs (ITEMS census: all flat, device-guarded) + kicker band-hover tracking single (press rung 522 sovereign, guarded off :active) + stat source tracking pair (stat's own press 2.35 guarded) + cell figure tracking pair (608's cell-press sovereign) + badge glow pair (clock restated with text-shadow) + readout head tracking pair (clock restated with letter-spacing) + entry number band-press tracking single. Queue items 2/3/4 closed as verified already-treated: readout text tracking rides 743/744's container rules by inheritance; tank frame border is 750's recorded single step, holding through the press; source name tracking is 669/670, firing at verified hover/press (diag41's flat hover read was the starved frame clock) ---------- */
+ok("cell captions open on band hover, worked cell held out (pass 821)", css.includes(".era-brutal:hover .cell:not(:hover) span{letter-spacing:2.3px}"));
+ok("captions open further at the band press, press rule after the hover rung (pass 822)", css.includes(".era-brutal:active .cell:not(:hover) span{letter-spacing:2.6px}")
+  && css.indexOf(".era-brutal:active .cell:not(:hover) span{letter-spacing:2.6px}") > css.indexOf(".era-brutal:hover .cell:not(:hover) span{letter-spacing:2.3px}"));
+ok("entry numbers glow on band hover, device + worked entry held out (pass 823)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) .pip-entry-no{text-shadow:0 0 5px rgba(255,176,0,.3)}"));
+ok("entry numbers burn at the band press, pressed entry held out (pass 824)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) .pip-entry-no{text-shadow:0 0 8px rgba(255,176,0,.48)}"));
+ok("entry heads glow on band hover in their green (pass 825)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) .pip-entry-head{text-shadow:0 0 6px rgba(125,255,138,.3)}"));
+ok("entry heads burn at the band press (pass 826)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) .pip-entry-head{text-shadow:0 0 9px rgba(125,255,138,.45)}"));
+ok("entry bodies wake at the halfway ink on band hover, CTA paragraph excluded (pass 827)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) p:not(.pip-entry-cta){color:#baf1c0}"));
+ok("entry bodies stand lit at the band press (pass 828)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) p:not(.pip-entry-cta){color:#c9f5cd}"));
+ok("entry buttons brighten a quiet step on band hover (pass 829)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) .pip-entry-cta .btn{filter:brightness(1.06)}"));
+ok("entry buttons brighten further at the band press, under their own 1.22 (pass 830)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) .pip-entry-cta .btn{filter:brightness(1.1)}"));
+ok("kicker opens a step on band hover only, guarded off the press so 522 keeps it (pass 831)", css.includes(".era-gloss:hover:not(:active) .kicker{letter-spacing:4.35px}")
+  && css.includes(".era-gloss:active .kicker{letter-spacing:4.7px;"));
+ok("stat sources open on band hover, stat's own press held out at the (0,6,1) tie with 6855 (pass 832, after42b repair)", css.includes(".era-gloss:hover .stats .stat:not(:active) .src{letter-spacing:2.05px}"));
+ok("sources open further at the band press, worked stat held out at the tie (pass 833)", css.includes(".era-gloss:active .stats .stat:not(:active) .src{letter-spacing:2.2px}")
+  && css.includes(".era-gloss .stats .stat:active .src{letter-spacing:2.35px}"));
+ok("cell figures ease open on band hover, worked cell held out (pass 834)", css.includes(".era-brutal:hover .cell:not(:hover) b{letter-spacing:-1.8px}"));
+ok("figures open further at the band press, toward but not reaching 608's -1.4px (pass 835)", css.includes(".era-brutal:active .cell:not(:hover) b{letter-spacing:-1.6px}"));
+ok("badge clock restated in full with text-shadow added (pass 836 clock)", css.includes(".era-xp .card .badge{transition:transform .18s ease,box-shadow .18s ease,color .18s ease,letter-spacing .18s ease,text-shadow .18s ease}"));
+ok("card badges glow in their green on band hover, worked card held out (pass 836)", css.includes(".era-xp:hover .card:not(:hover) .badge{text-shadow:0 0 5px rgba(29,122,53,.25)}"));
+ok("badges burn at the band press, pressed card held out (pass 837)", css.includes(".era-xp:active .card:not(:hover):not(:active) .badge{text-shadow:0 0 8px rgba(29,122,53,.4)}"));
+ok("readout head clock restated in full with letter-spacing added (pass 838 clock)", css.includes(".era-fallout .pip-readout-head{transition:text-shadow .15s ease,letter-spacing .18s ease}"));
+ok("readout head opens on band hover, device held out (pass 838)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-readout-head{letter-spacing:1.2px}"));
+ok("readout head opens further at the band press (pass 839)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-readout-head{letter-spacing:1.4px}"));
+ok("entry numbers open at the band press only, a single rung under their own 1.7px (pass 840)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) .pip-entry-no{letter-spacing:1.3px}")
+  && !css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) .pip-entry-no{letter-spacing"));
+ok("no band letter-spacing rule on the readout text itself (743/744 container road stands, batch 42 census)", !/\.era-fallout:(?:hover|active) [^{]*\.pip-readout-text\{[^}]*letter-spacing/.test(css));
+ok("no band border-color step on the tank frame beyond 750's single recorded step (batch 42 census)", (css.match(/\.tank-frame\{border-color/g) || []).length === 1);
+ok("batch-42 touched clocks die under reduced motion (span, b, entry no/head/p/btn, kicker, src via stat span, badge, readout head)", rm.includes("body.t-gloss .era-brutal .cell span,")
+  && rm.includes("body.t-gloss .era-brutal .cell b,")
+  && rm.includes("body.t-gloss .era-fallout .pip-entry-no,")
+  && rm.includes("body.t-gloss .era-fallout .pip-entry-head,")
+  && rm.includes("body.t-gloss .era-fallout .pip-entry-cta .btn,")
+  && rm.includes("body.t-gloss .era-gloss .kicker,")
+  && rm.includes("body.t-gloss .era-gloss .stats .stat span,")
+  && rm.includes("body.t-gloss .era-xp .card .badge,")
+  && rm.includes("body.t-gloss .era-fallout .pip-readout-head,"));
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

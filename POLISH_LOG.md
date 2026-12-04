@@ -12121,3 +12121,382 @@ work95 29/0.
      sweeps, press feel, the swap
      flash's feel on a real click,
      live deck behaviour.
+
+## Batch 42 — passes 821–840
+
+Method: diag42 the wide
+census (queue heads + bench
+hunt, veil protocol
+throughout), diag42b the
+verified-state re-reads
+(hover/press polled until
+the band state verifies in-
+sample, long pumped
+settles), then the design,
+then AFTER proof on the
+edited tree in five runs —
+after42 the full slate,
+after42b the value-poll re-
+proofs, diag42c/diag42d the
+two mechanism hunts,
+after42c the repaired re-
+proofs, after42e the entry
+family on its true pane.
+Mechanism evidence from file
+greps and computed reads; no
+cssRules walk was used.
+
+Queue item 1 — the brutal
+cell caption tracking census
+(821/822), the head. Proven
+flat: the captions held
+their resting 2px through
+the verified band hover and
+the verified band press
+(diag42b, cells 0 and 1)
+while their glow ladder
+stepped beside them
+(755/7420, controls). The
+pair opens them 2.3px /
+2.6px on 755's guard shape —
+a step under the cell's own
+hover (454: 2.4px), which
+the guard control re-proved
+sovereign in after42b/42c.
+The 807/808 saturation
+multiplies colour only;
+tracking is geometric and
+carries no compounding
+price, priced in the pass
+comment.
+
+Queue item 2 — pip readout
+text tracking: NO PASS,
+already treated, road named.
+The text's letterSpacing
+steps .3px / .55px at the
+band states (diag42b)
+because passes 743/744 set
+it on the .pip-readout
+container and the text
+inherits. The harness
+carries the negative check:
+no band letter-spacing rule
+on the text itself. Re-
+proven as a control in
+after42 (Q2 section).
+
+Queue item 3 — tank frame
+border colour: NO PASS,
+census closes it. 750's
+recorded single step fires
+at band hover
+(rgb(43,58,88)) and holds
+through the band press
+(diag42b, after42 E section)
+— the frame's press register
+is its catch-light's, as
+designed in batch 37. The
+806 control re-proved at
+brightness(1.1) under a long
+pumped settle; diag42's 1.05
+press read was the starved
+frame clock, named below.
+The harness counts exactly
+one band border-color rule
+on the frame.
+
+Queue item 4 — source
+readout row name tracking:
+VERIFIED, no pass. The road
+is passes 669/670 (.55px at
+band hover, .7px at band
+press on .readout .name).
+Diag41's ambiguous read —
+.55px surfacing only at the
+press — was the starved
+frame clock reading the
+hover transition before it
+moved; diag42b's verified-
+state reads and after42's D
+section both read .55px at
+hover with the band's :hover
+asserted in-sample.
+803/804's glow pair re-
+proven beside it.
+
+Bench (823–840), each from
+the diag42/42b census flats,
+all in the fallout
+ITEMS/DATA furniture and two
+neighbouring bands: 823/824
+the entry numerals' band
+glow pair (amber 5px/.3,
+8px/.48, under 4473/4888);
+825/826 the entry heads'
+band glow pair (green
+6px/.3, 9px/.45, under
+6403/6647; the head's shadow
+inherits into the numeral,
+which keeps its own amber
+rung by 823/824); 827/828
+the entry bodies' band
+colour pair (751's ladder
+read across: #baf1c0 /
+#c9f5cd); 829/830 the entry
+buttons' band filter pair
+(1.06 / 1.1, under 4169/4176
+— the CTA paragraph's colour
+is invisible, it wraps only
+the button, so the pair
+rides the button's own
+channel); 831 the kicker's
+band-hover tracking single
+(4.35px, guarded off :active
+so 522's 4.7px keeps the
+press outright; the kicker's
+contrast floor stays the
+owner's open question, not
+this channel); 832/833 the
+stat sources' band tracking
+pair (2.05px / 2.2px, under
+6855's 2.35px); 834/835 the
+cell figures' band tracking
+pair (-1.8px / -1.6px,
+opening toward 608's -1.4px
+without reaching it);
+836/837 the XP badges' band
+glow pair (green 5px/.25,
+8px/.4, clock restated in
+full with text-shadow
+added); 838/839 the readout
+head's band tracking pair
+(1.2px / 1.4px, over the
+name's 810/811 ladder as the
+senior line, clock restated
+with letter-spacing added);
+840 the entry numerals'
+band-press tracking single
+(1.3px, under 6525's 1.7px;
+no hover rung taken).
+
+One real defect, found by
+the proof and repaired
+before shipping — pass 832's
+tie. As first written, the
+hover rule carried no stat
+guard and tied the stat's
+own press (6855: 2.35px) at
+(0,6,1), winning on
+position: after42b's
+trajectory read 1.89px ->
+2.05px with the stat's
+:active asserted in-sample
+throughout, 6855 stood down
+by a rule from its own
+batch. The repair adds the
+stat's :not(:active) guard
+to 832, as 833 already
+carried; after42c re-proves
+both roads (band hover
+2.05px; the stat's own press
+2.35px, :active in-sample).
+The lesson generalises batch
+41's 809: a restated or
+neighbouring rule must be
+checked against the
+sovereigns it can tie —
+hover rules included, not
+only press restates.
+
+Two rig findings, now
+standing method. (1) The
+starved frame clock is worse
+than batch 41 knew: a
+transition can sit at its
+rest value for seconds of
+evaluate-driven polling and
+then complete between two
+samples (diag42c's
+trajectory: 2px, 2.00001px,
+2.3px, hold), so settled()'s
+two-equal-reads criterion
+can certify the pre-
+transition value. Value-
+polling at a 200ms cadence
+until the expected value
+arrives (or a ~6s timeout
+names it dead) is the proof
+standard for transitioned
+channels from this batch on.
+Several of after42's first-
+run failures (821,
+669-control, 750-control)
+were this artifact and
+nothing else; each is named
+in the report. (2) The Pip-
+Boy entries live in the DATA
+pane, not ITEMS — after42d's
+dump: the ITEMS pane open at
+409px with the entry rect
+still 0. And the tab handler
+does not answer CDP mouse
+clicks in this rig (diag42d:
+elementFromPoint on the
+button, aria-selected
+unmoved after a full CDP
+click; the tab's own click()
+switches instantly), so pane
+setup runs by click() and
+the open state is witnessed
+by rects (entry height > 0,
+the other panes at 0) before
+any entry proof. after42e
+ran the whole entry family
+on the witnessed-visible
+DATA pane: 12/12 band
+proofs, the entry's own
+hover asserted in-sample,
+and 4473/4462/6403/4169 all
+sovereign.
+
+Reduced motion: no new kill-
+list entries — every clock
+this batch touches or
+restates already dies by its
+standing entry (cell span,
+cell b, entry no/head/p/btn,
+kicker, src via .stats .stat
+span, badge, readout head —
+each verified present in the
+block and asserted by the
+batch's harness checks).
+after42's RM section proves
+seven touched clocks at 0s
+under emulation, with 821
+applying instantly at the
+band hover.
+
+Suites (edited tree): polish
+1221/0 (1196 + 25 new),
+harness2 249/0, harness3
+41/0, home-polish 29/29, bg
+61/61, tank 11/11, work95
+29/0.
+
+## Continuation state — after batch 42
+
+- Next pass number: 841.
+
+- Standing proof method,
+added this batch: value-
+polling at a 200ms cadence
+for transitioned channels
+(the starved frame clock can
+hold a rest value for
+seconds); pane proofs
+witness the open pane by
+rects first, and the Pip-Boy
+entries are in the DATA
+pane, opened by the tab's
+click() as setup (CDP mouse
+clicks do not answer the tab
+handler in this rig).
+
+- The veil protocol stands
+(batch 41): dismiss by
+Escape after each navigation
+and assert .pop-veil's
+absence before reads.
+
+- Batch 43 candidate queue,
+ranked:
+
+  1. Fallout DATA-pane
+     session rows census —
+     the session-log rows
+     beside the entries (the
+     pip-trail list) have no
+     band-state census; the
+     pane method is now
+     known. Census first,
+     device-guarded design
+     on proven flats.
+
+  2. XP card .line box-
+     shadow census — its
+     tracking stepped
+     (614/615) and its
+     ground deepened at card
+     press (629/630); the
+     shadow at band states
+     is unread.
+
+  3. Teletext .term
+     container judgment —
+     the rows are treated
+     (741/742 wash, 701/702
+     labels, 809 links);
+     whether the terminal
+     box itself has an
+     honest band channel is
+     unread, judged on the
+     .stats no-ground
+     precedent (batch 34).
+
+  4. Gloss stat figure
+     tracking census — the
+     figure's band glow
+     steps were proven in
+     diag42b while its
+     tracking read flat
+     'normal'; design only
+     if a step is a
+     designer's-eye gain at
+     the figure's size.
+
+  5. Machines/scrap focus
+     families — still owner-
+     gated, ledgered specs
+     stand.
+
+  6. Pass 287 — tagline-
+     gated.
+
+  7. Dead-selector cleanup
+     with the sheets' owners
+     (web2:451 excluded —
+     alive).
+
+  8. study.html retag — the
+     study lane's.
+
+  9. The era-doors .no bar
+     and door cards'
+     headings stay closed
+     territory for the
+     sheen/glow family while
+     the sheen fix stands.
+
+  10. The Pip-Boy tab press
+     layering (pass 366 vs
+     pipboy.css load order)
+     — the device owner's
+     call, ledgered since
+     batch 24.
+
+  11. The burst stays dead
+     while xmb-ui.css:136
+     stands.
+
+  12. The medieval .btn
+     press item stays closed
+     as rig-unprovable.
+
+  13. Lived checks remain
+     Darek's: true 390px
+     widths, real mouse
+     sweeps, press feel, the
+     swap flash's feel on a
+     real click, live deck
+     behaviour.
