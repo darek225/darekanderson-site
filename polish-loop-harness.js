@@ -1809,6 +1809,51 @@ ok("rubber clock restated in full with filter added (pass 1039 clock)", css.incl
 ok("card stamps lift a breath on band hover (pass 1039)", css.includes(".era-xp:hover .card:not(:hover) .rubber{filter:brightness(1.06)}"));
 ok("stamps' breath deepens at the band press (pass 1040)", css.includes(".era-xp:active .card:not(:hover) .rubber{filter:brightness(1.1)}"));
 ok("no band filter reaches the fallout door (batch-49 kill stands, diag52 re-proof)", !/\.era-fallout:(hover|active)[^{]*\.pip-detail \.door\{[^}]*filter/.test(css));
+ok("readout-text clock restated in full with filter added (pass 1041 clock)", css.includes(".era-fallout .pip-readout-text{transition:color .15s ease,text-shadow .15s ease,filter .15s ease}"));
+ok("readout text lifts a breath on band hover, hovered device held out (pass 1041)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-readout-text{filter:brightness(1.06)}"));
+ok("readout text's breath deepens at the band press (pass 1042)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-readout-text{filter:brightness(1.1)}"));
+ok("session-row clock restated in full with filter added (pass 1043 clock)", css.includes(".era-fallout .pip-session-row{transition:background-color .12s steps(2,end),color .15s ease,text-shadow .15s ease,filter .15s ease}"));
+ok("session rows lift a breath on band hover (pass 1043)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-session-row:not(:hover){filter:brightness(1.06)}"));
+ok("session rows' breath deepens at the band press (pass 1044)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-session-row:not(:hover):not(:active){filter:brightness(1.1)}"));
+ok("entry-p clock restated in full with filter added (pass 1045 clock)", css.includes(".era-fallout .pip-entry p{transition:color .15s ease,text-shadow .15s ease,filter .15s ease}"));
+ok("entry lines lift a breath on band hover (pass 1045)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) p:not(.pip-entry-cta){filter:brightness(1.06)}"));
+ok("entry lines' breath deepens at the band press (pass 1046)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) p:not(.pip-entry-cta){filter:brightness(1.1)}"));
+ok("no filter rule reaches the pip-entry container (compounding kill, batch 53)", !/\.pip-entry\{[^}]*filter/.test(css));
+ok("door-line clock restated on the 4617 winner with filter added (pass 1047 clock)", css.includes(".era-fallout .pip-detail .door p{transition:color .15s ease,text-shadow .15s ease,filter .15s ease}"));
+ok("door lines lift a breath on band hover, hovered door held out (pass 1047)", css.includes(".era-fallout:hover .door:not(:hover) p{filter:brightness(1.06)}"));
+ok("door lines' breath deepens at the band press (pass 1048)", css.includes(".era-fallout:active .door:not(:hover) p{filter:brightness(1.1)}"));
+ok("term-label clock restated in full with filter added (pass 1049 clock)", css.includes(".era-teletext .term li b{transition:color .15s ease,text-shadow .15s ease,letter-spacing .15s ease,filter .15s ease}"));
+ok("term labels lift a breath on band hover (pass 1049)", css.includes(".era-teletext:hover .term li:not(:hover) b{filter:brightness(1.06)}"));
+ok("term labels' breath deepens at the band press (pass 1050)", css.includes(".era-teletext:active .term li:not(:hover):not(:active) b{filter:brightness(1.1)}"));
+ok("term-link clock restated on the CDP-named 9386 winner with filter added (pass 1051 clock)", css.includes(".era-teletext .term li a{transition:background .12s ease,color .12s ease,text-shadow .15s ease,filter .15s ease}"));
+ok("term links lift a breath on band hover (pass 1051)", css.includes(".era-teletext:hover .term li:not(:hover) a{filter:brightness(1.06)}"));
+ok("term links' breath deepens at the band press (pass 1052)", css.includes(".era-teletext:active .term li:not(:hover):not(:active) a{filter:brightness(1.1)}"));
+ok("screed-line clock restated in full with filter added (pass 1053 clock)", css.includes(".era-news .screed p:nth-of-type(2){transition:color .15s ease,letter-spacing .18s ease,text-shadow .18s ease,filter .18s ease}"));
+ok("screed lines lift a breath on band hover (pass 1053)", css.includes(".era-news:hover .screed p:nth-of-type(2){filter:brightness(1.06)}"));
+ok("screed lines' breath deepens at the band press (pass 1054)", css.includes(".era-news:active .screed p:nth-of-type(2){filter:brightness(1.1)}"));
+ok("door-body clock restated in full with filter added (pass 1055 clock)", css.includes(".era-doors .door p:last-of-type{transition:padding-left .25s ease,text-indent .25s ease,box-shadow .25s ease,letter-spacing .18s ease,filter .18s ease}"));
+ok("door body lines lift a breath on band hover (pass 1055)", css.includes(".era-doors:hover .door p:last-of-type{filter:brightness(1.06)}"));
+ok("door body lines' breath deepens at the band press (pass 1056)", css.includes(".era-doors:active .door p:last-of-type{filter:brightness(1.1)}"));
+ok("door-body clock restated in full with text-shadow added (pass 1057 clock)", css.includes(".era-doors .door p:last-of-type{transition:padding-left .25s ease,text-indent .25s ease,box-shadow .25s ease,letter-spacing .18s ease,filter .18s ease,text-shadow .18s ease}"));
+ok("door body lines gain their ground on band hover (pass 1057)", css.includes(".era-doors:hover .door p:last-of-type{text-shadow:0 1px 0 rgba(255,255,255,.5)}"));
+ok("door lines' ground firms at the band press (pass 1058)", css.includes(".era-doors:active .door p:last-of-type{text-shadow:0 1px 0 rgba(255,255,255,.7)}"));
+ok("no band text-shadow reaches the tank hint (hintshimmer fill kill, batch 53)", !/era-aero:(hover|active)[^{]*\.tank-hint\{[^}]*text-shadow/.test(css));
+ok("filter tabs lift a breath on band hover, chosen and hovered tabs held out (pass 1059)", css.includes(".era-xp:hover .tab:not(.pl-chosen):not(:hover){filter:brightness(1.06)}"));
+ok("tabs' breath deepens at the band press (pass 1060)", css.includes(".era-xp:active .tab:not(.pl-chosen):not(:hover):not(:active){filter:brightness(1.1)}"));
+ok("pass 1060 is stated after 1059's hover rung so the press wins the tie", css.indexOf(".era-xp:active .tab:not(.pl-chosen):not(:hover):not(:active){filter") > css.indexOf(".era-xp:hover .tab:not(.pl-chosen):not(:hover){filter"));
+ok("no filter rule reaches the gloss stat children (compounding kill, batch 53)", !/\.era-gloss[^{]*\.stat[^{]* (b|span|\.src)\{[^}]*filter/.test(css));
+ok("no filter rule reaches the sb-sel children (compounding kill, batch 53)", !/\.pip-sb-sel-(name|no)\{[^}]*filter/.test(css) && !/\.pip-sb-sel-(name|no)[^{]*\{[^}]*filter/.test(css));
+ok("no filter rule reaches the readout blink (batch-49 kill stands)", !/\.readout \.blink\{[^}]*filter/.test(css) && !/era-source:(hover|active)[^{]*\.blink\{[^}]*filter/.test(css));
+ok("batch-53 touched clocks die under reduced motion (readout text, session row, entry p, door p, term li b/a, screed p, doors door p, xp tab by their standing entries)", rm.includes("body.t-gloss .era-fallout .pip-readout-text,")
+  && rm.includes("body.t-gloss .era-fallout .pip-session-row,")
+  && rm.includes("body.t-gloss .era-fallout .pip-entry p,")
+  && rm.includes("body.t-gloss .era-fallout .pip-detail .door p,")
+  && rm.includes("body.t-gloss .era-teletext .term li b{transition:none!important}")
+  && rm.includes("body.t-gloss .era-teletext .term li a{transition:none!important}")
+  && rm.includes("body.t-gloss .era-news .screed p,")
+  && rm.includes("body.t-gloss .era-doors .door p:last-of-type,")
+  && rm.includes("body.t-gloss .era-xp .tab,"));
+
 ok("batch-52 touched clocks die under reduced motion (row no/name, src name, idx, cta btn, art, xp-name, title link, rubber by their standing entries)", rm.includes("body.t-gloss .era-fallout .pip-row-no,")
   && rm.includes("body.t-gloss .era-fallout .pip-row-name,")
   && rm.includes("body.t-gloss .era-source .readout .row .name,")

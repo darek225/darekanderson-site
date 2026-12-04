@@ -16149,3 +16149,461 @@ band hover.
       sweeps, press feel, the swap
       flash's feel on a real click,
       live deck behaviour.
+
+## Batch 53 — passes 1041–1060
+
+Method: diag53 the wide census (a
+bench sweep across nine bands,
+navClear throughout, ground scans
+rejecting interactive points,
+rect-stability waits, held-press
+series), diag53b the fallout/gloss
+re-read with the batch-52 exclusions
+plus CDP matched-styles probes for
+the candidate clocks, diag53c the
+DATA-pane fill census (pane opened
+by click(), aria-selected and rects
+witnessed), diag53d the last fill
+(news screed button, the tank-hint
+CDP clock probe, the gloss stat
+compounding control via the hero-sub
+centre point), diag53e the statusbar
+sel family, diag53f the XP filter
+tabs. Every candidate was priced
+against the full kill ledger (all
+past census kills in this log plus
+the harness's standing negative
+checks) before drafting — the
+batch-52 lesson applied at intake,
+not at the harness gate. Then the
+design, then AFTER proof on the
+edited tree: after53's first run
+exposed two real defects in the
+draft (below), both diagnosed to
+mechanism and repaired before
+shipping; after53's second run on
+the final tree passed every section
+except a news/doors ground-scan
+flake, closed by after53b's focused
+12/12 re-proof of those two bands
+on a fresh navigation. Mechanism
+evidence from file greps, computed
+reads and CDP matched styles; no
+cssRules walk was used. All rig
+scripts and outputs are kept in
+~/workspace/polish-b53/.
+
+Draft defects, diagnosed and
+repaired before shipping:
+
+1. The tank-hint ground pair
+   (1057/1058 as first drafted) was
+   DEAD WRITING. Probe53: at the
+   aero ground point the wrap stood
+   unhovered, the band hovered, the
+   hint's restated clock computed
+   alive with text-shadow .3s, and
+   its breath stepped — yet the
+   computed text-shadow held a
+   transparent double stack.
+   Probe53c: CDP named my own rule
+   as the only matched text-shadow
+   rule in-state, so the stack came
+   from an animation, not a rule:
+   pl-hintshimmer (keyframes at 934)
+   animates the hint's text-shadow,
+   polish-loop.js adds .pl-ripple
+   one second after load, and the
+   animation's fill-both end state
+   (0 0 0 transparent) owns the
+   channel permanently after the
+   shimmer. A band ground there can
+   never be seen. The pair was
+   removed and the slot re-filled
+   with the doors body lines' ground
+   pair (same census read: text-
+   shadow flat none, no animation
+   reaches it). The hint ground
+   joins the kill ledger with this
+   mechanism.
+
+2. The filter-tab pair (1059/1060)
+   as first drafted covered the
+   chosen tab, whose rest filter is
+   not none: diag53f read tab0 flat
+   at brightness(1.1) in every state
+   (the flat parser hid the value;
+   the raw read showed it), and
+   probe53b's CDP probe named the
+   standing register —
+   .tab.pl-chosen{filter:brightness(
+   1.1)}. The unguarded pair would
+   have DIMMED the lit tab to 1.06
+   at band hover. The pair now
+   scopes to the unchosen tabs
+   (:not(.pl-chosen) on both rungs,
+   the unchosen shadow family's own
+   split at 10781); after53 proves
+   the chosen tab holding 1.1 in
+   every state as a control.
+
+Passes, as designed (all filter
+pairs on the leaf doctrine —
+brightness 1.06/1.1, clocks restated
+in full with the channel added,
+guards counted on both rungs before
+writing — except where noted):
+
+1041/1042 — the pip readout text's
+filter pair, the queue head.
+Diag52c + diag53b: flat through
+both band states on the unhovered
+device while its colour stepped
+(rgb 169 -> 186 -> 201) and its
+tracking opened (.3/.55px). On
+8638/8645's shapes (the device held
+out, one guard each). Clock restated
+on 4761's computed union (color
+.15s, text-shadow .15s) with filter
+.15s added.
+
+1043/1044 — the pip session rows'
+filter pair. Diag53b: flat while
+their green glow (.3/.48) and
+colour (the phosphor ladder)
+stepped. On the colour family's
+shapes (device held out, row held
+out; the press adds the row's
+:not(:active)). Clock restated on
+4838's union (background-color .12s
+steps(2), color .15s, text-shadow
+.15s) with filter .15s.
+
+1045/1046 — the pip entry lines'
+filter pair. Diag53c on the DATA
+pane (click(), aria-selected and
+rects witnessed): flat while their
+colour stepped (the phosphor
+ladder). On the colour family's
+shapes at 9610/9617 (device held
+out, entry held out; the press adds
+the entry's :not(:active)); target
+p:not(.pip-entry-cta), the family's
+own target. Clock restated on
+4875's union with filter .15s. The
+entry container is killed for
+filter (compounding over the head/
+number/cta pairs; its inset shadow
+family already answers).
+
+1047/1048 — the pip-detail door
+lines' filter pair. Diag53c: flat
+while their tracking opened
+(.15/.3px on 7899/7905). A leaf
+line — not the door itself, whose
+filter item stays CLOSED (batch
+49); these shapes hold the door out
+of hover, so nothing stacks with
+its own-state brightness(1.15).
+Clock per the 987 lesson: the
+computed clock names 4617's
+.pip-detail union as winner over
+6955's; restated with filter .15s.
+
+1049/1050 — the teletext term
+labels' (li b) filter pair. Diag53:
+flat while their cyan glow
+(.35/.55) and tracking (.6/.7px)
+stepped. On the tracking family's
+shapes (the li held out; the press
+adds the li's :not(:active)). Clock
+restated on 7348's union with
+filter .15s.
+
+1051/1052 — the teletext term
+links' (li a) filter pair. Diag53:
+flat while their cyan glow (.3/.5)
+and tracking (.3/.5px) stepped. On
+the tracking family's shapes.
+Clock per the 987 lesson: diag53b's
+CDP probe names 9386's union
+(background .12s, color .12s,
+text-shadow .15s) as winner over
+7532's; restated with filter .15s.
+
+1053/1054 — the news screed body
+lines' (p:nth-of-type(2)) filter
+pair. Diag53: flat while their
+white letterpress ground (.5/.75)
+and tracking (.3/.55px) stepped.
+On the tracking family's plain
+shapes (no guards on either rung).
+Clock restated on 9234's union
+with filter .18s.
+
+1055/1056 — the era-doors body
+lines' (p:last-of-type) filter
+pair. Diag53: flat while their
+tracking opened (.3/.5px). On
+7743/7747's plain shapes. Clock
+restated on 7742's union
+(padding-left .25s, text-indent
+.25s, box-shadow .25s, letter-
+spacing .18s) with filter .18s.
+Not the door cards' headings and
+not the .no bar — both stay closed
+territory while the sheen fix
+stands.
+
+1057/1058 — the era-doors body
+lines' text-shadow ground pair
+(substituted slot; see defect 1
+above). Diag53: text-shadow none
+through both band states in the
+same read. Dark ink on the silver
+door takes the news note's ground
+measure (940/941): 0 1px 0
+rgba(255,255,255,.5) hover, .7
+press, on the family's plain
+shapes. Clock restated again in
+full: 1055's union plus text-shadow
+.18s, so the final computed union
+carries both new channels.
+
+1059/1060 — the XP filter tabs'
+filter pair, unchosen tabs only
+(see defect 2 above). Diag53f:
+flat at band states on chosen and
+unchosen alike while their shadow
+families and tracking (.3/.45px)
+stepped. On guarded shapes (the
+tab held out of hover; the press
+adds :not(:active), mirroring
+10763/10792's guard count). No
+clock restate: 10286's winning
+clock already carries filter .15s,
+computed-verified in after53.
+
+Census kills, with mechanism: the
+tank-hint text-shadow ground
+(defect 1 above — pl-hintshimmer's
+fill-both end state owns the
+channel after the load shimmer);
+the gloss stat children filter
+(b/span/.src — diag53d proved the
+compounding in-sample: the
+children's filters held flat while
+the stat's own breath stepped
+1.05/1.08 as the control; the
+stat's filter applies to its whole
+subtree, so a child breath would
+stack under it — the entry-no
+mechanism of batch 49); the sb-sel
+children filter (sel-name/sel-no —
+diag53e proved it in-sample: flat
+while their parent .pip-sb-sel's
+own pair stepped 1.06/1.1 as the
+control; compounding under the
+parent pair); the medieval scrap
+children filter (scrap p, scrap
+h3 — batch 49's entry-no kill
+governs: the children sit under
+953's scrap breath; re-priced
+against the ledger and not taken);
+the brutal cell children filter
+(cell b, cell span — batch 49's
+span kill governs: both sit under
+the cell's own saturate pair);
+the readout blink filter (batch
+49's kill stands — its blink is
+its life; after53 re-proves it as
+a control: filter flat in every
+state while its glow steps); the
+pip-entry container filter
+(compounding, above); the teletext
+li filter (its background family
+already answers; a filter there
+would compound over the new label/
+link pairs); the xp-btns i
+box-shadow (transparent at every
+state read — no ground owned; its
+inset stack is fixed furniture,
+the tank-glass judgment, and a
+drop shadow would box bare
+glyphs); the news screed .btn
+(no pair owed — every channel
+steps: saturate, shadow, glow,
+tracking all alive in diag53d;
+the button is complete); the
+xp .xp-btns container (flat in
+every channel in diag53c — no
+state family owns any channel, no
+gesture to join, the teletext
+strip judgment); the pip-tab
+own-state filter (queue item 2 —
+census/judgment only, per the
+queue: the tab is the device
+owner's element, its layering is
+the pass-366 call, ledgered; no
+pair written and none priced as a
+band pair).
+
+Evidence: polish 1587/0 (1551 +
+36 new), harness2 249/0, harness3
+41/0, home-polish 29/29, bg 61/61,
+tank 11/11, work95 29/0; after53
+run 1 (pre-repair draft) 69 pass
+with the two defects above as its
+only failures; after53 run 2 (final
+tree) every section passed except
+the news/doors ground-scan flake,
+closed by after53b 12/12 on a
+fresh navigation. Every restated
+clock computed-verified alive in
+after53 (the tab's standing clock
+verified to already carry filter).
+Reduced motion: no new kill-list
+entries — every touched or restated
+clock already dies by its standing
+entry (readout-text, session-row,
+entry p, door p, term li b, term
+li a, screed p, doors door p, xp
+.tab), each asserted by the batch's
+harness check; after53's RM section
+proves six of the touched clocks at
+none under emulation with 1041
+applying instantly at band hover.
+
+## Continuation state — after batch 53
+
+- Next pass number: 1061.
+
+- Standing proof method, added this
+  batch: (1) a flat channel is not
+  a priced candidate until its
+  REST VALUE is read, not just its
+  flatness — diag53f's tab0 read
+  "flat" at brightness(1.1), the
+  chosen tab's standing register,
+  and only the raw value (plus a
+  CDP probe naming the register's
+  rule) kept the pair from dimming
+  a lit element; census summaries
+  must carry values, not flat/step
+  flags alone. (2) An animation
+  with fill-both owns its channel
+  permanently after it runs: before
+  pricing a channel, grep the
+  element for keyframe animations
+  touching it (the tank-hint
+  text-shadow is owned by
+  pl-hintshimmer's end state, set
+  by JS at load+1s); a CDP rule
+  matching in-state while the
+  computed channel holds another
+  value is the signature. Both
+  join the standing methods: the
+  full-ledger pricing rule, the CDP
+  matched-styles probe, the
+  centre-point own-state read, the
+  cycling-target series, the
+  instant-scroll method, navClear,
+  value-polling, the visible-
+  instance rule, the guard-count
+  tie check, the interactive-point
+  rejection, the click swallow, the
+  held-press series and the
+  section-edge ground.
+
+- Batch 54 candidate queue, ranked:
+
+  1. The pip-tab own-state filter —
+     still the device owner's item
+     (pass-366 territory), census/
+     judgment only unless the owner
+     rules; do not price as a band
+     pair.
+
+  2. Second-channel bench, unpriced:
+     the session rows' box-shadow
+     (flat none in diag53b — no
+     ground read taken; price only
+     with a ground judgment), the
+     entry lines' text-shadow (flat
+     in diag53c while colour stepped
+     — a phosphor glow pair at the
+     readout family's measures is
+     the open question), the term
+     labels'/links' box-shadow
+     (flat — text takes grounds, so
+     price as grounds or not at
+     all).
+
+  3. Machines/scrap focus families —
+     still owner-gated, ledgered
+     specs stand.
+
+  4. Pass 287 — tagline-gated.
+
+  5. Dead-selector cleanup with the
+     sheets' owners (web2:451
+     excluded — alive).
+
+  6. study.html retag — the study
+     lane's.
+
+  7. The era-doors .no bar and door
+     cards' headings stay closed
+     territory for the sheen/glow
+     family while the sheen fix
+     stands.
+
+  8. The Pip-Boy tab press layering
+     (pass 366 vs pipboy.css load
+     order) — the device owner's
+     call, ledgered since batch 24.
+
+  9. The burst stays dead while
+     xmb-ui.css:136 stands.
+
+  10. The medieval .btn press item
+      stays closed as rig-unprovable.
+
+  11. The tank-frame border press
+      rung stays CLOSED (killed
+      batches 44 and 48, re-proven
+      batches 51 and 52's ledger
+      discipline): it re-enters a
+      queue only on evidence that
+      overturns the mechanism —
+      the catch-light no longer
+      stepping, or the border's
+      register changed.
+
+  12. The fallout door filter stays
+      CLOSED (killed batch 49,
+      re-proven batches 52 and 53:
+      the door's leaf line took its
+      breath at 1047/1048 on shapes
+      holding the door out of hover,
+      and the door's own register
+      was not touched): it re-enters
+      only on evidence overturning
+      the mechanism — the door's own
+      hover losing its
+      brightness(1.15), or its .btn
+      child losing its filter family.
+
+  13. The tank-hint text-shadow
+      ground stays CLOSED (killed
+      batch 53): it re-enters only
+      if pl-hintshimmer stops
+      filling its end state into
+      the channel (fill removed, or
+      the animation retired).
+
+  14. Lived checks remain Darek's:
+      true 390px widths, real mouse
+      sweeps, press feel, the swap
+      flash's feel on a real click,
+      live deck behaviour.
