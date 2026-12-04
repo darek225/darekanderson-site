@@ -11294,6 +11294,275 @@ body.t-gloss .era-fallout:hover .pip-pane-title{filter:brightness(1.06)}
    road to stand down. */
 body.t-gloss .era-fallout:active .pip-pane-title{filter:brightness(1.1)}
 
+/* ===== PASS 961 — the ghost button's ink saturates on band hover =====
+   Batch 49 queue head, the btn-ghost filter
+   census. Diag49: the ghost's filter held
+   none through both band states while its
+   border and ground families stepped beside
+   it (controls). Its own states, read with
+   the instant-scroll method (diag49's
+   selfStates), own brightness — hover
+   brightness(1.04) (pass 46's screed .btn
+   road), press brightness(.95)
+   saturate(.9) (the .btn:active road at
+   line 400). The band road takes the other
+   register, as at 957: the brick ink
+   saturates a breath (1.15) on the button
+   the hand is not on, the hovered button
+   stood down by its guard so its brightness
+   keeps its gesture. No clock restate: the
+   winning clock at 7389 already carries
+   filter .16s (computed union, diag49). */
+body.t-gloss .era-news:hover .btn-ghost:not(:hover){filter:saturate(1.15)}
+
+/* ===== PASS 962 — the ghost's ink deepens at the band press =====
+   Pass 961's press step: saturate 1.3 while
+   the hand is down on the band, one guard
+   more than 961 (the button's
+   :not(:active)), so the press wins on
+   specificity and stands down for the
+   button's own press — whose saturate(.9)
+   (line 400) is proven, so the stand-down
+   is by construction on a read channel,
+   named here as at 958. */
+body.t-gloss .era-news:active .btn-ghost:not(:hover):not(:active){filter:saturate(1.3)}
+
+/* ===== PASS 963 — the stat pills lift a breath on band hover =====
+   Queue item 2, the gloss .stat filter
+   judgment. Diag49: a pill's filter held
+   none through both band states (its
+   children's colour/tracking families
+   stepping as controls), and diag49b's
+   centre-point own-state read — the pill
+   is itself a button, so the scanned
+   point rejected every point inside it —
+   held none at its own hover and press
+   too. The judgment: the batch-34 no-pass
+   judged the STRIP (a container); the
+   individual pill owns its ground — a
+   glass surface whose children own no
+   filter family (grep-verified across
+   the sheets: colour, text-shadow and
+   letter-spacing only), so nothing
+   compounds, the scrap doctrine (953)
+   applied to glass. The pill lifts whole:
+   brightness 1.05 (938/953's measure), the
+   hovered pill stood down by its guard.
+   The clock restate adds filter .16s to
+   the union at 1327, restated in full. */
+body.t-gloss .era-gloss .stat{transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+body.t-gloss .era-gloss:hover .stat:not(:hover){filter:brightness(1.05)}
+
+/* ===== PASS 964 — the pills' breath deepens at the band press =====
+   Pass 963's press step: brightness 1.08
+   while the hand is down on the band
+   (953/954's measures), one guard more
+   than 963 (the pill's :not(:active)),
+   so the press wins on specificity. */
+body.t-gloss .era-gloss:active .stat:not(:hover):not(:active){filter:brightness(1.08)}
+
+/* ===== PASS 965 — the news headline lifts a breath on band hover =====
+   Queue item 4, the news sec-title filter
+   census, priced against the h1
+   hesitation. Diag49: the title's filter
+   held none through both band states
+   while its colour, tracking and shadow
+   families stepped (controls). The
+   judgment: the h1 hesitation was about
+   a wash over the hero's treated,
+   animated headline; this title is a
+   leaf heading — no children, no
+   animation on the title itself — the
+   pane title's exact posture (959), so
+   it lifts whole: brightness 1.06 (959's
+   measure) as the band wakes. The clock
+   restate adds filter .18s to the union
+   at 6291, restated in full. */
+body.t-gloss .era-news .sec-title{transition:color .18s ease,letter-spacing .2s ease,text-shadow .18s ease,filter .18s ease}
+body.t-gloss .era-news:hover .sec-title{filter:brightness(1.06)}
+
+/* ===== PASS 966 — the headline's breath deepens at the band press =====
+   Pass 965's press step: brightness 1.1
+   while the hand is down on the band.
+   Stated after 965 at equal specificity,
+   so position decides — the title has no
+   own-state filter road to stand down
+   (959/960's shape). */
+body.t-gloss .era-news:active .sec-title{filter:brightness(1.1)}
+
+/* ===== PASS 967 — the study headline lifts a breath on band hover =====
+   Bench, diag49: the medieval sec-title's
+   filter held none through both band
+   states while its shadow family stepped
+   (controls). A leaf heading; alive.css's
+   flicker animates its OPACITY — a
+   separate channel, named here — while
+   the filter channel stands empty, so it
+   lifts whole: brightness 1.06 (959's
+   measure) as the band wakes. The clock
+   restate adds filter .18s to the union
+   at 6317, restated in full. */
+body.t-gloss .era-medieval .sec-title{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease}
+body.t-gloss .era-medieval:hover .sec-title{filter:brightness(1.06)}
+
+/* ===== PASS 968 — the study headline's breath deepens at the band press =====
+   Pass 967's press step: brightness 1.1
+   while the hand is down on the band.
+   Stated after 967 at equal specificity,
+   so position decides (959/960's shape). */
+body.t-gloss .era-medieval:active .sec-title{filter:brightness(1.1)}
+
+/* ===== PASS 969 — the fallout note lifts a breath on band hover =====
+   Bench, diag49: the fallout sec-note's
+   filter and shadow held none/flat
+   through both band states while its ink
+   family stepped (controls). A leaf text
+   line in the phosphor register — the
+   pane title's band-mate (959) — so it
+   lifts whole: brightness 1.06 as the
+   band wakes. The clock restate adds
+   filter .2s to the union at 6239,
+   restated in full. */
+body.t-gloss .era-fallout .sec-note{transition:color .18s ease,text-shadow .2s ease,letter-spacing .2s ease,filter .2s ease}
+body.t-gloss .era-fallout:hover .sec-note{filter:brightness(1.06)}
+
+/* ===== PASS 970 — the note's breath deepens at the band press =====
+   Pass 969's press step: brightness 1.1
+   while the hand is down on the band.
+   Stated after 969 at equal specificity,
+   so position decides (959/960's shape). */
+body.t-gloss .era-fallout:active .sec-note{filter:brightness(1.1)}
+
+/* ===== PASS 971 — the teletext prompt lifts a breath on band hover =====
+   Bench, diag49: the term's prompt line
+   held filter none and shadow none
+   through both band states while its
+   glow family stepped elsewhere
+   (controls). A leaf line — the
+   terminal's own first words — so it
+   lifts whole: brightness 1.06 (959's
+   measure) as the band wakes. The clock
+   restate adds filter .15s to the union
+   at 6374, restated in full. */
+body.t-gloss .era-teletext .prompt{transition:text-shadow .15s ease,letter-spacing .18s ease,filter .15s ease}
+body.t-gloss .era-teletext:hover .prompt{filter:brightness(1.06)}
+
+/* ===== PASS 972 — the prompt's breath deepens at the band press =====
+   Pass 971's press step: brightness 1.1
+   while the hand is down on the band.
+   Stated after 971 at equal specificity,
+   so position decides (959/960's shape). */
+body.t-gloss .era-teletext:active .prompt{filter:brightness(1.1)}
+
+/* ===== PASS 973 — the tank hint lifts a breath on band hover =====
+   Bench, diag49: the hint pill's filter
+   held none through both band states
+   while the glass beside it stepped
+   (916/917, controls). The pill is a
+   leaf surface — its ripple lives on
+   its ::after, no child owns a filter
+   family — so it lifts whole:
+   brightness 1.06 (959's measure) as
+   the band wakes. The clock restate
+   adds filter .3s to the union at
+   10056, restated in full on that
+   rule's own plain shape. */
+.tank-hint{transition:background .3s ease,border-color .45s ease,color .3s ease,opacity .3s ease,letter-spacing .3s ease,filter .3s ease}
+body.t-gloss .era-aero:hover .tank-hint{filter:brightness(1.06)}
+
+/* ===== PASS 974 — the hint's breath deepens at the band press =====
+   Pass 973's press step: brightness 1.1
+   while the hand is down on the band.
+   Stated after 973 at equal specificity,
+   so position decides (959/960's shape). */
+body.t-gloss .era-aero:active .tank-hint{filter:brightness(1.1)}
+
+/* ===== PASS 975 — the foot badges lift a breath on band hover =====
+   Bench, diag49 + diag49b: a badge's
+   filter held none through both band
+   states, and diag49b's centre-point
+   own-state read held none at its own
+   hover too (its block ground stepping
+   as the control, pass 74). A leaf
+   chip, so it lifts whole: brightness
+   1.06 (959's measure) on the badges
+   the hand is not on, the hovered
+   badge stood down by its guard so its
+   teletext block keeps its gesture.
+   The clock restate adds filter .16s
+   to the union at 10628, restated in
+   full. */
+body.t-gloss .era-teletext .fbadge{transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,letter-spacing .16s ease,text-shadow .16s ease,filter .16s ease}
+body.t-gloss .era-teletext:hover .fbadge:not(:hover){filter:brightness(1.06)}
+
+/* ===== PASS 976 — the badges' breath deepens at the band press =====
+   Pass 975's press step: brightness 1.1
+   while the hand is down on the band,
+   one guard more than 975 (the badge's
+   :not(:active)), so the press wins on
+   specificity and stands down for the
+   badge's own press. (The rig could
+   not latch the badge's own :active in
+   diag49b — its press read is its
+   hover read; the stand-down is by
+   construction, as at 958.) */
+body.t-gloss .era-teletext:active .fbadge:not(:hover):not(:active){filter:brightness(1.1)}
+
+/* ===== PASS 977 — RE-ROLL's colour breathes on band hover =====
+   Bench, diag49 + diag49b: the re-roll
+   button's filter held none through
+   both band states (its shadow pair
+   stepping as controls), and diag49b's
+   centre-point own-state read held
+   none at its own hover and press too
+   — the channel is unowned. The band
+   road takes the saturate register
+   (946/957's idiom): the azure
+   saturates a breath (1.15) on the
+   button the hand is not on, the
+   hovered button stood down by its
+   guard. The clock restate adds filter
+   .16s to the union at 7020, restated
+   in full. */
+body.t-gloss .era-gloss .cta-row .reroll{transition:transform .16s ease,box-shadow .16s ease,text-shadow .18s ease,letter-spacing .18s ease,filter .16s ease}
+body.t-gloss .era-gloss:hover .reroll:not(:hover){filter:saturate(1.15)}
+
+/* ===== PASS 978 — RE-ROLL's colour deepens at the band press =====
+   Pass 977's press step: saturate 1.3
+   while the hand is down on the band,
+   one guard more than 977 (the
+   button's :not(:active)), so the
+   press wins on specificity and stands
+   down for the button's own press —
+   whose filter read none in diag49b,
+   so the stand-down is belt and
+   braces, named here. */
+body.t-gloss .era-gloss:active .reroll:not(:hover):not(:active){filter:saturate(1.3)}
+
+/* ===== PASS 979 — the console headline lifts a breath on band hover =====
+   Bench, diag49b (the source band's
+   ground scan needed its readout
+   exclusion lifted to find ground):
+   the source sec-title's filter and
+   shadow held none/flat through both
+   band states while the readout's
+   families stepped (controls). A leaf
+   heading in the console register —
+   the pane title's posture (959) — so
+   it lifts whole: brightness 1.06 as
+   the band wakes. The clock restate
+   adds filter .18s to the union at
+   6262, restated in full. */
+body.t-gloss .era-source .sec-title{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease}
+body.t-gloss .era-source:hover .sec-title{filter:brightness(1.06)}
+
+/* ===== PASS 980 — the console headline's breath deepens at the band press =====
+   Pass 979's press step: brightness 1.1
+   while the hand is down on the band.
+   Stated after 979 at equal specificity,
+   so position decides (959/960's shape). */
+body.t-gloss .era-source:active .sec-title{filter:brightness(1.1)}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,

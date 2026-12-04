@@ -1632,5 +1632,54 @@ ok("batch-48 touched clocks die under reduced motion (tabs, xp-bar, card, device
   && rm.includes("body.t-gloss .era-medieval .sec-title,body.t-gloss .era-news .sec-note,")
   && rm.includes("body.t-gloss .era-source .readout .row,"));
 
+/* ---------- batch 49: btn-ghost saturate pair (queue head: filter none at band states in diag49; its own states own brightness — hover 1.04 via pass 46's screed .btn road, press brightness(.95) saturate(.9) via the .btn:active road at css:400, both read with the instant-scroll method — so the band road takes saturate on 957/958's shape, guards standing both own roads down; the winning clock at 7389 already carries filter, no restate) + stat filter pair (queue item 2's judgment: the batch-34 no-pass judged the strip; the individual pill owns its ground, no child owns a filter family, diag49b's centre-point read held none at its own hover and press; clock restated with filter) + news sec-title filter pair (queue item 4: leaf heading, the pane title's posture at 959, priced against the h1 hesitation — the hero headline's wash stays killed; clock restated with filter) + medieval sec-title pair (leaf; alive-flick owns its opacity, a separate channel) + fallout sec-note pair + teletext prompt pair + tank hint pair (clock restated on its plain shape) + fbadge pair (diag49b own hover none; its press unlatched, stand-down by construction as at 958) + reroll saturate pair (diag49b: own hover and press both none — channel unowned; clock restated with filter) + source sec-title pair (diag49b, ground found with the readout exclusion lifted). Kills: fallout door filter (dedicated re-read: filter none across the whole alive-glow opacity cycle, opacity swinging .55–.99 as the control; its own hover owns brightness(1.15) at pass3:845 and its .btn child owns a filter family — compounding, the pip-device doctrine), screed filter (compounding over its buttons' filter families), xp tray filter (its start/task children own band filter pairs), doors door filter (its .no child owns filter), pip-entry filter (its cta .btn owns a filter family), entry-no filter (compounds under 953's scrap breath), cell span filter (compounds under the cell's own saturate pair), hero h1 filter (the hesitation stands: a wash over the treated, animated headline), readout blink filter (its blink is its life; a wash is the wrong register). ---------- */
+ok("ghost ink saturates on band hover, hovered ghost stood down (pass 961)", css.includes(".era-news:hover .btn-ghost:not(:hover){filter:saturate(1.15)}"));
+ok("ghost ink deepens at the band press (pass 962)", css.includes(".era-news:active .btn-ghost:not(:hover):not(:active){filter:saturate(1.3)}"));
+ok("pass 962 carries one guard more than 961 (the button's :not(:active))", css.includes(".era-news:active .btn-ghost:not(:hover):not(:active){filter") && !css.includes(".era-news:hover .btn-ghost:not(:hover):not(:active)"));
+ok("btn-ghost clock already carries filter, no restate needed (pass 961 clock, standing at 7389)", css.includes(".era-news .screed .btn-ghost{transition:transform .16s ease,box-shadow .16s ease,filter .16s ease,background .18s ease,border-color .18s ease,color .18s ease,text-shadow .2s ease,letter-spacing .18s ease}"));
+ok("stat clock restated in full with filter added (pass 963 clock)", css.includes(".era-gloss .stat{transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}"));
+ok("stat pills lift a breath on band hover, hovered pill stood down (pass 963)", css.includes(".era-gloss:hover .stat:not(:hover){filter:brightness(1.05)}"));
+ok("pills' breath deepens at the band press (pass 964)", css.includes(".era-gloss:active .stat:not(:hover):not(:active){filter:brightness(1.08)}"));
+ok("news sec-title clock restated in full with filter added (pass 965 clock)", css.includes(".era-news .sec-title{transition:color .18s ease,letter-spacing .2s ease,text-shadow .18s ease,filter .18s ease}"));
+ok("news headline lifts a breath on band hover (pass 965)", css.includes(".era-news:hover .sec-title{filter:brightness(1.06)}"));
+ok("headline's breath deepens at the band press (pass 966)", css.includes(".era-news:active .sec-title{filter:brightness(1.1)}"));
+ok("pass 966 is stated after 965's hover rung so the press wins the tie", css.indexOf(".era-news:active .sec-title{filter") > css.indexOf(".era-news:hover .sec-title{filter"));
+ok("medieval sec-title clock restated in full with filter added (pass 967 clock)", css.includes(".era-medieval .sec-title{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease}"));
+ok("study headline lifts a breath on band hover (pass 967)", css.includes(".era-medieval:hover .sec-title{filter:brightness(1.06)}"));
+ok("study headline's breath deepens at the band press (pass 968)", css.includes(".era-medieval:active .sec-title{filter:brightness(1.1)}"));
+ok("fallout sec-note clock restated in full with filter added (pass 969 clock)", css.includes(".era-fallout .sec-note{transition:color .18s ease,text-shadow .2s ease,letter-spacing .2s ease,filter .2s ease}"));
+ok("fallout note lifts a breath on band hover (pass 969)", css.includes(".era-fallout:hover .sec-note{filter:brightness(1.06)}"));
+ok("fallout note's breath deepens at the band press (pass 970)", css.includes(".era-fallout:active .sec-note{filter:brightness(1.1)}"));
+ok("prompt clock restated in full with filter added (pass 971 clock)", css.includes(".era-teletext .prompt{transition:text-shadow .15s ease,letter-spacing .18s ease,filter .15s ease}"));
+ok("teletext prompt lifts a breath on band hover (pass 971)", css.includes(".era-teletext:hover .prompt{filter:brightness(1.06)}"));
+ok("prompt's breath deepens at the band press (pass 972)", css.includes(".era-teletext:active .prompt{filter:brightness(1.1)}"));
+ok("tank-hint clock restated in full with filter added on its plain shape (pass 973 clock)", css.includes(".tank-hint{transition:background .3s ease,border-color .45s ease,color .3s ease,opacity .3s ease,letter-spacing .3s ease,filter .3s ease}"));
+ok("tank hint lifts a breath on band hover (pass 973)", css.includes(".era-aero:hover .tank-hint{filter:brightness(1.06)}"));
+ok("hint's breath deepens at the band press (pass 974)", css.includes(".era-aero:active .tank-hint{filter:brightness(1.1)}"));
+ok("fbadge clock restated in full with filter added (pass 975 clock)", css.includes(".era-teletext .fbadge{transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,letter-spacing .16s ease,text-shadow .16s ease,filter .16s ease}"));
+ok("foot badges lift a breath on band hover, hovered badge stood down (pass 975)", css.includes(".era-teletext:hover .fbadge:not(:hover){filter:brightness(1.06)}"));
+ok("badges' breath deepens at the band press (pass 976)", css.includes(".era-teletext:active .fbadge:not(:hover):not(:active){filter:brightness(1.1)}"));
+ok("reroll clock restated in full with filter added (pass 977 clock)", css.includes(".era-gloss .cta-row .reroll{transition:transform .16s ease,box-shadow .16s ease,text-shadow .18s ease,letter-spacing .18s ease,filter .16s ease}"));
+ok("RE-ROLL saturates on band hover, hovered button stood down (pass 977)", css.includes(".era-gloss:hover .reroll:not(:hover){filter:saturate(1.15)}"));
+ok("RE-ROLL's colour deepens at the band press (pass 978)", css.includes(".era-gloss:active .reroll:not(:hover):not(:active){filter:saturate(1.3)}"));
+ok("source sec-title clock restated in full with filter added (pass 979 clock)", css.includes(".era-source .sec-title{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease}"));
+ok("console headline lifts a breath on band hover (pass 979)", css.includes(".era-source:hover .sec-title{filter:brightness(1.06)}"));
+ok("console headline's breath deepens at the band press (pass 980)", css.includes(".era-source:active .sec-title{filter:brightness(1.1)}"));
+ok("pass 980 is stated after 979's hover rung so the press wins the tie", css.indexOf(".era-source:active .sec-title{filter") > css.indexOf(".era-source:hover .sec-title{filter"));
+ok("no band filter rule reaches the fallout door (own hover + child compounding kill)", !/\.era-fallout:(?:hover|active)[^{]*\.door\{[^}]*filter/.test(css));
+ok("no band filter rule reaches the screed (compounding kill)", !/\.era-news:(?:hover|active)[^{]*\.screed\{[^}]*filter/.test(css));
+ok("no band filter rule reaches the xp tray (children own the channel)", !/\.era-xp:(?:hover|active)[^{]*\.xp-tray\{[^}]*filter/.test(css));
+ok("no band filter rule reaches the pip-entry (its cta button owns a filter family)", !/\.era-fallout:(?:hover|active)[^{]*\.pip-entry\{[^}]*filter/.test(css));
+ok("batch-49 touched clocks die under reduced motion (btn-ghost, stat, news title, medieval title, fallout note, prompt, tank hint, fbadge, reroll, source title)", rm.includes("body.t-gloss .era-news .btn-yellow,body.t-gloss .era-news .btn-ghost,")
+  && rm.includes("body.t-gloss .era-gloss .stat,")
+  && rm.includes("body.t-gloss .era-news .sec-title,body.t-gloss .era-xp .card .line{transition:none!important}")
+  && rm.includes("body.t-gloss .era-medieval .sec-title,body.t-gloss .era-news .sec-note,")
+  && rm.includes("body.t-gloss .era-fallout .sec-title,body.t-gloss .era-fallout .sec-note,")
+  && rm.includes("body.t-gloss .era-teletext .prompt,")
+  && rm.includes(".tank-wrap,.kit-top nav a,.tank-hint,")
+  && rm.includes("body.t-gloss .era-teletext .fbadge,")
+  && rm.includes("body.t-gloss .btn,body.t-gloss .reroll,")
+  && rm.includes("body.t-gloss .era-source .sec-title,body.t-gloss .era-xp .sec-title,"));
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
