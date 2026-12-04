@@ -1854,6 +1854,60 @@ ok("batch-53 touched clocks die under reduced motion (readout text, session row,
   && rm.includes("body.t-gloss .era-doors .door p:last-of-type,")
   && rm.includes("body.t-gloss .era-xp .tab,"));
 
+ok("entry lines gain their phosphor glow on band hover (pass 1061)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) p:not(.pip-entry-cta){text-shadow:0 0 5px rgba(125,255,138,.3)}"));
+ok("entry lines' glow deepens at the band press (pass 1062)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) p:not(.pip-entry-cta){text-shadow:0 0 8px rgba(125,255,138,.5)}"));
+ok("pass 1062 is stated after 1061's hover rung so the press wins the tie", css.indexOf(".era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) p:not(.pip-entry-cta){text-shadow") > css.indexOf(".era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) p:not(.pip-entry-cta){text-shadow"));
+ok("fallout-title clock restated in full with box-shadow added (pass 1063 clock)", css.includes(".era-fallout .sec-title{transition:text-shadow .2s ease,letter-spacing .22s ease,filter .2s ease,box-shadow .2s ease}"));
+ok("fallout headline's shadow deepens on band hover (pass 1063)", css.includes(".era-fallout:hover .sec-title{box-shadow:inset 0 1px 0 rgb(255,255,255),0 6px 18px rgba(18,48,63,.26)}"));
+ok("fallout headline's shadow seats at the band press (pass 1064)", css.includes(".era-fallout:active .sec-title{box-shadow:inset 0 1px 0 rgb(255,255,255),0 2px 8px rgba(18,48,63,.32)}"));
+ok("pass 1064 is stated after 1063's hover rung so the press wins the tie", css.indexOf(".era-fallout:active .sec-title{box-shadow") > css.indexOf(".era-fallout:hover .sec-title{box-shadow"));
+ok("medieval-title clock restated in full with box-shadow added (pass 1065 clock)", css.includes(".era-medieval .sec-title{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,box-shadow .18s ease}"));
+ok("study headline's shadow deepens on band hover (pass 1065)", css.includes(".era-medieval:hover .sec-title{box-shadow:inset 0 1px 0 rgb(255,255,255),0 6px 18px rgba(18,48,63,.26)}"));
+ok("study headline's shadow seats at the band press (pass 1066)", css.includes(".era-medieval:active .sec-title{box-shadow:inset 0 1px 0 rgb(255,255,255),0 2px 8px rgba(18,48,63,.32)}"));
+ok("pass 1066 is stated after 1065's hover rung so the press wins the tie", css.indexOf(".era-medieval:active .sec-title{box-shadow") > css.indexOf(".era-medieval:hover .sec-title{box-shadow"));
+ok("xp-title clock restated in full with box-shadow added (pass 1067 clock)", css.includes(".era-xp .sec-title{transition:letter-spacing .18s ease,text-shadow .18s ease,filter .18s ease,box-shadow .18s ease}"));
+ok("work headline's shadow deepens on band hover (pass 1067)", css.includes(".era-xp:hover .sec-title{box-shadow:inset 0 1px 1px rgba(255,255,255,.55),2px 5px 12px rgba(0,25,90,.55)}"));
+ok("work headline's shadow seats at the band press (pass 1068)", css.includes(".era-xp:active .sec-title{box-shadow:inset 0 1px 1px rgba(255,255,255,.55),2px 2px 6px rgba(0,25,90,.62)}"));
+ok("pass 1068 is stated after 1067's hover rung so the press wins the tie", css.indexOf(".era-xp:active .sec-title{box-shadow") > css.indexOf(".era-xp:hover .sec-title{box-shadow"));
+ok("news headline gains its ground on band hover (pass 1069)", css.includes(".era-news:hover .sec-title{text-shadow:0 1px 0 rgba(255,255,255,.5)}"));
+ok("news headline's ground firms at the band press, superseding 6292's .55 (pass 1070)", css.includes(".era-news:active .sec-title{text-shadow:0 1px 0 rgba(255,255,255,.7)}"));
+ok("pass 1070 is stated after the standing .55 press rule so position decides", css.indexOf(".era-news:active .sec-title{text-shadow:0 1px 0 rgba(255,255,255,.7)}") > css.indexOf(".era-news:active .sec-title{text-shadow:0 1px 0 rgba(255,255,255,.55)}"));
+ok("entry button's amber glow blooms on band hover, !important over the base lock (pass 1071)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) .pip-entry-cta .btn{box-shadow:0 0 18px rgba(255,176,0,.4),inset 0 0 8px rgba(255,176,0,.12)!important}"));
+ok("entry button's glow seats at the band press, !important over the base lock (pass 1072)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) .pip-entry-cta .btn{box-shadow:0 0 9px rgba(255,176,0,.34),inset 0 0 8px rgba(255,176,0,.18)!important}"));
+ok("pass 1072 is stated after 1071's hover rung so the press wins the tie", css.indexOf(".era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) .pip-entry-cta .btn{box-shadow") > css.indexOf(".era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) .pip-entry-cta .btn{box-shadow"));
+ok("sb-sel clock restated in full with box-shadow added (pass 1073 clock)", css.includes(".era-fallout .pip-sb-sel{transition:text-shadow .15s ease,letter-spacing .15s ease,filter .15s ease,box-shadow .15s ease}"));
+ok("selected cell gains its seat on band hover (pass 1073)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-sb-sel{box-shadow:inset 0 0 16px rgba(125,255,138,.12)}"));
+ok("selected cell's seat firms at the band press (pass 1074)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-sb-sel{box-shadow:inset 0 0 16px rgba(125,255,138,.2)}"));
+ok("pass 1074 is stated after 1073's hover rung so the press wins the tie", css.indexOf(".era-fallout:active .pip-device:not(:hover) .pip-sb-sel{box-shadow") > css.indexOf(".era-fallout:hover .pip-device:not(:hover) .pip-sb-sel{box-shadow"));
+ok("no box-shadow rule reaches the session rows (no-ground kill, batch 54)", !/\.pip-session-row[^{]*\{[^}]*box-shadow:/.test(css));
+ok("no box-shadow rule reaches the term labels or links (text-takes-grounds kill, batch 54)", !/\.term li (b|a)\{[^}]*box-shadow:/.test(css) && !/era-teletext:(hover|active)[^{]*li (b|a)\{[^}]*box-shadow:/.test(css));
+ok("no band box-shadow reaches the tank hint (wrap family owns the channel, batch 54)", !/era-aero:(hover|active)[^{]*\.tank-hint\{[^}]*box-shadow:/.test(css));
+ok("no box-shadow rule reaches the gloss stat (no-ground kill, batch 54)", !/\.era-gloss \.stat\{[^}]*box-shadow:/.test(css) && !/era-gloss:(hover|active)[^{]*\.stat\{[^}]*box-shadow:/.test(css));
+ok("no box-shadow rule reaches the source sec-title (no-register kill, batch 54)", !/era-source:(hover|active)[^{]*\.sec-title\{[^}]*box-shadow:/.test(css));
+ok("no filter rule reaches the xp tray (batch-49 kill stands)", !/\.xp-tray\{[^}]*filter:/.test(css) && !/era-xp:(hover|active)[^{]*\.xp-tray\{[^}]*filter:/.test(css));
+ok("no filter rule reaches the hero h1 (batch-49 hesitation kill stands)", !/\.hero h1\{[^}]*filter:/.test(css) && !/era-gloss:(hover|active)[^{]*\.hero h1\{[^}]*filter:/.test(css));
+ok("no filter rule reaches the statusbar (compounding kill, batch 54)", !/\.pip-statusbar\{[^}]*filter:/.test(css));
+ok("no filter rule reaches the teletext term box (compounding kill, batch 54)", !/era-teletext:(hover|active)[^{]*\.term\{[^}]*filter:/.test(css));
+ok("no filter rule reaches the brutal counter-strip (its shadow family answers, batch 54)", !/era-brutal:(hover|active)[^{]*\.counter-strip\{[^}]*filter:/.test(css));
+ok("no band box-shadow reaches the doors body lines (grounds-not-boxes kill, batch 54)", !/era-doors:(hover|active)[^{]*p:last-of-type\{[^}]*box-shadow:/.test(css));
+ok("pl-clock clock restated in full with filter added (pass 1075 clock)", css.includes(".era-xp .xp-tray .pl-clock{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease}"));
+ok("tray clock lifts a breath on band hover (pass 1075)", css.includes(".era-xp:hover .xp-tray:not(:hover) .pl-clock{filter:brightness(1.06)}"));
+ok("tray clock's breath deepens at the band press (pass 1076)", css.includes(".era-xp:active .xp-tray:not(:hover) .pl-clock{filter:brightness(1.1)}"));
+ok("pass 1076 is stated after 1075's hover rung so the press wins the tie", css.indexOf(".era-xp:active .xp-tray:not(:hover) .pl-clock{filter") > css.indexOf(".era-xp:hover .xp-tray:not(:hover) .pl-clock{filter"));
+ok("call button casts its shadow on band hover (pass 1077)", css.includes(".era-gloss:hover .cta-row a.btn[href=\"#doors\"]:not(:hover):not(:focus-visible){box-shadow:0 4px 14px rgba(3,12,26,.35)}"));
+ok("call button's shadow seats at the band press (pass 1078)", css.includes(".era-gloss:active .cta-row a.btn[href=\"#doors\"]:not(:hover):not(:focus-visible){box-shadow:0 2px 7px rgba(3,12,26,.45)}"));
+ok("mail button casts its shadow on band hover (pass 1079)", css.includes(".era-gloss:hover .cta-row a.btn[href^=\"mailto:\"]:not(:hover):not(:focus-visible){box-shadow:0 4px 14px rgba(3,12,26,.35)}"));
+ok("mail button's shadow seats at the band press (pass 1080)", css.includes(".era-gloss:active .cta-row a.btn[href^=\"mailto:\"]:not(:hover):not(:focus-visible){box-shadow:0 2px 7px rgba(3,12,26,.45)}"));
+ok("batch-54 touched clocks die under reduced motion (entry p, sec-titles, news title, cta btn, sb-sel, pl-clock, gloss btn by their standing entries)", rm.includes("body.t-gloss .era-fallout .pip-entry p,")
+  && rm.includes("body.t-gloss .era-fallout .sec-title,")
+  && rm.includes("body.t-gloss .era-medieval .sec-title,")
+  && rm.includes("body.t-gloss .era-xp .sec-title,")
+  && rm.includes("body.t-gloss .era-news .sec-title,")
+  && rm.includes("body.t-gloss .era-fallout .pip-entry-cta .btn,")
+  && rm.includes("body.t-gloss .era-fallout .pip-sb-sel,")
+  && rm.includes("body.t-gloss .era-xp .xp-tray .pl-clock{transition:none!important}")
+  && rm.includes("body.t-gloss .btn,body.t-gloss .reroll,"));
+
 ok("batch-52 touched clocks die under reduced motion (row no/name, src name, idx, cta btn, art, xp-name, title link, rubber by their standing entries)", rm.includes("body.t-gloss .era-fallout .pip-row-no,")
   && rm.includes("body.t-gloss .era-fallout .pip-row-name,")
   && rm.includes("body.t-gloss .era-source .readout .row .name,")

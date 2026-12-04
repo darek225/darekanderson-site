@@ -12689,6 +12689,283 @@ body.t-gloss .era-xp:hover .tab:not(.pl-chosen):not(:hover){filter:brightness(1.
    all stay closed. */
 body.t-gloss .era-xp:active .tab:not(.pl-chosen):not(:hover):not(:active){filter:brightness(1.1)}
 
+/* ===== PASS 1061 — the entry lines gain their phosphor glow on band hover =====
+   Queue item 2 of batch 54, priced in diag53c and
+   re-proven in diag54 (DATA pane opened by click(),
+   aria witnessed): the entry lines' text-shadow held
+   none through both band states while their colour
+   stepped the readout ladder (169 -> 186 -> 201) and
+   their breath stepped at 1045/1046. The glow channel
+   is unowned — no keyframe touches it (the entry's own
+   :active glow at 4876 is a different state, the entry
+   itself pressed, and these shapes hold the entry out
+   of active). A leaf line takes the pane title's own
+   phosphor measure: 0 0 5px rgba(125,255,138,.3) as
+   the band wakes, on 1045's hover shape (the device
+   held out, the entry held out). No clock restate:
+   1045's restated union already carries text-shadow
+   .15s, computed-verified in diag54. */
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) p:not(.pip-entry-cta){text-shadow:0 0 5px rgba(125,255,138,.3)}
+
+/* ===== PASS 1062 — the entry lines' glow deepens at the band press =====
+   Pass 1061's press step: the glow deepens to
+   0 0 8px rgba(125,255,138,.5) (the pane title's press
+   measure) while the hand is down on the band, on
+   1046's press shape (the press rung adds the entry's
+   :not(:active), counted before writing). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) p:not(.pip-entry-cta){text-shadow:0 0 8px rgba(125,255,138,.5)}
+
+/* ===== PASS 1063 — the fallout headline's shadow deepens on band hover =====
+   Diag54: the fallout sec-title's box-shadow held its
+   rest stack (inset 0 1px 0 #fff, 0 4px 14px
+   rgba(18,48,63,.18)) through both band states while
+   its breath (999/1000), glow and tracking stepped
+   beside it. A leaf heading that owns its ground —
+   the pane-title posture: a dark bar on the band, its
+   drop is its seat. The term box's own arc is the
+   measure (rest .18/4px/14px -> hover .26/6px/18px ->
+   press .32/2px/8px, read stepping in diag54 on
+   .era-teletext .term): the drop deepens to
+   rgba(18,48,63,.26) 0 6px 18px as the band wakes, on
+   999's plain hover shape. No keyframe owns the
+   channel (pl-rise owns opacity/transform only, and
+   alive-flick owns the title's opacity — neither
+   touches box-shadow). The clock restate carries
+   11868's computed union (text-shadow .2s,
+   letter-spacing .22s, filter .2s) with box-shadow
+   .2s added, restated in full. */
+body.t-gloss .era-fallout .sec-title{transition:text-shadow .2s ease,letter-spacing .22s ease,filter .2s ease,box-shadow .2s ease}
+body.t-gloss .era-fallout:hover .sec-title{box-shadow:inset 0 1px 0 rgb(255,255,255),0 6px 18px rgba(18,48,63,.26)}
+
+/* ===== PASS 1064 — the fallout headline's shadow seats at the band press =====
+   Pass 1063's press step: the drop seats to
+   rgba(18,48,63,.32) 0 2px 8px (the term box's press
+   measure) while the hand is down on the band, on
+   1000's plain press shape. */
+body.t-gloss .era-fallout:active .sec-title{box-shadow:inset 0 1px 0 rgb(255,255,255),0 2px 8px rgba(18,48,63,.32)}
+
+/* ===== PASS 1065 — the study headline's shadow deepens on band hover =====
+   Diag54: the medieval sec-title wears the identical
+   rest stack (inset 0 1px 0 #fff, 0 4px 14px
+   rgba(18,48,63,.18)), held flat through both band
+   states while its breath (967/968), candle glow and
+   tracking stepped. The same pane-title posture and
+   the same term-box arc: the drop deepens to
+   rgba(18,48,63,.26) 0 6px 18px as the band wakes, on
+   967's plain hover shape. The clock restate carries
+   11405's computed union (text-shadow .18s,
+   letter-spacing .18s, filter .18s) with box-shadow
+   .18s added, restated in full. */
+body.t-gloss .era-medieval .sec-title{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,box-shadow .18s ease}
+body.t-gloss .era-medieval:hover .sec-title{box-shadow:inset 0 1px 0 rgb(255,255,255),0 6px 18px rgba(18,48,63,.26)}
+
+/* ===== PASS 1066 — the study headline's shadow seats at the band press =====
+   Pass 1065's press step: the drop seats to
+   rgba(18,48,63,.32) 0 2px 8px while the hand is
+   down on the band, on 968's plain press shape. */
+body.t-gloss .era-medieval:active .sec-title{box-shadow:inset 0 1px 0 rgb(255,255,255),0 2px 8px rgba(18,48,63,.32)}
+
+/* ===== PASS 1067 — the work headline's shadow deepens on band hover =====
+   Diag54b: the XP sec-title's box-shadow held its own
+   rest stack (inset 0 1px 1px rgba(255,255,255,.55),
+   2px 3px 8px rgba(0,25,90,.45)) through both band
+   states while its breath (995/996) and tracking
+   stepped. The title is a real, hit-testable bar
+   (diag54c: 256x92, elementFromPoint returns the
+   title itself; its opacity rides the sec-head flick
+   family like its fallout sibling, which owns opacity
+   only). The blue drop deepens in its own register:
+   rgba(0,25,90,.55) 2px 5px 12px as the band wakes,
+   on 995's plain hover shape. The clock restate
+   carries 11816's computed union (letter-spacing
+   .18s, text-shadow .18s, filter .18s) with
+   box-shadow .18s added, restated in full. */
+body.t-gloss .era-xp .sec-title{transition:letter-spacing .18s ease,text-shadow .18s ease,filter .18s ease,box-shadow .18s ease}
+body.t-gloss .era-xp:hover .sec-title{box-shadow:inset 0 1px 1px rgba(255,255,255,.55),2px 5px 12px rgba(0,25,90,.55)}
+
+/* ===== PASS 1068 — the work headline's shadow seats at the band press =====
+   Pass 1067's press step: the drop seats to
+   rgba(0,25,90,.62) 2px 2px 6px while the hand is
+   down on the band, on 996's plain press shape. */
+body.t-gloss .era-xp:active .sec-title{box-shadow:inset 0 1px 1px rgba(255,255,255,.55),2px 2px 6px rgba(0,25,90,.62)}
+
+/* ===== PASS 1069 — the news headline gains its ground on band hover =====
+   Diag54: the news sec-title's text-shadow held none
+   at rest AND at band hover, stepping only at the
+   press (6292's 0 1px 0 rgba(255,255,255,.55)) while
+   its colour, tracking and breath (the title's filter
+   pair) stepped through both states — the ladder's
+   hover rung is missing. Dark ink on newsprint takes
+   the note's own letterpress measure (940): the seat
+   wakes at 0 1px 0 rgba(255,255,255,.5) as the band
+   wakes, on the title family's plain hover shape. No
+   clock restate: 11381's winning union already
+   carries text-shadow .18s. */
+body.t-gloss .era-news:hover .sec-title{text-shadow:0 1px 0 rgba(255,255,255,.5)}
+
+/* ===== PASS 1070 — the news headline's ground firms at the band press =====
+   Pass 1069's press step: the seat firms to
+   0 1px 0 rgba(255,255,255,.7) (941's press measure,
+   the note's own pair partner) while the hand is down
+   on the band, on the plain press shape — the same
+   selector as 6292's standing press rule, stated
+   after it, so position decides and the .55 register
+   deepens to .7. */
+body.t-gloss .era-news:active .sec-title{text-shadow:0 1px 0 rgba(255,255,255,.7)}
+
+/* ===== PASS 1071 — the entry button's amber glow blooms on band hover =====
+   Diag54 (DATA pane, click()-opened, aria witnessed):
+   the entry CTA button's box-shadow held its rest
+   stack (0 0 12px rgba(255,176,0,.25), inset 0 0 8px
+   rgba(255,176,0,.12)) through both band states while
+   its breath stepped at 9630/9636. A button that owns
+   its ground — its amber halo is its seat on the
+   green screen. The halo blooms to 0 0 18px
+   rgba(255,176,0,.4) (inset held) as the band wakes,
+   on 9630's hover shape (the device held out, the
+   entry held out). No clock restate: 4168's clock
+   already carries box-shadow .16s, computed-verified
+   in diag54. The button's own hover/press registers
+   (4169/4176, filter) are different states and stand.
+   The step carries !important: diag54d's CDP probe
+   names the rest stack's owner as a base lock,
+   .era-fallout .btn{box-shadow:...!important} — the
+   first draft wrote without it and after54 read the
+   rest stack holding through both band states (the
+   rule matched in-state and still lost); !important
+   steps are how a lock is answered, and this rule's
+   specificity (0,9,1) beats the lock's (0,2,0) in
+   band states while the lock stands alone at rest. */
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) .pip-entry-cta .btn{box-shadow:0 0 18px rgba(255,176,0,.4),inset 0 0 8px rgba(255,176,0,.12)!important}
+
+/* ===== PASS 1072 — the entry button's glow seats at the band press =====
+   Pass 1071's press step: the halo seats to 0 0 9px
+   rgba(255,176,0,.34) and the inset firms to .18
+   while the hand is down on the band, on 9636's press
+   shape (the press rung adds the entry's
+   :not(:active), counted before writing). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) .pip-entry-cta .btn{box-shadow:0 0 9px rgba(255,176,0,.34),inset 0 0 8px rgba(255,176,0,.18)!important}
+
+/* ===== PASS 1073 — the selected cell gains its seat on band hover =====
+   Diag54b: the statusbar's selected cell (.pip-sb-sel)
+   box-shadow held none through both band states while
+   its breath stepped on the shared .pip-sb-cell pair
+   (11909/11916) and its bar-mates' glows stepped. The
+   sel is the statusbar's one boxed cell — it carries
+   the selection register and a border where the name/
+   count/clock cells are bare text — so it owns a
+   ground the other cells do not: the statusbar's own
+   inset ladder (.12/.2, read stepping in diag54 on
+   the bar itself) translated into the cell: inset
+   0 0 16px rgba(125,255,138,.12) as the band wakes,
+   on the cell family's hover shape (the device held
+   out), scoped to .pip-sb-sel alone. Box-shadow does
+   not compound over the sel's children (the batch-53
+   children kill was filter-specific and stands). The
+   clock restate carries the .pip-sb-cell winner's
+   union (11908: text-shadow .15s, letter-spacing
+   .15s, filter .15s) with box-shadow .15s added, on
+   the .pip-sb-sel selector at equal specificity,
+   stated after it so it wins for the sel alone. */
+body.t-gloss .era-fallout .pip-sb-sel{transition:text-shadow .15s ease,letter-spacing .15s ease,filter .15s ease,box-shadow .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-sb-sel{box-shadow:inset 0 0 16px rgba(125,255,138,.12)}
+
+/* ===== PASS 1074 — the selected cell's seat firms at the band press =====
+   Pass 1073's press step: the inset firms to
+   rgba(125,255,138,.2) (the statusbar's press alpha)
+   while the hand is down on the band, on the cell
+   family's press shape (no extra guard — the family's
+   press rung at 11916 carries none, counted before
+   writing). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-sb-sel{box-shadow:inset 0 0 16px rgba(125,255,138,.2)}
+
+/* ===== PASS 1075 — the tray clock lifts a breath on band hover =====
+   Diag54: the tray clock's (.pl-clock) filter held
+   none through both band states while its tracking
+   opened (.4 -> .55 -> .7px on 8709/8715) and its
+   press glow stepped (8516). A leaf readout in the
+   tray — not the tray itself, whose filter stays
+   killed (batch 49: its start and task children own
+   band filter pairs). Brightness 1.06 as the band
+   wakes, on the clock family's own hover shape (the
+   tray held out of hover, 8709's shape). The clock
+   restate carries 8708's computed union (text-shadow
+   .18s, letter-spacing .18s) with filter .18s added,
+   restated in full. The colon's blink (pl-blink,
+   opacity) is a different channel and stands. */
+body.t-gloss .era-xp .xp-tray .pl-clock{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease}
+body.t-gloss .era-xp:hover .xp-tray:not(:hover) .pl-clock{filter:brightness(1.06)}
+
+/* ===== PASS 1076 — the tray clock's breath deepens at the band press =====
+   Pass 1075's press step: brightness 1.1 while the
+   hand is down on the band, on 8516's press shape
+   (the tray held out; the clock family's press rung
+   carries no :not(:active) guard, counted before
+   writing). */
+body.t-gloss .era-xp:active .xp-tray:not(:hover) .pl-clock{filter:brightness(1.1)}
+
+/* ===== PASS 1077 — the call button casts its shadow on band hover =====
+   Diag54b (hero-sub centre point, band engagement
+   asserted): the gloss call button's box-shadow held
+   none through both band states while its warmth
+   stepped at 1029/1030 (saturate 1.15/1.3) and its
+   white glow stepped beside it. The button is a filled
+   box over the hero's moving backdrop — it owns its
+   ground, and every other button family on the page
+   (news yellow, news ghost, entry CTA) already answers
+   in shadow; the gloss pair was the gap. A soft seat
+   wakes under it: 0 4px 14px rgba(3,12,26,.35) as the
+   band wakes, on 1029's guarded hover shape (the
+   button itself held out of hover and focus). No
+   clock restate: 1029's restated union already
+   carries box-shadow .16s, computed-verified in
+   diag54b. */
+body.t-gloss .era-gloss:hover .cta-row a.btn[href="#doors"]:not(:hover):not(:focus-visible){box-shadow:0 4px 14px rgba(3,12,26,.35)}
+
+/* ===== PASS 1078 — the call button's shadow seats at the band press =====
+   Pass 1077's press step: the seat firms to
+   0 2px 7px rgba(3,12,26,.45) while the hand is down
+   on the band, on 1030's guarded press shape. */
+body.t-gloss .era-gloss:active .cta-row a.btn[href="#doors"]:not(:hover):not(:focus-visible){box-shadow:0 2px 7px rgba(3,12,26,.45)}
+
+/* ===== PASS 1079 — the mail button casts its shadow on band hover =====
+   Diag54b: the mail button's box-shadow held none
+   through both band states in the same read that
+   priced its call sibling (1077) — its warmth steps
+   at 1031/1032 and its glow beside it. The same seat
+   wakes under it: 0 4px 14px rgba(3,12,26,.35) as the
+   band wakes, on 1031's guarded hover shape. No clock
+   restate: 1029's shared .btn restate already carries
+   box-shadow .16s for both buttons. */
+body.t-gloss .era-gloss:hover .cta-row a.btn[href^="mailto:"]:not(:hover):not(:focus-visible){box-shadow:0 4px 14px rgba(3,12,26,.35)}
+
+/* ===== PASS 1080 — the mail button's shadow seats at the band press =====
+   Pass 1079's press step: the seat firms to
+   0 2px 7px rgba(3,12,26,.45) while the hand is down
+   on the band, on 1032's guarded press shape. Pass
+   1080 closes the batch: the queue's bench is settled
+   (the entry lines take their glow at 1061/1062; the
+   session rows' box-shadow is killed — a borderless
+   text row owns no ground; the term labels'/links'
+   box-shadow is killed — text takes grounds, and
+   theirs already step), the pip-tab own-state item is
+   censused and left with the device owner (its filter
+   is unowned in every own state in diag54 — none at
+   rest, own hover and through the held-press series —
+   while its own glow and press background answer; the
+   pass-366 layering stays the owner's call, no pair
+   written), and the fill comes from the fresh census:
+   the three sec-title shadow pairs, the news
+   headline's missing hover ground, the entry button's
+   halo, the selected cell's seat, the tray clock's
+   breath, and the two gloss buttons' shadows. The
+   census also corrected one of its own reads by grep
+   before pricing: the tank hint's box-shadow is NOT
+   flat — the wrap family owns it (1399/1583 hover,
+   5920 press) and the band-ground point simply sat
+   outside the wrap. */
+body.t-gloss .era-gloss:active .cta-row a.btn[href^="mailto:"]:not(:hover):not(:focus-visible){box-shadow:0 2px 7px rgba(3,12,26,.45)}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
