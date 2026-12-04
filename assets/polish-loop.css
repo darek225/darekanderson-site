@@ -10470,6 +10470,277 @@ body.t-gloss .era-medieval:hover .scrap p:not(.entry-no){letter-spacing:.2px}
    the hand is down on the band. */
 body.t-gloss .era-medieval:active .scrap p:not(.entry-no){letter-spacing:.35px}
 
+/* ===== PASS 901 — the screed headline's halo wakes on band hover =====
+   Queue head, on diag46b's verified read: the
+   .big headline held its letterpress alone
+   (0 1px 0 white .85) through rest and the
+   verified band hover while its tracking
+   stepped beside it (880's rung), and the
+   brick halo landed only at the band press
+   (573: 14px at .35). The hover rung is the
+   halo's midpoint — 8px at .2 — the letterpress
+   line kept verbatim above it. The band is
+   guarded off the press so 573 keeps the
+   deeper landing (the batch-44 tie lesson);
+   the headline's standing clock (the computed
+   union: colour .25s, letter-spacing .18s,
+   text-shadow .18s) carries it. */
+body.t-gloss .era-news:hover:not(:active) .screed .big{text-shadow:0 1px 0 rgba(255,255,255,.85),0 0 8px rgba(122,31,31,.2)}
+
+/* ===== PASS 902 — the reroll's glow wakes on band hover =====
+   The reroll dedicated read (diag46b, band
+   ground on the kicker, engagement verified):
+   its text-shadow held the grounding pair
+   (0 1px 3px at .65, 0 0 16px at .3) through
+   rest, band hover and the verified band
+   press, while its tracking stepped beside
+   it (646/647) and its own hover adds the
+   white third layer at .55 (section-header:
+   361, proven on the button in the same
+   reads). The band road now wakes the same
+   layer at a lower rung — 12px at .28 — the
+   pair kept verbatim under it, the label
+   itself guarded out so its own hover and
+   keyboard focus keep the full .55. Its
+   clock at 7020 already carries text-shadow. */
+body.t-gloss .era-gloss:hover .cta-row .reroll:not(:hover):not(:focus-visible){text-shadow:0 1px 3px rgba(3,12,26,.65),0 0 16px rgba(3,12,26,.3),0 0 12px rgba(255,255,255,.28)}
+
+/* ===== PASS 903 — the reroll's glow deepens at the band press =====
+   Pass 902's press step: the white layer
+   deepens to 16px at .42 while the hand is
+   down on the band — still under the .55
+   the label's own hover and press wear
+   (proven in diag46b's own-state reads),
+   which the guard keeps sovereign on the
+   worked label. The press rung carries
+   902's full guard shape (:not(:hover)
+   and :not(:focus-visible)) so its
+   specificity ties the hover rung and
+   position decides — the unguarded first
+   writing lost to 902's extra guard in
+   after46b's press read (the batch-42
+   tie lesson, second repair this batch)
+   and was fixed before shipping; 905 and
+   907 carry the same shape. */
+body.t-gloss .era-gloss:active .cta-row .reroll:not(:hover):not(:focus-visible){text-shadow:0 1px 3px rgba(3,12,26,.65),0 0 16px rgba(3,12,26,.3),0 0 16px rgba(255,255,255,.42)}
+
+/* ===== PASS 904 — COMBINE RESOURCES glows on band hover =====
+   The green call's dedicated read (diag46b):
+   the same flat grounding pair as its
+   sibling reroll through every band state,
+   its tracking stepping beside it (624/625),
+   and its own hover proven wearing the
+   white layer at .55 (section-header:361,
+   engaged in-sample). The band road wakes
+   the layer at 902's rung, scoped through
+   the owner's href on 624's idiom, the
+   button itself guarded out for its own
+   hover and keyboard focus. The clock at
+   7208 already carries text-shadow. */
+body.t-gloss .era-gloss:hover .cta-row a.btn[href="#doors"]:not(:hover):not(:focus-visible){text-shadow:0 1px 3px rgba(3,12,26,.65),0 0 16px rgba(3,12,26,.3),0 0 12px rgba(255,255,255,.28)}
+
+/* ===== PASS 905 — COMBINE RESOURCES glows deeper at the band press =====
+   Pass 904's press step: 16px at .42 on the
+   band road, the button's own .55 kept
+   sovereign by the guard. */
+body.t-gloss .era-gloss:active .cta-row a.btn[href="#doors"]:not(:hover):not(:focus-visible){text-shadow:0 1px 3px rgba(3,12,26,.65),0 0 16px rgba(3,12,26,.3),0 0 16px rgba(255,255,255,.42)}
+
+/* ===== PASS 906 — WORK WITH ME glows on band hover =====
+   The yellow call takes its green sibling's
+   band state (624/626's symmetry, extended
+   to the glow channel): diag46b's band
+   reads held the same flat grounding pair,
+   its tracking stepping (626/627). Its own
+   hover stands on section-header:361's
+   generic .btn rule — the same rule its
+   sibling proved engaged in-sample; the
+   guard keeps that word on the worked
+   button regardless. Scoped through the
+   owner's mailto href on 626's idiom. */
+body.t-gloss .era-gloss:hover .cta-row a.btn[href^="mailto:"]:not(:hover):not(:focus-visible){text-shadow:0 1px 3px rgba(3,12,26,.65),0 0 16px rgba(3,12,26,.3),0 0 12px rgba(255,255,255,.28)}
+
+/* ===== PASS 907 — WORK WITH ME glows deeper at the band press =====
+   Pass 906's press step: 16px at .42 on the
+   band road, under the button's own .55. */
+body.t-gloss .era-gloss:active .cta-row a.btn[href^="mailto:"]:not(:hover):not(:focus-visible){text-shadow:0 1px 3px rgba(3,12,26,.65),0 0 16px rgba(3,12,26,.3),0 0 16px rgba(255,255,255,.42)}
+
+/* ===== PASS 908 — the stat source glows on band hover =====
+   Diag46b: the source line under each stat
+   held the grounding pair through rest,
+   band hover and the verified band press
+   while its ink and tracking climbed beside
+   it (787/788, 692/655) — its glow channel
+   was never given a band step. It wakes in
+   the hero's sky, the pair kept verbatim:
+   8px of rgba(140,210,255) at .25 as the
+   band wakes, the stat the hand is on held
+   out so its hover family keeps its word.
+   The clock at 6854 already carries
+   text-shadow. */
+body.t-gloss .era-gloss:hover .stats .stat:not(:hover) .src{text-shadow:0 1px 3px rgba(3,12,26,.65),0 0 16px rgba(3,12,26,.3),0 0 8px rgba(140,210,255,.25)}
+
+/* ===== PASS 909 — the source burns at the band press =====
+   Pass 908's press step: the sky layer
+   deepens to 12px at .4 while the hand is
+   down on the band. The pressed stat is
+   stood down entirely — its own press
+   trades the whole shadow for the blue
+   burn at 6154, which stays sovereign on
+   the worked stat. */
+body.t-gloss .era-gloss:active .stats .stat:not(:active) .src:not(:hover){text-shadow:0 1px 3px rgba(3,12,26,.65),0 0 16px rgba(3,12,26,.3),0 0 12px rgba(140,210,255,.4)}
+
+/* ===== PASS 910 — the ghost's letterpress deepens on band hover =====
+   Diag46/diag46b: the ghost button in the
+   screed held its cream letterpress
+   (0 1px 0 rgba(255,250,235,.45)) flat
+   through rest, band hover and the verified
+   band press, while its shadow, border and
+   tracking stepped around it (724/725,
+   756/757, 641/642). The press-line deepens
+   a step as the band wakes — .65 — the
+   button itself guarded out. The computed
+   clock already carries text-shadow (.2s,
+   read in diag46d), so no restate is made. */
+body.t-gloss .era-news:hover .screed .btn-ghost:not(:hover){text-shadow:0 1px 0 rgba(255,250,235,.65)}
+
+/* ===== PASS 911 — the ghost's letterpress seats at the band press =====
+   Pass 910's press step: the line stands
+   at .8 with a low cream halo (10px at .3)
+   while the hand is down on the band — the
+   ghost pressed into the screed's paper,
+   the worked button stood down for pass
+   46's own letterpress travel. */
+body.t-gloss .era-news:active .screed .btn-ghost:not(:hover):not(:active){text-shadow:0 1px 0 rgba(255,250,235,.8),0 0 10px rgba(255,250,235,.3)}
+
+/* ===== PASS 912 — the footer badges ground on band hover =====
+   Diag46 (footer ground, engagement
+   verified): the teletext footer's badges
+   held text-shadow at none through rest,
+   band hover and the verified band press
+   while their tracking, border and seat
+   stepped beside them (861/862, 747/768,
+   708/709). A ground is not a glow: the
+   badge takes a slate seat-shadow in the
+   band's own ink (0 1px 2px at .35) as the
+   footer wakes, the hovered badge held
+   out. The clock restate adds text-shadow
+   to the union at 10007. */
+body.t-gloss .era-teletext .fbadge{transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,letter-spacing .16s ease,text-shadow .16s ease}
+body.t-gloss .era-teletext:hover .fbadge:not(:hover){text-shadow:0 1px 2px rgba(18,48,63,.35)}
+
+/* ===== PASS 913 — the badges seat deeper at the band press =====
+   Pass 912's press step: the seat deepens
+   (.5) and a low sky sheen joins it (8px
+   at .25) while the hand is down on the
+   footer, the pressed badge stood down. */
+body.t-gloss .era-teletext:active .fbadge:not(:hover):not(:active){text-shadow:0 1px 2px rgba(18,48,63,.5),0 0 8px rgba(140,210,255,.25)}
+
+/* ===== PASS 914 — the stamp's ink lifts on band hover =====
+   Diag46c's own-state reads closed the
+   stamp's last flat channel: its filter
+   read none at rest, band hover, the
+   verified band press and its own hover
+   and press, while its shadow, ground and
+   tracking ladders stepped around it
+   (748/749, 872/873). The ink lifts a
+   breath as the band wakes — brightness
+   1.06 — the hovered stamp held out for
+   its own inset-ring family (proven in
+   the same reads). The clock restate adds
+   filter to the union at 10143; the rock
+   keeps transform, this family owns only
+   the light. */
+body.t-gloss .era-medieval .stamp{transition:transform .3s ease,box-shadow .3s ease,text-shadow .18s ease,letter-spacing .18s ease,filter .3s ease}
+body.t-gloss .era-medieval:hover .stamp:not(:hover){filter:brightness(1.06)}
+
+/* ===== PASS 915 — the stamp's ink stands lit at the band press =====
+   Pass 914's press step: brightness 1.12
+   while the hand is down on the band. It
+   carries 914's :not(:hover) guard so its
+   specificity ties the hover rung and
+   position decides (the batch-42 tie
+   lesson — the unguarded first writing
+   lost on specificity to the guarded
+   hover rung in after46's press read and
+   was repaired before shipping); the
+   guard also keeps the
+   worked stamp at its own word, its press
+   owning no filter (diag46c). */
+body.t-gloss .era-medieval:active .stamp:not(:hover){filter:brightness(1.12)}
+
+/* ===== PASS 916 — the tank glass clears a breath on band hover =====
+   The tank glass dedicated read (diag46,
+   band states verified from section
+   ground): the sheen ladder stands
+   (777/778) and the vignette stack held
+   byte-identical in every state — the
+   window lane's static pane, priced in
+   batch 39 and left to its owner. The
+   channel no state had read was the
+   glass's filter: none at rest, band
+   hover, band press and wrap hover. The
+   pane clears a breath as the room wakes
+   — brightness 1.05 over the whole pane,
+   sheen and vignette lifted together —
+   on 777's exact guard shape (off the
+   landing, off the worked wrap). The
+   glass carried no clock (computed 'all'
+   at 0s, diag46d); the filter clock is
+   stated here and joins the reduced-
+   motion kill list with this batch. The
+   sheen's own steps stay unclocked, as
+   its lane made them. */
+body.t-gloss .era-aero .tank-glass{transition:filter .4s ease}
+body.t-gloss .era-aero:hover:not(:target) .tank-wrap:not(:hover) .tank-glass{filter:brightness(1.05)}
+
+/* ===== PASS 917 — the glass clears further at the band press =====
+   Pass 916's press step: brightness 1.09
+   while the hand is down on the band, on
+   778's guard shape — the landing's hotter
+   sheen (.2/.07) and the wrap's own family
+   keep their registers above it. */
+body.t-gloss .era-aero:active:not(:target) .tank-wrap:not(:hover) .tank-glass{filter:brightness(1.09)}
+
+/* ===== PASS 918 — the yellow call's letterpress deepens on band hover =====
+   Diag46c: the screed's yellow button held
+   the ghost's cream letterpress flat
+   through every band state while its
+   shadow and tracking stepped (724/725,
+   7367/7373) — 910's pair partner, with
+   its own register: over the dark ink the
+   line deepens to .55 and a warm halo
+   wakes behind it (8px of rgba(255,244,214)
+   at .3), the button itself guarded out.
+   The shared screed clock already carries
+   text-shadow (diag46d). */
+body.t-gloss .era-news:hover .screed .btn-yellow:not(:hover){text-shadow:0 1px 0 rgba(255,250,235,.55),0 0 8px rgba(255,244,214,.3)}
+
+/* ===== PASS 919 — the yellow letterpress seats at the band press =====
+   Pass 918's press step: the line at .65,
+   the warm halo at 12px and .45 while the
+   hand is down on the band, the worked
+   button stood down for pass 46's travel. */
+body.t-gloss .era-news:active .screed .btn-yellow:not(:hover):not(:active){text-shadow:0 1px 0 rgba(255,250,235,.65),0 0 12px rgba(255,244,214,.45)}
+
+/* ===== PASS 920 — the chosen tab lifts on band hover =====
+   Diag46c/diag46e: the XP tabs' shadows
+   split by state — only the chosen tab
+   carries the drop (0 3px 7px at .35);
+   the rest wear an inset top light alone.
+   At band states the chosen tab's drop
+   held flat (diag46c) while its tracking
+   stepped (884/885). The lift is scoped
+   to the chosen tab — a uniform rule
+   would invent a drop on tabs that have
+   none: 0 4px 9px at .42 as the band
+   wakes, the hovered tab held out. The
+   press rung is benched, not guessed:
+   the tab's own press sink owns the
+   gesture's other half and the pair is
+   taken together in batch 47. The clock
+   at 884 already carries box-shadow. */
+body.t-gloss .era-xp:hover .tab.pl-chosen:not(:hover){box-shadow:0 4px 9px rgba(0,25,70,.42)}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
@@ -10567,6 +10838,7 @@ body.t-gloss .era-medieval:active .scrap p:not(.entry-no){letter-spacing:.35px}
   .tank-wrap::before,.era-aero::before{transition:none!important}
   body.t-gloss .era-aero .tank-frame,
   body.t-gloss .era-aero .tank-rivets{transition:none!important}
+  body.t-gloss .era-aero .tank-glass{transition:none!important}
   body.t-gloss .era-source .readout .row .name,
   body.t-gloss .era-fallout .door .no,
   .ah-dialog,.ah-menu,.ah-scroll,
