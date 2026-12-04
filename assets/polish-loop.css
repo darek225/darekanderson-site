@@ -12421,6 +12421,274 @@ body.t-gloss .era-xp:hover .card:not(:hover) .rubber{filter:brightness(1.06)}
    block whose shadow pair owns its gesture). */
 body.t-gloss .era-xp:active .card:not(:hover) .rubber{filter:brightness(1.1)}
 
+/* ===== PASS 1041 — the readout text lifts a breath on band hover =====
+   Queue head, batch 53 (benched in batch 52 for slot
+   count only). Diag52c + diag53b: the readout text's
+   filter held none through both band states on the
+   unhovered device while its colour stepped beside it
+   (rgb 169 -> 186 -> 201) and its tracking opened
+   (.3/.55px). A leaf line in the readout head — its
+   number/name siblings took their breaths at
+   1009/1011; the head itself stays killed (compounding
+   over those pairs). Brightness 1.06 as the band wakes,
+   on 8638's shape (the device held out of hover, one
+   guard). The clock restate carries 4761's computed
+   union (color .15s, text-shadow .15s) with filter
+   .15s added, restated in full. */
+body.t-gloss .era-fallout .pip-readout-text{transition:color .15s ease,text-shadow .15s ease,filter .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-readout-text{filter:brightness(1.06)}
+
+/* ===== PASS 1042 — the readout text's breath deepens at the band press =====
+   Pass 1041's press step: brightness 1.1 while the
+   hand is down on the band, on 8645's press shape
+   (the device held out, one guard on each rung,
+   counted before writing). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-readout-text{filter:brightness(1.1)}
+
+/* ===== PASS 1043 — the session rows lift a breath on band hover =====
+   Diag53b: the session rows' filter held none through
+   both band states while their green glow stepped
+   beside them (.3/.48) and their colour stepped
+   (rgb 169 -> 186 -> 201). A leaf row in the session
+   list; the list itself is a container over treated
+   rows and takes nothing. Brightness 1.06 as the band
+   wakes, on the colour family's hover shape (the
+   device held out, the row held out — two guards).
+   The clock restate carries 4838's computed union
+   (background-color .12s steps(2), color .15s,
+   text-shadow .15s) with filter .15s added. */
+body.t-gloss .era-fallout .pip-session-row{transition:background-color .12s steps(2,end),color .15s ease,text-shadow .15s ease,filter .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-session-row:not(:hover){filter:brightness(1.06)}
+
+/* ===== PASS 1044 — the session rows' breath deepens at the band press =====
+   Pass 1043's press step: brightness 1.1 while the
+   hand is down on the band, on the colour family's
+   press shape (the press rung adds the row's
+   :not(:active), counted before writing). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-session-row:not(:hover):not(:active){filter:brightness(1.1)}
+
+/* ===== PASS 1045 — the entry lines lift a breath on band hover =====
+   Diag53c, on the DATA pane opened by click() with
+   aria-selected and rects witnessed (the visible-
+   instance rule): the entry lines' filter held none
+   through both band states while their colour stepped
+   (rgb 169 -> 186 -> 201, the readout phosphor ladder).
+   A leaf line under the entry head/number pairs at
+   1007/1017; the entry container itself is killed for
+   filter (compounding over those pairs — its inset
+   shadow family already answers). Brightness 1.06 as
+   the band wakes, on the colour family's hover shape
+   (the device held out, the entry held out). The
+   clock restate carries 4875's computed union (color
+   .15s, text-shadow .15s) with filter .15s added. */
+body.t-gloss .era-fallout .pip-entry p{transition:color .15s ease,text-shadow .15s ease,filter .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) p:not(.pip-entry-cta){filter:brightness(1.06)}
+
+/* ===== PASS 1046 — the entry lines' breath deepens at the band press =====
+   Pass 1045's press step: brightness 1.1 while the
+   hand is down on the band, on the colour family's
+   press shape (the press rung adds the entry's
+   :not(:active), counted before writing). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) p:not(.pip-entry-cta){filter:brightness(1.1)}
+
+/* ===== PASS 1047 — the door lines lift a breath on band hover =====
+   Diag53c: the pip-detail door lines' filter held
+   none through both band states while their tracking
+   opened beside them (.15/.3px on the 7899/7905
+   family). A leaf line — not the door itself, whose
+   own filter item stays CLOSED (batch 49: its own
+   hover owns brightness(1.15) and re-proves in every
+   census; these shapes hold the door out of hover, so
+   nothing stacks with it). Brightness 1.06 as the
+   band wakes, on the tracking family's hover shape
+   (the door held out, one guard). Clock per the 987
+   lesson: the computed clock (color .15s, text-shadow
+   .15s) names 4617's .pip-detail union as the winner
+   over 6955's; restated in full with filter .15s. */
+body.t-gloss .era-fallout .pip-detail .door p{transition:color .15s ease,text-shadow .15s ease,filter .15s ease}
+body.t-gloss .era-fallout:hover .door:not(:hover) p{filter:brightness(1.06)}
+
+/* ===== PASS 1048 — the door lines' breath deepens at the band press =====
+   Pass 1047's press step: brightness 1.1 while the
+   hand is down on the band, on 7905's press shape
+   (one guard on each rung, counted before writing). */
+body.t-gloss .era-fallout:active .door:not(:hover) p{filter:brightness(1.1)}
+
+/* ===== PASS 1049 — the term labels lift a breath on band hover =====
+   Diag53: the teletext term labels' (li b) filter
+   held none through both band states while their
+   cyan glow stepped beside them (.35/.55) and their
+   tracking opened (.6/.7px). A leaf label; the li
+   itself takes nothing (its background family already
+   answers, and a filter there would compound over
+   the label/link pairs). Brightness 1.06 as the band
+   wakes, on the tracking family's hover shape (the
+   li held out of hover, one guard). The clock restate
+   carries 7348's computed union (color .15s,
+   text-shadow .15s, letter-spacing .15s) with filter
+   .15s added, restated in full. */
+body.t-gloss .era-teletext .term li b{transition:color .15s ease,text-shadow .15s ease,letter-spacing .15s ease,filter .15s ease}
+body.t-gloss .era-teletext:hover .term li:not(:hover) b{filter:brightness(1.06)}
+
+/* ===== PASS 1050 — the term labels' breath deepens at the band press =====
+   Pass 1049's press step: brightness 1.1 while the
+   hand is down on the band, on the tracking family's
+   press shape (the press rung adds the li's
+   :not(:active), counted before writing). */
+body.t-gloss .era-teletext:active .term li:not(:hover):not(:active) b{filter:brightness(1.1)}
+
+/* ===== PASS 1051 — the term links lift a breath on band hover =====
+   Diag53: the teletext term links' (li a) filter held
+   none through both band states while their cyan
+   glow stepped beside them (.3/.5) and their
+   tracking opened (.3/.5px). A leaf link, the
+   label's row-mate at 1049. Brightness 1.06 as the
+   band wakes, on the tracking family's hover shape
+   (the li held out of hover, one guard). Clock per
+   the 987 lesson: diag53b's CDP probe names 9386's
+   union (background .12s, color .12s, text-shadow
+   .15s) as the computed winner over 7532's; restated
+   in full with filter .15s added. */
+body.t-gloss .era-teletext .term li a{transition:background .12s ease,color .12s ease,text-shadow .15s ease,filter .15s ease}
+body.t-gloss .era-teletext:hover .term li:not(:hover) a{filter:brightness(1.06)}
+
+/* ===== PASS 1052 — the term links' breath deepens at the band press =====
+   Pass 1051's press step: brightness 1.1 while the
+   hand is down on the band, on the tracking family's
+   press shape (the press rung adds the li's
+   :not(:active), counted before writing). The
+   link's own :active register (its yellow block) is
+   a different state and stands untouched. */
+body.t-gloss .era-teletext:active .term li:not(:hover):not(:active) a{filter:brightness(1.1)}
+
+/* ===== PASS 1053 — the screed lines lift a breath on band hover =====
+   Diag53: the screed body lines' (p:nth-of-type(2))
+   filter held none through both band states while
+   their white letterpress ground stepped beside them
+   (.5/.75 on the 9235/9244 pair) and their tracking
+   opened (.3/.55px). A leaf body line — not the
+   screed container, whose filter stays killed
+   (batch 51: compounding over its treated children),
+   and not the .big line, whose own pair stands at
+   1005/1006. Brightness 1.06 as the band wakes, on
+   the tracking family's plain hover shape (no guards
+   on either rung of the family joined, counted
+   before writing). The clock restate carries 9234's
+   computed union (color .15s, letter-spacing .18s,
+   text-shadow .18s) with filter .18s added. */
+body.t-gloss .era-news .screed p:nth-of-type(2){transition:color .15s ease,letter-spacing .18s ease,text-shadow .18s ease,filter .18s ease}
+body.t-gloss .era-news:hover .screed p:nth-of-type(2){filter:brightness(1.06)}
+
+/* ===== PASS 1054 — the screed lines' breath deepens at the band press =====
+   Pass 1053's press step: brightness 1.1 while the
+   hand is down on the band, on the tracking family's
+   plain press shape. */
+body.t-gloss .era-news:active .screed p:nth-of-type(2){filter:brightness(1.1)}
+
+/* ===== PASS 1055 — the door body lines lift a breath on band hover =====
+   Diag53: the era-doors body lines' (p:last-of-type)
+   filter held none through both band states while
+   their tracking opened beside them (.3/.5px on the
+   7743/7747 pair) and their slide family (padding-
+   left/text-indent) stood in the same clock. A leaf
+   body line — not the door cards' headings and not
+   the .no bar, both of which stay closed territory
+   while the sheen fix stands, and not the door
+   container, whose families already answer.
+   Brightness 1.06 as the band wakes, on the tracking
+   family's plain hover shape (no guards on either
+   rung, counted before writing). The clock restate
+   carries 7742's computed union (padding-left .25s,
+   text-indent .25s, box-shadow .25s, letter-spacing
+   .18s) with filter .18s added, restated in full. */
+body.t-gloss .era-doors .door p:last-of-type{transition:padding-left .25s ease,text-indent .25s ease,box-shadow .25s ease,letter-spacing .18s ease,filter .18s ease}
+body.t-gloss .era-doors:hover .door p:last-of-type{filter:brightness(1.06)}
+
+/* ===== PASS 1056 — the door body lines' breath deepens at the band press =====
+   Pass 1055's press step: brightness 1.1 while the
+   hand is down on the band, on 7747's plain press
+   shape. */
+body.t-gloss .era-doors:active .door p:last-of-type{filter:brightness(1.1)}
+
+/* ===== PASS 1057 — the door body lines gain their ground on band hover =====
+   Diag53: the era-doors body lines' text-shadow held
+   none through both band states in the same read
+   that priced their breath (1055/1056) — the ground
+   channel is unowned beside the stepping tracking
+   and slide families. Dark ink on the silver door
+   takes a white letterpress seat, the news note's
+   own ground measure (940): 0 1px 0
+   rgba(255,255,255,.5) wakes as the band wakes, on
+   the family's plain hover shape. The clock restate
+   carries 1055's union in full and adds text-shadow
+   .18s. (The tank hint's ground was this slot's
+   first candidate and is killed in this batch's
+   census: pl-hintshimmer's fill-both end state owns
+   the hint's text-shadow channel after the load
+   shimmer, so a band ground there would be dead
+   writing — probe53/53c: the CDP-named rule matched
+   in-state while the computed channel held the
+   animation's transparent end stack.) */
+body.t-gloss .era-doors .door p:last-of-type{transition:padding-left .25s ease,text-indent .25s ease,box-shadow .25s ease,letter-spacing .18s ease,filter .18s ease,text-shadow .18s ease}
+body.t-gloss .era-doors:hover .door p:last-of-type{text-shadow:0 1px 0 rgba(255,255,255,.5)}
+
+/* ===== PASS 1058 — the door lines' ground firms at the band press =====
+   Pass 1057's press step: the letterpress seat firms
+   to .7 while the hand is down on the band (940's
+   pair partner measure at 941), on the family's
+   plain press shape. */
+body.t-gloss .era-doors:active .door p:last-of-type{text-shadow:0 1px 0 rgba(255,255,255,.7)}
+
+/* ===== PASS 1059 — the filter tabs lift a breath on band hover =====
+   Diag53f: the XP filter tabs' filter held none
+   through both band states, on the chosen tab and
+   the unchosen alike, while their shadow families
+   stepped beside them (the chosen tab's 920 lift and
+   seat; the unchosen tabs' inset light) and their
+   tracking opened (.3/.45px). The .tabs container
+   stays killed (batch 51: a container over the
+   treated tabs, compounding); the tabs themselves
+   are leaves with direct text. Brightness 1.06 as
+   the band wakes, on a guarded shape (the tab held
+   out of hover) so the tab's own hover breath at
+   847 (brightness 1.07) stands untouched. The chosen
+   tab is held out of both rungs: probe53b's CDP
+   probe names its standing register,
+   .tab.pl-chosen{filter:brightness(1.1)} — the lit
+   tab already wears the press measure at rest
+   (diag53f read it flat at 1.1 in every state), so
+   the pair scopes to the unchosen tabs, the same
+   split the unchosen shadow family uses at 10781.
+   No clock restate: 10286's winning clock already
+   carries filter .15s, computed-verified in
+   after53. */
+body.t-gloss .era-xp:hover .tab:not(.pl-chosen):not(:hover){filter:brightness(1.06)}
+
+/* ===== PASS 1060 — the tabs' breath deepens at the band press =====
+   Pass 1059's press step: brightness 1.1 while the
+   hand is down on the band, on the guarded press
+   shape (the press rung adds the tab's :not(:active),
+   mirroring the shadow families' guard count at
+   10763/10792, counted before writing). Pass 1060
+   closes the batch: the queue head is settled (the
+   readout text takes its breath at 1041/1042, priced
+   in diag52c and re-proven in diag53b), the pip-tab
+   own-state item is censused and left with the
+   device owner (its layering is the pass-366 call,
+   ledgered — no pair written), and the fill comes
+   from the fresh census: the session rows, the entry
+   lines, the door lines, the term labels and links,
+   the screed lines, the doors body lines (breath and
+   ground), and the unchosen filter tabs. The census
+   also re-proved three compounding kills in-sample
+   (the gloss stat children under the stat's own
+   breath, the sb-sel children under their parent's
+   pair, the scrap children under 953's breath), the
+   batch-49 blink kill, and the tank-hint ground
+   kill (pl-hintshimmer's fill owns that channel);
+   all stay closed. */
+body.t-gloss .era-xp:active .tab:not(.pl-chosen):not(:hover):not(:active){filter:brightness(1.1)}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
