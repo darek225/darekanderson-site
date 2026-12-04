@@ -41,4 +41,5 @@ Batch-44 queue is written into POLISH_LOG.md's continuation state (head: the tel
 
 ## Ship record
 
-Pending — filled by addendum after merge and live proof.
+- Code + harness: `4c7f3f7`; log: `c9c06fa`; report: `800c83c` (branch polish-loop). Merge to main: `3862745`, made in a clean detached worktree; the main checkout (hero lane's clip-v3 branch, its uncommitted files, and the unstaged `work/wildclash.html` modification) and this worktree's pre-existing `work95-captures/*.png` modifications were never touched. `git ls-remote` confirms origin main `3862745`, origin polish-loop `800c83c` (before this addendum). All commits authored darek225.
+- Live proof: production `assets/polish-loop.css` returned sha256 `99eb5991…` on the second poll (~30s after push), byte-identical to the shipped file; the first poll still served batch 42's `0a004598…`. Home 200. No re-trigger needed. Deploy inspection from the VM remains unavailable (stored Vercel CLI token invalid); production bytes are the verification, per the standing rule.
