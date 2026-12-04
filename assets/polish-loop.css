@@ -6897,6 +6897,254 @@ body.t-gloss .era-medieval .scrap:active h3{text-shadow:0 0 13px rgba(146,64,14,
 body.t-gloss .era-fallout .door .btn{transition:box-shadow .2s ease,filter .15s ease,text-shadow .2s ease}
 body.t-gloss .era-fallout .door:hover .btn{text-shadow:-0.6px 0 0 rgba(255,45,85,.4),0.6px 0 0 rgba(45,255,230,.3),0 0 11px rgba(255,176,0,.7),0 0 24px rgba(255,176,0,.4)}
 
+/* ===== PASS 601 — the status-bar name tracks out on device hover =====
+   The bar's name cell glows at the
+   device's hover and burns at its press
+   (the 4404/5097 family) over tracking
+   that held 1.5px in every state
+   diag31 read — rest, bar hover, bar
+   press, device hover. It opens a step
+   as the hand crosses the device. The
+   clock restate adds letter-spacing to
+   the 4404 clock. */
+body.t-gloss .era-fallout .pip-sb-name{transition:text-shadow .15s ease,letter-spacing .15s ease}
+body.t-gloss .era-fallout .pip-device:hover .pip-sb-name{letter-spacing:1.85px}
+
+/* ===== PASS 602 — the status-bar name opens further at the device press =====
+   Pass 601's press step, cut to the
+   shadow family's own measure (7px at
+   the hover, 11px at the press): the
+   name opens again while the hand is
+   down on the device. */
+body.t-gloss .era-fallout .pip-device:active .pip-sb-name{letter-spacing:2.2px}
+
+/* ===== PASS 603 — the door heading tracks out on door hover =====
+   The heading's ink and fringe step at
+   the door's states (387/440) while its
+   letter-spacing read normal at rest,
+   door hover and the verified door
+   press (diag31b, ITEMS method) — its
+   last flat channel. It opens a step
+   as the door wakes. The clock restate
+   adds letter-spacing to the pass at
+   4139's clock. */
+body.t-gloss .era-fallout .door h3{transition:background-size .3s ease,color .3s ease,text-shadow .18s ease,letter-spacing .18s ease}
+body.t-gloss .era-fallout .door:hover h3{letter-spacing:.3px}
+
+/* ===== PASS 604 — the door heading opens further at the door press =====
+   Pass 603's press step: the heading
+   opens again while the hand is down
+   on the door, under its amber press
+   ink (440). */
+body.t-gloss .era-fallout .door:active h3{letter-spacing:.65px}
+
+/* ===== PASS 605 — the door line's bloom wakes on door hover =====
+   The door's body line brightens at
+   door hover (its ink steps) over a
+   phosphor stack that read
+   byte-identical to rest (diag31b) —
+   the bloom only deepened at the
+   press, where a fourth layer joins.
+   On hover the green layer wakes
+   (4px/.32 to 6px/.45), fringe offsets
+   verbatim. The press stack is
+   restated after it (the 591 idiom):
+   the two rules tie and a press is
+   always also a hover. The clock is
+   new to this element in this sheet. */
+body.t-gloss .era-fallout .door p{transition:color .15s ease,text-shadow .18s ease,letter-spacing .18s ease}
+body.t-gloss .era-fallout .door:hover p{text-shadow:-0.45px 0 0 rgba(255,45,85,.32),0.45px 0 0 rgba(45,255,230,.26),0 0 6px rgba(125,255,138,.45)}
+/* Pass 605's press stack restated after the hover (the tie fix,
+   as in 591): without it the later hover would swallow the press. */
+body.t-gloss .era-fallout .door:active p{text-shadow:-0.45px 0 0 rgba(255,45,85,.32),0.45px 0 0 rgba(45,255,230,.26),0 0 4px rgba(125,255,138,.32),0 0 9px rgba(125,255,138,.5)}
+
+/* ===== PASS 606 — the door line tracks out on door hover =====
+   The body line's tracking held normal
+   in every state diag31b read — the
+   heading took its steps in 603/604
+   and the line was the door's last
+   flat channel. It opens a step on
+   door hover. Pass 605's clock
+   carries it. */
+body.t-gloss .era-fallout .door:hover p{letter-spacing:.2px}
+
+/* ===== PASS 607 — the door line opens further at the door press =====
+   Pass 606's press step: the line
+   opens again while the hand is down
+   on the door. */
+body.t-gloss .era-fallout .door:active p{letter-spacing:.45px}
+
+/* ===== PASS 608 — the counter figure opens at the cell press =====
+   The brutal figure recolours at the
+   cell's hover and burns at the
+   verified cell press (diag31b) over
+   tracking locked at -2px in every
+   state (census30 C5) — the tightest
+   figure on the page never breathing.
+   At the press it opens a step toward
+   the hand. The clock restate writes
+   the full clock (colour at 2900,
+   shadow at 5592) and adds
+   letter-spacing. */
+body.t-gloss .era-brutal .cell b{transition:color .18s ease,text-shadow .2s ease,letter-spacing .18s ease}
+body.t-gloss .era-brutal .cell:active b{letter-spacing:-1.4px}
+
+/* ===== PASS 609 — the readout name opens at the row press =====
+   The readout name glows and tracks
+   at its row's hover and burns at
+   the verified row press (census31
+   D4) over tracking that held the
+   hover's 1.1px under the press —
+   its last flat channel. It opens a
+   step while the hand is down. Its
+   clock (the pass at 4233) already
+   carries letter-spacing. */
+body.t-gloss .era-source .readout .row:active .name{letter-spacing:1.5px}
+
+/* ===== PASS 610 — the reroll label opens on hover =====
+   The hero's reroll answers the hand
+   in every channel but one (census31
+   D5): ink, seat and ring all step at
+   its hover and press while its
+   tracking held .8px throughout. It
+   opens a step as the hand crosses.
+   The clock restate scopes pass 5's
+   pair to the gloss band and adds
+   text-shadow and letter-spacing.
+   The state rules are scoped through
+   .cta-row to outrank the header
+   sheet's .05em (section-header:356
+   ties at (0,4,1) and loads later —
+   pass 572's tie, caught in
+   after31's first read). */
+body.t-gloss .era-gloss .cta-row .reroll{transition:transform .16s ease,box-shadow .16s ease,text-shadow .18s ease,letter-spacing .18s ease}
+body.t-gloss .era-gloss .cta-row .reroll:hover{letter-spacing:1.05px}
+
+/* ===== PASS 611 — the reroll label opens further at its press =====
+   Pass 610's press step: the label
+   opens again while the hand is down,
+   above the press's inset seat. */
+body.t-gloss .era-gloss .cta-row .reroll:active{letter-spacing:1.3px}
+
+/* ===== PASS 612 — the row name catches light on row hover =====
+   The list row's name tracks through
+   its states (4373/5632/4599) and
+   burns at the row press (5110) over
+   a text-shadow that held none at
+   row hover (census31 D7) — the name
+   brightening in flat light until
+   the press. On hover it takes a low
+   phosphor light, a step under the
+   press's depth, scoped off the
+   press so 5110 keeps the last word.
+   Its clock (the pass at 5109)
+   already carries text-shadow. */
+body.t-gloss .era-fallout .pip-row:hover:not(:active) .pip-row-name{text-shadow:0 0 6px rgba(125,255,138,.3)}
+
+/* ===== PASS 613 — the row number tracks out at the row press =====
+   The row's number glows through its
+   states (4362/4589) over tracking
+   that held 1px in every one
+   (census31 D8) — the number's last
+   flat channel. It opens a step at
+   the press, beside the name's 1.5px
+   (4599). The clock restate adds
+   letter-spacing to the 4361 clock. */
+body.t-gloss .era-fallout .pip-row-no{transition:text-shadow .15s ease,letter-spacing .15s ease}
+body.t-gloss .era-fallout .pip-row:active .pip-row-no{letter-spacing:1.4px}
+
+/* ===== PASS 614 — the card line grounds on card hover =====
+   The XP card's body copy tracks far
+   out at card hover (census31 D3)
+   over a text-shadow that held none
+   in every state — the words
+   spreading in flat light. On hover
+   the copy takes a low green ground
+   under the letters. The clock is
+   new to this element in this sheet;
+   the press stayed unproven in the
+   census (the card never engaged),
+   so this pass is built on the
+   hover, the provable gesture. */
+body.t-gloss .era-xp .card p{transition:color .18s ease,text-shadow .18s ease,letter-spacing .18s ease}
+body.t-gloss .era-xp .card:hover p{text-shadow:0 0 8px rgba(37,107,30,.35)}
+
+/* ===== PASS 615 — the card rule grounds on card hover =====
+   The card's rule line inks deeper
+   at card hover (census31 D10) over
+   a text-shadow that held none —
+   the same flat light as its body
+   copy (614). It takes the ink's own
+   ground at a step under the copy's
+   depth. The clock restate adds
+   text-shadow to the pass at 6167's
+   clock. */
+body.t-gloss .era-xp .card .line{transition:color .18s ease,text-shadow .18s ease}
+body.t-gloss .era-xp .card:hover .line{text-shadow:0 0 7px rgba(18,48,63,.35)}
+
+/* ===== PASS 616 — the scrap copy catches warmth on scrap hover =====
+   The scrap's copy inks and tracks
+   through its states (census31 D15)
+   and burns at the scrap press over
+   a text-shadow that held none at
+   scrap hover — the heading took
+   this exact warmth in 598 and the
+   copy was left in flat light. It
+   takes the rust warmth a step under
+   its press depth. The press shadow
+   is restated after it (the 591
+   idiom). The clock is written in
+   full beside it. */
+body.t-gloss .era-medieval .scrap p{transition:color .15s ease,text-shadow .2s ease,letter-spacing .18s ease}
+body.t-gloss .era-medieval .scrap:hover p{text-shadow:0 0 8px rgba(146,64,14,.4)}
+/* Pass 616's press shadow restated after the hover (the tie fix,
+   as in 591): without it the later hover would swallow the press. */
+body.t-gloss .era-medieval .scrap:active p{text-shadow:0 0 10px rgba(146,64,14,.6)}
+
+/* ===== PASS 617 — the list well glows on device hover =====
+   The STAT list is the device's
+   deepest surface and the only one
+   that never answers the hand
+   (census31 D16: every channel flat
+   at device hover and the verified
+   device press). On device hover the
+   well takes a low phosphor breath
+   at its edges. The clock is new to
+   this element in this sheet. */
+body.t-gloss .era-fallout .pip-list{transition:box-shadow .2s ease}
+body.t-gloss .era-fallout .pip-device:hover .pip-list{box-shadow:inset 0 0 18px rgba(125,255,138,.16)}
+
+/* ===== PASS 618 — the list well deepens at the device press =====
+   Pass 617's press step: the well's
+   breath deepens while the hand is
+   down anywhere on the device. */
+body.t-gloss .era-fallout .pip-device:active .pip-list{box-shadow:inset 0 0 26px rgba(125,255,138,.24)}
+
+/* ===== PASS 619 — the study button catches light on keyboard focus =====
+   The medieval button's press could
+   not be proven (see the batch-31
+   log: mouse 0/12 across two batches,
+   keyboard 0/6 in diag31) and no
+   press pass exists. What the
+   keyboard does prove is focus: the
+   button is a real link, :focus-visible
+   engages, and under it the button
+   read byte-identical to rest — a
+   keyboard hand sees nothing. On
+   focus it takes its hover's light
+   (585). Its clock (585's restate)
+   already carries text-shadow. */
+body.t-gloss .era-medieval .btn:focus-visible{text-shadow:0 0 8px rgba(255,176,0,.45)}
+
+/* ===== PASS 620 — the study button label opens on keyboard focus =====
+   Pass 619's sibling: the label
+   opens to its hover's measure
+   (586) under the same proven focus,
+   so the keyboard hand gets the
+   button's full waking state short
+   of the press itself. */
+body.t-gloss .era-medieval .btn:focus-visible{letter-spacing:.9px}
+
 /* ===== reduced motion: every polish-loop animation off ===== */
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
@@ -7039,6 +7287,8 @@ body.t-gloss .era-fallout .door:hover .btn{text-shadow:-0.6px 0 0 rgba(255,45,85
   body.t-gloss .era-gloss .kicker,body.t-gloss .era-source .readout .blink,
   body.t-gloss .era-fallout .sec-title,body.t-gloss .era-fallout .sec-note,
   body.t-gloss .era-news .sec-title,body.t-gloss .era-xp .card .line{transition:none!important}
+  body.t-gloss .era-fallout .door p,body.t-gloss .era-xp .card p,
+  body.t-gloss .era-fallout .pip-list{transition:none!important}
   body.t-gloss .era-gloss .hero-sub,body.t-gloss .era-fallout .pip-entry-cta,
   body.t-gloss .era-news .btn-yellow,body.t-gloss .era-news .btn-ghost,
   body.t-gloss .era-band .sec-head::after,

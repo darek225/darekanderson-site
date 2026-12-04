@@ -965,5 +965,42 @@ ok("batch-30 transitions die under reduced motion (standing entries)", rm.includ
   && rm.includes("body.t-gloss .era-fallout .door .btn,")
   && rm.includes("body.t-gloss .era-gloss .kicker,body.t-gloss .era-source .readout .blink,"));
 
+/* ---------- batch 31: medieval btn press closes rig-unprovable (mouse 0/12 + keyboard 0/6, no press pass) + sb-name discovery (bar is .pip-statusbar) + door h3/p ITEMS reads + cell b press tracking + census flat channels + btn focus-visible pair ---------- */
+ok("status-bar name tracks out on device hover (pass 601)", css.includes(".era-fallout .pip-device:hover .pip-sb-name{letter-spacing:1.85px}")
+  && css.includes(".era-fallout .pip-sb-name{transition:text-shadow .15s ease,letter-spacing .15s ease}"));
+ok("status-bar name opens further at the device press (pass 602)", css.includes(".era-fallout .pip-device:active .pip-sb-name{letter-spacing:2.2px}"));
+ok("door heading tracks out on door hover (pass 603)", css.includes(".era-fallout .door:hover h3{letter-spacing:.3px}")
+  && css.includes(".era-fallout .door h3{transition:background-size .3s ease,color .3s ease,text-shadow .18s ease,letter-spacing .18s ease}"));
+ok("door heading opens further at the door press (pass 604)", css.includes(".era-fallout .door:active h3{letter-spacing:.65px}"));
+ok("door line bloom wakes on door hover (pass 605)", css.includes(".era-fallout .door:hover p{text-shadow:-0.45px 0 0 rgba(255,45,85,.32),0.45px 0 0 rgba(45,255,230,.26),0 0 6px rgba(125,255,138,.45)}")
+  && css.includes(".era-fallout .door p{transition:color .15s ease,text-shadow .18s ease,letter-spacing .18s ease}"));
+ok("door line press stack survives its hover (pass 605 restate)", css.includes(".era-fallout .door:active p{text-shadow:-0.45px 0 0 rgba(255,45,85,.32),0.45px 0 0 rgba(45,255,230,.26),0 0 4px rgba(125,255,138,.32),0 0 9px rgba(125,255,138,.5)}"));
+ok("door line tracks out on door hover (pass 606)", css.includes(".era-fallout .door:hover p{letter-spacing:.2px}"));
+ok("door line opens further at the door press (pass 607)", css.includes(".era-fallout .door:active p{letter-spacing:.45px}"));
+ok("counter figure opens at the cell press (pass 608)", css.includes(".era-brutal .cell:active b{letter-spacing:-1.4px}")
+  && css.includes(".era-brutal .cell b{transition:color .18s ease,text-shadow .2s ease,letter-spacing .18s ease}"));
+ok("readout name opens at the row press (pass 609)", css.includes(".era-source .readout .row:active .name{letter-spacing:1.5px}"));
+ok("reroll label opens on hover (pass 610)", css.includes(".era-gloss .cta-row .reroll:hover{letter-spacing:1.05px}")
+  && css.includes(".era-gloss .cta-row .reroll{transition:transform .16s ease,box-shadow .16s ease,text-shadow .18s ease,letter-spacing .18s ease}"));
+ok("reroll label opens further at its press (pass 611)", css.includes(".era-gloss .cta-row .reroll:active{letter-spacing:1.3px}"));
+ok("row name catches light on row hover (pass 612)", css.includes(".era-fallout .pip-row:hover:not(:active) .pip-row-name{text-shadow:0 0 6px rgba(125,255,138,.3)}"));
+ok("row number tracks out at the row press (pass 613)", css.includes(".era-fallout .pip-row:active .pip-row-no{letter-spacing:1.4px}")
+  && css.includes(".era-fallout .pip-row-no{transition:text-shadow .15s ease,letter-spacing .15s ease}"));
+ok("card copy grounds on card hover (pass 614)", css.includes(".era-xp .card:hover p{text-shadow:0 0 8px rgba(37,107,30,.35)}")
+  && css.includes(".era-xp .card p{transition:color .18s ease,text-shadow .18s ease,letter-spacing .18s ease}"));
+ok("card rule grounds on card hover (pass 615)", css.includes(".era-xp .card:hover .line{text-shadow:0 0 7px rgba(18,48,63,.35)}")
+  && css.includes(".era-xp .card .line{transition:color .18s ease,text-shadow .18s ease}"));
+ok("scrap copy catches warmth on scrap hover (pass 616)", css.includes(".era-medieval .scrap:hover p{text-shadow:0 0 8px rgba(146,64,14,.4)}")
+  && css.includes(".era-medieval .scrap p{transition:color .15s ease,text-shadow .2s ease,letter-spacing .18s ease}"));
+ok("scrap copy press burn survives its hover (pass 616 restate)", css.includes(".era-medieval .scrap:active p{text-shadow:0 0 10px rgba(146,64,14,.6)}"));
+ok("list well glows on device hover (pass 617)", css.includes(".era-fallout .pip-device:hover .pip-list{box-shadow:inset 0 0 18px rgba(125,255,138,.16)}")
+  && css.includes(".era-fallout .pip-list{transition:box-shadow .2s ease}"));
+ok("list well deepens at the device press (pass 618)", css.includes(".era-fallout .pip-device:active .pip-list{box-shadow:inset 0 0 26px rgba(125,255,138,.24)}"));
+ok("study button catches light on keyboard focus (pass 619)", css.includes(".era-medieval .btn:focus-visible{text-shadow:0 0 8px rgba(255,176,0,.45)}"));
+ok("study button label opens on keyboard focus (pass 620)", css.includes(".era-medieval .btn:focus-visible{letter-spacing:.9px}"));
+ok("no new medieval button press rule in batch 31 (press unproven; only the two standing :active rules)", (css.match(/era-medieval \.btn:active\{/g) || []).length === 2);
+ok("batch-31 new clocks die under reduced motion", rm.includes("body.t-gloss .era-fallout .door p,body.t-gloss .era-xp .card p,")
+  && rm.includes("body.t-gloss .era-fallout .pip-list{transition:none!important}"));
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
