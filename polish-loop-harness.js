@@ -1258,6 +1258,41 @@ ok("batch-39 standing clocks die under reduced motion (dot, buttons, readout-no,
   && rm.includes("body.t-gloss .era-fallout .pip-sb-sel-no,")
   && rm.includes("body.t-gloss .era-fallout .pip-sb-clock,")
   && rm.includes("body.t-gloss .era-gloss .stats .stat span,"));
+ok("machines values glow on band hover, in the band's pale ink (pass 781)", css.includes(".era-source:hover .readout .val{text-shadow:0 0 5px rgba(255,255,255,.3)}"));
+ok("values' glow deepens at the band press, press rule after the hover rung (pass 782)", css.includes(".era-source:active .readout .val{text-shadow:0 0 8px rgba(255,255,255,.48)}")
+  && css.indexOf(".era-source:active .readout .val{text-shadow:0 0 8px rgba(255,255,255,.48)}") > css.indexOf(".era-source:hover .readout .val{text-shadow:0 0 5px rgba(255,255,255,.3)}"));
+ok("status count opens on band hover, device held out (pass 783)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-sb-count{letter-spacing:1.8px}"));
+ok("count opens further at the band press (pass 784)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-sb-count{letter-spacing:2px}"));
+ok("status name glows on band hover, device held out (pass 785)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-sb-name{text-shadow:0 0 5px rgba(255,176,0,.3)}"));
+ok("status name burns at the band press (pass 786)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-sb-name{text-shadow:0 0 7px rgba(255,176,0,.45)}"));
+ok("stat label's ink rises on band hover, clock restated with color, stat's own press held out (pass 787)", css.includes(".era-gloss .stats .stat span:not(.src){transition:letter-spacing .18s ease,text-shadow .2s ease,color .2s ease}")
+  && css.includes(".era-gloss:hover .stats .stat:not(:active) span:not(.src){color:rgba(255,255,255,.94)}"));
+ok("label stands at full white at the band press (pass 788)", css.includes(".era-gloss:active .stats .stat:not(:active) span:not(.src){color:#fff}"));
+ok("selection's name opens on band hover, device held out (pass 789)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-sb-sel-name{letter-spacing:1.8px}"));
+ok("selection's name opens further at the band press (pass 790)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-sb-sel-name{letter-spacing:2px}"));
+ok("session title glows on band hover, its own hover held out (pass 791)", css.includes(".era-fallout:hover .pip-session-title:not(:hover){text-shadow:0 0 5px rgba(125,255,138,.3)}"));
+ok("session title burns at the band press (pass 792)", css.includes(".era-fallout:active .pip-session-title:not(:hover){text-shadow:0 0 8px rgba(125,255,138,.5)}"));
+ok("card title glows on band hover, worked card held out, clock restated (pass 793)", css.includes(".era-xp .card h3 a{transition:color .15s ease,text-shadow .18s ease}")
+  && css.includes(".era-xp:hover .card:not(:hover) h3 a{text-shadow:0 0 6px rgba(11,63,160,.3)}"));
+ok("card title's glow deepens at the band press (pass 794)", css.includes(".era-xp:active .card:not(:hover):not(:active) h3 a{text-shadow:0 0 10px rgba(11,63,160,.45)}"));
+ok("news note opens on band hover, clock restated (pass 795)", css.includes(".era-news .sec-note{transition:color .15s ease,letter-spacing .18s ease}")
+  && css.includes(".era-news:hover .sec-note{letter-spacing:.3px}"));
+ok("news note opens further at the band press (pass 796)", css.includes(".era-news:active .sec-note{letter-spacing:.55px}"));
+ok("tank hint's ink deepens on band hover, wrap held out (pass 797)", css.includes(".era-aero:hover .tank-wrap:not(:hover) .tank-hint{color:#094f6e}"));
+ok("hint's ink deepens further at the band press (pass 798)", css.includes(".era-aero:active .tank-wrap:not(:hover):not(:active) .tank-hint{color:#07405a}"));
+ok("screed lead paragraph letterpresses on band hover, clock restated (pass 799)", css.includes(".era-news .screed p:nth-of-type(2){transition:color .15s ease,letter-spacing .18s ease,text-shadow .18s ease}")
+  && css.includes(".era-news:hover .screed p:nth-of-type(2){text-shadow:0 1px 0 rgba(255,255,255,.5)}"));
+ok("lead paragraph's letterpress deepens at the band press (pass 800)", css.includes(".era-news:active .screed p:nth-of-type(2){text-shadow:0 1px 0 rgba(255,255,255,.75)}"));
+ok("batch-40 standing clocks die under reduced motion (val, sb cells, span, title, note, screed, hint)", rm.includes("body.t-gloss .era-source .readout .val,")
+  && rm.includes("body.t-gloss .era-fallout .pip-sb-count,")
+  && rm.includes("body.t-gloss .era-fallout .pip-sb-name,")
+  && rm.includes("body.t-gloss .era-fallout .pip-sb-sel-name,")
+  && rm.includes("body.t-gloss .era-fallout .pip-session-title,")
+  && rm.includes("body.t-gloss .era-gloss .stats .stat span,")
+  && rm.includes("body.t-gloss .era-xp .card h3 a,")
+  && rm.includes("body.t-gloss .era-news .sec-note,")
+  && rm.includes("body.t-gloss .era-news .screed p,")
+  && rm.includes(".tank-hint,"));
 
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
