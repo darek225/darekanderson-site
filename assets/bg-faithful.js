@@ -27,6 +27,34 @@
    ?bg=webgl or ?bg=faithful. The default renderer is untouched.
    No bubble layer lives here (Darek, Dec 2 17:20 ET: "the bubbles
    can go now too") — wave + particles + backdrop only.
+
+   ROUND 3 (Dec 5, bg-faithful-4): Darek's verdict on the shipping
+   builds — "still has the weird bloom spots," "looks more cartoony
+   than the real PS3," the real one (his reference image, archived
+   as bg-real3-reference.png in the repo root of the round-3
+   worktree) "has light in it, and it can layer on top of itself,
+   and it's like more beams." Three changes, all graded against
+   that image (BG_REAL3_REPORT.md):
+   (1) PARTICLES OFF. The reference field is clean; the flake pool
+       (incl. the far-defocused discs that read as soft spots) is
+       not emitted or drawn in this build. Code retained, inert.
+   (2) BACKDROP = THE REFERENCE FIELD. The site palette's migrating
+       hues (a saturated violet wash at capture time, luminance
+       ~14 vs the reference's ~64) are replaced by fixed constants
+       fitted to the reference's deep blue gradient: steel blue at
+       the top falling to near-black navy at the bottom. The real
+       console holds one month colour all day; the 360 s hue
+       migration was a v2 invention and part of the cartoon read.
+   (3) WAVE GAIN + TINT. Our surface approximation's m regime runs
+       higher than the firmware's (round 2's known divergence), so
+       the same shading constants land far dimmer: measured peak
+       band row-mean 38.8 vs the reference's 187, near-white
+       crossings 0.01% vs 13.8%. WAVE_GAIN rescales the emitted
+       light to the reference's range and WAVE_TINT gives the
+       light the reference's pale-cyan cast (its beam interiors
+       sample (191,255,255)); layering then does what Darek
+       pointed at — beams add light where they cross, up to
+       near-white, over translucent bodies.
    ===================================================================== */
 (function(){
 "use strict";
@@ -42,16 +70,28 @@ if(window.__bgFaithful) return;
 var TIMESTEP=2, LENGTH=0.306001, TENSION=0.25, DAMPING=0.0001,
     PERTURBATION=0.0998587, END_Y=0.4, END_Z=0.2,
     SCALE1=[5.67726,1.00077,1], FFD_OFF=[0,-0.469999,0],
-    POS=[-8.2,-1.08844,-6.40287],
+    POS=[-8.2,-0.85,-6.40287], /* round 3: Y -1.08844 -> -0.85, band centres mid-frame (see PRESETS note) */
     ANG_AXIS=(function(a){var l=Math.hypot(a[0],a[1],a[2]);return [a[0]/l,a[1]/l,a[2]/l];})([-0.994157,0.0867576,0.065364]);
 var PRESETS={
-  night: {brightness:0.900000,fresnel:0.520000,mipBias:1.86707,exposure:1.41,white:0.999878,angRot:10.0,   ffdP1:-1.83395,scale2:[3.2,1.2,3.0],        pGlare:0.159705,farFocus:12.8327,farDist:4.09678,sizeMid:0.0536233},
-  yoake: {brightness:1.121080,fresnel:0.463044,mipBias:1.86707,exposure:1.10,white:0.999878,angRot:18.1208,ffdP1:-1.34164,scale2:[3.2,1.27579,2.88782],pGlare:0.180536,farFocus:12.0064,farDist:4.02735,sizeMid:0.0536233},
-  day:   {brightness:0.701917,fresnel:0.638971,mipBias:1.86707,exposure:1.05,white:0.999878,angRot:18.1208,ffdP1:-1.33509,scale2:[3.2,1.27579,2.88782],pGlare:0.201367,farFocus:12.2008,farDist:4.02735,sizeMid:0.0464771},
-  higure:{brightness:1.060000,fresnel:0.501002,mipBias:1.75802,exposure:1.20,white:0.999878,angRot:18.1208,ffdP1:-1.83395,scale2:[3.2,1.2,3.0],        pGlare:0.187480,farFocus:12.6869,farDist:4.02735,sizeMid:0.0464771}
+  /* round 3: scale2[1] (FFD vertical gain) is reduced from the
+     firmware's 1.27579/1.2 to 0.65/0.62 — a framing calibration:
+     on the site's full-bleed canvas the sheet's vertical excursion
+     sprawled ~0.30-0.78 of frame height with enclosed dark "eyes"
+     in the folds, where the reference band is a ribbon ~0.36-0.60
+     whose strands sit close enough to stack light where they
+     cross. Compressing the FFD's vertical gain pulls the strands
+     into that ribbon and into each other. POS Y likewise moves
+     -1.08844 -> -0.85 so the ribbon centres on mid-frame. All
+     other values are the firmware's. */
+  night: {brightness:0.900000,fresnel:0.520000,mipBias:1.86707,exposure:1.41,white:0.999878,angRot:10.0,   ffdP1:-1.83395,scale2:[3.2,0.62,3.0],       pGlare:0.159705,farFocus:12.8327,farDist:4.09678,sizeMid:0.0536233},
+  yoake: {brightness:1.121080,fresnel:0.463044,mipBias:1.86707,exposure:1.10,white:0.999878,angRot:18.1208,ffdP1:-1.34164,scale2:[3.2,0.65,2.88782],   pGlare:0.180536,farFocus:12.0064,farDist:4.02735,sizeMid:0.0536233},
+  day:   {brightness:0.701917,fresnel:0.638971,mipBias:1.86707,exposure:1.05,white:0.999878,angRot:18.1208,ffdP1:-1.33509,scale2:[3.2,0.65,2.88782],   pGlare:0.201367,farFocus:12.2008,farDist:4.02735,sizeMid:0.0464771},
+  higure:{brightness:1.060000,fresnel:0.501002,mipBias:1.75802,exposure:1.20,white:0.999878,angRot:18.1208,ffdP1:-1.83395,scale2:[3.2,0.62,3.0],       pGlare:0.187480,farFocus:12.6869,farDist:4.02735,sizeMid:0.0464771}
 };
 /* 10-key schedule: 4 h smoothstep transitions, 2 h holds. */
 var KEYS=[[0,"night"],[1,"night"],[5,"yoake"],[7,"yoake"],[11,"day"],[13,"day"],[17,"higure"],[19,"higure"],[23,"night"],[24,"night"]];
+/* Round-3 calibration to Darek's reference image (see header). */
+var WAVE_GAIN=7.5, WAVE_TINT=[0.92,1.04,0.96];
 var pinnedPreset=null, pinnedHours=null;
 try{
   var qs=new URLSearchParams(window.location.search);
@@ -418,7 +458,9 @@ function emitStep(){
   }
 }
 var PDT=0.0088883; /* PARTICLES.mnu delta time */
+var PARTICLES_ON=false; /* round 3: see header — clean reference field */
 function particleStep(){
+  if(!PARTICLES_ON) return;
   emitStep();
   var i, o, liveN=0;
   /* flow grid decay (written by pointer stir — the web's analogue
@@ -619,7 +661,7 @@ function initGL(){
     " vFade=fadef(aGrid.x*sc)*fadef(aGrid.y*sc);\n"+
     " gl_Position=P;\n}",
     "#version 300 es\nprecision highp float;\n"+
-    "uniform sampler2D uFres; uniform float uFresnel,uBrightness;\n"+
+    "uniform sampler2D uFres; uniform float uFresnel,uBrightness,uGain;\n"+
     "in float vM; in float vLut; in float vFade; out vec4 o;\n"+
     /* _Stripes is a 16x4 runtime-generated texture; with THINNESS=1
        only its x=0 column is ever read, and that column's four rows
@@ -637,7 +679,7 @@ function initGL(){
     " return 0.0;\n}\n"+
     "void main(){\n"+
     " float f=texture(uFres,vec2(clamp(vLut,0.0,1.0),0.5)).r;\n"+
-    " float light=(uFresnel*vM*f+uBrightness*vM*stripeS(vM))*vFade;\n"+
+    " float light=(uFresnel*vM*f+uBrightness*vM*stripeS(vM))*vFade*uGain;\n"+
     " o=vec4(light,0.0,0.0,1.0);\n}");
   PROG.comp=prog(FS_VS,
     "#version 300 es\nprecision highp float;\n"+
@@ -954,8 +996,13 @@ function drawFrame(w,h,pal,preset,date){
      first build tinted the light with a saturated palette colour at
      58% lightness, double-colouring the sheet into a translucent
      plastic look. White here; particles' _Color is likewise ~white
-     under the iridescent matcap term. */
-  var tint=[1,1,1];
+     under the iridescent matcap term.
+     ROUND 3: the tint takes the reference's pale-cyan cast (beam
+     interiors sample (191,255,255) in Darek's image — green at
+     full, red held back) and the wave fragment applies WAVE_GAIN;
+     both are calibrations to that image, measured in
+     BG_REAL3_REPORT.md. */
+  var tint=WAVE_TINT;
   /* 1. wave into its own buffer, additive, no depth */
   gl.bindFramebuffer(gl.FRAMEBUFFER,FBO.wave.fbo);
   gl.viewport(0,0,w,h);
@@ -969,6 +1016,7 @@ function drawFrame(w,h,pal,preset,date){
   gl.uniform1f(wp.u.uMipBias,preset.mipBias);
   gl.uniform1f(wp.u.uFresnel,preset.fresnel);
   gl.uniform1f(wp.u.uBrightness,preset.brightness);
+  gl.uniform1f(wp.u.uGain,WAVE_GAIN);
   texUnit(wp,"uFres",1,fresTex);
   gl.bindVertexArray(surfVAO);
   gl.drawElements(gl.TRIANGLES,surfVAO.count,gl.UNSIGNED_INT,0);
@@ -1025,8 +1073,8 @@ function drawFrame(w,h,pal,preset,date){
   gl.uniform2f(dsp.u.uGWb,gw[4],gw[5]);
   gl.uniform1f(dsp.u.uFrame,frameCount%1024);
   fsDrawGo();
-  /* 6. particles after glare: flakes, then glints */
-  drawParticles(w,h,preset,tint);
+  /* 6. particles after glare: flakes, then glints (round 3: off) */
+  if(PARTICLES_ON) drawParticles(w,h,preset,tint);
   lastDraws=draws;
   frameCount++;
 }
@@ -1067,45 +1115,28 @@ function glareWeights(){
   return out;
 }
 function backdropSet(p){
-  /* Lightness/saturation STRUCTURE fitted from the console's actual
-     month textures (faquino's gradient fits of the 24 DDS files,
-     Nagare repo ps3xmbwave/background-gradients-{day,night}.js; the
-     texture pixels themselves were never published, the fits are the
-     evidence). The site palette still supplies the hues (deviation 1
-     substitution); what changed is the levels, which the first build
-     set by feel and got wrong in both directions:
-     - DAY textures are bright, near-uniform, fully saturated fields
-       (Dec (236,68,45)->(214,63,43); Aug (0,0,95)->(33,217,255)):
-       dominant channel 0.85-1.0, L 50-58%, S 75-100%. Ours shipped
-       L 30/42% at ~0.55x saturation — a dim grey wash (measured
-       screen profile: flat (46,38,98)->(62,47,146) top to bottom).
-     - NIGHT textures are a bottom-anchored ramp: the month colour
-       at ~60% of its day strength along the bottom edge (Dec
-       (157,59,44), Oct (216,142,0)) falling to BLACK at the top —
-       the console flips the stored v, putting the bright band at
-       the bottom where the wave flies. Ours shipped L 3%/6% —
-       near-black everywhere, so the night wave had no lit backdrop
-       to read over and vanished (the firmware's "golden night wave"
-       is exactly this bottom light + the tone curve's -1/16 offset).
-     Values below are texture-space (pre-tone), as fitted. */
-  var daySat=Math.min(95, p.s*1.25+10), nightSat=Math.min(90, p.s*1.1);
-  /* back_colours0 does not composite the raw texture: it scales the
-     value by the day/night LIGHT level first — a base of +0.6 under
-     the moving glows on the day side, and on the night side a floor
-     at NIGHT WHIT BIAS 0.513834. Feeding texture values unscaled
-     blows the day field out to neon (measured: flat (0,235,242)
-     cyan at the noon pin). The scales below are that light level;
-     cross-check: the Nagare demo's October-night bottom colour
-     solves to a 0.59-0.66 scale on the fitted (216,142,0) texture
-     bottom through the night tone (exposure 1.41, -1/16 offset). */
-  function sc(c,f){ return [c[0]*f, c[1]*f, c[2]*f]; }
+  /* ROUND 3: fixed constants fitted to Darek's reference image of
+     the real PS3 background (bg-real3-reference.png), replacing the
+     site-palette derivation above (kept in git history). Targets
+     are POST-tone screen values sampled from the reference; the
+     pre-tone values below invert the composite's tone at the day
+     pin (exposure 1.05, white ~1, so y ~ 1.05*(1.0079*L - 1/16)):
+       image top    (44,72,111)  -> dayTop
+       image bottom (1,1,1)      -> dayBot
+     and the two-point ramp mix(bot,top,pow(v,1.2)) tracks the
+     reference's mid-field within ~3/255 at v=0.4 and v=0.7 (checked
+     analytically before the first capture). The night pair keeps
+     the firmware night structure — bottom-anchored ramp falling to
+     black at the top — in the same blue family. cur==nxt by
+     construction, so the month wipe is a no-op in this build.
+     `p` (the site palette) is accepted and ignored. */
   return {
-    dayTop:  sc(hsl2rgb(p.hG, daySat, 50), 0.62),
-    dayBot:  sc(hsl2rgb(p.hG, daySat, 56), 0.62),
-    nightTop:sc(hsl2rgb(p.hG, p.s*0.5, 1.5), 0.60),
-    nightBot:sc(hsl2rgb(p.hG, nightSat, 36), 0.60)
-    /* no glow colour any more: the backdrop glows are a scalar
-       value light in the composite (see bgGlow), not a colour. */
+    dayTop:  [0.225,0.329,0.473],
+    dayBot:  [0.060,0.063,0.068],
+    nightTop:[0.012,0.016,0.024],
+    nightBot:[0.100,0.150,0.220]
+    /* no glow colour: the backdrop glows are a scalar value light
+       in the composite (see bgGlow), not a colour. */
   };
 }
 function backdropUniforms(pal,date){
@@ -1223,7 +1254,7 @@ function render(sceneCv,tSec,pal){
   if(window.__bgTest){ try{ window.__bgTest.renderer="wave-faithful"; }catch(e){} }
   return true;
 }
-window.__bgFaithful={ render:render, version:"bg-faithful-3" };
+window.__bgFaithful={ render:render, version:"bg-faithful-4" };
 window.__bgFaithfulTest={
   params:function(){ return lastPreset; },
   alive:function(){ return pAlive; },

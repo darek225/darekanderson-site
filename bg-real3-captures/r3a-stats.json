@@ -1,0 +1,16 @@
+{
+  "webgl-day-1280x720": {
+    "renderer": "wave-faithful",
+    "alive": 0,
+    "frameMs": 970.02,
+    "version": "bg-faithful-4",
+    "errors": []
+  },
+  "webgl-day-1920x1080": {
+    "renderer": "wave-faithful",
+    "alive": 0,
+    "frameMs": 2121.75,
+    "version": "bg-faithful-4",
+    "errors": []
+  }
+}

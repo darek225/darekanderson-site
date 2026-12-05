@@ -1,0 +1,56 @@
+{
+  "v2-1280x720": {
+    "renderer": "wave-v2",
+    "alive": null,
+    "frameMs": null,
+    "errors": []
+  },
+  "webgl-day-1280x720": {
+    "renderer": "wave-faithful",
+    "alive": 1473,
+    "frameMs": 1774.63,
+    "version": "bg-faithful-3",
+    "errors": []
+  },
+  "webgl-night-1280x720": {
+    "renderer": "wave-faithful",
+    "alive": 1365,
+    "frameMs": 4414.69,
+    "version": "bg-faithful-3",
+    "errors": []
+  },
+  "webgl-higure-1280x720": {
+    "renderer": "wave-faithful",
+    "alive": 1493,
+    "frameMs": 1966.82,
+    "version": "bg-faithful-3",
+    "errors": []
+  },
+  "v2-1920x1080": {
+    "renderer": "wave-v2",
+    "alive": null,
+    "frameMs": null,
+    "errors": []
+  },
+  "webgl-day-1920x1080": {
+    "renderer": "wave-faithful",
+    "alive": 1302,
+    "frameMs": 8056.38,
+    "version": "bg-faithful-3",
+    "errors": []
+  },
+  "webgl-night-1920x1080": {
+    "renderer": "wave-faithful",
+    "alive": 1222,
+    "frameMs": 6648.62,
+    "version": "bg-faithful-3",
+    "errors": []
+  },
+  "webgl-higure-1920x1080": {
+    "renderer": "wave-faithful",
+    "alive": 1336,
+    "frameMs": 13721.59,
+    "version": "bg-faithful-3",
+    "errors": []
+  }
+}
