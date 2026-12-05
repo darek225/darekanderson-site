@@ -19233,3 +19233,305 @@ body.t-gloss .era-xp:hover .card:not(:hover) .xp-name{word-spacing:.3px}
    the colophon on the zero-instance
    enumeration in the batch section. */
 body.t-gloss .era-xp:active .card:not(:hover) .xp-name{word-spacing:.6px}
+
+/* ===== PASS 1521 — the door heading's words open on band hover =====
+   Batch 77 census take: probe77 held the
+   fallout door h3's word-spacing at 0px in
+   every state — rest, band hover, band
+   press, the door's own hover and press —
+   beside its band letter-spacing pair
+   (8193/8199, .15px to .25px on the
+   door-held-out shapes), proven on the
+   visible ITEMS-pane detail instance
+   (three headings, three, three and two
+   spaces in-sample). The word channel
+   owns no rung of its own at the door's
+   own states (flat there in probe77), so
+   the pair seats on the band shapes
+   alone: a .3px opening as the band
+   wakes, on 8193's shape. Clock restated
+   with word-spacing .18s on 14311's
+   shape, its computed union rewritten in
+   full. The heading already sits on the
+   RM kill list. */
+body.t-gloss .era-fallout .door h3{transition:background-size .3s ease,color .3s ease,text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,background-color .18s ease,word-spacing .18s ease}
+body.t-gloss .era-fallout:hover .door:not(:hover) h3{word-spacing:.3px}
+
+/* ===== PASS 1522 — the door heading's words open further at the band press =====
+   Pass 1521's press step: word-spacing
+   .6px while the hand is down on the
+   band, on 8199's press shape. */
+body.t-gloss .era-fallout:active .door:not(:hover) h3{word-spacing:.6px}
+
+/* ===== PASS 1523 — the scrap heading's words open on band hover =====
+   Batch 77 census take: probe77 held the
+   medieval scrap h3's word-spacing at
+   0px in every state beside its band
+   letter-spacing pair (10343/10348,
+   .3px to .5px); both headings carry
+   spaces in-sample (one and two). A
+   .3px opening as the band wakes, on
+   10343's shape. (Its box-shadow sits
+   under the batch-71 leaf discipline —
+   word-spacing is a text channel and
+   reopens no box channel.) Clock
+   restated with word-spacing .2s on
+   13586's shape, its computed union
+   rewritten in full. The heading
+   already sits on the RM kill list. */
+body.t-gloss .era-medieval .scrap h3{transition:background-size .3s ease,color .3s ease,text-shadow .2s ease,letter-spacing .2s ease,background-color .2s ease,word-spacing .2s ease}
+body.t-gloss .era-medieval:hover .scrap h3{word-spacing:.3px}
+
+/* ===== PASS 1524 — the scrap heading's words open further at the band press =====
+   Pass 1523's press step: word-spacing
+   .6px while the hand is down on the
+   band, on 10348's press shape. */
+body.t-gloss .era-medieval:active .scrap h3{word-spacing:.6px}
+
+/* ===== PASS 1525 — the readout name's words open at the device seat =====
+   Batch 77 census take, seat named
+   first per the queue: the readout
+   name's tracking family lives on the
+   readout/device states, not the band —
+   its letter-spacing steps at device
+   hover (5425, 1.3px on the
+   readout-held-out shape) and at the
+   readout's own press (4912, 1.6px);
+   probe77 held its word-spacing at 0px
+   in every state, band states included
+   (three spaces in-sample). The pair
+   seats on the family's own two rungs:
+   a .3px opening as the device wakes,
+   on 5425's shape. Clock restated with
+   word-spacing .15s on 14836's shape,
+   its computed union rewritten in full.
+   The name already sits on the RM kill
+   list. */
+body.t-gloss .era-fallout .pip-readout-name{transition:letter-spacing .15s ease,filter .15s ease,color .15s ease,word-spacing .15s ease}
+body.t-gloss .era-fallout .pip-device:hover .pip-readout:not(:hover) .pip-readout-name{word-spacing:.3px}
+
+/* ===== PASS 1526 — the readout name's words open further at the readout press =====
+   Pass 1525's press step: word-spacing
+   .6px while the hand is down on the
+   readout itself, on 4912's press
+   shape. */
+body.t-gloss .era-fallout .pip-readout:active .pip-readout-name{word-spacing:.6px}
+
+/* ===== PASS 1527 — the readout number's words open at the device seat =====
+   Batch 77 census take, seat named
+   first: the readout number owns no
+   letter-spacing rule of its own — its
+   band steps (1px to 1.2px to 1.4px in
+   probe77) arrive by inheritance from
+   the readout head's band pair
+   (9732/9739), the batch-76 readout
+   text mechanism. Its own families are
+   the glow seats: text-shadow at device
+   hover (5413, readout held out) and at
+   the readout press (4900). probe77
+   held its word-spacing at 0px in every
+   state; its text is two words, one gap
+   ("DOOR I" — the row-number precedent
+   at 1513/1514). The pair lands on the
+   number itself, on its own glow seats:
+   a .3px opening as the device wakes,
+   on 5413's shape. Clock restated with
+   word-spacing .15s on 14859's shape,
+   its computed union rewritten in full.
+   The number already sits on the RM
+   kill list. */
+body.t-gloss .era-fallout .pip-readout-no{transition:text-shadow .15s ease,filter .15s ease,color .15s ease,word-spacing .15s ease}
+body.t-gloss .era-fallout .pip-device:hover .pip-readout:not(:hover) .pip-readout-no{word-spacing:.3px}
+
+/* ===== PASS 1528 — the readout number's words open further at the readout press =====
+   Pass 1527's press step: word-spacing
+   .6px while the hand is down on the
+   readout itself, on 4900's press
+   shape. */
+body.t-gloss .era-fallout .pip-readout:active .pip-readout-no{word-spacing:.6px}
+
+/* ===== PASS 1529 — the selection name's words open on band hover =====
+   Batch 77 census take, batch 58's kill
+   read first: that kill covers the
+   PARENT cell's letter-spacing only
+   (its sole direct text is the "—"
+   separator; the harness check names
+   the cell itself). The name child is
+   sovereign — it owns letter-spacing
+   pairs at the device (2.1px/2.5px) and
+   band (9109/9116, 1.8px to 2px) seats,
+   and the kill's mechanism (a parent
+   step could move nothing but the
+   dash) does not transfer: the name
+   carries three spaces of its own text.
+   probe77 held its word-spacing at 0px
+   in every state. Word-spacing is a
+   different channel from the killed
+   letter-spacing and prices on its own
+   read: a .3px opening as the band
+   wakes, on 9109's shape. Clock
+   restated with word-spacing .15s on
+   14785's shape, its computed union
+   rewritten in full. The name already
+   sits on the RM kill list. */
+body.t-gloss .era-fallout .pip-sb-sel-name{transition:letter-spacing .15s ease,text-shadow .15s ease,color .15s ease,word-spacing .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-sb-sel-name{word-spacing:.3px}
+
+/* ===== PASS 1530 — the selection name's words open further at the band press =====
+   Pass 1529's press step: word-spacing
+   .6px while the hand is down on the
+   band, on 9116's press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-sb-sel-name{word-spacing:.6px}
+
+/* ===== PASS 1531 — the selection number's words open on band hover =====
+   Batch 77 census take: the sb-sel-no
+   is the selection name's sibling cell
+   child, sovereign under the same
+   batch-58 scope read (the kill names
+   the parent cell only); it owns its
+   band letter-spacing pair (9857/9864,
+   1.7px to 1.9px) and probe77 held its
+   word-spacing at 0px in every state.
+   Its text is two words, one gap
+   ("DOOR I" — the row-number precedent
+   at 1513/1514). A .3px opening as the
+   band wakes, on 9857's shape. Clock
+   restated with word-spacing .15s on
+   14810's shape, its computed union
+   rewritten in full. The number already
+   sits on the RM kill list. */
+body.t-gloss .era-fallout .pip-sb-sel-no{transition:text-shadow .15s ease,letter-spacing .15s ease,color .15s ease,word-spacing .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-sb-sel-no{word-spacing:.3px}
+
+/* ===== PASS 1532 — the selection number's words open further at the band press =====
+   Pass 1531's press step: word-spacing
+   .6px while the hand is down on the
+   band, on 9864's press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-sb-sel-no{word-spacing:.6px}
+
+/* ===== PASS 1533 — the statusbar name's words open on band hover =====
+   Batch 77 census take: probe77 held
+   the statusbar name's word-spacing at
+   0px in every state beside its band
+   letter-spacing pair (13366/13372,
+   1.7px to 1.9px on the
+   device-held-out shapes); its text
+   "THREE DOORS" carries one space. A
+   .3px opening as the band wakes, on
+   13366's shape. Its winning clock is
+   the SHARED cell clock (17185 — the
+   computed union of eight channels the
+   .pip-sb-cell shape carries for every
+   cell); the restate lands on that
+   owning shape with word-spacing .15s
+   added, and steps only where a pair
+   states them (1533/1535 here). The
+   name already sits on the RM kill
+   list. */
+body.t-gloss .era-fallout .pip-sb-cell{transition:text-shadow .15s ease,letter-spacing .15s ease,filter .15s ease,box-shadow .15s ease,background-color .15s ease,border-color .15s ease,color .15s ease,border-left-color .15s ease,word-spacing .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-sb-name{word-spacing:.3px}
+
+/* ===== PASS 1534 — the statusbar name's words open further at the band press =====
+   Pass 1533's press step: word-spacing
+   .6px while the hand is down on the
+   band, on 13372's press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-sb-name{word-spacing:.6px}
+
+/* ===== PASS 1535 — the statusbar count's words open on band hover =====
+   Batch 77 census take: probe77 held
+   the statusbar count's word-spacing
+   at 0px in every state beside its
+   band letter-spacing pair (9026/9035,
+   1.8px to 2px on the device-held-out
+   shapes); its text "DOORS 3" carries
+   one space. A .3px opening as the band
+   wakes, on 9026's shape. Clock: the
+   shared cell clock restated at 1533
+   carries word-spacing for this cell
+   too — no second restate is stated.
+   The count already sits on the RM
+   kill list. */
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-sb-count{word-spacing:.3px}
+
+/* ===== PASS 1536 — the statusbar count's words open further at the band press =====
+   Pass 1535's press step: word-spacing
+   .6px while the hand is down on the
+   band, on 9035's press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-sb-count{word-spacing:.6px}
+
+/* ===== PASS 1537 — the machines name's words open on band hover =====
+   Batch 77 census take, batch 58's kill
+   read first: that kill covers the
+   source ROW's letter-spacing and
+   color (the row owns no direct text;
+   a row pair could act only by
+   inheritance against sovereign
+   children). The name child is one of
+   those sovereign children — it owns
+   its band letter-spacing pair
+   (7705/7709, .55px to .7px) — and the
+   kill's mechanism does not transfer
+   to a pair stated on the child
+   itself. probe77 held its
+   word-spacing at 0px in every state,
+   the row-hover read included. (At row
+   hover its letter-spacing steps to
+   pass 395's 1.1px row seat; the word
+   pair states no row rung — the band
+   step simply holds there, a row hover
+   being inside the band hover.) Five
+   of six names
+   carry a space in-sample. A .3px
+   opening as the band wakes, on 7705's
+   shape. Clock restated with
+   word-spacing .18s on 12220's shape,
+   its computed union rewritten in full.
+   The name already sits on the RM kill
+   list. */
+body.t-gloss .era-source .readout .row .name{transition:text-shadow .15s ease,letter-spacing .18s ease,filter .15s ease,word-spacing .18s ease}
+body.t-gloss .era-source:hover .readout .name{word-spacing:.3px}
+
+/* ===== PASS 1538 — the machines name's words open further at the band press =====
+   Pass 1537's press step: word-spacing
+   .6px while the hand is down on the
+   band, on 7709's press shape. */
+body.t-gloss .era-source:active .readout .name{word-spacing:.6px}
+
+/* ===== PASS 1539 — the machines value's words open on band hover =====
+   Batch 77 census take: the value is
+   the row's second sovereign child
+   under the same batch-58 scope read;
+   it owns its band letter-spacing pair
+   (7690/7694, .3px to .55px) and
+   probe77 held its word-spacing at
+   0px in every state. Every value
+   carries four to nine spaces
+   in-sample — the widest word channel
+   left on the page. A .3px opening as
+   the band wakes, on 7690's shape.
+   Clock restated with word-spacing
+   .18s on 11931's shape, its computed
+   union rewritten in full. The value
+   already sits on the RM kill list. */
+body.t-gloss .era-source .readout .val{transition:color .2s ease,text-shadow .2s ease,letter-spacing .18s ease,filter .2s ease,word-spacing .18s ease}
+body.t-gloss .era-source:hover .readout .val{word-spacing:.3px}
+
+/* ===== PASS 1540 — the machines value's words open further at the band press =====
+   Pass 1539's press step: word-spacing
+   .6px while the hand is down on the
+   band, on 7694's press shape. Batch 77
+   closes: ten word-spacing pairs land
+   on queue item 3's remainder (the door
+   heading, the scrap heading, the
+   readout name and number on their
+   device/readout seats, the selection
+   name and number, the statusbar name
+   and count, the machines name and
+   value); the term link and label
+   lines close on the zero-space
+   mechanism (every instance a single
+   token, counted in-sample in
+   probe77); queue items 1, 2 and 4
+   stay census-only in the batch
+   section. */
+body.t-gloss .era-source:active .readout .val{word-spacing:.6px}
