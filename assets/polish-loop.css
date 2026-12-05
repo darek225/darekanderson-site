@@ -15316,3 +15316,264 @@ body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active) .tank-hint{box
   body.t-gloss .era-teletext .term{transition:none!important}
   body.t-gloss .era-doors .w95-b{transition:none!important}
 }
+
+/* ===== PASS 1241 — the stamp's ink deepens on band hover =====
+   Batch 63 queue item 2, priced on diag63's own
+   read. The stamp's color held rgb(122,31,31)
+   flat through both band states while its
+   ground (1193/1194), border, shadow, glow and
+   tracking pairs stepped. Direction settled
+   against the border's non-monotonic read
+   (122 -> 146 -> 104): the border is the ring's
+   frame channel, its hover lift is its own
+   register and its press rung does deepen past
+   rest; the ink follows the medieval ink
+   family's monotonic deepening (scrap h3
+   1221/1222, entry-no 1223/1224), deepening to
+   rgb(110,26,26) as the band wakes, on the plain
+   band shape. The ink is locked at
+   pass3.css:447's #7a1f1f!important, so both
+   rungs carry !important at higher specificity
+   (the border pair's own precedent, 10956) —
+   diagnosed by CDP matched styles in probe63b
+   after the plain rungs read flat. Clock
+   restated on 14484's selector with color .18s
+   added; the stamp already sits on the RM kill
+   list. Ink AA 8.49:1 over its stepped ground
+   (probe63). */
+body.t-gloss .era-medieval .stamp{transition:transform .3s ease,box-shadow .3s ease,text-shadow .18s ease,letter-spacing .18s ease,filter .3s ease,border-color .18s ease,background-color .18s ease,color .18s ease}
+body.t-gloss .era-medieval:hover .stamp{color:rgb(110,26,26)!important}
+
+/* ===== PASS 1242 — the stamp's ink deepens further at the band press =====
+   Pass 1241's press step: rgb(94,20,20) while
+   the hand is down on the band. Ink AA 9.34:1
+   over the press ground (probe63). */
+body.t-gloss .era-medieval:active .stamp{color:rgb(94,20,20)!important}
+
+/* ===== PASS 1243 — the tank hint's border brightens on band hover =====
+   Batch 63 queue item 3, priced on 1239/1240's
+   held-out shapes. Diag63: the hint's
+   border-color held rgba(255,255,255,.65) flat
+   through both band states (wrap held out);
+   hint63's per-side read separates a real
+   painted border — 1px solid on all four sides —
+   under the flat shorthand. The wrap's own hover
+   flip owns the channel at .95 in wrap-engaged
+   states; on the held-out shapes the border
+   brightens to rgba(255,255,255,.8) as the band
+   wakes, against the hint's ground (1179) and
+   halo (1239) pairs. No clock restate: the
+   hint's computed clock already carries
+   border-color .45s. The hint already sits on
+   the RM kill list. */
+body.t-gloss .era-aero:hover .tank-wrap:not(:hover) .tank-hint{border-color:rgba(255,255,255,.8)}
+
+/* ===== PASS 1244 — the tank hint's border brightens further at the band press =====
+   Pass 1243's press step: rgba(255,255,255,.92)
+   while the hand is down on the band, on
+   1240's press shape (wrap held out on both
+   guards) — held under the wrap's own .95 so
+   the two seats stay distinct. */
+body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active) .tank-hint{border-color:rgba(255,255,255,.92)}
+
+/* ===== PASS 1245 — the footer badge's ink deepens on band hover =====
+   Batch 63 census take, replacing queue item 4
+   (the w95-b text-shadow, killed in the log:
+   its glyphs are pseudo-element boxes, no text
+   node exists for a text-shadow to paint).
+   Diag63: the teletext fbadge's color held
+   rgb(82,109,125) flat through both band states
+   while its ground (1163/1164 + 14030 family),
+   border, shadow, glow and breath pairs
+   stepped. The badge is a chip that owns its
+   ground; its ink deepens to rgb(64,86,100) as
+   the band wakes, on the badge held-out shape.
+   Clock restated on 14029's selector with
+   color .16s added; the badge already sits on
+   the RM kill list. Ink AA 6.89:1 over its
+   stepped ground (probe63). */
+body.t-gloss .era-teletext .fbadge{transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,letter-spacing .16s ease,text-shadow .16s ease,filter .16s ease,background-color .16s ease,color .16s ease}
+body.t-gloss .era-teletext:hover .fbadge:not(:hover){color:rgb(64,86,100)}
+
+/* ===== PASS 1246 — the footer badge's ink deepens further at the band press =====
+   Pass 1245's press step: rgb(48,66,78) while
+   the hand is down on the band. Ink AA 8.93:1
+   over the press ground (probe63). */
+body.t-gloss .era-teletext:active .fbadge:not(:hover):not(:active){color:rgb(48,66,78)}
+
+/* ===== PASS 1247 — the study headline's ink deepens on band hover =====
+   Batch 63 census take. Diag63: the medieval
+   sec-title's color held rgb(74,47,22) flat
+   through both band states — the scrap h3's
+   rest ink — while its ground (1157/1158),
+   glow, tracking, breath and shadow pairs
+   stepped. The headline takes the scrap h3's
+   exact ink steps (1221/1222) on the plain band
+   shape: rgb(66,42,19) as the band wakes. Clock
+   restated on 13932's selector with color .18s
+   added; the title already sits on the RM kill
+   list. Ink AA 11.08:1 over its warmed ground
+   (probe63). */
+body.t-gloss .era-medieval .sec-title{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,box-shadow .18s ease,background-color .18s ease,color .18s ease}
+body.t-gloss .era-medieval:hover .sec-title{color:rgb(66,42,19)}
+
+/* ===== PASS 1248 — the study headline's ink deepens further at the band press =====
+   Pass 1247's press step: rgb(58,36,15) while
+   the hand is down on the band. Ink AA 12.55:1
+   over the press ground (probe63). */
+body.t-gloss .era-medieval:active .sec-title{color:rgb(58,36,15)}
+
+/* ===== PASS 1249 — the counter number's ink deepens on band hover =====
+   Batch 63 census take. Diag63: the brutal
+   cell b's color held rgb(11,118,196) flat
+   through both band states while its glow
+   (8171/8179) and tracking pairs stepped over
+   the cells' ground pair (1191/1192). The
+   number takes the entry-no's exact ink steps
+   (1223/1224): rgb(9,104,174) as the band
+   wakes, on the cell held-out shape. No clock
+   restate: the number's computed clock already
+   carries color .18s. The number already sits
+   on the RM kill list. Ink AA 5.16:1 over the
+   hover cell ground (probe63). */
+body.t-gloss .era-brutal:hover .cell:not(:hover) b{color:rgb(9,104,174)}
+
+/* ===== PASS 1250 — the counter number's ink deepens further at the band press =====
+   Pass 1249's press step: rgb(7,90,152) while
+   the hand is down on the band, on the press
+   shape with both cell guards (8179's shape).
+   Ink AA 5.70:1 over the press cell ground
+   (probe63). */
+body.t-gloss .era-brutal:active .cell:not(:hover):not(:active) b{color:rgb(7,90,152)}
+
+/* ===== PASS 1251 — the readout head's ink brightens on band hover =====
+   Batch 63 census take. Diag63: the fallout
+   pip-readout-head's color held rgb(255,176,0)
+   flat through both band states (device held
+   out) while its ground (1151/1152), glow and
+   tracking pairs stepped. The head takes the
+   statusbar name's exact amber steps
+   (1225/1226): rgb(255,190,64) as the band
+   wakes, on the device held-out shape. Its
+   ground is a taken pair, not the batch-61
+   label-ground kill (that kill covers the
+   readout/entry label grounds inside treated
+   heads as a channel; this is the head's own
+   ink). Clock restated on 13861's selector
+   with color .15s added; the head already
+   sits on the RM kill list. Ink AA 10.13:1
+   over its stepped ground (probe63). */
+body.t-gloss .era-fallout .pip-readout-head{transition:text-shadow .15s ease,letter-spacing .18s ease,background-color .15s ease,color .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-readout-head{color:rgb(255,190,64)}
+
+/* ===== PASS 1252 — the readout head's ink brightens further at the band press =====
+   Pass 1251's press step: rgb(255,204,102)
+   while the hand is down on the band. Ink AA
+   10.67:1 over the press ground (probe63). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-readout-head{color:rgb(255,204,102)}
+
+/* ===== PASS 1253 — the log entry number's ink brightens on band hover =====
+   Batch 63 census take. Diag63 (DATA pane,
+   opened by click, witnessed by rects +
+   aria-selected): the pip-entry-no's color
+   held rgb(255,176,0) flat through both band
+   states while its glow, tracking and breath
+   pairs stepped. The number takes the same
+   amber steps (1225/1226): rgb(255,190,64) as
+   the band wakes, on the fullest held-out
+   shape — device out, entry out (counting the
+   guards on both rungs: hover carries device
+   + entry, press carries device + entry on
+   both guards, matching 12099's family). Clock
+   restated on 12098's selector with color .15s
+   added; the number already sits on the RM
+   kill list. Ink AA 11.50:1 over the device
+   ground (probe63). */
+body.t-gloss .era-fallout .pip-entry-no{transition:text-shadow .15s ease,letter-spacing .18s ease,filter .15s ease,color .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) .pip-entry-no{color:rgb(255,190,64)}
+
+/* ===== PASS 1254 — the log entry number's ink brightens further at the band press =====
+   Pass 1253's press step: rgb(255,204,102)
+   while the hand is down on the band. Ink AA
+   12.76:1 over the device ground (probe63). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) .pip-entry-no{color:rgb(255,204,102)}
+
+/* ===== PASS 1255 — the card index's ink deepens on band hover =====
+   Batch 63 census take. Diag63: the xp card
+   idx's color held rgb(37,107,30) flat through
+   both band states while its ground
+   (1195/1196), glow, tracking and breath pairs
+   stepped. The index deepens to rgb(31,92,25)
+   as the band wakes, on the card held-out
+   shape. No clock restate: the index's
+   computed clock already carries color .18s.
+   The index already sits on the RM kill list.
+   Ink AA 6.93:1 over its stepped ground
+   (probe63). */
+body.t-gloss .era-xp:hover .card:not(:hover) .idx{color:rgb(31,92,25)}
+
+/* ===== PASS 1256 — the card index's ink deepens further at the band press =====
+   Pass 1255's press step: rgb(26,78,21) while
+   the hand is down on the band, on the press
+   shape with both card guards (14525's shape).
+   Ink AA 7.97:1 over the press ground
+   (probe63). */
+body.t-gloss .era-xp:active .card:not(:hover):not(:active) .idx{color:rgb(26,78,21)}
+
+/* ===== PASS 1257 — the card copy's ink deepens on band hover =====
+   Batch 63 census take. Diag63: the xp card
+   p's color held rgb(37,107,30) flat through
+   both band states while its glow, tracking,
+   breath and wash pairs stepped. The batch-60
+   body-copy kill covers the copy's GROUND
+   only (the parent card's ground owns that
+   surface); the ink is a different channel and
+   takes the index's exact steps (1255/1256):
+   rgb(31,92,25) as the band wakes, on the card
+   held-out shape. No clock restate: the copy's
+   computed clock already carries color .18s.
+   The copy already sits on the RM kill list.
+   Ink AA 6.93:1 over the card ground with its
+   wash (probe63). */
+body.t-gloss .era-xp:hover .card:not(:hover) p{color:rgb(31,92,25)}
+
+/* ===== PASS 1258 — the card copy's ink deepens further at the band press =====
+   Pass 1257's press step: rgb(26,78,21) while
+   the hand is down on the band, on the press
+   shape with both card guards. Ink AA 7.97:1
+   over the press ground (probe63). */
+body.t-gloss .era-xp:active .card:not(:hover):not(:active) p{color:rgb(26,78,21)}
+
+/* ===== PASS 1259 — the term label's ink brightens on band hover =====
+   Batch 63 census take. Diag63: the teletext
+   term li b's color held rgb(0,255,255) flat
+   through both band states while its glow,
+   tracking and breath pairs stepped over the
+   li's own wash pair (8528/8534). The batch-61
+   kill covers the li children's GROUNDS; the
+   label's ink is a different channel. Cyan at
+   full saturation cannot deepen against the
+   black term, so the label brightens toward
+   white — the sb-count register (1227/1228) —
+   to rgb(110,255,255) as the band wakes, on
+   the li held-out shape. No clock restate: the
+   label's computed clock already carries color
+   .15s. The label already sits on the RM kill
+   list. Ink AA 15.83:1 over the li wash on the
+   term's black (probe63). */
+body.t-gloss .era-teletext:hover .term li:not(:hover) b{color:rgb(110,255,255)}
+
+/* ===== PASS 1260 — the term label's ink brightens further at the band press =====
+   Pass 1259's press step: rgb(170,255,255)
+   while the hand is down on the band, on the
+   press shape with both li guards. Ink AA
+   14.74:1 over the press wash (probe63).
+   Batch 63 closes: the stamp ink, the hint
+   border and the w95-b text-shadow are all
+   settled from the queue (two taken, one
+   killed on the pseudo-glyph read); the
+   fbadge, study headline, counter number,
+   readout head, entry number, card index,
+   card copy and term label inks land on the
+   census's flat channels. */
+body.t-gloss .era-teletext:active .term li:not(:hover):not(:active) b{color:rgb(170,255,255)}
