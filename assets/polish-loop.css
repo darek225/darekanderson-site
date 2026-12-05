@@ -20582,3 +20582,294 @@ body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-row:not(:hover){lin
    4 stay census-only in the batch
    section. */
 body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-row:not(:hover):not(:active){line-height:24.65px}
+
+/* ===== PASS 1601 — the pane titles' first lines step in on band hover =====
+   Batch 81 opens a fresh channel census:
+   the letter-spacing, word-spacing and
+   line-height censuses are all exhausted,
+   so probe81 enumerated the leaf lines and
+   boxes against the text-indent channel
+   (no systematic band pairing anywhere in
+   the sheet; the only text-indent system
+   standing is the doors body lines'
+   own-state hanging indent, a different
+   seat). probe81 held the pane titles'
+   text-indent flat at 0px through rest,
+   band hover and band press, beside their
+   band letter pair at 7862/7869 on the same
+   unguarded shapes, and probe81b's
+   injection simulation at the press step
+   moved the title's first-line Range rect
+   by exactly the step (+4px) with the
+   device scrollHeight equal to its
+   clientHeight throughout — nothing
+   clipped. A 2px step on 7862's hover
+   shape. Clock restated with text-indent
+   .18s on the pane title's owning shape,
+   its computed union rewritten in full.
+   The line already sits on the RM kill
+   list. */
+body.t-gloss .era-fallout .pip-pane-title{transition:color .15s ease,text-shadow .15s ease,letter-spacing .18s ease,filter .15s ease,background-color .15s ease,word-spacing .18s ease,line-height .18s ease,text-indent .18s ease}
+body.t-gloss .era-fallout:hover .pip-pane-title{text-indent:2px}
+
+/* ===== PASS 1602 — the pane titles' first lines step further at the band press =====
+   Pass 1601's press step: text-indent 4px
+   while the hand is down on the band, on
+   7869's press shape. */
+body.t-gloss .era-fallout:active .pip-pane-title{text-indent:4px}
+
+/* ===== PASS 1603 — the readout head's first line steps in on band hover =====
+   probe81 held the readout head's
+   text-indent flat at 0px through every
+   band state on the visible STAT pane,
+   beside its band letter pair on the same
+   device-held-out shapes; probe81b's
+   simulation moved the head's first-line
+   rect by exactly the press step with no
+   device overflow. The head's two spans
+   are inline elements: text-indent does
+   not apply to them directly (probe81b's
+   direct injection on the number span
+   moved nothing), so the pair lands on
+   the head block itself and the spans
+   ride its first line — their own
+   line-height inheritance record from
+   batch 80 stands untouched. A 2px step
+   on the hover shape. Clock restated with
+   text-indent .15s on the readout head's
+   owning shape, its computed union
+   rewritten in full. The line already
+   sits on the RM kill list. */
+body.t-gloss .era-fallout .pip-readout-head{transition:text-shadow .15s ease,letter-spacing .18s ease,background-color .15s ease,color .15s ease,line-height .15s ease,text-indent .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-readout-head{text-indent:2px}
+
+/* ===== PASS 1604 — the readout head's first line steps further at the band press =====
+   Pass 1603's press step: text-indent 4px
+   while the hand is down on the band, on
+   the press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-readout-head{text-indent:4px}
+
+/* ===== PASS 1605 — the detail door headings' first lines step in on band hover =====
+   probe81 held the detail door headings'
+   text-indent flat at 0px through every
+   band state, proven on the VISIBLE
+   instance (the detail pane shows one
+   door at a time; hidden instances read
+   0-height), beside their band colour
+   pair on the same door-held-out shapes;
+   probe81b's simulation moved the visible
+   heading's first-line rect by exactly
+   the press step with no device overflow.
+   A 2px step on the hover shape. Clock
+   restated with text-indent .18s on the
+   door heading union's owning shape, its
+   computed union rewritten in full. The
+   line already sits on the RM kill list. */
+body.t-gloss .era-fallout .door h3{transition:background-size .3s ease,color .3s ease,text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,background-color .18s ease,word-spacing .18s ease,line-height .18s ease,text-indent .18s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-detail .door:not(:hover) h3{text-indent:2px}
+
+/* ===== PASS 1606 — the detail door headings' first lines step further at the band press =====
+   Pass 1605's press step: text-indent 4px
+   while the hand is down on the band, on
+   the press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-detail .door:not(:hover):not(:active) h3{text-indent:4px}
+
+/* ===== PASS 1607 — the log entry headings' first lines step in on band hover =====
+   probe81 held the entry heads'
+   text-indent flat at 0px through every
+   band state, all three witnessed on the
+   visible DATA pane, beside their band
+   text-shadow pair on the same
+   entry-held-out shapes; probe81b's
+   simulation moved the head's first-line
+   rect by exactly the press step with no
+   device overflow. The entry-number span
+   inside is inline and rides the head's
+   first line (inheritance-covered,
+   recorded, not restated). A 2px step on
+   the hover shape. Clock restated with
+   text-indent .18s on the entry head's
+   owning shape, its computed union
+   rewritten in full. The line already
+   sits on the RM kill list. */
+body.t-gloss .era-fallout .pip-entry-head{transition:text-shadow .15s ease,letter-spacing .18s ease,filter .15s ease,background-color .15s ease,color .15s ease,word-spacing .18s ease,line-height .18s ease,text-indent .18s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) .pip-entry-head{text-indent:2px}
+
+/* ===== PASS 1608 — the log entry headings' first lines step further at the band press =====
+   Pass 1607's press step: text-indent 4px
+   while the hand is down on the band, on
+   the press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) .pip-entry-head{text-indent:4px}
+
+/* ===== PASS 1609 — the session rows' first lines step in on band hover =====
+   probe81 held the session rows'
+   text-indent flat at 0px through every
+   band state on the visible generated
+   row in the DATA pane, beside their
+   band colour pair on the same
+   row-held-out shapes; probe81b's
+   simulation moved the row's first-line
+   rect by exactly the press step with
+   no device overflow. A 2px step on the
+   hover shape. Clock restated with
+   text-indent .18s on the session row's
+   owning shape, its computed union
+   rewritten in full. The line already
+   sits on the RM kill list. */
+body.t-gloss .era-fallout .pip-session-row{transition:background-color .12s steps(2,end),color .15s ease,text-shadow .15s ease,filter .15s ease,letter-spacing .18s ease,word-spacing .18s ease,line-height .18s ease,text-indent .18s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-session-row:not(:hover){text-indent:2px}
+
+/* ===== PASS 1610 — the session rows' first lines step further at the band press =====
+   Pass 1609's press step: text-indent 4px
+   while the hand is down on the band, on
+   the press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-session-row:not(:hover):not(:active){text-indent:4px}
+
+/* ===== PASS 1611 — the study entry headings' first lines step in on band hover =====
+   probe81 held the scrap headings'
+   text-indent flat at 0px through every
+   band state, beside their band word
+   pair on the same unguarded shapes;
+   probe81b's simulation moved the first
+   line's rect by exactly the press step.
+   The headings carry two lines of text
+   each (Range-rect proven batch 80), so
+   the first line steps against the
+   second — the indent itself shows. The
+   scraps sit in open flow; nothing
+   clips. A 2px step on the hover shape.
+   Clock restated with text-indent .2s on
+   the scrap heading's owning shape, its
+   computed union rewritten in full. The
+   line already sits on the RM kill list. */
+body.t-gloss .era-medieval .scrap h3{transition:background-size .3s ease,color .3s ease,text-shadow .2s ease,letter-spacing .2s ease,background-color .2s ease,word-spacing .2s ease,line-height .2s ease,text-indent .2s ease}
+body.t-gloss .era-medieval:hover .scrap h3{text-indent:2px}
+
+/* ===== PASS 1612 — the study entry headings' first lines step further at the band press =====
+   Pass 1611's press step: text-indent 4px
+   while the hand is down on the band, on
+   the press shape. */
+body.t-gloss .era-medieval:active .scrap h3{text-indent:4px}
+
+/* ===== PASS 1613 — the card headings' first lines step in on band hover =====
+   probe81 held the xp card headings'
+   text-indent flat at 0px through every
+   band state on all eleven single-line
+   blocks in open flow; probe81b's
+   simulation moved the first line's rect
+   by exactly the press step, nothing
+   clipped. The heading's link child is
+   inline and rides the heading's first
+   line (inheritance-covered, recorded,
+   not restated). A 2px step on the plain
+   band shape, the scrap-heading seat
+   pattern. Clock restated with
+   text-indent .18s on the card heading's
+   owning shape (stated batch 80), its
+   computed union rewritten in full. The
+   line already sits on the RM kill list
+   (the standalone entry added batch 80). */
+body.t-gloss .era-xp .card h3{transition:line-height .18s ease,text-indent .18s ease}
+body.t-gloss .era-xp:hover .card h3{text-indent:2px}
+
+/* ===== PASS 1614 — the card headings' first lines step further at the band press =====
+   Pass 1613's press step: text-indent 4px
+   while the hand is down on the band, on
+   the plain band press shape. */
+body.t-gloss .era-xp:active .card h3{text-indent:4px}
+
+/* ===== PASS 1615 — the term lines' first lines step in on band hover =====
+   probe81 held the teletext term rows'
+   text-indent flat at 0px through every
+   band state on all five rows, beside
+   their band ground pair on the same
+   li-held-out shapes; probe81b's
+   simulation moved the row's first-line
+   rect by exactly the press step. The
+   rows' b and a children are inline and
+   ride the row's first line
+   (inheritance-covered, recorded, not
+   restated; the term li transform
+   closure is a different channel and
+   stands). A 2px step on the hover
+   shape. Clock restated with text-indent
+   .15s on the term row's owning shape,
+   its computed union rewritten in full.
+   The line already sits on the RM kill
+   list. */
+body.t-gloss .era-teletext .term li{transition:background .15s ease,box-shadow .15s ease,line-height .15s ease,text-indent .15s ease}
+body.t-gloss .era-teletext:hover .term li:not(:hover){text-indent:2px}
+
+/* ===== PASS 1616 — the term lines' first lines step further at the band press =====
+   Pass 1615's press step: text-indent 4px
+   while the hand is down on the band, on
+   the press shape. */
+body.t-gloss .era-teletext:active .term li:not(:hover):not(:active){text-indent:4px}
+
+/* ===== PASS 1617 — the tank hint's line steps in on band hover =====
+   Queue item 3's named leftover, settled
+   as a take: the tank band's only text
+   line is the hint. probe81 held its
+   text-indent flat at 0px through rest,
+   band hover and band press on the
+   wrap-unhovered reads, beside its word
+   pair at 1509/1510 on the same shapes;
+   probe81b's simulation moved the line's
+   rect by exactly the press step and the
+   hint's shrink-to-fit box grew with it
+   (clientWidth 185px to 189px) — nothing
+   clipped. (Its text-shadow ground stays
+   closed batch 53, its geometry stays a
+   batch-73 double-move kill, its
+   box-shadow kill stays scoped to
+   wrap-engaged states — a text channel
+   reopens none of them.) A 2px step on
+   1509's hover shape. Clock restated
+   with text-indent .3s on the hint's
+   owning shape, its computed union
+   rewritten in full. The line already
+   sits on the RM kill list. */
+.tank-hint{transition:background .3s ease,border-color .45s ease,color .3s ease,opacity .3s ease,letter-spacing .3s ease,filter .3s ease,box-shadow .3s ease,word-spacing .3s ease,text-indent .3s ease}
+body.t-gloss .era-aero:hover .tank-wrap:not(:hover) .tank-hint{text-indent:2px}
+
+/* ===== PASS 1618 — the tank hint's line steps further at the band press =====
+   Pass 1617's press step: text-indent 4px
+   while the hand is down on the band, on
+   1510's press shape. */
+body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active) .tank-hint{text-indent:4px}
+
+/* ===== PASS 1619 — the screed copy's first line steps in on band hover =====
+   probe81 held the screed body
+   paragraph's text-indent flat at 0px
+   through rest, band hover and band
+   press, beside its word pair at
+   1501/1502 on the same shapes;
+   probe81b's simulation moved the first
+   line's rect by exactly the press step.
+   The paragraph is three lines of
+   broadsheet body copy in open flow, so
+   the first line steps against the
+   following lines — the classic indent
+   read. A 2px step on 1501's hover
+   shape. Clock restated with text-indent
+   .18s on the paragraph's owning shape,
+   its computed union rewritten in full.
+   The line already sits on the RM kill
+   list. Batch 81 closes here: the fresh
+   channel census is taken on ten pairs;
+   its closures (the readout head's
+   inline spans, the statusbar cells'
+   mixed family, the readout name's
+   double application, the doors body
+   lines' own-state ownership) and its
+   one hold (the pip rows) are recorded
+   in the batch section. Queue items 1,
+   2 and 4 stay census-only there. */
+body.t-gloss .era-news .screed p:nth-of-type(2){transition:color .15s ease,letter-spacing .18s ease,text-shadow .18s ease,filter .18s ease,word-spacing .18s ease,line-height .18s ease,text-indent .18s ease}
+body.t-gloss .era-news:hover .screed p:nth-of-type(2){text-indent:2px}
+
+/* ===== PASS 1620 — the screed copy's first line steps further at the band press =====
+   Pass 1619's press step: text-indent 4px
+   while the hand is down on the band, on
+   1502's press shape. */
+body.t-gloss .era-news:active .screed p:nth-of-type(2){text-indent:4px}
