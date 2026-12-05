@@ -62616,3 +62616,39 @@ complete.
       sweeps, press feel, the swap
       flash's feel on a real click,
       live deck behaviour.
+
+## Ship record — batch 150
+
+  Batch commit d9ace27487eaee733e08b9cfa9e124f1b9349869
+  on polish-loop
+  (authored as darek225
+  <darek225@users.noreply.github.com>), on top of
+  5d92b19 (batch 149 ship-record commit). Recovery
+  ship: the original worker stopped after an
+  execution-risk flag on its fetch/worktree step, so
+  the flagged detached worktree
+  ~/workspace/polish-b150/merge-wt was not reused.
+  Fresh fetch of origin/main verified with git
+  ls-remote at
+  6bfa79125ee192a3ef5da0f387f20ab7bc4d44b4 (batch 149
+  final main). Fresh detached worktree
+  ~/workspace/polish-b150/merge-wt2 built on that head;
+  merge of polish-loop (d9ace27) authored as darek225
+  produced merge commit
+  6d4c3cf0482edc8a19cb2d43a7499bf3389570f7. Harness
+  re-run on the merged tree before push: polish-loop
+  harness 3284/0. Push clean on the first attempt;
+  main confirmed at 6d4c3cf via git ls-remote. No
+  force-push. Live verification via Python requests
+  with cache-busting: cycle 1, home 200, live
+  assets/polish-loop.css sha256
+  e08e131d3e9834f12337505b2f287d9dcd37291d649a3c9f75a851f59516dc1b
+  byte-matched the shipped sha; no deploy stall, no
+  re-trigger commit needed. The pre-existing unstaged
+  work95-captures/*.png modifications in the polish
+  worktree and the main checkout's unstaged
+  work/wildclash.html modification were left untouched
+  and never staged. This ship-record commit is merged
+  and pushed to main the same way; final main hash is
+  recorded by the report to the coordinator (the hash
+  cannot be self-referenced inside this commit).
