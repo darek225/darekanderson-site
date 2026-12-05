@@ -18725,3 +18725,248 @@ body.t-gloss .era-xp:hover .card:not(:hover) .rubber{translate:0 -1px}
    priceable, and hero hover stands
    deleted by Darek's order). */
 body.t-gloss .era-xp:active .card:not(:hover) .rubber{translate:0 1px}
+
+/* ===== PASS 1481 — the medieval stamp shifts on band hover =====
+   Batch 75 census take, queue item 3, on the
+   independent translate channel: diag75's
+   series held the stamp's transform in motion
+   in every state — alive.css's alive-rock
+   (4s alternate-reverse) owns the transform
+   channel outright, the ribbon precedent at
+   1479 — while probe75 held its translate at
+   none through rest, band hover, band press
+   and its own states (its own hover retires
+   the rock to the identity, pass 281; its own
+   press scales to .94, pass 282 — both are
+   transform seats, and translate composes
+   with each without touching them). The stamp
+   is a sticker box on the scrap (the ribbon
+   precedent); its ground closed batch 70 and
+   its transform was never judgment-killed —
+   the scraps' own transform kill (batch 71)
+   stands untouched, translate does not reopen
+   it. Clock restated with translate .3s on
+   15359's shape, its computed union rewritten
+   in full. The stamp already sits on the RM
+   kill list. */
+body.t-gloss .era-medieval .stamp{transition:transform .3s ease,box-shadow .3s ease,text-shadow .18s ease,letter-spacing .18s ease,filter .3s ease,border-color .18s ease,background-color .18s ease,color .18s ease,translate .3s ease}
+body.t-gloss .era-medieval:hover .stamp{translate:0 -1px}
+
+/* ===== PASS 1482 — the medieval stamp settles at the band press =====
+   Pass 1481's press step: translate 0 1px
+   while the hand is down on the band, on the
+   stamp's band shape. */
+body.t-gloss .era-medieval:active .stamp{translate:0 1px}
+
+/* ===== PASS 1483 — the building badge lifts on band hover =====
+   Batch 75 census take: probe75 held the
+   card's building badge (.badge.building —
+   the IN DEVELOPMENT chip) at transform none
+   through both band states, while its live
+   twin took the pair at 1413/1414 and every
+   other badge channel steps under the badge
+   family's pairs. The chip's own seat is the
+   card-hover rise at pass 364 (-2px), held
+   out here by the card guard, exactly as the
+   live pair guards it. A 1px lift as the band
+   wakes, on 1413's shape. No clock restate:
+   the badge union already carries transform
+   .18s. The chip dies under RM by the .badge
+   entry. */
+body.t-gloss .era-xp:hover .card:not(:hover) .badge.building{transform:translateY(-1px)}
+
+/* ===== PASS 1484 — the building badge settles at the band press =====
+   Pass 1483's press step: translateY(1px)
+   while the hand is down on the band, on
+   1414's press shape with both card guards
+   counted. */
+body.t-gloss .era-xp:active .card:not(:hover):not(:active) .badge.building{transform:translateY(1px)}
+
+/* ===== PASS 1485 — the work note's words open on band hover =====
+   Batch 75 census take, on a channel the
+   program has never priced: word-spacing.
+   probe75b held the xp sec-note's
+   word-spacing at 0px through rest, band
+   hover and band press — its letter-spacing,
+   shadow, filter and ground pairs all step,
+   but the spaces between its words never
+   move. A .3px opening as the band wakes, on
+   the note's own band shape. Clock restated
+   with word-spacing .18s on 14723's shape,
+   its computed union rewritten in full. The
+   note already sits on the RM kill list. */
+body.t-gloss .era-xp .sec-note{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,background-color .18s ease,word-spacing .18s ease}
+body.t-gloss .era-xp:hover .sec-note{word-spacing:.3px}
+
+/* ===== PASS 1486 — the work note's words open further at the band press =====
+   Pass 1485's press step: word-spacing .6px
+   while the hand is down on the band. */
+body.t-gloss .era-xp:active .sec-note{word-spacing:.6px}
+
+/* ===== PASS 1487 — the notes note's words open on band hover =====
+   Batch 75 census take: probe75b held the
+   news sec-note's word-spacing at 0px in
+   every state, beside its stepping
+   letter-spacing pair (9183/9190). A .3px
+   opening as the band wakes, on 9183's
+   shape. Clock restated with word-spacing
+   .18s on 14548's shape, its computed union
+   rewritten in full. The note already sits
+   on the RM kill list. */
+body.t-gloss .era-news .sec-note{transition:color .15s ease,letter-spacing .18s ease,text-shadow .18s ease,filter .18s ease,background-color .18s ease,word-spacing .18s ease}
+body.t-gloss .era-news:hover .sec-note{word-spacing:.3px}
+
+/* ===== PASS 1488 — the notes note's words open further at the band press =====
+   Pass 1487's press step: word-spacing .6px
+   while the hand is down on the band, on
+   9190's press shape. */
+body.t-gloss .era-news:active .sec-note{word-spacing:.6px}
+
+/* ===== PASS 1489 — the study note's words open on band hover =====
+   Batch 75 census take: probe75b held the
+   medieval sec-note's word-spacing at 0px
+   in every state, beside its stepping
+   letter-spacing pair (10194/6426). A .3px
+   opening as the band wakes, on 10194's
+   hover shape. Clock restated with
+   word-spacing .18s on 14648's shape, its
+   computed union rewritten in full. The
+   note already sits on the RM kill list. */
+body.t-gloss .era-medieval .sec-note{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,color .18s ease,background-color .18s ease,word-spacing .18s ease}
+body.t-gloss .era-medieval:hover:not(:active) .sec-note{word-spacing:.3px}
+
+/* ===== PASS 1490 — the study note's words open further at the band press =====
+   Pass 1489's press step: word-spacing .6px
+   while the hand is down on the band, on
+   6426's press shape. */
+body.t-gloss .era-medieval:active .sec-note{word-spacing:.6px}
+
+/* ===== PASS 1491 — the doors note's words open on band hover =====
+   Batch 75 census take: probe75b held the
+   fallout sec-note's word-spacing at 0px
+   in every state, beside its stepping
+   letter-spacing pair (10212/6240). A .3px
+   opening as the band wakes, on 10212's
+   hover shape. Clock restated with
+   word-spacing .2s on 14686's shape, its
+   computed union rewritten in full. The
+   note already sits on the RM kill list. */
+body.t-gloss .era-fallout .sec-note{transition:color .18s ease,text-shadow .2s ease,letter-spacing .2s ease,filter .2s ease,background-color .2s ease,word-spacing .2s ease}
+body.t-gloss .era-fallout:hover:not(:active) .sec-note{word-spacing:.3px}
+
+/* ===== PASS 1492 — the doors note's words open further at the band press =====
+   Pass 1491's press step: word-spacing .6px
+   while the hand is down on the band, on
+   6240's press shape. */
+body.t-gloss .era-fallout:active .sec-note{word-spacing:.6px}
+
+/* ===== PASS 1493 — the machines note's words open on band hover =====
+   Batch 75 census take: probe75b held the
+   source sec-note's word-spacing at 0px in
+   every state, beside its stepping
+   letter-spacing pair (10176/6793). A .3px
+   opening as the band wakes, on 10176's
+   hover shape. Clock restated with
+   word-spacing .18s on 14618's shape, its
+   computed union rewritten in full. The
+   note already sits on the RM kill list. */
+body.t-gloss .era-source .sec-note{transition:color .15s ease,text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,background-color .18s ease,word-spacing .18s ease}
+body.t-gloss .era-source:hover:not(:active) .sec-note{word-spacing:.3px}
+
+/* ===== PASS 1494 — the machines note's words open further at the band press =====
+   Pass 1493's press step: word-spacing .6px
+   while the hand is down on the band, on
+   6793's press shape. */
+body.t-gloss .era-source:active .sec-note{word-spacing:.6px}
+
+/* ===== PASS 1495 — the headline's words open on band hover =====
+   Batch 75 census take: probe75b held the
+   screed headline's word-spacing at 0px in
+   every state, beside its stepping
+   letter-spacing pair (8449/8455 — 1.2px to
+   1.45px at 30px). The headline is five
+   words; a .6px opening between them as the
+   band wakes, on 8449's shape. (Its
+   transform closed batch 72 and its
+   box-shadow sits under the batch-71 leaf
+   discipline — word-spacing is a text
+   channel, the letter-spacing pair's own
+   family.) Clock restated with word-spacing
+   .18s on 17446's shape, its computed union
+   rewritten in full. The headline already
+   sits on the RM kill list. */
+body.t-gloss .era-news .screed .big{transition:color .25s ease,letter-spacing .18s ease,text-shadow .18s ease,filter .18s ease,background-color .18s ease,border-bottom-color .18s ease,word-spacing .18s ease}
+body.t-gloss .era-news:hover .screed .big{word-spacing:.6px}
+
+/* ===== PASS 1496 — the headline's words open further at the band press =====
+   Pass 1495's press step: word-spacing
+   1.2px while the hand is down on the band,
+   on 8455's press shape. */
+body.t-gloss .era-news:active .screed .big{word-spacing:1.2px}
+
+/* ===== PASS 1497 — the task button's words open on band hover =====
+   Batch 75 census take: probe75b held the
+   xp task's word-spacing at 0px in every
+   state — the strip's one text line whose
+   spaces never move, beside its stepping
+   shadow, filter and border pairs. A .3px
+   opening as the band wakes, on 1303's
+   shape. (Its transform is a batch-73
+   double-move kill under the taskbar's
+   lift and its ink a batch-66 floor kill —
+   word-spacing is a text channel, neither
+   reopens.) Both winning clocks are
+   restated with word-spacing: the plain
+   .18s clock (16229) and the
+   :not(.pl-pressed) .07s leave-state clock
+   (16230), the computed winner at rest, on
+   the pass-1303 precedent. The task already
+   sits on the RM kill list. */
+body.t-gloss .era-xp .xp-task{transition:box-shadow .18s ease,filter .18s ease,text-shadow .18s ease,letter-spacing .18s ease,border-color .18s ease,word-spacing .18s ease}
+body.t-gloss .era-xp .xp-task:not(.pl-pressed){transition:box-shadow .07s ease,filter .07s ease,text-shadow .07s ease,border-color .07s ease,word-spacing .07s ease}
+body.t-gloss .era-xp:hover .xp-task:not(:hover){word-spacing:.3px}
+
+/* ===== PASS 1498 — the task button's words open further at the band press =====
+   Pass 1497's press step: word-spacing .6px
+   while the hand is down on the band, on
+   1304's press shape with both task guards
+   counted. */
+body.t-gloss .era-xp:active .xp-task:not(:hover):not(:active){word-spacing:.6px}
+
+/* ===== PASS 1499 — the pane title's words open on band hover =====
+   Batch 75 census take: probe75b held the
+   pip pane title's word-spacing at 0px in
+   every state, beside its stepping
+   letter-spacing pair (7862/7869 — 4px to
+   4.3px). The titles are two words each
+   (DOOR STATUS / DOOR RECORDS / DOOR LOG);
+   a .3px opening between them as the band
+   wakes, on 7862's shape. (Its transform
+   closed batch 74 and its box-shadow batch
+   71, both on the leaf-geometry discipline —
+   word-spacing is a text channel, the
+   letter-spacing pair's own family, and
+   neither closure reopens.) Clock restated
+   with word-spacing .18s on 13751's shape,
+   its computed union rewritten in full. The
+   title already sits on the RM kill list. */
+body.t-gloss .era-fallout .pip-pane-title{transition:color .15s ease,text-shadow .15s ease,letter-spacing .18s ease,filter .15s ease,background-color .15s ease,word-spacing .18s ease}
+body.t-gloss .era-fallout:hover .pip-pane-title{word-spacing:.3px}
+
+/* ===== PASS 1500 — the pane title's words open further at the band press =====
+   Pass 1499's press step: word-spacing .6px
+   while the hand is down on the band, on
+   7869's press shape. Batch 75 closes: ten
+   pairs land (the stamp's translate pair on
+   queue item 3's channel, the building
+   badge's lift pair, five sec-note
+   word-spacing pairs, the headline's, the
+   task button's and the pane title's
+   word-spacing pairs); queue items 1 and 2
+   stay census-only, and queue item 3's
+   other two named boxes close on the
+   evidence in the batch section (the
+   entry-no's translate — leaf text whose
+   transform is the settle's end state; the
+   ah-scroll — hero territory, clicks only). */
+body.t-gloss .era-fallout:active .pip-pane-title{word-spacing:.6px}
