@@ -157,4 +157,13 @@ the removed note's anchor went with it, and notes.xml no longer references it.
 
 ## Live verification
 
-Pending at commit time; ship-record addendum follows once production bytes are checked.
+PASS. Ship record: removal commit `92d50aa` on branch `buyout-remove`, merged to main
+as `0299a2c` (clean merge over the cmdk-button lane's main tip; merged tree re-grepped
+clean before push). First production polls served the old bytes on every page (deploy
+stall, the known pattern); one empty darek225 re-trigger commit was pushed on top of the
+then-current main (`0f17f12`). The file-backed Python-requests poll of
+www.darekanderson.me then reported ALL CLEAN on attempt 8 (~9 minutes after the merge
+push): notes.html, businesses.html, work/andola.html, story.html, notes.xml, and
+assets/search-index.json all return 200 with zero occurrences of "Bought out my partner",
+"note-bought-out-partner", "51% of Andola", "51% share", or "bought my partner".
+Cmd+K/search no longer surfaces the note (entry removed from the index, 233 → 232).
