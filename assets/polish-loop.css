@@ -15155,6 +15155,7 @@ body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active) .tank-hint{box
    last reduced-motion marker, still opens on it.) */
 @media (prefers-reduced-motion:reduce){body.t-gloss .era-source .readout .blink{transition:none!important}}
 @media (prefers-reduced-motion:reduce){body.t-gloss .era-teletext .prompt{transition:none!important}}
+@media (prefers-reduced-motion:reduce){body.t-gloss .era-doors .w95-ico{transition:none!important}}
 
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
@@ -16456,3 +16457,310 @@ body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-row:not(:hover){bor
    already taken (787/788, 692/655) on the
    true-rest re-read. */
 body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-row:not(:hover):not(:active){border-bottom-color:rgba(58,95,58,.72)}
+
+
+/* ===== PASS 1321 — the tray dots' rims deepen on band hover =====
+   Batch 67, queue item 2, priced on probe67's
+   cycle-as-control series: all three dots hold
+   border-color rgba(0,40,100,.55) constant across
+   40 samples at 200ms while the dots' own opacity
+   cycles run their full ranges beside it (dot 1's
+   pl-hdd flicker, dot 3's pl-traybreathe .45 to 1;
+   both keyframe sets animate opacity only, greps
+   at polish-loop.css:500 and :679). The border is
+   a separate channel from the cycle that killed
+   the dots' GROUND batch 61 — the batch-61
+   posture's own condition, met. Probe67's
+   construction read (probe66 shape): 1px solid on
+   all four sides, an explicit frame. Steps deepen
+   the alpha: .7 as the band wakes. Composite
+   travel over the dots' own radial edge stop
+   rgb(47,127,196), the worst case: .0218 on this
+   rung, .0362 across both, above the stamp's
+   0.0141 floor. Clocks: dots 1 and 3 compute
+   "all" (border-color carried); dot 2's filter-only
+   clock is restated at its own nth-child shape
+   with border-color .2s added. All three dots
+   already sit on the RM kill list. */
+body.t-gloss .era-xp .xp-tray .xp-tdot:nth-child(2){transition:filter .2s ease,border-color .2s ease}
+body.t-gloss .era-xp:hover .xp-tray:not(:hover) .xp-tdot{border-color:rgba(0,40,100,.7)}
+
+/* ===== PASS 1322 — the tray dots' rims deepen further at the band press =====
+   Pass 1321's press step: rgba(0,40,100,.82)
+   while the hand is down on the band, on the
+   press shape the dots' filter pair uses
+   (8754's idiom, tray held out). */
+body.t-gloss .era-xp:active .xp-tray:not(:hover) .xp-tdot{border-color:rgba(0,40,100,.82)}
+
+/* ===== PASS 1323 — the console readout's frame brightens on band hover =====
+   Batch 67 census take. Diag67: the fallout
+   readout's border-color held rgb(58,95,58) flat
+   through both band states. Probe67's
+   construction read confirms a 2px solid frame
+   on all four sides — the console's box owns its
+   frame, the pip-list precedent (1317/1318).
+   (Its colour closes this batch as no-seat, a
+   different channel: whitespace own text only,
+   probe67's separating read; its text ground
+   died batch 59, also a different channel.)
+   Steps are the list frame's: rgb(74,120,74) as
+   the band wakes — rung travels 0.0599 / 0.0616,
+   total 0.1215. Clock restated with border-color
+   .2s added to the computed union. The readout
+   already sits on the RM kill list. */
+body.t-gloss .era-fallout .pip-readout{transition:box-shadow .2s ease,letter-spacing .18s ease,background-color .2s ease,border-color .2s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-readout{border-color:rgb(74,120,74)}
+
+/* ===== PASS 1324 — the console readout's frame brightens further at the band press =====
+   Pass 1323's press step: rgb(88,140,88) while
+   the hand is down on the band, on the device
+   held-out shape its list sibling uses. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-readout{border-color:rgb(88,140,88)}
+
+/* ===== PASS 1325 — the console rows' rule brightens on band hover =====
+   Batch 67 census take, priced on probe67's
+   construction read of the source row: top and
+   right borders are none, the left is a 4px
+   transparent solid, and the bottom is a 1px
+   dashed rule rgb(156,200,228) — the rows'
+   separator, flat through both band states in
+   diag67 (the sides mirror nothing; the bottom
+   is the channel, the pip-row settlement at
+   1319/1320 in a dashed azure register). Steps
+   brighten the rule against the readout's dark
+   ground: rgb(178,214,238) as the band wakes —
+   rung travels 0.0975 / 0.0926, total 0.1901.
+   (The row's COLOUR closes this batch as
+   no-seat: whitespace own text only, its name
+   and val children carry the glyphs.) Clock
+   restated with border-bottom-color .25s added
+   to the computed union (box-shadow 1.1s,
+   background-color .25s). The row already
+   sits on the RM kill list. */
+body.t-gloss .era-source .readout .row{transition:box-shadow 1.1s ease,background-color .25s ease,border-bottom-color .25s ease}
+body.t-gloss .era-source:hover .readout .row:not(:hover){border-bottom-color:rgb(178,214,238)}
+
+/* ===== PASS 1326 — the console rows' rule brightens further at the band press =====
+   Pass 1325's press step: rgb(198,226,245) while
+   the hand is down on the band, on the press
+   shape with both row guards. */
+body.t-gloss .era-source:active .readout .row:not(:hover):not(:active){border-bottom-color:rgb(198,226,245)}
+
+/* ===== PASS 1327 — the broadsheet button's frame deepens on band hover =====
+   Batch 67 census take. Diag67: the news
+   btn-yellow's border-color held rgba(0,0,0,.22)
+   flat through both band states while its lift,
+   glow and saturation pairs stepped. Probe67's
+   construction read confirms a 2px solid frame
+   on all four sides, an explicit channel. (Its
+   INK died batch 64 as a floor ink — a different
+   channel; its ground is the yellow gradient
+   itself, taken.) Steps deepen the frame's
+   alpha against the gradient's lightest stop
+   rgb(255,217,77): .34 as the band wakes —
+   composite rung travels 0.1262 / 0.0927, total
+   0.2189. Clock restated with border-color .16s
+   added on the screed .btn-yellow shape —
+   after67's first run caught the plain shape
+   dead: pass 46's .screed .btn clock (0,4,1)
+   owns the union, so the restate is written
+   at that shape. The button already sits on
+   the RM kill list. */
+body.t-gloss .era-news .screed .btn-yellow{transition:transform .16s ease,box-shadow .16s ease,filter .16s ease,border-color .16s ease}
+body.t-gloss .era-news:hover .btn-yellow:not(:hover){border-color:rgba(0,0,0,.34)}
+
+/* ===== PASS 1328 — the broadsheet button's frame deepens further at the band press =====
+   Pass 1327's press step: rgba(0,0,0,.45) while
+   the hand is down on the band, on the press
+   shape with both button guards. */
+body.t-gloss .era-news:active .btn-yellow:not(:hover):not(:active){border-color:rgba(0,0,0,.45)}
+
+/* ===== PASS 1329 — the study button's frame deepens on band hover =====
+   Batch 67 census take. Diag67: the medieval
+   btn-yellow's border-color held rgba(0,0,0,.22)
+   flat through both band states, the news
+   button's twin (1327). Probe67's construction
+   read confirms the same 2px solid frame on all
+   four sides. (Its INK died batch 64 as a floor
+   ink — a different channel.) Steps are the
+   twin's: alpha .34 as the band wakes, composite
+   travels 0.1262 / 0.0927 over the same lightest
+   stop. Clock restated with border-color .18s
+   added to the computed union. The button
+   already sits on the RM kill list. */
+body.t-gloss .era-medieval .btn-yellow{transition:transform .16s ease,box-shadow .16s ease,filter .15s ease,text-shadow .18s ease,letter-spacing .18s ease,border-color .18s ease}
+body.t-gloss .era-medieval:hover .btn-yellow:not(:hover){border-color:rgba(0,0,0,.34)}
+
+/* ===== PASS 1330 — the study button's frame deepens further at the band press =====
+   Pass 1329's press step: rgba(0,0,0,.45) while
+   the hand is down on the band, on the press
+   shape with both button guards. */
+body.t-gloss .era-medieval:active .btn-yellow:not(:hover):not(:active){border-color:rgba(0,0,0,.45)}
+
+/* ===== PASS 1331 — the log entry's rule brightens on band hover =====
+   Batch 67 census take, priced on probe67's
+   construction read of the fallout entry: top,
+   right and left borders are none (their
+   colours merely mirror the entry's colour, a
+   derivative), and the bottom is a 1px dashed
+   rule rgb(58,95,58) — the entry's separator,
+   flat through both band states in diag67.
+   Steps are the device frame's (1317):
+   rgb(74,120,74) as the band wakes — rung
+   travels 0.0599 / 0.0616, total 0.1215. (The
+   entry's COLOUR closed batch 66 as no-seat —
+   a different channel.) Clock restated with
+   border-bottom-color .2s added to the
+   computed union. The entry already sits on
+   the RM kill list. */
+body.t-gloss .era-fallout .pip-entry{transition:background-color .15s ease,box-shadow .2s ease,border-bottom-color .2s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover){border-bottom-color:rgb(74,120,74)}
+
+/* ===== PASS 1332 — the log entry's rule brightens further at the band press =====
+   Pass 1331's press step: rgb(88,140,88) while
+   the hand is down on the band, on the press
+   shape with both entry guards. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active){border-bottom-color:rgb(88,140,88)}
+
+/* ===== PASS 1333 — the tray's left rule deepens on band hover =====
+   Batch 67, queue item 3's channel split.
+   Probe67's separating read closes the tray's
+   COLOUR as no-seat (whitespace own text only;
+   the dots and the clock carry its content).
+   Its frame prices on its own read: probe67's
+   construction read finds a 1px solid left
+   border rgba(0,30,90,.5) — the tray's divider
+   rule against the taskbar — flat through both
+   band states in diag67. SCOPE SETTLEMENT:
+   batch 50 killed the tray's border press
+   rung as a phantom channel on diag49's
+   white shorthand read; probe67's per-side
+   read overturns that scope — the shorthand
+   read was the top side's currentColor
+   mirror, and the left side is a real 1px
+   solid rule painted since pass3.css:800
+   (the batch-66 per-side lesson). The kill
+   stands for the phantom full border; this
+   pair prices only the left rule, and the
+   harness's tray negative check is narrowed
+   intent-preserving to match. Steps deepen
+   the alpha: .65 as the band wakes. Composite
+   travels over the tray gradient's lightest
+   stop rgb(25,185,243), the worst case: 0.0503
+   on this rung, 0.0831 across both. Clock
+   restated with border-left-color .25s added.
+   The tray already sits on the RM kill list. */
+body.t-gloss .era-xp .xp-tray{transition:filter .15s ease,box-shadow .25s ease,border-left-color .25s ease}
+body.t-gloss .era-xp:hover .xp-tray:not(:hover){border-left-color:rgba(0,30,90,.65)}
+
+/* ===== PASS 1334 — the tray's left rule deepens further at the band press =====
+   Pass 1333's press step: rgba(0,30,90,.78)
+   while the hand is down on the band, on the
+   press shape with both tray guards. */
+body.t-gloss .era-xp:active .xp-tray:not(:hover):not(:active){border-left-color:rgba(0,30,90,.78)}
+
+/* ===== PASS 1335 — the caption buttons' rims brighten on band hover =====
+   Batch 67 census take. Diag67: the xp-b
+   caption buttons' border-color held
+   rgba(255,255,255,.75) flat through both band
+   states while their shadow pair stepped.
+   Probe67's construction read confirms a 1px
+   solid frame on all four sides, an explicit
+   channel. (Their INK closed batch 66 as
+   no-seat — the glyph is the buttons' gradient
+   face; the frame around that face is a
+   different channel.) Steps brighten the rim's
+   alpha: .88 as the band wakes. Composite
+   travel over the face gradient's lightest
+   stop rgb(122,165,248), the worst case:
+   0.0976 on this rung, 0.1941 across both.
+   Clock restated with border-color .18s added
+   on the .xp-btns i shape — after67's first
+   run caught the plain .xp-b shape dead: the
+   buttons are <i> elements and the 7501 clock
+   (0,4,2) owns the union, so the restate is
+   written at that shape. The buttons already
+   sit on the RM kill list. */
+body.t-gloss .era-xp .card .xp-btns i{transition:box-shadow .18s ease,border-color .18s ease}
+body.t-gloss .era-xp:hover .card:not(:hover) .xp-b{border-color:rgba(255,255,255,.88)}
+
+/* ===== PASS 1336 — the caption buttons' rims brighten further at the band press =====
+   Pass 1335's press step: full white while the
+   hand is down on the band, on the press shape
+   with both card guards. */
+body.t-gloss .era-xp:active .card:not(:hover):not(:active) .xp-b{border-color:rgb(255,255,255)}
+
+/* ===== PASS 1337 — the entry numbers catch light on band hover =====
+   Batch 67 census take. Diag67: the medieval
+   entry-no's filter held none through both
+   band states while its ink, glow, tracking
+   and shadow pairs stepped (1223/1224, 657/658
+   and batch 62's ink pair). The pip entry-no's
+   filter pair (12099's shape) is the exact
+   precedent: brightness 1.06 as the band
+   wakes. Clock restated with filter .2s added
+   on the p.entry-no shape at (0,4,2) — the
+   batch-50 settlement: the scrap-p clock
+   outranks every plain .entry-no clock, and
+   the restate at 11684 is rewritten in full
+   here at the same shape. The entry-no
+   already sits on the RM kill list. */
+body.t-gloss .era-medieval .scrap p.entry-no{transition:color .15s ease,text-shadow .2s ease,letter-spacing .18s ease,box-shadow .2s ease,filter .2s ease}
+body.t-gloss .era-medieval:hover .entry-no{filter:brightness(1.06)}
+
+/* ===== PASS 1338 — the entry numbers catch more light at the band press =====
+   Pass 1337's press step: brightness 1.1 while
+   the hand is down on the band, on the plain
+   band shape its ink pair uses (14942's
+   idiom). */
+body.t-gloss .era-medieval:active .entry-no{filter:brightness(1.1)}
+
+/* ===== PASS 1339 — the window icons' frames deepen on band hover =====
+   Batch 67 census take. Diag67: the doors
+   w95-ico's border-color held rgb(64,64,64)
+   flat through both band states. Probe67's
+   construction read (and pass3.css:950)
+   confirms a uniform 1px solid frame on all
+   four sides — a plain program-icon frame,
+   not the .no bar's bevel/sheen family: the
+   sheen closure covers that family's sheen
+   and glow channels, and the w95-b bevel
+   rides it; a uniform border-color is a
+   different channel, priced here on its own
+   read under the container discipline (scope
+   noted in the log). Steps deepen the frame
+   against the icon's white face: rgb(40,40,40)
+   as the band wakes — rung travels 0.0300 /
+   0.0143, total 0.0443, the press rung the
+   batch's thinnest margin, recorded as read.
+   No clock restate: the computed clock is
+   "all" (border-color carried). The icon was
+   not on the RM kill list; a standalone
+   reduced-motion rule joins this batch,
+   placed before the kill block so the
+   harness slice still opens on it. */
+body.t-gloss .era-doors:hover .w95-ico{border-color:rgb(40,40,40)}
+
+/* ===== PASS 1340 — the window icons' frames deepen further at the band press =====
+   Pass 1339's press step: rgb(20,20,20) while
+   the hand is down on the band, on the plain
+   band shape. Batch 67 closes: ten pairs land
+   (the tray dots' rims, the console readout's
+   frame, the console rows' rule, both yellow
+   buttons' frames, the log entry's rule, the
+   tray's left rule, the caption buttons'
+   rims, the entry numbers' light, the window
+   icons' frames); one ink dies as a floor ink
+   (the xp sec-note's, white over the band's
+   solid blue at 3.31:1); and the remaining
+   container colours close as no-seat on
+   probe67's separating reads (the taskbar and
+   tray, the xp grid, card, tabs, bar and
+   caption strip, the doors box, card and
+   heading, the w95 strip, the source readout
+   and row, the news screed, the tank family,
+   the teletext term and foot-badges, the
+   medieval scraps and scrap, the brutal strip
+   and cell, the fallout door and session
+   list). */
+body.t-gloss .era-doors:active .w95-ico{border-color:rgb(20,20,20)}

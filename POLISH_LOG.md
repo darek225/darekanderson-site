@@ -23427,3 +23427,712 @@ full-width box.
       sweeps, press feel, the swap
       flash's feel on a real click,
       live deck behaviour.
+
+## Batch 67 — passes 1321–1340
+
+Method: diag67, a fresh full census on
+diag66's selectors (its tail dies at
+the badge64 card press, which
+navigates — the same known death;
+the census through btn64 is
+complete), then probe67 (separating
+reads for every container-colour
+queue item; construction reads for
+every flat border candidate the
+census exposed; the tray-dot
+cycle-as-control series, 40 samples
+at 200ms per dot) and probe67b
+(per-dot clocks, gradient grounds),
+and after67. Every candidate was
+priced against the full kill ledger
+before drafting. after67 ran clean
+at 84/0 on the final tree, after
+two mechanism repairs inside two
+pairs (1327's clock restate moved
+to the screed .btn-yellow shape —
+pass 46's .screed .btn clock (0,4,1)
+owns the union; 1335's restate
+moved to the .xp-btns i shape — the
+caption buttons are <i> elements
+and the 7501 clock (0,4,2) owns
+their union; both repairs follow
+the standing clock-ownership rule
+and changed no check's intent).
+One harness negative check was
+narrowed, intent-preserving and
+documented as a scope settlement
+(the tray full-border phantom kill,
+below). One new RM entry was
+needed (the w95-ico, a standalone
+rule placed before the kill block).
+All rig scripts and outputs are
+kept in ~/workspace/polish-b67/.
+
+Queue item 1 (pip-tab own-state
+filter) stayed census/judgment
+only, per the queue: batch 54's
+census stands; the pass-366
+layering stays the device owner's
+call — no pair written, none
+priced.
+
+Queue item 2 (the xp tray dot's
+border) is TAKEN (1321/1322),
+priced on probe67's
+cycle-as-control series: all three
+dots hold border-color
+rgba(0,40,100,.55) constant across
+40 samples while the dots' own
+opacity cycles run their full
+ranges beside it (dot 1's pl-hdd
+flicker, dot 3's pl-traybreathe
+.45 to 1; both keyframe sets
+animate opacity only — greps at
+polish-loop.css:500 and :679).
+The batch-61 ground kill's own
+condition — a read that separates
+the border channel from the
+opacity cycle — is met. Steps
+deepen the alpha to .7 / .82;
+worst-case composite travel over
+the dots' own radial edge stop
+rgb(47,127,196) is 0.0362 across
+both rungs. Dot 2's filter-only
+clock is restated with
+border-color; dots 1 and 3
+compute "all".
+
+Queue item 3 (the xp taskbar's
+and tray's colours) closes as
+NO-SEAT on probe67's separating
+reads: both hold whitespace only
+in their own text nodes; the
+taskbar's children are the start
+(ink killed batch 65), the task
+(settled batch 66) and the tray;
+the tray's children are the dots
+and the clock (taken). The tray
+takes a channel split instead
+(1333/1334): its left divider
+rule, 1px solid rgba(0,30,90,.5),
+deepening to .65 / .78 (worst-case
+composite travel 0.0831 over the
+tray gradient's lightest stop
+rgb(25,185,243)). SCOPE
+SETTLEMENT: batch 50 killed the
+tray's border press rung as a
+phantom channel on diag49's white
+shorthand read. Probe67's
+per-side construction read
+overturns that scope — the
+shorthand read was the top side's
+currentColor mirror; the left
+side is a real 1px solid rule
+painted since pass3.css:800 (the
+batch-66 per-side lesson). The
+kill stands for the phantom full
+border (top/right/bottom read
+0px none); the harness's tray
+negative check is narrowed to
+that scope, intent-preserving:
+it now forbids any full-border,
+border-color or top/right/bottom
+rule on the tray's own shapes,
+and the left rule is the settled
+channel.
+
+Queue item 4 (the era-xp grid's
+and card's inherited colour)
+closes as NO-SEAT: both hold
+whitespace only; their children
+carry the text. The same read
+closes the xp tabs', bar's and
+caption strip's colours (the bar
+holds the name and the strip;
+the strip holds the caption
+buttons, whose own ink closed
+batch 66).
+
+Queue item 5 (the era-doors door
+card's colour) closes as NO-SEAT:
+whitespace own text only; its
+children (.no, h2, body p) are
+settled. The same read closes
+the door h2's colour (its a child
+carries the text; the a ink died
+batch 65).
+
+Queue item 6 (the source
+readout's and row's inherited
+colour) closes as NO-SEAT on both:
+whitespace own text only. The
+readout's ::after line carries
+its own #8a8a8a at pass3.css:402,
+so the readout colour paints
+nothing anywhere; the row's name
+and val children carry its
+glyphs. Two channel splits land
+instead: the readout's BORDER
+settled batch 66 (1307/1308);
+this batch the row's dashed
+separator takes a pair
+(1325/1326) — probe67's
+construction read separates the
+1px dashed bottom rule
+rgb(156,200,228) from the none
+top/right sides and the
+transparent 4px left; steps
+rgb(178,214,238) / rgb(198,226,245),
+travel 0.1901.
+
+Queue item 7 (the news screed's
+inherited colour) closes as
+NO-SEAT: whitespace own text
+only; its big, p and btn children
+are taken. (Its letter-spacing
+died batch 58 — a different
+channel; its border steps
+already and is not this item.)
+
+Queue item 8 (the era-aero tank
+family's inherited colour)
+closes as a FAMILY NO-SEAT on
+probe67's separating reads:
+wrap, frame, glass and rivets
+each hold whitespace only (the
+glass and rivets hold no text at
+all), and the canvas is a live
+surface, not a text seat. The
+hint is the family's only text
+seat and its channels are
+treated or closed.
+
+Queue item 9 (the era-teletext
+term's colour) closes as NO-SEAT:
+whitespace own text only; its
+prompt, p, li and foot-badges
+children are settled. (Its 4px
+double border steps already —
+a different channel.)
+
+Queue item 10 (the foot-badges',
+w95-btns' and doors' container
+colours) closes as NO-SEAT on
+all three: the foot-badges hold
+whitespace only (the fbadge
+children are taken); the w95
+strip holds whitespace only and
+its subtree carries no text seat
+at all (the w95-b glyphs are
+gradient faces, batch 66); the
+doors box holds whitespace only
+(its door children are settled).
+
+Queue item 11 (the fallout
+device family's container
+colours) stayed census/judgment
+only, per the queue: probe67's
+separating reads record both the
+device and the tabs as
+whitespace-own-text containers,
+and probe67's construction read
+records the device's 3px solid
+frame rgb(58,95,58) (its clock
+already carries border-color)
+and the tabs' 2px bottom rule —
+both device-adjacent, not priced
+without an owner ruling.
+
+Five further census takes land
+on diag67's flat channels, each
+priced on probe67's construction
+read: the fallout readout's
+frame pair (1323/1324 — 2px solid
+rgb(58,95,58), the pip-list
+precedent 1317/1318; its colour
+closes no-seat above, its text
+ground died batch 59, both
+different channels), both
+btn-yellow frames (1327/1328
+news, 1329/1330 medieval — 2px
+solid rgba(0,0,0,.22), deepening
+to .34 / .45, composite travel
+0.2189 over the gradient's
+lightest stop rgb(255,217,77);
+their inks died batch 64,
+different channels), the fallout
+entry's dashed separator pair
+(1331/1332 — the construction
+read separates the 1px dashed
+bottom rule rgb(58,95,58) from
+the colour-mirroring sides;
+steps are the device frame's,
+travel 0.1215), the caption
+buttons' rim pair (1335/1336 —
+1px solid rgba(255,255,255,.75)
+brightening to .88 / full white,
+worst-case travel 0.1941 over
+the face gradient's lightest
+stop rgb(122,165,248)), the
+medieval entry numbers' filter
+pair (1337/1338 — flat in diag67
+while their ink, glow, tracking
+and shadow pairs stepped; the
+pip entry-no filter pair is the
+precedent shape; the clock
+restate lands on the p.entry-no
+shape at (0,4,2) per the batch-50
+settlement) and the doors window
+icons' frame pair (1339/1340 —
+uniform 1px solid rgb(64,64,64)
+at pass3.css:950, deepening to
+rgb(40,40,40) / rgb(20,20,20),
+travel 0.0443, the press rung
+0.0143 the batch's thinnest
+margin, recorded as read). The
+ico frame is priced as its own
+channel under a documented
+scope note: the doors closure
+covers the .no bar's sheen/glow
+family and the w95-b bevel rides
+it; a uniform border-color is
+neither sheen nor glow, and the
+ico's own inset box-shadow —
+the sheen-adjacent channel — is
+NOT priced and stays under the
+closure.
+
+One floor-ink kill: the xp
+sec-note's ink. Probe67's
+separating read proves its own
+text node ("All of my projects,
+in detail") — a real seat — and
+its stack read proves it sits
+first at its own centre over the
+band's solid rgb(91,143,214).
+White flat through both band
+states in diag67 while its
+filter, shadow and tracking
+pairs stepped: brightening
+travel is zero, and its rest
+contrast on that ground is
+already 3.31:1. Kill control in
+after67; standing negative check
+in the harness.
+
+Three more no-seat closures land
+on the same separating reads,
+outside the queue's letter: the
+medieval scraps' and scrap's
+colours (whitespace only; the
+scrap's ::after carries its own
+#f3d9a0 at pass3.css:441), the
+brutal strip's and cell's
+colours (whitespace only; the
+strip was proven textless at
+batch 32, and their b/span
+children are taken), the fallout
+door's colour (whitespace only;
+its ::before dots carry their
+own #ffb000 at pass3.css:457)
+and the pip session list's
+colour (whitespace only; its
+session-row child carries the
+text — its ground died batch 59
+as a groundless container, a
+different channel).
+
+Suites (edited tree): polish
+2205/0 (2154 + 51 new), harness2
+249/0, harness3 41/0, home-polish
+29/29, bg 61/61, tank 11/11,
+work95 29/0, after67 84/0 on the
+final tree (two saved runs: the
+first run's two clock failures
+diagnosed and repaired in-pair,
+the second clean).
+
+## Continuation state — after batch 67
+
+- Next pass number: 1341.
+
+- Standing proof methods, added
+  this batch: (1) The per-side
+  construction read can overturn
+  a shorthand-era kill's SCOPE:
+  batch 50's tray phantom kill
+  rested on a shorthand borderColor
+  read that returned the top
+  side's currentColor mirror;
+  the per-side read found the
+  real left rule (pass3.css:800).
+  A scope re-draw on that evidence
+  is documented as a scope
+  settlement, and the harness
+  negative check is narrowed
+  intent-preserving to the
+  phantom scope (full border and
+  the three unpainted sides),
+  never deleted. (2) The
+  cycle-as-control series is now
+  proven on the tray dots: a
+  channel constant across 40
+  samples while the element's own
+  opacity cycle runs full range
+  beside it is separated from the
+  cycle — the batch-61 posture's
+  condition for pricing a cycling
+  element's non-cycle channel.
+  (3) Pseudo-text seats are
+  settled by the pseudo's own
+  colour rule: a container colour
+  is no-seat when its ::before /
+  ::after carries an explicit
+  colour of its own (readout
+  ::after #8a8a8a, scrap ::after
+  #f3d9a0, fallout door ::before
+  #ffb000 — all pass3.css), the
+  complement of the separator-seat
+  settlement. All prior standing
+  methods carry forward unchanged.
+
+- New kills and closures ledgered
+  batch 67: the xp sec-note ink
+  (white floor ink, 3.31:1 on its
+  solid ground, travel zero);
+  the no-seat container colours —
+  xp taskbar, xp tray, xp grid,
+  xp card, xp tabs, xp bar, xp
+  btns, doors box, doors door
+  card, doors door h2, w95 strip,
+  source readout, source row,
+  news screed, the tank family
+  (wrap, frame, glass, rivets,
+  canvas), teletext term,
+  foot-badges, medieval scraps,
+  medieval scrap, brutal strip,
+  brutal cell, fallout door, pip
+  session list. One scope
+  settlement: batch 50's tray
+  full-border phantom kill
+  re-drawn to the phantom scope;
+  the tray's left rule is taken
+  (1333/1334). All kills and
+  closures are asserted as
+  controls in after67 and carry
+  standing negative checks in
+  the harness.
+
+- Batch 68 candidate queue, ranked:
+
+  1. The pip-tab own-state filter —
+     still the device owner's item
+     (pass-366 territory), census/
+     judgment only unless the owner
+     rules; batch 54's census stands.
+     Do not price as a band pair.
+
+  2. The fallout device family's
+     frame and tabs rule — recorded
+     batch 67 (device 3px solid
+     rgb(58,95,58), clock already
+     carrying border-color; tabs 2px
+     bottom rule rgb(58,95,58)) but
+     device-adjacent: census/
+     judgment only, no pricing
+     without an owner ruling. Their
+     colours are recorded as
+     whitespace-own-text containers
+     on probe67's separating reads;
+     they do NOT close as no-seat
+     while the family is the
+     owner's — the device is the
+     family's ground.
+
+  3. The census's remaining leaf
+     flats (diag67) — judgment
+     items, priced only on a
+     mechanism read, never blunt:
+     the brutal cell b/span filter
+     and box-shadow (a brightness
+     step on the black figure is
+     invisible by construction —
+     expect a judgment kill on the
+     filter half), the pip statusbar
+     children's box-shadows
+     (sb-name / sb-count / sb-clock;
+     leaf text lines take grounds,
+     not box shadows, under the
+     container discipline — expect
+     closures), the source blink's
+     filter, the sb-sel children's
+     filters, the medieval scrap
+     h3's filter and box-shadow,
+     the scrap p's filter, the
+     teletext li children's
+     box-shadows, the pane titles'
+     box-shadows, the sec-notes'
+     box-shadows. Each needs its
+     own read; none is priced from
+     the census line alone.
+
+  4. The pressed xp tab's filter
+     read anomaly — diag67's xp64
+     read held the pressed tab's
+     filter at brightness(1.1)
+     constant across rest, hover
+     and press, where a settled
+     transition read was expected.
+     Re-read at true rest on the
+     batch-66 method before any
+     judgment; the tab's filter
+     pair is taken and this is a
+     census-integrity item only.
+
+  5. The w95-ico's inset
+     box-shadow and white
+     background — unpriced: the
+     shadow is the sheen-adjacent
+     channel inside the .no bar
+     and stays under the doors
+     closure (batch 67 priced only
+     its uniform border-color, a
+     different channel, documented
+     there). Census only unless
+     the closure's owner rules.
+
+  6. Machines/scrap focus
+     families — still owner-gated,
+     ledgered specs stand.
+
+  7. Pass 287 — tagline-gated.
+
+  8. Dead-selector cleanup with
+     the sheets' owners (web2:451
+     excluded — alive).
+
+  9. study.html retag — the study
+     lane's.
+
+  10. The era-doors .no bar and
+      door cards' headings stay
+      closed territory for the
+      sheen/glow family while the
+      sheen fix stands; the .no
+      filter breath stays unpriced
+      under the same closure. (The
+      w95-b bevel border and the
+      w95-ico inset shadow ride
+      the same closure; the ico's
+      uniform border-color settled
+      batch 67, taken 1339/1340 —
+      a different channel.)
+
+  11. The Pip-Boy tab press
+      layering (pass 366 vs
+      pipboy.css load order) — the
+      device owner's call, ledgered
+      since batch 24.
+
+  12. The burst stays dead while
+      xmb-ui.css:136 stands.
+
+  13. The medieval .btn own-press
+      item stays closed as
+      rig-unprovable.
+
+  14. The tank-frame border press
+      rung stays CLOSED (killed
+      batches 44 and 48).
+
+  15. The fallout door filter
+      stays CLOSED (killed batch
+      49, re-proven batches 52,
+      53, 54).
+
+  16. The tank-hint text-shadow
+      ground stays CLOSED (killed
+      batch 53).
+
+  17. The hero h1 text-shadow
+      hover rung stays CLOSED
+      (killed batch 55 on pass
+      664's mechanism).
+
+  18. The door h3 text-shadow
+      band rung stays CLOSED
+      (killed batch 56). (Its INK
+      settled batch 65, taken
+      1285/1286.)
+
+  19. Batch 57's closures stand:
+      the door buttons' text-shadow
+      band rung (scope SETTLED
+      batch 62: the fallout .btn
+      instances), the tank-glass
+      box-shadow, the source
+      readout filter. (The
+      readout's BORDER settled
+      batch 66, taken 1307/1308 —
+      a different channel.)
+
+  20. Batch 58's judgment kills
+      stand: the pip-sb-sel
+      letter-spacing, the source
+      row's letter-spacing and
+      color, the news screed's
+      letter-spacing, the xp card's
+      background, the doors door
+      card's letter-spacing. (The
+      screed's and card's inherited
+      COLOURS closed batch 67 as
+      no-seat — the seat question,
+      settled on the separating
+      reads.)
+
+  21. Batch 59's kills stand: the
+      pip-readout-text ground, the
+      source row name/val grounds,
+      the tank-glass background,
+      the six gradient phantoms,
+      the pip-row ground, the
+      groundless containers
+      (xp-btns, pip-tabs,
+      pip-session-list,
+      foot-badges). (The pip-list's
+      FRAME settled batch 66, taken
+      1317/1318, and the fallout
+      readout's FRAME settled batch
+      67, taken 1323/1324 — different
+      channels from their colour
+      closures.)
+
+  22. Batch 60's kills stand: the
+      body-copy ground family, the
+      xp name ground, the xp-bar
+      and xp sec-title gradient
+      phantoms, the sb-sel
+      children's grounds, the
+      teletext prompt ground (AA).
+      (The xp sec-title's BORDER
+      settled batch 66, taken
+      1311/1312 — a different
+      channel.)
+
+  23. Batch 61's kills stand: the
+      doors door p ground, the
+      tank-frame/wrap/rivets
+      grounds, the medieval
+      entry-no ground (AA — its
+      INK pair is taken batch 62
+      and its FILTER pair batch 67,
+      1337/1338, different
+      channels), the xp task ground
+      (AA), the taskbar-family
+      gradient phantoms, the blink
+      and tray-dot grounds, the
+      readout/entry label grounds
+      inside treated heads, the
+      scrap p ground, the term li
+      children's grounds, the
+      groundless containers
+      (doorsBox, w95Btns, medScraps,
+      xpGrid). (The xp task's
+      BORDER settled batch 66,
+      taken 1303/1304; the tray
+      dot's BORDER settled batch
+      67, taken 1321/1322; the
+      tray's LEFT RULE settled
+      batch 67, taken 1333/1334 —
+      all different channels from
+      the grounds.)
+
+  24. Batch 62's kills stand: the
+      hero kicker ground, the gloss
+      stat ground, the source
+      sec-title box-shadow
+      judgment. Scope settlements
+      stand: the fallout door .btn
+      text-shadow inside batch 57's
+      closure; batch 54's tank-hint
+      box-shadow kill re-drawn to
+      wrap-engaged states (the
+      held-out pair 1239/1240 and
+      the border pair 1243/1244
+      stand under their guards).
+      (The source sec-title's
+      BORDER settled batch 66,
+      taken 1309/1310 — a different
+      channel from both its
+      box-shadow kill and its
+      batch-65 ink kill.)
+
+  25. Batch 63's kill stands: the
+      w95-b text-shadow
+      (pseudo-glyph phantom). (Its
+      INK closed batch 66 as
+      no-seat — the same phantom
+      posture, a different
+      channel.)
+
+  26. Batch 64's kills stand: the
+      btn-yellow inks and the
+      pip-row name/no inks (floor
+      inks) — the pip-row kill
+      covers the SELECTED rows'
+      seats; the unselected rows'
+      name ink, a different seat
+      riding the row's colour, is
+      taken batch 65 (1297/1298).
+      (The rows' SEPARATOR settled
+      batch 66, taken 1319/1320,
+      and the source rows' RULE
+      settled batch 67, taken
+      1325/1326 — different
+      channels. The btn-yellows'
+      FRAMES settled batch 67,
+      taken 1327–1330 — a different
+      channel from their ink kill.)
+
+  27. Batch 65's kills stand: the
+      doors h2 a ink, the doors .no
+      ink, the xp tab ink (the
+      PRESSED tab's seat; the
+      unpressed tabs' ink is batch
+      66's kill, a different seat),
+      the source row name ink, the
+      source sec-title ink, the
+      teletext term p ink, the xp
+      name ink, the xp start ink,
+      the doors body p ink (all
+      floor inks).
+
+  28. Batch 66's kills and
+      closures stand: the
+      unpressed xp tab ink, the xp
+      task ink, the hero kicker
+      press rung, the gloss stat b
+      ink (all floor inks); the
+      xp-b ink, the w95-b ink, the
+      five pip container colours
+      and the teletext li colour
+      (all no-seat closures). (The
+      xp-b caption RIMS settled
+      batch 67, taken 1335/1336 —
+      a different channel from the
+      xp-b ink closure.)
+
+  29. Batch 67's kills and
+      closures stand (above): the
+      xp sec-note ink (floor ink);
+      the twenty-four no-seat
+      container colours; the tray
+      full-border scope settlement
+      (batch 50's kill re-drawn to
+      the phantom scope).
+
+  30. Lived checks remain Darek's:
+      true 390px widths, real mouse
+      sweeps, press feel, the swap
+      flash's feel on a real click,
+      live deck behaviour.
