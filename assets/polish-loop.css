@@ -21152,3 +21152,296 @@ body.t-gloss .era-news:hover .screed .big{padding-bottom:10px}
    12px while the hand is down on the
    band, on the press shape. */
 body.t-gloss .era-news:active .screed .big{padding-bottom:12px}
+
+/* ===== PASS 1641 — the pip rows' boxes deepen from the top on band hover =====
+   Batch 83, queue item 3: the padding
+   channel's remainder, side by side per
+   family. probe83 held the rows' top
+   padding flat at 10px through every
+   band state beside their left pair at
+   1621/1622 on the same row-held-out
+   shapes; probe83b's simulation (10px
+   to 14px) grew the row's own box by
+   exactly the press step and the device
+   grew with it, scrollHeight equal to
+   clientHeight. A +2px step on the
+   hover shape. Clock restated with
+   padding-top .15s on the row's owning
+   shape, its computed union rewritten
+   in full. The line already sits on
+   the RM kill list. */
+body.t-gloss .era-fallout .pip-row{transition:background .12s steps(2,end),color .12s steps(2,end),box-shadow .15s ease,border-bottom-color .15s ease,line-height .15s ease,padding-left .15s ease,padding-top .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-row:not(:hover){padding-top:12px}
+
+/* ===== PASS 1642 — the pip rows' boxes deepen further from the top at the band press =====
+   Pass 1641's press step: padding-top
+   14px while the hand is down on the
+   band, on the press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-row:not(:hover):not(:active){padding-top:14px}
+
+/* ===== PASS 1643 — the pip rows' boxes deepen from the bottom on band hover =====
+   probe83 held the rows' bottom
+   padding flat at 10px through every
+   band state on the same shapes;
+   probe83b's simulation (10px to
+   14px) grew the row's own box by
+   exactly the press step, the device
+   growing with it, scrollHeight equal
+   to clientHeight. (The rows' right
+   padding closes this batch on the
+   no-effect mechanism: the simulation
+   at 16px moved no glyph and grew no
+   box — the row's width is container-
+   fixed and its flex content is left-
+   anchored, so the right side has no
+   visible step to price.) A +2px step
+   on the hover shape. Clock restated
+   with padding-bottom .15s on the
+   owning shape, its computed union
+   rewritten in full. */
+body.t-gloss .era-fallout .pip-row{transition:background .12s steps(2,end),color .12s steps(2,end),box-shadow .15s ease,border-bottom-color .15s ease,line-height .15s ease,padding-left .15s ease,padding-top .15s ease,padding-bottom .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-row:not(:hover){padding-bottom:12px}
+
+/* ===== PASS 1644 — the pip rows' boxes deepen further from the bottom at the band press =====
+   Pass 1643's press step: padding-bottom
+   14px while the hand is down on the
+   band, on the press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-row:not(:hover):not(:active){padding-bottom:14px}
+
+/* ===== PASS 1645 — the session rows' boxes deepen from the top on band hover =====
+   probe83 held the session rows' top
+   padding flat at 7px through every
+   band state on the visible generated
+   row in the DATA pane, beside their
+   bottom pair at 1635/1636 on the
+   same row-held-out shapes; probe83b's
+   simulation (7px to 11px) grew the
+   row's own box by exactly the press
+   step and the device grew with it,
+   scrollHeight equal to clientHeight.
+   (The rows' right padding closes on
+   the same no-effect mechanism as the
+   pip rows'.) A +2px step on the
+   hover shape. Clock restated with
+   padding-top .18s on the owning
+   shape, its computed union rewritten
+   in full. The line already sits on
+   the RM kill list. */
+body.t-gloss .era-fallout .pip-session-row{transition:background-color .12s steps(2,end),color .15s ease,text-shadow .15s ease,filter .15s ease,letter-spacing .18s ease,word-spacing .18s ease,line-height .18s ease,text-indent .18s ease,padding-bottom .18s ease,padding-top .18s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-session-row:not(:hover){padding-top:9px}
+
+/* ===== PASS 1646 — the session rows' boxes deepen further from the top at the band press =====
+   Pass 1645's press step: padding-top
+   11px while the hand is down on the
+   band, on the press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-session-row:not(:hover):not(:active){padding-top:11px}
+
+/* ===== PASS 1647 — the tank hint's box deepens from the top on band hover =====
+   probe83 held the hint's top padding
+   flat at 3px through rest, band
+   hover and band press on the
+   wrap-unhovered reads, beside its
+   left pair at 1637/1638 on the same
+   shapes; probe83b's simulation (3px
+   to 7px) grew the hint's own box by
+   exactly the press step, nothing
+   clipped. A +2px step on the hover
+   shape. Clock restated with
+   padding-top .3s on the hint's
+   owning shape, its computed union
+   rewritten in full. The line already
+   sits on the RM kill list. */
+.tank-hint{transition:background .3s ease,border-color .45s ease,color .3s ease,opacity .3s ease,letter-spacing .3s ease,filter .3s ease,box-shadow .3s ease,word-spacing .3s ease,text-indent .3s ease,padding-left .3s ease,padding-top .3s ease}
+body.t-gloss .era-aero:hover .tank-wrap:not(:hover) .tank-hint{padding-top:5px}
+
+/* ===== PASS 1648 — the tank hint's box deepens further from the top at the band press =====
+   Pass 1647's press step: padding-top
+   7px while the hand is down on the
+   band, on 1638's press shape. */
+body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active) .tank-hint{padding-top:7px}
+
+/* ===== PASS 1649 — the tank hint's box deepens from the bottom on band hover =====
+   probe83 held the hint's bottom
+   padding flat at 4px through every
+   band state on the same shapes;
+   probe83b's simulation (4px to 8px)
+   grew the hint's own box by exactly
+   the press step. A +2px step on the
+   hover shape. Clock restated with
+   padding-bottom .3s on the owning
+   shape, its computed union rewritten
+   in full. */
+.tank-hint{transition:background .3s ease,border-color .45s ease,color .3s ease,opacity .3s ease,letter-spacing .3s ease,filter .3s ease,box-shadow .3s ease,word-spacing .3s ease,text-indent .3s ease,padding-left .3s ease,padding-top .3s ease,padding-bottom .3s ease}
+body.t-gloss .era-aero:hover .tank-wrap:not(:hover) .tank-hint{padding-bottom:6px}
+
+/* ===== PASS 1650 — the tank hint's box deepens further from the bottom at the band press =====
+   Pass 1649's press step: padding-bottom
+   8px while the hand is down on the
+   band, on the press shape. */
+body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active) .tank-hint{padding-bottom:8px}
+
+/* ===== PASS 1651 — the tank hint's box widens to the right on band hover =====
+   probe83 held the hint's right
+   padding flat at 11px through every
+   band state on the same shapes;
+   probe83b's simulation (11px to
+   15px) grew the hint's shrink-to-fit
+   box by exactly the press step in
+   width — the one right-padding take
+   in the remainder, priced on the
+   box-growth read (the container-
+   fixed families' right sides moved
+   nothing and close this batch). A
+   +2px step on the hover shape. Clock
+   restated with padding-right .3s on
+   the owning shape, its computed
+   union rewritten in full. */
+.tank-hint{transition:background .3s ease,border-color .45s ease,color .3s ease,opacity .3s ease,letter-spacing .3s ease,filter .3s ease,box-shadow .3s ease,word-spacing .3s ease,text-indent .3s ease,padding-left .3s ease,padding-top .3s ease,padding-bottom .3s ease,padding-right .3s ease}
+body.t-gloss .era-aero:hover .tank-wrap:not(:hover) .tank-hint{padding-right:13px}
+
+/* ===== PASS 1652 — the tank hint's box widens further to the right at the band press =====
+   Pass 1651's press step: padding-right
+   15px while the hand is down on the
+   band, on the press shape. */
+body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active) .tank-hint{padding-right:15px}
+
+/* ===== PASS 1653 — the pane titles' boxes deepen from the top on band hover =====
+   probe83 held the pane titles' top
+   padding flat at 0px through every
+   band state beside their bottom pair
+   at 1633/1634 on the same unguarded
+   shapes; probe83b's simulation (0px
+   to 4px) grew the title's own box by
+   exactly the press step and the
+   device grew with it, scrollHeight
+   equal to clientHeight. (The titles'
+   right padding closes on the
+   no-effect mechanism: no glyph moved
+   and no box grew at the press step.)
+   A +2px step on the hover shape.
+   Clock restated with padding-top
+   .18s on the owning shape, its
+   computed union rewritten in full.
+   The line already sits on the RM
+   kill list. */
+body.t-gloss .era-fallout .pip-pane-title{transition:color .15s ease,text-shadow .15s ease,letter-spacing .18s ease,filter .15s ease,background-color .15s ease,word-spacing .18s ease,line-height .18s ease,text-indent .18s ease,padding-bottom .18s ease,padding-top .18s ease}
+body.t-gloss .era-fallout:hover .pip-pane-title{padding-top:2px}
+
+/* ===== PASS 1654 — the pane titles' boxes deepen further from the top at the band press =====
+   Pass 1653's press step: padding-top
+   4px while the hand is down on the
+   band, on the press shape. */
+body.t-gloss .era-fallout:active .pip-pane-title{padding-top:4px}
+
+/* ===== PASS 1655 — the pane titles' content steps in on band hover =====
+   The titles' left padding rests at
+   0px, and the line already carries
+   a text-indent pair (1601/1602), so
+   the pair is priced on the COMPOUND
+   first-line shift before drafting:
+   probe83b's compound simulation
+   (indent 4px plus padding 4px, the
+   press values, transitions disabled
+   in the injection so the indent's
+   own clock could not hide it mid-
+   flight) moved the title's only
+   line by exactly 8px — the two
+   channels add on the first line,
+   the priced quantity — with no
+   device overflow. The pair therefore
+   states the padding step (+2px /
+   +4px) and the log records the
+   compound (4px at hover, 8px at
+   press). A +2px step on the hover
+   shape. Clock restated with
+   padding-left .18s on the owning
+   shape, its computed union rewritten
+   in full. */
+body.t-gloss .era-fallout .pip-pane-title{transition:color .15s ease,text-shadow .15s ease,letter-spacing .18s ease,filter .15s ease,background-color .15s ease,word-spacing .18s ease,line-height .18s ease,text-indent .18s ease,padding-bottom .18s ease,padding-top .18s ease,padding-left .18s ease}
+body.t-gloss .era-fallout:hover .pip-pane-title{padding-left:2px}
+
+/* ===== PASS 1656 — the pane titles' content steps further at the band press =====
+   Pass 1655's press step: padding-left
+   4px while the hand is down on the
+   band, on the press shape (compound
+   first-line shift 8px, priced at
+   1655). */
+body.t-gloss .era-fallout:active .pip-pane-title{padding-left:4px}
+
+/* ===== PASS 1657 — the readout text's content steps in on band hover =====
+   The readout text's left padding
+   rests at 0px on the visible STAT
+   instance, and the line already
+   carries its text-indent pair at
+   1623/1624, so the compound is
+   priced first: probe83b's compound
+   simulation moved the first line by
+   exactly 8px at the press values
+   while the following lines moved
+   exactly 4px — indent plus padding
+   on the first line, the uniform
+   padding step under it — with no
+   device overflow and no rewrap (the
+   box height held). A +2px padding
+   step on the hover shape (compound
+   first-line shift 4px). Clock
+   restated with padding-left .15s on
+   the owning shape, its computed
+   union rewritten in full. The line
+   already sits on the RM kill list. */
+body.t-gloss .era-fallout .pip-readout-text{transition:color .15s ease,text-shadow .15s ease,filter .15s ease,word-spacing .15s ease,line-height .15s ease,text-indent .15s ease,padding-left .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-readout-text{padding-left:2px}
+
+/* ===== PASS 1658 — the readout text's content steps further at the band press =====
+   Pass 1657's press step: padding-left
+   4px while the hand is down on the
+   band, on the press shape (compound
+   first-line shift 8px, priced at
+   1657). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-readout-text{padding-left:4px}
+
+/* ===== PASS 1659 — the detail door lines' content steps in on band hover =====
+   The detail lines' left padding
+   rests at 0px, proven on the VISIBLE
+   instance, and the lines already
+   carry their text-indent pair at
+   1625/1626, so the compound is
+   priced first: probe83b's compound
+   simulation moved the visible
+   line's first line by exactly 8px
+   at the press values while its
+   following lines moved exactly 4px,
+   no device overflow, no rewrap. A
+   +2px padding step on the hover
+   shape (compound first-line shift
+   4px). Clock restated with
+   padding-left .15s on the owning
+   shape, its computed union rewritten
+   in full. The line already sits on
+   the RM kill list. Batch 83 closes
+   here: the padding remainder is
+   taken on ten pairs in queue order,
+   the container-fixed right paddings
+   close on the no-effect mechanism
+   (the tank hint's shrink-to-fit
+   right side is the exception, taken
+   at 1651/1652), and the remaining
+   compound left paddings (the entry
+   lines, the scrap copy, the card
+   lines, the session rows) plus the
+   screed headline's top and left
+   sides — all compound- or plain-
+   priced by probe83b — carry to the
+   batch-84 queue. Queue items 1, 2
+   and 4 stay census-only in the
+   batch section. */
+body.t-gloss .era-fallout .pip-detail .door p{transition:color .15s ease,text-shadow .15s ease,filter .15s ease,word-spacing .15s ease,line-height .15s ease,text-indent .15s ease,padding-left .15s ease}
+body.t-gloss .era-fallout:hover .door:not(:hover) p{padding-left:2px}
+
+/* ===== PASS 1660 — the detail door lines' content steps further at the band press =====
+   Pass 1659's press step: padding-left
+   4px while the hand is down on the
+   band, on the press shape (compound
+   first-line shift 8px, priced at
+   1659). */
+body.t-gloss .era-fallout:active .door:not(:hover) p{padding-left:4px}
