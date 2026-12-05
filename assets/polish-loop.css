@@ -17346,3 +17346,295 @@ body.t-gloss .era-xp:hover .card:not(:hover) .qv{background-color:rgb(233,244,25
    die as judgment kills on their mechanism
    reads. */
 body.t-gloss .era-xp:active .card:not(:hover):not(:active) .qv{background-color:rgb(226,239,252)}
+
+/* ===== PASS 1381 — the session rows open on band hover =====
+   Batch 70 census take, priced batch 69 and held
+   for slate space. Probe69c + diag70: the session
+   rows' letter-spacing holds 1px flat through
+   both band states while their ink, glow and
+   breath pairs step (9771/9790/12461), on a proven
+   own text seat ("03:56 — Home", no children).
+   A small tracking pair in the entry-lines
+   register: 1.15px as the band wakes. Clock
+   restated with letter-spacing .18s on 12460's
+   shape, its computed union rewritten in full.
+   The rows already sit on the RM kill list.
+   Their box-shadow stays closed (batch 69). */
+body.t-gloss .era-fallout .pip-session-row{transition:background-color .12s steps(2,end),color .15s ease,text-shadow .15s ease,filter .15s ease,letter-spacing .18s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-session-row:not(:hover){letter-spacing:1.15px}
+
+/* ===== PASS 1382 — the session rows open further at the band press =====
+   Pass 1381's press step: 1.3px while the hand is
+   down on the band, on 12468's press shape with
+   both row guards counted. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-session-row:not(:hover):not(:active){letter-spacing:1.3px}
+
+/* ===== PASS 1383 — the entry call opens on band hover =====
+   Batch 70 census take, priced batch 69 and held
+   for slate space. Probe69e: the entry cta's
+   letter-spacing holds 0.5px flat through both
+   band states AND both own states (own reads
+   asserted in-sample) on its own text seat,
+   while its filter, shadow, ground, ink and
+   frame pairs step. The btn family's tracking
+   register (the door btn's .26 to .4 to .55):
+   .65px as the band wakes, on 15824's
+   device-held-out shape. Clock restated with
+   letter-spacing .18s on 16007's shape, its
+   computed union rewritten in full. The button
+   already sits on the RM kill list. Its
+   text-shadow stays killed (batch 57, both
+   instances named) — a different channel. */
+body.t-gloss .era-fallout .pip-entry-cta .btn{transition:transform .16s ease,box-shadow .16s ease,filter .15s ease,background-color .2s ease,color .15s ease,border-color .15s ease,letter-spacing .18s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) .pip-entry-cta .btn{letter-spacing:.65px}
+
+/* ===== PASS 1384 — the entry call opens further at the band press =====
+   Pass 1383's press step: .8px while the hand is
+   down on the band, on 15832's press shape with
+   the entry's :not(:active) counted. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) .pip-entry-cta .btn{letter-spacing:.8px}
+
+/* ===== PASS 1385 — the artwork's rule deepens on band hover =====
+   Batch 70 census take, priced on probe70's
+   per-side construction read: the card art
+   link's only real border is a 2px bottom rule
+   at rgb(156,200,228) (the other sides read
+   0px and merely mirror its ink), flat through
+   both band states and — probe70b, own reads
+   asserted in-sample — through its own hover
+   and press, while its filter and shadow pairs
+   step (1019/1033). The channel split applies:
+   only the bottom side paints. Steps deepen
+   the rule toward the link's own ink register
+   rgb(11,95,165): rgb(133,183,219) as the band
+   wakes (luminance travel 0.1001 against the
+   rest rule). Clock restated with
+   border-bottom-color .18s on 12314's shape,
+   its computed union rewritten in full. The
+   link already sits on the RM kill list. */
+body.t-gloss .era-xp .card .art{transition:filter .18s ease,box-shadow .18s ease,border-bottom-color .18s ease}
+body.t-gloss .era-xp:hover .card:not(:hover) .art{border-bottom-color:rgb(133,183,219)}
+
+/* ===== PASS 1386 — the artwork's rule deepens further at the band press =====
+   Pass 1385's press step: rgb(110,165,207) while
+   the hand is down on the band (rung travel
+   0.0924, total 0.1925), on 1034's press shape
+   with both card guards counted. */
+body.t-gloss .era-xp:active .card:not(:hover):not(:active) .art{border-bottom-color:rgb(110,165,207)}
+
+/* ===== PASS 1387 — the big line's rule lifts on band hover =====
+   Batch 70 census take, priced on probe70's
+   per-side construction read: the screed's big
+   line carries a real 1px bottom rule at
+   rgb(34,34,34) (its other sides 0px), flat
+   through both band states while its ink,
+   tracking, glow, filter and ground pairs step.
+   The channel split applies: only the bottom
+   side paints. Steps follow the brutal frame's
+   ink-lift register: rgb(60,60,60) as the band
+   wakes (luminance travel 0.0292 against the
+   rule's rest, above the thinnest taken margin
+   0.0143). Clock restated with
+   border-bottom-color .18s on 14756's shape,
+   its computed union rewritten in full. The
+   line already sits on the RM kill list. Its
+   box-shadow stays closed (leaf discipline,
+   batch 69's news-title judgment's kin). */
+body.t-gloss .era-news .screed .big{transition:color .25s ease,letter-spacing .18s ease,text-shadow .18s ease,filter .18s ease,background-color .18s ease,border-bottom-color .18s ease}
+body.t-gloss .era-news:hover .screed .big{border-bottom-color:rgb(60,60,60)}
+
+/* ===== PASS 1388 — the big line's rule lifts further at the band press =====
+   Pass 1387's press step: rgb(86,86,86) while
+   the hand is down on the band (rung travel
+   0.0479, total 0.0771), on 14764's plain band
+   shape its ground pair uses. */
+body.t-gloss .era-news:active .screed .big{border-bottom-color:rgb(86,86,86)}
+
+/* ===== PASS 1389 — the session rows take the wash on band hover =====
+   Batch 70 census take. Diag70 + probe70: the
+   session rows' ground holds transparent
+   through both band states while their sibling
+   surfaces in the same pane — the session log
+   (1361/1362) and the session panel — step
+   theirs; the rows' own hover ground
+   (rgba(125,255,138,.08), pass at 4428) is a
+   different state's furniture, guarded out on
+   both rungs. The band rungs give the rows the
+   log's own wash at band scale: the .04
+   composite over the log ground rgb(13,24,13)
+   is rgb(17,33,18), the log pair's first step
+   in all but a point of green. No clock
+   restate: 1381's restated row clock already
+   carries background-color (its steps(2) snap
+   is the rows' own idiom). AA: the rows' ink
+   rgb(169,232,174) holds 11.87:1 on the washed
+   ground. The rows already sit on the RM
+   kill list. */
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-session-row:not(:hover){background-color:rgba(125,255,138,.04)}
+
+/* ===== PASS 1390 — the session rows take more wash at the band press =====
+   Pass 1389's press step: rgba(125,255,138,.07)
+   while the hand is down on the band (composite
+   rgb(21,40,22) over the same ground, the log
+   pair's press register; the ink holds 11.02:1),
+   on 1382's press shape with both row guards
+   counted — still under the rows' own press
+   ground (.16), which keeps the last word on
+   the row itself. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-session-row:not(:hover):not(:active){background-color:rgba(125,255,138,.07)}
+
+/* ===== PASS 1391 — the card badge brightens on band hover =====
+   Batch 70 census take. Probe70: the badge's
+   filter holds none through both band states
+   while its ground, frame, ink, glow, tracking
+   and shadow pairs step; probe70b proves it
+   flat at the badge's own hover and press too
+   (centre-point reads, asserted in-sample) —
+   the channel is unowned at every state, and
+   the badge is a leaf chip (its only child is
+   the live dot's ::before pulse, which owns
+   opacity, not filter), so no compounding.
+   Steps are the device leaves' register:
+   brightness 1.06 as the band wakes (the green
+   ink's luminance travel 0.021, above the
+   floor). Clock restated with filter .18s on
+   16253's shape, its computed union rewritten
+   in full. The badge already sits on the RM
+   kill list. */
+body.t-gloss .era-xp .card .badge{transition:transform .18s ease,box-shadow .18s ease,color .18s ease,letter-spacing .18s ease,text-shadow .18s ease,background-color .18s ease,border-color .18s ease,filter .18s ease}
+body.t-gloss .era-xp:hover .card:not(:hover) .badge{filter:brightness(1.06)}
+
+/* ===== PASS 1392 — the card badge brightens further at the band press =====
+   Pass 1391's press step: brightness 1.1 while
+   the hand is down on the band, on 1166's press
+   shape with both card guards counted. */
+body.t-gloss .era-xp:active .card:not(:hover):not(:active) .badge{filter:brightness(1.1)}
+
+/* ===== PASS 1393 — the ghost button lifts on band hover =====
+   Batch 70 census take. Probe70: the ghost
+   button's transform holds none through both
+   band states while every other channel on it
+   steps (border, glow, filter, ground, ink).
+   Its own states own the geometry — hover
+   lifts 1px (pass 5), press settles 1px (163),
+   focus carries its ring — so the band rungs
+   take the gesture at band scale with both
+   guards counted, the reroll idiom: a 1px lift
+   as the band wakes, on 13630's shape. No clock
+   restate: 7389's union already carries
+   transform .16s. The button already sits on
+   the RM kill list. */
+body.t-gloss .era-news:hover .btn-ghost:not(:hover){transform:translateY(-1px)}
+
+/* ===== PASS 1394 — the ghost button settles at the band press =====
+   Pass 1393's press step: the lift settles to
+   translateY(1px) while the hand is down on
+   the band — 163's own press geometry at band
+   scale, still short of the generic press
+   (2px) the button itself takes — on 13638's
+   press shape with both guards counted. */
+body.t-gloss .era-news:active .btn-ghost:not(:hover):not(:active){transform:translateY(1px)}
+
+/* ===== PASS 1395 — the detail doors' phosphor shade wakes on band hover =====
+   Batch 70 census take, priced on probe70's
+   construction read + its 20-sample series:
+   the detail doors' rest shadow is a single
+   inset shade, rgba(0,0,0,.7) 0 0 30px, constant
+   across the series and through both band
+   states (the doors' alive-glow cycle animates
+   opacity only, alive.css:12 — the channel is
+   separated from the cycle by the series
+   proof). Pass 15's own-hover stack already
+   carries the phosphor layer (inset 0 0 44px
+   rgba(46,120,46,.4)) beside the same shade;
+   the band rungs wake that layer at band scale
+   with the door held out: the shade kept, the
+   glow at .25 as the band wakes (composite
+   travel 0.0205 over the door ground
+   rgb(16,28,16)). An alpha deepening of the
+   black shade itself was priced and died on
+   the floor (travel 0.0005 over the near-black
+   ground — the tray dots' shade precedent does
+   not transfer to a ground this dark). Both
+   rungs carry !important over pass3.css:456's
+   face lock (the pass-989 pattern, 1141's
+   ground pair over the same lock). No
+   clock restate: 13720's clock already carries
+   box-shadow .25s. The doors already sit on
+   the RM kill list; their filter stays killed
+   (batch 49). */
+body.t-gloss .era-fallout:hover .door:not(:hover){box-shadow:inset 0 0 30px rgba(0,0,0,.7),inset 0 0 44px rgba(46,120,46,.25)!important}
+
+/* ===== PASS 1396 — the detail doors' phosphor shade wakes further at the band press =====
+   Pass 1395's press step: the glow at .35 while
+   the hand is down on the band, still short of
+   pass 15's own-hover .4, on 1142's press shape
+   (the door held out of hover on both rungs,
+   guard count matched before writing). */
+body.t-gloss .era-fallout:active .door:not(:hover){box-shadow:inset 0 0 30px rgba(0,0,0,.7),inset 0 0 44px rgba(46,120,46,.35)!important}
+
+/* ===== PASS 1397 — the yellow button lifts on band hover =====
+   Batch 70 census take, the ghost button's
+   slate-mate. Probe70: the news yellow button's
+   transform holds none through both band
+   states while its frame, filter, tracking,
+   glow and shadow pairs step. Its own states
+   own the geometry (pass 5's lift and press,
+   6453's focus lift), guarded out on both
+   rungs: a 1px lift as the band wakes, on
+   16572's shape. No clock restate: 16571's
+   union already carries transform .16s. The
+   button already sits on the RM kill list.
+   Its medieval twin is left to the batch-71
+   queue, priced on this same read. */
+body.t-gloss .era-news:hover .btn-yellow:not(:hover){transform:translateY(-1px)}
+
+/* ===== PASS 1398 — the yellow button settles at the band press =====
+   Pass 1397's press step: translateY(1px) while
+   the hand is down on the band (band scale,
+   short of pass 5's own 2px press), on 16578's
+   press shape with both guards counted. */
+body.t-gloss .era-news:active .btn-yellow:not(:hover):not(:active){transform:translateY(1px)}
+
+/* ===== PASS 1399 — the readout's scanlines tighten on band hover =====
+   Batch 70 census take, priced on probe70's
+   extended read: the source readout's
+   background-size holds 100% 15px through both
+   band states — the pitch of its scanline
+   gradient — while its ground, frame and
+   shadow pairs step (its filter stays killed,
+   batch 57; its box-shadow stays closed). The
+   pitch is the readout's CRT register, a real
+   channel with no other owner: the lines
+   tighten to 100% 13px as the band wakes, on
+   1307's shape (the readout held out of its
+   own hover, so the rows' own states keep
+   their word). Clock restated with
+   background-size .3s on 16279's shape, its
+   computed union rewritten in full. The
+   readout already sits on the RM kill list. */
+body.t-gloss .era-source .readout{transition:box-shadow .3s ease,background-color .3s ease,border-color .3s ease,background-size .3s ease}
+body.t-gloss .era-source:hover .readout:not(:hover){background-size:100% 13px}
+
+/* ===== PASS 1400 — the readout's scanlines tighten further at the band press =====
+   Pass 1399's press step: 100% 11px while the
+   hand is down on the band, on 1308's press
+   shape with both readout guards counted.
+   Batch 70 closes: ten pairs land (the session
+   rows' tracking and wash, the entry call's
+   tracking, the artwork's rule, the big line's
+   rule, the badge's light, the ghost button's
+   lift, the detail doors' phosphor shade, the
+   yellow button's lift, the readout's
+   scanlines); the queue's two priced tracking
+   pairs are taken in full, and the remaining
+   census flats close in the log on their
+   mechanism reads (the rubber stamp's ground
+   under its stepping filter, the counter
+   strip's ::after ground under its blink, the
+   tank wrap's shadow under its documented
+   suppression, the leaf box-shadow discipline
+   extended to the row/readout/entry children,
+   the container inheritance and compounding
+   kills). */
+body.t-gloss .era-source:active .readout:not(:hover):not(:active){background-size:100% 11px}
