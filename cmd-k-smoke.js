@@ -66,8 +66,8 @@ const server = http.createServer((req, res) => {
   /* home: glass skin, default list, query, keyboard nav, Esc + focus return */
   await page.goto(origin + "/index.html", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => !!window.__cmdk, { timeout: 8000 });
-  check("home: header trigger present", await page.$eval(".kit-top nav", el => !!el.querySelector(".cmdk-trigger")).catch(() => false));
-  await page.$eval(".kit-top nav .cmdk-trigger", el => el.focus());
+  check("home: no visible ⌘K trigger rendered (removed 2026-12-05)", await page.evaluate(() => !document.querySelector(".cmdk-trigger")));
+  await page.$eval(".kit-top nav a", el => el.focus());
   await openPalette();
   check("home: veil skin is glass", await page.$eval(".cmdk-veil", el => el.className.includes("cmdk-skin-glass")));
   await page.waitForFunction(() => document.querySelectorAll(".cmdk-opt").length >= 20, { timeout: 5000 });
@@ -92,11 +92,11 @@ const server = http.createServer((req, res) => {
   await page.waitForFunction(() => location.pathname.endsWith("/cds.html"), { timeout: 20000 });
   check("work page: album Enter jumps to cds.html (CD room)", true);
 
-  /* notes: win95 skin + trigger in the kit nav + focus trap + Esc return */
+  /* notes: win95 skin + no nav trigger + focus trap + Esc return */
   await page.goto(origin + "/notes.html", { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => !!window.__cmdk, { timeout: 8000 });
-  check("notes: nav trigger present", await page.$eval(".site-nav .nav-links", el => !!el.querySelector(".cmdk-trigger")).catch(() => false));
-  await page.$eval(".site-nav .nav-links .cmdk-trigger", el => el.focus());
+  check("notes: no visible ⌘K trigger rendered (removed 2026-12-05)", await page.evaluate(() => !document.querySelector(".cmdk-trigger")));
+  await page.$eval(".site-nav .nav-links a", el => el.focus());
   await openPalette();
   check("notes: veil skin is win95", await page.$eval(".cmdk-veil", el => el.className.includes("cmdk-skin-win95")));
   await page.keyboard.press("Tab");
@@ -106,8 +106,8 @@ const server = http.createServer((req, res) => {
   check("notes: Tab traps between input and close button", trap1.includes("cmdk-x") && trap2.includes("cmdk-input"), trap1 + " -> " + trap2);
   await page.keyboard.press("Escape");
   await page.waitForFunction(() => !window.__cmdk.isOpen(), { timeout: 3000 });
-  const returned = await page.evaluate(() => document.activeElement.className);
-  check("notes: Esc closes and focus returns to the trigger", returned.includes("cmdk-trigger"), returned);
+  const returned = await page.evaluate(() => document.activeElement === document.querySelector(".site-nav .nav-links a"));
+  check("notes: Esc closes and focus returns to the pre-open nav link", returned);
 
   /* contact: xbox skin */
   await page.goto(origin + "/contact.html", { waitUntil: "domcontentloaded" });

@@ -1,5 +1,6 @@
 /* Command palette (cmd-k pass). Keyboard-first site launcher:
-   Cmd+K / Ctrl+K (or the ⌘K trigger in the shared nav) opens one palette
+   Cmd+K / Ctrl+K opens one palette (keyboard only — no visible
+   trigger button, removed 2026-12-05 on Darek's order)
    that searches the SAME index the search page uses
    (assets/search-index.json, built by scripts/build-nav-search.js) plus
    the CD album entries that builder emits, and jumps: pages, sections,
@@ -20,7 +21,6 @@
   var page = path.split("/").pop() || "index.html";
   if (path.indexOf("/work/") !== -1) page = "work/" + page;
   var isWildClash = page === "work/wildclash.html";
-  var isHome = page === "index.html";
 
   /* ---------- era skin from the page's existing body class ---------- */
   var SKINS = { "t-forum": "win95", "t-xbox": "xbox", "t-imperial": "pipboy", "t-textbook": "psych" };
@@ -293,41 +293,6 @@
   }
   function isOpen() { return veil && !veil.hidden; }
 
-  /* ---------- trigger in the shared nav (same spots kit.js uses) ---------- */
-  function addTrigger() {
-    if (isWildClash) return; // link-only affordances there, by rule
-    var listEl = document.querySelector(".site-nav .nav-links, .kit-top nav");
-    if (listEl) {
-      if (listEl.querySelector(".cmdk-trigger")) return;
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "cmdk-trigger" + (listEl.classList.contains("nav-links") ? " nav-link" : "");
-      b.textContent = "⌘K";
-      b.title = "Jump anywhere (Ctrl+K)";
-      b.setAttribute("aria-label", "Open command palette");
-      b.addEventListener("click", open);
-      listEl.appendChild(b);
-      return;
-    }
-    if (isHome) {
-      var foot = document.querySelector("footer .term ul");
-      if (foot && !foot.querySelector(".cmdk-trigger")) {
-        var li = document.createElement("li");
-        var bold = document.createElement("b");
-        bold.textContent = "⌘K";
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "cmdk-trigger cmdk-foot-btn";
-        btn.textContent = "Jump anywhere";
-        btn.setAttribute("aria-label", "Open command palette");
-        btn.addEventListener("click", open);
-        li.appendChild(bold);
-        li.appendChild(btn);
-        foot.appendChild(li);
-      }
-    }
-  }
-
   /* ---------- global shortcut ---------- */
   document.addEventListener("keydown", function (e) {
     if ((e.metaKey || e.ctrlKey) && !e.altKey && (e.key === "k" || e.key === "K")) {
@@ -338,7 +303,6 @@
   });
 
   function init() {
-    addTrigger();
     if (!isWildClash) {
       // Warm the index in the background so the first open is instant.
       if (window.requestIdleCallback) requestIdleCallback(function () { loadIndex(); }, { timeout: 2500 });

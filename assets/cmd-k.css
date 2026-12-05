@@ -136,25 +136,6 @@
 }
 .cmdk-foot b { color: var(--cmdk-ink); font-weight: 600; }
 
-/* nav trigger (appended by cmd-k.js next to the SEARCH link) */
-.cmdk-trigger {
-  cursor: pointer;
-  font: inherit;
-  background: none;
-  border: 0;
-  color: inherit;
-  letter-spacing: 0.04em;
-}
-button.cmdk-foot-btn {
-  background: none;
-  border: 0;
-  padding: 0;
-  font: inherit;
-  color: inherit;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
 /* ---------- skin: Win95 (body.t-forum, the Field Notes) ---------- */
 .cmdk-skin-win95 {
   --cmdk-bg: rgba(0, 0, 64, 0.35);
