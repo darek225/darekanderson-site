@@ -67,7 +67,12 @@ selection-linkedin-1280, dashboard-390).
 
 ## Ship record
 
-- Branch `xbox-left`, commits below; merged to main and pushed.
-- Live-verify: production `contact.html` and
-  `assets/contact-xbox.css` fetched via Python requests after the
-  merge — see the addendum line appended at ship time.
+- Branch `xbox-left`, build commit `5860f05`; merged to main
+  (merge `ca201b6`, plus main-race re-merges) and pushed; the build
+  commit is an ancestor of origin/main `4213fa1` (main was moving
+  under concurrent lanes throughout the ship).
+- Live-verify (Python requests, Dec 5): production `contact.html`
+  contains `xb-mem` and no `xb-orb` markup; production
+  `assets/contact-xbox.css` contains the block rules and no orb
+  rules; `assets/contact-xbox-orb.js` returns 404. First poll still
+  served the old page; second poll verified — LIVE.
