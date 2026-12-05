@@ -17638,3 +17638,259 @@ body.t-gloss .era-source:hover .readout:not(:hover){background-size:100% 13px}
    the container inheritance and compounding
    kills). */
 body.t-gloss .era-source:active .readout:not(:hover):not(:active){background-size:100% 11px}
+
+/* ===== PASS 1401 — the study button lifts on band hover =====
+   Batch 71 queue item 3, priced batch 70 on the
+   news twin's read and confirmed in probe71:
+   the medieval btn-yellow's transform held none
+   through both band states while its frame,
+   filter, tracking, glow and shadow pairs step.
+   Its own states own the geometry (pass 5's
+   lift and press, 6453's focus lift), guarded
+   out on both rungs: a 1px lift as the band
+   wakes, on 16594's shape. No clock restate:
+   16593's union already carries transform .16s.
+   The button already sits on the RM kill list. */
+body.t-gloss .era-medieval:hover .btn-yellow:not(:hover){transform:translateY(-1px)}
+
+/* ===== PASS 1402 — the study button settles at the band press =====
+   Pass 1401's press step: translateY(1px) while
+   the hand is down on the band (band scale,
+   short of pass 5's own 2px press), on 16600's
+   press shape with both guards counted. */
+body.t-gloss .era-medieval:active .btn-yellow:not(:hover):not(:active){transform:translateY(1px)}
+
+/* ===== PASS 1403 — the window glyphs lift on band hover =====
+   Batch 71 census take. Probe71: the xp card's
+   three window glyphs (.xp-btns i — min, max,
+   close) held transform none through both band
+   states while their shadow and frame pairs
+   step (7502, 1335). The glyphs are bare boxes
+   with gradient faces and no text; the channel
+   has no other owner (the close glyph's own
+   press at 1485 is its own state, excluded by
+   the card guard — the band ground sits outside
+   the card). All three lift together 1px as the
+   band wakes, on the badge's shape. Clock
+   restated with transform .18s on 16686's
+   shape, its computed union rewritten in full.
+   The glyphs already sit on the RM kill list
+   (the .xp-btns i entry). */
+body.t-gloss .era-xp .card .xp-btns i{transition:box-shadow .18s ease,border-color .18s ease,transform .18s ease}
+body.t-gloss .era-xp:hover .card:not(:hover) .xp-btns i{transform:translateY(-1px)}
+
+/* ===== PASS 1404 — the window glyphs settle at the band press =====
+   Pass 1403's press step: translateY(1px) while
+   the hand is down on the band, on the press
+   shape with both card guards counted. */
+body.t-gloss .era-xp:active .card:not(:hover):not(:active) .xp-btns i{transform:translateY(1px)}
+
+/* ===== PASS 1405 — the open link lifts on band hover =====
+   Batch 71 census take. Probe71: the card's
+   .open link held transform none through both
+   band states while its ink, tracking, light
+   and glow pairs step. Its own states own the
+   X axis (pass 291's hover slide translateX(2px),
+   the card:active slide at 1672) — the band
+   rung takes the Y axis under both own guards:
+   a 1px lift as the band wakes, on the badge's
+   shape with the link's own hover held out.
+   No clock restate: its computed union already
+   carries transform .2s. The link already sits
+   on the RM kill list. */
+body.t-gloss .era-xp:hover .card:not(:hover) .open:not(:hover){transform:translateY(-1px)}
+
+/* ===== PASS 1406 — the open link settles at the band press =====
+   Pass 1405's press step: translateY(1px) while
+   the hand is down on the band, on the press
+   shape with all four guards counted. */
+body.t-gloss .era-xp:active .card:not(:hover):not(:active) .open:not(:hover):not(:active){transform:translateY(1px)}
+
+/* ===== PASS 1407 — the counter number brightens on band hover =====
+   Batch 71 census take. Diag71 + probe71: the
+   brutal cell's number (b) held filter none
+   through both band states while its ink
+   deepens (rgb(11,118,196) toward 9,104,174),
+   its glow blooms and its tracking tightens.
+   The channel is unowned at every state; the
+   number is a leaf glyph with no filtered
+   children. Priced on its rest ink over the
+   white cell ground: brightness 1.06 travels
+   the ink's luminance 0.025, the badge's taken
+   register (1391, 0.021). The number brightens
+   as the band wakes, on 8171's shape. Clock
+   restated with filter .18s on 6989's shape,
+   its computed union rewritten in full. The
+   number already sits on the RM kill list
+   (the .cell b entry). */
+body.t-gloss .era-brutal .cell b{transition:color .18s ease,text-shadow .2s ease,letter-spacing .18s ease,filter .18s ease}
+body.t-gloss .era-brutal:hover .cell:not(:hover) b{filter:brightness(1.06)}
+
+/* ===== PASS 1408 — the counter number brightens further at the band press =====
+   Pass 1407's press step: brightness 1.1 while
+   the hand is down on the band, on 8179's press
+   shape with both cell guards counted. */
+body.t-gloss .era-brutal:active .cell:not(:hover):not(:active) b{filter:brightness(1.1)}
+
+/* ===== PASS 1409 — the readout lifts on band hover =====
+   Batch 71 census take, priced on probe71b:
+   the source readout's transform held none
+   through both band states while its ground,
+   frame, shadow and scanline pairs step
+   (1399's pitch included). The channel has no
+   other owner — alive-crawly animates the
+   readout's background-position only, never
+   its transform (alive.css:21). The readout
+   is a box that owns its ground and frame:
+   a 1px lift as the band wakes, on 1399's
+   shape (the readout held out of its own
+   hover, so the rows' own states keep their
+   word). Clock restated with transform .3s
+   on 1399's shape, its computed union
+   rewritten in full. The readout already
+   sits on the RM kill list. (This pair stands
+   where a drafted .xp-b text-shadow pair was
+   pulled in proof: no .xp-b carries any text
+   — the glyphs are drawn ::before/::after
+   bars, pass3.css:752-760 — so the shade
+   would have painted nothing, a phantom.) */
+body.t-gloss .era-source .readout{transition:box-shadow .3s ease,background-color .3s ease,border-color .3s ease,background-size .3s ease,transform .3s ease}
+body.t-gloss .era-source:hover .readout:not(:hover){transform:translateY(-1px)}
+
+/* ===== PASS 1410 — the readout settles at the band press =====
+   Pass 1409's press step: translateY(1px) while
+   the hand is down on the band, on 1400's press
+   shape with both readout guards counted. */
+body.t-gloss .era-source:active .readout:not(:hover):not(:active){transform:translateY(1px)}
+
+/* ===== PASS 1411 — the footer badge lifts on band hover =====
+   Batch 71 census take. Probe71: the teletext
+   footer's badge held transform none through
+   both band states while its frame, shadow,
+   tracking, glow, light and ground pairs step
+   (8148 and family). The badge is a leaf chip
+   with no own transform state; a 1px lift as
+   the band wakes, on 8148's shape. No clock
+   restate: 15407's union already carries
+   transform .16s. The badge already sits on
+   the RM kill list. */
+body.t-gloss .era-teletext:hover .fbadge:not(:hover){transform:translateY(-1px)}
+
+/* ===== PASS 1412 — the footer badge settles at the band press =====
+   Pass 1411's press step: translateY(1px) while
+   the hand is down on the band, on 8157's press
+   shape with both guards counted. */
+body.t-gloss .era-teletext:active .fbadge:not(:hover):not(:active){transform:translateY(1px)}
+
+/* ===== PASS 1413 — the live badge lifts on band hover =====
+   Batch 71 census take. Probe71: the card's
+   live badge (.badge.live — the OPERATING
+   BUSINESS chip) held transform none through
+   both band states; every other channel steps
+   under the badge family's pairs (1391's light
+   included — the chip is a badge). The channel
+   is the one the badge family left: a 1px lift
+   as the band wakes, on 1391's shape. Its
+   ::before pulse owns the dot's scale (w2-pulse
+   animates the pseudo, not the chip). No clock
+   restate: 1391's restated badge union carries
+   transform .18s, and the chip matches it. The
+   chip dies under RM by the .badge entry. */
+body.t-gloss .era-xp:hover .card:not(:hover) .live{transform:translateY(-1px)}
+
+/* ===== PASS 1414 — the live badge settles at the band press =====
+   Pass 1413's press step: translateY(1px) while
+   the hand is down on the band, on the press
+   shape with both card guards counted. */
+body.t-gloss .era-xp:active .card:not(:hover):not(:active) .live{transform:translateY(1px)}
+
+/* ===== PASS 1415 — the artwork lifts on band hover =====
+   Batch 71 census take. Probe70's extended read
+   (re-verified diag71): the card artwork's
+   transform held none through both band states
+   while its light, shadow and rule pairs step
+   (1385's rule included). The art is a block
+   link with no own transform state — its own
+   hover is the card's, held out by the card
+   guard: a 1px lift as the band wakes, on
+   1385's shape. Clock restated with transform
+   .18s on 1385's shape, its computed union
+   rewritten in full. The artwork already sits
+   on the RM kill list. */
+body.t-gloss .era-xp .card .art{transition:filter .18s ease,box-shadow .18s ease,border-bottom-color .18s ease,transform .18s ease}
+body.t-gloss .era-xp:hover .card:not(:hover) .art{transform:translateY(-1px)}
+
+/* ===== PASS 1416 — the artwork settles at the band press =====
+   Pass 1415's press step: translateY(1px) while
+   the hand is down on the band, on 1386's press
+   shape with both card guards counted. */
+body.t-gloss .era-xp:active .card:not(:hover):not(:active) .art{transform:translateY(1px)}
+
+/* ===== PASS 1417 — the title bar takes its shade on band hover =====
+   Batch 71 census take. Diag71: the card title
+   bar's name (.xp-name, the strip that fills
+   .xp-bar) held box-shadow none through both
+   band states while its glow, tracking and
+   light pairs step and its parent's outer
+   shadow steps beside it (8727). The bar owns
+   its face — a gradient strip with its glyphs
+   on it — so the shade lands INSET, the door
+   pair's idiom (1395): inset 0 -7px 9px
+   rgba(0,25,80,.28) deepens the bar's lower
+   edge as the band wakes, on 8727's shape, a
+   layer distinct from the parent's outer cast.
+   Clock restated with box-shadow .18s on
+   12345's shape, its computed union rewritten
+   in full. The bar already sits on the RM
+   kill list. (Its ground stays a killed
+   gradient phantom, batch 60; its ink stays a
+   killed floor ink, batch 65 — other channels.) */
+body.t-gloss .era-xp .card .xp-name{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,box-shadow .18s ease}
+body.t-gloss .era-xp:hover .card:not(:hover) .xp-name{box-shadow:inset 0 -7px 9px rgba(0,25,80,.28)}
+
+/* ===== PASS 1418 — the title bar's shade deepens at the band press =====
+   Pass 1417's press step: the inset alpha to
+   .42 while the hand is down on the band, on
+   the press shape with both card guards
+   counted. */
+body.t-gloss .era-xp:active .card:not(:hover):not(:active) .xp-name{box-shadow:inset 0 -7px 9px rgba(0,25,80,.42)}
+
+/* ===== PASS 1419 — the counter cells lift on band hover =====
+   Batch 71 census take, priced on probe71b:
+   the brutal counter cells held transform none
+   through both band states while their ground,
+   ink, shadow and light pairs step — and their
+   clock already carries transform. The cells
+   are boxes that own their ground (white at
+   rest, warming at the band states): a 1px
+   lift as the band wakes, on 8385's shape with
+   the hovered cell held out. No clock restate:
+   the computed union already carries transform.
+   The cells already sit on the RM kill list,
+   b and span by their own entries. */
+body.t-gloss .era-brutal:hover .cell:not(:hover){transform:translateY(-1px)}
+
+/* ===== PASS 1420 — the counter cells settle at the band press =====
+   Pass 1419's press step: translateY(1px) while
+   the hand is down on the band, on the press
+   shape with both cell guards counted. Batch
+   71 closes: ten pairs land (the study button's
+   lift, the window glyphs' lift, the open
+   link's lift, the counter number's light, the
+   footer badge's
+   lift, the live badge's lift, the artwork's
+   lift, the title bar's shade, the counter
+   cells' lift, the readout's lift); queue item 3 is taken in full,
+   queue item 4 settles CLOSED on mechanism
+   evidence (the seat is the row's own-hover
+   orange at pass3.css:399, proven in probe71,
+   and passes 869/870 already paint the same
+   edge at band scale in the same hue — a
+   border-left band pair would double-paint
+   it), and the remaining census flats close
+   in the log on their mechanism reads (the xp
+   tab's light, the cell label's light, the
+   scraps' tilt, the phantom sizes, the session
+   wash, the entry light, the leaf box-shadow
+   discipline extended). */
+body.t-gloss .era-brutal:active .cell:not(:hover):not(:active){transform:translateY(1px)}
