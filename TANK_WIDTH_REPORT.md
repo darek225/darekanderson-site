@@ -85,4 +85,15 @@ section padding) — no regression.
 
 ## Ship record
 
-(appended after merge + production verification)
+- Fix commit `a6a5e6f` on branch `tank-width` (worktree
+  `~/workspace/darekanderson-site-wt/tank-width`), authored darek225.
+- Merged to main as `1acee63` (first push raced a sibling lane's merge and
+  was redone clean on the new tip; no conflicts — the change is confined
+  to `assets/tank-section.css`, the report, and `tank-width-captures/`).
+- The Vercel webhook missed the merge: 20 production polls over ~10 min
+  served the old CSS. One empty darek225 re-trigger commit (`bd4d008`)
+  landed it; production served the new rules on poll 2 after that.
+- Live verification (Python requests): production
+  `assets/tank-section.css` is **byte-identical** to the shipped file
+  (sha256 `a513afd09b88f13c7394cf115852309049efa489c9f7bb3ebbcd349f964a89c2`),
+  home page 200 with the sheet linked.
