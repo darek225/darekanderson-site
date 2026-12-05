@@ -20988,3 +20988,442 @@ grounds.
       sweeps, press feel, the swap
       flash's feel on a real click,
       live deck behaviour.
+
+## Batch 63 — passes 1241–1260
+
+Diag63, a fresh full census on diag62's
+selectors plus batch-63 extras (stamp63's
+per-side border + clock read, hint63's
+per-side border read, w95-63's stack +
+pseudo-glyph read, aa63's parent grounds),
+then probe63 (the scrap-p identity read),
+probe63b (CDP matched styles for the stamp)
+and after63. Every candidate was priced
+against the full kill ledger before
+drafting. All rig scripts and outputs are
+kept in ~/workspace/polish-b63/.
+
+Queue item 1 (pip-tab own-state filter)
+stayed census/judgment only, per the queue:
+batch 54's census stands; the pass-366
+layering stays the device owner's call —
+no pair written, none priced.
+
+Queue item 2 — the medieval stamp's ink:
+TAKEN (1241/1242). Diag63 holds the ink
+rgb(122,31,31) flat through both band
+states while its ground, border, shadow,
+glow and tracking pairs stepped, and the
+border's non-monotonic read is re-proven
+in after63 (rest 122 -> hover 146 -> press
+104). Direction settled: the border is the
+ring's frame channel, its hover lift is
+its own register and its press rung does
+deepen past rest; the ink follows the
+medieval ink family's monotonic deepening
+(scrap h3 1221/1222, entry-no 1223/1224),
+rgb(110,26,26) / rgb(94,20,20). AA 8.49:1
+/ 9.34:1 over the stepped ground wash on
+the scrap paper. One mechanism repair
+inside the pair: the plain rungs read
+flat in after63's first run, and
+probe63b's CDP matched styles named the
+cause — pass3.css:447 locks the ink at
+#7a1f1f!important. Both rungs now carry
+!important at higher specificity, the
+border pair's own precedent (10956), per
+the standing base-lock rule. Clock
+restated with color .18s added.
+
+Queue item 3 — the tank hint's
+border-color: TAKEN (1243/1244), on
+1239/1240's wrap-held-out shapes. Diag63
+holds rgba(255,255,255,.65) flat through
+both band states (wrap held out), and
+hint63's per-side read separates a real
+painted border — 1px solid on all four
+sides — under the flat shorthand (the
+batch-62 per-side method). Steps:
+rgba(255,255,255,.8) / rgba(255,255,255,
+.92), the press held under the wrap's own
+.95 flip so the two seats stay distinct.
+No clock restate: the computed clock
+already carries border-color .45s.
+
+Queue item 4 — the w95 button's
+text-shadow: KILLED, on the read the
+queue demanded. w95-63's stack read puts
+the element first at its own centre
+(I.w95-b over SPAN.w95-btns over P.no over
+DIV.door), and its label is not text: all
+nine .w95-b instances carry empty text
+content, and the min/max/close glyphs are
+painted pseudo-element boxes
+(pass3.css:941-947: ::after/::before bars
+with background #000; w95-63 re-reads the
+min glyph as a 6px black ::after box).
+Text-shadow paints text; there is no
+text node for it to reach, so the channel
+is a phantom by construction — the same
+class as the gradient phantoms, proven on
+construction, not on taste. after63
+asserts the channel none in all band
+states as a kill control, and the harness
+carries the standing negative check. The
+freed pair slot was filled from the
+census (the fbadge ink, 1245/1246).
+
+Seven further census takes land on the
+census's flat ink channels:
+
+- 1245/1246 — the teletext fbadge's ink
+  pair: rgb(82,109,125) deepens to
+  rgb(64,86,100) / rgb(48,66,78) over its
+  own stepped ground. AA 6.89:1 / 8.93:1.
+  Clock restated with color .16s.
+- 1247/1248 — the medieval sec-title's
+  ink pair: the scrap h3's exact steps
+  (1221/1222) on the plain band shape,
+  over its warmed ground (1157/1158).
+  AA 11.08:1 / 12.55:1. Clock restated
+  with color .18s.
+- 1249/1250 — the brutal cell b's ink
+  pair: the entry-no's exact steps
+  (1223/1224) on the cell held-out
+  shapes, over the cells' ground pair
+  (1191/1192). AA 5.16:1 / 5.70:1. No
+  clock restate (color .18s carried).
+- 1251/1252 — the pip-readout-head's ink
+  pair: the sb-name's exact amber steps
+  (1225/1226) on the device held-out
+  shape. AA 10.13:1 / 10.67:1 over its
+  stepped ground. Clock restated with
+  color .15s. (The batch-61 label-ground
+  kill covers grounds inside treated
+  heads; this is the head's own ink, a
+  different channel, and its ground pair
+  was taken at 1151/1152.)
+- 1253/1254 — the pip-entry-no's ink
+  pair: the same amber steps on the
+  fullest held-out shape (device out,
+  entry out on both press guards,
+  counted before writing). AA 11.50:1 /
+  12.76:1. Clock restated with color
+  .15s.
+- 1255/1256 — the xp idx's ink pair:
+  rgb(37,107,30) deepens to rgb(31,92,25)
+  / rgb(26,78,21) on the card held-out
+  shapes. AA 6.93:1 / 7.97:1. No clock
+  restate (color .18s carried).
+- 1257/1258 — the xp card p's ink pair:
+  the index's exact steps on the card
+  held-out shapes. The batch-60
+  body-copy kill covers the copy's
+  ground only; the ink is a different
+  channel. AA 6.93:1 / 7.97:1. No clock
+  restate (color .18s carried).
+- 1259/1260 — the teletext term li b's
+  ink pair: cyan rgb(0,255,255) cannot
+  deepen against the black term, so the
+  label brightens toward white (the
+  sb-count register, 1227/1228) to
+  rgb(110,255,255) / rgb(170,255,255)
+  over the li's wash pair. AA 15.83:1 /
+  14.74:1. The batch-61 kill covers the
+  li children's grounds; the ink is a
+  different channel. No clock restate
+  (color .15s carried).
+
+Passes:
+
+- 1241/1242 — the stamp's ink pair
+  (queue item 2, above; !important over
+  pass3.css:447's lock).
+- 1243/1244 — the tank hint's border
+  pair (queue item 3, above).
+- 1245/1246 — the fbadge's ink pair
+  (census; fills queue item 4's slot).
+- 1247/1248 — the medieval sec-title's
+  ink pair. Clock restated with color.
+- 1249/1250 — the brutal cell b's ink
+  pair.
+- 1251/1252 — the readout head's ink
+  pair. Clock restated with color.
+- 1253/1254 — the entry number's ink
+  pair. Clock restated with color.
+- 1255/1256 — the card index's ink pair.
+- 1257/1258 — the card copy's ink pair.
+- 1259/1260 — the term label's ink pair.
+
+Census kills beyond the queue
+settlements: the w95-b text-shadow
+(phantom, above). Deferred unpriced, not
+killed: the pip-sb-sel's own ink (color
+flat at rgb(169,232,174), but the cell
+carries no proven own text node — its
+name/no children carry their own inks,
+1211–1214; a color pair could paint
+nothing, so it waits on a text-node
+separating read); the plain scrap p's
+ink (probe63: diag63's idx-0 .scrap p IS
+the entry-no element — the plain copy at
+idx>=1 rests at rgb(18,48,63) and needs
+its own band read before pricing); the
+btn-yellow inks (news + medieval,
+rgb(34,26,0) — near-black, deepening
+steps would be sub-visible; judgment
+needed); the xp badge's band ink (the
+badge already inks deeper at the card
+press, pass 552 — a band rung needs its
+own read against that family); the
+fallout door .no's ink (amber flat —
+doors territory caution, priced only
+with a fresh stack read); the pip-row
+name/no inks (rgb(10,18,10) flat on the
+selected row). Standing kills re-read
+flat in diag63 and untouched: the body-
+copy ground controls, the xp-name and
+xp-bar grounds, the sb-sel children's
+grounds, the teletext prompt ground, the
+tank-glass background + box-shadow, the
+doors door-p ground, the frame/wrap/
+rivets grounds, the entry-no ground, the
+blink and tray-dot grounds, the hero
+kicker + gloss stat grounds, the source
+sec-title box-shadow, the fallout door
+.btn text-shadow.
+
+## Continuation state — after batch 63
+
+- Next pass number: 1261.
+
+- Standing proof methods, added this
+  batch: (1) The pseudo-glyph phantom
+  read: a text-channel candidate on an
+  icon element is settled by construction
+  before pricing — text content empty on
+  every instance plus the glyph proven a
+  painted pseudo-element box (computed
+  ::after/::before background + geometry)
+  kills the channel by construction, no
+  pair drafted. (2) The idx-identity
+  check for census reads: a selector's
+  idx-0 instance can be a different
+  member of the family than the name
+  suggests (diag63's .scrap p idx-0 is
+  the entry-no element); read the
+  instance's class/text in a probe before
+  pricing a family channel on an idx
+  read. All prior standing methods carry
+  forward unchanged, including the
+  per-side border read, the transition
+  mid-flight read, the stack read, the
+  worst-case composite AA price, the
+  standalone-rule discipline for RM
+  kill-list additions, and the base-lock
+  rule (!important locks take !important
+  steps at higher specificity — re-proven
+  this batch by probe63b's CDP matched
+  styles on the stamp's ink). No RM
+  additions were needed this batch (all
+  ten touched elements already sat on
+  the kill list).
+
+- New kills ledgered batch 63: the
+  w95-b's text-shadow (pseudo-glyph
+  phantom: no text node exists for the
+  channel to paint; stack + construction
+  proven in w95-63, asserted in after63,
+  negative check in the harness).
+
+- Batch 64 candidate queue, ranked:
+
+  1. The pip-tab own-state filter —
+     still the device owner's item
+     (pass-366 territory), census/
+     judgment only unless the owner
+     rules; batch 54's census stands.
+     Do not price as a band pair.
+
+  2. The pip-sb-sel's own ink —
+     unpriced, deferred from batch 63:
+     rgb(169,232,174) flat through both
+     band states (device held out) while
+     its ground, glow, divider and filter
+     pairs stepped. Price only after a
+     text-node separating read proves a
+     paintable seat (its name/no children
+     carry their own inks, 1211–1214; if
+     no own text node exists, the channel
+     dies as a pseudo-glyph-class
+     phantom under batch 63's method).
+
+  3. The plain scrap p's ink —
+     unpriced, deferred from batch 63:
+     the plain copy (idx>=1, the entry-no
+     excluded) rests at rgb(18,48,63)
+     over the scrap paper; diag63's idx-0
+     read was the entry-no itself
+     (probe63). Needs its own band read
+     at the right index before pricing.
+     Its ground stays in the batch-60
+     body-copy kill family; the ink is a
+     different channel.
+
+  4. The btn-yellow inks (news +
+     medieval) — unpriced: rgb(34,26,0)
+     flat through both band states on
+     both buttons. Near-black ink;
+     deepening steps risk sub-visible,
+     brightening steps drop AA over the
+     yellow. Judgment needed before
+     pricing.
+
+  5. The xp badge's band ink —
+     unpriced: rgb(29,122,53) flat
+     through both band states while its
+     glow, tracking and breath pairs
+     stepped; the badge already inks
+     deeper at the card press (pass
+     552), so a band rung needs its own
+     read against that family first.
+
+  6. The fallout door .no's ink —
+     unpriced: rgb(255,176,0) flat
+     through both band states. Doors
+     territory caution: the .no filter/
+     sheen family stays closed, but the
+     ink is a different channel; price
+     only with a fresh stack read and
+     the door ground family counted.
+
+  7. The pip-row name/no inks —
+     unpriced: rgb(10,18,10) flat on the
+     selected row through both band
+     states; the row's ground stays
+     killed (batch 59), the inks are a
+     different channel.
+
+  8. Machines/scrap focus families —
+     still owner-gated, ledgered
+     specs stand.
+
+  9. Pass 287 — tagline-gated.
+
+  10. Dead-selector cleanup with the
+      sheets' owners (web2:451
+      excluded — alive).
+
+  11. study.html retag — the study
+      lane's.
+
+  12. The era-doors .no bar and door
+      cards' headings stay closed
+      territory for the sheen/glow
+      family while the sheen fix
+      stands; the .no filter breath
+      stays unpriced under the same
+      closure.
+
+  13. The Pip-Boy tab press layering
+      (pass 366 vs pipboy.css load
+      order) — the device owner's
+      call, ledgered since batch 24.
+
+  14. The burst stays dead while
+      xmb-ui.css:136 stands.
+
+  15. The medieval .btn own-press
+      item stays closed as
+      rig-unprovable.
+
+  16. The tank-frame border press
+      rung stays CLOSED (killed
+      batches 44 and 48).
+
+  17. The fallout door filter stays
+      CLOSED (killed batch 49,
+      re-proven batches 52, 53, 54).
+
+  18. The tank-hint text-shadow
+      ground stays CLOSED (killed
+      batch 53).
+
+  19. The hero h1 text-shadow hover
+      rung stays CLOSED (killed
+      batch 55 on pass 664's
+      mechanism).
+
+  20. The door h3 text-shadow band
+      rung stays CLOSED (killed
+      batch 56).
+
+  21. Batch 57's closures stand: the
+      door buttons' text-shadow band
+      rung (scope SETTLED batch 62:
+      the fallout .btn instances),
+      the tank-glass box-shadow, the
+      source readout filter.
+
+  22. Batch 58's judgment kills stand:
+      the pip-sb-sel letter-spacing,
+      the source row's letter-spacing
+      and color, the news screed's
+      letter-spacing, the xp card's
+      background, the doors door card's
+      letter-spacing.
+
+  23. Batch 59's kills stand: the
+      pip-readout-text ground, the
+      source row name/val grounds, the
+      tank-glass background, the six
+      gradient phantoms, the pip-row
+      ground, the groundless containers
+      (xp-btns, pip-tabs, pip-session-
+      list, foot-badges).
+
+  24. Batch 60's kills stand: the
+      body-copy ground family, the xp
+      name ground, the xp-bar and xp
+      sec-title gradient phantoms, the
+      sb-sel children's grounds, the
+      teletext prompt ground (AA).
+
+  25. Batch 61's kills stand: the
+      doors door p ground, the
+      tank-frame/wrap/rivets grounds,
+      the medieval entry-no ground
+      (AA — its INK pair is taken
+      batch 62, a different channel),
+      the xp task ground (AA), the
+      taskbar-family gradient
+      phantoms, the blink and tray-dot
+      grounds, the readout/entry label
+      grounds inside treated heads,
+      the scrap p ground, the term li
+      children's grounds, the
+      groundless containers (doorsBox,
+      w95Btns, medScraps, xpGrid).
+
+  26. Batch 62's kills stand: the
+      hero kicker ground, the gloss
+      stat ground, the source sec-title
+      box-shadow judgment. Scope
+      settlements stand: the fallout
+      door .btn text-shadow inside
+      batch 57's closure; batch 54's
+      tank-hint box-shadow kill re-drawn
+      to wrap-engaged states (the
+      held-out pair 1239/1240 and the
+      border pair 1243/1244 stand under
+      their guards).
+
+  27. Batch 63's kill stands (above):
+      the w95-b text-shadow
+      (pseudo-glyph phantom).
+
+  28. Lived checks remain Darek's:
+      true 390px widths, real mouse
+      sweeps, press feel, the swap
+      flash's feel on a real click,
+      live deck behaviour.
