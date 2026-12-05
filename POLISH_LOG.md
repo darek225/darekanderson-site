@@ -41136,3 +41136,925 @@ exact elements.
       sweeps, press feel, the swap
       flash's feel on a real click,
       live deck behaviour.
+
+## Batch 93 — passes 1831–1840 (2026-12-05)
+
+Queue item 1 (the pip-tab own-state
+filter) stayed census/judgment only:
+probe93 reads the tab's filter at none
+at rest on the device-unhovered read
+and after93's control re-asserts it;
+batch 54's census stands, re-asserted
+batches 68–93; the pass-366 layering
+stays the device owner's call — no pair
+written, none priced.
+
+Queue item 2 (the fallout device frame
+and tabs rule) stayed census/judgment
+only on its own channel: probe93 and
+after93's true-rest census record the
+device at 3px solid rgb(58,95,58) and
+the tabs' bottom rule at 2px solid
+rgb(58,95,58), constant — the colour
+is not priced and not closed without
+an owner ruling.
+
+Queue item 4 (the fixed chrome's
+own-state geometry) stayed census/
+judgment only: probe93's census reads
+the hire-pill, to-top, p3-orbit and
+cmdk-trigger at rest with rotate and
+scale both none; no band seat names
+itself for any of the four.
+
+Queue item 3 is the batch's work: the
+INDEPENDENT ROTATE and INDEPENDENT
+SCALE channels, enumerated batch 92
+and carried unpriced, get their owed
+DOUBLE-MOVE AUDIT before any pricing
+(probe93). The audit's method: for
+each of the ten bands, snapshot every
+descendant's rect and computed
+transform/translate/rotate/scale at
+rest, band hover and band press; a
+mover is any element whose rect or any
+motion channel changes. The pricing
+rule, stated before drafting: a leaf
+prices only if neither it nor any
+ancestor is a mover; a mover or a
+mover's descendant closes as a
+double-move (the independent property
+composes with the owned transform/
+translate, so the leaf would move
+twice on the same band shapes).
+
+The audit's result is near-total: of
+the 473 descendants snapshotted
+across the ten bands, every visible
+leaf is a mover or a mover's
+descendant EXCEPT ONE FAMILY — the
+five sec-titles (source, xp, news,
+medieval, fallout), which sit in
+their sec-head bars outside every
+moving subtree, rotate/scale flat at
+none through rest, hover and press.
+(The gloss, aero, brutal and teletext
+bands hold no sec-title; the doors
+band's headings are door descendants
+and move with their doors. The
+fallout band's hidden panes return
+initial values and no rect, the
+standing NO-BOX read; its visible
+leaves all move.) The sec-head bars
+themselves and the groundless
+containers close on their standing
+transform-closure mechanisms (the
+batch-72 transparent-bar and slab
+records — the sibling property does
+not change the mechanism), the hero
+leaves stay behind the hero fence,
+and the fixed chrome stays a
+census-only seat (item 4).
+
+probe93b prices the family: injecting
+rotate -2deg and, separately, scale
+1.04 on each title (transition:none),
+each sim steps the computed value
+exactly, leaves the layout box
+(offset size and position) unchanged,
+leaves the sec-note and sec-head
+neighbour rects pixel-unchanged, and
+travels the visual bbox — paint
+travel with no displacement. (The
+page-global document height drifted
+between reads in both directions
+across bands, 7610–7756px, while the
+neighbour reads stayed exact; it is
+recorded as an unstable global
+witness, not displacement evidence —
+the neighbour and layout reads are
+the pricing evidence.) The medieval
+and fallout titles' infinite
+animations (alive-flick, alive-crt)
+own opacity only, and the titles'
+transform rest is the pl-rise entry's
+end state; the independent rotate
+composes without touching either.
+
+The ROTATE channel OPENS on the audit
+and its five pairs take at 1831–1840
+(-1deg hover / -2deg press per title,
+each clock restated with rotate on
+the title's owning shape, the fallout
+title at its clock's own .2s). With
+the family taken the channel is
+EXHAUSTED: every leaf on the
+enumerated audit is taken or closed.
+
+The SCALE channel CLOSES on the same
+audit. Its only census seat, the xp
+card (batch 92's census read scale 1
+on two cards), is doubly owned:
+probe93c settles the mechanism — the
+card's static scale rest is none, and
+the census's 1 was the pl-open
+refilter animation's fill read
+(a tab click carries the card's scale
+transiently, .985 sampled mid-flight,
+the class and the value gone by
+~600ms); the band seat besides is
+owned by the card's transform pair.
+And the audit's only non-mover
+leaves, the titles, take rotate on
+the same band shapes, so a scale pair
+there would compose into a
+double-move. No scale pair is
+drafted; the closure is asserted as a
+negative check scoped to band pair
+shapes, because the pl-cardpulse and
+pl-open keyframes legitimately carry
+scale inside their animations (the
+check's first draft asserted total
+absence and fired on those keyframes
+— a premise defect in the check, not
+the draft, diagnosed and re-scoped,
+the batch-92 thickness-check
+precedent). Batch 92's enumeration
+negative check is likewise re-scoped
+intent-preservingly: its rotate-
+absence assertion recorded a CARRIED
+channel's absence-of-draft, and batch
+93's taking that channel narrows it
+to "rotate declarations exist only as
+the five title pairs"; scale's
+absence assertion stands untouched.
+
+The teletext links' TEXT-DECORATION
+HOLD is re-verified, not settled:
+probe93 reads the term links' rest
+again — underline offset auto,
+thickness auto, no numeric rest to
+state relative steps against, and no
+new relative-step mechanism for an
+auto rest presented itself. The HOLD
+carries to batch 94 with its owed
+mechanism named. No pair is forced
+and no negative check is written for
+it beyond the scoped absence-of-draft
+record in the harness.
+
+Reduced motion: no new clocks were
+created — all five pairs restate
+existing clocks — and all five titles
+already sit on the RM kill list by
+main-block entries, so no new RM
+standalone rules were needed;
+after93's RM section asserts all five
+dead on the exact elements.
+
+### Passes 1831–1840 (one line each)
+
+- 1831/1832 — source sec-title
+  independent rotate none → -1deg /
+  -2deg (the rotate channel opened on
+  probe93's double-move audit).
+- 1833/1834 — xp sec-title rotate
+  -1deg / -2deg.
+- 1835/1836 — news sec-title rotate
+  -1deg / -2deg.
+- 1837/1838 — medieval sec-title
+  rotate -1deg / -2deg.
+- 1839/1840 — fallout sec-title
+  rotate -1deg / -2deg. Batch 93
+  closes here: five pairs taken — the
+  proven subset of the 20-pass frame,
+  honestly reported; the batch's other
+  candidates closed or held on their
+  own evidence (the scale channel on
+  the double-move audit and the
+  animation-ownership read, the
+  teletext HOLD re-verified and
+  carried, queue items 1/2/4
+  census-only), never forced.
+
+## Continuation state — after batch 93
+
+- Next pass number: 1841.
+
+- Standing proof methods: all prior
+  methods carry forward unchanged,
+  including the batch-92 object-
+  position pricing rule, HOLD-
+  settlement record and vertical-align
+  displacement closure. Batch 93 adds
+  three records: (1) THE DOUBLE-MOVE
+  AUDIT as the pricing precondition
+  for the independent motion
+  properties (rotate/scale, and by
+  extension any future independent
+  property): per band, snapshot every
+  descendant's rect and all four
+  motion channels at rest, band hover
+  and band press; a leaf prices only
+  with neither itself nor any ancestor
+  among the movers. (2) THE ANIMATION-
+  FILL CENSUS CORRECTION — a computed
+  read taken inside an animation's
+  fill window records the animation's
+  end state, not a static rest
+  (probe93c: the xp card's scale is
+  none at static rest and non-none
+  only transiently under pl-open);
+  a census rest that a keyframe could
+  own is verified against the
+  animation's class window before it
+  prices. (3) THE GLOBAL-WITNESS
+  RULE — page-global aggregates
+  (document height) drift with entry
+  animations in both directions and
+  are not displacement evidence;
+  neighbour rects and the leaf's own
+  layout box are.
+
+- New kills, closures and records
+  ledgered batch 93: the INDEPENDENT
+  ROTATE CHANNEL IS OPENED AND
+  EXHAUSTED on probe93's double-move
+  audit (its only non-mover family,
+  the five sec-titles, taken at
+  1831–1840); the INDEPENDENT SCALE
+  CHANNEL CLOSES on the same audit
+  (the xp card seat doubly owned —
+  its transform pair and the pl-open/
+  pl-cardpulse animation family, the
+  batch-92 census's scale-1 read
+  refined by probe93c to that
+  animation's transient fill, static
+  rest none — and the titles' band
+  shapes taken by rotate, so scale
+  there composes into a double-move);
+  the DOUBLE-MOVE CLOSURE EXTENDS to
+  every mover and mover's descendant
+  on the rotate/scale channels, and
+  the sec-head bars and groundless
+  containers close on those channels
+  under their standing batch-72
+  mechanisms. The teletext links'
+  text-decoration HOLD is re-verified
+  (auto/auto rest) and carries — not
+  a kill, no negative check beyond
+  the scoped absence-of-draft record.
+  Census-only records — the pip-tab
+  filter (item 1), the device frame
+  and tabs rule colour at true rest
+  (item 2), the fixed chrome's
+  own-state geometry incl. rotate/
+  scale rests (item 4), the w95-ico
+  inset shadow and white ground
+  (item 6). All kills are asserted as
+  controls in after93.
+
+- Batch 94 candidate queue, ranked:
+
+  1. The pip-tab own-state filter —
+     still the device owner's item
+     (pass-366 territory), census/
+     judgment only unless the owner
+     rules; batch 54's census stands,
+     re-asserted batches 68–93. Do
+     not price as a band pair.
+
+  2. The fallout device family's
+     frame and tabs rule COLOUR —
+     recorded at true rest batches
+     68–93 (device 3px solid
+     rgb(58,95,58); tabs 2px bottom
+     rule rgb(58,95,58)): census/
+     judgment only, no pricing
+     without an owner ruling.
+
+  3. The teletext links'
+     text-decoration HOLD, carried
+     since batch 91 with its owed
+     mechanism named (a priced
+     relative-step mechanism for an
+     auto rest: offset auto, thickness
+     auto, re-verified batches 92 and
+     93). It settles only on mechanism
+     evidence or stays held, never
+     forced. Behind it, no further
+     channel is enumerated: the
+     rotate and scale channels are
+     resolved (batch 93: rotate
+     EXHAUSTED, scale CLOSED on the
+     double-move audit), and every
+     other channel on the ledger is
+     taken, exhausted or closed. The
+     queue then falls to census/
+     judgment items, and a new channel
+     opens only on an enumerated
+     census with its pricing rule
+     named in the log before drafting.
+     The hero lines and the gloss
+     band's plate lines stay behind
+     the hero fence, census-only
+     forever, on every channel.
+
+  4. The fixed chrome's own-state
+     geometry (hire-pill, to-top,
+     p3-orbit, cmdk-trigger) —
+     census/judgment only unless a
+     seat mechanism names itself.
+     The p3-orbit's spinning svg is
+     animation-owned (p3-spin); the
+     kit marquee track is
+     animation-owned shared chrome
+     (w2-marquee) with no band seat —
+     both stay out of the pair system.
+
+  5. The pip-detail and pip-log
+     boxes' transforms — closed batch
+     73 as groundless containers in
+     the log's ledger; re-open only
+     on mechanism-overturning
+     evidence. (The pip pane's
+     geometry joined them batch 75.)
+
+  6. The w95-ico's inset box-shadow
+     and white background — census
+     only under the doors closure
+     (batches 68–93 controls stand).
+     (Its geometry closed batch 75 as
+     a double-move descendant.)
+
+  7. Machines/scrap focus families —
+     still owner-gated, ledgered
+     specs stand.
+
+  8. Pass 287 — tagline-gated.
+
+  9. Dead-selector cleanup with the
+     sheets' owners (web2:451
+     excluded — alive).
+
+  10. study.html retag — the study
+      lane's.
+
+  11. The era-doors .no bar and door
+      cards' headings stay closed
+      territory for the sheen/glow
+      family while the sheen fix
+      stands; the .no filter breath
+      stays unpriced under the same
+      closure. (The doors body lines'
+      word-spacing pair at 1559/1560,
+      its line-height pair at
+      1577/1578 and its text-indent
+      closure batch 81, the door
+      headings' word-spacing pair at
+      1563/1564, and the detail door
+      headings' line-height pair at
+      1585/1586 and text-indent pair
+      at 1605/1606 are text channels
+      on their own lines, outside the
+      closure's named scope — the
+      closure stands untouched. The
+      door .no bar's gap axes closed
+      batch 89 on the no-effect
+      mechanism — the layout channel
+      on its own seat, likewise
+      outside the closure's scope.
+      The door body copy's font-size
+      closed batch 90 on the
+      glyph-shortfall mechanism — the
+      font-size channel on its own
+      seat, likewise outside the
+      closure's scope.)
+
+  12. The Pip-Boy tab press layering
+      (pass 366 vs pipboy.css load
+      order) — the device owner's
+      call, ledgered since batch 24.
+
+  13. The burst stays dead while
+      xmb-ui.css:136 stands (revival
+      is the xmb lane's ruling).
+
+  14. The hero plates stay closed
+      (batch 74 enumeration
+      settlement); hero hover stays
+      deleted by Darek's order —
+      clicks only, no cursor-driven
+      hero behaviour of any kind.
+
+  15. The medieval .btn own-press
+      item stays closed as
+      rig-unprovable.
+
+  16. The tank-frame border press
+      rung stays CLOSED (killed
+      batches 44 and 48).
+
+  17. The fallout door filter stays
+      CLOSED (killed batch 49,
+      re-proven batches 52, 53, 54).
+
+  18. The tank-hint text-shadow
+      ground stays CLOSED (killed
+      batch 53). (Its font-size pair
+      at 1779/1780 is a text channel
+      on the wrap-unhovered band
+      shapes — the closure stands
+      untouched.)
+
+  19. The hero h1 text-shadow hover
+      rung stays CLOSED (killed
+      batch 55 on pass 664's
+      mechanism).
+
+  20. The door h3 text-shadow band
+      rung stays CLOSED (killed
+      batch 56).
+
+  21. Batch 57's closures stand: the
+      door buttons' text-shadow band
+      rung (scope settled batch 62),
+      the tank-glass box-shadow, the
+      source readout filter.
+
+  22. Batch 58's judgment kills
+      stand, AT THEIR READ SCOPE.
+
+  23. Batch 59's kills stand.
+
+  24. Batch 60's kills stand.
+
+  25. Batch 61's kills stand.
+
+  26. Batch 62's kills stand; its
+      scope settlements stand.
+
+  27. Batch 63's kill stands: the
+      w95-b text-shadow
+      (pseudo-glyph phantom).
+
+  28. Batch 64's kills stand: the
+      btn-yellow inks and the pip-row
+      name/no inks (floor inks).
+
+  29. Batch 65's kills stand (floor
+      inks, as ledgered).
+
+  30. Batch 66's kills and closures
+      stand.
+
+  31. Batch 67's kills and closures
+      stand.
+
+  32. Batch 68's kills and closures
+      stand.
+
+  33. Batch 69's kills and closures
+      stand.
+
+  34. Batch 70's kills and closures
+      stand.
+
+  35. Batch 71's kills and closures
+      stand.
+
+  36. Batch 72's kills and closures
+      stand.
+
+  37. Batch 73's kills and closures
+      stand.
+
+  38. Batch 74's kills and closures
+      stand.
+
+  39. Batch 75's kills and closures
+      stand — and the sec-titles'
+      word-spacing (judgment kill,
+      re-asserted batches 78–92).
+
+  40. Batch 76's kills and closures
+      stand.
+
+  41. Batch 77's kills and closures
+      stand.
+
+  42. Batch 78's kills, closures and
+      records stand.
+
+  43. Batch 79's kills, closures and
+      records stand.
+
+  44. Batch 80's kills, closures and
+      records stand.
+
+  45. Batch 81's kills, closures and
+      records stand.
+
+  46. Batch 82's kills, closures and
+      records stand: the text-indent
+      census EXHAUSTED; the padding
+      channel OPENED.
+
+  47. Batch 83's kills, closures and
+      records stand.
+
+  48. Batch 84's kills, closures and
+      records stand.
+
+  49. Batch 85's kills, closures and
+      records stand: the padding
+      channel EXHAUSTED; the margin
+      channel OPENED.
+
+  50. Batch 86's kills, closures and
+      records stand: the margin
+      channel's left side EXHAUSTED.
+
+  51. Batch 87's kills, closures and
+      records stand: the margin
+      channel's TOP side EXHAUSTED.
+
+  52. Batch 88's kills, closures and
+      records stand: the margin
+      channel EXHAUSTED; the gap
+      channel OPENED (seven pairs).
+
+  53. Batch 89's kills, closures and
+      records stand: the gap channel
+      EXHAUSTED; the font-weight
+      channel CLOSED AT CENSUS; the
+      font-size channel OPENED
+      (three pairs taken at
+      1775–1780) with the card lines
+      and screed paragraphs closed on
+      their sims.
+
+  54. Batch 90's kills, closures and
+      records stand: the font-size
+      channel EXHAUSTED (its last ten
+      pairs taken at 1781–1800) with
+      the door body copy, scrap
+      copy, term paragraph, screed
+      headline, study entry lines and
+      card h3 closed on their sims;
+      the terminal-seat and
+      device-proof readings of the
+      font-size rule recorded.
+
+  55. Batch 91's kills, closures and
+      records stand: the border-radius
+      channel OPENED on the batch's
+      six-channel enumeration (ten
+      pairs taken at 1801–1820, three
+      priced and carried) with the
+      cap and percentage closures,
+      the start-flag judgment, the
+      window-button census closure
+      and the closed-territory census
+      recorded; the text-decoration,
+      background-position,
+      outline-offset and font-style
+      channels closed at census or on
+      their sims; vertical-align
+      pricing one carried pair; the
+      xp tabs' radius and the
+      teletext links' text-decoration
+      held, not killed; the radius
+      pricing rule and the cap
+      mechanism recorded.
+
+  56. Batch 92's kills, closures and
+      records stand: the border-radius
+      channel EXHAUSTED (its remainder
+      taken at 1821–1826); the xp
+      tabs' radius HOLD settled on the
+      shared-clock evidence and taken
+      at 1827/1828; the vertical-align
+      channel CLOSED on the counter
+      labels' parent-displacement read;
+      the object-position channel
+      OPENED on the batch's six-channel
+      enumeration (its one unfenced
+      pair taken at 1829/1830, the
+      hero imgs fenced) with the
+      text-transform, opacity, z-index
+      and font-stretch channels closed
+      at census and the independent
+      rotate/scale channels enumerated
+      and carried unpriced; the
+      teletext text-decoration HOLD
+      re-verified and carried; the
+      object-position pricing rule,
+      the HOLD-settlement record and
+      the vertical-align displacement
+      closure recorded.
+
+  57. Batch 93's kills, closures and
+      records stand: the independent
+      rotate channel OPENED AND
+      EXHAUSTED on the double-move
+      audit (the five sec-title pairs
+      taken at 1831-1840); the
+      independent scale channel
+      CLOSED on the same audit (the
+      xp card seat doubly owned, its
+      census scale-1 read refined to
+      the pl-open animation's
+      transient fill); the double-move
+      closure extended to every mover
+      and mover's descendant on both
+      channels; the teletext text-
+      decoration HOLD re-verified and
+      carried; the double-move audit,
+      the animation-fill census
+      correction and the global-
+      witness rule recorded.
+
+  58. Lived checks remain Darek's:
+      true 390px widths, real mouse
+      sweeps, press feel, the swap
+      flash's feel on a real click,
+      live deck behaviour.
+
+## Batch 93 — passes 1831–1840 (2026-12-05)
+
+Queue item 1 (the pip-tab own-state
+filter) stayed census/judgment only:
+probe93 reads the tab's filter at none
+at rest on the device-unhovered read
+and after93's control re-asserts it;
+batch 54's census stands, re-asserted
+batches 68–93; the pass-366 layering
+stays the device owner's call — no pair
+written, none priced.
+
+Queue item 2 (the fallout device frame
+and tabs rule) stayed census/judgment
+only on its own channel: probe93 and
+after93's true-rest census record the
+device at 3px solid rgb(58,95,58) and
+the tabs' bottom rule at 2px solid
+rgb(58,95,58), constant — the colour
+is not priced and not closed without
+an owner ruling.
+
+Queue item 4 (the fixed chrome's
+own-state geometry) stayed census/
+judgment only: probe93's census reads
+the hire-pill, to-top, p3-orbit and
+cmdk-trigger at rest with rotate and
+scale both none; no band seat names
+itself for any of the four.
+
+Queue item 3 is the batch's work: the
+INDEPENDENT ROTATE and INDEPENDENT
+SCALE channels, enumerated batch 92
+and carried unpriced, get their owed
+DOUBLE-MOVE AUDIT before any pricing
+(probe93). The audit's method: for
+each of the ten bands, snapshot every
+descendant's rect and computed
+transform/translate/rotate/scale at
+rest, band hover and band press; a
+mover is any element whose rect or any
+motion channel changes. The pricing
+rule, stated before drafting: a leaf
+prices only if neither it nor any
+ancestor is a mover; a mover or a
+mover's descendant closes as a
+double-move (the independent property
+composes with the owned transform/
+translate, so the leaf would move
+twice on the same band shapes).
+
+The audit's result is near-total: of
+the 473 descendants snapshotted
+across the ten bands, every visible
+leaf is a mover or a mover's
+descendant EXCEPT ONE FAMILY — the
+five sec-titles (source, xp, news,
+medieval, fallout), which sit in
+their sec-head bars outside every
+moving subtree, rotate/scale flat at
+none through rest, hover and press.
+(The gloss, aero, brutal and teletext
+bands hold no sec-title; the doors
+band's headings are door descendants
+and move with their doors. The
+fallout band's hidden panes return
+initial values and no rect, the
+standing NO-BOX read; its visible
+leaves all move.) The sec-head bars
+themselves and the groundless
+containers close on their standing
+transform-closure mechanisms (the
+batch-72 transparent-bar and slab
+records — the sibling property does
+not change the mechanism), the hero
+leaves stay behind the hero fence,
+and the fixed chrome stays a
+census-only seat (item 4).
+
+probe93b prices the family: injecting
+rotate -2deg and, separately, scale
+1.04 on each title (transition:none),
+each sim steps the computed value
+exactly, leaves the layout box
+(offset size and position) unchanged,
+leaves the sec-note and sec-head
+neighbour rects pixel-unchanged, and
+travels the visual bbox — paint
+travel with no displacement. (The
+page-global document height drifted
+between reads in both directions
+across bands, 7610–7756px, while the
+neighbour reads stayed exact; it is
+recorded as an unstable global
+witness, not displacement evidence —
+the neighbour and layout reads are
+the pricing evidence.) The medieval
+and fallout titles' infinite
+animations (alive-flick, alive-crt)
+own opacity only, and the titles'
+transform rest is the pl-rise entry's
+end state; the independent rotate
+composes without touching either.
+
+The ROTATE channel OPENS on the audit
+and its five pairs take at 1831–1840
+(-1deg hover / -2deg press per title,
+each clock restated with rotate on
+the title's owning shape, the fallout
+title at its clock's own .2s). With
+the family taken the channel is
+EXHAUSTED: every leaf on the
+enumerated audit is taken or closed.
+
+The SCALE channel CLOSES on the same
+audit. Its only census seat, the xp
+card (batch 92's census read scale 1
+on two cards), is doubly owned:
+probe93c settles the mechanism — the
+card's static scale rest is none, and
+the census's 1 was the pl-open
+refilter animation's fill read
+(a tab click carries the card's scale
+transiently, .985 sampled mid-flight,
+the class and the value gone by
+~600ms); the band seat besides is
+owned by the card's transform pair.
+And the audit's only non-mover
+leaves, the titles, take rotate on
+the same band shapes, so a scale pair
+there would compose into a
+double-move. No scale pair is
+drafted; the closure is asserted as a
+negative check scoped to band pair
+shapes, because the pl-cardpulse and
+pl-open keyframes legitimately carry
+scale inside their animations (the
+check's first draft asserted total
+absence and fired on those keyframes
+— a premise defect in the check, not
+the draft, diagnosed and re-scoped,
+the batch-92 thickness-check
+precedent). Batch 92's enumeration
+negative check is likewise re-scoped
+intent-preservingly: its rotate-
+absence assertion recorded a CARRIED
+channel's absence-of-draft, and batch
+93's taking that channel narrows it
+to "rotate declarations exist only as
+the five title pairs"; scale's
+absence assertion stands untouched.
+
+The teletext links' TEXT-DECORATION
+HOLD is re-verified, not settled:
+probe93 reads the term links' rest
+again — underline offset auto,
+thickness auto, no numeric rest to
+state relative steps against, and no
+new relative-step mechanism for an
+auto rest presented itself. The HOLD
+carries to batch 94 with its owed
+mechanism named. No pair is forced
+and no negative check is written for
+it beyond the scoped absence-of-draft
+record in the harness.
+
+Reduced motion: no new clocks were
+created — all five pairs restate
+existing clocks — and all five titles
+already sit on the RM kill list by
+main-block entries, so no new RM
+standalone rules were needed;
+after93's RM section asserts all five
+dead on the exact elements.
+
+### Passes 1831–1840 (one line each)
+
+- 1831/1832 — source sec-title
+  independent rotate none → -1deg /
+  -2deg (the rotate channel opened on
+  probe93's double-move audit).
+- 1833/1834 — xp sec-title rotate
+  -1deg / -2deg.
+- 1835/1836 — news sec-title rotate
+  -1deg / -2deg.
+- 1837/1838 — medieval sec-title
+  rotate -1deg / -2deg.
+- 1839/1840 — fallout sec-title
+  rotate -1deg / -2deg. Batch 93
+  closes here: five pairs taken — the
+  proven subset of the 20-pass frame,
+  honestly reported; the batch's other
+  candidates closed or held on their
+  own evidence (the scale channel on
+  the double-move audit and the
+  animation-ownership read, the
+  teletext HOLD re-verified and
+  carried, queue items 1/2/4
+  census-only), never forced.
+
+## Continuation state — after batch 93
+
+- Next pass number: 1841.
+
+- Standing proof methods: all prior
+  methods carry forward unchanged,
+  including the batch-92 object-
+  position pricing rule, HOLD-
+  settlement record and vertical-align
+  displacement closure. Batch 93 adds
+  three records: (1) THE DOUBLE-MOVE
+  AUDIT as the pricing precondition
+  for the independent motion
+  properties (rotate/scale, and by
+  extension any future independent
+  property): per band, snapshot every
+  descendant's rect and all four
+  motion channels at rest, band hover
+  and band press; a leaf prices only
+  with neither itself nor any ancestor
+  among the movers. (2) THE ANIMATION-
+  FILL CENSUS CORRECTION — a computed
+  read taken inside an animation's
+  fill window records the animation's
+  end state, not a static rest
+  (probe93c: the xp card's scale is
+  none at static rest and non-none
+  only transiently under pl-open);
+  a census rest that a keyframe could
+  own is verified against the
+  animation's class window before it
+  prices. (3) THE GLOBAL-WITNESS
+  RULE — page-global aggregates
+  (document height) drift with entry
+  animations in both directions and
+  are not displacement evidence;
+  neighbour rects and the leaf's own
+  layout box are.
+
+- New kills, closures and records
+  ledgered batch 93: the INDEPENDENT
+  ROTATE CHANNEL IS OPENED AND
+  EXHAUSTED on probe93's double-move
+  audit (its only non-mover family,
+  the five sec-titles, taken at
+  1831–1840); the INDEPENDENT SCALE
+  CHANNEL CLOSES on the same audit
+  (the xp card seat doubly owned —
+  its transform pair and the pl-open/
+  pl-cardpulse animation family, the
+  batch-92 census's scale-1 read
+  refined by probe93c to that
+  animation's transient fill, static
+  rest none — and the titles' band
+  shapes taken by rotate, so scale
+  there composes into a double-move);
+  the DOUBLE-MOVE CLOSURE EXTENDS to
+  every mover and mover's descendant
+  on the rotate/scale channels, and
+  the sec-head bars and groundless
+  containers close on those channels
+  under their standing batch-72
+  mechanisms. The teletext links'
+  text-decoration HOLD is re-verified
+  (auto/auto rest) and carries — not
+  a kill, no negative check beyond
+  the scoped absence-of-draft record.
+  Census-only records — the pip-tab
+  filter (item 1), the device frame
+  and tabs rule colour at true rest
+  (item 2), the fixed chrome's
+  own-state geometry incl. rotate/
+  scale rests (item 4), the w95-ico
+  inset shadow and white ground
+  (item 6). All kills are asserted as
+  controls in after93.
+

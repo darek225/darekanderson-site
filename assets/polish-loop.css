@@ -23637,3 +23637,160 @@ body.t-gloss .era-xp:hover .card:not(:hover):not(:focus-within) a.art img{object
    channel opened on the enumeration
    with its one unfenced pair taken. */
 body.t-gloss .era-xp:active .card:not(:hover):not(:focus-within) a.art img{object-position:50% 30%}
+
+/* ===== PASS 1831 — the machines title tilts a degree on band hover =====
+   Batch 93 queue item 3: the INDEPENDENT
+   ROTATE channel, opened on probe93's
+   double-move audit (every band's
+   descendants snapshotted at rest, band
+   hover and band press; a leaf prices
+   only if neither it nor any ancestor
+   moves on any motion channel). The
+   audit's only non-mover leaf family is
+   the five sec-titles; every other leaf
+   is a mover or a mover's descendant and
+   closes as a double-move. probe93b's
+   sim stepped this title's rotate to
+   exactly -2deg with its layout box,
+   its sec-note and sec-head neighbours
+   pixel-unchanged and its visual bbox
+   travelling. The title's own transform
+   rest is the pl-rise entry's end state
+   (transform only); the independent
+   rotate composes without touching it,
+   and the owned transform/translate
+   channels stay byte-identical across
+   states (audit diff). A -1deg step on
+   the plain band hover shape. Clock
+   restated with rotate .18s on the
+   title's owning shape, its computed
+   union rewritten in full. The title
+   already sits on the RM kill list. */
+body.t-gloss .era-source .sec-title{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,background-color .18s ease,border-color .18s ease,border-radius .18s ease,rotate .18s ease}
+body.t-gloss .era-source:hover .sec-title{rotate:-1deg}
+
+/* ===== PASS 1832 — the machines title tilts further at the band press =====
+   Pass 1831's press step: rotate -2deg
+   while the hand is down on the band,
+   on the plain band press shape. */
+body.t-gloss .era-source:active .sec-title{rotate:-2deg}
+
+/* ===== PASS 1833 — the work title tilts a degree on band hover =====
+   The xp sec-title, the audit's second
+   non-mover seat: probe93b's sim stepped
+   its rotate to exactly -2deg with its
+   layout box, neighbours and scroll
+   dims unchanged and its visual bbox
+   travelling. A -1deg step on the plain
+   band hover shape. Clock restated with
+   rotate .18s on the title's owning
+   shape, its computed union rewritten
+   in full. The title already sits on
+   the RM kill list. */
+body.t-gloss .era-xp .sec-title{transition:letter-spacing .18s ease,text-shadow .18s ease,filter .18s ease,box-shadow .18s ease,border-color .18s ease,border-radius .18s ease,rotate .18s ease}
+body.t-gloss .era-xp:hover .sec-title{rotate:-1deg}
+
+/* ===== PASS 1834 — the work title tilts further at the band press =====
+   Pass 1833's press step: rotate -2deg
+   while the hand is down on the band,
+   on the plain band press shape. */
+body.t-gloss .era-xp:active .sec-title{rotate:-2deg}
+
+/* ===== PASS 1835 — the field-notes title tilts a degree on band hover =====
+   The news sec-title, the audit's third
+   non-mover seat: probe93b's sim stepped
+   its rotate to exactly -2deg with its
+   layout box, neighbours and scroll
+   dims unchanged and its visual bbox
+   travelling. A -1deg step on the plain
+   band hover shape. Clock restated with
+   rotate .18s on the title's owning
+   shape (the 14178 union), its computed
+   union rewritten in full. The title
+   already sits on the RM kill list. */
+body.t-gloss .era-news .sec-title{transition:color .18s ease,letter-spacing .2s ease,text-shadow .18s ease,filter .18s ease,background-color .18s ease,rotate .18s ease}
+body.t-gloss .era-news:hover .sec-title{rotate:-1deg}
+
+/* ===== PASS 1836 — the field-notes title tilts further at the band press =====
+   Pass 1835's press step: rotate -2deg
+   while the hand is down on the band,
+   on the plain band press shape. */
+body.t-gloss .era-news:active .sec-title{rotate:-2deg}
+
+/* ===== PASS 1837 — the study title tilts a degree on band hover =====
+   The medieval sec-title, the audit's
+   fourth non-mover seat: probe93b's sim
+   stepped its rotate to exactly -2deg
+   with its layout box, neighbours and
+   scroll dims unchanged and its visual
+   bbox travelling. Its alive-flick
+   animation owns opacity only, so the
+   independent rotate composes clear of
+   it. A -1deg step on the plain band
+   hover shape. Clock restated with
+   rotate .18s on the title's owning
+   shape, its computed union rewritten
+   in full. The title already sits on
+   the RM kill list. */
+body.t-gloss .era-medieval .sec-title{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,box-shadow .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease,border-radius .18s ease,rotate .18s ease}
+body.t-gloss .era-medieval:hover .sec-title{rotate:-1deg}
+
+/* ===== PASS 1838 — the study title tilts further at the band press =====
+   Pass 1837's press step: rotate -2deg
+   while the hand is down on the band,
+   on the plain band press shape. */
+body.t-gloss .era-medieval:active .sec-title{rotate:-2deg}
+
+/* ===== PASS 1839 — the doors title tilts a degree on band hover =====
+   The fallout sec-title, the audit's
+   fifth non-mover seat: probe93b's sim
+   stepped its rotate to exactly -2deg
+   with its layout box, neighbours and
+   scroll dims unchanged and its visual
+   bbox travelling. Its alive-crt
+   animation owns opacity only, so the
+   independent rotate composes clear of
+   it. A -1deg step on the plain band
+   hover shape, at the title clock's
+   own .2s. Clock restated with rotate
+   .2s on the title's owning shape, its
+   computed union rewritten in full.
+   The title already sits on the RM
+   kill list. With this pair the
+   INDEPENDENT ROTATE channel is
+   EXHAUSTED: every leaf on probe93's
+   enumerated audit is taken (the five
+   titles) or closed as a double-move
+   (every mover and mover's descendant),
+   a standing-mechanism closure (the
+   sec-head bars, the groundless
+   containers), the hero fence, or a
+   census-only seat (the fixed chrome). */
+body.t-gloss .era-fallout .sec-title{transition:text-shadow .2s ease,letter-spacing .22s ease,filter .2s ease,box-shadow .2s ease,border-color .2s ease,border-radius .2s ease,rotate .2s ease}
+body.t-gloss .era-fallout:hover .sec-title{rotate:-1deg}
+
+/* ===== PASS 1840 — the doors title tilts further at the band press =====
+   Pass 1839's press step: rotate -2deg
+   while the hand is down on the band,
+   on the plain band press shape. Batch
+   93 closes here: the rotate/scale
+   double-move audit run in full (the
+   rotate channel opened on it and
+   exhausted with the five sec-title
+   pairs taken; the scale channel
+   closed on it — its only census seat,
+   the xp card (batch-92 census read
+   scale 1; probe93c refined it to the
+   pl-open refilter animation's
+   transient fill, static rest none),
+   is owned by the card's transform
+   pair and that animation family, and
+   the
+   audit's only non-mover leaves take
+   rotate on the same band shapes, so a
+   scale pair there would compose into
+   a double-move), the teletext links'
+   text-decoration HOLD re-verified and
+   carried, queue items 1/2/4 census-
+   only as usual. */
+body.t-gloss .era-fallout:active .sec-title{rotate:-2deg}
