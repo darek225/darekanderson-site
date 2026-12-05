@@ -77,5 +77,18 @@ Totals: 33 notes; 24 project-tied (38 note→project associations); 9 with no pr
 
 ## Live verification (production, via Python requests)
 
-<!-- LIVE-VERIFY: filled in after merge + deploy -->
-Pending at first commit; the ship-record addendum below replaces this section once production bytes are checked.
+Ship record: branch `note-links` pushed (`2d63f88`), merged to main as `e7d727b` via a clean detached worktree (the main checkout is occupied by another lane). The first production polls still served pre-merge bytes (the known webhook lag); sibling lanes' re-trigger commits (`de8f9c2`, `83c907f`) landed on top of the merge in the meantime, and the next poll passed everything.
+
+Spot checks, 11/11 PASS on production (https://www.darekanderson.me):
+
+Project → note:
+- work/wildclash.html: 200, "Posts about WildClash" section present, cards link to notes.html#note-november-2026-roundup, #note-wildclash-blender-pilot, and #note-wildclash-floor-vanished.
+- work/bookvera.html: links to notes.html#note-bookvera-model-flip.
+- work/dowser.html: links to notes.html#note-dowser-ten-million.
+
+Note → project:
+- notes.html 200; the note-wildclash-floor-vanished card carries an `np-chip` linking to work/wildclash.html.
+- The note-bookvera-model-flip card carries an `np-chip` linking to work/bookvera.html.
+- The note-november-2026-roundup card carries all 6 project chips (Dowser, Andola, Bookvera, Muse PC, Continuous AI, WildClash).
+
+Git-side confirmation on origin/main: `work/wildclash.html` contains the section, `notes.html` contains 24 chip blocks.
