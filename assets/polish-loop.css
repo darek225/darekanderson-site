@@ -21699,3 +21699,226 @@ body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) p
    4px while the hand is down on the band,
    on the press shape. */
 body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) p:not(.pip-entry-cta){padding-bottom:4px}
+
+/* ===== PASS 1681 — the readout text's box deepens from the top on band hover =====
+   Batch 85, queue item 3 head: the last
+   priced padding pairs. probe84 held the
+   readout text's top padding flat at 0px
+   through every band state and its
+   simulation grew the text's own box by
+   exactly the press step, the device
+   growing with it. probe85 re-verifies
+   the side flat on the band series. A
+   +2px step on the hover shape. Clock
+   restated with padding-top .15s on the
+   owning shape, its computed union
+   rewritten in full. The line already
+   sits on the RM kill list. */
+body.t-gloss .era-fallout .pip-readout-text{transition:color .15s ease,text-shadow .15s ease,filter .15s ease,word-spacing .15s ease,line-height .15s ease,text-indent .15s ease,padding-left .15s ease,padding-top .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-readout-text{padding-top:2px}
+
+/* ===== PASS 1682 — the readout text's box deepens further from the top at the band press =====
+   Pass 1681's press step: padding-top 4px
+   while the hand is down on the band, on
+   the press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-readout-text{padding-top:4px}
+
+/* ===== PASS 1683 — the readout text's box deepens from the bottom on band hover =====
+   probe84's simulation grew the readout
+   text's own box by exactly the press
+   step on the bottom side, the device
+   growing with it; probe85 re-verifies
+   the side flat. A +2px step on the
+   hover shape. Clock restated with
+   padding-bottom .15s on the owning
+   shape, its computed union rewritten
+   in full. */
+body.t-gloss .era-fallout .pip-readout-text{transition:color .15s ease,text-shadow .15s ease,filter .15s ease,word-spacing .15s ease,line-height .15s ease,text-indent .15s ease,padding-left .15s ease,padding-top .15s ease,padding-bottom .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-readout-text{padding-bottom:2px}
+
+/* ===== PASS 1684 — the readout text's box deepens further from the bottom at the band press =====
+   Pass 1683's press step: padding-bottom
+   4px while the hand is down on the band,
+   on the press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-readout-text{padding-bottom:4px}
+
+/* ===== PASS 1685 — the scrap copy's box deepens from the top on band hover =====
+   probe84 held the scrap copy's top
+   padding flat at 0px and its simulation
+   grew the copy's own box by exactly the
+   press step in open flow; probe85
+   re-verifies the side flat. A +2px step
+   on the hover shape. Clock restated
+   with padding-top .18s on the
+   last-of-type shape, its computed union
+   rewritten in full. The line already
+   sits on the RM kill list. */
+body.t-gloss .era-medieval .scrap p:last-of-type{transition:color .15s ease,word-spacing .18s ease,line-height .18s ease,text-indent .18s ease,padding-left .18s ease,padding-top .18s ease}
+body.t-gloss .era-medieval:hover .scrap p:last-of-type{padding-top:2px}
+
+/* ===== PASS 1686 — the scrap copy's box deepens further from the top at the band press =====
+   Pass 1685's press step: padding-top 4px
+   while the hand is down on the band, on
+   the press shape. */
+body.t-gloss .era-medieval:active .scrap p:last-of-type{padding-top:4px}
+
+/* ===== PASS 1687 — the scrap copy's box deepens from the bottom on band hover =====
+   probe84's simulation grew the copy's
+   own box by exactly the press step on
+   the bottom side in open flow. A +2px
+   step on the hover shape. Clock
+   restated with padding-bottom .18s on
+   the owning shape, its computed union
+   rewritten in full. */
+body.t-gloss .era-medieval .scrap p:last-of-type{transition:color .15s ease,word-spacing .18s ease,line-height .18s ease,text-indent .18s ease,padding-left .18s ease,padding-top .18s ease,padding-bottom .18s ease}
+body.t-gloss .era-medieval:hover .scrap p:last-of-type{padding-bottom:2px}
+
+/* ===== PASS 1688 — the scrap copy's box deepens further from the bottom at the band press =====
+   Pass 1687's press step: padding-bottom
+   4px while the hand is down on the band,
+   on the press shape. */
+body.t-gloss .era-medieval:active .scrap p:last-of-type{padding-bottom:4px}
+
+/* ===== PASS 1689 — the card lines' boxes deepen from the top on band hover =====
+   probe84 held the card lines' top
+   padding flat at 0px and its simulation
+   grew the line's own box by exactly the
+   press step in open flow; probe85
+   re-verifies the side flat. A +2px step
+   on the hover shape. Clock restated
+   with padding-top .18s on the owning
+   shape, its computed union rewritten in
+   full. The line already sits on the RM
+   kill list. */
+body.t-gloss .era-xp .card .line{transition:color .18s ease,text-shadow .18s ease,letter-spacing .18s ease,word-spacing .18s ease,line-height .18s ease,text-indent .18s ease,padding-left .18s ease,padding-top .18s ease}
+body.t-gloss .era-xp:hover .card:not(:hover) .line{padding-top:2px}
+
+/* ===== PASS 1690 — the card lines' boxes deepen further from the top at the band press =====
+   Pass 1689's press step: padding-top 4px
+   while the hand is down on the band, on
+   the press shape. */
+body.t-gloss .era-xp:active .card:not(:hover) .line{padding-top:4px}
+
+/* ===== PASS 1691 — the card lines' boxes deepen from the bottom on band hover =====
+   probe84's simulation grew the line's
+   own box by exactly the press step on
+   the bottom side in open flow. A +2px
+   step on the hover shape. Clock
+   restated with padding-bottom .18s on
+   the owning shape, its computed union
+   rewritten in full. */
+body.t-gloss .era-xp .card .line{transition:color .18s ease,text-shadow .18s ease,letter-spacing .18s ease,word-spacing .18s ease,line-height .18s ease,text-indent .18s ease,padding-left .18s ease,padding-top .18s ease,padding-bottom .18s ease}
+body.t-gloss .era-xp:hover .card:not(:hover) .line{padding-bottom:2px}
+
+/* ===== PASS 1692 — the card lines' boxes deepen further from the bottom at the band press =====
+   Pass 1691's press step: padding-bottom
+   4px while the hand is down on the band,
+   on the press shape. The padding channel
+   is now EXHAUSTED on every enumerated
+   family: left taken or compound-taken,
+   top and bottom taken, right closed on
+   the no-effect mechanism except the
+   tank hint's shrink-to-fit take. */
+body.t-gloss .era-xp:active .card:not(:hover) .line{padding-bottom:4px}
+
+/* ===== PASS 1693 — the pane titles step down from the device top on band hover =====
+   Behind the exhausted padding channel,
+   the MARGIN channel opens, census and
+   simulation first (probe85). The pane
+   titles' top margin rests at 0px;
+   probe85's simulation (0px to 4px,
+   transitions disabled) moved the
+   title's glyph and box down by exactly
+   the press step, the content below
+   riding +4px with it, the device
+   growing, scrollHeight equal to
+   clientHeight — no collapse ate the
+   step (the title is not a first child
+   whose margin collapses through its
+   parent). A +2px step on the hover
+   shape. Clock restated with margin-top
+   .18s on the owning shape, its computed
+   union rewritten in full. The line
+   already sits on the RM kill list. */
+body.t-gloss .era-fallout .pip-pane-title{transition:color .15s ease,text-shadow .15s ease,letter-spacing .18s ease,filter .15s ease,background-color .15s ease,word-spacing .18s ease,line-height .18s ease,text-indent .18s ease,padding-bottom .18s ease,padding-top .18s ease,padding-left .18s ease,margin-top .18s ease}
+body.t-gloss .era-fallout:hover .pip-pane-title{margin-top:2px}
+
+/* ===== PASS 1694 — the pane titles step further down at the band press =====
+   Pass 1693's press step: margin-top 4px
+   while the hand is down on the band, on
+   the press shape (measured movement
+   4px, priced at 1693). */
+body.t-gloss .era-fallout:active .pip-pane-title{margin-top:4px}
+
+/* ===== PASS 1695 — the screed headline steps down on band hover =====
+   The headline's top margin rests at
+   0px; probe85's simulation moved its
+   glyph and box down by exactly the
+   press step, the following content
+   riding +4px, in open flow — no
+   collapse. A +2px step on the hover
+   shape. Clock restated with margin-top
+   .18s on the owning shape, its computed
+   union rewritten in full. The headline
+   already sits on the RM kill list. */
+body.t-gloss .era-news .screed .big{transition:color .25s ease,letter-spacing .18s ease,text-shadow .18s ease,filter .18s ease,background-color .18s ease,border-bottom-color .18s ease,word-spacing .18s ease,padding-bottom .18s ease,padding-top .18s ease,padding-left .18s ease,margin-top .18s ease}
+body.t-gloss .era-news:hover .screed .big{margin-top:2px}
+
+/* ===== PASS 1696 — the screed headline steps further down at the band press =====
+   Pass 1695's press step: margin-top 4px
+   while the hand is down on the band, on
+   the press shape. */
+body.t-gloss .era-news:active .screed .big{margin-top:4px}
+
+/* ===== PASS 1697 — the tank hint steps in from the left on band hover =====
+   The hint's left margin rests at 0px;
+   probe85's simulation moved the hint's
+   glyph and its shrink-to-fit box right
+   by exactly the press step, the box
+   width unchanged — the whole pill
+   travels, nothing stretches. A +2px
+   step on the wrap-unhovered hover
+   shape. Clock restated with margin-left
+   .3s on the hint's owning shape, its
+   computed union rewritten in full. The
+   line already sits on the RM kill list. */
+.tank-hint{transition:background .3s ease,border-color .45s ease,color .3s ease,opacity .3s ease,letter-spacing .3s ease,filter .3s ease,box-shadow .3s ease,word-spacing .3s ease,text-indent .3s ease,padding-left .3s ease,padding-top .3s ease,padding-bottom .3s ease,padding-right .3s ease,margin-left .3s ease}
+body.t-gloss .era-aero:hover .tank-wrap:not(:hover) .tank-hint{margin-left:2px}
+
+/* ===== PASS 1698 — the tank hint steps further in at the band press =====
+   Pass 1697's press step: margin-left
+   4px while the hand is down on the
+   band, on the press shape. */
+body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active) .tank-hint{margin-left:4px}
+
+/* ===== PASS 1699 — the scrap copy steps in from the left on band hover =====
+   The copy's left margin rests at 0px;
+   probe85's simulation moved the copy's
+   glyph and box right by exactly the
+   press step, the box width unchanged in
+   the scrap's fixed measure — the whole
+   block travels in open flow. A +2px
+   step on the hover shape. Clock
+   restated with margin-left .18s on the
+   last-of-type shape, its computed union
+   rewritten in full. Batch 85 closes
+   here: the padding channel's last six
+   priced pairs are taken and the channel
+   is exhausted; the margin channel opens
+   on four pairs, its right side closes
+   on the no-effect mechanism for all ten
+   enumerated families and three top
+   sides close on collapse arithmetic,
+   each on its own probe85 simulation;
+   the remaining priced margin sides
+   carry to the batch-86 queue. Queue
+   items 1, 2 and 4 stay census-only in
+   the batch section. */
+body.t-gloss .era-medieval .scrap p:last-of-type{transition:color .15s ease,word-spacing .18s ease,line-height .18s ease,text-indent .18s ease,padding-left .18s ease,padding-top .18s ease,padding-bottom .18s ease,margin-left .18s ease}
+body.t-gloss .era-medieval:hover .scrap p:last-of-type{margin-left:2px}
+
+/* ===== PASS 1700 — the scrap copy steps further in at the band press =====
+   Pass 1699's press step: margin-left
+   4px while the hand is down on the band,
+   on the press shape. */
+body.t-gloss .era-medieval:active .scrap p:last-of-type{margin-left:4px}
