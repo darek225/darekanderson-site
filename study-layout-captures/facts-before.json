@@ -1,0 +1,2521 @@
+{
+ "1440-contents": {
+  "viewport": {
+   "w": 1440,
+   "h": 900,
+   "scrollW": 1440,
+   "scrollH": 1596
+  },
+  "page": {
+   "x": 230,
+   "y": 43,
+   "w": 980,
+   "h": 1529,
+   "top": 43,
+   "bottom": 1572,
+   "left": 230,
+   "right": 1210
+  },
+  "nav": {
+   "x": 272,
+   "y": 75,
+   "w": 896,
+   "h": 64,
+   "top": 75,
+   "bottom": 139,
+   "left": 272,
+   "right": 1168
+  },
+  "unit": {
+   "x": 272,
+   "y": 159,
+   "w": 896,
+   "h": 849,
+   "top": 159,
+   "bottom": 1008,
+   "left": 272,
+   "right": 1168
+  },
+  "opener": {
+   "x": 296,
+   "y": 183,
+   "w": 848,
+   "h": 247,
+   "top": 183,
+   "bottom": 429,
+   "left": 296,
+   "right": 1144
+  },
+  "title": {
+   "x": 318,
+   "y": 234,
+   "w": 804,
+   "h": 76,
+   "top": 234,
+   "bottom": 310,
+   "left": 318,
+   "right": 1122
+  },
+  "gloss": {
+   "x": 493,
+   "y": 322,
+   "w": 455,
+   "h": 67,
+   "top": 322,
+   "bottom": 388,
+   "left": 493,
+   "right": 947
+  },
+  "doubleRule": {
+   "x": 460,
+   "y": 408,
+   "w": 520,
+   "h": 3,
+   "top": 408,
+   "bottom": 411,
+   "left": 460,
+   "right": 980
+  },
+  "openerAfter": {
+   "content": "\"From the Study\"",
+   "width": "154.438px",
+   "height": "46.9688px",
+   "top": "193.562px",
+   "left": "669.562px",
+   "right": "20px",
+   "bottom": "2px",
+   "fontSize": "29px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "pageBefore": {
+   "content": "\"\"",
+   "width": "96px",
+   "height": "96px",
+   "top": "6px",
+   "left": "866px",
+   "right": "14px",
+   "bottom": "1423.41px",
+   "fontSize": "16.5px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "pageAfter": {
+   "content": "\"\"",
+   "width": "104px",
+   "height": "104px",
+   "top": "1191.41px",
+   "left": "-8px",
+   "right": "880px",
+   "bottom": "230px",
+   "fontSize": "16.5px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "bezel": {
+   "x": 296,
+   "y": 447,
+   "w": 848,
+   "h": 480,
+   "top": 447,
+   "bottom": 928,
+   "left": 296,
+   "right": 1144
+  },
+  "screen": {
+   "x": 314,
+   "y": 465,
+   "w": 812,
+   "h": 444,
+   "top": 465,
+   "bottom": 910,
+   "left": 314,
+   "right": 1126
+  },
+  "contact": {
+   "x": 272,
+   "y": 1034,
+   "w": 896,
+   "h": 499,
+   "top": 1034,
+   "bottom": 1532,
+   "left": 272,
+   "right": 1168
+  },
+  "contactTitle": {
+   "x": 306,
+   "y": 1094,
+   "w": 828,
+   "h": 55,
+   "top": 1094,
+   "bottom": 1149,
+   "left": 306,
+   "right": 1134
+  },
+  "caseFoot": {
+   "x": 296,
+   "y": 944,
+   "w": 848,
+   "h": 46,
+   "top": 944,
+   "bottom": 990,
+   "left": 296,
+   "right": 1144
+  },
+  "atomTopEl": "DIV.pop-veil",
+  "screenSpill": [],
+  "viewSpill": [
+   {
+    "sel": "A.skip-link",
+    "l": -999,
+    "r": -849,
+    "vw": 1440
+   }
+  ],
+  "figBook": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "bookStage": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "bookWrap": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "book3dBefore": {
+   "content": "\"SPINE\"",
+   "width": "auto",
+   "height": "auto",
+   "top": "46%",
+   "left": "-64px",
+   "right": "auto",
+   "bottom": "auto",
+   "fontSize": "10.5px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "figPhoto": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "figImgwrap": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "captionAfter": {
+   "content": "\"1988 CHEVROLET S10 — SEE TEXT\"",
+   "width": "auto",
+   "height": "auto",
+   "top": "-40px",
+   "left": "auto",
+   "right": "2px",
+   "bottom": "auto",
+   "fontSize": "10.5px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "injected": [
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "nav-link active p3-active@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-clock@nav",
+   "p3-progress@nav",
+   "kit-marquee@DIV",
+   "kit-marquee-track@DIV",
+   "p3-secindex@MAIN",
+   "p3-otp-head@ASIDE",
+   "p3-otp@MAIN",
+   "p3-otp-head@ASIDE",
+   "p3-otp-list@ASIDE",
+   "p3-orbit@BODY"
+  ],
+  "bodyClasses": "t-textbook alive-pg-study term-index"
+ },
+ "1440-book": {
+  "viewport": {
+   "w": 1440,
+   "h": 900,
+   "scrollW": 1440,
+   "scrollH": 1596
+  },
+  "page": {
+   "x": 230,
+   "y": 43,
+   "w": 980,
+   "h": 1529,
+   "top": 43,
+   "bottom": 1572,
+   "left": 230,
+   "right": 1210
+  },
+  "nav": {
+   "x": 272,
+   "y": 75,
+   "w": 896,
+   "h": 64,
+   "top": 75,
+   "bottom": 139,
+   "left": 272,
+   "right": 1168
+  },
+  "unit": {
+   "x": 272,
+   "y": 159,
+   "w": 896,
+   "h": 849,
+   "top": 159,
+   "bottom": 1008,
+   "left": 272,
+   "right": 1168
+  },
+  "opener": {
+   "x": 296,
+   "y": 183,
+   "w": 848,
+   "h": 247,
+   "top": 183,
+   "bottom": 429,
+   "left": 296,
+   "right": 1144
+  },
+  "title": {
+   "x": 318,
+   "y": 234,
+   "w": 804,
+   "h": 76,
+   "top": 234,
+   "bottom": 310,
+   "left": 318,
+   "right": 1122
+  },
+  "gloss": {
+   "x": 493,
+   "y": 322,
+   "w": 455,
+   "h": 67,
+   "top": 322,
+   "bottom": 388,
+   "left": 493,
+   "right": 947
+  },
+  "doubleRule": {
+   "x": 460,
+   "y": 408,
+   "w": 520,
+   "h": 3,
+   "top": 408,
+   "bottom": 411,
+   "left": 460,
+   "right": 980
+  },
+  "openerAfter": {
+   "content": "\"From the Study\"",
+   "width": "154.438px",
+   "height": "46.9688px",
+   "top": "193.562px",
+   "left": "669.562px",
+   "right": "20px",
+   "bottom": "2px",
+   "fontSize": "29px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "pageBefore": {
+   "content": "\"\"",
+   "width": "96px",
+   "height": "96px",
+   "top": "6px",
+   "left": "866px",
+   "right": "14px",
+   "bottom": "1423.41px",
+   "fontSize": "16.5px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "pageAfter": {
+   "content": "\"\"",
+   "width": "104px",
+   "height": "104px",
+   "top": "1191.41px",
+   "left": "-8px",
+   "right": "880px",
+   "bottom": "230px",
+   "fontSize": "16.5px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "bezel": {
+   "x": 296,
+   "y": 447,
+   "w": 848,
+   "h": 480,
+   "top": 447,
+   "bottom": 928,
+   "left": 296,
+   "right": 1144
+  },
+  "screen": {
+   "x": 314,
+   "y": 465,
+   "w": 812,
+   "h": 444,
+   "top": 465,
+   "bottom": 910,
+   "left": 314,
+   "right": 1126
+  },
+  "contact": {
+   "x": 272,
+   "y": 1034,
+   "w": 896,
+   "h": 499,
+   "top": 1034,
+   "bottom": 1532,
+   "left": 272,
+   "right": 1168
+  },
+  "contactTitle": {
+   "x": 306,
+   "y": 1094,
+   "w": 828,
+   "h": 55,
+   "top": 1094,
+   "bottom": 1149,
+   "left": 306,
+   "right": 1134
+  },
+  "caseFoot": {
+   "x": 296,
+   "y": 944,
+   "w": 848,
+   "h": 46,
+   "top": 944,
+   "bottom": 990,
+   "left": 296,
+   "right": 1144
+  },
+  "atomTopEl": "HEADER.site-nav",
+  "screenSpill": [
+   {
+    "sel": "DIV.rollbar",
+    "l": 0,
+    "r": 0,
+    "t": 803,
+    "b": 498,
+    "vis": "visible",
+    "disp": "block"
+   }
+  ],
+  "viewSpill": [
+   {
+    "sel": "A.skip-link",
+    "l": -999,
+    "r": -849,
+    "vw": 1440
+   }
+  ],
+  "figBook": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "bookStage": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "bookWrap": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "book3dBefore": {
+   "content": "\"SPINE\"",
+   "width": "auto",
+   "height": "auto",
+   "top": "46%",
+   "left": "-64px",
+   "right": "auto",
+   "bottom": "auto",
+   "fontSize": "10.5px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "figPhoto": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "figImgwrap": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "captionAfter": {
+   "content": "\"1988 CHEVROLET S10 — SEE TEXT\"",
+   "width": "auto",
+   "height": "auto",
+   "top": "-40px",
+   "left": "auto",
+   "right": "2px",
+   "bottom": "auto",
+   "fontSize": "10.5px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "injected": [
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "nav-link active p3-active@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-clock@nav",
+   "p3-progress@nav",
+   "kit-marquee@DIV",
+   "kit-marquee-track@DIV",
+   "p3-secindex@MAIN",
+   "p3-otp-head@ASIDE",
+   "p3-otp@MAIN",
+   "p3-otp-head@ASIDE",
+   "p3-otp-list@ASIDE",
+   "p3-otp-on@NAV",
+   "p3-orbit@BODY"
+  ],
+  "bodyClasses": "t-textbook alive-pg-study term-index"
+ },
+ "1440-offtheclock": {
+  "viewport": {
+   "w": 1440,
+   "h": 900,
+   "scrollW": 1440,
+   "scrollH": 2135
+  },
+  "page": {
+   "x": 230,
+   "y": 43,
+   "w": 980,
+   "h": 2068,
+   "top": 43,
+   "bottom": 2111,
+   "left": 230,
+   "right": 1210
+  },
+  "nav": {
+   "x": 272,
+   "y": 503,
+   "w": 896,
+   "h": 64,
+   "top": 503,
+   "bottom": 567,
+   "left": 272,
+   "right": 1168
+  },
+  "unit": {
+   "x": 272,
+   "y": 159,
+   "w": 896,
+   "h": 1387,
+   "top": 159,
+   "bottom": 1546,
+   "left": 272,
+   "right": 1168
+  },
+  "opener": {
+   "x": 296,
+   "y": 183,
+   "w": 848,
+   "h": 247,
+   "top": 183,
+   "bottom": 429,
+   "left": 296,
+   "right": 1144
+  },
+  "title": {
+   "x": 318,
+   "y": 234,
+   "w": 804,
+   "h": 76,
+   "top": 234,
+   "bottom": 310,
+   "left": 318,
+   "right": 1122
+  },
+  "gloss": {
+   "x": 493,
+   "y": 322,
+   "w": 455,
+   "h": 67,
+   "top": 322,
+   "bottom": 388,
+   "left": 493,
+   "right": 947
+  },
+  "doubleRule": {
+   "x": 460,
+   "y": 408,
+   "w": 520,
+   "h": 3,
+   "top": 408,
+   "bottom": 411,
+   "left": 460,
+   "right": 980
+  },
+  "openerAfter": {
+   "content": "\"From the Study\"",
+   "width": "154.438px",
+   "height": "46.9688px",
+   "top": "193.562px",
+   "left": "669.562px",
+   "right": "20px",
+   "bottom": "2px",
+   "fontSize": "29px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "pageBefore": {
+   "content": "\"\"",
+   "width": "96px",
+   "height": "96px",
+   "top": "6px",
+   "left": "866px",
+   "right": "14px",
+   "bottom": "1961.8px",
+   "fontSize": "16.5px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "pageAfter": {
+   "content": "\"\"",
+   "width": "104px",
+   "height": "104px",
+   "top": "1729.8px",
+   "left": "-8px",
+   "right": "880px",
+   "bottom": "230px",
+   "fontSize": "16.5px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "bezel": {
+   "x": 296,
+   "y": 447,
+   "w": 848,
+   "h": 1019,
+   "top": 447,
+   "bottom": 1466,
+   "left": 296,
+   "right": 1144
+  },
+  "screen": {
+   "x": 314,
+   "y": 465,
+   "w": 812,
+   "h": 983,
+   "top": 465,
+   "bottom": 1448,
+   "left": 314,
+   "right": 1126
+  },
+  "contact": {
+   "x": 272,
+   "y": 1572,
+   "w": 896,
+   "h": 499,
+   "top": 1572,
+   "bottom": 2071,
+   "left": 272,
+   "right": 1168
+  },
+  "contactTitle": {
+   "x": 306,
+   "y": 1632,
+   "w": 828,
+   "h": 55,
+   "top": 1632,
+   "bottom": 1687,
+   "left": 306,
+   "right": 1134
+  },
+  "caseFoot": {
+   "x": 296,
+   "y": 1482,
+   "w": 848,
+   "h": 46,
+   "top": 1482,
+   "bottom": 1528,
+   "left": 296,
+   "right": 1144
+  },
+  "atomTopEl": null,
+  "screenSpill": [
+   {
+    "sel": "DIV.rollbar",
+    "l": 0,
+    "r": 0,
+    "t": -95,
+    "b": -937,
+    "vis": "visible",
+    "disp": "block"
+   }
+  ],
+  "viewSpill": [
+   {
+    "sel": "A.skip-link",
+    "l": -999,
+    "r": -849,
+    "vw": 1440
+   },
+   {
+    "sel": "text.[object",
+    "l": -1,
+    "r": 96,
+    "vw": 1440
+   },
+   {
+    "sel": "textPath.[object",
+    "l": -1,
+    "r": 96,
+    "vw": 1440
+   }
+  ],
+  "figBook": {
+   "x": 0,
+   "y": 493,
+   "w": 0,
+   "h": 0,
+   "top": 493,
+   "bottom": 493,
+   "left": 0,
+   "right": 0
+  },
+  "bookStage": {
+   "x": 0,
+   "y": 493,
+   "w": 0,
+   "h": 0,
+   "top": 493,
+   "bottom": 493,
+   "left": 0,
+   "right": 0
+  },
+  "bookWrap": {
+   "x": 0,
+   "y": 493,
+   "w": 0,
+   "h": 0,
+   "top": 493,
+   "bottom": 493,
+   "left": 0,
+   "right": 0
+  },
+  "book3dBefore": {
+   "content": "\"SPINE\"",
+   "width": "auto",
+   "height": "auto",
+   "top": "46%",
+   "left": "-64px",
+   "right": "auto",
+   "bottom": "auto",
+   "fontSize": "10.5px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "figPhoto": {
+   "x": 390,
+   "y": 732,
+   "w": 694,
+   "h": 614,
+   "top": 732,
+   "bottom": 1346,
+   "left": 390,
+   "right": 1084
+  },
+  "figImgwrap": {
+   "x": 403,
+   "y": 745,
+   "w": 668,
+   "h": 502,
+   "top": 745,
+   "bottom": 1246,
+   "left": 403,
+   "right": 1071
+  },
+  "captionAfter": {
+   "content": "\"1988 CHEVROLET S10 — SEE TEXT\"",
+   "width": "194.031px",
+   "height": "17px",
+   "top": "-40px",
+   "left": "453.969px",
+   "right": "2px",
+   "bottom": "57.625px",
+   "fontSize": "10.5px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "injected": [
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "nav-link active p3-active@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-clock@nav",
+   "p3-progress@nav",
+   "kit-marquee@DIV",
+   "kit-marquee-track@DIV",
+   "p3-secindex@MAIN",
+   "p3-otp-head@ASIDE",
+   "p3-otp@MAIN",
+   "p3-otp-head@ASIDE",
+   "p3-otp-list@ASIDE",
+   "p3-otp-on@NAV",
+   "p3-orbit@BODY"
+  ],
+  "bodyClasses": "t-textbook alive-pg-study term-entry"
+ },
+ "1280-contents": {
+  "viewport": {
+   "w": 1280,
+   "h": 800,
+   "scrollW": 1280,
+   "scrollH": 1596
+  },
+  "page": {
+   "x": 150,
+   "y": 43,
+   "w": 980,
+   "h": 1529,
+   "top": 43,
+   "bottom": 1572,
+   "left": 150,
+   "right": 1130
+  },
+  "nav": {
+   "x": 192,
+   "y": 75,
+   "w": 896,
+   "h": 64,
+   "top": 75,
+   "bottom": 139,
+   "left": 192,
+   "right": 1088
+  },
+  "unit": {
+   "x": 192,
+   "y": 159,
+   "w": 896,
+   "h": 849,
+   "top": 159,
+   "bottom": 1008,
+   "left": 192,
+   "right": 1088
+  },
+  "opener": {
+   "x": 216,
+   "y": 183,
+   "w": 848,
+   "h": 247,
+   "top": 183,
+   "bottom": 429,
+   "left": 216,
+   "right": 1064
+  },
+  "title": {
+   "x": 238,
+   "y": 234,
+   "w": 804,
+   "h": 76,
+   "top": 234,
+   "bottom": 310,
+   "left": 238,
+   "right": 1042
+  },
+  "gloss": {
+   "x": 413,
+   "y": 322,
+   "w": 455,
+   "h": 67,
+   "top": 322,
+   "bottom": 388,
+   "left": 413,
+   "right": 867
+  },
+  "doubleRule": {
+   "x": 380,
+   "y": 408,
+   "w": 520,
+   "h": 3,
+   "top": 408,
+   "bottom": 411,
+   "left": 380,
+   "right": 900
+  },
+  "openerAfter": {
+   "content": "\"From the Study\"",
+   "width": "154.438px",
+   "height": "46.9688px",
+   "top": "193.562px",
+   "left": "669.562px",
+   "right": "20px",
+   "bottom": "2px",
+   "fontSize": "29px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "pageBefore": {
+   "content": "\"\"",
+   "width": "96px",
+   "height": "96px",
+   "top": "6px",
+   "left": "866px",
+   "right": "14px",
+   "bottom": "1423.41px",
+   "fontSize": "16.5px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "pageAfter": {
+   "content": "\"\"",
+   "width": "104px",
+   "height": "104px",
+   "top": "1191.41px",
+   "left": "-8px",
+   "right": "880px",
+   "bottom": "230px",
+   "fontSize": "16.5px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "bezel": {
+   "x": 216,
+   "y": 447,
+   "w": 848,
+   "h": 480,
+   "top": 447,
+   "bottom": 928,
+   "left": 216,
+   "right": 1064
+  },
+  "screen": {
+   "x": 234,
+   "y": 465,
+   "w": 812,
+   "h": 444,
+   "top": 465,
+   "bottom": 910,
+   "left": 234,
+   "right": 1046
+  },
+  "contact": {
+   "x": 192,
+   "y": 1034,
+   "w": 896,
+   "h": 499,
+   "top": 1034,
+   "bottom": 1532,
+   "left": 192,
+   "right": 1088
+  },
+  "contactTitle": {
+   "x": 226,
+   "y": 1094,
+   "w": 828,
+   "h": 55,
+   "top": 1094,
+   "bottom": 1149,
+   "left": 226,
+   "right": 1054
+  },
+  "caseFoot": {
+   "x": 216,
+   "y": 944,
+   "w": 848,
+   "h": 46,
+   "top": 944,
+   "bottom": 990,
+   "left": 216,
+   "right": 1064
+  },
+  "atomTopEl": "HEADER.site-nav",
+  "screenSpill": [
+   {
+    "sel": "DIV.rollbar",
+    "l": 0,
+    "r": 0,
+    "t": 383,
+    "b": 79,
+    "vis": "visible",
+    "disp": "block"
+   }
+  ],
+  "viewSpill": [
+   {
+    "sel": "A.skip-link",
+    "l": -999,
+    "r": -849,
+    "vw": 1280
+   }
+  ],
+  "figBook": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "bookStage": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "bookWrap": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "book3dBefore": {
+   "content": "\"SPINE\"",
+   "width": "auto",
+   "height": "auto",
+   "top": "46%",
+   "left": "-64px",
+   "right": "auto",
+   "bottom": "auto",
+   "fontSize": "10.5px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "figPhoto": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "figImgwrap": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "captionAfter": {
+   "content": "\"1988 CHEVROLET S10 — SEE TEXT\"",
+   "width": "auto",
+   "height": "auto",
+   "top": "-40px",
+   "left": "auto",
+   "right": "2px",
+   "bottom": "auto",
+   "fontSize": "10.5px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "injected": [
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "nav-link active p3-active@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-clock@nav",
+   "p3-progress@nav",
+   "kit-marquee@DIV",
+   "kit-marquee-track@DIV",
+   "p3-secindex@MAIN",
+   "p3-otp-head@ASIDE",
+   "p3-otp@MAIN",
+   "p3-otp-head@ASIDE",
+   "p3-otp-list@ASIDE",
+   "p3-orbit@BODY"
+  ],
+  "bodyClasses": "t-textbook alive-pg-study term-index"
+ },
+ "1280-book": {
+  "viewport": {
+   "w": 1280,
+   "h": 800,
+   "scrollW": 1280,
+   "scrollH": 2038
+  },
+  "page": {
+   "x": 150,
+   "y": 43,
+   "w": 980,
+   "h": 1971,
+   "top": 43,
+   "bottom": 2014,
+   "left": 150,
+   "right": 1130
+  },
+  "nav": {
+   "x": 192,
+   "y": 503,
+   "w": 896,
+   "h": 64,
+   "top": 503,
+   "bottom": 567,
+   "left": 192,
+   "right": 1088
+  },
+  "unit": {
+   "x": 192,
+   "y": 159,
+   "w": 896,
+   "h": 1291,
+   "top": 159,
+   "bottom": 1449,
+   "left": 192,
+   "right": 1088
+  },
+  "opener": {
+   "x": 216,
+   "y": 183,
+   "w": 848,
+   "h": 247,
+   "top": 183,
+   "bottom": 429,
+   "left": 216,
+   "right": 1064
+  },
+  "title": {
+   "x": 238,
+   "y": 234,
+   "w": 804,
+   "h": 76,
+   "top": 234,
+   "bottom": 310,
+   "left": 238,
+   "right": 1042
+  },
+  "gloss": {
+   "x": 413,
+   "y": 322,
+   "w": 455,
+   "h": 67,
+   "top": 322,
+   "bottom": 388,
+   "left": 413,
+   "right": 867
+  },
+  "doubleRule": {
+   "x": 380,
+   "y": 408,
+   "w": 520,
+   "h": 3,
+   "top": 408,
+   "bottom": 411,
+   "left": 380,
+   "right": 900
+  },
+  "openerAfter": {
+   "content": "\"From the Study\"",
+   "width": "154.438px",
+   "height": "46.9688px",
+   "top": "193.562px",
+   "left": "669.562px",
+   "right": "20px",
+   "bottom": "2px",
+   "fontSize": "29px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "pageBefore": {
+   "content": "\"\"",
+   "width": "96px",
+   "height": "96px",
+   "top": "6px",
+   "left": "866px",
+   "right": "14px",
+   "bottom": "1865.34px",
+   "fontSize": "16.5px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "pageAfter": {
+   "content": "\"\"",
+   "width": "104px",
+   "height": "104px",
+   "top": "1633.34px",
+   "left": "-8px",
+   "right": "880px",
+   "bottom": "230px",
+   "fontSize": "16.5px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "bezel": {
+   "x": 216,
+   "y": 447,
+   "w": 848,
+   "h": 922,
+   "top": 447,
+   "bottom": 1369,
+   "left": 216,
+   "right": 1064
+  },
+  "screen": {
+   "x": 234,
+   "y": 465,
+   "w": 812,
+   "h": 886,
+   "top": 465,
+   "bottom": 1351,
+   "left": 234,
+   "right": 1046
+  },
+  "contact": {
+   "x": 192,
+   "y": 1475,
+   "w": 896,
+   "h": 499,
+   "top": 1475,
+   "bottom": 1974,
+   "left": 192,
+   "right": 1088
+  },
+  "contactTitle": {
+   "x": 226,
+   "y": 1536,
+   "w": 828,
+   "h": 55,
+   "top": 1536,
+   "bottom": 1591,
+   "left": 226,
+   "right": 1054
+  },
+  "caseFoot": {
+   "x": 216,
+   "y": 1385,
+   "w": 848,
+   "h": 46,
+   "top": 1385,
+   "bottom": 1431,
+   "left": 216,
+   "right": 1064
+  },
+  "atomTopEl": null,
+  "screenSpill": [
+   {
+    "sel": "DIV.rollbar",
+    "l": 0,
+    "r": 0,
+    "t": 1006,
+    "b": 259,
+    "vis": "visible",
+    "disp": "block"
+   }
+  ],
+  "viewSpill": [
+   {
+    "sel": "A.skip-link",
+    "l": -999,
+    "r": -849,
+    "vw": 1280
+   }
+  ],
+  "figBook": {
+   "x": 276,
+   "y": 630,
+   "w": 728,
+   "h": 294,
+   "top": 630,
+   "bottom": 924,
+   "left": 276,
+   "right": 1004
+  },
+  "bookStage": {
+   "x": 276,
+   "y": 630,
+   "w": 728,
+   "h": 294,
+   "top": 630,
+   "bottom": 924,
+   "left": 276,
+   "right": 1004
+  },
+  "bookWrap": {
+   "x": 565,
+   "y": 667,
+   "w": 150,
+   "h": 210,
+   "top": 667,
+   "bottom": 877,
+   "left": 565,
+   "right": 715
+  },
+  "book3dBefore": {
+   "content": "\"SPINE\"",
+   "width": "35.3125px",
+   "height": "17px",
+   "top": "96.5938px",
+   "left": "-64px",
+   "right": "160.688px",
+   "bottom": "88.4062px",
+   "fontSize": "10.5px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "figPhoto": {
+   "x": 0,
+   "y": 493,
+   "w": 0,
+   "h": 0,
+   "top": 493,
+   "bottom": 493,
+   "left": 0,
+   "right": 0
+  },
+  "figImgwrap": {
+   "x": 0,
+   "y": 493,
+   "w": 0,
+   "h": 0,
+   "top": 493,
+   "bottom": 493,
+   "left": 0,
+   "right": 0
+  },
+  "captionAfter": {
+   "content": "\"1988 CHEVROLET S10 — SEE TEXT\"",
+   "width": "auto",
+   "height": "auto",
+   "top": "-40px",
+   "left": "auto",
+   "right": "2px",
+   "bottom": "auto",
+   "fontSize": "10.5px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "injected": [
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "nav-link active p3-active@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-clock@nav",
+   "p3-progress@nav",
+   "kit-marquee@DIV",
+   "kit-marquee-track@DIV",
+   "p3-secindex@MAIN",
+   "p3-otp-head@ASIDE",
+   "p3-otp@MAIN",
+   "p3-otp-head@ASIDE",
+   "p3-otp-list@ASIDE",
+   "p3-otp-on@NAV",
+   "p3-orbit@BODY"
+  ],
+  "bodyClasses": "t-textbook alive-pg-study term-entry"
+ },
+ "1280-offtheclock": {
+  "viewport": {
+   "w": 1280,
+   "h": 800,
+   "scrollW": 1280,
+   "scrollH": 2135
+  },
+  "page": {
+   "x": 150,
+   "y": 43,
+   "w": 980,
+   "h": 2068,
+   "top": 43,
+   "bottom": 2111,
+   "left": 150,
+   "right": 1130
+  },
+  "nav": {
+   "x": 192,
+   "y": 475,
+   "w": 896,
+   "h": 64,
+   "top": 475,
+   "bottom": 539,
+   "left": 192,
+   "right": 1088
+  },
+  "unit": {
+   "x": 192,
+   "y": 159,
+   "w": 896,
+   "h": 1387,
+   "top": 159,
+   "bottom": 1546,
+   "left": 192,
+   "right": 1088
+  },
+  "opener": {
+   "x": 216,
+   "y": 183,
+   "w": 848,
+   "h": 247,
+   "top": 183,
+   "bottom": 429,
+   "left": 216,
+   "right": 1064
+  },
+  "title": {
+   "x": 238,
+   "y": 234,
+   "w": 804,
+   "h": 76,
+   "top": 234,
+   "bottom": 310,
+   "left": 238,
+   "right": 1042
+  },
+  "gloss": {
+   "x": 413,
+   "y": 322,
+   "w": 455,
+   "h": 67,
+   "top": 322,
+   "bottom": 388,
+   "left": 413,
+   "right": 867
+  },
+  "doubleRule": {
+   "x": 380,
+   "y": 408,
+   "w": 520,
+   "h": 3,
+   "top": 408,
+   "bottom": 411,
+   "left": 380,
+   "right": 900
+  },
+  "openerAfter": {
+   "content": "\"From the Study\"",
+   "width": "154.438px",
+   "height": "46.9688px",
+   "top": "193.562px",
+   "left": "669.562px",
+   "right": "20px",
+   "bottom": "2px",
+   "fontSize": "29px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "pageBefore": {
+   "content": "\"\"",
+   "width": "96px",
+   "height": "96px",
+   "top": "6px",
+   "left": "866px",
+   "right": "14px",
+   "bottom": "1961.8px",
+   "fontSize": "16.5px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "pageAfter": {
+   "content": "\"\"",
+   "width": "104px",
+   "height": "104px",
+   "top": "1729.8px",
+   "left": "-8px",
+   "right": "880px",
+   "bottom": "230px",
+   "fontSize": "16.5px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "bezel": {
+   "x": 216,
+   "y": 447,
+   "w": 848,
+   "h": 1019,
+   "top": 447,
+   "bottom": 1466,
+   "left": 216,
+   "right": 1064
+  },
+  "screen": {
+   "x": 234,
+   "y": 465,
+   "w": 812,
+   "h": 983,
+   "top": 465,
+   "bottom": 1448,
+   "left": 234,
+   "right": 1046
+  },
+  "contact": {
+   "x": 192,
+   "y": 1572,
+   "w": 896,
+   "h": 499,
+   "top": 1572,
+   "bottom": 2071,
+   "left": 192,
+   "right": 1088
+  },
+  "contactTitle": {
+   "x": 226,
+   "y": 1632,
+   "w": 828,
+   "h": 55,
+   "top": 1632,
+   "bottom": 1687,
+   "left": 226,
+   "right": 1054
+  },
+  "caseFoot": {
+   "x": 216,
+   "y": 1482,
+   "w": 848,
+   "h": 46,
+   "top": 1482,
+   "bottom": 1528,
+   "left": 216,
+   "right": 1064
+  },
+  "atomTopEl": null,
+  "screenSpill": [],
+  "viewSpill": [
+   {
+    "sel": "A.skip-link",
+    "l": -999,
+    "r": -849,
+    "vw": 1280
+   }
+  ],
+  "figBook": {
+   "x": 0,
+   "y": 465,
+   "w": 0,
+   "h": 0,
+   "top": 465,
+   "bottom": 465,
+   "left": 0,
+   "right": 0
+  },
+  "bookStage": {
+   "x": 0,
+   "y": 465,
+   "w": 0,
+   "h": 0,
+   "top": 465,
+   "bottom": 465,
+   "left": 0,
+   "right": 0
+  },
+  "bookWrap": {
+   "x": 0,
+   "y": 465,
+   "w": 0,
+   "h": 0,
+   "top": 465,
+   "bottom": 465,
+   "left": 0,
+   "right": 0
+  },
+  "book3dBefore": {
+   "content": "\"SPINE\"",
+   "width": "auto",
+   "height": "auto",
+   "top": "46%",
+   "left": "-64px",
+   "right": "auto",
+   "bottom": "auto",
+   "fontSize": "10.5px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "figPhoto": {
+   "x": 310,
+   "y": 732,
+   "w": 694,
+   "h": 614,
+   "top": 732,
+   "bottom": 1346,
+   "left": 310,
+   "right": 1004
+  },
+  "figImgwrap": {
+   "x": 323,
+   "y": 745,
+   "w": 668,
+   "h": 502,
+   "top": 745,
+   "bottom": 1246,
+   "left": 323,
+   "right": 991
+  },
+  "captionAfter": {
+   "content": "\"1988 CHEVROLET S10 — SEE TEXT\"",
+   "width": "194.031px",
+   "height": "17px",
+   "top": "-40px",
+   "left": "453.969px",
+   "right": "2px",
+   "bottom": "57.625px",
+   "fontSize": "10.5px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "injected": [
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "nav-link active p3-active@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-clock@nav",
+   "p3-progress@nav",
+   "kit-marquee@DIV",
+   "kit-marquee-track@DIV",
+   "p3-secindex@MAIN",
+   "p3-otp-head@ASIDE",
+   "p3-otp@MAIN",
+   "p3-otp-head@ASIDE",
+   "p3-otp-list@ASIDE",
+   "p3-otp-on@NAV",
+   "p3-orbit@BODY"
+  ],
+  "bodyClasses": "t-textbook alive-pg-study term-entry"
+ },
+ "390-contents": {
+  "viewport": {
+   "w": 390,
+   "h": 844,
+   "scrollW": 390,
+   "scrollH": 1783
+  },
+  "page": {
+   "x": 0,
+   "y": 37,
+   "w": 390,
+   "h": 1722,
+   "top": 37,
+   "bottom": 1759,
+   "left": 0,
+   "right": 390
+  },
+  "nav": {
+   "x": 12,
+   "y": 57,
+   "w": 366,
+   "h": 162,
+   "top": 57,
+   "bottom": 219,
+   "left": 12,
+   "right": 378
+  },
+  "unit": {
+   "x": 12,
+   "y": 239,
+   "w": 366,
+   "h": 738,
+   "top": 239,
+   "bottom": 977,
+   "left": 12,
+   "right": 378
+  },
+  "opener": {
+   "x": 26,
+   "y": 255,
+   "w": 338,
+   "h": 228,
+   "top": 255,
+   "bottom": 483,
+   "left": 26,
+   "right": 364
+  },
+  "title": {
+   "x": 40,
+   "y": 302,
+   "w": 310,
+   "h": 40,
+   "top": 302,
+   "bottom": 342,
+   "left": 40,
+   "right": 350
+  },
+  "gloss": {
+   "x": 40,
+   "y": 354,
+   "w": 310,
+   "h": 90,
+   "top": 354,
+   "bottom": 444,
+   "left": 40,
+   "right": 350
+  },
+  "doubleRule": {
+   "x": 40,
+   "y": 464,
+   "w": 310,
+   "h": 3,
+   "top": 464,
+   "bottom": 467,
+   "left": 40,
+   "right": 350
+  },
+  "openerAfter": {
+   "content": "\"From the Study\"",
+   "width": "auto",
+   "height": "auto",
+   "top": "auto",
+   "left": "auto",
+   "right": "12px",
+   "bottom": "2px",
+   "fontSize": "23px",
+   "display": "none",
+   "position": "absolute"
+  },
+  "pageBefore": {
+   "content": "\"\"",
+   "width": "72px",
+   "height": "72px",
+   "top": "6px",
+   "left": "300px",
+   "right": "14px",
+   "bottom": "1639.97px",
+   "fontSize": "16.5px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "pageAfter": {
+   "content": "\"\"",
+   "width": "104px",
+   "height": "104px",
+   "top": "auto",
+   "left": "-8px",
+   "right": "auto",
+   "bottom": "230px",
+   "fontSize": "16.5px",
+   "display": "none",
+   "position": "absolute"
+  },
+  "bezel": {
+   "x": 26,
+   "y": 501,
+   "w": 338,
+   "h": 431,
+   "top": 501,
+   "bottom": 932,
+   "left": 26,
+   "right": 364
+  },
+  "screen": {
+   "x": 38,
+   "y": 513,
+   "w": 314,
+   "h": 407,
+   "top": 513,
+   "bottom": 920,
+   "left": 38,
+   "right": 352
+  },
+  "contact": {
+   "x": 12,
+   "y": 1003,
+   "w": 366,
+   "h": 730,
+   "top": 1003,
+   "bottom": 1733,
+   "left": 12,
+   "right": 378
+  },
+  "contactTitle": {
+   "x": 32,
+   "y": 1059,
+   "w": 326,
+   "h": 36,
+   "top": 1059,
+   "bottom": 1095,
+   "left": 32,
+   "right": 358
+  },
+  "caseFoot": {
+   "x": 26,
+   "y": 948,
+   "w": 338,
+   "h": 15,
+   "top": 948,
+   "bottom": 963,
+   "left": 26,
+   "right": 364
+  },
+  "atomTopEl": "HEADER.site-nav",
+  "screenSpill": [
+   {
+    "sel": "DIV.rollbar",
+    "l": 0,
+    "r": 0,
+    "t": 336,
+    "b": 69,
+    "vis": "visible",
+    "disp": "block"
+   }
+  ],
+  "viewSpill": [
+   {
+    "sel": "A.skip-link",
+    "l": -999,
+    "r": -849,
+    "vw": 390
+   }
+  ],
+  "figBook": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "bookStage": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "bookWrap": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "book3dBefore": {
+   "content": "\"SPINE\"",
+   "width": "auto",
+   "height": "auto",
+   "top": "46%",
+   "left": "-64px",
+   "right": "auto",
+   "bottom": "auto",
+   "fontSize": "10.5px",
+   "display": "none",
+   "position": "absolute"
+  },
+  "figPhoto": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "figImgwrap": {
+   "x": 0,
+   "y": 0,
+   "w": 0,
+   "h": 0,
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0
+  },
+  "captionAfter": {
+   "content": "\"1988 CHEVROLET S10 — SEE TEXT\"",
+   "width": "auto",
+   "height": "auto",
+   "top": "-40px",
+   "left": "auto",
+   "right": "2px",
+   "bottom": "auto",
+   "fontSize": "10.5px",
+   "display": "inline-block",
+   "position": "static"
+  },
+  "injected": [
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "nav-link active p3-active@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-clock@nav",
+   "p3-progress@nav",
+   "kit-marquee@DIV",
+   "kit-marquee-track@DIV",
+   "p3-secindex@MAIN",
+   "p3-otp-head@ASIDE",
+   "p3-otp@MAIN",
+   "p3-otp-head@ASIDE",
+   "p3-otp-list@ASIDE",
+   "to-top p3-chrome-clear@BODY",
+   "hire-pill p3-chrome-clear@BODY"
+  ],
+  "bodyClasses": "t-textbook alive-pg-study term-index"
+ },
+ "390-book": {
+  "viewport": {
+   "w": 390,
+   "h": 844,
+   "scrollW": 390,
+   "scrollH": 2322
+  },
+  "page": {
+   "x": 0,
+   "y": 37,
+   "w": 390,
+   "h": 2262,
+   "top": 37,
+   "bottom": 2298,
+   "left": 0,
+   "right": 390
+  },
+  "nav": {
+   "x": 12,
+   "y": 625,
+   "w": 366,
+   "h": 162,
+   "top": 625,
+   "bottom": 787,
+   "left": 12,
+   "right": 378
+  },
+  "unit": {
+   "x": 12,
+   "y": 239,
+   "w": 366,
+   "h": 1277,
+   "top": 239,
+   "bottom": 1516,
+   "left": 12,
+   "right": 378
+  },
+  "opener": {
+   "x": 26,
+   "y": 255,
+   "w": 338,
+   "h": 228,
+   "top": 255,
+   "bottom": 483,
+   "left": 26,
+   "right": 364
+  },
+  "title": {
+   "x": 40,
+   "y": 302,
+   "w": 310,
+   "h": 40,
+   "top": 302,
+   "bottom": 342,
+   "left": 40,
+   "right": 350
+  },
+  "gloss": {
+   "x": 40,
+   "y": 354,
+   "w": 310,
+   "h": 90,
+   "top": 354,
+   "bottom": 444,
+   "left": 40,
+   "right": 350
+  },
+  "doubleRule": {
+   "x": 40,
+   "y": 464,
+   "w": 310,
+   "h": 3,
+   "top": 464,
+   "bottom": 467,
+   "left": 40,
+   "right": 350
+  },
+  "openerAfter": {
+   "content": "\"From the Study\"",
+   "width": "auto",
+   "height": "auto",
+   "top": "auto",
+   "left": "auto",
+   "right": "12px",
+   "bottom": "2px",
+   "fontSize": "23px",
+   "display": "none",
+   "position": "absolute"
+  },
+  "pageBefore": {
+   "content": "\"\"",
+   "width": "72px",
+   "height": "72px",
+   "top": "6px",
+   "left": "300px",
+   "right": "14px",
+   "bottom": "2179.53px",
+   "fontSize": "16.5px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "pageAfter": {
+   "content": "\"\"",
+   "width": "104px",
+   "height": "104px",
+   "top": "auto",
+   "left": "-8px",
+   "right": "auto",
+   "bottom": "230px",
+   "fontSize": "16.5px",
+   "display": "none",
+   "position": "absolute"
+  },
+  "bezel": {
+   "x": 26,
+   "y": 501,
+   "w": 338,
+   "h": 970,
+   "top": 501,
+   "bottom": 1471,
+   "left": 26,
+   "right": 364
+  },
+  "screen": {
+   "x": 38,
+   "y": 513,
+   "w": 314,
+   "h": 946,
+   "top": 513,
+   "bottom": 1459,
+   "left": 38,
+   "right": 352
+  },
+  "contact": {
+   "x": 12,
+   "y": 1542,
+   "w": 366,
+   "h": 730,
+   "top": 1542,
+   "bottom": 2272,
+   "left": 12,
+   "right": 378
+  },
+  "contactTitle": {
+   "x": 32,
+   "y": 1599,
+   "w": 326,
+   "h": 36,
+   "top": 1599,
+   "bottom": 1634,
+   "left": 32,
+   "right": 358
+  },
+  "caseFoot": {
+   "x": 26,
+   "y": 1487,
+   "w": 338,
+   "h": 15,
+   "top": 1487,
+   "bottom": 1502,
+   "left": 26,
+   "right": 364
+  },
+  "atomTopEl": null,
+  "screenSpill": [
+   {
+    "sel": "DIV.rollbar",
+    "l": 0,
+    "r": 0,
+    "t": 886,
+    "b": 80,
+    "vis": "visible",
+    "disp": "block"
+   }
+  ],
+  "viewSpill": [
+   {
+    "sel": "A.skip-link",
+    "l": -999,
+    "r": -849,
+    "vw": 390
+   }
+  ],
+  "figBook": {
+   "x": 60,
+   "y": 658,
+   "w": 270,
+   "h": 332,
+   "top": 658,
+   "bottom": 990,
+   "left": 60,
+   "right": 330
+  },
+  "bookStage": {
+   "x": 60,
+   "y": 696,
+   "w": 270,
+   "h": 294,
+   "top": 696,
+   "bottom": 990,
+   "left": 60,
+   "right": 330
+  },
+  "bookWrap": {
+   "x": 120,
+   "y": 733,
+   "w": 150,
+   "h": 210,
+   "top": 733,
+   "bottom": 943,
+   "left": 120,
+   "right": 270
+  },
+  "book3dBefore": {
+   "content": "\"SPINE\"",
+   "width": "auto",
+   "height": "auto",
+   "top": "46%",
+   "left": "-64px",
+   "right": "auto",
+   "bottom": "auto",
+   "fontSize": "10.5px",
+   "display": "none",
+   "position": "absolute"
+  },
+  "figPhoto": {
+   "x": 0,
+   "y": 615,
+   "w": 0,
+   "h": 0,
+   "top": 615,
+   "bottom": 615,
+   "left": 0,
+   "right": 0
+  },
+  "figImgwrap": {
+   "x": 0,
+   "y": 615,
+   "w": 0,
+   "h": 0,
+   "top": 615,
+   "bottom": 615,
+   "left": 0,
+   "right": 0
+  },
+  "captionAfter": {
+   "content": "\"1988 CHEVROLET S10 — SEE TEXT\"",
+   "width": "auto",
+   "height": "auto",
+   "top": "-40px",
+   "left": "auto",
+   "right": "2px",
+   "bottom": "auto",
+   "fontSize": "10.5px",
+   "display": "inline-block",
+   "position": "static"
+  },
+  "injected": [
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "nav-link active p3-active@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-clock@nav",
+   "p3-progress@nav",
+   "kit-marquee@DIV",
+   "kit-marquee-track@DIV",
+   "p3-secindex@MAIN",
+   "p3-otp-head@ASIDE",
+   "p3-otp@MAIN",
+   "p3-otp-head@ASIDE",
+   "p3-otp-list@ASIDE",
+   "p3-otp-on@NAV",
+   "to-top p3-chrome-clear visible@BODY"
+  ],
+  "bodyClasses": "t-textbook alive-pg-study term-entry"
+ },
+ "390-offtheclock": {
+  "viewport": {
+   "w": 390,
+   "h": 844,
+   "scrollW": 390,
+   "scrollH": 2272
+  },
+  "page": {
+   "x": 0,
+   "y": 37,
+   "w": 390,
+   "h": 2211,
+   "top": 37,
+   "bottom": 2248,
+   "left": 0,
+   "right": 390
+  },
+  "nav": {
+   "x": 12,
+   "y": 557,
+   "w": 366,
+   "h": 162,
+   "top": 557,
+   "bottom": 719,
+   "left": 12,
+   "right": 378
+  },
+  "unit": {
+   "x": 12,
+   "y": 239,
+   "w": 366,
+   "h": 1227,
+   "top": 239,
+   "bottom": 1466,
+   "left": 12,
+   "right": 378
+  },
+  "opener": {
+   "x": 26,
+   "y": 255,
+   "w": 338,
+   "h": 228,
+   "top": 255,
+   "bottom": 483,
+   "left": 26,
+   "right": 364
+  },
+  "title": {
+   "x": 40,
+   "y": 302,
+   "w": 310,
+   "h": 40,
+   "top": 302,
+   "bottom": 342,
+   "left": 40,
+   "right": 350
+  },
+  "gloss": {
+   "x": 40,
+   "y": 354,
+   "w": 310,
+   "h": 90,
+   "top": 354,
+   "bottom": 444,
+   "left": 40,
+   "right": 350
+  },
+  "doubleRule": {
+   "x": 40,
+   "y": 464,
+   "w": 310,
+   "h": 3,
+   "top": 464,
+   "bottom": 467,
+   "left": 40,
+   "right": 350
+  },
+  "openerAfter": {
+   "content": "\"From the Study\"",
+   "width": "auto",
+   "height": "auto",
+   "top": "auto",
+   "left": "auto",
+   "right": "12px",
+   "bottom": "2px",
+   "fontSize": "23px",
+   "display": "none",
+   "position": "absolute"
+  },
+  "pageBefore": {
+   "content": "\"\"",
+   "width": "72px",
+   "height": "72px",
+   "top": "6px",
+   "left": "300px",
+   "right": "14px",
+   "bottom": "2128.98px",
+   "fontSize": "16.5px",
+   "display": "block",
+   "position": "absolute"
+  },
+  "pageAfter": {
+   "content": "\"\"",
+   "width": "104px",
+   "height": "104px",
+   "top": "auto",
+   "left": "-8px",
+   "right": "auto",
+   "bottom": "230px",
+   "fontSize": "16.5px",
+   "display": "none",
+   "position": "absolute"
+  },
+  "bezel": {
+   "x": 26,
+   "y": 501,
+   "w": 338,
+   "h": 920,
+   "top": 501,
+   "bottom": 1421,
+   "left": 26,
+   "right": 364
+  },
+  "screen": {
+   "x": 38,
+   "y": 513,
+   "w": 314,
+   "h": 896,
+   "top": 513,
+   "bottom": 1409,
+   "left": 38,
+   "right": 352
+  },
+  "contact": {
+   "x": 12,
+   "y": 1492,
+   "w": 366,
+   "h": 730,
+   "top": 1492,
+   "bottom": 2222,
+   "left": 12,
+   "right": 378
+  },
+  "contactTitle": {
+   "x": 32,
+   "y": 1548,
+   "w": 326,
+   "h": 36,
+   "top": 1548,
+   "bottom": 1584,
+   "left": 32,
+   "right": 358
+  },
+  "caseFoot": {
+   "x": 26,
+   "y": 1437,
+   "w": 338,
+   "h": 15,
+   "top": 1437,
+   "bottom": 1452,
+   "left": 26,
+   "right": 364
+  },
+  "atomTopEl": null,
+  "screenSpill": [
+   {
+    "sel": "DIV.rollbar",
+    "l": 0,
+    "r": 0,
+    "t": -61,
+    "b": -817,
+    "vis": "visible",
+    "disp": "block"
+   }
+  ],
+  "viewSpill": [
+   {
+    "sel": "A.skip-link",
+    "l": -999,
+    "r": -849,
+    "vw": 390
+   }
+  ],
+  "figBook": {
+   "x": 0,
+   "y": 547,
+   "w": 0,
+   "h": 0,
+   "top": 547,
+   "bottom": 547,
+   "left": 0,
+   "right": 0
+  },
+  "bookStage": {
+   "x": 0,
+   "y": 547,
+   "w": 0,
+   "h": 0,
+   "top": 547,
+   "bottom": 547,
+   "left": 0,
+   "right": 0
+  },
+  "bookWrap": {
+   "x": 0,
+   "y": 547,
+   "w": 0,
+   "h": 0,
+   "top": 547,
+   "bottom": 547,
+   "left": 0,
+   "right": 0
+  },
+  "book3dBefore": {
+   "content": "\"SPINE\"",
+   "width": "auto",
+   "height": "auto",
+   "top": "46%",
+   "left": "-64px",
+   "right": "auto",
+   "bottom": "auto",
+   "fontSize": "10.5px",
+   "display": "none",
+   "position": "absolute"
+  },
+  "figPhoto": {
+   "x": 60,
+   "y": 909,
+   "w": 270,
+   "h": 406,
+   "top": 909,
+   "bottom": 1315,
+   "left": 60,
+   "right": 330
+  },
+  "figImgwrap": {
+   "x": 73,
+   "y": 960,
+   "w": 244,
+   "h": 184,
+   "top": 960,
+   "bottom": 1144,
+   "left": 73,
+   "right": 317
+  },
+  "captionAfter": {
+   "content": "\"1988 CHEVROLET S10 — SEE TEXT\"",
+   "width": "194.031px",
+   "height": "17px",
+   "top": "-40px",
+   "left": "auto",
+   "right": "2px",
+   "bottom": "auto",
+   "fontSize": "10.5px",
+   "display": "inline-block",
+   "position": "static"
+  },
+  "injected": [
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "nav-link active p3-active@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-glyph@nav",
+   "p3-clock@nav",
+   "p3-progress@nav",
+   "kit-marquee@DIV",
+   "kit-marquee-track@DIV",
+   "p3-secindex@MAIN",
+   "p3-otp-head@ASIDE",
+   "p3-otp@MAIN",
+   "p3-otp-head@ASIDE",
+   "p3-otp-list@ASIDE",
+   "p3-otp-on@NAV",
+   "to-top p3-chrome-clear@BODY"
+  ],
+  "bodyClasses": "t-textbook alive-pg-study term-entry"
+ }
+}

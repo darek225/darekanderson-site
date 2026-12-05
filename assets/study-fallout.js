@@ -124,7 +124,38 @@
   });
 
   /* initial state: a view hash opens that entry directly */
-  if (!openFromHash(false)) show("index", { settle: false });
+  if (!openFromHash(false)) {
+    show("index", { settle: false });
+  } else {
+    /* LAYOUT FIX 2026-12-05 (D1b): the browser's own anchor scroll ran
+       against the stacked no-JS layout, before the other views were
+       hidden; once the screen collapses to the single entry, the parked
+       scroll position overshoots the entry's head (measured ~85px on
+       phones: the RETURN key, kicker and title top land above the
+       viewport). Re-anchor on the now-visible entry so a deep link
+       lands on its head, the way the row-click path already lands via
+       the unit. Instant, so reduced-motion is unaffected. The first
+       correction can itself be overridden when the webfonts land and
+       the browser adjusts the scroll for the grown layout, so when the
+       fonts settle, re-anchor once more, but only if the head is still
+       cut off and the reader has not taken the scroll over. */
+    var hv = byId[HASHMAP[window.location.hash.slice(1)]];
+    if (hv) {
+      var anchorHead = function () { hv.scrollIntoView({ block: "start", behavior: "auto" }); };
+      anchorHead();
+      var userTookScroll = false;
+      ["wheel", "touchstart", "pointerdown", "keydown"].forEach(function (ev) {
+        window.addEventListener(ev, function () { userTookScroll = true; }, { passive: true, once: true });
+      });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () {
+          if (userTookScroll || current === "index") return;
+          var head = hv.querySelector(".term-back") || hv;
+          if (head.getBoundingClientRect().top < -1) anchorHead();
+        });
+      }
+    }
+  }
 
   /* ---------- the detent knob: rotates with page scroll (M3) ---------- */
   var knob = document.querySelector(".knob");
