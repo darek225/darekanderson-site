@@ -57,7 +57,7 @@ Standing ledger unchanged: machines rows + medieval scraps focus families owner-
 
 ## Ship record
 
-- Batch commit: PENDING (filled in by the ship-record commit).
-- Merge: PENDING.
-- Live verification: PENDING.
+- Batch commit: 339b111 on polish-loop (authored as darek225 <darek225@users.noreply.github.com>), on top of 6c0a63a (batch 139 ship-record commit). Changes: POLISH_LOG.md (batch-140 section + continuation state), POLISH_BATCH140_REPORT.md (new). No CSS/JS change, no harness change. `git status` in the polish worktree showed only the pre-existing unstaged work95-captures/*.png modifications, left untouched and never staged; the other lane's unstaged work/wildclash.html modification sits in the main checkout and was likewise untouched.
+- Merge: fresh fetch of origin/main verified with `git ls-remote` at 9ea3dc6674fe35cf0f4608ed531f7a557e7d4683 (batch 139 final main). Fresh detached worktree `~/workspace/polish-b140/merge-wt` built on that head; merge of polish-loop (339b111) authored as darek225 produced merge commit 2e07a9f483910687276662935eafa4ae1df0279d. Harness re-run on the merged tree before push: polish-loop harness 3284/0. Push clean on the first attempt — main confirmed at 2e07a9f via `git ls-remote`. No force-push.
+- Live verification: polled https://www.darekanderson.me/assets/polish-loop.css via Python requests with cache-busting (script `~/workspace/polish-b140/poll140.py`). Merged-tree file sha256: e08e131d3e9834f12337505b2f287d9dcd37291d649a3c9f75a851f59516dc1b — byte-identical to batches 93–139's shipped file, as expected since this batch changes no CSS. Cycle 1: home 200, live CSS sha byte-matched the shipped sha — no deploy stall, no re-trigger commit needed.
 - This ship-record commit is merged and pushed to main the same way; final main hash is recorded by the report to the coordinator (the hash cannot be self-referenced inside this commit).
