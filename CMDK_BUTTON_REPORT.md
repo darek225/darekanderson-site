@@ -37,4 +37,5 @@ Production: verified after deploy via Python requests (see ship record below).
 
 ## Ship record
 
-- Commit/merge/live hashes: filled in below after push + production byte check.
+- Change commit: `1d95ca5` on branch `cmdk-button`; merged to main at `9c59a8d` (two merge rounds — the polish lane advanced main twice during the push; ls-remote confirmed `origin/main = 9c59a8d`).
+- Production byte check (Python requests, `https://www.darekanderson.me/assets/cmd-k.js`): stale for ~6 min across 18 polls (known webhook lag), then matched the shipped file byte-for-byte (sha256 prefix `87324c72…`). Production body: `cmdk-trigger` refs 0, `addTrigger` refs 0, global keydown handler present.
