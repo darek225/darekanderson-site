@@ -38786,3 +38786,552 @@ names itself for any of the four.
       sweeps, press feel, the swap
       flash's feel on a real click,
       live deck behaviour.
+
+## Batch 89 — passes 1761–1780
+
+Queue item 1 (pip-tab own-state filter)
+stayed census/judgment only: after89's
+control holds the tab's filter at none
+through rest, hover and press on the
+device-unhovered read; batch 54's census
+stands, re-asserted batches 68–89; the
+pass-366 layering stays the device
+owner's call — no pair written, none
+priced.
+
+Queue item 2 (the fallout device frame
+and tabs rule) stayed census/judgment
+only on its own channel: after89's
+true-rest census records the device at
+3px solid rgb(58,95,58) and the tabs'
+bottom rule at 2px solid rgb(58,95,58),
+constant — the colour is not priced and
+not closed without an owner ruling.
+
+Queue item 3 (the gap channel's priced
+remainder) resolves in census order.
+probe89 sims the remaining four
+sec-heads' column-gap (xp, news,
+medieval, fallout — each rest 12px,
+each simulation at 16px displacing the
+sec-note by exactly +4px; each flat at
+12px on probe89g's band series) and
+they take four pairs at 1761–1768.
+probe89/89c/89d then sim the untaken
+axes and containers of probe88's
+census, each before drafting: the xp
+card container's own row-gap (rest
+normal; probe89c's simulation at 4px
+displaced the first following in-flow
+item — the art link, the rubber stamp
+being absolutely positioned and not a
+flex item — by exactly +4px, the card
+growing +8px over its two in-flow
+gaps), the xp taskbar's column-gap
+(rest normal; probe89 displaced the
+task button by exactly +4px, the
+end-anchored tray beyond it unmoved)
+and the xp flag's column-gap (rest
+1.5px; probe89 displaced the second
+pane by exactly +4px, the flag's box
+growing +4px inside the unmoved Start
+chip, a 0.2px sub-pixel vertical
+settle riding the growth and not the
+priced quantity) take three pairs at
+1769–1774. THE GAP CHANNEL'S PRICED
+REMAINDER IS EXHAUSTED here — every
+remaining axis or container of the
+census closes on its own simulation:
+the four sec-heads' row axes, the xp
+tabs' row axis, the card bodies'
+column axis, the readout rows' row
+axis, the statusbar's row axis, the
+term list's column axis, the
+foot-badges' row axis, the xp bars'
+row axis, the xp tray's row axis, the
+pip rows' row axis and the pip-tabs'
+row axis (all NO-EFFECT, single-row
+or single-column seats); the xp flag's
+row axis (absorbed, +2px on a +4px
+step, fraction tracks), the pip
+items-layout's column axis (absorbed,
++2.3px, fraction tracks) and row axis
+(no-effect), the teletext strip's
+column axis (absorbed, +0.5px,
+centred redistribution) and row axis
+(no-effect), the doors grid's column
+axis (absorbed, +1.3px — recorded
+inside its census-only closure, not
+priced under it) and row axis
+(no-effect), the door .no bar's column
+and row axes (no-effect, space-between
+seat), the xp-btns' column axis and
+the w95-btns' column axis (both
+END-ANCHORED: the following button
+moved −4px while the span grew +8px —
+the gap rule's named end-anchored
+closure, the xp tray precedent) and
+the xp-btns' row axis (no-effect), and
+the source sec-head's row axis
+(mispriced: the note moved −4px
+sideways on a row step). The pip-tabs'
+column-gap stays census-only under the
+device owner's territory and the doors
+grid stays census-only under the doors
+closure; the gloss band's containers
+and the kit chrome stay behind their
+fences, census-only forever.
+
+Behind the gap channel, per the
+standing rule, a NEW channel opens
+only on an enumerated census.
+probe89e first censuses a FONT-WEIGHT
+channel and it CLOSES AT CENSUS: the
+page's text fonts are two-weight
+(Verdana/Tahoma — a 500 step renders
+at the 400 face and a 900 step at the
+700 face on probe89e's width series,
+so no family offers two rendered
+rungs above rest) or single-weight
+(the mono families — Share Tech Mono
+and IBM Plex Mono showed zero glyph
+width change at +200 on the readout
+name's, statusbar cells', term
+paragraph's and counter labels' sims);
+the already-bold families (700/800
+rests) showed zero width change at
+their caps. No pair prices on a
+channel whose steps do not render.
+probe89e/89f's census then NAMES THE
+FONT-SIZE CHANNEL. Pricing rule,
+stated before drafting: a font-size
+pair prices per leaf family at +1px
+hover / +2px press RELATIVE steps,
+only when the injection simulation
+(transition:none, rest +2px) grows
+the leaf's first-line glyph height by
+exactly the press step with the line
+count unchanged and no container
+growth; a family whose press step
+changes its line count closes on the
+wrap mechanism. Three pairs take it
+at 1775–1780: the readout values
+(rest 15px; glyph +2px, readout
+height unchanged), the xp task (rest
+12px; glyph +2px, taskbar height
+unchanged — its clock restated on the
+winning :not(.pl-pressed) shape, pass
+166's shape owning the computed clock
+in the unpressed state) and the tank
+hint (rest 12.5px; glyph +2px, wrap
+height unchanged, its shrink-to-fit
+box growing 2.5px on its
+bottom-anchored seat). Closures on
+their own sims: the card lines (the
+press step wraps a line — line count
++1) and the screed paragraphs (the
+first glyph does not grow and the box
+re-wraps +9.2px). Priced and carried
+to batch 90: the source sec-note
+(probe89f: glyph +2px, line count
+unchanged, head height unchanged),
+with the remaining leaf families of
+the census each to be simmed before
+drafting. Four new clocks (the four
+sec-heads) join the RM kill list as
+STANDALONE rules; the other six
+touched targets already sat on the
+list.
+
+Queue item 4 (the fixed chrome's
+own-state geometry) stayed census/
+judgment only: after89's census reads
+the hire-pill, to-top, p3-orbit and
+cmdk-trigger at rest; no band seat
+names itself for any of the four.
+
+### Passes 1761–1780 (one line each)
+
+- 1761/1762 — xp sec-head column-gap
+  12px → 14px / 16px (sec-note +4px).
+- 1763/1764 — news sec-head column-gap
+  12px → 14px / 16px (sec-note +4px).
+- 1765/1766 — medieval sec-head
+  column-gap 12px → 14px / 16px.
+- 1767/1768 — fallout sec-head
+  column-gap 12px → 14px / 16px.
+- 1769/1770 — xp card container
+  row-gap normal → 2px / 4px (art +4px).
+- 1771/1772 — xp taskbar column-gap
+  normal → 2px / 4px (task button +4px).
+- 1773/1774 — xp flag column-gap
+  1.5px → 3.5px / 5.5px (second pane
+  +4px, on the taskbar/start held-out
+  shapes).
+- 1775/1776 — readout value font-size
+  15px → 16px / 17px (font-size
+  channel opens).
+- 1777/1778 — xp task font-size 12px
+  → 13px / 14px (task-held-out shapes,
+  clock on the :not(.pl-pressed)
+  winning shape).
+- 1779/1780 — tank hint font-size
+  12.5px → 13.5px / 14.5px
+  (wrap-unhovered shapes). Batch 89
+  closes here.
+
+## Continuation state — after batch 89
+
+- Next pass number: 1781.
+
+- Standing proof methods: all prior
+  methods carry forward unchanged,
+  including the batch-88 gap pricing
+  rule and the parked off-band rest
+  reads. Batch 89 adds three records:
+  (1) THE FONT-SIZE PRICING RULE — a
+  font-size pair prices per leaf
+  family at +1/+2px relative steps,
+  only when the injection simulation
+  (transition:none, rest +2px) grows
+  the leaf's first-line glyph height
+  by exactly the press step with the
+  line count unchanged and no
+  container growth; a press step that
+  changes the line count closes on
+  the wrap mechanism. (2) THE
+  FONT-WEIGHT CENSUS CLOSURE — a
+  channel whose steps do not render
+  closes at census: two-weight fonts
+  render an intermediate step at the
+  nearer face, single-weight fonts do
+  not move at all; computed steps
+  alone never price. (3) The xp task's
+  winning clock shape is pass 166's
+  :not(.pl-pressed) shape (its .07s
+  union beats the plain shape's .18s
+  statements on specificity) — clock
+  restates for the task land there.
+
+- New kills, closures and records
+  ledgered batch 89: the GAP CHANNEL
+  IS EXHAUSTED (its priced remainder
+  taken at 1761–1774: the four
+  remaining sec-heads' column-gap,
+  the card container's row-gap, the
+  taskbar's column-gap, the flag's
+  column-gap; every other axis of the
+  census closed on the no-effect /
+  absorption / misprice / end-anchored
+  mechanisms, each on its own
+  probe89–89d simulation); the
+  FONT-WEIGHT CHANNEL CLOSED AT
+  CENSUS (two-weight and single-weight
+  fonts render no two-rung pair); the
+  FONT-SIZE CHANNEL IS OPENED on
+  probe89e/89f's enumerated census
+  (three pairs taken at 1775–1780:
+  readout value, xp task, tank hint)
+  with two families closed on their
+  sims (card lines — wrap; screed
+  paragraphs — first-glyph no-growth
+  with rewrap) and the source sec-note
+  priced and carried to batch 90.
+  Census-only records — the pip-tab
+  filter (item 1), the device frame
+  and tabs rule colour at true rest
+  (item 2), the fixed chrome's
+  own-state geometry (item 4), the
+  w95-ico inset shadow and white
+  ground (item 6). All kills are
+  asserted as controls in after89 and
+  carry standing negative checks in
+  the harness where a check shape
+  exists.
+
+- Batch 90 candidate queue, ranked:
+
+  1. The pip-tab own-state filter —
+     still the device owner's item
+     (pass-366 territory), census/
+     judgment only unless the owner
+     rules; batch 54's census stands,
+     re-asserted batches 68–89. Do
+     not price as a band pair.
+
+  2. The fallout device family's
+     frame and tabs rule COLOUR —
+     recorded at true rest batches
+     68–89 (device 3px solid
+     rgb(58,95,58); tabs 2px bottom
+     rule rgb(58,95,58)): census/
+     judgment only, no pricing
+     without an owner ruling.
+
+  3. The font-size channel's priced
+     remainder, in census order: the
+     source sec-note (priced batch 89
+     on probe89f's simulation, carried
+     here), then the remaining leaf
+     families of probe89e's census —
+     the other four bands' sec-notes,
+     the readout name, the door body
+     copy, the scrap copy, the foot
+     badges, the statusbar cells, the
+     counter labels, the term
+     paragraph, the screed headline's
+     lines and the study entry lines —
+     each simmed before drafting (a
+     press step that wraps or fails
+     to grow the glyph closes on the
+     batch-89 mechanisms). Behind the
+     font-size channel, no further
+     channel is enumerated: the queue
+     then falls to census/judgment
+     items only, and a new channel
+     opens only on an enumerated
+     census. The hero lines and the
+     gloss band's plate lines stay
+     behind the hero fence,
+     census-only forever, on every
+     channel.
+
+  4. The fixed chrome's own-state
+     geometry (hire-pill, to-top,
+     p3-orbit, cmdk-trigger) —
+     census/judgment only unless a
+     seat mechanism names itself.
+     The p3-orbit's spinning svg is
+     animation-owned (p3-spin); the
+     kit marquee track is
+     animation-owned shared chrome
+     (w2-marquee) with no band seat —
+     both stay out of the pair system.
+
+  5. The pip-detail and pip-log
+     boxes' transforms — closed batch
+     73 as groundless containers in
+     the log's ledger; re-open only
+     on mechanism-overturning
+     evidence. (The pip pane's
+     geometry joined them batch 75.)
+
+  6. The w95-ico's inset box-shadow
+     and white background — census
+     only under the doors closure
+     (batches 68–89 controls stand).
+     (Its geometry closed batch 75 as
+     a double-move descendant.)
+
+  7. Machines/scrap focus families —
+     still owner-gated, ledgered
+     specs stand.
+
+  8. Pass 287 — tagline-gated.
+
+  9. Dead-selector cleanup with the
+     sheets' owners (web2:451
+     excluded — alive).
+
+  10. study.html retag — the study
+      lane's.
+
+  11. The era-doors .no bar and door
+      cards' headings stay closed
+      territory for the sheen/glow
+      family while the sheen fix
+      stands; the .no filter breath
+      stays unpriced under the same
+      closure. (The doors body lines'
+      word-spacing pair at 1559/1560,
+      its line-height pair at
+      1577/1578 and its text-indent
+      closure batch 81, the door
+      headings' word-spacing pair at
+      1563/1564, and the detail door
+      headings' line-height pair at
+      1585/1586 and text-indent pair
+      at 1605/1606 are text channels
+      on their own lines, outside the
+      closure's named scope — the
+      closure stands untouched. The
+      door .no bar's gap axes closed
+      batch 89 on the no-effect
+      mechanism — the layout channel
+      on its own seat, likewise
+      outside the closure's scope.)
+
+  12. The Pip-Boy tab press layering
+      (pass 366 vs pipboy.css load
+      order) — the device owner's
+      call, ledgered since batch 24.
+
+  13. The burst stays dead while
+      xmb-ui.css:136 stands (revival
+      is the xmb lane's ruling).
+
+  14. The hero plates stay closed
+      (batch 74 enumeration
+      settlement); hero hover stays
+      deleted by Darek's order —
+      clicks only, no cursor-driven
+      hero behaviour of any kind.
+
+  15. The medieval .btn own-press
+      item stays closed as
+      rig-unprovable.
+
+  16. The tank-frame border press
+      rung stays CLOSED (killed
+      batches 44 and 48).
+
+  17. The fallout door filter stays
+      CLOSED (killed batch 49,
+      re-proven batches 52, 53, 54).
+
+  18. The tank-hint text-shadow
+      ground stays CLOSED (killed
+      batch 53). (Its font-size pair
+      at 1779/1780 is a text channel
+      on the wrap-unhovered band
+      shapes — the closure stands
+      untouched.)
+
+  19. The hero h1 text-shadow hover
+      rung stays CLOSED (killed
+      batch 55 on pass 664's
+      mechanism).
+
+  20. The door h3 text-shadow band
+      rung stays CLOSED (killed
+      batch 56).
+
+  21. Batch 57's closures stand: the
+      door buttons' text-shadow band
+      rung (scope settled batch 62),
+      the tank-glass box-shadow, the
+      source readout filter.
+
+  22. Batch 58's judgment kills
+      stand, AT THEIR READ SCOPE.
+
+  23. Batch 59's kills stand.
+
+  24. Batch 60's kills stand.
+
+  25. Batch 61's kills stand.
+
+  26. Batch 62's kills stand; its
+      scope settlements stand.
+
+  27. Batch 63's kill stands: the
+      w95-b text-shadow
+      (pseudo-glyph phantom).
+
+  28. Batch 64's kills stand: the
+      btn-yellow inks and the pip-row
+      name/no inks (floor inks).
+
+  29. Batch 65's kills stand (floor
+      inks, as ledgered).
+
+  30. Batch 66's kills and closures
+      stand.
+
+  31. Batch 67's kills and closures
+      stand.
+
+  32. Batch 68's kills and closures
+      stand.
+
+  33. Batch 69's kills and closures
+      stand.
+
+  34. Batch 70's kills and closures
+      stand.
+
+  35. Batch 71's kills and closures
+      stand.
+
+  36. Batch 72's kills and closures
+      stand.
+
+  37. Batch 73's kills and closures
+      stand.
+
+  38. Batch 74's kills and closures
+      stand.
+
+  39. Batch 75's kills and closures
+      stand — and the sec-titles'
+      word-spacing (judgment kill,
+      re-asserted batches 78–89).
+
+  40. Batch 76's kills and closures
+      stand.
+
+  41. Batch 77's kills and closures
+      stand.
+
+  42. Batch 78's kills, closures and
+      records stand.
+
+  43. Batch 79's kills, closures and
+      records stand.
+
+  44. Batch 80's kills, closures and
+      records stand.
+
+  45. Batch 81's kills, closures and
+      records stand.
+
+  46. Batch 82's kills, closures and
+      records stand: the text-indent
+      census EXHAUSTED; the padding
+      channel OPENED.
+
+  47. Batch 83's kills, closures and
+      records stand.
+
+  48. Batch 84's kills, closures and
+      records stand.
+
+  49. Batch 85's kills, closures and
+      records stand: the padding
+      channel EXHAUSTED; the margin
+      channel OPENED.
+
+  50. Batch 86's kills, closures and
+      records stand: the margin
+      channel's left side EXHAUSTED.
+
+  51. Batch 87's kills, closures and
+      records stand: the margin
+      channel's TOP side EXHAUSTED.
+
+  52. Batch 88's kills, closures and
+      records stand: the margin
+      channel EXHAUSTED; the gap
+      channel OPENED (seven pairs).
+
+  53. Batch 89's kills, closures and
+      records stand: the gap channel
+      EXHAUSTED (seven more pairs —
+      four sec-heads, card container,
+      taskbar, flag — with every
+      remaining census axis closed on
+      its own simulation); the
+      font-weight channel CLOSED AT
+      CENSUS; the font-size channel
+      OPENED (three pairs taken at
+      1775–1780) with the card lines
+      and screed paragraphs closed on
+      their sims and the remaining
+      priced font-size sides carried
+      to batch 90 (queue item 3).
+
+  54. Lived checks remain Darek's:
+      true 390px widths, real mouse
+      sweeps, press feel, the swap
+      flash's feel on a real click,
+      live deck behaviour.

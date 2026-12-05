@@ -15167,6 +15167,10 @@ body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active) .tank-hint{box
 @media (prefers-reduced-motion:reduce){body.t-gloss .era-xp .card .body{transition:none!important}}
 @media (prefers-reduced-motion:reduce){body.t-gloss .era-teletext .term ul{transition:none!important}}
 @media (prefers-reduced-motion:reduce){body.t-gloss .era-teletext .foot-badges{transition:none!important}}
+@media (prefers-reduced-motion:reduce){body.t-gloss .era-xp .sec-head{transition:none!important}}
+@media (prefers-reduced-motion:reduce){body.t-gloss .era-news .sec-head{transition:none!important}}
+@media (prefers-reduced-motion:reduce){body.t-gloss .era-medieval .sec-head{transition:none!important}}
+@media (prefers-reduced-motion:reduce){body.t-gloss .era-fallout .sec-head{transition:none!important}}
 
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
@@ -22672,3 +22676,283 @@ body.t-gloss .era-teletext:hover .foot-badges{column-gap:10px}
    12px while the hand is down on the
    band, on the press shape. */
 body.t-gloss .era-teletext:active .foot-badges{column-gap:12px}
+
+/* ===== PASS 1761 — the work head's note steps away on band hover =====
+   Batch 89, queue item 3: the gap
+   channel's priced remainder, in census
+   order. The xp sec-head's column-gap
+   rests at 12px; probe89's simulation
+   at 16px displaced the sec-note by
+   exactly +4px (its row axis moved
+   nothing in the same sim and closes
+   no-effect); the side flat at 12px on
+   probe89g's band series. A +2px step
+   on the hover shape. New clock stated
+   with column-gap .18s on the owning
+   shape at full specificity; the clock
+   joins the RM kill list as a
+   standalone rule. The head's
+   box-shadow and ground closures
+   (batch 69) stand untouched. */
+body.t-gloss .era-xp .sec-head{transition:column-gap .18s ease}
+body.t-gloss .era-xp:hover .sec-head{column-gap:14px}
+
+/* ===== PASS 1762 — the work head's note steps further at the band press =====
+   Pass 1761's press step: column-gap
+   16px while the hand is down on the
+   band, on the press shape. */
+body.t-gloss .era-xp:active .sec-head{column-gap:16px}
+
+/* ===== PASS 1763 — the news head's note steps away on band hover =====
+   The news sec-head's column-gap rests
+   at 12px; probe89's simulation at
+   16px displaced the sec-note by
+   exactly +4px (its row axis moved
+   nothing and closes no-effect); the
+   side flat at 12px on probe89g's band
+   series. A +2px step on the hover
+   shape. New clock stated with
+   column-gap .18s on the owning shape
+   at full specificity; the clock joins
+   the RM kill list as a standalone
+   rule. */
+body.t-gloss .era-news .sec-head{transition:column-gap .18s ease}
+body.t-gloss .era-news:hover .sec-head{column-gap:14px}
+
+/* ===== PASS 1764 — the news head's note steps further at the band press =====
+   Pass 1763's press step: column-gap
+   16px while the hand is down on the
+   band, on the press shape. */
+body.t-gloss .era-news:active .sec-head{column-gap:16px}
+
+/* ===== PASS 1765 — the study head's note steps away on band hover =====
+   The medieval sec-head's column-gap
+   rests at 12px; probe89's simulation
+   at 16px displaced the sec-note by
+   exactly +4px (its row axis moved
+   nothing and closes no-effect); the
+   side flat at 12px on probe89g's band
+   series. A +2px step on the hover
+   shape. New clock stated with
+   column-gap .18s on the owning shape
+   at full specificity; the clock joins
+   the RM kill list as a standalone
+   rule. */
+body.t-gloss .era-medieval .sec-head{transition:column-gap .18s ease}
+body.t-gloss .era-medieval:hover .sec-head{column-gap:14px}
+
+/* ===== PASS 1766 — the study head's note steps further at the band press =====
+   Pass 1765's press step: column-gap
+   16px while the hand is down on the
+   band, on the press shape. */
+body.t-gloss .era-medieval:active .sec-head{column-gap:16px}
+
+/* ===== PASS 1767 — the fallout head's note steps away on band hover =====
+   The fallout sec-head's column-gap
+   rests at 12px; probe89's simulation
+   at 16px displaced the sec-note by
+   exactly +4px (its row axis moved
+   nothing and closes no-effect); the
+   side flat at 12px on probe89g's band
+   series, the head sitting outside the
+   device. A +2px step on the hover
+   shape. New clock stated with
+   column-gap .18s on the owning shape
+   at full specificity; the clock joins
+   the RM kill list as a standalone
+   rule. */
+body.t-gloss .era-fallout .sec-head{transition:column-gap .18s ease}
+body.t-gloss .era-fallout:hover .sec-head{column-gap:14px}
+
+/* ===== PASS 1768 — the fallout head's note steps further at the band press =====
+   Pass 1767's press step: column-gap
+   16px while the hand is down on the
+   band, on the press shape. */
+body.t-gloss .era-fallout:active .sec-head{column-gap:16px}
+
+/* ===== PASS 1769 — the card frames' parts breathe apart on band hover =====
+   The xp card container's own row-gap
+   rests at normal; probe89c's
+   simulation at 4px displaced the
+   first following in-flow item (the
+   art link — the rubber stamp is
+   absolutely positioned and not a flex
+   item) by exactly +4px, the card
+   growing +8px over its two in-flow
+   gaps; the side flat at normal on
+   probe89g's band series. A 2px step
+   on the card-held-out hover shape.
+   Clock restated with row-gap .18s on
+   the owning shape at full
+   specificity, its computed union
+   rewritten in full. The card already
+   sits on the RM kill list. */
+body.t-gloss .era-xp .card{transition:box-shadow .18s ease,border-color .18s ease,transform .18s ease,row-gap .18s ease}
+body.t-gloss .era-xp:hover .card:not(:hover){row-gap:2px}
+
+/* ===== PASS 1770 — the card frames' parts breathe further at the band press =====
+   Pass 1769's press step: row-gap 4px
+   while the hand is down on the band,
+   on the card-held-out press shape. */
+body.t-gloss .era-xp:active .card:not(:hover){row-gap:4px}
+
+/* ===== PASS 1771 — the taskbar's parts spread on band hover =====
+   The xp taskbar's column-gap rests at
+   normal; probe89's simulation at 4px
+   displaced the first following item
+   (the task button) by exactly +4px
+   (the tray beyond it is end-anchored
+   and did not move — displacement
+   below the first following item is
+   not required, the batch-88 rule);
+   the side flat at normal on
+   probe89g's band series. A 2px step
+   on the hover shape. Clock restated
+   with column-gap .25s on the owning
+   shape at full specificity, its
+   computed union rewritten in full.
+   The strip already sits on the RM
+   kill list. */
+body.t-gloss .era-xp .xp-taskbar{transition:box-shadow .25s ease,transform .25s ease,column-gap .25s ease}
+body.t-gloss .era-xp:hover .xp-taskbar{column-gap:2px}
+
+/* ===== PASS 1772 — the taskbar's parts spread further at the band press =====
+   Pass 1771's press step: column-gap
+   4px while the hand is down on the
+   band, on the press shape. */
+body.t-gloss .era-xp:active .xp-taskbar{column-gap:4px}
+
+/* ===== PASS 1773 — the Start flag's panes spread on band hover =====
+   The xp flag's column-gap rests at
+   1.5px; probe89's simulation at 5.5px
+   displaced the second pane by exactly
+   +4px (the flag's own box grew +4px
+   inside the Start chip, which did not
+   move; a sub-pixel vertical settle of
+   0.2px rides the growth and is not
+   the priced quantity; the flag's row
+   axis absorbed the step at +2px in
+   the same sim and closes); the side
+   flat at 1.5px on probe89g's band
+   series. A +2px step on the
+   taskbar-held-out, start-held-out
+   hover shape (all guards counted, the
+   flag's translate pair shapes).
+   Clock restated with column-gap .18s
+   on the owning shape at full
+   specificity, its computed union
+   rewritten in full. The flag already
+   sits on the RM kill list as a
+   standalone rule. */
+body.t-gloss .era-xp .xp-start .xp-flag{transition:translate .18s ease,column-gap .18s ease}
+body.t-gloss .era-xp:hover .xp-taskbar:not(:hover) .xp-start:not(:hover) .xp-flag{column-gap:3.5px}
+
+/* ===== PASS 1774 — the Start flag's panes spread further at the band press =====
+   Pass 1773's press step: column-gap
+   5.5px while the hand is down on the
+   band, on the taskbar-held-out,
+   start-held-out press shape. */
+body.t-gloss .era-xp:active .xp-taskbar:not(:hover) .xp-start:not(:hover):not(:active) .xp-flag{column-gap:5.5px}
+
+/* ===== PASS 1775 — the machines values grow a point on band hover =====
+   The gap channel's enumerated
+   remainder closes in the batch-89
+   log (every remaining axis simmed:
+   no-effect, absorbed, mispriced or
+   end-anchored, each on its own
+   probe89–89d simulation; the
+   fenced families stay census-only).
+   Behind it a NEW channel opens only
+   on an enumerated census, per the
+   standing rule: probe89e/89f's census
+   names THE FONT-SIZE CHANNEL, priced
+   per leaf family at +1px hover /
+   +2px press relative steps, a pair
+   pricing only when the injection
+   simulation (transition:none, rest
+   +2px) grows the leaf's first-line
+   glyph height by exactly the press
+   step with the line count unchanged
+   and no container growth. The
+   readout values' font-size rests at
+   15px; probe89f's simulation grew
+   the glyph by exactly +2px, line
+   count unchanged, the readout's
+   height unchanged; the side flat at
+   15px on probe89g's band series. A
+   +1px step on the hover shape. Clock
+   restated with font-size .18s on the
+   owning shape at full specificity,
+   its computed union rewritten in
+   full. The value already sits on the
+   RM kill list. (The readout value's
+   line-height closure, batch 79,
+   names line-height only and stands
+   untouched.) */
+body.t-gloss .era-source .readout .val{transition:color .2s ease,text-shadow .2s ease,letter-spacing .18s ease,filter .2s ease,word-spacing .18s ease,font-size .18s ease}
+body.t-gloss .era-source:hover .readout .val{font-size:16px}
+
+/* ===== PASS 1776 — the machines values grow further at the band press =====
+   Pass 1775's press step: font-size
+   17px while the hand is down on the
+   band, on the press shape. */
+body.t-gloss .era-source:active .readout .val{font-size:17px}
+
+/* ===== PASS 1777 — the task button's type grows a point on band hover =====
+   The xp task's font-size rests at
+   12px; probe89f's simulation grew
+   the glyph by exactly +2px, line
+   count unchanged, the taskbar's
+   height unchanged; the side flat at
+   12px on probe89g's band series. A
+   +1px step on the task-held-out
+   hover shape. Clock restated with
+   font-size .07s on the winning
+   :not(.pl-pressed) shape at full
+   specificity (pass 166's shape owns
+   the computed clock in the unpressed
+   state), its computed union rewritten
+   in full. The task already sits on
+   the RM kill list. */
+body.t-gloss .era-xp .xp-task:not(.pl-pressed){transition:box-shadow .07s ease,filter .07s ease,text-shadow .07s ease,border-color .07s ease,word-spacing .07s ease,font-size .07s ease}
+body.t-gloss .era-xp:hover .xp-task:not(:hover){font-size:13px}
+
+/* ===== PASS 1778 — the task button's type grows further at the band press =====
+   Pass 1777's press step: font-size
+   14px while the hand is down on the
+   band, on the task-held-out press
+   shape. */
+body.t-gloss .era-xp:active .xp-task:not(:hover):not(:active){font-size:14px}
+
+/* ===== PASS 1779 — the tank hint's type grows a point on band hover =====
+   The tank hint's font-size rests at
+   12.5px; probe89f's simulation grew
+   the glyph by exactly +2px, line
+   count unchanged, the wrap's height
+   unchanged (the hint's own
+   shrink-to-fit box grew 2.5px on its
+   bottom-anchored seat); the side
+   flat at 12.5px on probe89g's band
+   series, wrap unhovered. A +1px step
+   on the wrap-unhovered hover shape.
+   Clock restated with font-size .3s
+   on the hint's owning shape, its
+   computed union rewritten in full.
+   The hint already sits on the RM
+   kill list. Batch 89 closes here:
+   the gap channel's priced remainder
+   is taken (four sec-heads, the card
+   container, the taskbar, the flag)
+   and the font-size channel opens
+   three pairs in. Queue items 1, 2
+   and 4 stay census-only in the batch
+   section. */
+.tank-hint{transition:background .3s ease,border-color .45s ease,color .3s ease,opacity .3s ease,letter-spacing .3s ease,filter .3s ease,box-shadow .3s ease,word-spacing .3s ease,text-indent .3s ease,padding-left .3s ease,padding-top .3s ease,padding-bottom .3s ease,padding-right .3s ease,margin-left .3s ease,margin-bottom .3s ease,font-size .3s ease}
+body.t-gloss .era-aero:hover .tank-wrap:not(:hover) .tank-hint{font-size:13.5px}
+
+/* ===== PASS 1780 — the tank hint's type grows further at the band press =====
+   Pass 1779's press step: font-size
+   14.5px while the hand is down on
+   the band, on the wrap-unhovered
+   press shape. */
+body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active) .tank-hint{font-size:14.5px}
