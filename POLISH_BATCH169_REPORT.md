@@ -16,7 +16,7 @@ Method: probe169 (11/0) ran the queue censuses (items 1/2/4/6), the HOLD's re-ve
 ## Sibling-lane inspection during batch 169
 
 - At batch start, origin/main was 1fa8cdeffb6c23e527951de13ca92bfa3bb66c83 (batch 168's final main, verified by `git ls-remote`).
-- During this batch main moved once: de8f9c237d62f41eab5e8e7a090748fd8d2a12d3 ("re-trigger deploy 2 (empty, darek225)") — an empty re-trigger commit. Inspected: the range 1fa8cde..de8f9c2 carries **no file delta at all** (diff stat empty, no index.html delta), so no home census impact. The shipped merge was built on de8f9c2 (see ship record).
+- During this batch main moved: de8f9c237d62f41eab5e8e7a090748fd8d2a12d3 ("re-trigger deploy 2 (empty, darek225)") — an empty re-trigger commit; the range 1fa8cde..de8f9c2 carries **no file delta at all** (diff stat empty, no index.html delta). Then, during the ship, main advanced to 5232cb2af8df6960409620fc637d9f3ba51a35dd (ai-story-2 merge wave): the range de8f9c2..5232cb2 touches only AI_STORY_2_REPORT.md (plus an empty re-trigger commit 83c907f), **no index.html delta**. No home census impact from either movement. The shipped merge was built on 5232cb2 (see ship record).
 
 ## Queue disposition
 
@@ -69,4 +69,8 @@ Standing ledger unchanged: machines rows + medieval scraps focus families owner-
 
 ## Ship record
 
-- TO BE FILLED by the ship-record commit.
+- Batch commit: 45fa2a1a9829223722fd0d3823f95098b2377aa9 on polish-loop (authored as darek225 <darek225@users.noreply.github.com>), on top of 0192786 (batch 168 ship-record commit). Changes: POLISH_LOG.md (batch-169 section + batch-170 queue), POLISH_BATCH169_REPORT.md (new). No CSS/JS change, no harness change. `git status` in the polish worktree showed only the pre-existing unstaged work95-captures/*.png modifications, left untouched and never staged; the main checkout's unstaged work/wildclash.html modification was likewise untouched.
+- Merge base movement: at batch start origin/main was 1fa8cdeffb6c23e527951de13ca92bfa3bb66c83 (batch 168's final main, verified by ls-remote). Main then moved under sibling lanes: de8f9c2 (empty re-trigger commit, no file delta, inspected, no census impact), and 5232cb2af8df6960409620fc637d9f3ba51a35dd (ai-story-2 merge wave; range de8f9c2..5232cb2 touches only AI_STORY_2_REPORT.md, no index.html delta, inspected, no census impact). The shipped merge was built in a fresh detached worktree (`~/workspace/polish-b169/merge-wt`) on 5232cb2: merge of polish-loop (45fa2a1) authored as darek225 produced merge commit 3fab1a78af8d0591a0660000f040824e02f3e05a. No push was rejected this batch; no force-push.
+- Harness re-run on the shipped merged tree before push: polish-loop harness 3284/0 — the sibling lanes' changes, including the cmdk-trigger removal (merged-tree `assets/cmd-k.js` carries no `addTrigger`), break no polish-loop check. Merged-tree `assets/polish-loop.css` sha256 confirmed e08e131d3e9834f12337505b2f287d9dcd37291d649a3c9f75a851f59516dc1b. Push clean — main confirmed at 3fab1a7 via `git ls-remote`.
+- Live verification: fetched https://www.darekanderson.me/ and https://www.darekanderson.me/assets/polish-loop.css via Python requests with cache-busting. Merged-tree file sha256: e08e131d3e9834f12337505b2f287d9dcd37291d649a3c9f75a851f59516dc1b — byte-identical to batches 93–168's shipped file, as expected since this batch changes no CSS. Cycle 1: home 200, live CSS sha byte-matched the shipped sha — no deploy stall, no re-trigger commit needed.
+- This ship-record commit is merged and pushed to main the same way; final main hash is recorded by the report to the coordinator (the hash cannot be self-referenced inside this commit).
