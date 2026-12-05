@@ -15157,6 +15157,7 @@ body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active) .tank-hint{box
 @media (prefers-reduced-motion:reduce){body.t-gloss .era-teletext .prompt{transition:none!important}}
 @media (prefers-reduced-motion:reduce){body.t-gloss .era-doors .w95-ico{transition:none!important}}
 @media (prefers-reduced-motion:reduce){body.t-gloss .era-xp .xp-tray .xp-tdot{transition:none!important}}
+@media (prefers-reduced-motion:reduce){body.t-gloss .era-fallout .pip-log{transition:none!important}}
 
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
@@ -17061,3 +17062,287 @@ body.t-gloss .era-xp:hover .tab:not(.pl-chosen):not(:hover){text-shadow:0 1px 0 
    section notes and their kin), each on its
    own mechanism read. */
 body.t-gloss .era-xp:active .tab:not(.pl-chosen):not(:hover):not(:active){text-shadow:0 1px 0 rgba(255,255,255,.75)}
+
+/* ===== PASS 1361 — the session log's ground warms on band hover =====
+   Batch 69 census take. Probe69c: the DATA pane's
+   log panel (.pip-log, the entries' container)
+   holds its ground rgb(13,24,13) flat through
+   both band states while its sibling list — the
+   same ground, the same pane family — steps
+   (14398/14404). Probe69d's construction read:
+   the log owns its ground (block, own padding,
+   whitespace own text, the entries inside own
+   their pairs). Steps are the list's own:
+   rgb(17,30,17) as the band wakes, on the list's
+   device-held-out shape. No clock restate: the
+   log computes "all"; a standalone RM rule for
+   the log joins this batch ahead of the kill
+   block (the batch-68 dots pattern). */
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-log{background-color:rgb(17,30,17)}
+
+/* ===== PASS 1362 — the session log's ground warms further at the band press =====
+   Pass 1361's press step: rgb(21,36,21) while
+   the hand is down on the band, the list's
+   press measure (14404) on the same shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-log{background-color:rgb(21,36,21)}
+
+/* ===== PASS 1363 — the session log's frame brightens on band hover =====
+   Batch 69 census take, priced on probe69d's
+   per-side construction read: the log's frame
+   is a real 2px solid rule on all four sides,
+   rgb(58,95,58) flat through both band states,
+   while the sibling list's identical frame
+   steps (1317/1318). Steps are the list
+   frame's: rgb(74,120,74) as the band wakes —
+   rung travels 0.0599 / 0.0615, total 0.1215
+   (1317's own pricing). No clock restate (the
+   log computes "all"; its RM entry joins this
+   batch, above). */
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-log{border-color:rgb(74,120,74)}
+
+/* ===== PASS 1364 — the session log's frame brightens further at the band press =====
+   Pass 1363's press step: rgb(88,140,88) while
+   the hand is down on the band, 1318's press
+   measure on the same shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-log{border-color:rgb(88,140,88)}
+
+/* ===== PASS 1365 — the fallout title plate's frame brightens on band hover =====
+   Batch 69 census take. Probe69b: every channel
+   on the fallout sec-title plate steps at the
+   band states (filter, shadow, glow, tracking,
+   ground) except its frame: probe69d's
+   construction read confirms a real 2px solid
+   frame on all four sides at rgb(58,95,58),
+   flat. The plate is band furniture (it sits in
+   the sec-head, outside the device), so the
+   frame is priced here, not under the device
+   owner's items — the device frame itself and
+   the tabs rule stay census-only (batch 69 log).
+   Steps follow the device green register the
+   plate already wears: rgb(74,120,74) as the
+   band wakes (travels 0.0599 / 0.0615, total
+   0.1215, the list frame's pricing). Clock
+   restated with border-color on 12737's shape,
+   its computed union rewritten in full. The
+   plate already sits on the RM kill list. */
+body.t-gloss .era-fallout .sec-title{transition:text-shadow .2s ease,letter-spacing .22s ease,filter .2s ease,box-shadow .2s ease,border-color .2s ease}
+body.t-gloss .era-fallout:hover .sec-title{border-color:rgb(74,120,74)}
+
+/* ===== PASS 1366 — the fallout title plate's frame brightens further at the band press =====
+   Pass 1365's press step: rgb(88,140,88) while
+   the hand is down on the band, on 6045's plain
+   band shape its sibling pairs use. */
+body.t-gloss .era-fallout:active .sec-title{border-color:rgb(88,140,88)}
+
+/* ===== PASS 1367 — the session title's dashed rule brightens on band hover =====
+   Batch 69 census take, priced on probe69e's
+   per-side construction read: the session
+   title's bottom border is a real 1px dashed
+   rule, rgb(58,95,58) flat through both band
+   states (its other sides 0px none mirrors) —
+   the entry's dashed rule settlement (batch 67)
+   in its second instance, one pane over. Steps
+   are the entry rule's: rgb(74,120,74) as the
+   band wakes (travels 0.0599 / 0.0615). Clock
+   restated with border-bottom-color on the
+   title's own shape, its computed union
+   rewritten in full. The title already sits on
+   the RM kill list. */
+body.t-gloss .era-fallout .pip-session-title{transition:color .15s ease,text-shadow .15s ease,letter-spacing .18s ease,filter .15s ease,background-color .15s ease,border-bottom-color .18s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-session-title{border-bottom-color:rgb(74,120,74)}
+
+/* ===== PASS 1368 — the session title's dashed rule brightens further at the band press =====
+   Pass 1367's press step: rgb(88,140,88) while
+   the hand is down on the band, on the entry
+   rule's device-held-out shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-session-title{border-bottom-color:rgb(88,140,88)}
+
+/* ===== PASS 1369 — the statusbar's cell dividers brighten on band hover =====
+   Batch 69 census take, priced on probe69e's
+   per-side construction read + pipboy.css:153:
+   every statusbar cell after the first carries
+   a real 1px solid left divider at
+   rgb(58,95,58), flat through both band states
+   while the cells' ink, glow and tracking step
+   (the batch-66 sb-cell family). The channel
+   split applies: the cells' border colour
+   mirrors their ink on the borderless sides;
+   only the left side paints. Steps follow the
+   device green register: rgb(74,120,74) as the
+   band wakes (travels 0.0599 / 0.0615), on the
+   family's device-held-out shape (11909). The
+   first cell carries no divider (pipboy.css:154
+   zeroes it), so the step paints only where a
+   rule exists. Clock restated with
+   border-left-color on the shared cell shape,
+   the family's computed union (including the
+   sel cell's box-shadow and border-color
+   entries, 12852's winner) rewritten in full.
+   The cells already sit on the RM kill list. */
+body.t-gloss .era-fallout .pip-sb-cell{transition:text-shadow .15s ease,letter-spacing .15s ease,filter .15s ease,box-shadow .15s ease,background-color .15s ease,border-color .15s ease,color .15s ease,border-left-color .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-sb-cell{border-left-color:rgb(74,120,74)}
+
+/* ===== PASS 1370 — the statusbar's cell dividers brighten further at the band press =====
+   Pass 1369's press step: rgb(88,140,88) while
+   the hand is down on the band, on 11916's
+   shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-sb-cell{border-left-color:rgb(88,140,88)}
+
+/* ===== PASS 1371 — the scrap heading's underline wakes on band hover =====
+   Batch 69 census take, priced on probe69c's
+   own-state range proof: the scrap heading's
+   underline (a 2px ink gradient at background
+   size 0% at rest) grows to 100% under the
+   scrap's own hover and holds there at its
+   press — the channel is the heading's
+   signature gesture, owned by the scrap's own
+   states — while the band axis holds it at 0%
+   through both states (probe69b). The band
+   rungs take the gesture at band scale, the
+   reroll idiom: 35% as the band wakes, with
+   both scrap guards counted before writing —
+   the scrap's own hover and its focus-within
+   keep the full growth (the :not(:focus-within)
+   guard counted on both rungs). No clock
+   restate: the heading's clock already carries
+   background-size .3s. The heading already sits
+   on the RM kill list. Its filter stays killed
+   (batch 68) and its box-shadow stays closed
+   (batch 68) — different channels, both
+   ledgered on their own mechanisms. */
+body.t-gloss .era-medieval:hover .scrap:not(:hover):not(:focus-within) h3{background-size:35% 2px}
+
+/* ===== PASS 1372 — the scrap heading's underline wakes further at the band press =====
+   Pass 1371's press step: 60% while the hand is
+   down on the band, still short of the scrap's
+   own full growth, on 1371's shape with the
+   press guard counted. */
+body.t-gloss .era-medieval:active .scrap:not(:hover):not(:active):not(:focus-within) h3{background-size:60% 2px}
+
+/* ===== PASS 1373 — the hero stats lift on band hover =====
+   Batch 69 census take, priced on probe69's
+   state reads: the stat chips' box-shadow reads
+   none at rest, at both band states, and at
+   their own hover and press (centre-point reads,
+   asserted in-sample) — the channel is carried
+   only by their :focus-visible arrival (955's
+   ring stack), which is a different state's
+   furniture. The band rungs give the chips the
+   reroll's lift at chip scale: 0 6px 14px
+   rgba(10,50,90,.25) as the band wakes —
+   composite travel 0.0404 over the gloss
+   scene's base tone rgb(11,110,194) (batch 68's
+   ground for the same scene) — with the focus
+   guard counted on both rungs: a stat the
+   keyboard has arrived on keeps 955's ring
+   untouched (the :not(:focus-visible) guard),
+   and the own-state guards keep the chips'
+   own gestures sovereign. No clock restate:
+   the chips' clock already carries box-shadow
+   .16s (955's base). The chips already sit on
+   the RM kill list. */
+body.t-gloss .era-gloss:hover .stat:not(:hover):not(:focus-visible){box-shadow:0 6px 14px rgba(10,50,90,.25)}
+
+/* ===== PASS 1374 — the hero stats settle at the band press =====
+   Pass 1373's press step: the lift tightens to
+   0 3px 8px at .32 while the hand is down on
+   the band (total travel 0.0504 over the same
+   base tone, the reroll's press register), on
+   1373's shape with both press guards counted. */
+body.t-gloss .era-gloss:active .stat:not(:hover):not(:active):not(:focus-visible){box-shadow:0 3px 8px rgba(10,50,90,.32)}
+
+/* ===== PASS 1375 — the brutal strip's frame lifts on band hover =====
+   Batch 69 census take, priced on probe69's
+   per-side construction read: the counter
+   strip's frame is a real 3px solid rule on
+   all four sides at rgb(0,0,0), flat through
+   both band states while the strip's ground
+   warms and its shadow steps. As the band
+   wakes and the paper warms (14576), the ink
+   frame lifts with it: rgb(38,38,38) — rung
+   travel 0.0194 against the strip's white face,
+   above the ledger's thinnest taken margin
+   (0.0143). Clock restated with border-color
+   on the strip's own shape, its computed union
+   rewritten in full. The strip already sits on
+   the RM kill list. */
+body.t-gloss .era-brutal .counter-strip{transition:box-shadow .25s ease,background-color .25s ease,border-color .25s ease}
+body.t-gloss .era-brutal:hover .counter-strip{border-color:rgb(38,38,38)}
+
+/* ===== PASS 1376 — the brutal strip's frame lifts further at the band press =====
+   Pass 1375's press step: rgb(64,64,64) while
+   the hand is down on the band (rung travel
+   0.0319, total 0.0513), on 7176's plain band
+   shape. */
+body.t-gloss .era-brutal:active .counter-strip{border-color:rgb(64,64,64)}
+
+/* ===== PASS 1377 — the brutal cells' dividers lift on band hover =====
+   Batch 69 census take, priced on probe69b's
+   enumeration: cells 0–2 carry a real 3px solid
+   right divider at rgb(0,0,0) (the last cell
+   carries none — the strip's frame closes the
+   row), flat through both band states while
+   the cells' grounds, inks and shadows step.
+   The channel split applies: the cells' border
+   colour mirrors black on the borderless
+   sides; only the right side paints, and only
+   where a divider exists. Steps are the strip
+   frame's: rgb(38,38,38) as the band wakes
+   (rung travel 0.0194). Clock restated with
+   border-right-color on 9352's shape, its
+   computed union rewritten in full. The cells
+   already sit on the RM kill list. */
+body.t-gloss .era-brutal .cell{transition:background-color .18s ease,color .18s ease,box-shadow .3s ease,transform .12s ease,filter .18s ease,border-right-color .18s ease}
+body.t-gloss .era-brutal:hover .cell{border-right-color:rgb(38,38,38)}
+
+/* ===== PASS 1378 — the brutal cells' dividers lift further at the band press =====
+   Pass 1377's press step: rgb(64,64,64) while
+   the hand is down on the band (rung travel
+   0.0319, total 0.0513), on the press shape
+   with the family's plain band form. */
+body.t-gloss .era-brutal:active .cell{border-right-color:rgb(64,64,64)}
+
+/* ===== PASS 1379 — the quick-view face cools on band hover =====
+   Batch 69 census take. Probe69c: the quick-
+   view button's ground rgb(242,249,255) holds
+   flat through both band states while its
+   sibling pills in the same card family (the
+   live and building status chips, the same
+   face) step theirs to rgb(233,244,253) /
+   rgb(226,239,252) — the family pair never
+   reached this button. Probe69d + pass 381's
+   read: the button's own hover steps its
+   transform, filter and shadow but never its
+   ground, so the channel is unowned at every
+   state. Steps are the pills' own: the face
+   cools to rgb(233,244,253) as the band wakes
+   (travel 0.0473), on 1345's card-held-out
+   shape. Clock restated with background-color
+   on 7982's shape, its computed union rewritten
+   in full. The button already sits on the RM
+   kill list; its filter stays closed (the
+   ledger's qv entry) — a different channel. */
+body.t-gloss .era-xp .card .qv{transition:transform .15s ease,filter .15s ease,box-shadow .15s ease,border-color .15s ease,color .15s ease,letter-spacing .18s ease,background-color .18s ease}
+body.t-gloss .era-xp:hover .card:not(:hover) .qv{background-color:rgb(233,244,253)}
+
+/* ===== PASS 1380 — the quick-view face cools further at the band press =====
+   Pass 1379's press step: rgb(226,239,252)
+   while the hand is down on the band (rung
+   travel 0.0419, total 0.0892), on 1346's shape
+   with both card guards counted. Batch 69
+   closes: ten pairs land (the session log's
+   ground and frame, the title plate's frame,
+   the session title's dashed rule, the
+   statusbar's cell dividers, the scrap
+   heading's underline, the hero stats' lift,
+   the brutal strip's frame, the brutal cells'
+   dividers, the quick-view face); the queue's
+   census items resolve in the log (the gloss
+   sec-note is a phantom — the gloss band has
+   no sec-note and no sec-head; the fallout
+   sec-head's box-shadow closes with its four
+   sibling heads on the shared construction
+   read), and the card spine and flag grounds
+   die as judgment kills on their mechanism
+   reads. */
+body.t-gloss .era-xp:active .card:not(:hover):not(:active) .qv{background-color:rgb(226,239,252)}
