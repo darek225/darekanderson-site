@@ -19897,3 +19897,342 @@ body.t-gloss .era-doors:hover .door p:last-of-type{word-spacing:.3px}
    line); queue items 1, 2 and 4 stay
    census-only in the batch section. */
 body.t-gloss .era-doors:active .door p:last-of-type{word-spacing:.6px}
+
+/* ===== PASS 1561 — the counter figures' words open on band hover =====
+   Batch 79 census take, queue item 3's
+   last word-spacing read. probe79 held
+   the counter b line's word-spacing at
+   0px through rest, band hover and band
+   press ON THE SPACED INSTANCE (idx 3,
+   "2 / DAY", two spaces in-sample),
+   beside its band letter-spacing pair
+   at 9689/9697 (-2px to -1.8px to
+   -1.6px on the cell-held-out shapes).
+   The three numeral instances carry no
+   spaces and never show the channel —
+   the pair prices the family line, the
+   card-badge precedent at 1553 (the
+   LIVE badge a single token). The
+   figures are live counters: the count
+   rewrites their text, never their
+   spacing channel, and the final frame
+   is byte-identical. Its filter was
+   judgment-killed batch 68 (the brutal
+   b filter) — word-spacing is a text
+   channel and reopens nothing. Clock
+   restated with word-spacing .18s on
+   17729's shape (the filter restate,
+   the computed winner), its union
+   rewritten in full. The line already
+   sits on the RM kill list. */
+body.t-gloss .era-brutal .cell b{transition:color .18s ease,text-shadow .2s ease,letter-spacing .18s ease,filter .18s ease,word-spacing .18s ease}
+body.t-gloss .era-brutal:hover .cell:not(:hover) b{word-spacing:.3px}
+
+/* ===== PASS 1562 — the counter figures' words open further at the band press =====
+   Pass 1561's press step: word-spacing
+   .6px while the hand is down on the
+   band, on 9697's press shape. (At the
+   cell's own press the pair stays shut
+   — the shape holds the hovered cell
+   out, and the figure's own letter
+   rung there is pass 608's -1.4px.) */
+body.t-gloss .era-brutal:active .cell:not(:hover) b{word-spacing:.6px}
+
+/* ===== PASS 1563 — the door headings' words open on band hover =====
+   Queue item 3's second held read,
+   priced after re-reading the doors
+   closure's named scope in full: the
+   closure reaches the sheen/glow
+   family on the .no bar and the door
+   cards' headings (and the h2a filter
+   under it, batch 68). Word-spacing is
+   a text channel, outside that named
+   scope — the door h3 word pair at
+   1521/1522 and the doors body pair at
+   1559/1560 stand on the same read.
+   probe79 held the h2 a line's
+   word-spacing at 0px through rest,
+   band hover and band press ON THE
+   SPACED INSTANCE (idx 1, "Project
+   Updates", one space), beside its
+   band letter-spacing pair at
+   7672/7678 (normal to .35px to .6px,
+   no door guard — the steps fire at
+   the door's own hover too, as
+   probe78's own-state read confirmed
+   for this family). The News and
+   Businesses instances are single
+   tokens and never show the channel —
+   the pair prices the family line,
+   the entry-no precedent at 1557. Its
+   ink is a batch-65 floor kill; both
+   stand untouched. Clock restated with
+   word-spacing .18s on 7671's shape,
+   its computed union rewritten in
+   full. The line already sits on the
+   RM kill list. */
+body.t-gloss .era-doors .door h2 a{transition:background-size .25s ease,background-color .2s ease,color .2s ease,filter .15s ease,letter-spacing .18s ease,word-spacing .18s ease}
+body.t-gloss .era-doors:hover .door h2 a{word-spacing:.3px}
+
+/* ===== PASS 1564 — the door headings' words open further at the band press =====
+   Pass 1563's press step: word-spacing
+   .6px while the hand is down on the
+   band, on 7678's press shape. The
+   doors .no bar stays census-only for
+   the channel (queue item 3): it is
+   named in the closure itself, and
+   probe79 re-read it flat at 0px
+   through every state beside its
+   letter pair — no pair stated. */
+body.t-gloss .era-doors:active .door h2 a{word-spacing:.6px}
+
+/* ===== PASS 1565 — the readout text's leading opens on band hover =====
+   Batch 79 opens a new channel:
+   line-height, which has no entry
+   anywhere in this sheet or the ledger
+   before this batch. probe79b held the
+   pip readout text's line-height flat
+   at 23.25px (15px type, three lines,
+   witnessed on the visible STAT pane)
+   through rest, band hover and band
+   press, beside its word pair at
+   1507/1508 on the same shapes. The
+   device-overflow question was settled
+   before drafting by simulation:
+   injecting the press step (+1.4px)
+   grew the device box with the text
+   (scrollHeight stayed equal to
+   clientHeight, nothing clipped) —
+   the device is auto-height on this
+   pane. A +0.7px leading step as the
+   band wakes, on 1507's hover shape.
+   Clock restated with line-height .15s
+   on 19068's shape, its computed union
+   rewritten in full. The line already
+   sits on the RM kill list. */
+body.t-gloss .era-fallout .pip-readout-text{transition:color .15s ease,text-shadow .15s ease,filter .15s ease,word-spacing .15s ease,line-height .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-readout-text{line-height:23.95px}
+
+/* ===== PASS 1566 — the readout text's leading opens further at the band press =====
+   Pass 1565's press step: line-height
+   24.65px while the hand is down on
+   the band, on 1508's press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-readout-text{line-height:24.65px}
+
+/* ===== PASS 1567 — the detail door lines' leading opens on band hover =====
+   probe79b held the detail door p
+   lines' line-height flat at 20.925px
+   (13.5px type, four lines, witnessed
+   on the visible ITEMS pane) through
+   every band state, beside their word
+   pair at 1543/1544 on the same
+   fallout-wide shapes. The overflow
+   simulation at the press step grew
+   pane and device together
+   (scrollHeight equal to clientHeight
+   throughout, the paragraph's bottom
+   still inside the device). A +0.7px
+   step on 1543's hover shape. Clock
+   restated with line-height .15s on
+   the owning pip-detail shape (1543's
+   restate), its union rewritten in
+   full. The lines already sit on the
+   RM kill list. */
+body.t-gloss .era-fallout .pip-detail .door p{transition:color .15s ease,text-shadow .15s ease,filter .15s ease,word-spacing .15s ease,line-height .15s ease}
+body.t-gloss .era-fallout:hover .door:not(:hover) p{line-height:21.625px}
+
+/* ===== PASS 1568 — the detail door lines' leading opens further at the band press =====
+   Pass 1567's press step: line-height
+   22.325px while the hand is down on
+   the band, on 1544's press shape. */
+body.t-gloss .era-fallout:active .door:not(:hover) p{line-height:22.325px}
+
+/* ===== PASS 1569 — the log entry lines' leading opens on band hover =====
+   probe79b held the pip-entry p lines'
+   line-height flat at 23.25px (15px
+   type, three lines, witnessed on the
+   visible DATA pane) through every
+   band state, beside their word pair
+   at 1545/1546 on the same shapes. The
+   overflow simulation at the press
+   step left the device scrollHeight
+   unchanged — the entries sit with
+   headroom inside the pane. A +0.7px
+   step on 1545's hover shape. Clock
+   restated with line-height .18s on
+   16988's shape (1545's restate), its
+   union rewritten in full. The lines
+   already sit on the RM kill list. */
+body.t-gloss .era-fallout .pip-entry p{transition:color .15s ease,text-shadow .15s ease,filter .15s ease,letter-spacing .18s ease,word-spacing .18s ease,line-height .18s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) p:not(.pip-entry-cta){line-height:23.95px}
+
+/* ===== PASS 1570 — the log entry lines' leading opens further at the band press =====
+   Pass 1569's press step: line-height
+   24.65px while the hand is down on
+   the band, on 1546's press shape with
+   the entry's :not(:active) counted on
+   both rungs, as at 1546. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) p:not(.pip-entry-cta){line-height:24.65px}
+
+/* ===== PASS 1571 — the screed copy's leading opens on band hover =====
+   probe79 held the screed body
+   paragraph's line-height flat at
+   23.25px (15px type, three lines)
+   through rest, band hover and band
+   press, beside its word pair at
+   1501/1502 on the same shapes. The
+   paragraph is broadsheet body copy in
+   open flow — its box grows into the
+   column, nothing is clipped. A
+   +0.7px step on 1501's hover shape.
+   Clock restated with line-height .18s
+   on 18990's shape, its computed union
+   rewritten in full. The paragraph
+   already sits on the RM kill list
+   (the .screed p entry). */
+body.t-gloss .era-news .screed p:nth-of-type(2){transition:color .15s ease,letter-spacing .18s ease,text-shadow .18s ease,filter .18s ease,word-spacing .18s ease,line-height .18s ease}
+body.t-gloss .era-news:hover .screed p:nth-of-type(2){line-height:23.95px}
+
+/* ===== PASS 1572 — the screed copy's leading opens further at the band press =====
+   Pass 1571's press step: line-height
+   24.65px while the hand is down on
+   the band, on 1502's press shape. */
+body.t-gloss .era-news:active .screed p:nth-of-type(2){line-height:24.65px}
+
+/* ===== PASS 1573 — the scrap copy's leading opens on band hover =====
+   probe79 held the scrap body line's
+   line-height flat at 23.25px (15px
+   type, two lines) through every band
+   state. The pair seats on the body
+   line only (p:last-of-type, the
+   shape whose clock wins on it per
+   pass 1503's settlement): the stamp
+   line above it is a headed line whose
+   height is set by its inline stamp,
+   not by leading, so the channel
+   cannot price there. A +0.7px step on
+   the band shape. Clock restated with
+   line-height .18s on the p:last-of-type
+   shape (1503's restate), its union
+   rewritten in full. The line already
+   sits on the RM kill list (the
+   .scrap p entry covers it). */
+body.t-gloss .era-medieval .scrap p:last-of-type{transition:color .15s ease,word-spacing .18s ease,line-height .18s ease}
+body.t-gloss .era-medieval:hover .scrap p:last-of-type{line-height:23.95px}
+
+/* ===== PASS 1574 — the scrap copy's leading opens further at the band press =====
+   Pass 1573's press step: line-height
+   24.65px while the hand is down on
+   the band, on the press twin of
+   1573's shape. */
+body.t-gloss .era-medieval:active .scrap p:last-of-type{line-height:24.65px}
+
+/* ===== PASS 1575 — the card lines' leading opens on band hover =====
+   probe79 held the xp card .line's
+   line-height flat at 20.15px (13px
+   type, one to twelve lines across
+   the eleven cards) through rest,
+   band hover and band press, beside
+   its word pair at 1505/1506 on the
+   same card-held-out shapes. The
+   longest line grows 8.4px at this
+   step inside the grid's open flow.
+   A +0.7px step on 7881's hover
+   shape. Clock restated with
+   line-height .18s on 19043's shape,
+   its computed union rewritten in
+   full. The line already sits on the
+   RM kill list. */
+body.t-gloss .era-xp .card .line{transition:color .18s ease,text-shadow .18s ease,letter-spacing .18s ease,word-spacing .18s ease,line-height .18s ease}
+body.t-gloss .era-xp:hover .card:not(:hover) .line{line-height:20.85px}
+
+/* ===== PASS 1576 — the card lines' leading opens further at the card press =====
+   Pass 1575's press step: line-height
+   21.55px while the hand is down on
+   the band, on 7887's press shape
+   (the pair's seats are the band
+   shapes, as at 1505/1506). */
+body.t-gloss .era-xp:active .card:not(:hover) .line{line-height:21.55px}
+
+/* ===== PASS 1577 — the doors body lines' leading opens on band hover =====
+   probe79 held the doors body lines'
+   line-height flat at 21.7px (14px
+   type) through every band state,
+   beside their word pair at 1559/1560
+   on the same shapes. At the proof
+   width each line is a single line of
+   type, so the step reads as the
+   block's own growth (.7px of air
+   under the line, the door's contents
+   settling down with it); at narrower
+   widths the lines wrap and the
+   leading itself shows. A +0.7px step
+   on 1559's hover shape. Clock
+   restated with line-height .18s on
+   12632's shape (1559's restate), its
+   union rewritten in full. The lines
+   already sit on the RM kill list. */
+body.t-gloss .era-doors .door p:last-of-type{transition:padding-left .25s ease,text-indent .25s ease,box-shadow .25s ease,letter-spacing .18s ease,filter .18s ease,text-shadow .18s ease,word-spacing .18s ease,line-height .18s ease}
+body.t-gloss .era-doors:hover .door p:last-of-type{line-height:22.4px}
+
+/* ===== PASS 1578 — the doors body lines' leading opens further at the band press =====
+   Pass 1577's press step: line-height
+   23.1px while the hand is down on
+   the band, on 1560's press shape. */
+body.t-gloss .era-doors:active .door p:last-of-type{line-height:23.1px}
+
+/* ===== PASS 1579 — the term headline's leading opens on band hover =====
+   probe79 held the teletext term
+   headline's (the term's first
+   paragraph) line-height flat at
+   21.7px (14px type) through rest,
+   band hover and band press, beside
+   its letter-spacing pair at 721/722
+   on the same term-held-out shapes.
+   The line is a single line of type
+   at the proof width, so the step
+   reads as the block's growth, the
+   term's rows settling down with it —
+   the doors body precedent at 1577.
+   (The prompt span inside it stays
+   under batch 76's word-spacing kill:
+   a single token, a different channel
+   on a different element.) A +0.7px
+   step on 721's hover shape. Clock
+   restated with line-height .18s on
+   13384's shape, its computed union
+   rewritten in full. The line already
+   sits on the RM kill list. */
+body.t-gloss .era-teletext .term>p:first-of-type{transition:letter-spacing .18s ease,text-shadow .18s ease,line-height .18s ease}
+body.t-gloss .era-teletext:hover .term:not(:hover)>p:first-of-type{line-height:22.4px}
+
+/* ===== PASS 1580 — the term headline's leading opens further at the band press =====
+   Pass 1579's press step: line-height
+   23.1px while the hand is down on
+   the band, on 722's press shape.
+   Batch 79 closes: ten pairs land —
+   the word-spacing channel's last two
+   priced reads (the counter figures
+   on the spaced instance, the door
+   headings after the closure's scope
+   re-read) and the line-height
+   channel's first eight pairs (the
+   readout text, the detail door
+   lines, the log entry lines, the
+   screed copy, the scrap body, the
+   card lines, the doors body lines
+   and the term headline), each priced
+   on a flat census beside its sibling
+   pairs, the device-bound three
+   proven overflow-safe by simulation
+   before drafting. The readout
+   value's line-height closes on the
+   single-line mechanism (probe79b:
+   one line at the proof width, its
+   row height set by the row, not by
+   leading) and the doors .no bar
+   stays census-only under the doors
+   closure; queue items 1, 2 and 4
+   stay census-only in the batch
+   section. */
+body.t-gloss .era-teletext:active .term:not(:hover)>p:first-of-type{line-height:23.1px}

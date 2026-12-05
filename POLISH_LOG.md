@@ -30664,3 +30664,766 @@ restate at all (see item 3).
       sweeps, press feel, the swap
       flash's feel on a real click,
       live deck behaviour.
+
+## Batch 79 — passes 1561–1580
+
+Method: probe79 (the word-spacing
+channel's last reads — the counter
+value b on its SPACED instance and
+the doors h2 a on its spaced
+instance, with clocks — plus a
+line-height census on the multi-line
+leaf lines, a channel with no entry
+anywhere in this sheet or the ledger
+before this batch), probe79b (the
+visible-pane line-height census:
+the fallout readout text, door
+lines and entry lines proven on
+their visible panes, the readout
+value read line by line, and an
+overflow simulation at the press
+step for the three device-bound
+lines) and after79. Every candidate
+was priced against the full kill
+ledger before drafting, pass
+comments and the harness's standing
+negative-check text included. All
+rig scripts and outputs are kept in
+~/workspace/polish-b79/.
+
+Queue item 1 (the pip-tab own-state
+filter) stayed census/judgment only:
+after79's control holds the tab's
+filter at none through rest, hover
+and press on the device-unhovered
+read; batch 54's census stands,
+re-asserted batches 68–79; the
+pass-366 layering stays the device
+owner's call — no pair written, none
+priced.
+
+Queue item 2 (the fallout device
+frame and tabs rule) stayed
+census/judgment only on its own
+channel: after79's true-rest census
+(page top, park clear of the band,
+band unhovered asserted in-sample)
+records the device at 3px solid
+rgb(58,95,58) and the tabs' bottom
+rule at 2px solid rgb(58,95,58),
+constant — the colour is not priced
+and not closed without an owner
+ruling.
+
+Queue item 3 (the word-spacing
+channel's last reads) resolves:
+the counter value b takes its pair
+at 1561/1562 — probe79 read the
+SPACED instance (idx 3, "2 / DAY",
+two spaces) flat at 0px in every
+state beside its band letter pair
+at 9689/9697; the numeral instances
+carry no spaces and are live
+counters, and the pair prices the
+family line on the card-badge
+precedent at 1553. The doors h2 a
+takes its pair at 1563/1564, priced
+only after the doors closure's
+named scope was re-read in full:
+the closure reaches the sheen/glow
+family on the .no bar and the
+headings plus the h2a filter, and
+word-spacing is a text channel
+outside it — the door h3 precedent
+at 1521/1522 and the doors body
+precedent at 1559/1560 stand on the
+same read; probe79 read the spaced
+instance (idx 1, "Project Updates")
+flat in every state beside its
+letter pair at 7672/7678. The
+doors .no bar stays CENSUS ONLY for
+the channel: it is named in the
+closure itself, and after79's kill
+control re-read it flat at 0px
+through band hover and press. With
+these two pairs the word-spacing
+census is exhausted: every
+enumerated multi-word leaf line is
+now paired, inheritance-covered,
+killed or census-closed.
+
+The batch's remaining eight pairs
+open the LINE-HEIGHT channel, which
+had no entry anywhere in the sheet
+or the ledger. Pricing rules settled
+this batch: a line-height pair needs
+leading that can show — a multi-line
+line, or a block whose own growth
+reads (the doors body and term
+headline single-line blocks, priced
+on the block-growth read and named
+as such in their pass comments);
+the device-bound lines were proven
+overflow-safe BEFORE drafting by
+simulation (injecting the press
+step grew pane and device together,
+scrollHeight equal to clientHeight
+throughout, nothing clipped — the
+device is auto-height on those
+panes; the entry lines' device
+scrollHeight did not move at all).
+Eight pairs land: the readout text
+(1565/1566, three lines, STAT pane),
+the detail door lines (1567/1568,
+four lines, ITEMS pane), the log
+entry lines (1569/1570, three
+lines, DATA pane), the screed copy
+(1571/1572, three lines), the scrap
+body line (1573/1574, two lines —
+seated on p:last-of-type only: the
+stamp line's height is set by its
+inline stamp, not by leading, and
+after79's control holds that line
+flat at both band states), the card
+lines (1575/1576, one to twelve
+lines across the eleven cards), the
+doors body lines (1577/1578) and
+the term headline (1579/1580).
+Steps are a uniform +0.7px per line
+at band hover and +1.4px at band
+press, seated on each target's
+sibling-pair shapes, clocks restated
+on the owning shapes with
+line-height added at the family
+duration.
+
+Two line-height closures: the
+readout VALUE (probe79b: one line
+at the proof width, its row height
+set by the row, not by leading —
+the single-line mechanism; after79
+asserts it flat as a kill control)
+and the sec-notes (one line at the
+proof width inside treated heads;
+not re-censused as candidates).
+The hero lines stay under the hero
+settlement, census-only forever.
+
+Queue item 4 (the fixed chrome's
+own-state geometry) stayed census/
+judgment only: after79's census
+holds the hire-pill, to-top,
+p3-orbit and cmdk-trigger flat at
+their own hover (the hire-pill
+keeps only its +2px own press
+seat) — no band seat names itself
+for any of the four.
+
+One after-proof failure, diagnosed
+as the rig's premise, not the
+code's (the batch-78 pattern):
+after79's first run read the card
+line's rest at 20.85px — the
+standard park lands inside the tall
+xp band after the setup scroll, so
+the "rest" sample was a hover
+sample (hover and press read
+correctly, and probe79's rest read
+was 20.15px). The rest read now
+happens before the band is scrolled
+into view, with the band asserted
+unhovered in-sample. Second run:
+after79 63/0. One harness check
+was likewise re-scoped during
+drafting: its doors-.no negative
+regex also matched the fallout door
+number's clock (pass 1541's
+legitimate restate) — the check's
+premise was the defect; it is now
+scoped to the era-doors shapes and
+the diagnosis is recorded here.
+
+No new RM entries were needed: all
+ten touched targets already sit on
+the kill list, and after79's RM
+section asserts all ten read
+transition:none under emulation.
+
+## Continuation state — after batch 79
+
+- Next pass number: 1581.
+
+- Standing proof methods, added this
+  batch: (1) A line-height pair needs
+  leading that can show: a multi-line
+  line, or a single-line BLOCK whose
+  own growth reads (named as such in
+  its pass comment); a line whose
+  height is set by something else
+  (the readout row, the stamp line's
+  inline stamp) cannot price the
+  channel. (2) Device-bound text
+  lines are proven overflow-safe
+  BEFORE drafting by simulation:
+  inject the press step and read
+  scrollHeight against clientHeight
+  on pane and device; growth with
+  equality is safe, clipping kills
+  the candidate. All prior standing
+  methods carry forward unchanged.
+
+- New kills, closures and records
+  ledgered batch 79: the readout
+  value's line-height (closure,
+  single-line mechanism — its row
+  height is set by the row); the
+  sec-notes' line-height (closure,
+  one line at the proof width inside
+  treated heads); the doors .no bar's
+  word-spacing re-asserted
+  census-only under the doors
+  closure. The word-spacing census
+  is EXHAUSTED this batch: every
+  enumerated multi-word leaf line is
+  paired, inheritance-covered,
+  killed or census-closed — do not
+  re-census it as a candidate source.
+  Census-only records — the pip-tab
+  filter (item 1), the device frame
+  and tabs rule colour at true rest
+  (item 2), the fixed chrome's
+  own-state geometry (item 4), the
+  w95-ico inset shadow and white
+  ground (item 6). All kills are
+  asserted as controls in after79
+  and carry standing negative checks
+  in the harness where a check shape
+  exists.
+
+- Batch 80 candidate queue, ranked:
+
+  1. The pip-tab own-state filter —
+     still the device owner's item
+     (pass-366 territory), census/
+     judgment only unless the owner
+     rules; batch 54's census stands,
+     re-asserted batches 68–79. Do
+     not price as a band pair.
+
+  2. The fallout device family's
+     frame and tabs rule COLOUR —
+     recorded at true rest batches
+     68–79 (device 3px solid
+     rgb(58,95,58); tabs 2px bottom
+     rule rgb(58,95,58)): census/
+     judgment only, no pricing
+     without an owner ruling.
+
+  3. The line-height channel's
+     remainder — census first, one by
+     one, each against its own
+     ledger and the batch-79 pricing
+     rules (leading must be able to
+     show; device-bound lines need
+     the overflow simulation before
+     drafting): the fallout session
+     rows (hidden-pane family —
+     prove on a visible instance,
+     per pane), the pip-detail door
+     heading lines and the pip-entry
+     heading lines (single-line
+     blocks inside the device — the
+     block-growth read plus the
+     overflow simulation, or they
+     close), the readout name (its
+     row sets its height — expected
+     to close on the batch-79 rule,
+     census it and record), the
+     gloss band's multi-line lines
+     that are NOT hero plates (the
+     hero settlement still fences
+     the plates and the hero lines —
+     name the fence line before
+     pricing anything in that band),
+     and the study entry heading
+     lines (single-line blocks in
+     open flow, the doors-body read).
+     Closed for the channel and not
+     to be re-censused as candidates:
+     the readout value and the
+     sec-notes (batch 79 closures),
+     the stamp line (height set by
+     its inline stamp), the hero
+     lines (the hero settlement).
+
+  4. The fixed chrome's own-state
+     geometry (hire-pill, to-top,
+     p3-orbit, cmdk-trigger) —
+     after79 held all four flat at
+     their own hover (the hire-pill
+     owns a +2px press seat), but
+     none has a band seat: census/
+     judgment only unless a seat
+     mechanism names itself. The
+     p3-orbit's spinning svg is
+     animation-owned (p3-spin); the
+     kit marquee track is
+     animation-owned shared chrome
+     (w2-marquee) with no band seat —
+     both stay out of the pair system.
+
+  5. The pip-detail and pip-log
+     boxes' transforms — closed batch
+     73 as groundless containers in
+     the log's ledger; re-open only
+     on mechanism-overturning
+     evidence. (The pip pane's
+     geometry joined them batch 75.)
+
+  6. The w95-ico's inset box-shadow
+     and white background — census
+     only under the doors closure
+     (batches 68–79 controls stand).
+     (Its geometry closed batch 75 as
+     a double-move descendant.)
+
+  7. Machines/scrap focus families —
+     still owner-gated, ledgered
+     specs stand.
+
+  8. Pass 287 — tagline-gated.
+
+  9. Dead-selector cleanup with the
+     sheets' owners (web2:451
+     excluded — alive). (The
+     .colophon rules noted batch 69
+     still stand for the cleanup's
+     owner; batch 76's zero-instance
+     enumeration on the home page is
+     the cleanup's evidence, not a
+     deletion.)
+
+  10. study.html retag — the study
+      lane's.
+
+  11. The era-doors .no bar and door
+      cards' headings stay closed
+      territory for the sheen/glow
+      family while the sheen fix
+      stands; the .no filter breath
+      stays unpriced under the same
+      closure. (The w95-b bevel
+      border and the w95-ico inset
+      shadow ride the same closure;
+      the ico's uniform border-color
+      settled batch 67, taken
+      1339/1340. The door h2a filter
+      joined the closure batch 68.
+      The door cards' transform pair
+      at 1439/1440, the w95-b
+      transform pair at 1459/1460 and
+      the device/tab-row geometry
+      pairs at 1461–1464 are geometry
+      pairs on their own boxes,
+      outside the sheen/glow family —
+      the closure is not re-drawn.
+      The doors body lines' word-
+      spacing pair at 1559/1560 and
+      its line-height pair at
+      1577/1578 are text channels on
+      body copy beside their sibling
+      pairs, outside the closure's
+      named scope — the closure stands
+      untouched. The door headings'
+      word-spacing pair at 1563/1564
+      is a text channel on the
+      headings beside their letter-
+      spacing pair at 7672/7678,
+      outside the closure's named
+      scope (the closure reaches the
+      sheen/glow family and the h2a
+      filter) — the closure stands
+      untouched.)
+
+  12. The Pip-Boy tab press layering
+      (pass 366 vs pipboy.css load
+      order) — the device owner's
+      call, ledgered since batch 24.
+      (The tab's geometry closed batch
+      75 under the same ownership.)
+
+  13. The burst stays dead while
+      xmb-ui.css:136 stands (its
+      transform item closed batch 74
+      on the display:none mechanism;
+      revival is the xmb lane's
+      ruling).
+
+  14. The hero plates stay closed
+      (batch 74 enumeration
+      settlement); hero hover stays
+      deleted by Darek's order —
+      clicks only, no cursor-driven
+      hero behaviour of any kind.
+      (The ah-scroll's translate
+      closed batch 75 under the same
+      settlement.)
+
+  15. The medieval .btn own-press
+      item stays closed as
+      rig-unprovable.
+
+  16. The tank-frame border press
+      rung stays CLOSED (killed
+      batches 44 and 48). (Its
+      transform pair at 1457/1458 is
+      a different channel.)
+
+  17. The fallout door filter stays
+      CLOSED (killed batch 49,
+      re-proven batches 52, 53, 54).
+
+  18. The tank-hint text-shadow
+      ground stays CLOSED (killed
+      batch 53). (Its geometry closed
+      batches 73/75 as a double-move
+      child; its word-spacing pair at
+      1509/1510 is a text channel on
+      the wrap-unhovered band shapes.)
+
+  19. The hero h1 text-shadow hover
+      rung stays CLOSED (killed
+      batch 55 on pass 664's
+      mechanism).
+
+  20. The door h3 text-shadow band
+      rung stays CLOSED (killed
+      batch 56). (Its INK settled
+      batch 65, taken 1285/1286; its
+      word-spacing pair at 1521/1522
+      is a text channel on the band
+      shapes — the closure stands
+      untouched.)
+
+  21. Batch 57's closures stand: the
+      door buttons' text-shadow band
+      rung (scope settled batch 62,
+      both instances named — the
+      entry-cta .btn and the detail
+      door .btn), the tank-glass
+      box-shadow, the source readout
+      filter. (The readout's BORDER
+      settled batch 66, taken
+      1307/1308; its scanline pitch
+      was taken batch 70 at 1399/1400,
+      its lift batch 71 at 1409/1410,
+      the pip readout's lift batch 73
+      at 1445/1446 and the detail/
+      entry-CTA buttons' lifts batch
+      74 at 1473–1476 — different
+      channels and different seats.)
+
+  22. Batch 58's judgment kills
+      stand, AT THEIR READ SCOPE: the
+      pip-sb-sel letter-spacing (the
+      parent cell only — batch 77's
+      pairs at 1529–1532 land on its
+      sovereign children, whose own
+      letter-spacing pairs the kill
+      itself names), the source row's
+      letter-spacing and color (the
+      row only — batch 77's pairs at
+      1537–1540 land on its sovereign
+      children), the news screed's
+      letter-spacing, the xp card's
+      background, the doors door
+      card's letter-spacing.
+
+  23. Batch 59's kills stand: the
+      pip-readout-text ground, the
+      source row name/val grounds,
+      the tank-glass background, the
+      six gradient phantoms, the
+      pip-row ground, the groundless
+      containers (xp-btns, pip-tabs,
+      pip-session-list, foot-badges).
+      (The name/val word-spacing
+      pairs at 1537–1540 are text
+      channels — their ground kills
+      stand untouched. The foot
+      badges' word-spacing pair at
+      1549/1550 is the badge LEAF's
+      text channel — the batch-59
+      kill was the foot-badges box's
+      ground and stands untouched.)
+
+  24. Batch 60's kills stand: the
+      body-copy ground family, the
+      xp name ground, the xp-bar and
+      xp sec-title gradient
+      phantoms, the sb-sel
+      children's grounds, the
+      teletext prompt ground (AA).
+
+  25. Batch 61's kills stand: the
+      doors door p ground, the
+      tank-frame/wrap/rivets grounds,
+      the medieval entry-no ground
+      (AA), the xp task ground (AA),
+      the taskbar-family gradient
+      phantoms, the blink and
+      tray-dot grounds, the
+      readout/entry label grounds
+      inside treated heads, the
+      scrap p ground, the term li
+      children's grounds, the
+      groundless containers
+      (doorsBox, w95Btns, medScraps,
+      xpGrid). (The doors body
+      lines' word-spacing pair at
+      1559/1560 and the study entry
+      numbers' pair at 1557/1558 are
+      text channels — their ground
+      kills stand untouched.)
+
+  26. Batch 62's kills stand: the
+      hero kicker ground, the gloss
+      stat ground, the source
+      sec-title box-shadow judgment.
+      Scope settlements stand: the
+      fallout door .btn text-shadow
+      inside batch 57's closure;
+      batch 54's tank-hint box-shadow
+      kill re-drawn to wrap-engaged
+      states.
+
+  27. Batch 63's kill stands: the
+      w95-b text-shadow
+      (pseudo-glyph phantom).
+
+  28. Batch 64's kills stand: the
+      btn-yellow inks and the pip-row
+      name/no inks (floor inks).
+      (The statusbar clock's
+      word-spacing pair at 1547/1548
+      is a text channel — no ink
+      kill reaches it.)
+
+  29. Batch 65's kills stand: the
+      doors h2 a ink, the doors .no
+      ink, the xp tab ink (pressed
+      seat), the source row name ink,
+      the source sec-title ink, the
+      teletext term p ink, the xp
+      name ink, the xp start ink, the
+      doors body p ink (floor inks).
+      (The doors body lines'
+      word-spacing pair at 1559/1560
+      is a text channel — its ink
+      kill stands untouched. The door
+      headings' word-spacing pair at
+      1563/1564 is a text channel —
+      its ink kill stands untouched.)
+
+  30. Batch 66's kills and closures
+      stand: the unpressed xp tab
+      ink, the xp task ink, the hero
+      kicker press rung, the gloss
+      stat b ink; the xp-b ink, the
+      w95-b ink, the five pip
+      container colours and the
+      teletext li colour (no-seat).
+
+  31. Batch 67's kills and closures
+      stand: the xp sec-note ink
+      (floor ink); the twenty-four
+      no-seat container colours; the
+      tray full-border scope
+      settlement.
+
+  32. Batch 68's kills and closures
+      stand: the scrap h3 and scrap
+      p filters, the brutal b filter,
+      the sb-sel children's filters
+      (judgment kills); the blink and
+      readout head filters (re-proven);
+      the leaf box-shadow discipline
+      closures; the door h2a filter
+      under the doors closure. (The
+      counter labels' word-spacing
+      pair at 1555/1556 is a text
+      channel — the brutal family's
+      filter kills stand untouched.
+      The counter figures' word-
+      spacing pair at 1561/1562 is a
+      text channel — the brutal b
+      filter kill stands untouched.)
+
+  33. Batch 69's kills and closures
+      stand: the card body spine/
+      filter and the start flag
+      quadrant grounds (judgment
+      kills); the five sec-heads'
+      box-shadow and ground, the
+      statusbar name/count/clock
+      cells', session title's and
+      session rows' box-shadows, the
+      news sec-title's box-shadow
+      (discipline closures); the gloss
+      sec-note phantom retired
+      (census integrity); the two
+      deliberate press-only seats
+      (taskbar sheen, tray-clock
+      glow) re-asserted as closed by
+      their pass comments.
+
+  34. Batch 70's kills and closures
+      stand: the rubber stamp's
+      ground, the counter strip
+      ::after's ground, the detail
+      doors' black-shade alpha step,
+      the tank wrap's box-shadow,
+      the tank canvas's filter
+      (judgment kills); the leaf
+      box-shadow discipline extended
+      to the row/readout/entry
+      children and the screed/card
+      paragraphs; the session-row
+      census-hold check narrowed
+      intent-preserving (scope
+      settlement).
+
+  35. Batch 71's kills and closures
+      stand: the source row's
+      border-left-color (settlement),
+      the xp tab's filter, the counter
+      label's filter, the scraps'
+      transform, the session
+      container's ground, the entry's
+      filter (judgment kills); the
+      stamp's and sb-sel's
+      background-size and the xp-b
+      text-shadow (phantom kills);
+      the leaf box-shadow discipline
+      extended to the sec-notes, pane
+      titles, sb-sel name/no,
+      session-empty line, fallout
+      door h3/p, source row name/val,
+      xp idx and screed big. (The
+      counter label's filter kill is
+      a floor judgment on the filter
+      channel — its word-spacing pair
+      at 1555/1556 stands beside it
+      untouched; the card index
+      lines' word-spacing pair at
+      1551/1552 is a text channel —
+      the idx's discipline listings
+      were box-shadow listings and
+      stand untouched.)
+
+  36. Batch 72's kills and closures
+      stand: the term paragraph's
+      filter, the screed big line's
+      transform, the xp idx's
+      transform, the card body's
+      transform, the tray's transform,
+      the groundless containers'
+      transforms, the sec-heads'
+      transform (judgment kills /
+      discipline closures). (The idx's
+      transform kill stands untouched
+      — batch 78's pair at 1551/1552
+      is the word channel on its
+      tracking pair's card shapes.)
+
+  37. Batch 73's kills and closures
+      stand: the term li rows'
+      transform, the counter strip
+      ::after's transform, the
+      double-move children (session
+      list, xp bar/btns, xp task,
+      entry head, statusbar text
+      cells, tank glass/rivets/hint,
+      doors .no — and the tray dots,
+      named in the batch-73 harness
+      check text), the pip row's
+      transform, the groundless
+      containers' remaining
+      transforms (judgment kills /
+      discipline closures).
+
+  38. Batch 74's kills and closures
+      stand: the burst's transform,
+      the hero plates' transforms, the
+      hero-grid's, kicker's, pane
+      title's, items layout's,
+      session-empty's, readout head's,
+      xp tab's, tray dots', tray
+      clock's, brutal cell texts',
+      card h3's, device ::before's,
+      scrap ::after's and readout
+      leader's transforms, the flag's
+      and ribbon's transform channels
+      (judgment kills / discipline
+      closures / mechanism
+      settlements).
+
+  39. Batch 75's kills and closures
+      stand: the entry-no's and
+      ah-scroll's translate, the
+      pip-tab's and pip pane's
+      geometry, the xp tray's, readout
+      row's, w95-ico's and tank
+      canvas's geometry (judgment
+      kills / discipline closures /
+      mechanism settlements) — and
+      the sec-titles' word-spacing
+      (judgment kill, carried in the
+      harness's standing check text;
+      re-asserted batches 78 and 79
+      when the drafted pairs fired it
+      and in after79's kill controls).
+      (The study entry numbers' word-
+      spacing pair at 1557/1558 is a
+      text channel — the entry-no's
+      translate kill was a geometry
+      mechanism and stands untouched.)
+
+  40. Batch 76's kills and closures
+      stand: the teletext prompt's
+      word-spacing (single-token
+      mechanism), the colophon's
+      word-spacing on the home page
+      (zero-instance NO-BOX).
+
+  41. Batch 77's kills and closures
+      stand: the term li link line's
+      word-spacing and the term li
+      label line's word-spacing
+      (single-token mechanism on all
+      ten instances).
+
+  42. Batch 78's kills, closures and
+      records stand: the kit chrome
+      lines' word-spacing (census
+      closure); the pip entry number's
+      and the medieval stamp's
+      word-spacing (inheritance-
+      covered, no pair stated); batch
+      75's sec-title kill re-asserted.
+
+  43. Batch 79's kills, closures and
+      records stand (above): the
+      readout value's and the
+      sec-notes' line-height
+      (closures, single-line
+      mechanism); the doors .no bar's
+      word-spacing re-asserted
+      census-only; the word-spacing
+      census exhausted.
+
+  44. Lived checks remain Darek's:
+      true 390px widths, real mouse
+      sweeps, press feel, the swap
+      flash's feel on a real click,
+      live deck behaviour.
