@@ -65,14 +65,41 @@
   outline: 3px solid var(--accent, currentColor);
   outline-offset: 2px;
 }
-/* back-link inside a Field Note, under its tags */
+/* back-link chips inside a Field Note, under its tags: same chip language
+   as the note's own .tag pills (mono, bordered, rounded), but links, so
+   they carry the link/accent color and a panel fill. */
 .note-projects {
-  margin: 0.6rem 0 0;
-  font-size: 0.85rem;
-  letter-spacing: 0.03em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0.7rem 0 0;
 }
-.note-projects a {
+.note-projects .np-label {
+  font-family: var(--fm, var(--font-mono, monospace));
+  font-size: 0.68rem;
   font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted, inherit);
+}
+.note-projects .np-chip {
+  display: inline-block;
+  font-family: var(--fm, var(--font-mono, monospace));
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--link, var(--accent, inherit));
+  background: var(--panel, transparent);
+  border: 1.5px solid var(--line, currentColor);
+  border-radius: 10px;
+  padding: 3px 9px;
+  text-decoration: none;
+}
+.note-projects .np-chip:hover {
+  border-color: var(--accent, currentColor);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 @media (max-width: 560px) {
   .project-posts .pp-item { padding: 0.7rem 0.8rem 0.8rem; }
