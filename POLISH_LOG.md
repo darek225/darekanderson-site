@@ -66133,3 +66133,6 @@ complete.
       sweeps, press feel, the swap
       flash's feel on a real click,
       live deck behaviour.
+
+---
+Batch 159 ship record: batch commit d4f266a1accc4d7262a3c656b750bdd015ddff31 on polish-loop (authored as darek225 <darek225@users.noreply.github.com>), on top of 41807f1 (batch 158 ship-record commit). Fresh fetch of origin/main verified with `git ls-remote` at fe8f8f47068831145e5b92f7836e074f000319f3 (batch 158 final main). Fresh detached worktree `~/workspace/polish-b159/merge-wt` built on that head; merge of polish-loop (d4f266a) authored as darek225 produced merge commit 7dccb7d9fdccb1ea97d84824369d258ca3569d5f. Harness re-run on the merged tree before push: polish-loop harness 3284/0. Merged-tree `assets/polish-loop.css` sha256 confirmed e08e131d3e9834f12337505b2f287d9dcd37291d649a3c9f75a851f59516dc1b. Push clean on the first attempt — main confirmed at 7dccb7d via `git ls-remote`. No force-push. Live verification via Python requests with cache-busting: cycle 1, home 200, live CSS sha byte-matched e08e131d3e9834f12337505b2f287d9dcd37291d649a3c9f75a851f59516dc1b — no deploy stall, no re-trigger commit needed. This ship-record commit is merged and pushed to main the same way; final main hash is recorded by the report to the coordinator (the hash cannot be self-referenced inside this commit).
