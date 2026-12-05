@@ -14903,6 +14903,250 @@ body.t-gloss .era-medieval:hover .sec-note{color:rgb(84,60,26)}
    log, each on its own mechanism. */
 body.t-gloss .era-medieval:active .sec-note{color:rgb(73,50,20)}
 
+/* ===== PASS 1221 — the scrap heading's ink deepens on band hover =====
+   Batch 62 queue item 3. Diag62: the scrap
+   h3's color held rgb(74,47,22) through both
+   band states while its ground (1131/1132),
+   glow and tracking pairs stepped. Priced on
+   the medieval note ink's posture (1219/1220):
+   the heading deepens against its own stepped
+   ground, rgb(66,42,19) as the band wakes. No
+   clock restate: the heading's computed clock
+   already carries color .3s (diag62 scrap62).
+   The heading already sits on the RM kill
+   list. Ink AA 9.53:1 composited over the
+   washed paper (probe62). */
+body.t-gloss .era-medieval:hover .scrap h3{color:rgb(66,42,19)}
+
+/* ===== PASS 1222 — the scrap heading's ink deepens further at the band press =====
+   Pass 1221's press step: rgb(58,36,15) while
+   the hand is down on the band. Ink AA 9.60:1
+   over the press ground (probe62). */
+body.t-gloss .era-medieval:active .scrap h3{color:rgb(58,36,15)}
+
+/* ===== PASS 1223 — the entry number's ink deepens on band hover =====
+   Batch 62 census take. Diag62: the entry-no's
+   color held rgb(11,118,196) through both band
+   states while its shadow, glow and tracking
+   pairs stepped. Its GROUND was killed on AA
+   in batch 61 (the priced wash reached only
+   4.41:1); the ink axis is a different channel
+   and closes the gap from the other side: the
+   blue deepens to rgb(9,104,174) as the band
+   wakes, on the plain band shape. No clock
+   restate: the winning clock (on the scrap p
+   selector) already carries color .15s. The
+   entry-no already sits on the RM kill list.
+   Ink AA 4.65:1 over the scrap paper, up from
+   the 3.81:1 rest (probe62). */
+body.t-gloss .era-medieval:hover .entry-no{color:rgb(9,104,174)}
+
+/* ===== PASS 1224 — the entry number's ink deepens further at the band press =====
+   Pass 1223's press step: rgb(7,90,152) while
+   the hand is down on the band. Ink AA 5.73:1
+   over the scrap paper (probe62). */
+body.t-gloss .era-medieval:active .entry-no{color:rgb(7,90,152)}
+
+/* ===== PASS 1225 — the statusbar name's ink brightens on band hover =====
+   Batch 62 census take. Diag62 (STAT pane,
+   band ground on the sec-head, device held
+   out): the sb-name's color held rgb(255,176,0)
+   through both band states while its ground
+   pair (batch 60), glow, filter and tracking
+   pairs stepped. The readout name took this
+   exact brightening in 1215/1216; the status
+   name is the same amber ink on the same
+   device, on its own ground pair: rgb(255,190,64)
+   as the band wakes, on the device-held-out
+   shape. Clock restated on 14339's selector
+   with color .15s added; the name already
+   sits on the RM kill list. Ink AA 10.70:1
+   composited over its stepped ground
+   (probe62). */
+body.t-gloss .era-fallout .pip-sb-name{transition:text-shadow .15s ease,letter-spacing .15s ease,filter .15s ease,background-color .15s ease,color .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-sb-name{color:rgb(255,190,64)}
+
+/* ===== PASS 1226 — the statusbar name's ink brightens further at the band press =====
+   Pass 1225's press step: rgb(255,204,102)
+   while the hand is down on the band. Ink AA
+   11.22:1 over the press ground (probe62). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-sb-name{color:rgb(255,204,102)}
+
+/* ===== PASS 1227 — the statusbar count's ink brightens on band hover =====
+   Batch 62 census take. Diag62: the sb-count's
+   color held the full phosphor rgb(125,255,138)
+   through both band states while its ground,
+   glow and tracking pairs stepped. The count
+   brightens past the phosphor toward white,
+   rgb(160,255,170), as the band wakes, on the
+   device-held-out shape. Clock restated on
+   14209's selector with color .15s added; the
+   count already sits on the RM kill list.
+   Ink AA 14.30:1 over its stepped ground
+   (probe62). */
+body.t-gloss .era-fallout .pip-sb-count{transition:text-shadow .15s ease,letter-spacing .15s ease,filter .15s ease,background-color .15s ease,color .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-sb-count{color:rgb(160,255,170)}
+
+/* ===== PASS 1228 — the statusbar count's ink brightens further at the band press =====
+   Pass 1227's press step: rgb(186,255,196)
+   while the hand is down on the band. Ink AA
+   13.97:1 over the press ground (probe62). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-sb-count{color:rgb(186,255,196)}
+
+/* ===== PASS 1229 — the statusbar clock's ink brightens on band hover =====
+   Batch 62 census take. Diag62: the sb-clock's
+   color held the dim phosphor rgb(99,213,115)
+   through both band states while its ground,
+   glow and tracking pairs stepped. The clock
+   wakes to the family's full phosphor
+   rgb(125,255,138) — the same value its
+   keyboard arrival already takes (the
+   focus-within colour) — as the band wakes,
+   on the device-held-out shape. Clock restated
+   on 14233's selector with color .15s added;
+   the clock already sits on the RM kill list.
+   Ink AA 13.61:1 over its stepped ground
+   (probe62). */
+body.t-gloss .era-fallout .pip-sb-clock{transition:text-shadow .15s ease,letter-spacing .15s ease,filter .15s ease,background-color .15s ease,color .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-sb-clock{color:rgb(125,255,138)}
+
+/* ===== PASS 1230 — the statusbar clock's ink brightens further at the band press =====
+   Pass 1229's press step: rgb(160,255,170)
+   while the hand is down on the band. Ink AA
+   13.34:1 over the press ground (probe62). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-sb-clock{color:rgb(160,255,170)}
+
+/* ===== PASS 1231 — the pane title's ink brightens on band hover =====
+   Batch 62 census take. Diag62 (both visible
+   panes): the pip-pane-title's color held the
+   dim phosphor rgb(99,213,115) through both
+   band states while its ground, glow, filter
+   and tracking pairs stepped. The title wakes
+   to the full phosphor rgb(125,255,138) as the
+   band wakes, on the device-held-out shape —
+   one rule covers both panes, the title's own
+   box-shadow staying under its standing
+   closure. No clock restate: the title's
+   computed clock already carries color .15s.
+   The title already sits on the RM kill list.
+   Ink AA 13.61:1 over its stepped ground
+   (probe62). */
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-pane-title{color:rgb(125,255,138)}
+
+/* ===== PASS 1232 — the pane title's ink brightens further at the band press =====
+   Pass 1231's press step: rgb(160,255,170)
+   while the hand is down on the band. Ink AA
+   13.34:1 over the press ground (probe62). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-pane-title{color:rgb(160,255,170)}
+
+/* ===== PASS 1233 — the empty-session line's ink brightens on band hover =====
+   Batch 62 census take. Diag62 (DATA pane,
+   opened by click, witnessed by rects +
+   aria-selected): the pip-session-empty's
+   color held the dim phosphor rgb(99,213,115)
+   through both band states while its ground,
+   glow, filter and tracking pairs stepped.
+   The line wakes to the full phosphor
+   rgb(125,255,138) as the band wakes, on the
+   device-held-out shape. Clock restated on
+   13884's selector with color .15s added; the
+   line already sits on the RM kill list. Ink
+   AA 13.97:1 over its stepped ground
+   (probe62). */
+body.t-gloss .era-fallout .pip-session-empty{transition:text-shadow .15s ease,filter .15s ease,letter-spacing .15s ease,background-color .15s ease,color .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-session-empty{color:rgb(125,255,138)}
+
+/* ===== PASS 1234 — the empty-session line's ink brightens further at the band press =====
+   Pass 1233's press step: rgb(160,255,170)
+   while the hand is down on the band. Ink AA
+   14.02:1 over the press ground (probe62). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-session-empty{color:rgb(160,255,170)}
+
+/* ===== PASS 1235 — the sel cell gains its glow on band hover =====
+   Batch 62 census take. Diag62: the pip-sb-sel's
+   text-shadow held none through both band
+   states (device held out) while its ground,
+   shadow and filter pairs stepped; the amber
+   glow it takes under the device's own hover
+   is a different shape and stays the device's.
+   On the band's held-out shapes the cell takes
+   the phosphor glow of its own register,
+   0 0 6px rgba(125,255,138,.45), as the band
+   wakes — its name and number inks already
+   brighten inside it (1211-1214); the glow is
+   the cell's own channel, not theirs. No clock
+   restate: the cell's computed clock already
+   carries text-shadow .15s. The cell already
+   sits on the RM kill list. */
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-sb-sel{text-shadow:0 0 6px rgba(125,255,138,.45)}
+
+/* ===== PASS 1236 — the sel cell's glow deepens at the band press =====
+   Pass 1235's press step: 0 0 9px
+   rgba(125,255,138,.65) while the hand is
+   down on the band. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-sb-sel{text-shadow:0 0 9px rgba(125,255,138,.65)}
+
+/* ===== PASS 1237 — the sel cell's divider brightens on band hover =====
+   Batch 62 queue item 6, priced on the proof
+   the queue demanded. Diag62's shorthand read
+   held borderColor flat, but diag62b's
+   per-side read separates the cell's borders:
+   top/right/bottom are 0px/none and the LEFT
+   border is 1px solid rgb(58,95,58) — a real
+   painted divider between the statusbar's
+   cells, and the only side a border-color
+   step can reach. The divider brightens to
+   rgb(88,138,88) as the band wakes, on the
+   device-held-out shape (the shorthand step
+   touches all four sides; three paint
+   nothing). Clock restated on 14369's
+   selector with border-color .15s added; the
+   cell already sits on the RM kill list. */
+body.t-gloss .era-fallout .pip-sb-sel{transition:text-shadow .15s ease,letter-spacing .15s ease,filter .15s ease,box-shadow .15s ease,background-color .15s ease,border-color .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-sb-sel{border-color:rgb(88,138,88)}
+
+/* ===== PASS 1238 — the sel cell's divider brightens further at the band press =====
+   Pass 1237's press step: rgb(118,168,118)
+   while the hand is down on the band. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-sb-sel{border-color:rgb(118,168,118)}
+
+/* ===== PASS 1239 — the tank hint gains its halo on band hover =====
+   Batch 62 queue item 5. Diag62 (aero band,
+   ground outside the wrap): the hint's
+   box-shadow held none through both band
+   states while its ground (1179/1180), ink,
+   filter, tracking and opacity channels
+   stepped. The hint's text-shadow ground
+   stays closed (batch 53); the halo is a
+   different channel, priced against the
+   ground pair: on 1179's wrap-held-out shape
+   the pill takes 0 0 18px rgba(64,200,220,.45)
+   — the wrap's own hover halo (22px at .5)
+   stays the wrap's, guarded out by the
+   :not(:hover) rung. Clock restated on
+   11470's selector with box-shadow .3s
+   added; the hint already sits on the RM
+   kill list. */
+.tank-hint{transition:background .3s ease,border-color .45s ease,color .3s ease,opacity .3s ease,letter-spacing .3s ease,filter .3s ease,box-shadow .3s ease}
+body.t-gloss .era-aero:hover .tank-wrap:not(:hover) .tank-hint{box-shadow:0 0 18px rgba(64,200,220,.45)}
+
+/* ===== PASS 1240 — the tank hint's halo deepens at the band press =====
+   Pass 1239's press step: 0 0 26px
+   rgba(64,200,220,.6) while the hand is down
+   on the band, on 1180's press shape (the
+   wrap out of hover and of press, guard
+   count matching 1239's). Batch 62 closes:
+   the queue's named items settle in full
+   (the scrap heading and the statusbar
+   family take their ink pairs, the hint
+   takes its halo, the sel divider proves
+   itself and brightens; the hero grounds,
+   the fallout door button's text-shadow and
+   the source title's box-shadow settle as
+   kills in the log, each on its own
+   mechanism). */
+body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active) .tank-hint{box-shadow:0 0 26px rgba(64,200,220,.6)}
+
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
   body.t-gloss .hero h1 .alt,.reroll.pl-spin,#grid.pl-shuffle .card,
