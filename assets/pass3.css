@@ -986,3 +986,21 @@ body.t-gloss .era-xp .sec-title{
 @media (max-width:560px){
   .era-xp .xp-task{display:none}
 }
+
+/* --- SKIP LINK POSITION RESTORE (2026-12-05, Darek: the link was "a
+   little invasive" on load and must "not move shit around") ---
+   Same root cause as the item 2/3 defect fixes above: pass2.css
+   `body>*:not(#bg-canvas){position:relative;z-index:1}` (specificity
+   (1,0,1)) silently demoted web2.css's .skip-link from position:absolute
+   to position:relative. The link stayed IN FLOW: it reserved a measured
+   23-29px slot at the top of every page (header and #main pushed down by
+   that much) and its -999px was a visual offset of a live layout box, so
+   on focus the box snapped ~1000px sideways into its flow slot — on
+   resume.html that slot is mid-header (y=94), a bare box dumped into the
+   chrome. web2.css now declares the standard visually-hidden pattern;
+   these two rules restore the positioning that pattern depends on, with
+   the same !important treatment as the other chrome restores. The link
+   is out of flow at rest and a fixed viewport overlay on focus: zero
+   layout shift in both states (proven in SKIP_LINK_REPORT.md). */
+body>.skip-link{position:absolute!important}
+body>.skip-link:focus{position:fixed!important;z-index:400!important}

@@ -51,7 +51,12 @@
       '<a href="' + base + 'resume.html">RESUME</a>' +
       '<a class="hot" href="' + base + 'contact.html">CONTACT</a>' +
       "</nav>";
-    document.body.insertBefore(top, document.body.firstChild);
+    /* The skip link must stay the first Tab stop: when it is body's first
+       element (the standard placement), the shell goes AFTER it instead
+       of before it. (Skip-link fix, 2026-12-05.) */
+    var skipEl = document.body.querySelector(":scope > .skip-link");
+    if (skipEl) document.body.insertBefore(top, skipEl.nextSibling);
+    else document.body.insertBefore(top, document.body.firstChild);
   }
 
   /* ---------- search entry in the shared nav (nav-search pass) ----------

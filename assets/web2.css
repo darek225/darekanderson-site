@@ -24,8 +24,17 @@ body{
 a{color:var(--link)}
 img{display:block;max-width:100%}
 [hidden]{display:none !important}
-.skip-link{position:absolute;left:-999px;top:0;background:var(--accent);color:#fff;padding:8px;z-index:300}
-.skip-link:focus{left:8px;top:8px}
+/* Skip link: standard visually-hidden pattern. Out of flow at rest (a
+   clipped 1px box, still focusable and screen-reader available — never
+   display:none / visibility:hidden); on keyboard focus it becomes a
+   fixed viewport overlay styled as a kit nav pill, so revealing it can
+   never shift layout. No transition/animation: the reveal is instant,
+   reduced-motion safe by construction. NOTE: pass2.css's blanket
+   body>* rule carries ID-level specificity and demotes position on
+   direct body children; pass3.css restores position/z-index for this
+   element with the same !important pattern as the other chrome fixes. */
+.skip-link{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.skip-link:focus{position:fixed;top:10px;left:10px;width:auto;height:auto;padding:8px 16px;margin:0;overflow:visible;clip:auto;clip-path:none;white-space:normal;z-index:400;background:linear-gradient(180deg,var(--btn2a),var(--btn2b));color:#221a00;border:2px solid rgba(0,0,0,.25);border-radius:20px;box-shadow:var(--shadow);font-family:var(--fm);font-size:12px;font-weight:700;letter-spacing:.4px;text-decoration:none}
 
 /* ============ ANIMATIONS ============ */
 @keyframes w2-fade{from{opacity:0}to{opacity:1}}
