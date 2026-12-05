@@ -51,4 +51,7 @@ Standing ledger unchanged: machines rows + medieval scraps focus families owner-
 
 ## Ship record
 
-- Pending: batch commit, merge and live verification are recorded here after they run.
+- Batch commit: d3b7d53 on polish-loop (authored as darek225 <darek225@users.noreply.github.com>), on top of effebac (batch 89 ship record). `git status` showed only the pre-existing unstaged work95-captures/*.png modifications, left untouched and never staged.
+- Merge: fresh fetch of origin/main verified with `git ls-remote` at 18147613ed995e7f33698bea2952eb5c32a4c8d3 (batch 89 ship). Fresh detached worktree `~/workspace/polish-b90/merge-wt` built on that head; merge of polish-loop (d3b7d53) authored as darek225 produced merge commit 1bc800ad60231a12e3691b58958370231464172c, pushed to origin main and confirmed with `git ls-remote` (1bc800ad60231a12e3691b58958370231464172c). Harness re-run on the merged tree before push: polish-loop harness 3168/0.
+- Live verification: polled https://www.darekanderson.me/assets/polish-loop.css via Python requests with cache-busting (script `~/workspace/polish-b90/poll90.py`, log `~/workspace/polish-b90/poll90.log`). Shipped file sha256 from the merged tree: 34bd5498db5cce38a4ea6ccbd2b2460149bdd7df9dd054477ab7df5dd7545a18. Round 1 cycle 1: live still on the batch-89 sha; round 1 cycle 2: live sha byte-matched the shipped sha, home page 200. No deploy stall this batch — no re-trigger commit was needed.
+- This ship-record commit is merged and pushed to main the same way; final main hash is recorded by the report to the coordinator (the hash cannot be self-referenced inside this commit).
