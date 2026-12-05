@@ -17894,3 +17894,269 @@ body.t-gloss .era-brutal:hover .cell:not(:hover){transform:translateY(-1px)}
    wash, the entry light, the leaf box-shadow
    discipline extended). */
 body.t-gloss .era-brutal:active .cell:not(:hover):not(:active){transform:translateY(1px)}
+
+/* ===== PASS 1421 — the gloss stat lifts on band hover =====
+   Batch 72 queue item 3, priced batch 71 on
+   probe71b and owed two reads, both landed in
+   probe72b/probe72c: the stat's transform held
+   none through the hero band states, and its
+   own states are now read in-sample — the own
+   hover lifts -3px (web2.css:393), the own
+   press settles +1px (line 1328) — both
+   guarded out, so the band rung takes the
+   quiet 1px between them on the filter pair's
+   shape (11354). No clock restate: the stat's
+   union already carries transform .16s. The
+   stat already sits on the RM kill list. */
+body.t-gloss .era-gloss:hover .stat:not(:hover){transform:translateY(-1px)}
+
+/* ===== PASS 1422 — the gloss stat settles at the band press =====
+   Pass 1421's press step: translateY(1px)
+   while the hand is down on the band, on the
+   press shape with both own guards counted. */
+body.t-gloss .era-gloss:active .stat:not(:hover):not(:active){transform:translateY(1px)}
+
+/* ===== PASS 1423 — the screed lifts on band hover =====
+   Batch 72 census take, probe72d: the news
+   screed's transform held none through both
+   band states while its shadow, frame and
+   ground pairs step. The screed is the box
+   that owns the paper — ground, frame and
+   shadow — so the geometry wake lands here;
+   queue item 5's big line is a leaf text line
+   inside it (its box-shadow closed batch 71
+   under the leaf discipline, and its band
+   transform read is an unexplained identity
+   matrix, ownership unproven) and closes in
+   the log. A 1px lift as the band wakes, on
+   the shadow pair's shape. No clock restate:
+   13678's union already carries transform
+   .2s. The screed already sits on the RM
+   kill list. */
+body.t-gloss .era-news:hover .screed:not(:hover){transform:translateY(-1px)}
+
+/* ===== PASS 1424 — the screed settles at the band press =====
+   Pass 1423's press step: translateY(1px)
+   while the hand is down on the band, on the
+   press shape with both guards counted. */
+body.t-gloss .era-news:active .screed:not(:hover):not(:active){transform:translateY(1px)}
+
+/* ===== PASS 1425 — the terminal lifts on band hover =====
+   Batch 72 census take, probe72d: the
+   teletext term's transform held none through
+   both band states while its shadow, frame
+   and ground pairs step. The term is the box
+   that owns the terminal's face; a 1px lift
+   as the band wakes, on the shadow pair's
+   shape (8967). Clock restated with
+   transform .2s on 13906's shape, its
+   computed union rewritten in full. The term
+   already sits on the RM kill list. (Queue
+   item 4, the term paragraph's filter,
+   closes in the log: the paragraph's blue
+   ink is the prompt, which already owns the
+   filter pair at 971/972 — a parent filter
+   would compound over it — and the white
+   remainder clips at 1.0.) */
+body.t-gloss .era-teletext .term{transition:box-shadow .2s ease,border-color .2s ease,background-color .2s ease,transform .2s ease}
+body.t-gloss .era-teletext:hover .term:not(:hover){transform:translateY(-1px)}
+
+/* ===== PASS 1426 — the terminal settles at the band press =====
+   Pass 1425's press step: translateY(1px)
+   while the hand is down on the band, on the
+   press shape with both guards counted. */
+body.t-gloss .era-teletext:active .term:not(:hover):not(:active){transform:translateY(1px)}
+
+/* ===== PASS 1427 — the card lifts on band hover =====
+   Batch 72 census take, probe72d: the xp
+   card's transform held none through both
+   band states while its shadow and frame
+   pairs step. The card is the box that owns
+   the window; a 1px lift as the band wakes,
+   on the family's plain shape (the band
+   ground sits outside the card, so no card
+   guard is needed — the card cannot be
+   hovered from the ground point). Clock
+   restated with transform .18s on 11131's
+   shape, its computed union rewritten in
+   full. The card already sits on the RM
+   kill list. (Its body's transform closes
+   in the log: the body would double-move
+   under this lift, and its filter stands
+   killed batch 69.) */
+body.t-gloss .era-xp .card{transition:box-shadow .18s ease,border-color .18s ease,transform .18s ease}
+body.t-gloss .era-xp:hover .card{transform:translateY(-1px)}
+
+/* ===== PASS 1428 — the card settles at the band press =====
+   Pass 1427's press step: translateY(1px)
+   while the hand is down on the band, stated
+   after the hover rung so the press wins
+   the tie. */
+body.t-gloss .era-xp:active .card{transform:translateY(1px)}
+
+/* ===== PASS 1429 — the counter strip lifts on band hover =====
+   Batch 72 census take, probe72d: the brutal
+   counter strip's transform held none
+   through both band states while its shadow,
+   ground and frame pairs step. The strip is
+   the box that owns the counter's face (its
+   cells took their own lift at 1419/1420 —
+   the strip's lift is the container's, at
+   band scale, on the plain shape; the cells'
+   guards keep their own states). Clock
+   restated with transform .25s on 17269's
+   shape, its computed union rewritten in
+   full. The strip already sits on the RM
+   kill list. */
+body.t-gloss .era-brutal .counter-strip{transition:box-shadow .25s ease,background-color .25s ease,border-color .25s ease,transform .25s ease}
+body.t-gloss .era-brutal:hover .counter-strip{transform:translateY(-1px)}
+
+/* ===== PASS 1430 — the counter strip settles at the band press =====
+   Pass 1429's press step: translateY(1px)
+   while the hand is down on the band, stated
+   after the hover rung so the press wins
+   the tie. */
+body.t-gloss .era-brutal:active .counter-strip{transform:translateY(1px)}
+
+/* ===== PASS 1431 — the session block lifts on band hover =====
+   Batch 72 census take, probe72d (fallout
+   reads on the sec-head ground, the device
+   unhovered in-sample): the pip session
+   block's transform held none through both
+   band states while its frame, shadow and
+   ground pairs step. The block owns its
+   field — its rows took their wash at
+   1389/1390 — so the block takes the
+   geometry wake: a 1px lift as the band
+   wakes, on the session rows' device-guard
+   shape (1389). Clock restated with
+   transform .15s on 13525's shape, its
+   computed union rewritten in full. The
+   block already sits on the RM kill list.
+   (Its ground stands killed batch 71 — a
+   different channel.) */
+body.t-gloss .era-fallout .pip-session{transition:border-color .15s ease,box-shadow .15s ease,background-color .15s ease,transform .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-session{transform:translateY(-1px)}
+
+/* ===== PASS 1432 — the session block settles at the band press =====
+   Pass 1431's press step: translateY(1px)
+   while the hand is down on the band, on
+   the press shape with the device guard
+   counted. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-session{transform:translateY(1px)}
+
+/* ===== PASS 1433 — the record list lifts on band hover =====
+   Batch 72 census take, probe72d on the
+   sec-head ground: the pip list's transform
+   held none through both band states while
+   its shadow, ground and frame pairs step.
+   The list owns its field inside the
+   device; a 1px lift as the band wakes, on
+   the session block's device-guard shape.
+   Clock restated with transform .2s on
+   16412's shape, its computed union
+   rewritten in full. The list already sits
+   on the RM kill list. */
+body.t-gloss .era-fallout .pip-list{transition:box-shadow .2s ease,background-color .2s ease,border-color .2s ease,transform .2s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-list{transform:translateY(-1px)}
+
+/* ===== PASS 1434 — the record list settles at the band press =====
+   Pass 1433's press step: translateY(1px)
+   while the hand is down on the band, on
+   the press shape with the device guard
+   counted. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-list{transform:translateY(1px)}
+
+/* ===== PASS 1435 — the selection cell lifts on band hover =====
+   Batch 72 census take, probe72d on the
+   sec-head ground: the statusbar selection
+   cell's transform held none through both
+   band states while seven other channels
+   step on it (glow, tracking, light, shadow,
+   ground, frame, ink and rule pairs). The
+   cell is a leaf chip that owns its face
+   inside the statusbar; a 1px lift as the
+   band wakes, on the device-guard shape.
+   Clock restated with transform .15s on
+   15611's shape, its computed union
+   rewritten in full. The cell already sits
+   on the RM kill list. */
+body.t-gloss .era-fallout .pip-sb-sel{transition:text-shadow .15s ease,letter-spacing .15s ease,filter .15s ease,box-shadow .15s ease,background-color .15s ease,border-color .15s ease,color .15s ease,transform .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-sb-sel{transform:translateY(-1px)}
+
+/* ===== PASS 1436 — the selection cell settles at the band press =====
+   Pass 1435's press step: translateY(1px)
+   while the hand is down on the band, on
+   the press shape with the device guard
+   counted. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-sb-sel{transform:translateY(1px)}
+
+/* ===== PASS 1437 — the taskbar lifts on band hover =====
+   Batch 72 census take, probe72d: the xp
+   taskbar's transform held none through
+   both band states while its shadow pair
+   steps. The bar owns its face — the green
+   start strip's whole length; a 1px lift
+   as the band wakes, on the plain shape
+   (the band ground sits outside the card
+   and the bar). Clock restated with
+   transform .25s on 11753's shape, its
+   computed union rewritten in full. The
+   bar already sits on the RM kill list.
+   (The tray's transform closes in the
+   log: the tray rides inside the bar and
+   would double-move under this lift.) */
+body.t-gloss .era-xp .xp-taskbar{transition:box-shadow .25s ease,transform .25s ease}
+body.t-gloss .era-xp:hover .xp-taskbar{transform:translateY(-1px)}
+
+/* ===== PASS 1438 — the taskbar settles at the band press =====
+   Pass 1437's press step: translateY(1px)
+   while the hand is down on the band, stated
+   after the hover rung so the press wins
+   the tie. */
+body.t-gloss .era-xp:active .xp-taskbar{transform:translateY(1px)}
+
+/* ===== PASS 1439 — the door cards lift on band hover =====
+   Batch 72 census take, probe72d: the doors
+   door cards' transform held none through
+   both band states while their shadow,
+   frame and ground pairs step. Their own
+   press owns translate(2px,2px) (line 816),
+   guarded out on the press rung; the own
+   hover is shadow only. A 1px lift as the
+   band wakes, on the .no pair's shape
+   (8069). No clock restate: 13655's union
+   already carries transform .12s. The cards
+   already sit on the RM kill list. (This is
+   a geometry pair, not the sheen/glow
+   family — the doors territory closure
+   stands untouched.) */
+body.t-gloss .era-doors:hover .door:not(:hover){transform:translateY(-1px)}
+
+/* ===== PASS 1440 — the door cards settle at the band press =====
+   Pass 1439's press step: translateY(1px)
+   while the hand is down on the band, on
+   the press shape with both guards counted.
+   Batch 72 closes: ten pairs land (the
+   gloss stat's lift, the screed's lift, the
+   terminal's lift, the card's lift, the
+   counter strip's lift, the session block's
+   lift, the record list's lift, the
+   selection cell's lift, the taskbar's lift,
+   the door cards' lift); queue item 3 is
+   taken in full, queue items 4, 5 and 6
+   close on mechanism evidence (the term
+   paragraph's filter compounds over the
+   prompt's own filter pair and its white
+   remainder clips; the screed big line is a
+   leaf text line whose geometry belongs to
+   its box, taken at 1423/1424, and its own
+   band transform read is an unexplained
+   identity matrix; the xp idx is a leaf
+   text line under the same discipline), and
+   the remaining census flats close in the
+   log on their mechanism reads (the card
+   body's transform, the tray's transform,
+   the groundless containers' transforms,
+   the sec-heads' transform). */
+body.t-gloss .era-doors:active .door:not(:hover):not(:active){transform:translateY(1px)}
