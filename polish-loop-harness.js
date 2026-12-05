@@ -2242,5 +2242,62 @@ ok("batch-59 touched clocks die under reduced motion (all ten targets by standin
   && rm.includes("body.t-gloss .era-fallout .pip-sb-clock,")
   && rm.includes(".tank-hint,"));
 
+
+/* ---------- batch 61 (passes 1201-1220) ---------- */
+ok("source sec-note clock restated with background-color (pass 1201)", css.includes(".era-source .sec-note{transition:color .15s ease,text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,background-color .18s ease}"));
+ok("source sec-note ground wakes on band hover (pass 1201)", css.includes(".era-source:hover .sec-note{background-color:rgb(30,30,30)}"));
+ok("source sec-note ground lifts at the band press (pass 1202)", css.includes(".era-source:active .sec-note{background-color:rgb(38,38,38)}"));
+ok("pass 1202 is stated after 1201's hover rung so the press wins the tie", css.indexOf(".era-source:active .sec-note{background-color") > css.indexOf(".era-source:hover .sec-note{background-color"));
+ok("medieval sec-note clock restated with color and background-color (pass 1203)", css.includes(".era-medieval .sec-note{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,color .18s ease,background-color .18s ease}"));
+ok("medieval sec-note ground wakes on band hover (pass 1203)", css.includes(".era-medieval:hover .sec-note{background-color:rgb(247,233,197)}"));
+ok("medieval sec-note ground warms at the band press (pass 1204)", css.includes(".era-medieval:active .sec-note{background-color:rgb(250,237,205)}"));
+ok("pass 1204 is stated after 1203's hover rung so the press wins the tie", css.indexOf(".era-medieval:active .sec-note{background-color") > css.indexOf(".era-medieval:hover .sec-note{background-color"));
+ok("fallout sec-note clock restated with background-color (pass 1205)", css.includes(".era-fallout .sec-note{transition:color .18s ease,text-shadow .2s ease,letter-spacing .2s ease,filter .2s ease,background-color .2s ease}"));
+ok("fallout sec-note ground wakes on band hover (pass 1205)", css.includes(".era-fallout:hover .sec-note{background-color:rgba(125,255,138,.05)}"));
+ok("fallout sec-note ground deepens at the band press (pass 1206)", css.includes(".era-fallout:active .sec-note{background-color:rgba(125,255,138,.08)}"));
+ok("pass 1206 is stated after 1205's hover rung so the press wins the tie", css.indexOf(".era-fallout:active .sec-note{background-color") > css.indexOf(".era-fallout:hover .sec-note{background-color"));
+ok("xp sec-note clock restated with background-color (pass 1207)", css.includes(".era-xp .sec-note{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,background-color .18s ease}"));
+ok("xp sec-note ground deepens on band hover (pass 1207)", css.includes(".era-xp:hover .sec-note{background-color:rgba(0,51,153,.35)}"));
+ok("xp sec-note ground deepens further at the band press (pass 1208)", css.includes(".era-xp:active .sec-note{background-color:rgba(0,51,153,.5)}"));
+ok("pass 1208 is stated after 1207's hover rung so the press wins the tie", css.indexOf(".era-xp:active .sec-note{background-color") > css.indexOf(".era-xp:hover .sec-note{background-color"));
+ok("screed big clock restated with background-color (pass 1209)", css.includes(".era-news .screed .big{transition:color .25s ease,letter-spacing .18s ease,text-shadow .18s ease,filter .18s ease,background-color .18s ease}"));
+ok("screed big ground wakes on band hover (pass 1209)", css.includes(".era-news:hover .screed .big{background-color:rgba(245,164,0,.08)}"));
+ok("screed big ground deepens at the band press (pass 1210)", css.includes(".era-news:active .screed .big{background-color:rgba(245,164,0,.12)}"));
+ok("pass 1210 is stated after 1209's hover rung so the press wins the tie", css.indexOf(".era-news:active .screed .big{background-color") > css.indexOf(".era-news:hover .screed .big{background-color"));
+ok("pip-sb-sel-name clock restated with color (pass 1211)", css.includes(".era-fallout .pip-sb-sel-name{transition:letter-spacing .15s ease,text-shadow .15s ease,color .15s ease}"));
+ok("pip-sb-sel-name ink brightens on band hover (pass 1211)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-sb-sel-name{color:rgb(186,243,193)}"));
+ok("pip-sb-sel-name ink brightens further at the band press (pass 1212)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-sb-sel-name{color:rgb(205,252,214)}"));
+ok("pass 1212 is stated after 1211's hover rung so the press wins the tie", css.indexOf(".era-fallout:active .pip-device:not(:hover) .pip-sb-sel-name{color") > css.indexOf(".era-fallout:hover .pip-device:not(:hover) .pip-sb-sel-name{color"));
+ok("pip-sb-sel-no clock restated with color (pass 1213)", css.includes(".era-fallout .pip-sb-sel-no{transition:text-shadow .15s ease,letter-spacing .15s ease,color .15s ease}"));
+ok("pip-sb-sel-no ink brightens on band hover (pass 1213)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-sb-sel-no{color:rgb(186,243,193)}"));
+ok("pip-sb-sel-no ink brightens further at the band press (pass 1214)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-sb-sel-no{color:rgb(205,252,214)}"));
+ok("pass 1214 is stated after 1213's hover rung so the press wins the tie", css.indexOf(".era-fallout:active .pip-device:not(:hover) .pip-sb-sel-no{color") > css.indexOf(".era-fallout:hover .pip-device:not(:hover) .pip-sb-sel-no{color"));
+ok("pip-readout-name clock restated with color (pass 1215)", css.includes(".era-fallout .pip-readout-name{transition:letter-spacing .15s ease,filter .15s ease,color .15s ease}"));
+ok("pip-readout-name ink brightens on band hover (pass 1215)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-readout-name{color:rgb(255,190,64)}"));
+ok("pip-readout-name ink brightens further at the band press (pass 1216)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-readout-name{color:rgb(255,204,102)}"));
+ok("pass 1216 is stated after 1215's hover rung so the press wins the tie", css.indexOf(".era-fallout:active .pip-device:not(:hover) .pip-readout-name{color") > css.indexOf(".era-fallout:hover .pip-device:not(:hover) .pip-readout-name{color"));
+ok("pip-readout-no clock restated with color (pass 1217)", css.includes(".era-fallout .pip-readout-no{transition:text-shadow .15s ease,filter .15s ease,color .15s ease}"));
+ok("pip-readout-no ink brightens on band hover (pass 1217)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-readout-no{color:rgb(255,190,64)}"));
+ok("pip-readout-no ink brightens further at the band press (pass 1218)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-readout-no{color:rgb(255,204,102)}"));
+ok("pass 1218 is stated after 1217's hover rung so the press wins the tie", css.indexOf(".era-fallout:active .pip-device:not(:hover) .pip-readout-no{color") > css.indexOf(".era-fallout:hover .pip-device:not(:hover) .pip-readout-no{color"));
+ok("medieval sec-note ink deepens on band hover (pass 1219; clock restated at 1203)", css.includes(".era-medieval:hover .sec-note{color:rgb(84,60,26)}"));
+ok("medieval sec-note ink deepens further at the band press (pass 1220)", css.includes(".era-medieval:active .sec-note{color:rgb(73,50,20)}"));
+ok("pass 1220 is stated after 1219's hover rung so the press wins the tie", css.indexOf(".era-medieval:active .sec-note{color") > css.indexOf(".era-medieval:hover .sec-note{color"));
+ok("no background band rung reaches the tank frame, wrap or rivets (separating-read kills, batch 61)", !/era-aero:(hover|active)[^{]*\.tank-(frame|wrap|rivets)\{[^}]*background-color:/.test(css));
+ok("no background band rung reaches the source blink (blink-cycle kill, batch 61)", !/era-source:(hover|active)[^{]*\.blink\{[^}]*background-color:/.test(css));
+ok("no background band rung reaches the xp taskbar family (gradient phantoms + xp-task AA kill, batch 61)", !/era-xp:(hover|active)[^{]*\.(xp-b|tab|xp-start|xp-tray|xp-taskbar|xp-task)\{[^}]*background-color:/.test(css));
+ok("no background band rung reaches the medieval entry-no (AA kill, batch 61)", !/era-medieval:(hover|active)[^{]*\.entry-no\{[^}]*background-color:/.test(css));
+ok("no background band rung reaches the doors door p (no-bar phantom + body-copy kills, batch 61)", !/era-doors:(hover|active)[^{]*\.door[^{]* p\{[^}]*background-color:/.test(css));
+ok("no background band rung reaches the medieval scrap p (body-copy family, batch 61)", !/era-medieval:(hover|active)[^{]*\.scrap[^{]* p\{[^}]*background-color:/.test(css));
+ok("batch-61 touched clocks die under reduced motion (all nine targets by standing kill-list entries; no new entries needed)", rm.includes("body.t-gloss .era-source .sec-note,")
+  && rm.includes("body.t-gloss .era-medieval .sec-note,")
+  && rm.includes("body.t-gloss .era-xp .sec-note,")
+  && rm.includes("body.t-gloss .era-fallout .sec-note,")
+  && rm.includes("body.t-gloss .era-news .screed .big,")
+  && rm.includes("body.t-gloss .era-fallout .pip-sb-sel-name,")
+  && rm.includes("body.t-gloss .era-fallout .pip-sb-sel-no,")
+  && rm.includes("body.t-gloss .era-fallout .pip-readout-name,")
+  && rm.includes("body.t-gloss .era-fallout .pip-readout-no,"));
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);
