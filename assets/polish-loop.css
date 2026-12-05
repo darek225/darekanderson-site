@@ -15162,6 +15162,11 @@ body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active) .tank-hint{box
 @media (prefers-reduced-motion:reduce){body.t-gloss .era-gloss .cta-row .btn{transition:none!important}}
 @media (prefers-reduced-motion:reduce){body.t-gloss .era-xp .xp-flag{transition:none!important}}
 @media (prefers-reduced-motion:reduce){body.t-gloss .era-xp .card h3{transition:none!important}}
+@media (prefers-reduced-motion:reduce){body.t-gloss .era-source .sec-head{transition:none!important}}
+@media (prefers-reduced-motion:reduce){body.t-gloss .era-xp #grid{transition:none!important}}
+@media (prefers-reduced-motion:reduce){body.t-gloss .era-xp .card .body{transition:none!important}}
+@media (prefers-reduced-motion:reduce){body.t-gloss .era-teletext .term ul{transition:none!important}}
+@media (prefers-reduced-motion:reduce){body.t-gloss .era-teletext .foot-badges{transition:none!important}}
 
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
@@ -22411,3 +22416,259 @@ body.t-gloss .era-medieval:hover .scrap p:last-of-type{margin-bottom:17px}
    19px while the hand is down on the
    band, on the press shape. */
 body.t-gloss .era-medieval:active .scrap p:last-of-type{margin-bottom:19px}
+
+/* ===== PASS 1741 — the card lines open space below on band hover =====
+   Batch 88, queue item 3: the margin
+   channel's last priced sides, in
+   probe85's enumeration order. The card
+   lines' bottom margin rests at 0px;
+   probe88's all-instances simulation
+   displaced the following line by
+   exactly the press step, and probe88b's
+   instance-scoped read on the
+   content-sized wide card's line is the
+   priced proof — the following line
+   displaced +4px and the card grew +4px
+   (the grid-stretched instances absorb
+   the step into the open link's auto
+   margin). The side flat on probe88's
+   band series. A +2px step on the
+   card-held-out hover shape. Clock
+   restated with margin-bottom .18s on
+   the owning shape at full specificity,
+   its computed union rewritten in full. */
+body.t-gloss .era-xp .card .line{transition:color .18s ease,text-shadow .18s ease,letter-spacing .18s ease,word-spacing .18s ease,line-height .18s ease,text-indent .18s ease,padding-left .18s ease,padding-top .18s ease,padding-bottom .18s ease,margin-left .18s ease,margin-top .18s ease,margin-bottom .18s ease}
+body.t-gloss .era-xp:hover .card:not(:hover) .line{margin-bottom:2px}
+
+/* ===== PASS 1742 — the card lines open more space below at the band press =====
+   Pass 1741's press step: margin-bottom
+   4px while the hand is down on the
+   band, on the card-held-out press
+   shape. */
+body.t-gloss .era-xp:active .card:not(:hover) .line{margin-bottom:4px}
+
+/* ===== PASS 1743 — the screed headline opens space below on band hover =====
+   The headline's bottom margin rests at
+   8px and the pair prices relative to
+   the rest value; probe88's simulation
+   at 12px held the headline's own glyph
+   and displaced the following line by
+   exactly the press step; the side flat
+   at 8px on probe88's band series. A
+   +2px step on the hover shape. Clock
+   restated with margin-bottom .18s on
+   the owning shape at full specificity,
+   its computed union rewritten in full. */
+body.t-gloss .era-news .screed .big{transition:color .25s ease,letter-spacing .18s ease,text-shadow .18s ease,filter .18s ease,background-color .18s ease,border-bottom-color .18s ease,word-spacing .18s ease,padding-bottom .18s ease,padding-top .18s ease,padding-left .18s ease,margin-top .18s ease,margin-left .18s ease,margin-bottom .18s ease}
+body.t-gloss .era-news:hover .screed .big{margin-bottom:10px}
+
+/* ===== PASS 1744 — the screed headline opens more space below at the band press =====
+   Pass 1743's press step: margin-bottom
+   12px while the hand is down on the
+   band, on the press shape. */
+body.t-gloss .era-news:active .screed .big{margin-bottom:12px}
+
+/* ===== PASS 1745 — the tank hint rises from its seat on band hover =====
+   The hint's bottom margin rests at
+   0px, priced INVERSE on its own
+   simulation: the hint sits
+   bottom-anchored in the wrap, so
+   probe88's simulation at 4px moved the
+   hint's glyph and its shrink-to-fit
+   box UP by exactly the press step
+   (−4px), the box height unchanged;
+   the side flat at 0px on probe88's
+   band series, wrap unhovered. A +2px
+   margin step (a −2px glyph step) on
+   the wrap-unhovered hover shape. Clock
+   restated with margin-bottom .3s on
+   the hint's owning shape, its computed
+   union rewritten in full. The margin
+   channel is EXHAUSTED here — every
+   enumerated family's every priced side
+   is taken or closed. The line already
+   sits on the RM kill list. */
+.tank-hint{transition:background .3s ease,border-color .45s ease,color .3s ease,opacity .3s ease,letter-spacing .3s ease,filter .3s ease,box-shadow .3s ease,word-spacing .3s ease,text-indent .3s ease,padding-left .3s ease,padding-top .3s ease,padding-bottom .3s ease,padding-right .3s ease,margin-left .3s ease,margin-bottom .3s ease}
+body.t-gloss .era-aero:hover .tank-wrap:not(:hover) .tank-hint{margin-bottom:2px}
+
+/* ===== PASS 1746 — the tank hint rises further at the band press =====
+   Pass 1745's press step: margin-bottom
+   4px (glyph −4px) while the hand is
+   down on the band, on the
+   wrap-unhovered press shape. */
+body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active) .tank-hint{margin-bottom:4px}
+
+/* ===== PASS 1747 — the machines head's note steps away on band hover =====
+   The GAP CHANNEL opens (batch-88 log:
+   probe88's enumeration of 86 flex/grid
+   containers names the channel and its
+   pricing rule before drafting — a pair
+   prices per container family on the
+   axis that carries displacement, at
+   +2/+4px relative steps, only when the
+   injection simulation displaces the
+   first following item by exactly the
+   press step). The source sec-head's
+   column-gap rests at 12px; probe88d's
+   simulation at 16px displaced the
+   sec-note by exactly +4px; the side
+   flat at 12px on probe88e's band
+   series. A +2px step on the hover
+   shape. New clock stated with
+   column-gap .18s on the owning shape
+   at full specificity (the head's
+   computed transition was the empty
+   default); the clock joins the RM
+   kill list as a standalone rule. The
+   head's box-shadow and ground closures
+   (batch 69) stand untouched — this is
+   the layout channel on the head's own
+   axis. */
+body.t-gloss .era-source .sec-head{transition:column-gap .18s ease}
+body.t-gloss .era-source:hover .sec-head{column-gap:14px}
+
+/* ===== PASS 1748 — the machines head's note steps further at the band press =====
+   Pass 1747's press step: column-gap
+   16px while the hand is down on the
+   band, on the press shape. */
+body.t-gloss .era-source:active .sec-head{column-gap:16px}
+
+/* ===== PASS 1749 — the work grid's rows breathe apart on band hover =====
+   The xp grid's row-gap rests at 12px;
+   probe88c's simulation at 16px
+   displaced the first second-row card
+   by exactly +4px (the grid's column
+   axis closed in the same census —
+   fraction tracks absorbed the step at
+   +2px); the side flat at 12px on
+   probe88e's band series. A +2px step
+   on the hover shape. New clock stated
+   with row-gap .18s on the owning shape
+   at full specificity; the clock joins
+   the RM kill list as a standalone
+   rule. */
+body.t-gloss .era-xp #grid{transition:row-gap .18s ease}
+body.t-gloss .era-xp:hover #grid{row-gap:14px}
+
+/* ===== PASS 1750 — the work grid's rows breathe further at the band press =====
+   Pass 1749's press step: row-gap 16px
+   while the hand is down on the band,
+   on the press shape. */
+body.t-gloss .era-xp:active #grid{row-gap:16px}
+
+/* ===== PASS 1751 — the filter tabs spread on band hover =====
+   The xp tabs' column-gap rests at
+   6px; probe88c's simulation at 10px
+   displaced the second tab by exactly
+   +4px; the side flat at 6px on
+   probe88e's band series. A +2px step
+   on the hover shape. Clock restated
+   with column-gap .2s on the owning
+   shape at full specificity, its
+   computed union rewritten in full.
+   The strip already sits on the RM
+   kill list. */
+body.t-gloss .era-xp .tabs{transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease,transform .2s ease,column-gap .2s ease}
+body.t-gloss .era-xp:hover .tabs{column-gap:8px}
+
+/* ===== PASS 1752 — the filter tabs spread further at the band press =====
+   Pass 1751's press step: column-gap
+   10px while the hand is down on the
+   band, on the press shape. */
+body.t-gloss .era-xp:active .tabs{column-gap:10px}
+
+/* ===== PASS 1753 — the card bodies' lines breathe apart on band hover =====
+   The card bodies' row-gap rests at
+   6px; probe88d's simulation at 10px
+   displaced the first following child
+   by exactly +4px (displacement
+   accumulates down the stack, the
+   margin-stack precedent); the side
+   flat at 6px on probe88e's band
+   series. A +2px step on the
+   card-held-out hover shape. New clock
+   stated with row-gap .18s on the
+   owning shape at full specificity;
+   the clock joins the RM kill list as
+   a standalone rule. The card body's
+   transform and spine/filter closures
+   stand untouched — this is the layout
+   channel inside the body. */
+body.t-gloss .era-xp .card .body{transition:row-gap .18s ease}
+body.t-gloss .era-xp:hover .card:not(:hover) .body{row-gap:8px}
+
+/* ===== PASS 1754 — the card bodies' lines breathe further at the band press =====
+   Pass 1753's press step: row-gap 10px
+   while the hand is down on the band,
+   on the card-held-out press shape. */
+body.t-gloss .era-xp:active .card:not(:hover) .body{row-gap:10px}
+
+/* ===== PASS 1755 — the statusbar's cells spread on band hover =====
+   The fallout statusbar's column-gap
+   rests at 0px; probe88c's simulation
+   at 4px displaced the second cell by
+   exactly +4px; the side flat at 0px
+   on probe88e's band series. A +2px
+   step on the device-held-out hover
+   shape. Clock restated with
+   column-gap .2s on the owning shape
+   at full specificity, its computed
+   union rewritten in full. The bar
+   already sits on the RM kill list.
+   (The cells' text-indent closure,
+   batch 81, names the cells' own text
+   channel and stands untouched.) */
+body.t-gloss .era-fallout .pip-statusbar{transition:box-shadow .2s ease,background-color .2s ease,border-top-color .2s ease,transform .2s ease,column-gap .2s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-statusbar{column-gap:2px}
+
+/* ===== PASS 1756 — the statusbar's cells spread further at the band press =====
+   Pass 1755's press step: column-gap
+   4px while the hand is down on the
+   band, on the device-held-out press
+   shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-statusbar{column-gap:4px}
+
+/* ===== PASS 1757 — the teletext index rows breathe apart on band hover =====
+   The term list's row-gap rests at
+   6px; probe88c's simulation at 10px
+   displaced the second row by exactly
+   +4px; the side flat at 6px on
+   probe88e's band series. A +2px step
+   on the hover shape. New clock stated
+   with row-gap .18s on the owning
+   shape at full specificity; the clock
+   joins the RM kill list as a
+   standalone rule. */
+body.t-gloss .era-teletext .term ul{transition:row-gap .18s ease}
+body.t-gloss .era-teletext:hover .term ul{row-gap:8px}
+
+/* ===== PASS 1758 — the teletext index rows breathe further at the band press =====
+   Pass 1757's press step: row-gap 10px
+   while the hand is down on the band,
+   on the press shape. */
+body.t-gloss .era-teletext:active .term ul{row-gap:10px}
+
+/* ===== PASS 1759 — the foot badges spread on band hover =====
+   The foot-badges' column-gap rests at
+   8px; probe88c's simulation at 12px
+   displaced the second badge by
+   exactly +4px; the side flat at 8px
+   on probe88e's band series. A +2px
+   step on the hover shape. New clock
+   stated with column-gap .18s on the
+   owning shape at full specificity;
+   the clock joins the RM kill list as
+   a standalone rule. Batch 88 closes
+   here: the margin channel is
+   exhausted and the gap channel is
+   seven pairs in. Queue items 1, 2
+   and 4 stay census-only in the batch
+   section. */
+body.t-gloss .era-teletext .foot-badges{transition:column-gap .18s ease}
+body.t-gloss .era-teletext:hover .foot-badges{column-gap:10px}
+
+/* ===== PASS 1760 — the foot badges spread further at the band press =====
+   Pass 1759's press step: column-gap
+   12px while the hand is down on the
+   band, on the press shape. */
+body.t-gloss .era-teletext:active .foot-badges{column-gap:12px}
