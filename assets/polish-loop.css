@@ -22956,3 +22956,272 @@ body.t-gloss .era-aero:hover .tank-wrap:not(:hover) .tank-hint{font-size:13.5px}
    the band, on the wrap-unhovered
    press shape. */
 body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active) .tank-hint{font-size:14.5px}
+
+/* ===== PASS 1781 — the machines note's type grows a point on band hover =====
+   Batch 90 queue item 3, the font-size
+   channel's priced remainder in census
+   order, first the carried pair: the
+   source sec-note's font-size rests at
+   13px; probe89f's simulation (carried
+   from batch 89) grew the first-line
+   glyph by exactly +2px with the line
+   count unchanged and the sec-head's
+   height unchanged; the side flat at
+   13px on probe90d's band series. A
+   +1px step on 1493's hover shape.
+   Clock restated with font-size .18s
+   on 18883's shape, its computed union
+   rewritten in full. The note already
+   sits on the RM kill list. */
+body.t-gloss .era-source .sec-note{transition:color .15s ease,text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,background-color .18s ease,word-spacing .18s ease,font-size .18s ease}
+body.t-gloss .era-source:hover:not(:active) .sec-note{font-size:14px}
+
+/* ===== PASS 1782 — the machines note's type grows further at the band press =====
+   Pass 1781's press step: font-size
+   15px while the hand is down on the
+   band, on 1494's press shape. */
+body.t-gloss .era-source:active .sec-note{font-size:15px}
+
+/* ===== PASS 1783 — the work note's type grows a point on band hover =====
+   The xp sec-note's font-size rests at
+   13px; probe90's simulation grew the
+   glyph by exactly +2px with the line
+   count unchanged and the sec-head's
+   height unchanged (probe90c's
+   family-wide read confirms: head
+   height +0, wraps 1 to 1); the side
+   flat at 13px on probe90d's band
+   series. A +1px step on 1485's hover
+   shape. Clock restated with font-size
+   .18s on 18808's shape, its computed
+   union rewritten in full. The note
+   already sits on the RM kill list. */
+body.t-gloss .era-xp .sec-note{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,background-color .18s ease,word-spacing .18s ease,font-size .18s ease}
+body.t-gloss .era-xp:hover .sec-note{font-size:14px}
+
+/* ===== PASS 1784 — the work note's type grows further at the band press =====
+   Pass 1783's press step: font-size
+   15px while the hand is down on the
+   band, on 1486's press shape. */
+body.t-gloss .era-xp:active .sec-note{font-size:15px}
+
+/* ===== PASS 1785 — the notes note's type grows a point on band hover =====
+   The news sec-note's font-size rests
+   at 13px; probe90's simulation grew
+   the glyph by exactly +2px, line
+   count unchanged, sec-head height
+   unchanged (probe90c family-wide
+   confirms); the side flat at 13px on
+   probe90d's band series. A +1px step
+   on 1487's hover shape. Clock
+   restated with font-size .18s on
+   18826's shape, its computed union
+   rewritten in full. The note already
+   sits on the RM kill list. */
+body.t-gloss .era-news .sec-note{transition:color .15s ease,letter-spacing .18s ease,text-shadow .18s ease,filter .18s ease,background-color .18s ease,word-spacing .18s ease,font-size .18s ease}
+body.t-gloss .era-news:hover .sec-note{font-size:14px}
+
+/* ===== PASS 1786 — the notes note's type grows further at the band press =====
+   Pass 1785's press step: font-size
+   15px while the hand is down on the
+   band, on 1488's press shape. */
+body.t-gloss .era-news:active .sec-note{font-size:15px}
+
+/* ===== PASS 1787 — the study note's type grows a point on band hover =====
+   The medieval sec-note's font-size
+   rests at 13px; probe90's simulation
+   grew the glyph by exactly +2px,
+   line count unchanged, sec-head
+   height unchanged (probe90c
+   family-wide confirms); the side
+   flat at 13px on probe90d's band
+   series. A +1px step on 1489's
+   hover shape. Clock restated with
+   font-size .18s on 18845's shape,
+   its computed union rewritten in
+   full. The note already sits on the
+   RM kill list. */
+body.t-gloss .era-medieval .sec-note{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,color .18s ease,background-color .18s ease,word-spacing .18s ease,font-size .18s ease}
+body.t-gloss .era-medieval:hover:not(:active) .sec-note{font-size:14px}
+
+/* ===== PASS 1788 — the study note's type grows further at the band press =====
+   Pass 1787's press step: font-size
+   15px while the hand is down on the
+   band, on 1490's press shape. */
+body.t-gloss .era-medieval:active .sec-note{font-size:15px}
+
+/* ===== PASS 1789 — the doors note's type grows a point on band hover =====
+   The fallout sec-note's font-size
+   rests at 13px; probe90's simulation
+   grew the glyph by exactly +2px,
+   line count unchanged, sec-head
+   height unchanged (probe90c
+   family-wide confirms, the head
+   outside the device); the side flat
+   at 13px on probe90d's band series.
+   A +1px step on 1491's hover shape.
+   Clock restated with font-size .2s
+   on 18864's shape, its computed
+   union rewritten in full. The note
+   already sits on the RM kill list. */
+body.t-gloss .era-fallout .sec-note{transition:color .18s ease,text-shadow .2s ease,letter-spacing .2s ease,filter .2s ease,background-color .2s ease,word-spacing .2s ease,font-size .2s ease}
+body.t-gloss .era-fallout:hover:not(:active) .sec-note{font-size:14px}
+
+/* ===== PASS 1790 — the doors note's type grows further at the band press =====
+   Pass 1789's press step: font-size
+   15px while the hand is down on the
+   band, on 1492's press shape. */
+body.t-gloss .era-fallout:active .sec-note{font-size:15px}
+
+/* ===== PASS 1791 — the machines names' type grows a point on band hover =====
+   The readout names' font-size rests
+   at 12px; probe90's simulation grew
+   the glyph by exactly +2px with the
+   line count unchanged and the
+   readout's height unchanged on the
+   instance read, the same
+   instance-scoped proof shape that
+   priced the values at 1775/1776;
+   the side flat at 12px on probe90d's
+   band series. A +1px step on 1537's
+   hover shape. Clock restated with
+   font-size .18s on 20441's shape,
+   its computed union rewritten in
+   full. The name already sits on the
+   RM kill list. */
+body.t-gloss .era-source .readout .row .name{transition:text-shadow .15s ease,letter-spacing .18s ease,filter .15s ease,word-spacing .18s ease,line-height .18s ease,font-size .18s ease}
+body.t-gloss .era-source:hover .readout .name{font-size:13px}
+
+/* ===== PASS 1792 — the machines names' type grows further at the band press =====
+   Pass 1791's press step: font-size
+   14px while the hand is down on the
+   band, on 1538's press shape. */
+body.t-gloss .era-source:active .readout .name{font-size:14px}
+
+/* ===== PASS 1793 — the statusbar cells' type grows a point on band hover =====
+   The statusbar cells' font-size
+   rests at 13px; probe90's simulation
+   grew every cell's glyph by exactly
+   +2px with line counts unchanged,
+   and probe90d re-proved fit at the
+   press step on the batch-79 device
+   proof shape: family-wide +2px grew
+   the device (scrollHeight equal to
+   clientHeight throughout, scroll
+   width equal to client width,
+   nothing clipped — the device is
+   auto-height). The side flat at
+   13px on probe90d's band series. A
+   +1px step on the shared cell pair's
+   device-held-out hover shape. Clock
+   restated with font-size .15s on
+   19441's shape, its computed union
+   rewritten in full. The cells
+   already sit on the RM kill list by
+   their subclass entries. */
+body.t-gloss .era-fallout .pip-sb-cell{transition:text-shadow .15s ease,letter-spacing .15s ease,filter .15s ease,box-shadow .15s ease,background-color .15s ease,border-color .15s ease,color .15s ease,border-left-color .15s ease,word-spacing .15s ease,font-size .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-sb-cell{font-size:14px}
+
+/* ===== PASS 1794 — the statusbar cells' type grows further at the band press =====
+   Pass 1793's press step: font-size
+   15px while the hand is down on the
+   band, on the shared cell pair's
+   press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-sb-cell{font-size:15px}
+
+/* ===== PASS 1795 — the foot badges' type grows a point on band hover =====
+   The foot badges' font-size rests at
+   12px; probe90's simulation grew the
+   glyph by exactly +2px with the line
+   count unchanged and no sibling
+   displaced (the badges are the
+   term's terminal row; the growth is
+   the badge's own line box, +3.1px
+   through its auto-height seat, the
+   tank hint's box-growth precedent at
+   1779 read at its seat); the side
+   flat at 12px on probe90d's band
+   series. A +1px step on 17790's
+   hover shape. Clock restated with
+   font-size .16s on 19706's shape,
+   its computed union rewritten in
+   full. The badge already sits on
+   the RM kill list. */
+body.t-gloss .era-teletext .fbadge{transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease,letter-spacing .16s ease,text-shadow .16s ease,filter .16s ease,background-color .16s ease,color .16s ease,word-spacing .16s ease,font-size .16s ease}
+body.t-gloss .era-teletext:hover .fbadge:not(:hover){font-size:13px}
+
+/* ===== PASS 1796 — the foot badges' type grows further at the band press =====
+   Pass 1795's press step: font-size
+   14px while the hand is down on the
+   band, on 17796's press shape. */
+body.t-gloss .era-teletext:active .fbadge:not(:hover):not(:active){font-size:14px}
+
+/* ===== PASS 1797 — the counter labels' type grows a point on band hover =====
+   The counter labels' font-size rests
+   at 12px; probe90's simulation grew
+   the glyph by exactly +2px with the
+   line count unchanged and no sibling
+   displaced (the label is its cell's
+   terminal line; the growth is the
+   label's own line box, +1.1px
+   through the strip's auto-height
+   seat on probe90b's family-wide
+   read); the side flat at 12px on
+   probe90d's band series. A +1px
+   step on 1555's hover shape. Clock
+   restated with font-size .25s on
+   19813's shape, its computed union
+   rewritten in full. The labels
+   already sit on the RM kill list. */
+body.t-gloss .era-brutal .cell span{transition:letter-spacing .25s ease,color .2s ease,text-shadow .2s ease,word-spacing .25s ease,font-size .25s ease}
+body.t-gloss .era-brutal:hover .cell:not(:hover) span{font-size:13px}
+
+/* ===== PASS 1798 — the counter labels' type grows further at the band press =====
+   Pass 1797's press step: font-size
+   14px while the hand is down on the
+   band, on 1556's press shape. */
+body.t-gloss .era-brutal:active .cell:not(:hover) span{font-size:14px}
+
+/* ===== PASS 1799 — the log entry lines' type grows a point on band hover =====
+   The log entry lines' font-size
+   rests at 15px; probe90's simulation
+   grew the glyph by exactly +2px
+   with the line count unchanged and
+   the pip-log's height unchanged,
+   and probe90d re-proved fit at the
+   press step on the batch-79 device
+   proof shape that priced this
+   family's leading at 1569/1570
+   (family-wide +2px: device
+   scrollHeight equal to clientHeight,
+   nothing clipped). The side flat at
+   15px on probe90d's band series,
+   witnessed on the visible DATA
+   pane. A +1px step on 1569's hover
+   shape. Clock restated with
+   font-size .18s on 22331's shape,
+   its computed union rewritten in
+   full. The lines already sit on the
+   RM kill list. */
+body.t-gloss .era-fallout .pip-entry p{transition:color .15s ease,text-shadow .15s ease,filter .15s ease,letter-spacing .18s ease,word-spacing .18s ease,line-height .18s ease,text-indent .18s ease,padding-left .18s ease,padding-top .18s ease,padding-bottom .18s ease,margin-left .18s ease,margin-bottom .18s ease,font-size .18s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) p:not(.pip-entry-cta){font-size:16px}
+
+/* ===== PASS 1800 — the log entry lines' type grows further at the band press =====
+   Pass 1799's press step: font-size
+   17px while the hand is down on the
+   band, on 1570's press shape with
+   the entry's :not(:active) counted
+   on both rungs, as at 1570. Batch
+   90 closes here: the font-size
+   channel's priced remainder is
+   taken (five sec-notes, the readout
+   name, the statusbar cells, the
+   foot badges, the counter labels,
+   the log entry lines) and the
+   channel is EXHAUSTED — every other
+   census family closes on its own
+   probe90–90c simulation (see the
+   batch section). Queue items 1, 2
+   and 4 stay census-only in the
+   batch section. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) p:not(.pip-entry-cta){font-size:17px}
