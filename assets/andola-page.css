@@ -1,0 +1,78 @@
+/* ANDOLA PAGE — page-scoped rules for work/andola.html only.
+   Loaded by andola.html after pass3.css; every rule is scoped to
+   body.andola-page so no other page changes. Darek's directions, 2026-12-05:
+
+   1. CARD TILT REMOVED on this page. pass3.js (shared, untouched) bends
+      .index-card/.job-card to perspective(700px) rotateX/rotateY ±2.5deg,
+      tracking the pointer with a .12s transition. The angle reads small,
+      but the cards here are thousands of px tall (photo job cards), so the
+      top and bottom swing far on every mouse move. Transform is pinned off
+      here; hover still answers with border + shadow, no motion.
+   2. MOUSE BLOOM REMOVED on this page. The .p3-tilt::after sheen
+      (radial-gradient 220px at var(--p3mx)/var(--p3my), opacity 1 on hover)
+      is a white glow that follows the mouse across the cards. Deleted here.
+   3. GALLERIES: uniform small cells (4:3 crop) instead of the two-column
+      masonry that ran portrait photos at full column width, and each big
+      gallery shows a first set only; the rest sit in a native
+      <details class="gal-more"> expander (works with no JS, keyboard
+      reachable, content never stranded).
+   4. SPECIMEN PLATE capped: the 700x1543 hero photo no longer renders at
+      full column height. */
+
+/* 1+2: tilt + bloom off, static hover feedback instead */
+body.t-skeuo.andola-page .p3-tilt{transform:none!important}
+body.t-skeuo.andola-page .p3-tilt::after{content:none!important;display:none!important}
+body.t-skeuo.andola-page .job-card,
+body.t-skeuo.andola-page .index-card{transition:border-color .15s ease,box-shadow .15s ease}
+body.t-skeuo.andola-page .job-card:hover,
+body.t-skeuo.andola-page .index-card:hover{
+  border-color:var(--accent);
+  box-shadow:0 6px 18px rgba(20,12,4,.35);
+}
+
+/* 4: specimen plate cap */
+body.t-skeuo.andola-page .specimen-art{max-width:400px}
+body.t-skeuo.andola-page .specimen-art img{max-height:520px;object-fit:cover}
+
+/* 3: gallery grid + expander */
+body.t-skeuo.andola-page .job-photos{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+  gap:10px;columns:auto;margin:10px 0;
+}
+body.t-skeuo.andola-page .job-photos .photo-frame{margin:0;break-inside:auto}
+body.t-skeuo.andola-page .job-photos img{
+  width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;
+}
+body.t-skeuo.andola-page .gal-more{margin:6px 0 2px}
+body.t-skeuo.andola-page .gal-more>summary{
+  display:inline-block;cursor:pointer;list-style:none;
+  font-family:var(--fm);font-size:11px;font-weight:800;letter-spacing:1px;
+  color:#2e2418;background:linear-gradient(180deg,#f4f4f4,#c9c9c9);
+  border:2px solid #6e6e6e;border-radius:6px;padding:8px 14px;
+  box-shadow:inset 0 1px 0 #fff,0 2px 4px rgba(0,0,0,.3);
+}
+body.t-skeuo.andola-page .gal-more>summary::-webkit-details-marker{display:none}
+body.t-skeuo.andola-page .gal-more>summary:hover{border-color:var(--accent)}
+body.t-skeuo.andola-page .gal-more>summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+body.t-skeuo.andola-page .gal-more .job-photos{margin-top:10px}
+
+/* Services grid (THE WORK section) */
+body.t-skeuo.andola-page .svc-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:10px;margin:10px 0 4px;
+}
+body.t-skeuo.andola-page .svc{
+  border:2px dashed var(--accent);background:var(--panel2);
+  border-radius:8px;padding:10px 12px;
+}
+body.t-skeuo.andola-page .svc h3{
+  font-family:var(--fd);font-weight:800;font-size:16px;margin:0 0 4px;color:#2e2418;
+}
+body.t-skeuo.andola-page .svc p{margin:0;font-size:14px;max-width:none}
+body.t-skeuo.andola-page .story-block p{margin:0 0 10px}
+body.t-skeuo.andola-page .story-block p:last-child{margin-bottom:0}
+
+@media (prefers-reduced-motion: reduce){
+  body.t-skeuo.andola-page .job-card,
+  body.t-skeuo.andola-page .index-card{transition:none}
+}
