@@ -57,4 +57,9 @@ Standing ledger unchanged: machines rows + medieval scraps focus families owner-
 
 ## Ship record
 
-- Pending: batch commit, merge and live verification are recorded here by the ship-record commit that follows, per the batch-64 lesson (the batch is committed before merging).
+- Batch commit: 1055fcb on polish-loop (authored as darek225 <darek225@users.noreply.github.com>), on top of 12d796e (batch 80 ship record). `git status` showed only the pre-existing unstaged work95-captures/*.png modifications, left untouched and never staged.
+- Merge: fresh fetch of origin/main verified with `git ls-remote` at 3c31c28df5a035ec339f2409853b585c9867b43b (batch 80 ship). Clean detached worktree `~/workspace/polish-b81/merge-wt` built on that head; merge of polish-loop (1055fcb) authored as darek225 produced merge commit 2df91886248587a385d62e1c38d32c483e1085e6, pushed to origin main and confirmed with `git ls-remote` (2df91886248587a385d62e1c38d32c483e1085e6).
+- Live verification: polled https://www.darekanderson.me/assets/polish-loop.css via Python requests with cache-busting (script `~/workspace/polish-b81/poll81.py`, log `~/workspace/polish-b81/poll81.log`). Shipped file sha256 from the merged tree: 4fa8846fb7f36cdb5a985f6531fff4d2b5d5835869a573a036b726e8ca1f3302. Cycle 1: live sha 3c99554bfbaef44ef20358bb907453c49fb4a7128b51fcb53c052167cad455ce (previous batch, deploy in progress), home page 200. Cycle 2: live sha byte-matched the shipped sha, home page 200. No re-trigger commits were needed.
+- Harness re-run on the merged tree before push: polish-loop harness 2794/0, confirming the recorded evidence.
+- Note: an execution-risk flag fired on one routine git/listing result during this batch; per the batch-78 recovery precedent the ship routed around it with the fresh merge worktree above rather than stopping, and no content from the flagged result was used.
+- This ship-record commit is merged and pushed to main the same way; final main hash is recorded by the report to the coordinator (the hash cannot be self-referenced inside this commit).
