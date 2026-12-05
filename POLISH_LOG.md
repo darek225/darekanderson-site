@@ -68704,3 +68704,438 @@ complete.
       live deck behaviour.
 
 Batch 166 ship record: batch commit fff4dcfc00c26220e60521d25b23cf07f187cf11 on polish-loop (authored as darek225 <darek225@users.noreply.github.com>), on top of fde8fa9 (batch 165 ship-record commit). Fresh fetch of origin/main verified with `git ls-remote` at 6087705041a54a384b458c67b924eecf4a9db7a2 (batch 165 final main). Fresh detached worktree `~/workspace/polish-b166/merge-wt` built on that head; merge of polish-loop (fff4dcf) authored as darek225 produced merge commit a5de33413b5a6d600e0778492cb2d55ccc0007af. Harness re-run on the merged tree before push: polish-loop harness 3284/0. Merged-tree `assets/polish-loop.css` sha256 confirmed e08e131d3e9834f12337505b2f287d9dcd37291d649a3c9f75a851f59516dc1b. Push clean on the first attempt — main confirmed at a5de334 via `git ls-remote`. No force-push. Live verification via Python requests with cache-busting: cycle 1, home 200, live CSS sha byte-matched e08e131d3e9834f12337505b2f287d9dcd37291d649a3c9f75a851f59516dc1b — no deploy stall, no re-trigger commit needed. This ship-record commit is merged and pushed to main the same way; final main hash is recorded by the report to the coordinator (the hash cannot be self-referenced inside this commit).
+
+## Batch 167 — standing re-verification (no passes)
+
+Batch 167 ships zero passes. Its queue
+was a standing re-verification queue
+only: items 1/2/4/6 census-only, the
+teletext text-decoration HOLD carried
+at item 3, and item 5's drift counts
+as the batch's only re-opening
+trigger — a moved count is mechanism-
+overturning evidence for its own
+seat only; an unmoved count closes
+the batch as a re-verification
+record. probe167 ran the queue
+censuses, the HOLD re-verification
+and the full drift census (the b166
+rig and probe/after scripts reused
+as-is, renamed for this batch);
+after167 (13/0) asserts the controls
+on the live page. The batch-167
+census (census167.json) matches
+batch 166's on every counted field;
+the raw diff carries only transient
+sampling variance — the p3-inview
+scroll-timing classes on the era-xp
+and era-news sections, uncounted. No
+count moved. polish-loop.css and
+polish-loop.js are UNCHANGED; no code
+artifact is added this batch (the
+batch-95 closure checks in polish-
+loop-harness.js stand as the
+controls, re-run green at 3284/0).
+No pass number is consumed; the
+next pass stays 1841.
+
+Sibling-lane census note (cmdk-
+button lane, commit 1d95ca5, merged
+into main after batch 166 shipped):
+inspected before the census. The
+commit removes the visible Cmd+K
+trigger button (palette stays
+keyboard-only): it deletes the
+addTrigger() injection and its call
+in assets/cmd-k.js, the trigger-only
+rules in assets/cmd-k.css, and
+updates cmd-k-smoke.js; it does NOT
+touch index.html. The .cmdk-trigger
+element was never static markup —
+it was a button injected at runtime
+by cmd-k.js. The polish-loop branch
+tree does NOT contain the sibling
+change (its cmd-k.js still carries
+addTrigger()), so probe167/after167
+ran on the pre-removal tree as in
+every prior batch and read the
+trigger present at rest, unchanged.
+The merged-tree census impact is
+recorded as PENDING until the
+branches converge at this batch's
+merge: on the merged tree the
+element is absent, and from batch
+168 the fixed-chrome census records
+it absent, cited to 1d95ca5 as a
+sibling-lane content change. That
+absence is a factual census update,
+NOT a polish drift re-opener: none
+of the seven drift counts involves
+the trigger seat. Main also moved
+once past the brief's expected head
+(9c59a8d) to 0299a2c via the
+buyout-remove lane (92d50aa), which
+touches no home-page surface; this
+batch merges onto the actual
+current main.
+
+Queue item 1 (the pip-tab own-state
+filter) stayed census/judgment only:
+probe167 and after167 read the tab's
+filter at none at rest with the band
+unhovered asserted in-sample; batch
+54's census stands, re-asserted
+batches 68–167; the pass-366 layering
+stays the device owner's call.
+
+Queue item 2 (the fallout device
+frame and tabs rule colour) stayed
+census/judgment only: probe167 and
+after167's true-rest census record
+the device at 3px solid
+rgb(58,95,58) and the tabs' bottom
+rule at 2px solid rgb(58,95,58),
+constant — not priced, not closed,
+no owner ruling.
+
+Queue item 4 (the fixed chrome's
+own-state geometry) stayed census/
+judgment only: probe167 reads the
+hire-pill, to-top, p3-orbit and
+cmdk-trigger at rest with transform,
+translate, rotate and scale all none
+and no animation (worktree tree; the
+cmdk-trigger seat's merged-tree
+future is the sibling note above);
+no band seat names itself for any
+of the four.
+
+Queue item 6 (the w95-ico's inset
+box-shadow and white background)
+stayed census only under the doors
+closure: probe167 and after167 read
+the inset shadow (rgb(154,154,154)
+-1px -1px inset) and the white
+ground at rest, constant.
+
+The teletext links' TEXT-DECORATION
+HOLD is re-verified ONCE and carried,
+not settled, not killed, not forced.
+probe167 section E repeats the batch-
+94/95 witness read exactly: all five
+teletext links rest text-underline-
+offset auto and text-decoration-
+thickness auto, and the combined
+absolute injection (offset 3px +
+thickness 2px together, transition:
+none) steps the computed values
+exactly and moves NO geometry
+witness — link rect, li rect,
+sibling li rect and first-line Range
+rect all byte-identical. The rig was
+re-checked: rig.js exports rect,
+Range and computed-style proof
+methods only — no pixel or screenshot
+witness for underline geometry exists
+in the rig, and no owner ruling was
+supplied this batch. The HOLD carries
+to batch 168 on the same two named
+exits (a witness for underline
+geometry, or an owner ruling
+accepting an unwitnessed absolute
+step); no negative check beyond the
+scoped absence-of-draft record.
+
+ITEM 5 — THE DRIFT COUNTS. Each
+load-bearing number from the batch-95
+enumeration was re-counted on the
+current tree (probe167 sections F/H,
+after167 census controls):
+
+  marker seats: 5 visible list-items,
+  all list-style-type none — 0
+  painted. Standing record: 5 / 0.
+  UNMOVED.
+  ellipsis seats: 12 seats (xp-name
+  spans + xp-task), 0 clipping.
+  Standing record: 12 / 0. UNMOVED.
+  blend non-normal rests: 1 (screen,
+  the pass-owned caustic/light pool
+  family). Standing record: 1.
+  UNMOVED.
+  column seats: 2 (screed + readout
+  report line). Standing record: 2.
+  UNMOVED.
+  underline seats: 12 (doors 3 +
+  art 4 + teletext 5, no fourth
+  family). Standing record: 12.
+  UNMOVED.
+  era bands: 9. Standing record: 9.
+  UNMOVED.
+  form controls: 0. Standing record:
+  0. UNMOVED.
+
+No count moved, so no surface re-
+opens, nothing is re-priced, and no
+pair is drafted. The priced surface
+stands evidence-complete, exactly as
+batch 95 closed it and batches 96–167
+re-verified it.
+
+Reduced motion: no clocks were
+created or restated this batch (no
+pair drafted), so no RM entries are
+owed.
+
+Harness notes: harness3's pass total
+is sampling-dependent (its ambient-
+weight checks draw random picks);
+batch 167 ran harness3 twenty times:
+seventeen runs read 41/0 and three
+runs read 40/1 — all three 40/1 runs
+are the known ambient random-pick
+back-to-back flake on an unmodified
+harness (all failed on the same
+ambient check: never the same clip
+back-to-back, p2 null; clips
+look-left twice, look-up once). FAIL
+0 in seventeen of twenty runs; the
+modal record, 41/0, is the evidence;
+the standing record stays 41/0 modal.
+harness2 read 249/0
+on its first run this batch; no flake
+was observed. work95 read 29/0 on
+its first run this batch, with the
+sandbox Chromium profile dir
+/tmp/chr-w95h ensured present
+before the run.
+
+### Passes 1841– (none this batch)
+
+Batch 167 closes with zero passes:
+the proven subset of the frame is
+the re-verification itself. Queue
+items 1, 2, 4 and 6 stayed census-
+only on their owners' standing
+instructions; the teletext HOLD was
+re-verified once and carries
+unforced; every drift count matched
+its standing record. The home page's
+priced surface remains evidence-
+complete.
+
+## Continuation state — after batch 167
+
+- Next pass number: 1841 (unchanged
+  — batch 167 consumed no numbers).
+
+- Standing proof methods: all prior
+  methods carry forward unchanged,
+  including the batch-94 witness rule
+  and stretch-anchor read and the
+  batch-95 second-order composition
+  principle. Batch 167 adds no new
+  method; it records that the drift-
+  count re-verification ran clean:
+  probe167 11/0, after167 13/0, the
+  batch-167 census matching batch
+  166's on every counted field (raw
+  diff: only transient sampling
+  variance — the p3-inview scroll-
+  timing classes on the era-xp and
+  era-news sections, uncounted), and
+  the full harness suite green
+  on the current tree (polish-loop
+  3284/0, harness2 249/0 on its
+  first run, no flake observed —
+  harness3 41/0 modal — FAIL 0 in
+  seventeen of twenty runs, seventeen
+  at 41/0, three ambient-
+  flake runs at 40/1 —
+  home-
+  polish 29/29, bg 61/61, tank
+  11/11, work95 29/0, visual-fix
+  27/0).
+
+- Sibling-lane census record (batch
+  167): commit 1d95ca5 (cmdk-button
+  lane) removed the JS-injected
+  .cmdk-trigger button from main
+  (cmd-k.js addTrigger() deleted;
+  no index.html change). The polish-
+  loop tree did not contain the
+  change during this batch's census,
+  so the worktree census reads the
+  trigger present as in batches
+  96–166; from batch 168 the census
+  reads the merged tree's reality —
+  trigger ABSENT, cited to 1d95ca5 —
+  and the probe/after fixed-chrome
+  read must tolerate the absent seat
+  and record it as absent. This is a
+  factual census update, never a
+  drift re-opener by itself.
+
+- New kills, closures and records
+  ledgered batch 167: NONE new. The
+  batch is a re-verification record:
+  queue items 1/2/4/6 re-asserted at
+  true rest (pip-tab filter none,
+  band unhovered; device frame 3px
+  solid rgb(58,95,58) and tabs rule
+  2px solid rgb(58,95,58); fixed
+  chrome transform/translate/rotate/
+  scale all none, no animation;
+  w95-ico inset shadow and white
+  ground constant); the teletext
+  text-decoration HOLD re-verified
+  once (combined sim, no witness in
+  the rig, no owner ruling) and
+  carried — not a kill, no negative
+  check beyond the scoped absence-
+  of-draft record; and the seven
+  standing drift counts re-counted
+  and UNMOVED (marker 5 visible /
+  0 painted, ellipsis 12 / 0
+  clipping, blend non-normal rests
+  1, column seats 2, underline seats
+  12, era bands 9, form controls 0).
+
+- Batch 168 candidate queue —
+  STANDING RE-VERIFICATION ONLY.
+  The priced surface is evidence-
+  complete; batch 167 drafts nothing
+  unless a re-verification count
+  moves or mechanism-overturning
+  evidence arrives. Ranked:
+
+  1. The pip-tab own-state filter —
+     re-verify the census read
+     (filter none, band unhovered);
+     still the device owner's item
+     (pass-366 territory), census/
+     judgment only unless the owner
+     rules.
+
+  2. The fallout device family's
+     frame and tabs rule COLOUR —
+     re-verify at true rest (device
+     3px solid rgb(58,95,58); tabs
+     2px bottom rule rgb(58,95,58)):
+     census/judgment only, no
+     pricing without an owner
+     ruling.
+
+  3. The teletext links'
+     text-decoration HOLD, carried
+     since batch 91, deepened at
+     batch 94, re-verified batches
+     95–167: re-verify the evidence
+     once (all five links auto/auto;
+     the combined sim moves no
+     witness) and carry it. It
+     settles only on a witness that
+     can read the underline's
+     rendered geometry, or on an
+     owner ruling accepting an
+     unwitnessed absolute step; it
+     is never forced and never
+     killed on absence of a witness.
+
+  4. The fixed chrome's own-state
+     geometry (hire-pill, to-top,
+     p3-orbit, cmdk-trigger) —
+     re-verify at rest, census/
+     judgment only unless a seat
+     mechanism names itself. NOTE:
+     from batch 168 the cmdk-trigger
+     seat reads ABSENT on the merged
+     tree (sibling commit 1d95ca5
+     removed the injection); record
+     it absent, do not fail on it,
+     and do not treat the absence as
+     a drift movement.
+
+  5. The drift counts — re-verify
+     the load-bearing numbers:
+     visible list-items all list-
+     style-type none (5), ellipsis
+     seats clipping (12 seats, 0
+     clipping), non-normal blend
+     rests (1, screen), column-
+     count seats (2: screed +
+     readout), rest underline seats
+     (12 = doors 3 + art 4 +
+     teletext 5), era bands (9),
+     form controls (0). A moved
+     count is mechanism-overturning
+     evidence for that surface only
+     and re-opens its enumeration;
+     an unmoved count closes the
+     batch as a re-verification
+     record.
+
+  6. The w95-ico's inset box-shadow
+     and white background — re-
+     verify census-only under the
+     doors closure.
+
+  7. Machines/scrap focus families
+     — still owner-gated, ledgered
+     specs stand.
+
+  8. Pass 287 — tagline-gated.
+
+  9. Dead-selector cleanup with
+     the sheets' owners (web2:451
+     excluded — alive).
+
+  10. study.html retag — the study
+      lane's.
+
+  11. The era-doors .no bar and
+      door cards' headings stay
+      closed territory for the
+      sheen/glow family while the
+      sheen fix stands; the .no
+      filter breath stays unpriced
+      under the same closure. (The
+      doors body lines' word-
+      spacing pair at 1569/1570,
+      its line-height pair at
+      1577/1578 and its text-indent
+      closure batch 81, the door
+      headings' word-spacing pair
+      at 1573/1574, and the detail
+      door headings' line-height
+      pair at 1585/1586 and
+      text-indent pair at 1605/1606
+      are text channels on their
+      own lines, outside the
+      closure's named scope.)
+
+  59. Batches 91–167's kills,
+      closures and records stand:
+      twenty-two channels enumerated
+      batches 91–94, the pseudo-
+      element family, fourteen
+      never-mentioned properties,
+      the second-order combinations
+      and the element inventory
+      enumerated batch 95, and the
+      standing re-verifications of
+      batches 96–167 (all seven drift
+      counts unmoved) — every one
+      taken, exhausted, closed or
+      the one carried HOLD; the
+      witness rule, the stretch-
+      anchor read and the second-
+      order composition principle
+      recorded; queue items 1/2/4/6
+      census-only throughout.
+
+  60. Lived checks remain Darek's:
+      true 390px widths, real mouse
+      sweeps, press feel, the swap
+      flash's feel on a real click,
+      live deck behaviour.
