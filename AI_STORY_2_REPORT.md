@@ -52,4 +52,17 @@ Label: JANUARY 2026
 
 ## Ship record
 
-(appended after merge + live verification)
+- Chapter commit: `43d49fc` on branch `ai-story-2` ("story: AI story
+  chapter 2, the Clawdbot/OpenClaw chapter (dictated 2026-12-05)"),
+  authored darek225.
+- Merged to main via a clean detached worktree (several competing lane
+  merges required repeated fetch/merge cycles; the chapter commit is an
+  ancestor of origin/main, verified with merge-base).
+- Deploy: the Vercel webhook missed the merges as usual, and production
+  initially served a story.html old enough to lack even chapter 1. One
+  empty darek225 re-trigger commit ("re-trigger deploy: ai-story
+  chapter 2") was pushed; production then served the new page.
+- Live verification (Python requests against
+  https://www.darekanderson.me/story.html): all four chapter-2 markers
+  present — "JANUARY 2026", "Clawdbot", "GTX 1660", and "literally
+  solved all the problems with OpenClaw".
