@@ -1,9 +1,12 @@
-/* Contact Xbox FIDELITY smoke + captures (xbox-fidelity lane).
+/* Contact Xbox smoke + captures (xbox-fidelity lane; Memory panel
+   contracts updated by the xbox-left lane, 2026-12-05).
    Serves the worktree, loads contact.html in headless Chromium:
-   dash render (orb canvas live), selection move to LinkedIn (readout
-   follows), keyboard walk, selected-bar yellow treatment, reduced-
-   motion still frame, 390px no-overflow, no-JS completeness, WCAG
-   ratios from the shipped palette over composited backgrounds. */
+   dash render (Memory panel + save blocks, NO orb anywhere),
+   selection move to LinkedIn (block + readout follow), block hover
+   drives the menu, keyboard walk, selected-bar yellow treatment,
+   reduced-motion transitions off, 390px no-overflow, no-JS
+   completeness, WCAG ratios from the shipped palette over
+   composited backgrounds. */
 "use strict";
 const http = require("http");
 const fs = require("fs");
@@ -51,7 +54,7 @@ function ratio(a, b) { const x = lum(a), y = lum(b); return ((Math.max(x, y) + 0
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.setViewport({ width: 1280, height: 800 });
   await page.goto(url, { waitUntil: "load" });
-  await new Promise((r) => setTimeout(r, 600)); // let the orb start churning
+  await new Promise((r) => setTimeout(r, 600)); // let fonts/layout settle
   const state = await page.evaluate(() => {
     const selBar = document.querySelector(".xb-item.xb-sel .xb-bar");
     const selName = document.querySelector(".xb-item.xb-sel .xb-item-name");
@@ -65,8 +68,12 @@ function ratio(a, b) { const x = lum(a), y = lum(b); return ((Math.max(x, y) + 0
       navContact: document.querySelector('.site-nav a[href$="contact.html"]')?.classList.contains("active"),
       overflow: document.documentElement.scrollWidth > window.innerWidth,
       boot: !!document.querySelector(".xb-boot, .boot, #intro"),
-      orbMode: window.__xbOrb ? window.__xbOrb.mode : "missing",
-      orbLive: document.getElementById("xb-orb-wrap")?.classList.contains("xb-gl-live"),
+      orb: !!document.querySelector(".xb-orb-wrap, .xb-orb-gl, .xb-orb-css, .xb-sat"),
+      memPanel: !!document.querySelector(".xb-mem"),
+      blocks: document.querySelectorAll(".xb-block").length,
+      blockSel: document.querySelector(".xb-block.xb-sel .xb-block-name")?.textContent,
+      blockBValue: document.querySelectorAll(".xb-block")[1]?.querySelector(".xb-block-value")?.textContent,
+      panelLeft: (() => { const p = document.querySelector(".xb-mem")?.getBoundingClientRect(); const m = document.querySelector(".xb-menu")?.getBoundingClientRect(); return p && m ? (p.left < m.left && p.width > 300) : false; })(),
       selBarBg: cs ? cs.backgroundImage : "",
       selNameColor: cn ? cn.color : "",
       web: !!document.querySelector(".xb-web"),
@@ -81,18 +88,22 @@ function ratio(a, b) { const x = lum(a), y = lum(b); return ((Math.max(x, y) + 0
   check("no boot/intro element", state.boot === false);
   check("no horizontal overflow @1280", state.overflow === false);
   check("wireframe web present", state.web === true);
-  check("orb shader running (or still frame)", state.orbMode === "gl" || state.orbMode === "still", state.orbMode);
-  check("orb wrap marked live when GL", state.orbMode === "css" || state.orbLive === true);
+  check("no orb elements anywhere", state.orb === false);
+  check("Memory panel present", state.memPanel === true);
+  check("4 save blocks on the panel", state.blocks === 4, state.blocks);
+  check("Email block selected by default", state.blockSel === "Email", state.blockSel);
+  check("block B carries the LinkedIn value", state.blockBValue === "linkedin.com/in/darek-anderson-012110329", state.blockBValue);
+  check("panel fills the left of the stage", state.panelLeft === true);
   check("selected bar carries a gradient", /gradient/.test(state.selBarBg), state.selBarBg.slice(0, 60));
   check("selected name is dark on yellow", state.selNameColor === "rgb(20, 38, 10)", state.selNameColor);
   check("2 prompt actions (A/B bar)", state.prompts === 2, state.prompts);
   await page.screenshot({ path: path.join(outDir, "dashboard-1280.png") });
-  const orbBox = await page.evaluate(() => {
-    const r = document.getElementById("xb-orb-wrap").getBoundingClientRect();
+  const memBox = await page.evaluate(() => {
+    const r = document.querySelector(".xb-mem").getBoundingClientRect();
     return { x: Math.max(0, r.x), y: Math.max(0, r.y), width: Math.min(r.width, 1280), height: Math.min(r.height, 800) };
   });
-  if (orbBox.width > 10 && orbBox.height > 10)
-    await page.screenshot({ path: path.join(outDir, "orb-1280.png"), clip: orbBox });
+  if (memBox.width > 10 && memBox.height > 10)
+    await page.screenshot({ path: path.join(outDir, "memory-panel-1280.png"), clip: memBox });
 
   // --- selection: hover LinkedIn, readout follows ---
   const li = await page.$$('.xb-item');
@@ -100,15 +111,28 @@ function ratio(a, b) { const x = lum(a), y = lum(b); return ((Math.max(x, y) + 0
   await new Promise((r) => setTimeout(r, 300));
   const sel2 = await page.evaluate(() => ({
     sel: document.querySelector(".xb-item.xb-sel .xb-item-name")?.textContent,
+    blockSel: document.querySelector(".xb-block.xb-sel .xb-block-name")?.textContent,
     detail: document.getElementById("xb-detail-name")?.textContent,
     slot: document.getElementById("xb-detail-slot")?.textContent,
     value: document.getElementById("xb-detail-value")?.textContent,
   }));
   check("hover moves selection to LinkedIn", sel2.sel === "LinkedIn", sel2.sel);
+  check("block selection follows the menu", sel2.blockSel === "LinkedIn", sel2.blockSel);
   check("readout follows: name", sel2.detail === "LinkedIn", sel2.detail);
   check("readout follows: slot B", sel2.slot === "Slot B", sel2.slot);
   check("readout follows: value", sel2.value === "linkedin.com/in/darek-anderson-012110329", sel2.value);
   await page.screenshot({ path: path.join(outDir, "selection-linkedin-1280.png") });
+
+  // --- block hover drives the menu selection back ---
+  const blocks = await page.$$('.xb-block');
+  await blocks[2].hover();
+  await new Promise((r) => setTimeout(r, 300));
+  const sel3 = await page.evaluate(() => ({
+    sel: document.querySelector(".xb-item.xb-sel .xb-item-name")?.textContent,
+    detail: document.getElementById("xb-detail-name")?.textContent,
+  }));
+  check("block hover moves menu selection to GitHub", sel3.sel === "GitHub", sel3.sel);
+  check("readout follows the block: name", sel3.detail === "GitHub", sel3.detail);
 
   // --- keyboard walk ---
   await li[1].focus();
@@ -121,13 +145,25 @@ function ratio(a, b) { const x = lum(a), y = lum(b); return ((Math.max(x, y) + 0
   check("zero page errors", errors.length === 0, errors.join("; "));
   await page.close();
 
-  // --- reduced motion: orb is a still frame ---
+  // --- reduced motion: panel renders, transitions off ---
   const rm = await browser.newPage();
+  const rmErrors = [];
+  rm.on("pageerror", (e) => rmErrors.push(String(e)));
   await rm.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
   await rm.setViewport({ width: 1280, height: 800 });
   await rm.goto(url, { waitUntil: "load" });
-  const rmMode = await rm.evaluate(() => window.__xbOrb && window.__xbOrb.mode);
-  check("reduced motion: orb still frame or CSS", rmMode === "still" || rmMode === "css", rmMode);
+  const rmState = await rm.evaluate(() => ({
+    panel: !!document.querySelector(".xb-mem"),
+    blockTd: getComputedStyle(document.querySelector(".xb-block")).transitionDuration,
+    barTd: getComputedStyle(document.querySelector(".xb-bar")).transitionDuration,
+  }));
+  check("reduced motion: Memory panel present", rmState.panel === true);
+  // web2.css's site-wide RM rule caps every transition at .001s
+  // !important; that (or 0s) is the site's "off" — assert <= 1ms.
+  const rmOff = (d) => parseFloat(d) <= 0.001;
+  check("reduced motion: block transitions off", rmOff(rmState.blockTd), rmState.blockTd);
+  check("reduced motion: bar transitions off", rmOff(rmState.barTd), rmState.barTd);
+  check("reduced motion: zero page errors", rmErrors.length === 0, rmErrors.join("; "));
   await rm.close();
 
   // --- 390px ---
@@ -156,11 +192,14 @@ function ratio(a, b) { const x = lum(a), y = lum(b); return ((Math.max(x, y) + 0
 
   // --- contrast (palette over composited effective backgrounds) ---
   const BAR_LEFT = "#2e701d";   // rgba(52,124,32,.88) over the void
-  const PANEL_BG = "#09230b";   // readout gradient over the void
+  const PANEL_BG = "#09230b";   // panel gradient over the void
+  const BLOCK_BG = "#1f5014";   // block gradient top stop composited over the void
   const VOID = "#061a06";
   const pairs = [
     ["ink #eaf7e0 on bar-left", "#eaf7e0", BAR_LEFT],
     ["value #d3efc0 on bar-left", "#d3efc0", BAR_LEFT],
+    ["ink #eaf7e0 on block bg", "#eaf7e0", BLOCK_BG],
+    ["value #d3efc0 on block bg", "#d3efc0", BLOCK_BG],
     ["note #b3d1a6 on readout bg", "#b3d1a6", PANEL_BG],
     ["bright #b6ff9e on readout bg", "#b6ff9e", PANEL_BG],
     ["green #93d95f on void (kicker/identity)", "#93d95f", VOID],

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#e9edf2">
 <title>Field Notes: Darek Anderson</title>
-<meta name="description" content="Field Notes: short notes from Darek Anderson's work. What AI is actually good for, found empirically, written down as it happens.">
+<meta name="description" content="Field Notes: short notes from Darek Anderson's work. What AI is actually good for, written down as it happens.">
 <link rel="canonical" href="https://www.darekanderson.me/notes.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Darek Anderson">
 <meta property="og:title" content="Field Notes: Darek Anderson">
-<meta property="og:description" content="Short notes from the work: what AI is actually good for, found empirically. Newest first.">
+<meta property="og:description" content="Short notes from the work: what AI is actually good for. Newest first.">
 <meta property="og:url" content="https://www.darekanderson.me/notes.html">
 <meta property="og:image" content="https://www.darekanderson.me/assets/og/og-notes.jpg">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@Darek_225">
 <meta name="twitter:title" content="Field Notes: Darek Anderson">
-<meta name="twitter:description" content="Short notes from the work: what AI is actually good for, found empirically.">
+<meta name="twitter:description" content="Short notes from the work: what AI is actually good for.">
 <meta name="twitter:image" content="https://www.darekanderson.me/assets/og/og-notes.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -223,21 +223,6 @@
       "@type": "ListItem",
       "position": 36,
       "name": "2,620 deals in, 70 posts out"
-    },
-    {
-      "@type": "ListItem",
-      "position": 37,
-      "name": "If the daemon can die silently, it will."
-    },
-    {
-      "@type": "ListItem",
-      "position": 38,
-      "name": "Vercel doesn&rsquo;t trust my AI&rsquo;s commits."
-    },
-    {
-      "@type": "ListItem",
-      "position": 39,
-      "name": "Bookvera exists because my own books were a mess."
     }
   ]
 }
@@ -871,28 +856,6 @@
           <div class="bar-row"><span class="bar-k">Game-deal API (125 in)</span><span class="bar-track"><span class="bar-fill ink" style="--w:0%"></span></span><span class="bar-v">0</span></div>
           </div>
           <p class="note-tags"><span class="tag">#automation</span> <span class="tag">#business</span></p>
-        </article>
-        <article class="note" id="note-daemon-die" data-tags="automation systems">
-          <span id="note-1" class="rss-anchor" aria-hidden="true"></span>
-          <p class="note-date">OCT 2026</p>
-          <h3 class="note-title">If the daemon can die silently, it will.</h3>
-          <p>My bridge watcher died four times in one day. No error, no alert, just gone: the VM reaps background daemons whenever it feels like it. I found out by noticing the data was stale. The fix was a systemd service with Restart=always, kill -9 tested, back up in fifteen seconds. Lesson I&rsquo;m keeping: a background process you can&rsquo;t see dying is a background process you don&rsquo;t have. Supervise everything or assume it&rsquo;s dead.</p>
-          <p class="note-tags"><span class="tag">#automation</span> <span class="tag">#systems</span></p>
-        </article>
-        <article class="note" id="note-vercel-commits" data-tags="ai authorship">
-          <span id="note-2" class="rss-anchor" aria-hidden="true"></span>
-          <p class="note-date">OCT 2026</p>
-          <h3 class="note-title">Vercel doesn&rsquo;t trust my AI&rsquo;s commits.</h3>
-          <p>Vercel refused to deploy because the commit author was &ldquo;Muse,&rdquo; an unrecognized identity. Same code, same repo, blocked on authorship. The fix: an empty commit authored under my own name, redeployed clean. It&rsquo;s a small thing, but it&rsquo;s a preview of a real problem: as agents write more of the world&rsquo;s code, every system built around human identity has to decide what counts as a legitimate author.</p>
-          <p class="note-tags"><span class="tag">#ai</span> <span class="tag">#authorship</span></p>
-        </article>
-        <article class="note" id="note-messy-books" data-tags="business bookkeeping">
-          <span id="note-3" class="rss-anchor" aria-hidden="true"></span>
-          <p class="note-date">OCT 2026</p>
-          <h3 class="note-title">Bookvera exists because my own books were a mess.</h3>
-          <p>The reason I&rsquo;m building an AI bookkeeper is that I lived inside messy books. Duplicate income entries, phantom transactions, categories that meant nothing. I kept finding problems months after they cost me clarity. Software that watches the books in the background isn&rsquo;t a nice-to-have for a small business. It&rsquo;s the difference between knowing your numbers and guessing.</p>
-          <p class="note-tags"><span class="tag">#business</span> <span class="tag">#bookkeeping</span></p>
-          <!-- note-projects:start --><p class="note-projects">About: <a href="work/bookvera.html">Bookvera</a></p><!-- note-projects:end -->
         </article>
       </div>
       <p class="rss-line">The notes feed: <a href="notes.xml">RSS</a>.</p>
