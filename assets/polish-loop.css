@@ -14594,6 +14594,315 @@ body.t-gloss .era-brutal:hover .counter-strip{background-color:rgb(250,248,243)}
    AA in the log. */
 body.t-gloss .era-brutal:active .counter-strip{background-color:rgb(245,241,230)}
 
+
+/* ===== PASS 1201 — the source note gains its ground on band hover =====
+   Batch 61 queue item 2, priced on its own
+   band's read. Diag61: the source sec-note's
+   backgroundColor held transparent through
+   both band states while its colour pair
+   (170/232/255), tracking pair, glow pair
+   and filter pair stepped; bgimg61 reads no
+   image over it; notebox (diag60, re-proven
+   in diag61's geometry) reads it as a block
+   line, 220x20 — the leaf-line posture of
+   the news test case (1197/1198). It takes
+   the source sec-title's own measures
+   (its ground pair): the dark slate ground
+   wakes at rgb(30,30,30) as the band wakes,
+   on the plain band shape the note's pairs
+   already use. Clock restated on 11584's
+   selector with background-color .18s
+   added (computed clock verified in
+   note61). Ink AA 13.61:1 composited at
+   the hover ink over the ground (after61). */
+body.t-gloss .era-source .sec-note{transition:color .15s ease,text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,background-color .18s ease}
+body.t-gloss .era-source:hover .sec-note{background-color:rgb(30,30,30)}
+
+/* ===== PASS 1202 — the source note's ground lifts at the band press =====
+   Pass 1201's press step: the ground lifts
+   to rgb(38,38,38), the sec-title pair's
+   own press value, while the hand is down
+   on the band. White ink AA 15.13:1 at the
+   press (after61). */
+body.t-gloss .era-source:active .sec-note{background-color:rgb(38,38,38)}
+
+/* ===== PASS 1203 — the medieval note gains its ground on band hover =====
+   Batch 61 queue item 2, priced on its own
+   band's read. Diag61: the medieval
+   sec-note's backgroundColor held
+   transparent through both band states
+   while its glow pair, tracking pair and
+   filter pair stepped; bgimg61 reads no
+   image over it; the note is a block line,
+   397x20. It takes the medieval sec-title's
+   own measures (its ground pair): the
+   parchment ground wakes at rgb(247,233,
+   197) as the band wakes, on the plain band
+   shape. Clock restated on 11792's selector
+   with background-color .18s added — and
+   color .18s added in the same restate,
+   for the note's ink pair at 1219/1220
+   (computed clock verified in note61).
+   Brown ink AA 7.45:1 at the rest ink over
+   the ground (after61). */
+body.t-gloss .era-medieval .sec-note{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,color .18s ease,background-color .18s ease}
+body.t-gloss .era-medieval:hover .sec-note{background-color:rgb(247,233,197)}
+
+/* ===== PASS 1204 — the medieval note's ground warms at the band press =====
+   Pass 1203's press step: the parchment
+   warms to rgb(250,237,205), the sec-title
+   pair's own press value, while the hand
+   is down on the band. Ink AA 7.73:1 at
+   the rest ink over the press ground
+   (after61). */
+body.t-gloss .era-medieval:active .sec-note{background-color:rgb(250,237,205)}
+
+/* ===== PASS 1205 — the fallout note gains its ground on band hover =====
+   Batch 61 queue item 2, priced on its own
+   band's read, per the queue's warning:
+   this note's ink pair lightens on its
+   steps, so the ground is priced against
+   the lightening, not against a family
+   claim. Diag61 (falloutStat, ground on
+   the sec-head, the device held out and
+   asserted in-sample): the note's
+   backgroundColor held transparent through
+   both band states while its colour pair
+   (92/125/169 greens), glow pair, tracking
+   pair and filter pair stepped; bgimg61
+   reads no image over it; the note is a
+   block line, 296x20. The fallout sec-title
+   owns no ground pair (its family is the
+   shadow pair), so the note takes the
+   device family's phosphor wash measures
+   (1181/1182, 1185/1186): rgba(125,255,
+   138,.05) as the band wakes, on the plain
+   band shape the note's pairs already use.
+   Clock restated on 11426's selector with
+   background-color .2s added (computed
+   clock verified in note61). Ink AA
+   13.61:1 composited at the hover ink
+   over the washed band ground (after61). */
+body.t-gloss .era-fallout .sec-note{transition:color .18s ease,text-shadow .2s ease,letter-spacing .2s ease,filter .2s ease,background-color .2s ease}
+body.t-gloss .era-fallout:hover .sec-note{background-color:rgba(125,255,138,.05)}
+
+/* ===== PASS 1206 — the fallout note's ground deepens at the band press =====
+   Pass 1205's press step: the wash deepens
+   to .08 while the hand is down on the
+   band. The ink pair lightens faster than
+   the wash deepens, so AA holds at
+   13.63:1 at the press (after61). */
+body.t-gloss .era-fallout:active .sec-note{background-color:rgba(125,255,138,.08)}
+
+/* ===== PASS 1207 — the xp note gains its ground on band hover =====
+   Batch 61 queue item 2, priced on its own
+   band's read, per the queue: the xp
+   sec-title's measures are NOT available
+   (its ground is a gradient phantom,
+   killed batch 60), and the note sits over
+   the band's flat blue ground, rgb(91,143,
+   214) (bgimg61: the band's color, no
+   image; the note itself reads no image).
+   Diag61: the note's backgroundColor held
+   transparent through both band states
+   while its glow pair, tracking pair and
+   filter pair stepped; the note is a block
+   line, 165x20, its ink white and constant.
+   AA pre-priced before drafting (batch
+   60's standing method): the white ink
+   reads 3.31:1 over the band blue at rest
+   (a pre-existing value; its dark-blue
+   text-shadow carries the line), so the
+   ground is a deepening XP-blue wash that
+   RAISES the ratio — rgba(0,51,153,.35)
+   composites to 4.96:1 — on the plain band
+   shape the note's pairs already use.
+   Clock restated on 11839's selector with
+   background-color .18s added (computed
+   clock verified in note61). */
+body.t-gloss .era-xp .sec-note{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,background-color .18s ease}
+body.t-gloss .era-xp:hover .sec-note{background-color:rgba(0,51,153,.35)}
+
+/* ===== PASS 1208 — the xp note's ground deepens at the band press =====
+   Pass 1207's press step: the wash deepens
+   to .5 while the hand is down on the
+   band, compositing to 5.97:1 for the
+   white ink (after61). */
+body.t-gloss .era-xp:active .sec-note{background-color:rgba(0,51,153,.5)}
+
+/* ===== PASS 1209 — the screed headline gains its ground on band hover =====
+   Diag61: the screed .big's backgroundColor
+   held transparent through both band
+   states while its glow pair, tracking
+   pair and filter pair stepped; bgimg61
+   reads no image over it. copybox61 reads
+   it as a block display line, 1120x56 at
+   30px with its own bottom padding — the
+   screed's headline, a leaf heading on the
+   treated screed (whose ground pair is
+   1139/1140), priced on the pane-title /
+   door-h3 posture, NOT the body-copy
+   posture that killed the screed's p. It
+   takes the news family's amber measures
+   (1173/1174, 1197/1198): the wash wakes
+   at rgba(245,164,0,.08) as the band
+   wakes, on the plain band shape its pairs
+   already use. Clock restated on 11952's
+   selector with background-color .18s
+   added (computed clock verified in
+   diag61b). Slate ink AA 12.44:1
+   composited over the screed's stepped
+   ground (after61). */
+body.t-gloss .era-news .screed .big{transition:color .25s ease,letter-spacing .18s ease,text-shadow .18s ease,filter .18s ease,background-color .18s ease}
+body.t-gloss .era-news:hover .screed .big{background-color:rgba(245,164,0,.08)}
+
+/* ===== PASS 1210 — the screed headline's ground deepens at the band press =====
+   Pass 1209's press step: the wash deepens
+   to .12 while the hand is down on the
+   band. Slate ink AA 11.65:1 composited at
+   the press (after61). */
+body.t-gloss .era-news:active .screed .big{background-color:rgba(245,164,0,.12)}
+
+/* ===== PASS 1211 — the sel name's ink brightens on band hover =====
+   Diag61 (falloutStat, device held out):
+   the pip-sb-sel-name's color held rgb(169,
+   232,174) through both band states while
+   its glow pair and tracking pair stepped
+   on the device-held-out shapes. The
+   cell's ground pair (1185/1186) settled
+   the surface; the ink channel is a
+   different axis, unpriced until now (the
+   batch-60 kill closed the children's
+   GROUNDS, not their ink). The pale mint
+   ink brightens toward the phosphor as the
+   band wakes: rgb(186,243,193), on the
+   glow pair's own device-held-out shape.
+   Clock restated on 13037's selector with
+   color .15s added (computed clock
+   verified in diag61b). Ink AA 13.72:1
+   composited over the cell's stepped
+   ground (after61). */
+body.t-gloss .era-fallout .pip-sb-sel-name{transition:letter-spacing .15s ease,text-shadow .15s ease,color .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-sb-sel-name{color:rgb(186,243,193)}
+
+/* ===== PASS 1212 — the sel name's ink brightens further at the band press =====
+   Pass 1211's press step: rgb(205,252,214)
+   while the hand is down on the band, on
+   the glow pair's press shape (guard count
+   matches 1211's). Ink AA 14.2:1
+   composited at the press (after61). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-sb-sel-name{color:rgb(205,252,214)}
+
+/* ===== PASS 1213 — the sel number's ink brightens on band hover =====
+   The sel name's sibling (1211/1212 priced
+   first): diag61 holds the pip-sb-sel-no's
+   color at the same rgb(169,232,174)
+   through both band states while its amber
+   glow pair and tracking pair stepped. It
+   takes the same ink steps as its name —
+   the two halves of the sel cell read as
+   one brightening line: rgb(186,243,193)
+   on the device-held-out shape. Clock
+   restated on 9856's selector with color
+   .15s added (computed clock verified in
+   diag61b). Ink AA 13.72:1 composited over
+   the cell's stepped ground (after61). */
+body.t-gloss .era-fallout .pip-sb-sel-no{transition:text-shadow .15s ease,letter-spacing .15s ease,color .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-sb-sel-no{color:rgb(186,243,193)}
+
+/* ===== PASS 1214 — the sel number's ink brightens further at the band press =====
+   Pass 1213's press step: rgb(205,252,214)
+   while the hand is down on the band
+   (guard count matches 1213's). Ink AA
+   14.2:1 composited at the press
+   (after61). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-sb-sel-no{color:rgb(205,252,214)}
+
+/* ===== PASS 1215 — the readout name's ink brightens on band hover =====
+   Diag61 (falloutStat, device held out):
+   the pip-readout-name's color held rgb(255,
+   176,0) through both band states while
+   its filter pair and tracking pair
+   stepped. The head's ground pair (13861's
+   family) settled the surface; the ink is
+   a different axis. The amber ink warms
+   toward its glow's lit value as the band
+   wakes: rgb(255,190,64), on the filter
+   pair's own device-held-out shape. Clock
+   restated on 12013's selector with color
+   .15s added (computed clock verified in
+   diag61b). Ink AA 9.58:1 composited over
+   the head's stepped ground (after61). */
+body.t-gloss .era-fallout .pip-readout-name{transition:letter-spacing .15s ease,filter .15s ease,color .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-readout-name{color:rgb(255,190,64)}
+
+/* ===== PASS 1216 — the readout name's ink brightens further at the band press =====
+   Pass 1215's press step: rgb(255,204,102)
+   while the hand is down on the band
+   (guard count matches 1215's). Ink AA
+   9.35:1 composited at the press
+   (after61). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-readout-name{color:rgb(255,204,102)}
+
+/* ===== PASS 1217 — the readout number's ink brightens on band hover =====
+   The readout name's sibling (1215/1216
+   priced first): diag61 holds the
+   pip-readout-no's color at the same
+   rgb(255,176,0) through both band states
+   while its glow pair and filter pair
+   stepped. It takes the same ink steps:
+   rgb(255,190,64) on the device-held-out
+   shape. Clock restated on 11995's
+   selector with color .15s added
+   (computed clock verified in diag61b).
+   Ink AA 9.58:1 composited (after61). */
+body.t-gloss .era-fallout .pip-readout-no{transition:text-shadow .15s ease,filter .15s ease,color .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-readout-no{color:rgb(255,190,64)}
+
+/* ===== PASS 1218 — the readout number's ink brightens further at the band press =====
+   Pass 1217's press step: rgb(255,204,102)
+   while the hand is down on the band
+   (guard count matches 1217's). Ink AA
+   9.35:1 composited at the press
+   (after61). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-readout-no{color:rgb(255,204,102)}
+
+/* ===== PASS 1219 — the medieval note's ink deepens on band hover =====
+   Diag61: the medieval sec-note's color
+   held rgb(93,69,32) through both band
+   states while its glow, tracking and
+   filter pairs stepped — the only one of
+   the five notes whose ink never stepped
+   (source, fallout and news inks step;
+   the xp ink is constant white over blue,
+   where deepening is not available). Its
+   ground pair landed at 1203/1204; the
+   ink now deepens against it as the band
+   wakes: rgb(84,60,26), on the plain band
+   shape. The clock was restated at 1203
+   with color .18s already added — no
+   second restate. Ink AA 8.55:1 over the
+   hover ground (after61). */
+body.t-gloss .era-medieval:hover .sec-note{color:rgb(84,60,26)}
+
+/* ===== PASS 1220 — the medieval note's ink deepens further at the band press =====
+   Pass 1219's press step: rgb(73,50,20)
+   while the hand is down on the band.
+   Ink AA 10.32:1 over the press ground
+   (after61). Batch 61 closes: the sec-note
+   family settles in full (four grounds,
+   each priced on its own band's read; the
+   medieval note also takes its ink pair),
+   the screed headline takes its ground,
+   and the four fallout label inks (sel
+   name/no, readout name/no) brighten on
+   their cells' settled grounds. The tank
+   frame/wrap, rivets, blink, entry-no,
+   xp-task, the gradient taskbar family and
+   the doors door-p settle as kills in the
+   log, each on its own mechanism. */
+body.t-gloss .era-medieval:active .sec-note{color:rgb(73,50,20)}
+
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
   body.t-gloss .hero h1 .alt,.reroll.pl-spin,#grid.pl-shuffle .card,
