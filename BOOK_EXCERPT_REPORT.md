@@ -130,3 +130,16 @@ headless Chromium at 390px independently counted 13 excerpt paragraphs /
 > This book is an investigation into the missing interface between those two silos. We're not here to pick a side. We're going to audit reality itself, the circuitry of science and the current of spirit, through the consciousness-first framework. The goal is to move past the false choice of a soul without a map or a map without a soul, and learn to operate as a mastered machine: a state where your reasoning and your faith pull in the same direction. Not two systems negotiating a truce, but a single high-performance unit: the logical hardware and the spiritual signal functioning as one. The gears and the timepiece, finally telling the same time.
 
 > One more thing worth saying: this book isn't arriving alone. Right now, outside the universities, philosophy is happening in public again: in long conversations, in essays passed hand to hand, in arguments playing out in front of millions. Physicists, cognitive scientists, programmers, and ordinary people are all circling the same question: is the material story the whole story? This book is one contribution to that open conversation: an investigation into the missing interface between the two silos, the place where the machine and the operator become one system again. Take what's useful. Argue with the rest. Some of the voices are named in this book's Further Reading. Donald Hoffman (cognitive scientist), whose interface theory gets a hearing in Chapter 2, is one of them.
+
+## Ship record
+
+- Build commit c86fd71 on branch book-excerpt; merged to main as 5ad6c8a
+  (fast-forward after merging current main in; a parallel lane's study.html
+  edit auto-merged cleanly and all passages were re-verified byte-identical
+  on the merged tree).
+- The Vercel webhook missed the merge (10 polls over ~8 min served the old
+  page); an empty darek225 re-trigger commit (83c907f) landed it.
+- Live verification (Python requests, cache-busted): production study.html
+  serves all markers on first poll after the re-trigger: "8279 CHARACTERS",
+  the "IN FULL" excerpt label, the gist's central-hypothesis paragraph,
+  "MENTAL HEALTH AS TELEMETRY", and the Introduction's closing paragraph.
