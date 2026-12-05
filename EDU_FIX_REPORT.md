@@ -28,4 +28,5 @@ Grepped all pages for UNCC / UNC Charlotte / CPCC / program / year-range stateme
 - Live verification: production resume.html and story.html fetched via Python requests and confirmed serving "previously attended 2024 to 2026" with no "2024 to 2025" remaining (filled in below if a re-trigger was needed).
 
 ## Live verification result
-- PENDING — filled by the ship addendum commit.
+- PASS. Production `https://www.darekanderson.me/resume.html` and `https://www.darekanderson.me/story.html` fetched via Python requests: both serve "previously attended 2024 to 2026" and neither contains "2024 to 2025". The deploy lagged ~3.5 minutes (7 stale polls, fixed on poll 8); no empty re-trigger commit was needed.
+- Ship record: fix `23c3107`, report `c0c6553`, merged to main (origin/main at `c0c6553` after the merge push, ls-remote confirmed); this addendum follows on the same path.
