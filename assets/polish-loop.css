@@ -15156,6 +15156,7 @@ body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active) .tank-hint{box
 @media (prefers-reduced-motion:reduce){body.t-gloss .era-source .readout .blink{transition:none!important}}
 @media (prefers-reduced-motion:reduce){body.t-gloss .era-teletext .prompt{transition:none!important}}
 @media (prefers-reduced-motion:reduce){body.t-gloss .era-doors .w95-ico{transition:none!important}}
+@media (prefers-reduced-motion:reduce){body.t-gloss .era-xp .xp-tray .xp-tdot{transition:none!important}}
 
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
@@ -16764,3 +16765,299 @@ body.t-gloss .era-doors:hover .w95-ico{border-color:rgb(40,40,40)}
    and cell, the fallout door and session
    list). */
 body.t-gloss .era-doors:active .w95-ico{border-color:rgb(20,20,20)}
+
+/* ===== PASS 1341 — the cycling tray dots catch the band's light on hover =====
+   Batch 68 census take. Dot 2's band filter pair
+   (8743/8754: brightness 1.3 / 1.6 on the
+   nth-child(2) shape) never reached its two
+   cycling siblings: diag68 holds dots 1 and 3 at
+   filter none through both band states, and
+   probe68's series + the batch-67 keyframe
+   greps prove their cycles (pl-hdd flicker,
+   pl-traybreathe) animate opacity only, so the
+   filter channel is separated from the cycle by
+   the cycle-as-control proof batch 67 recorded
+   for the same dots' rims. Steps match dot 2's
+   exactly, family coherence over novelty:
+   brightness 1.3 as the band wakes. No clock
+   restate: dots 1 and 3 compute "all" (batch
+   67); a standalone RM rule for the dots joins
+   this batch ahead of the kill block, since
+   their standing first-child entry does not
+   reach them. */
+body.t-gloss .era-xp:hover .xp-tray:not(:hover) .xp-tdot:nth-child(1){filter:brightness(1.3)}
+body.t-gloss .era-xp:hover .xp-tray:not(:hover) .xp-tdot:nth-child(3){filter:brightness(1.3)}
+
+/* ===== PASS 1342 — the cycling tray dots catch more light at the band press =====
+   Pass 1341's press step: brightness 1.6 while
+   the hand is down on the band, dot 2's press
+   measure (8754) on the same shapes. */
+body.t-gloss .era-xp:active .xp-tray:not(:hover) .xp-tdot:nth-child(1){filter:brightness(1.6)}
+body.t-gloss .era-xp:active .xp-tray:not(:hover) .xp-tdot:nth-child(3){filter:brightness(1.6)}
+
+/* ===== PASS 1343 — the tray dots' inset shade deepens on band hover =====
+   Batch 68 census take, priced on probe68's
+   cycle-as-control series: all three dots hold
+   box-shadow rgba(0,50,110,.35) 0 -2px 3px inset
+   constant across 20 samples while dot 1's
+   opacity runs 0.39 to 1 beside it (the keyframes
+   animate opacity only), and diag68 holds the
+   shadow flat through both band states. Steps
+   deepen the shade's alpha to .5 as the band
+   wakes: composite luminance travel 0.0256 over
+   the dots' own radial edge stop rgb(47,127,196)
+   (batch 67's ground for the same dots). Clock
+   restated with box-shadow on dot 2's shape —
+   its 1321 clock (0,4,2) owns the union; dots 1
+   and 3 compute "all". All three sit on the RM
+   kill list (the blanket dots entry joins this
+   batch, above). */
+body.t-gloss .era-xp .xp-tray .xp-tdot:nth-child(2){transition:filter .2s ease,border-color .2s ease,box-shadow .2s ease}
+body.t-gloss .era-xp:hover .xp-tray:not(:hover) .xp-tdot{box-shadow:inset 0 -2px 3px rgba(0,50,110,.5)}
+
+/* ===== PASS 1344 — the tray dots' inset shade deepens further at the band press =====
+   Pass 1343's press step: alpha .62 while the
+   hand is down on the band (rung travel 0.0179,
+   total 0.0435 over the same ground), on 1322's
+   shape. */
+body.t-gloss .era-xp:active .xp-tray:not(:hover) .xp-tdot{box-shadow:inset 0 -2px 3px rgba(0,50,110,.62)}
+
+/* ===== PASS 1345 — the caption buttons' sheen deepens on band hover =====
+   Batch 68 census take. Diag68: the xp-b's
+   two-layer inset sheen (white .65 top light,
+   navy .35 bottom shade) held constant through
+   both band states while its rims (1335/1336)
+   and filter stepped. The buttons own their
+   ground (batch 67), so the box takes the step
+   under the container discipline. Steps lift
+   both layers together: white .8, navy .45 as
+   the band wakes — worst-case composite travel
+   0.0924, priced on the white layer over the
+   face gradient's lightest stop rgb(122,165,248)
+   (batch 67's ground for the rims). No clock
+   restate: the 1335 clock on the .xp-btns i
+   shape already carries box-shadow. The buttons
+   already sit on the RM kill list. */
+body.t-gloss .era-xp:hover .card:not(:hover) .xp-b{box-shadow:inset 0 1px 1px rgba(255,255,255,.8),inset 0 -6px 8px rgba(0,30,120,.45)}
+
+/* ===== PASS 1346 — the caption buttons' sheen deepens further at the band press =====
+   Pass 1345's press step: white .95, navy .55
+   while the hand is down on the band (white-layer
+   rung travel 0.1170 over the same ground), on
+   1336's shape with both card guards. */
+body.t-gloss .era-xp:active .card:not(:hover):not(:active) .xp-b{box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -6px 8px rgba(0,30,120,.55)}
+
+/* ===== PASS 1347 — the chosen row's ring lifts on band hover =====
+   Batch 68 census take. The unselected rows'
+   inset glow pair (13329/13336) is scoped away
+   from the selected row in its own selector;
+   diag68 holds the selected row's own shadow —
+   the 1px inset ring rgb(10,18,10) that frames
+   its lit ground — flat through both band
+   states. Steps lift the ring toward the device
+   frame's register: rgb(34,64,34) as the band
+   wakes, luminance travel 0.0411 against the
+   row's lit ground rgb(125,255,138). No clock
+   restate: 1319's restated row clock already
+   carries box-shadow. The row already sits on
+   the RM kill list. */
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-row[aria-selected="true"]:not(:hover){box-shadow:inset 0 0 0 1px rgb(34,64,34)}
+
+/* ===== PASS 1348 — the chosen row's ring lifts further at the band press =====
+   Pass 1347's press step: rgb(56,102,56) while
+   the hand is down on the band (rung travel
+   0.0671, total 0.1082 against the same lit
+   ground), on 13336's shape with the selected
+   seat named in the selector (the idx-identity
+   guard) and both row guards counted. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-row[aria-selected="true"]:not(:hover):not(:active){box-shadow:inset 0 0 0 1px rgb(56,102,56)}
+
+/* ===== PASS 1349 — the statusbar's top rule brightens on band hover =====
+   Batch 68 census take, priced on probe68b's
+   per-side construction read: the statusbar's
+   top border is a real 2px solid rule
+   rgb(58,95,58); the right, bottom and left
+   sides read 0px none and merely mirror its
+   colour — the tray's left rule settlement
+   (1333/1334) in a second instance, the channel
+   split from the bar's colour, which reaches
+   only its treated children. Steps are the
+   device frame's (1323/1324): rgb(74,120,74) as
+   the band wakes, luminance travel 0.0592 over
+   the device ground rgb(10,18,10). Clock
+   restated with border-top-color on 13544's
+   shape, its computed union rewritten in full.
+   The bar already sits on the RM kill list. */
+body.t-gloss .era-fallout .pip-statusbar{transition:box-shadow .2s ease,background-color .2s ease,border-top-color .2s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-statusbar{border-top-color:rgb(74,120,74)}
+
+/* ===== PASS 1350 — the statusbar's top rule brightens further at the band press =====
+   Pass 1349's press step: rgb(88,140,88) while
+   the hand is down on the band (rung travel
+   0.0618 over the same ground), on 9479's
+   shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-statusbar{border-top-color:rgb(88,140,88)}
+
+/* ===== PASS 1351 — the chosen tab's shade deepens on band hover =====
+   Batch 68 census take. Probe68b's enumeration:
+   only the chosen tab carries a text-shadow
+   (rgba(0,50,0,.65) 1px 1px 1px; the unchosen
+   tabs read none), and diag68 holds it flat
+   through both band states while the chosen
+   tab's border (1299/1300) and shadow
+   (10742/10763) pairs stepped — a different
+   channel, seated on the chosen seat only, the
+   selector naming it (the idx-identity guard).
+   Steps deepen the shade's alpha to .8 as the
+   band wakes: composite travel 0.0140 over the
+   face gradient's lightest stop rgb(63,122,51)
+   (probe68c). Clock restated with text-shadow
+   on 16147's tabs shape, its computed union
+   rewritten in full — the unchosen tabs carry
+   no shadow at rest, so the shared clock
+   changes nothing for them until 1359/1360.
+   The tab already sits on the RM kill list. */
+body.t-gloss .era-xp .tabs .tab{transition:transform .15s ease,filter .15s ease,box-shadow .15s ease,letter-spacing .15s ease,border-color .15s ease,text-shadow .15s ease}
+body.t-gloss .era-xp:hover .tab.pl-chosen:not(:hover){text-shadow:1px 1px 1px rgba(0,50,0,.8)}
+
+/* ===== PASS 1352 — the chosen tab's shade deepens further at the band press =====
+   Pass 1351's press step: alpha .95 while the
+   hand is down on the band (rung travel 0.0068
+   as read, total 0.0208 over the same stop —
+   the scrap heading's ink rungs are the
+   register's precedent for margins this thin),
+   on 10763's shape with both tab guards. */
+body.t-gloss .era-xp:active .tab.pl-chosen:not(:hover):not(:active){text-shadow:1px 1px 1px rgba(0,50,0,.95)}
+
+/* ===== PASS 1353 — the parchment warms on band hover =====
+   Batch 68 census take. Diag68 holds the
+   scrap's ground rgb(243,229,189) flat through
+   both band states while its border (1315/
+   1316), shadow and breath stepped; probe68c's
+   construction read shows the ground is the
+   parchment itself — the background-image is a
+   repeating ruled-lines gradient, transparent
+   except 1px lines at .1 alpha, so the colour
+   paints the sheet. The scrap owns its ground,
+   so it takes the ground step (the statusbar
+   precedent, 13545). The face is locked
+   !important at pass3.css:439, so the steps
+   carry !important at higher specificity (the
+   pass-989 pattern, the detail door's ground
+   at 1141). Steps warm the sheet to
+   rgb(248,235,200) as the band wakes: luminance
+   travel 0.0492. Clock restated with
+   background-color on 16384's shape, its
+   computed union rewritten in full. The scrap
+   already sits on the RM kill list. */
+body.t-gloss .era-medieval .scrap{transition:transform .3s ease,box-shadow .3s ease,filter .3s ease,border-color .3s ease,background-color .3s ease}
+body.t-gloss .era-medieval:hover .scrap:not(:hover){background-color:rgb(248,235,200)!important}
+
+/* ===== PASS 1354 — the parchment warms further at the band press =====
+   Pass 1353's press step: rgb(252,241,211) while
+   the hand is down on the band (rung travel
+   0.0415 over the same sheet), on 1316's shape
+   with both scrap guards. The scrap heading's
+   filter and the scrap lines' filter die this
+   batch as judgment kills in the log (the
+   heading's brightness would cancel its own
+   taken ink darkening; the lines' filter would
+   compound over their stamp children). */
+body.t-gloss .era-medieval:active .scrap:not(:hover):not(:active){background-color:rgb(252,241,211)!important}
+
+/* ===== PASS 1355 — the entry lines open on band hover =====
+   Batch 68 census take. Diag68 holds the entry
+   lines' letter-spacing at normal through both
+   band states while their ink, glow and breath
+   pairs stepped (1045/1046 the breath);
+   probe68e proves the lines' own text seat
+   (their own words, no children). A leaf text
+   line takes the tracking step in the pane
+   register (the pane titles open .2px a rung):
+   .2px as the band wakes, on 1045's shapes —
+   the device held out, the entry held out, the
+   cta line excluded in the selector. Clock
+   restated with letter-spacing .18s added on
+   12484's shape, its computed union rewritten
+   in full. The lines already sit on the RM
+   kill list. */
+body.t-gloss .era-fallout .pip-entry p{transition:color .15s ease,text-shadow .15s ease,filter .15s ease,letter-spacing .18s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) p:not(.pip-entry-cta){letter-spacing:.2px}
+
+/* ===== PASS 1356 — the entry lines open further at the band press =====
+   Pass 1355's press step: .35px while the hand
+   is down on the band, on 1046's shape with
+   the entry's :not(:active) counted on both
+   rungs before writing. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) p:not(.pip-entry-cta){letter-spacing:.35px}
+
+/* ===== PASS 1357 — the reroll lifts on band hover =====
+   Batch 68 census take. Diag68 + probe68f: the
+   reroll's box-shadow reads none through both
+   gloss band states while its saturate and
+   tracking pairs stepped (646's tracking,
+   batch 49's saturate); probe68f's centre-point
+   read proves its own hover and press own rich
+   shadows, so the band rungs carry the
+   :not(:hover) / :not(:active) guards and paint
+   only while the button itself is untouched —
+   the yellow buttons' idiom. Steps give it a
+   soft lift shade in its own shadow's register
+   (rgba(10,50,90)): 0 10px 20px at .28 as the
+   band wakes, composite travel 0.0433 over the
+   scene's base tone rgb(11,110,194). No clock
+   restate: 7020's clock already carries
+   box-shadow. The button already sits on the
+   RM kill list. */
+body.t-gloss .era-gloss:hover .cta-row .reroll:not(:hover){box-shadow:0 10px 20px rgba(10,50,90,.28)}
+
+/* ===== PASS 1358 — the reroll settles at the band press =====
+   Pass 1357's press step: the shade tightens to
+   0 4px 10px at .34 while the hand is down on
+   the band (total travel 0.0511 over the same
+   base tone), on the press shape with both
+   guards counted. */
+body.t-gloss .era-gloss:active .cta-row .reroll:not(:hover):not(:active){box-shadow:0 4px 10px rgba(10,50,90,.34)}
+
+/* ===== PASS 1359 — the unchosen tabs' labels catch the light on band hover =====
+   Batch 68 census take, the chosen tab's
+   counterpart. Probe68b's enumeration: the
+   unchosen tabs carry no text-shadow at rest
+   or at their own hover/press (their dark ink
+   #111 on the Luna face, pass3.css:418/769),
+   and diag68 holds the channel flat through
+   both band states while their inset light
+   pair (10781/10792) stepped the box. The glyph
+   takes the same Luna light: 0 1px 0 white at
+   .55 as the band wakes — composite travel
+   0.036 over the face gradient's lightest stop
+   rgb(248,248,248) and 0.1267 over its darker
+   stop rgb(214,228,247), the shadow painting
+   across both. No clock restate: 1351's restate
+   on the shared tabs shape already carries
+   text-shadow. The tabs already sit on the RM
+   kill list. Guards counted on both rungs
+   before writing. */
+body.t-gloss .era-xp:hover .tab:not(.pl-chosen):not(:hover){text-shadow:0 1px 0 rgba(255,255,255,.55)}
+
+/* ===== PASS 1360 — the unchosen tabs' labels catch more light at the band press =====
+   Pass 1359's press step: white at .75 while
+   the hand is down on the band, on 10792's
+   shape with both tab guards. Batch 68 closes:
+   ten pairs land (the cycling dots' light and
+   shade, the caption buttons' sheen, the chosen
+   row's ring, the statusbar's rule, both tab
+   shades, the parchment's warmth, the entry
+   lines' tracking, the reroll's lift); the
+   queue's remaining leaf flats close as
+   judgment kills and discipline closures in
+   the log (the scrap heading's and lines'
+   filters, the brutal figures' filters, the
+   selected cell children's filters, the
+   blink's filter re-proven, the readout head's
+   filter kill re-asserted, and the leaf
+   box-shadows of the statusbar children, the
+   teletext line children, the pane titles, the
+   section notes and their kin), each on its
+   own mechanism read. */
+body.t-gloss .era-xp:active .tab:not(.pl-chosen):not(:hover):not(:active){text-shadow:0 1px 0 rgba(255,255,255,.75)}
