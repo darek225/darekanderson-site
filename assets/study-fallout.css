@@ -98,18 +98,37 @@ body.t-textbook .page{
   margin-top:16px; margin-bottom:20px;
   padding:30px 40px 38px;
 }
-body.t-textbook .page::before{ /* atom orbit, top-right margin */
-  content:""; position:absolute; top:6px; right:14px; z-index:0;
+body.t-textbook .page::before{ /* atom orbit: LAYOUT FIX 2026-12-05 (D3) —
+  was top:6 right:14 inside the sheet, where the binder strip (z-index 1)
+  amputated its lower-left quadrant at rest. Now centred on the sheet's
+  top-right corner like a corner seal: over the frame line and the empty
+  paper margin only, clear of the strip (its left edge starts 2px past
+  the strip's right edge; its top sits 3px inside the viewport at rest).
+  Hidden at <=1100px (below). */
+  content:""; position:absolute; top:-40px; right:-56px; z-index:0;
   width:96px; height:96px; pointer-events:none; opacity:.55;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%231d4e89' stroke-width='2'%3E%3Ccircle cx='50' cy='50' r='7'/%3E%3Cellipse cx='50' cy='50' rx='44' ry='17'/%3E%3Cellipse cx='50' cy='50' rx='44' ry='17' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='44' ry='17' transform='rotate(120 50 50)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;
 }
-body.t-textbook .page::after{ /* starburst, left margin beside the unit (M7) */
-  content:""; position:absolute; left:-8px; bottom:230px; z-index:0;
+body.t-textbook .page::after{ /* starburst, left margin beside the unit (M7).
+  LAYOUT FIX 2026-12-05 (D4): was left:-8 bottom:230, where the contact
+  plate (z-index 1) amputated most of it and the rest poked off the
+  sheet's edge. Now hung on the sheet's left edge beside the bezel
+  (top:460): half on the body ground, half on the paper margin, its
+  right tip reaching 52px in, clear of the bezel (66px in). */
+  content:""; position:absolute; left:-52px; top:460px; z-index:0;
   width:104px; height:104px; pointer-events:none; opacity:.5;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%231d4e89' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M50 6v16M50 78v16M6 50h16M78 50h16M19 19l11 11M70 70l11 11M81 19L70 30M30 70L19 81'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='9' fill='none' stroke='%231d4e89' stroke-width='2.5'/%3E%3C/svg%3E") center/contain no-repeat;
   animation:fm-spin 120s linear infinite;
 }
 @keyframes fm-spin{from{transform:rotate(0deg)} to{transform:rotate(360deg)}}
+/* LAYOUT FIX 2026-12-05 (D3/D4): below 1100px the sheet nearly fills the
+   viewport, so there is no body ground to hold the page ornaments and
+   any bleed off the frame reads as clipping. Both off; the plate's own
+   starburst (D5) carries the motif on small screens. */
+@media (max-width:1100px){
+  body.t-textbook .page::before,
+  body.t-textbook .page::after{display:none}
+}
 
 /* ---------- top nav: the binder strip ---------- */
 body.t-textbook .site-nav{
@@ -120,6 +139,16 @@ body.t-textbook .site-nav{
   padding:10px 44px; margin:0 0 4px;
   display:flex; align-items:center; gap:10px 22px; flex-wrap:wrap;
 }
+/* LAYOUT FIX 2026-12-05 (D1): pass3.css:314 forces .site-nav to
+   position:sticky !important sitewide. On this printed sheet the stuck
+   strip slides over the terminal and amputates the open entry's head
+   (the RETURN key, the entry kicker, the top of the entry title, the
+   top of FIG. 1) at every width, worst on phones where the strip wraps
+   to 162px tall. The strip is sheet furniture here, not a floating
+   header: the terminal carries its own CONTENTS and RETURN keys.
+   Un-stuck in the page layer only (!important at higher specificity
+   than pass3's body .site-nav). */
+body.t-textbook .site-nav{position:relative!important; top:auto!important}
 body.t-textbook .site-nav::before,
 body.t-textbook .site-nav::after{ /* rivets */
   content:""; position:absolute; top:50%; width:11px; height:11px; margin-top:-5.5px;
@@ -222,8 +251,15 @@ body.t-textbook .unit .chapter-title{
   color:var(--fm-caseink); border-bottom:0; padding-bottom:0; margin:0;
   text-shadow:0 1px 0 rgba(255,255,255,.42),0 -1px 1px rgba(0,0,0,.28);
 }
-body.t-textbook .unit .opener::after{ /* the script decal: the page's own title */
-  content:"From the Study"; position:absolute; right:20px; bottom:2px;
+body.t-textbook .unit .opener::after{ /* the script decal: the page's own title.
+  LAYOUT FIX 2026-12-05 (D2): the decal used to sit at bottom:2, in the
+  same band as the .double-rule dimension bar below the gloss, and the
+  bar's right end ran into the script at every width >=481px (measured
+  overlap up to ~128px at narrow widths, ~10px at desktop). That bar
+  beside "From the Study" was this collision. The decal now signs the
+  plate's top-right corner, beside the centred kicker, a band nothing
+  else occupies; the rule keeps its full 520px as designed. */
+  content:"From the Study"; position:absolute; right:20px; top:12px;
   font-family:'Yellowtail',cursive; font-size:29px; color:var(--fm-stamp);
   transform:rotate(-4deg); opacity:.85; pointer-events:none;
 }
@@ -705,11 +741,17 @@ body.t-textbook .ch-contact{
   background-color:var(--fm-vault); border-radius:18px!important;
   box-shadow:0 18px 40px rgba(29,78,137,.35)!important;
   padding:28px 34px 0; color:var(--fm-cream);
+  /* LAYOUT FIX 2026-12-05 (D5): the starburst layer used to sit at the
+     plate's top-left, directly behind the CONTACT kicker and the title's
+     first glyphs. It now sits at the plate's top-right corner, a zone no
+     plate content occupies (the opener is left-aligned, the list caps at
+     640px). The atom layer that sat at bottom-right is removed: it
+     crowded the X row's leader at desktop widths and sat on the SHARE
+     button and foot-nav tabs at phone widths. One ornament, clear air. */
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%23f3e9d2' stroke-width='3' stroke-linecap='round' opacity='.55'%3E%3Cpath d='M50 6v16M50 78v16M6 50h16M78 50h16M19 19l11 11M70 70l11 11M81 19L70 30M30 70L19 81'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='9' fill='none' stroke='%23f3e9d2' stroke-width='2.5' opacity='.55'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23f3e9d2' stroke-width='2' opacity='.5'%3E%3Ccircle cx='50' cy='50' r='7'/%3E%3Cellipse cx='50' cy='50' rx='44' ry='17'/%3E%3Cellipse cx='50' cy='50' rx='44' ry='17' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='44' ry='17' transform='rotate(120 50 50)'/%3E%3C/g%3E%3C/svg%3E");
-  background-size:92px 92px,96px 96px;
-  background-position:left 10px top 10px,right 12px bottom 12px;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%23f3e9d2' stroke-width='3' stroke-linecap='round' opacity='.55'%3E%3Cpath d='M50 6v16M50 78v16M6 50h16M78 50h16M19 19l11 11M70 70l11 11M81 19L70 30M30 70L19 81'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='9' fill='none' stroke='%23f3e9d2' stroke-width='2.5' opacity='.55'/%3E%3C/svg%3E");
+  background-size:92px 92px;
+  background-position:right 12px top 10px;
   background-repeat:no-repeat;
 }
 body.t-textbook .ch-contact::before,
@@ -809,6 +851,14 @@ body.t-textbook .foot-nav a:hover{background:var(--fm-cream)}
   body.t-textbook .grille{display:none}
   body.t-textbook .site-nav{padding:10px 36px}
   body.t-textbook .nav-links{margin-left:0}
+}
+/* LAYOUT FIX 2026-12-05 (D2, narrow band): with the decal signing the
+   opener's top-right corner, the only band where it could reach the
+   centred kicker row is ~481-560px (opener content under ~470px wide).
+   The decal retires there instead of crowding the kicker; it already
+   retired at <=480px below. */
+@media (max-width:560px){
+  body.t-textbook .unit .opener::after{display:none}
 }
 @media (max-width:480px){
   body.t-textbook .page{padding:18px 10px 24px; margin-top:10px}
