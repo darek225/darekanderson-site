@@ -18970,3 +18970,266 @@ body.t-gloss .era-fallout:hover .pip-pane-title{word-spacing:.3px}
    transform is the settle's end state; the
    ah-scroll — hero territory, clicks only). */
 body.t-gloss .era-fallout:active .pip-pane-title{word-spacing:.6px}
+
+/* ===== PASS 1501 — the screed copy's words open on band hover =====
+   Batch 76 census take (queue item 3):
+   probe76 held the screed body paragraph's
+   word-spacing at 0px through rest, band
+   hover and band press, beside its stepping
+   letter-spacing pair (8254's family —
+   .3px to .55px on the same shapes; the
+   tie check is the batch-75 precedent: both
+   text channels step on the same shapes
+   and the clock is restated with both).
+   A .3px opening as the band wakes, on
+   8255's hover shape. Clock restated with
+   word-spacing .18s on 12579's shape, its
+   computed union rewritten in full. The
+   paragraph already sits on the RM kill
+   list. */
+body.t-gloss .era-news .screed p:nth-of-type(2){transition:color .15s ease,letter-spacing .18s ease,text-shadow .18s ease,filter .18s ease,word-spacing .18s ease}
+body.t-gloss .era-news:hover .screed p:nth-of-type(2){word-spacing:.3px}
+
+/* ===== PASS 1502 — the screed copy's words open further at the band press =====
+   Pass 1501's press step: word-spacing .6px
+   while the hand is down on the band, on
+   8261's press shape. */
+body.t-gloss .era-news:active .screed p:nth-of-type(2){word-spacing:.6px}
+
+/* ===== PASS 1503 — the scrap copy's words open on band hover =====
+   Batch 76 census take: probe76 held the
+   scrap paragraphs' word-spacing at 0px in
+   every state, beside their stepping
+   letter-spacing pair (899/900 — .2px to
+   .35px on the same :not(.entry-no)
+   shapes). The entry-no keeps its own
+   ladder, excluded as the letter-spacing
+   pair excludes it. A .3px opening as the
+   band wakes, on 899's hover shape. Two
+   winning clocks are restated with
+   word-spacing, on the pass-1497
+   precedent: the plain .scrap p clock
+   (7098's shape, the winner on the stamp
+   line) and the p:last-of-type clock
+   (4962's shape, the winner on the body
+   line — color-only today, so its
+   letter-spacing step stays instant
+   there, unchanged). Both lines already
+   sit on the RM kill list. */
+body.t-gloss .era-medieval .scrap p{transition:color .15s ease,text-shadow .2s ease,letter-spacing .18s ease,word-spacing .18s ease}
+body.t-gloss .era-medieval .scrap p:last-of-type{transition:color .15s ease,word-spacing .18s ease}
+body.t-gloss .era-medieval:hover .scrap p:not(.entry-no){word-spacing:.3px}
+
+/* ===== PASS 1504 — the scrap copy's words open further at the band press =====
+   Pass 1503's press step: word-spacing .6px
+   while the hand is down on the band, on
+   900's press shape. */
+body.t-gloss .era-medieval:active .scrap p:not(.entry-no){word-spacing:.6px}
+
+/* ===== PASS 1505 — the card line's words open on band hover =====
+   Batch 76 census take: probe76 held the
+   xp card .line's word-spacing at 0px in
+   every state, beside its stepping
+   letter-spacing pair (7881/7887 — .2px to
+   .25px on the same card-unhovered band
+   shapes). A .3px opening as the band
+   wakes, on 7881's shape. (Its ground
+   family and transform stand under their
+   own closures — word-spacing is a text
+   channel and reopens neither.) Clock
+   restated with word-spacing .18s on
+   7264's shape. The line already sits on
+   the RM kill list. */
+body.t-gloss .era-xp .card .line{transition:color .18s ease,text-shadow .18s ease,letter-spacing .18s ease,word-spacing .18s ease}
+body.t-gloss .era-xp:hover .card:not(:hover) .line{word-spacing:.3px}
+
+/* ===== PASS 1506 — the card line's words open further at the band press =====
+   Pass 1505's press step: word-spacing .6px
+   while the hand is down on the band, on
+   7887's press shape. */
+body.t-gloss .era-xp:active .card:not(:hover) .line{word-spacing:.6px}
+
+/* ===== PASS 1507 — the readout text's words open on band hover =====
+   Batch 76 census take: probe76 held the
+   pip readout text's word-spacing at 0px
+   in every state on the device-unhovered
+   band reads. Its letter-spacing steps
+   beside it by inheritance from the
+   readout box's own band pair (8548/8554 —
+   .3px to .55px); the word-spacing pair
+   lands on the text itself, on the shape
+   of its own colour/filter/shadow band
+   pairs (8638's shape). (Its ground was
+   killed batch 59 — a text channel
+   reopens no ground.) Clock restated
+   with word-spacing .15s on 12438's
+   shape. The text already sits on the RM
+   kill list. */
+body.t-gloss .era-fallout .pip-readout-text{transition:color .15s ease,text-shadow .15s ease,filter .15s ease,word-spacing .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-readout-text{word-spacing:.3px}
+
+/* ===== PASS 1508 — the readout text's words open further at the band press =====
+   Pass 1507's press step: word-spacing .6px
+   while the hand is down on the band, on
+   8645's press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-readout-text{word-spacing:.6px}
+
+/* ===== PASS 1509 — the tank hint's words open on band hover =====
+   Batch 76 census take: probe76 held the
+   tank hint's word-spacing at 0px in every
+   state on the wrap-unhovered band reads,
+   beside its stepping letter-spacing pair
+   (10057/10063 — .55px to .7px on the same
+   shapes). Six words at 12.5px; a .3px
+   opening as the band wakes, on 10057's
+   shape. (Its text-shadow ground stays
+   closed batch 53, its box-shadow kill
+   stays scoped to wrap-engaged states,
+   and its transform stays a batch-73
+   double-move kill — a text channel
+   reopens none of them.) Clock restated
+   with word-spacing .3s on 15130's shape,
+   its computed union rewritten in full.
+   The hint already sits on the RM kill
+   list. */
+.tank-hint{transition:background .3s ease,border-color .45s ease,color .3s ease,opacity .3s ease,letter-spacing .3s ease,filter .3s ease,box-shadow .3s ease,word-spacing .3s ease}
+body.t-gloss .era-aero:hover .tank-wrap:not(:hover) .tank-hint{word-spacing:.3px}
+
+/* ===== PASS 1510 — the tank hint's words open further at the band press =====
+   Pass 1509's press step: word-spacing .6px
+   while the hand is down on the band, on
+   10063's press shape. */
+body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active) .tank-hint{word-spacing:.6px}
+
+/* ===== PASS 1511 — the row name's words open on band hover =====
+   Batch 76 census take: probe76 held the
+   pip row name's word-spacing at 0px in
+   every state, beside its stepping
+   letter-spacing pair (9426/9434 — .8px
+   to 1px on the same device-unhovered
+   shapes). A .3px opening as the band
+   wakes, on 9426's shape. (Its ink is a
+   batch-64 floor kill and its ground a
+   batch-59 kill — a text channel reopens
+   neither.) Clock restated with
+   word-spacing .15s on 12196's shape.
+   The name already sits on the RM kill
+   list. */
+body.t-gloss .era-fallout .pip-row-name{transition:letter-spacing .15s ease,text-shadow .15s ease,filter .15s ease,word-spacing .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-row-name{word-spacing:.3px}
+
+/* ===== PASS 1512 — the row name's words open further at the band press =====
+   Pass 1511's press step: word-spacing .6px
+   while the hand is down on the band, on
+   9434's press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-row-name{word-spacing:.6px}
+
+/* ===== PASS 1513 — the row number's words open on band hover =====
+   Batch 76 census take: probe76 held the
+   pip row number's word-spacing at 0px in
+   every state, beside its stepping
+   letter-spacing pair (13564/13571 —
+   1.15px to 1.3px on the same
+   row-unhovered shapes). DOOR I/II/III —
+   two words, one gap, the pane-title
+   precedent at 1499/1500. A .3px opening
+   as the band wakes, on 13564's shape.
+   (Its ink is a batch-64 floor kill — a
+   text channel reopens no ink.) Clock
+   restated with word-spacing .15s on
+   12171's shape. The number already sits
+   on the RM kill list. */
+body.t-gloss .era-fallout .pip-row-no{transition:text-shadow .15s ease,letter-spacing .15s ease,filter .15s ease,word-spacing .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-row:not(:hover) .pip-row-no{word-spacing:.3px}
+
+/* ===== PASS 1514 — the row number's words open further at the band press =====
+   Pass 1513's press step: word-spacing .6px
+   while the hand is down on the band, on
+   13571's press shape with both row
+   guards counted. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-row:not(:hover):not(:active) .pip-row-no{word-spacing:.6px}
+
+/* ===== PASS 1515 — the session row's words open on band hover =====
+   Batch 76 census take: probe76 held the
+   pip session row's word-spacing at 0px
+   in every state on the visible DATA-pane
+   instance, beside its stepping
+   letter-spacing pair (17367/17373 —
+   1.15px to 1.3px on the same
+   row-unhovered shapes). A .3px opening
+   as the band wakes, on 17367's shape.
+   (Its box-shadow sits under batch 69's
+   discipline closure and its transform
+   under batch 74's — a text channel
+   reopens neither.) Clock restated with
+   word-spacing .18s on 17366's shape.
+   The row already sits on the RM kill
+   list. */
+body.t-gloss .era-fallout .pip-session-row{transition:background-color .12s steps(2,end),color .15s ease,text-shadow .15s ease,filter .15s ease,letter-spacing .18s ease,word-spacing .18s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-session-row:not(:hover){word-spacing:.3px}
+
+/* ===== PASS 1516 — the session row's words open further at the band press =====
+   Pass 1515's press step: word-spacing .6px
+   while the hand is down on the band, on
+   17373's press shape with both row
+   guards counted. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-session-row:not(:hover):not(:active){word-spacing:.6px}
+
+/* ===== PASS 1517 — the entry head's words open on band hover =====
+   Batch 76 census take: probe76 held the
+   pip entry head's word-spacing at 0px in
+   every state, beside its stepping
+   letter-spacing pair (13782/13790 —
+   1.15px to 1.3px on the same
+   entry-unhovered shapes); probe76b
+   placed the heads in the DATA pane's
+   door log, and the after-proof reads
+   the visible instance there. A .3px
+   opening as the band wakes, on 13782's
+   shape. Clock restated with word-spacing
+   .18s on 15793's shape, its computed
+   union rewritten in full. The head
+   already sits on the RM kill list. */
+body.t-gloss .era-fallout .pip-entry-head{transition:text-shadow .15s ease,letter-spacing .18s ease,filter .15s ease,background-color .15s ease,color .15s ease,word-spacing .18s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) .pip-entry-head{word-spacing:.3px}
+
+/* ===== PASS 1518 — the entry head's words open further at the band press =====
+   Pass 1517's press step: word-spacing .6px
+   while the hand is down on the band, on
+   13790's press shape with both entry
+   guards counted. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) .pip-entry-head{word-spacing:.6px}
+
+/* ===== PASS 1519 — the card name's words open on band hover =====
+   Batch 76 census take: probe76 held the
+   xp card name's word-spacing at 0px in
+   every state, beside its stepping
+   letter-spacing pair (7917/7923 — .55px
+   to .7px on the same card-unhovered band
+   shapes). Two to three words in the
+   title bar; a .3px opening as the band
+   wakes, on 7917's shape. (Its ground was
+   killed batch 60 and its ink is a
+   batch-65 floor kill — a text channel
+   reopens neither.) Clock restated with
+   word-spacing .18s on 17851's shape, its
+   computed union rewritten in full. The
+   name already sits on the RM kill list. */
+body.t-gloss .era-xp .card .xp-name{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,box-shadow .18s ease,word-spacing .18s ease}
+body.t-gloss .era-xp:hover .card:not(:hover) .xp-name{word-spacing:.3px}
+
+/* ===== PASS 1520 — the card name's words open further at the band press =====
+   Pass 1519's press step: word-spacing .6px
+   while the hand is down on the band, on
+   7923's press shape. Batch 76 closes:
+   ten word-spacing pairs land on queue
+   item 3's channel (the screed copy, the
+   scrap copy, the card line, the readout
+   text, the tank hint, the row name, the
+   row number, the session row, the entry
+   head, the card name); queue items 1, 2
+   and 4 stay census-only, the prompt
+   closes on the no-space mechanism and
+   the colophon on the zero-instance
+   enumeration in the batch section. */
+body.t-gloss .era-xp:active .card:not(:hover) .xp-name{word-spacing:.6px}
