@@ -54,4 +54,5 @@ Standing ledger unchanged: machines rows + medieval scraps focus families owner-
 
 ## Ship record
 
-- Pending: filled in after the merge + live proof, in the report commit on main's history (same pattern as batch 62).
+- Code + harness + log + report: `7a62536` (branch polish-loop). Merge to main via a clean detached worktree under `~/workspace/polish-b63/merge-wt` (merge commit `592e531`, based on origin/main `1264db2`, verified by ls-remote before building the merge — the local main ref was not used). The main checkout's uncommitted files, the unstaged `work/wildclash.html` modification, and this worktree's pre-existing `work95-captures/*.png` modifications were never touched. All commits authored darek225.
+- Live proof: production `assets/polish-loop.css` returned sha256 `5dfef85c…`, byte-identical to the shipped file; home 200. Poll 0 still served batch 62's bytes; poll cycle 1 served batch 63's — no re-trigger commits were needed. Deploy inspection from the VM remains unavailable (stored Vercel CLI token invalid); production bytes are the verification, per the standing rule.
