@@ -39335,3 +39335,499 @@ names itself for any of the four.
       sweeps, press feel, the swap
       flash's feel on a real click,
       live deck behaviour.
+
+## Batch 90 — passes 1781–1800
+
+Queue item 1 (pip-tab own-state filter)
+stayed census/judgment only: after90's
+control holds the tab's filter at none
+through rest, hover and press on the
+device-unhovered read; batch 54's census
+stands, re-asserted batches 68–90; the
+pass-366 layering stays the device
+owner's call — no pair written, none
+priced.
+
+Queue item 2 (the fallout device frame
+and tabs rule) stayed census/judgment
+only on its own channel: after90's
+true-rest census records the device at
+3px solid rgb(58,95,58) and the tabs'
+bottom rule at 2px solid rgb(58,95,58),
+constant — the colour is not priced and
+not closed without an owner ruling.
+
+Queue item 3 (the font-size channel's
+priced remainder) resolves in census
+order. The source sec-note, priced
+batch 89 on probe89f (glyph +2px, line
+count unchanged, head height unchanged),
+takes the first pair at 1781/1782.
+probe90 then sims every remaining
+census family before drafting, with
+probe90b's first-character and
+family-wide re-reads on the boundary
+cases and probe90c's family-wide
+container reads. The other four bands'
+sec-notes (xp, news, medieval, fallout —
+each rest 13px, each glyph exactly
++2px, line count unchanged, sec-head
+height unchanged, family-wide confirmed
+on probe90c) take four pairs at
+1783–1790. The readout name (rest
+12px; glyph +2px, line count unchanged,
+readout height unchanged on the
+instance read — the instance-scoped
+proof shape that priced the values at
+1775/1776) takes a pair at 1791/1792.
+The statusbar cells (rest 13px; every
+cell's glyph +2px, line counts
+unchanged; probe90d re-proved fit at
+the press step on the batch-79 device
+proof shape — family-wide +2px with
+device scrollHeight equal to
+clientHeight and scroll width equal to
+client width, nothing clipped) take a
+pair at 1793/1794. The foot badges
+(rest 12px; glyph +2px, line count
+unchanged, no sibling displaced — the
+badges are the term's terminal row and
+the growth is the badge's own line box,
++3.1px through its auto-height seat,
+the tank hint's 1779 box-growth
+precedent read at its seat) take a pair
+at 1795/1796. The counter labels (rest
+12px; glyph +2px, line count unchanged,
+no sibling displaced — the label is its
+cell's terminal line, growth +1.1px
+through the strip's auto-height seat on
+probe90b's family-wide read) take a
+pair at 1797/1798. The log entry lines
+(rest 15px; glyph +2px, line count
+unchanged, pip-log height unchanged,
+device fit re-proved on probe90d on
+the batch-79 proof shape that priced
+this family's leading at 1569/1570)
+take the last pair at 1799/1800. THE
+FONT-SIZE CHANNEL IS EXHAUSTED here —
+every remaining census family closes
+on its own probe90–90c simulation:
+the door body copy (glyph shortfall:
+the first glyph grows +1px only at
+the +2px press step on probe90b's
+first-character read, both instances,
+with the door growing +7.1px); the
+scrap copy (wrap: the second
+instance re-wraps 2 to 3 lines at the
+press step on probe90b's family-wide
+read, the scraps growing +36.6px);
+the term paragraph (sibling
+displacement: the link list below
+moves +7.1px at the press step); the
+screed headline (glyph overshoot:
++3px at the press step on probe90b's
+first-character read, 30px type); the
+study entry lines — the medieval
+entry-no (glyph +2.1px off-step and
+its growth displaces the h3 below by
++3.1px), the scrap h3 (glyph +4.1px
+overshoot), the stamp line (glyph
++0px — its height is set by the
+inline stamps, the batch-79
+mechanism); and the card h3 of
+probe89e's wider census (glyph +3px
+overshoot). All ten takes sat flat at
+rest on probe90d's band series; no new
+clocks were created, so no new RM
+standalone rules were needed — all ten
+targets already sit on the kill list
+(sec-notes, readout name, badge,
+counter label and entry lines by
+main-block entries, the statusbar
+cells by their subclass entries), and
+after90's RM section asserts all ten
+on the exact elements.
+
+Queue item 4 (the fixed chrome's
+own-state geometry) stayed census/
+judgment only: after90's census reads
+the hire-pill, to-top, p3-orbit and
+cmdk-trigger at rest; no band seat
+names itself for any of the four.
+
+### Passes 1781–1800 (one line each)
+
+- 1781/1782 — source sec-note
+  font-size 13px → 14px / 15px.
+- 1783/1784 — xp sec-note font-size
+  13px → 14px / 15px.
+- 1785/1786 — news sec-note font-size
+  13px → 14px / 15px.
+- 1787/1788 — medieval sec-note
+  font-size 13px → 14px / 15px.
+- 1789/1790 — fallout sec-note
+  font-size 13px → 14px / 15px.
+- 1791/1792 — readout name font-size
+  12px → 13px / 14px.
+- 1793/1794 — statusbar cell
+  font-size 13px → 14px / 15px
+  (device-held-out shapes).
+- 1795/1796 — foot badge font-size
+  12px → 13px / 14px.
+- 1797/1798 — counter label
+  font-size 12px → 13px / 14px.
+- 1799/1800 — log entry line
+  font-size 15px → 16px / 17px
+  (device-held-out, entry-held-out
+  shapes). Batch 90 closes here.
+
+## Continuation state — after batch 90
+
+- Next pass number: 1801.
+
+- Standing proof methods: all prior
+  methods carry forward unchanged,
+  including the batch-89 font-size
+  pricing rule. Batch 90 adds two
+  records: (1) THE TERMINAL-SEAT
+  READING of the font-size rule — a
+  press step whose growth is confined
+  to the leaf's own line box at a
+  terminal seat (no sibling displaced,
+  nothing clipped) prices on the
+  glyph/line-count reads with the
+  seat's auto-height growth recorded
+  in the pass comment (the foot
+  badges and counter labels here; the
+  tank hint's box growth at 1779 is
+  the precedent); a step that
+  DISPLACES a sibling (the term
+  paragraph, the entry-no) or wraps
+  (the scrap copy) or misses the
+  glyph step in either direction
+  (the door body's +1px shortfall,
+  the screed headline's and card
+  h3's +3px overshoot, the stamp
+  line's +0px) closes. (2) The
+  device-bound families price on the
+  batch-79 device proof shape
+  re-proven at the press step
+  (family-wide injection, scroll
+  height equal to client height,
+  nothing clipped) — applied to the
+  statusbar cells and the log entry
+  lines here.
+
+- New kills, closures and records
+  ledgered batch 90: the FONT-SIZE
+  CHANNEL IS EXHAUSTED (its priced
+  remainder taken at 1781–1800: the
+  five sec-notes, the readout name,
+  the statusbar cells, the foot
+  badges, the counter labels, the
+  log entry lines; the card lines
+  and screed paragraphs closed batch
+  89, and the door body copy, scrap
+  copy, term paragraph, screed
+  headline, study entry lines and
+  card h3 closed here, each on its
+  own probe90–90c simulation).
+  Census-only records — the pip-tab
+  filter (item 1), the device frame
+  and tabs rule colour at true rest
+  (item 2), the fixed chrome's
+  own-state geometry (item 4), the
+  w95-ico inset shadow and white
+  ground (item 6). All kills are
+  asserted as controls in after90
+  and carry standing negative checks
+  in the harness where a check shape
+  exists.
+
+- Batch 91 candidate queue, ranked:
+
+  1. The pip-tab own-state filter —
+     still the device owner's item
+     (pass-366 territory), census/
+     judgment only unless the owner
+     rules; batch 54's census stands,
+     re-asserted batches 68–90. Do
+     not price as a band pair.
+
+  2. The fallout device family's
+     frame and tabs rule COLOUR —
+     recorded at true rest batches
+     68–90 (device 3px solid
+     rgb(58,95,58); tabs 2px bottom
+     rule rgb(58,95,58)): census/
+     judgment only, no pricing
+     without an owner ruling.
+
+  3. Census/judgment items only.
+     The font-size channel closed
+     batch 90 as the last enumerated
+     channel: behind it no further
+     channel is enumerated, and a
+     new channel opens only on an
+     enumerated census (a batch-91
+     census would first have to name
+     a channel, enumerate its leaf
+     families and price each against
+     the full kill ledger before any
+     pair is drafted). The hero
+     lines and the gloss band's
+     plate lines stay behind the
+     hero fence, census-only forever,
+     on every channel.
+
+  4. The fixed chrome's own-state
+     geometry (hire-pill, to-top,
+     p3-orbit, cmdk-trigger) —
+     census/judgment only unless a
+     seat mechanism names itself.
+     The p3-orbit's spinning svg is
+     animation-owned (p3-spin); the
+     kit marquee track is
+     animation-owned shared chrome
+     (w2-marquee) with no band seat —
+     both stay out of the pair system.
+
+  5. The pip-detail and pip-log
+     boxes' transforms — closed batch
+     73 as groundless containers in
+     the log's ledger; re-open only
+     on mechanism-overturning
+     evidence. (The pip pane's
+     geometry joined them batch 75.)
+
+  6. The w95-ico's inset box-shadow
+     and white background — census
+     only under the doors closure
+     (batches 68–90 controls stand).
+     (Its geometry closed batch 75 as
+     a double-move descendant.)
+
+  7. Machines/scrap focus families —
+     still owner-gated, ledgered
+     specs stand.
+
+  8. Pass 287 — tagline-gated.
+
+  9. Dead-selector cleanup with the
+     sheets' owners (web2:451
+     excluded — alive).
+
+  10. study.html retag — the study
+      lane's.
+
+  11. The era-doors .no bar and door
+      cards' headings stay closed
+      territory for the sheen/glow
+      family while the sheen fix
+      stands; the .no filter breath
+      stays unpriced under the same
+      closure. (The doors body lines'
+      word-spacing pair at 1559/1560,
+      its line-height pair at
+      1577/1578 and its text-indent
+      closure batch 81, the door
+      headings' word-spacing pair at
+      1563/1564, and the detail door
+      headings' line-height pair at
+      1585/1586 and text-indent pair
+      at 1605/1606 are text channels
+      on their own lines, outside the
+      closure's named scope — the
+      closure stands untouched. The
+      door .no bar's gap axes closed
+      batch 89 on the no-effect
+      mechanism — the layout channel
+      on its own seat, likewise
+      outside the closure's scope.
+      The door body copy's font-size
+      closed batch 90 on the
+      glyph-shortfall mechanism — the
+      font-size channel on its own
+      seat, likewise outside the
+      closure's scope.)
+
+  12. The Pip-Boy tab press layering
+      (pass 366 vs pipboy.css load
+      order) — the device owner's
+      call, ledgered since batch 24.
+
+  13. The burst stays dead while
+      xmb-ui.css:136 stands (revival
+      is the xmb lane's ruling).
+
+  14. The hero plates stay closed
+      (batch 74 enumeration
+      settlement); hero hover stays
+      deleted by Darek's order —
+      clicks only, no cursor-driven
+      hero behaviour of any kind.
+
+  15. The medieval .btn own-press
+      item stays closed as
+      rig-unprovable.
+
+  16. The tank-frame border press
+      rung stays CLOSED (killed
+      batches 44 and 48).
+
+  17. The fallout door filter stays
+      CLOSED (killed batch 49,
+      re-proven batches 52, 53, 54).
+
+  18. The tank-hint text-shadow
+      ground stays CLOSED (killed
+      batch 53). (Its font-size pair
+      at 1779/1780 is a text channel
+      on the wrap-unhovered band
+      shapes — the closure stands
+      untouched.)
+
+  19. The hero h1 text-shadow hover
+      rung stays CLOSED (killed
+      batch 55 on pass 664's
+      mechanism).
+
+  20. The door h3 text-shadow band
+      rung stays CLOSED (killed
+      batch 56).
+
+  21. Batch 57's closures stand: the
+      door buttons' text-shadow band
+      rung (scope settled batch 62),
+      the tank-glass box-shadow, the
+      source readout filter.
+
+  22. Batch 58's judgment kills
+      stand, AT THEIR READ SCOPE.
+
+  23. Batch 59's kills stand.
+
+  24. Batch 60's kills stand.
+
+  25. Batch 61's kills stand.
+
+  26. Batch 62's kills stand; its
+      scope settlements stand.
+
+  27. Batch 63's kill stands: the
+      w95-b text-shadow
+      (pseudo-glyph phantom).
+
+  28. Batch 64's kills stand: the
+      btn-yellow inks and the pip-row
+      name/no inks (floor inks).
+
+  29. Batch 65's kills stand (floor
+      inks, as ledgered).
+
+  30. Batch 66's kills and closures
+      stand.
+
+  31. Batch 67's kills and closures
+      stand.
+
+  32. Batch 68's kills and closures
+      stand.
+
+  33. Batch 69's kills and closures
+      stand.
+
+  34. Batch 70's kills and closures
+      stand.
+
+  35. Batch 71's kills and closures
+      stand.
+
+  36. Batch 72's kills and closures
+      stand.
+
+  37. Batch 73's kills and closures
+      stand.
+
+  38. Batch 74's kills and closures
+      stand.
+
+  39. Batch 75's kills and closures
+      stand — and the sec-titles'
+      word-spacing (judgment kill,
+      re-asserted batches 78–90).
+
+  40. Batch 76's kills and closures
+      stand.
+
+  41. Batch 77's kills and closures
+      stand.
+
+  42. Batch 78's kills, closures and
+      records stand.
+
+  43. Batch 79's kills, closures and
+      records stand.
+
+  44. Batch 80's kills, closures and
+      records stand.
+
+  45. Batch 81's kills, closures and
+      records stand.
+
+  46. Batch 82's kills, closures and
+      records stand: the text-indent
+      census EXHAUSTED; the padding
+      channel OPENED.
+
+  47. Batch 83's kills, closures and
+      records stand.
+
+  48. Batch 84's kills, closures and
+      records stand.
+
+  49. Batch 85's kills, closures and
+      records stand: the padding
+      channel EXHAUSTED; the margin
+      channel OPENED.
+
+  50. Batch 86's kills, closures and
+      records stand: the margin
+      channel's left side EXHAUSTED.
+
+  51. Batch 87's kills, closures and
+      records stand: the margin
+      channel's TOP side EXHAUSTED.
+
+  52. Batch 88's kills, closures and
+      records stand: the margin
+      channel EXHAUSTED; the gap
+      channel OPENED (seven pairs).
+
+  53. Batch 89's kills, closures and
+      records stand: the gap channel
+      EXHAUSTED; the font-weight
+      channel CLOSED AT CENSUS; the
+      font-size channel OPENED
+      (three pairs taken at
+      1775–1780) with the card lines
+      and screed paragraphs closed on
+      their sims.
+
+  54. Batch 90's kills, closures and
+      records stand: the font-size
+      channel EXHAUSTED (its last ten
+      pairs taken at 1781–1800) with
+      the door body copy, scrap copy,
+      term paragraph, screed
+      headline, study entry lines and
+      card h3 closed on their sims;
+      the terminal-seat and
+      device-proof readings of the
+      font-size rule recorded.
+
+  55. Lived checks remain Darek's:
+      true 390px widths, real mouse
+      sweeps, press feel, the swap
+      flash's feel on a real click,
+      live deck behaviour.
