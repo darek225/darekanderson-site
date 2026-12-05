@@ -59,4 +59,8 @@ Method: sandboxed-Chromium probe (`study-layout-probe.js` before, `study-layout-
 All in `study-layout-captures/`: `before-{1440,1280,390}-{contents,book,offtheclock}-full.png` + contents view shots; `after-{1440,1280,390,800,620}-...` equivalents after the fix; fresh-load landings `after-{390,1440}-book-fresh-view.png`, `after-390-offtheclock-fresh-view.png`; `after-{1440,390}-nojs-full.png`; `after-1440-reducedmotion-view.png`; per-defect crops `defect-d1-entryhead-{before,after}.png`, `defect-d2-bar-{before,after}.png`, `defect-d3-atom-{before,after}.png`, `defect-d4-burst-{before,after}.png`, `defect-d5-plate-{before,after}.png`; geometry in `facts-before.json` / `facts-after.json` / `facts-fresh.json`.
 
 ## Merge + live verification
-(pending at write time — see the merge commit and the live-check addendum below.)
+- Merged to main as `0e075ae` ("Merge branch 'study-layout'") on top of `ec3695d`, pushed. The Vercel git webhook missed the merge (known behaviour); an empty darek225 re-trigger commit `a261fe5` was pushed, after which production bytes verified live via Python requests on 2026-12-05 (~16:15 ET):
+  - `https://darekanderson.me/assets/study-fallout.css` — 200, contains `LAYOUT FIX 2026-12-05`, `position:relative!important`, `max-width:1100px`.
+  - `https://darekanderson.me/assets/study-fallout.js` — 200, contains `anchorHead`.
+  - `https://darekanderson.me/study.html` — 200, references the sheet and the entries.
+- All after-captures and assertions in this report were re-run on the rebased tree (with the book-excerpt and dedupe merges included) before merging; every figure above is from that final run.
