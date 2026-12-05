@@ -15161,6 +15161,7 @@ body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active) .tank-hint{box
 @media (prefers-reduced-motion:reduce){body.t-gloss .era-fallout .pip-tabs{transition:none!important}}
 @media (prefers-reduced-motion:reduce){body.t-gloss .era-gloss .cta-row .btn{transition:none!important}}
 @media (prefers-reduced-motion:reduce){body.t-gloss .era-xp .xp-flag{transition:none!important}}
+@media (prefers-reduced-motion:reduce){body.t-gloss .era-xp .card h3{transition:none!important}}
 
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
@@ -20236,3 +20237,348 @@ body.t-gloss .era-teletext:hover .term:not(:hover)>p:first-of-type{line-height:2
    stay census-only in the batch
    section. */
 body.t-gloss .era-teletext:active .term:not(:hover)>p:first-of-type{line-height:23.1px}
+
+/* ===== PASS 1581 — the pane titles' leading opens on band hover =====
+   Batch 80, queue item 3: the line-height
+   channel's remainder, censused one by one
+   in probe80 against each line's own ledger
+   and the batch-79 pricing rules. The pip
+   pane titles (.pip-pane-title, four
+   instances across the three panes) held
+   flat at 20.15px (13px type, one line each)
+   through rest, band hover and band press,
+   beside their band letter pair at
+   7862/7869 on these same unguarded shapes.
+   Each title is a single-line block whose
+   height is its own (the leading plus its
+   7px bottom padding), so the step reads as
+   the block's growth, the doors-body read at
+   1577; the device-overflow question was
+   settled before drafting by simulation:
+   injecting the press step grew pane and
+   device together (scrollHeight equal to
+   clientHeight throughout, nothing
+   clipped). A +0.7px step on 7862's hover
+   shape. Clock restated with line-height
+   .18s on 18953's shape (the word-spacing
+   restate, the computed winner), its union
+   rewritten in full. The line already sits
+   on the RM kill list. */
+body.t-gloss .era-fallout .pip-pane-title{transition:color .15s ease,text-shadow .15s ease,letter-spacing .18s ease,filter .15s ease,background-color .15s ease,word-spacing .18s ease,line-height .18s ease}
+body.t-gloss .era-fallout:hover .pip-pane-title{line-height:20.85px}
+
+/* ===== PASS 1582 — the pane titles' leading opens further at the band press =====
+   Pass 1581's press step: line-height
+   21.55px while the hand is down on the
+   band, on 7869's press shape. */
+body.t-gloss .era-fallout:active .pip-pane-title{line-height:21.55px}
+
+/* ===== PASS 1583 — the readout head's leading opens on band hover =====
+   probe80 held the pip readout head flat at
+   23.25px (15px type, one line, witnessed on
+   the visible STAT pane) through every band
+   state, beside its band letter pair at
+   9732/9739 on the same device-held-out
+   shapes. The head is a single-line block
+   whose height is the leading itself, so
+   the step reads as the block's growth; the
+   overflow simulation at the press step
+   grew pane and device together with
+   nothing clipped. Its .pip-readout-no and
+   .pip-readout-name spans inherit the
+   head's leading (inheritance-covered,
+   recorded, not restated). A +0.7px step
+   on 9732's hover shape. Clock restated
+   with line-height .15s on 15481's shape,
+   its computed union rewritten in full.
+   The line already sits on the RM kill
+   list. */
+body.t-gloss .era-fallout .pip-readout-head{transition:text-shadow .15s ease,letter-spacing .18s ease,background-color .15s ease,color .15s ease,line-height .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-readout-head{line-height:23.95px}
+
+/* ===== PASS 1584 — the readout head's leading opens further at the band press =====
+   Pass 1583's press step: line-height
+   24.65px while the hand is down on the
+   band, on 9739's press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-readout-head{line-height:24.65px}
+
+/* ===== PASS 1585 — the detail door headings' leading opens on band hover =====
+   probe80 held the pip-detail door h3
+   lines flat at 37.2px (24px type, one line
+   each) through every band state, beside
+   their band colour pair at 15967/15974 on
+   the same door-held-out shapes. Proven on
+   the VISIBLE instance (idx 0, "For funders
+   and partners"): the detail pane shows one
+   door at a time and the other two headings
+   read 0-height in the hidden doors — the
+   hidden-instance family takes the same
+   rule when its door is selected. Each
+   heading is a single-line block whose
+   height is the leading itself; the
+   overflow simulation at the press step
+   grew pane and device together, nothing
+   clipped. A +0.7px step on 15967's hover
+   shape. Clock restated with line-height
+   .18s on 19257's shape (.era-fallout
+   .door h3, the word-spacing restate and
+   the computed winner), its union
+   rewritten in full. The line already
+   sits on the RM kill list. */
+body.t-gloss .era-fallout .door h3{transition:background-size .3s ease,color .3s ease,text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,background-color .18s ease,word-spacing .18s ease,line-height .18s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-detail .door:not(:hover) h3{line-height:37.9px}
+
+/* ===== PASS 1586 — the detail door headings' leading opens further at the band press =====
+   Pass 1585's press step: line-height
+   38.6px while the hand is down on the
+   band, on 15974's press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-detail .door:not(:hover):not(:active) h3{line-height:38.6px}
+
+/* ===== PASS 1587 — the log entry headings' leading opens on band hover =====
+   probe80 held the pip entry heads flat at
+   23.25px (15px type, one line each, all
+   three witnessed on the visible DATA pane)
+   through every band state, beside their
+   band text-shadow pair at 9592/9598 on the
+   same entry-held-out shapes. Each head is
+   a single-line block whose height is the
+   leading itself; the overflow simulation
+   at the press step grew the head inside
+   the pane with the device scrollHeight
+   unmoved — headroom in the pane, nothing
+   clipped. The entry-number span inside
+   inherits the head's leading
+   (inheritance-covered, recorded, not
+   restated; its own number pairs ride
+   other channels). A +0.7px step on
+   9592's hover shape. Clock restated with
+   line-height .18s on 19193's shape, its
+   computed union rewritten in full. The
+   line already sits on the RM kill list. */
+body.t-gloss .era-fallout .pip-entry-head{transition:text-shadow .15s ease,letter-spacing .18s ease,filter .15s ease,background-color .15s ease,color .15s ease,word-spacing .18s ease,line-height .18s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) .pip-entry-head{line-height:23.95px}
+
+/* ===== PASS 1588 — the log entry headings' leading opens further at the band press =====
+   Pass 1587's press step: line-height
+   24.65px while the hand is down on the
+   band, on 9598's press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) .pip-entry-head{line-height:24.65px}
+
+/* ===== PASS 1589 — the session rows' leading opens on band hover =====
+   probe80 held the fallout session rows
+   flat at 23.25px (15px type, one line of
+   text per row) through every band state,
+   beside their band colour pair at
+   9771/9781 on the same row-held-out
+   shapes. The rows are generated into
+   #pip-session-list by the pip script as
+   the session logs entries; the family is
+   proven on the visible instance in the
+   DATA pane (the "Home" entry the session
+   itself wrote). Each row's height is its
+   own (the leading plus 7px of padding
+   above and below), so the step reads as
+   the row's growth; the overflow
+   simulation at the press step grew pane
+   and device together, nothing clipped.
+   The empty-state line (.pip-session-empty)
+   reads display:none while a row exists —
+   a NO-BOX read, recorded in the batch
+   section, not a candidate. A +0.7px step
+   on 9771's hover shape. Clock restated
+   with line-height .18s on 19168's shape,
+   its computed union rewritten in full.
+   The line already sits on the RM kill
+   list (as #pip-session-list li). */
+body.t-gloss .era-fallout .pip-session-row{transition:background-color .12s steps(2,end),color .15s ease,text-shadow .15s ease,filter .15s ease,letter-spacing .18s ease,word-spacing .18s ease,line-height .18s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-session-row:not(:hover){line-height:23.95px}
+
+/* ===== PASS 1590 — the session rows' leading opens further at the band press =====
+   Pass 1589's press step: line-height
+   24.65px while the hand is down on the
+   band, on 9781's press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-session-row:not(:hover):not(:active){line-height:24.65px}
+
+/* ===== PASS 1591 — the readout names' leading opens on band hover =====
+   Queue item 3 named the readout name as
+   EXPECTED to close on the batch-79 rule
+   (its row sets its height). The census
+   overturned the expectation on mechanism
+   evidence, and the pair is taken instead:
+   probe80 held the name flat at 18.6px
+   (12px type, one line on all six rows,
+   Range-rect proven) through every band
+   state, beside its band letter pair at
+   7705/7709 — and the growth simulation
+   injected the press step and watched the
+   name's own box grow by exactly the step
+   (21.6px to 23px) with its row growing
+   after it, on a short row and on the
+   tallest row alike. That is the
+   doors-body read at 1577 (a single-line
+   block whose own growth reads), NOT the
+   readout value's mechanism: batch 79's
+   value closure stands untouched, because
+   the value's own simulation showed no
+   such growth. The scope settlement is
+   recorded in the batch section: the
+   batch-79 single-line closure names the
+   value only, and the name was never in
+   it. A +0.7px step on 7705's hover shape.
+   Clock restated with line-height .18s on
+   19491's shape, its computed union
+   rewritten in full. The line already
+   sits on the RM kill list. */
+body.t-gloss .era-source .readout .row .name{transition:text-shadow .15s ease,letter-spacing .18s ease,filter .15s ease,word-spacing .18s ease,line-height .18s ease}
+body.t-gloss .era-source:hover .readout .name{line-height:19.3px}
+
+/* ===== PASS 1592 — the readout names' leading opens further at the band press =====
+   Pass 1591's press step: line-height
+   20px while the hand is down on the
+   band, on 7709's press shape. The
+   readout value beside it stays under
+   its batch-79 closure (after80 holds it
+   flat as a kill control). */
+body.t-gloss .era-source:active .readout .name{line-height:20px}
+
+/* ===== PASS 1593 — the study entry headings' leading opens on band hover =====
+   Queue item 3's last named line: the
+   medieval scrap h3s, the study's entry
+   headings. probe80 held them flat at
+   35.65px (23px type) through every band
+   state, beside their band word pair at
+   19283/19289 on the same unguarded
+   shapes; probe80c's Range rects prove
+   TWO lines of text on each heading at
+   the proof width ("Universal Schematic",
+   "Essays and discourse"), so the leading
+   itself shows — no block-growth read is
+   needed. The scraps sit in open flow;
+   their growth pushes nothing clipped.
+   A +0.7px step per line on 19283's hover
+   shape. Clock restated with line-height
+   .2s on 19282's shape, its computed
+   union rewritten in full. The line
+   already sits on the RM kill list. */
+body.t-gloss .era-medieval .scrap h3{transition:background-size .3s ease,color .3s ease,text-shadow .2s ease,letter-spacing .2s ease,background-color .2s ease,word-spacing .2s ease,line-height .2s ease}
+body.t-gloss .era-medieval:hover .scrap h3{line-height:36.35px}
+
+/* ===== PASS 1594 — the study entry headings' leading opens further at the band press =====
+   Pass 1593's press step: line-height
+   37.05px while the hand is down on the
+   band, on 19289's press shape. */
+body.t-gloss .era-medieval:active .scrap h3{line-height:37.05px}
+
+/* ===== PASS 1595 — the card headings' leading opens on band hover =====
+   Slate refill, census-first (the batch-78
+   refill precedent): probe79's census read
+   the xp card h3s and no batch took the
+   channel. probe80b held them flat at
+   32.55px (21px type, one line on all
+   eleven cards) through rest, band hover
+   and band press. Each heading is a
+   single-line block in open flow whose
+   height is the leading itself, so the
+   step reads as the block's growth, the
+   doors-body read at 1577; the cards grow
+   in flow and nothing clips. The heading's
+   link child inherits the leading
+   (inheritance-covered, recorded, not
+   restated; its own letter pair at
+   7618/7625 rides other channels). The
+   h3 carried no clock of its own (the
+   computed transition read "all 0s"), so
+   this pass states a fresh clock with
+   line-height .18s, the card family's
+   text duration. A +0.7px step on the
+   plain band shape, the scrap-h3 seat
+   pattern. One RM entry WAS needed: the
+   kill list held the heading's link
+   (.card h3 a) but not the heading
+   itself, so this batch adds the heading
+   as a STANDALONE rule beside the other
+   standalone entries above the kill
+   block, its reach asserted in after80. */
+body.t-gloss .era-xp .card h3{transition:line-height .18s ease}
+body.t-gloss .era-xp:hover .card h3{line-height:33.25px}
+
+/* ===== PASS 1596 — the card headings' leading opens further at the band press =====
+   Pass 1595's press step: line-height
+   33.95px while the hand is down on the
+   band, on the plain band press shape. */
+body.t-gloss .era-xp:active .card h3{line-height:33.95px}
+
+/* ===== PASS 1597 — the term lines' leading opens on band hover =====
+   Slate refill, census-first: probe79's
+   census read the teletext term li lines
+   and no batch took the channel (the term
+   li TRANSFORM stays closed in the ledger;
+   line-height is a different channel and
+   reopens nothing). probe80b held them
+   flat at 21.7px (14px type, one line
+   each, all five rows) through every band
+   state, beside their band ground pair at
+   8528/8534 on the same li-held-out
+   shapes. Each row's height is the
+   leading itself, so the step reads as
+   the row's growth in open flow, the
+   term-headline read at 1579 one element
+   up. The rows' b and a children inherit
+   the leading (inheritance-covered,
+   recorded, not restated). A +0.7px step
+   on 8528's hover shape. Clock restated
+   with line-height .15s on 13607's shape,
+   its computed union rewritten in full.
+   The line already sits on the RM kill
+   list. */
+body.t-gloss .era-teletext .term li{transition:background .15s ease,box-shadow .15s ease,line-height .15s ease}
+body.t-gloss .era-teletext:hover .term li:not(:hover){line-height:22.4px}
+
+/* ===== PASS 1598 — the term lines' leading opens further at the band press =====
+   Pass 1597's press step: line-height
+   23.1px while the hand is down on the
+   band, on 8534's press shape. */
+body.t-gloss .era-teletext:active .term li:not(:hover):not(:active){line-height:23.1px}
+
+/* ===== PASS 1599 — the pip rows' leading opens on band hover =====
+   Slate refill, census-first: probe80b
+   held the pip rows flat at 23.25px (15px
+   type, one line of text per row, all
+   three witnessed on the visible STAT
+   pane) through every band state. Each
+   row's height is its own (the leading
+   plus 10px of padding above and below),
+   so the step reads as the row's growth;
+   the overflow simulation at the press
+   step grew all three rows with pane and
+   device together (scrollHeight equal to
+   clientHeight throughout, nothing
+   clipped). The seat is the row family's
+   own band pattern: the row-no text-shadow
+   pair at 9877/9884 rides the same
+   device-held-out, row-held-out shapes
+   one element down. The row-name and
+   row-no spans inherit the row's leading
+   (inheritance-covered, recorded, not
+   restated). A +0.7px step on the hover
+   shape. Clock restated with line-height
+   .15s on 16443's shape, its computed
+   union rewritten in full. The line
+   already sits on the RM kill list. */
+body.t-gloss .era-fallout .pip-row{transition:background .12s steps(2,end),color .12s steps(2,end),box-shadow .15s ease,border-bottom-color .15s ease,line-height .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-row:not(:hover){line-height:23.95px}
+
+/* ===== PASS 1600 — the pip rows' leading opens further at the band press =====
+   Pass 1599's press step: line-height
+   24.65px while the hand is down on the
+   band, on the press shape. Batch 80
+   closes here: the line-height remainder
+   named in queue item 3 is exhausted —
+   every line in it is paired, closed on
+   mechanism evidence, or census-closed,
+   and the two refills (card headings,
+   term lines) plus the pip rows came off
+   the same census. Queue items 1, 2 and
+   4 stay census-only in the batch
+   section. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-row:not(:hover):not(:active){line-height:24.65px}
