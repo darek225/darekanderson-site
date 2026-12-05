@@ -175,10 +175,14 @@ grade it against.
   sandbox and should be confirmed on Darek's machine. Nothing
   structural suggests a real-hardware regression: the frame does
   strictly less work than the round-2 build.
-- Production byte-check: see the merge note at the end of this
-  file's commit — verified by fetching the production
-  `assets/bg-faithful.js` and matching sha256 + the
-  `bg-faithful-4` marker.
+- Production byte-check: **verified.** Build commit `9c8f882`
+  merged to main as `cabf186`; the Vercel webhook missed the
+  merge (production served the old file through ~8 min of
+  polling), one empty darek225 re-trigger was pushed (main
+  `42fe1bb` after merging the polish lane's concurrent work),
+  and production then matched: `assets/bg-faithful.js` sha256
+  `8c2a2604a59e92d6a6fdd84409605cd8826c18cb09f35f969158130539dc4287`,
+  `bg-faithful-4` marker present, HTTP 200.
 
 Tools left in the worktree: `bg-real3-capture.js` (before/after
 captures incl. the day pose set), `bg-real3-grade.py` (the
