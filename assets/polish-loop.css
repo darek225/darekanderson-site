@@ -23483,3 +23483,157 @@ body.t-gloss .era-brutal:hover .counter-strip{border-radius:13px}
    14px while the hand is down on the
    band, on 1430's press shape. */
 body.t-gloss .era-brutal:active .counter-strip{border-radius:14px}
+
+/* ===== PASS 1821 — the terminal's corners round a point on band hover =====
+   Batch 92 queue item 3, the border-radius
+   channel's priced remainder in census
+   order. The term's radius rests at 12px;
+   probe91b's simulation stepped it by
+   exactly +2px with rect, glyph and scroll
+   dims unchanged on its overflow-hidden
+   seat, and the side reads flat at 12px
+   through rest, band hover and band press
+   on probe92's series (the probe91f series
+   owed for the carried three, now run).
+   A +1px step on the plain band hover
+   shape. Clock restated with border-radius
+   .2s on the term's owning shape, its
+   computed union rewritten in full. The
+   term already sits on the RM kill list. */
+body.t-gloss .era-teletext .term{transition:box-shadow .2s ease,border-color .2s ease,background-color .2s ease,transform .2s ease,border-radius .2s ease}
+body.t-gloss .era-teletext:hover .term{border-radius:13px}
+
+/* ===== PASS 1822 — the terminal's corners round further at the band press =====
+   Pass 1821's press step: border-radius
+   14px while the hand is down on the
+   band, on the plain band press shape. */
+body.t-gloss .era-teletext:active .term{border-radius:14px}
+
+/* ===== PASS 1823 — the window's corners round a point on band hover =====
+   The xp card's radius rests at 8px 8px
+   4px 4px under a base !important lock
+   (pass3.css), so the steps carry
+   !important at higher specificity, per
+   the standing base-lock rule. probe91b's
+   simulation stepped every corner by
+   exactly +2px with rect, glyph and
+   scroll dims unchanged, and the side
+   reads flat at rest through rest, band
+   hover and band press on probe92's
+   series. A +1px step on every corner on
+   the plain band hover shape. Clock
+   restated with border-radius .18s on
+   the card's owning shape, its computed
+   union rewritten in full. The card
+   already sits on the RM kill list. */
+body.t-gloss .era-xp .card{transition:box-shadow .18s ease,border-color .18s ease,transform .18s ease,row-gap .18s ease,border-radius .18s ease}
+body.t-gloss .era-xp:hover .card{border-radius:9px 9px 5px 5px!important}
+
+/* ===== PASS 1824 — the window's corners round further at the band press =====
+   Pass 1823's press step: border-radius
+   10px 10px 6px 6px while the hand is
+   down on the band, on the plain band
+   press shape, !important carried. */
+body.t-gloss .era-xp:active .card{border-radius:10px 10px 6px 6px!important}
+
+/* ===== PASS 1825 — the scrap's corners round a point on band hover =====
+   The medieval scrap's radius rests at
+   2px under a base !important lock
+   (pass3.css), so the steps carry
+   !important at higher specificity.
+   probe91b's simulation stepped it by
+   exactly +2px with rect, glyph and
+   scroll dims unchanged, and the side
+   reads flat at 2px through rest, band
+   hover and band press on probe92's
+   series. A +1px step on the scrap-held-
+   out band hover shape, both guards
+   counted as on its ground pair. Clock
+   restated with border-radius .3s on
+   the scrap's owning shape, its computed
+   union rewritten in full. The scrap
+   already sits on the RM kill list. */
+body.t-gloss .era-medieval .scrap{transition:transform .3s ease,box-shadow .3s ease,filter .3s ease,border-color .3s ease,background-color .3s ease,border-radius .3s ease}
+body.t-gloss .era-medieval:hover .scrap:not(:hover){border-radius:3px!important}
+
+/* ===== PASS 1826 — the scrap's corners round further at the band press =====
+   Pass 1825's press step: border-radius
+   4px while the hand is down on the
+   band, on the press shape with both
+   scrap guards, !important carried. */
+body.t-gloss .era-medieval:active .scrap:not(:hover):not(:active){border-radius:4px!important}
+
+/* ===== PASS 1827 — the filter tabs' corners round a point on band hover =====
+   The batch-91 HOLD settles on probe92's
+   mechanism evidence: the chosen and
+   unchosen tabs carry the IDENTICAL
+   computed clock union and the identical
+   3px radius at rest, and the union is
+   unchanged after a click flips which
+   tab is chosen — clock ownership is the
+   single shared shape at 16934, not
+   state-split, so the pair drafts on it.
+   probe91b's simulation stepped the
+   computed radius by exactly +2px with
+   rect, glyph and scroll dims unchanged,
+   the side reads flat at 3px through
+   rest, band hover and band press on
+   probe92b's series (all four tabs), and
+   the cap headroom is wide (3px against
+   half the 28px height). A +1px step on
+   the plain band hover shape, the tab
+   letter-spacing pair's precedent. Clock
+   restated with border-radius .15s on
+   the winning .tabs .tab shape, its
+   computed union rewritten in full. The
+   tabs already sit on the RM kill list. */
+body.t-gloss .era-xp .tabs .tab{transition:transform .15s ease,filter .15s ease,box-shadow .15s ease,letter-spacing .15s ease,border-color .15s ease,text-shadow .15s ease,border-radius .15s ease}
+body.t-gloss .era-xp:hover .tab{border-radius:4px}
+
+/* ===== PASS 1828 — the filter tabs' corners round further at the band press =====
+   Pass 1827's press step: border-radius
+   5px while the hand is down on the
+   band, on the plain band press shape. */
+body.t-gloss .era-xp:active .tab{border-radius:5px}
+
+/* ===== PASS 1829 — the card art pans up a step on band hover =====
+   Batch 92's enumeration opens the
+   OBJECT-POSITION channel (probe92's
+   census, pricing rule stated in the log
+   before drafting): the xp card art imgs
+   are its only unfenced seat (cover fit,
+   50% 50% rest; the 50% 30% imgs are the
+   hero's, behind the hero fence).
+   probe92c's sim stepped the position to
+   50% 30% with the img, frame and card
+   boxes unchanged in size and 96.7% of
+   the pinned art-frame clip's pixels
+   repainting — paint travel inside the
+   frame, nothing displaced. A -10pt step
+   on the Y axis on 677's band hover
+   shape, both guards counted. Clock
+   restated with object-position .6s on
+   pass 8's owning shape, its computed
+   union rewritten in full. The art img
+   already sits on the RM kill list. */
+body.t-gloss .era-xp .card a.art img{transition:transform .6s cubic-bezier(.2,.7,.3,1),filter .6s ease,object-position .6s ease}
+body.t-gloss .era-xp:hover .card:not(:hover):not(:focus-within) a.art img{object-position:50% 40%}
+
+/* ===== PASS 1830 — the card art pans further at the band press =====
+   Pass 1829's press step: object-position
+   50% 30% while the hand is down on the
+   band, on 678's press shape with both
+   guards counted. Batch 92 closes here:
+   the radius channel's priced remainder
+   taken (term, xp card, medieval scrap),
+   the xp tabs' radius HOLD settled on
+   the shared-clock evidence and taken,
+   the counter labels' vertical-align
+   pair CLOSED on probe92's parent-
+   displacement read (its cells and
+   strip move), the teletext links'
+   text-decoration HOLD re-verified and
+   carried, and the object-position
+   channel opened on the enumeration
+   with its one unfenced pair taken. */
+body.t-gloss .era-xp:active .card:not(:hover):not(:focus-within) a.art img{object-position:50% 30%}
