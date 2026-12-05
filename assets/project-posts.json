@@ -109,18 +109,6 @@
      "url": "notes.html#note-andola-ops-layers"
     },
     {
-     "id": "note-october-2026-roundup",
-     "date": "OCT 2026",
-     "title": "October 2026: everything at once",
-     "tags": [
-      "business",
-      "bookkeeping",
-      "ai",
-      "building"
-     ],
-     "url": "notes.html#note-october-2026-roundup"
-    },
-    {
      "id": "note-bookvera-repair-first",
      "date": "OCT 2026",
      "title": "Bookvera, the repair-first bookkeeper",
@@ -141,15 +129,6 @@
       "building"
      ],
      "url": "notes.html#note-cts-goes-live"
-    },
-    {
-     "id": "note-bought-out-partner",
-     "date": "OCT 15, 2026",
-     "title": "Bought out my partner",
-     "tags": [
-      "business"
-     ],
-     "url": "notes.html#note-bought-out-partner"
     },
     {
      "id": "note-september-2026-roundup",
@@ -336,16 +315,6 @@
       "bookkeeping"
      ],
      "url": "notes.html#note-green-deploys"
-    },
-    {
-     "id": "note-messy-books",
-     "date": "OCT 2026",
-     "title": "Bookvera exists because my own books were a mess.",
-     "tags": [
-      "business",
-      "bookkeeping"
-     ],
-     "url": "notes.html#note-messy-books"
     }
    ]
   },
@@ -542,7 +511,6 @@
   ],
   "note-october-2026-roundup": [
    "dowser",
-   "andola",
    "bookvera",
    "carolina-trade-sites"
   ],
@@ -571,9 +539,6 @@
   "note-cts-goes-live": [
    "andola",
    "carolina-trade-sites"
-  ],
-  "note-bought-out-partner": [
-   "andola"
   ],
   "note-voxel-terrain-first": [],
   "note-backseat-launch-week": [
@@ -605,11 +570,6 @@
    "dowser"
   ],
   "note-sediment-from-nothing": [],
-  "note-deals-in-posts-out": [],
-  "note-daemon-die": [],
-  "note-vercel-commits": [],
-  "note-messy-books": [
-   "bookvera"
-  ]
+  "note-deals-in-posts-out": []
  }
 }

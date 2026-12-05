@@ -3,7 +3,7 @@
   <channel>
     <title>Darek Anderson: Field Notes</title>
     <link>https://darekanderson.com/notes.html</link>
-    <description>Short notes from the work: what AI is actually good for, found empirically.</description>
+    <description>Short notes from the work: what AI is actually good for.</description>
     <language>en-us</language>
     <lastBuildDate>Fri, 20 Nov 2026 22:30:00 GMT</lastBuildDate>
     <item>
@@ -95,7 +95,7 @@
       <link>https://darekanderson.com/notes.html#note-4</link>
       <guid isPermaLink="true">https://darekanderson.com/notes.html#note-4</guid>
       <pubDate>Tue, 20 Oct 2026 12:00:00 GMT</pubDate>
-      <description>October is not over. Today is October 20 and this month already has more in it than September did, so I am writing the roundup now instead of waiting. The bookkeeping product got its real name and its real position. A trademark conflict killed Claribooks, and on October 11 the product became Bookvera. The position narrowed too: it repairs messy QuickBooks books, working alongside the business owner and their CPA instead of replacing either. I also set the target in writing: $100k collected in the first year after launch, with cleanup work as a big part of how it gets there. Launch is still blocked on Intuit's app review and a short list of unglamorous items. It is pre-launch, not a business yet. Carolina Trade Sites launched. The hub went live October 15: $2,000 websites for home service companies, running on a stack that costs about $1 a month. No clients yet. It is a live offer, not revenue. Andola moved too. On October 15 I bought my partner John's 51% share. One owner now. The rest of the month: I ran a full audit of Dowser this week (most of the engine works; sending is gated on domains, inboxes, and a warmup that has not started). I specced LongRun Bench, an open benchmark for long multi-step agent runs. I rebuilt and launched this portfolio site. And I decided to switch programs at CPCC, from Mechanical Engineering Technology toward the AI Technology degree, because the AI work is what I actually do all day. One operating business, several builds, one degree change. That is October so far.</description>
+      <description>October is not over. Today is October 20 and this month already has more in it than September did, so I am writing the roundup now instead of waiting. The bookkeeping product got its real name and its real position. A trademark conflict killed Claribooks, and on October 11 the product became Bookvera. The position narrowed too: it repairs messy QuickBooks books, working alongside the business owner and their CPA instead of replacing either. I also set the target in writing: $100k collected in the first year after launch, with cleanup work as a big part of how it gets there. Launch is still blocked on Intuit's app review and a short list of unglamorous items. It is pre-launch, not a business yet. Carolina Trade Sites launched. The hub went live October 15: $2,000 websites for home service companies, running on a stack that costs about $1 a month. No clients yet. It is a live offer, not revenue. The rest of the month: I ran a full audit of Dowser this week (most of the engine works; sending is gated on domains, inboxes, and a warmup that has not started). I specced LongRun Bench, an open benchmark for long multi-step agent runs. I rebuilt and launched this portfolio site. And I decided to switch programs at CPCC, from Mechanical Engineering Technology toward the AI Technology degree, because the AI work is what I actually do all day. One operating business, several builds, one degree change. That is October so far.</description>
     </item>
     <item>
       <title>A background result is a claim, not a fact</title>
@@ -159,13 +159,6 @@
       <guid isPermaLink="true">https://darekanderson.com/notes.html#note-13</guid>
       <pubDate>Sun, 18 Oct 2026 12:00:00 GMT</pubDate>
       <description>Top of the week of October 12: Carolina Trade Sites went live. The hub launched October 15, in its eighth rebuild. The offer is simple: a $2,000 website for home service companies (plumbers, landscapers, roofers, the trades I know from running Andola), built on a stack that costs about $1 a month to run. That cost structure is the whole business model. A normal agency charges monthly fees forever because their costs demand it. Mine do not. Status, honestly: the site is live, the offer is real, and there are no clients yet. Client one is the next milestone.</description>
-    </item>
-    <item>
-      <title>Bought out my partner</title>
-      <link>https://darekanderson.com/notes.html#note-14</link>
-      <guid isPermaLink="true">https://darekanderson.com/notes.html#note-14</guid>
-      <pubDate>Thu, 15 Oct 2026 12:00:00 GMT</pubDate>
-      <description>On October 15 I bought my partner John's 51% of Andola. Andola has one owner now. That simplifies the things that used to take two people agreeing: pricing, scheduling, which jobs to take, where the money goes. One signature, one set of books, one person accountable for the result.</description>
     </item>
     <item>
       <title>The voxel game: terrain first</title>
@@ -243,27 +236,6 @@
       <guid isPermaLink="true">https://darekanderson.com/notes.html#note-25</guid>
       <pubDate>Wed, 30 Sep 2026 12:00:00 GMT</pubDate>
       <description>The 24-hour soak test told the truth about deal feeds: they are mostly noise. Fourteen sources fetched 2,620 deals in a day. Most produced almost nothing worth posting. Slickdeals Popular fetched 429 and yielded 23 above the live bar. One game-deal API fetched 125 and yielded zero. One source ran the other way: a single aggressive feed returned 85 deals, 70 of them above the bar. The system's answer is threshold discipline, not volume. A deal scoring 38 or better qualifies. The live posting bar sits at 70. Behind the score sits a price-history check against 28,873 recorded prices, because the claimed discount is the least trustworthy number on the internet. A price that dropped at least 15% against its own recent history earns a velocity bonus, and genuine all-time lows get badged as such. Out of 2,620 candidates, 70 posts went out that day: 35 to Telegram, 35 to Bluesky, zero failed rows. A 2.7% publish rate is not a funnel problem. It is the product working.</description>
-    </item>
-    <item>
-      <title>If the daemon can die silently, it will.</title>
-      <link>https://darekanderson.com/notes.html#note-1</link>
-      <guid isPermaLink="true">https://darekanderson.com/notes.html#note-1</guid>
-      <pubDate>Thu, 01 Oct 2026 12:00:00 GMT</pubDate>
-      <description>My bridge watcher died four times in one day. No error, no alert, just gone: the VM reaps background daemons whenever it feels like it. I found out by noticing the data was stale. The fix was a systemd service with Restart=always, kill -9 tested, back up in fifteen seconds. Lesson I'm keeping: a background process you can't see dying is a background process you don't have. Supervise everything or assume it's dead.</description>
-    </item>
-    <item>
-      <title>Vercel doesn't trust my AI's commits.</title>
-      <link>https://darekanderson.com/notes.html#note-2</link>
-      <guid isPermaLink="true">https://darekanderson.com/notes.html#note-2</guid>
-      <pubDate>Thu, 01 Oct 2026 12:00:00 GMT</pubDate>
-      <description>Vercel refused to deploy because the commit author was "Muse," an unrecognized identity. Same code, same repo, blocked on authorship. The fix: an empty commit authored under my own name, redeployed clean. It's a small thing, but it's a preview of a real problem: as agents write more of the world's code, every system built around human identity has to decide what counts as a legitimate author.</description>
-    </item>
-    <item>
-      <title>Bookvera exists because my own books were a mess.</title>
-      <link>https://darekanderson.com/notes.html#note-3</link>
-      <guid isPermaLink="true">https://darekanderson.com/notes.html#note-3</guid>
-      <pubDate>Thu, 01 Oct 2026 12:00:00 GMT</pubDate>
-      <description>The reason I'm building an AI bookkeeper is that I lived inside messy books. Duplicate income entries, phantom transactions, categories that meant nothing. I kept finding problems months after they cost me clarity. Software that watches the books in the background isn't a nice-to-have for a small business. It's the difference between knowing your numbers and guessing.</description>
     </item>
   </channel>
 </rss>

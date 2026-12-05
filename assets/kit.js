@@ -151,22 +151,56 @@
     list.appendChild(a);
   })();
 
-  /* ---------- status marquee (real lines, same as the readouts) ---------- */
-  var LINES = [
-    "<b>WILDCLASH ARENA</b> // TWO NEW SHORTS TODAY, 09:00 + 17:00 ET",
-    "<b>DEAL SNIPERS</b> // ONLY DEALS VERIFIED AGAINST PRICE HISTORY GET POSTED",
-    "<b>ANDOLA</b> // LATEST JOB: PATIO EXTENSION, OCT 2026",
-    "<b>FIELD NOTES</b> // NEWEST NOTE: NOV 2026",
-    "<b>BACKSEAT</b> // V0.9.14 IS THE CURRENT BUILD"
+  /* ---------- status marquee: external AI / crypto news (Dec 5, Darek) ----------
+     No site self-promo in this slot. Items live in assets/ticker-news.json:
+     an array of {"text", "url"} objects, rewritten daily by cron. Text is
+     "LABEL // HEADLINE" (the label renders bold, the old bar's style);
+     url is the story's source link. The bar is built immediately from
+     TICKER_FALLBACK (the seed items) so it never renders empty, then the
+     track is swapped when the JSON lands. A failed fetch, a bad file, or
+     an empty array leaves the fallback in place. */
+  var TICKER_FALLBACK = [
+    { "text": "CRYPTO // BITCOIN CRASHED BELOW $42,000 ON POST-QUANTUM FEARS, REBOUNDED TO $44,600 AS OPENAI + ANTHROPIC DOWNPLAYED THE THREAT", "url": "https://www.coindesk.com/markets/2026/12/05/bitcoin-rebounds-to-usd44-600-as-openai-anthropic-downplay-encryption-threat" },
+    { "text": "CRYPTOGRAPHY // NSA + EIGHT TECH GIANTS ACCELERATE POST-QUANTUM MIGRATION; CHROME DROPS P-256 CA KEYS MAR 15, 2027", "url": "https://thecontext.dev/en/briefing/2026-12-05/" },
+    { "text": "ON X // MUSK: NO IMMEDIATE RISK TO CRYPTO FROM AI; SAYLOR CALLS THE SCARE GUERRILLA MARKETING", "url": "https://newisty.com/blog/elon-musk-says-ai-poses-no-immediate-risk-to-bitcoin-as-developers-plan-quantum-proof-upgrades" },
+    { "text": "AI RESEARCH // OPENAI POSTS A CLAIMED DISPROOF OF THE SMOOTH 4D POINCARÉ CONJECTURE", "url": "https://aiweekly.co/ai-news-today/edition/2026-12-05" },
+    { "text": "AI MODELS // ALIBABA RELEASES QWEN4-35B-A3B: 3B ACTIVE, 1M-TOKEN CONTEXT, APACHE 2.0", "url": "https://dev.to/magnus_ferm/dev-news-digest-5-dec-2026-0600-4ood" },
+    { "text": "AI LABS // ANTHROPIC PUBLISHES ITS PRETRAINING LOSS CURVES, PUSHES BACK ON OPENAI'S PACING METRIC", "url": "https://aiweekly.co/ai-news-today/edition/2026-12-05" }
   ];
+  function tickerEsc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function tickerSpan(item) {
+    var text = String((item && item.text) || "");
+    var url = String((item && item.url) || "");
+    var cut = text.indexOf(" // ");
+    var inner = cut === -1 ? tickerEsc(text)
+      : "<b>" + tickerEsc(text.slice(0, cut)) + "</b> // " + tickerEsc(text.slice(cut + 4));
+    if (/^https?:\/\//.test(url)) {
+      inner = '<a href="' + url.replace(/"/g, "%22") + '" target="_blank" rel="noopener" tabindex="-1">' + inner + "</a>";
+    }
+    return "<span>" + inner + "</span>";
+  }
+  function tickerTrack(items) {
+    var half = items.map(tickerSpan).join('<span class="mq-sep">★</span>');
+    return half + '<span class="mq-sep">★</span>' + half + '<span class="mq-sep">★</span>';
+  }
   var mq = document.createElement("div");
   mq.className = "kit-marquee";
   mq.setAttribute("aria-hidden", "true");
-  var half = LINES.map(function (l) { return "<span>" + l + "</span>"; }).join('<span class="mq-sep">★</span>');
-  mq.innerHTML = '<div class="kit-marquee-track">' + half + '<span class="mq-sep">★</span>' + half + '<span class="mq-sep">★</span></div>';
+  var mqTrack = document.createElement("div");
+  mqTrack.className = "kit-marquee-track";
+  mqTrack.innerHTML = tickerTrack(TICKER_FALLBACK);
+  mq.appendChild(mqTrack);
   var anchor = document.querySelector(".kit-top, .site-nav");
   if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(mq, anchor.nextSibling);
   else document.body.insertBefore(mq, document.body.firstChild);
+  if (window.fetch) {
+    fetch(base + "assets/ticker-news.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (items) {
+        if (Array.isArray(items) && items.length) mqTrack.innerHTML = tickerTrack(items);
+      })
+      .catch(function () { /* the fallback stays */ });
+  }
 
   /* ---------- popup system ---------- */
   var popScrollY = null;
@@ -345,10 +379,10 @@
         "<p>A self-building memory wiki for AI coding agents. Teach each lesson once; it files itself and loads on every future project.</p>",
         [{ label: "OPEN THE REPO", href: "https://github.com/darek225/neverreteach", cls: "btn-red" }, { label: "FILE IT", cls: "btn-ghost" }]],
       "study.html": ["FIELD NOTICE // THE STUDY", "What I'm thinking.",
-        "<p>Longer writing on the ideas in The Hypothesis: what AI is actually good for, found empirically. Published here as field notes grow into essays.</p>",
+        "<p>Longer writing on the ideas in The Hypothesis: what AI is actually good for. Published here as field notes grow into essays.</p>",
         [{ label: "READ THE STORY", href: base + "story.html", cls: "btn-red" }, { label: "FILE IT", cls: "btn-ghost" }]],
       "notes.html": ["FIELD NOTICE // NOTES", "Build logs, three times a week.",
-        "<p>Build logs, three times a week. What is actually working with AI, found empirically, no hype.</p>",
+        "<p>Build logs, three times a week. What is actually working with AI, no hype.</p>",
         [{ label: "RSS FEED", href: base + "notes.xml", cls: "btn-red" }, { label: "FILE IT", cls: "btn-ghost" }]],
       "resume.html": ["FIELD NOTICE // RESUME", "Print / save as PDF.",
         "<p>Use the button below to print this page or save it as a PDF. The site machinery does not print.</p>",
