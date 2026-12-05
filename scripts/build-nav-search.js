@@ -54,7 +54,7 @@ const PROJECTS = [
   { slug: "muse-pc",             name: "Muse PC",             page: "work/muse-pc.html",             pats: [/\bMuse PC\b/i] },
   { slug: "continuous-ai",       name: "Continuous AI",       page: "work/continuous-ai.html",       pats: [/\bContinuous AI\b/i] },
   { slug: "neverreteach",        name: "NeverReteach",        page: "work/neverreteach.html",        pats: [/\bNeverReteach\b/i] },
-  { slug: "wildclash",           name: "WildClash",           page: "work/wildclash.html",           pats: [/\bWildClash\b/i], noSection: true },
+  { slug: "wildclash",           name: "WildClash",           page: "work/wildclash.html",           pats: [/\bWildClash\b/i] },
 ];
 const bySlug = Object.fromEntries(PROJECTS.map(p => [p.slug, p]));
 
@@ -112,11 +112,15 @@ function postItem(n, prefix, projectName) {
     "      </li>";
 }
 let sectionLog = [];
+/* The span regex eats the whitespace run before START as well: clearing
+   with a plain slice left that whitespace behind and the re-insert added
+   another line, so every re-run grew the file by one blank line. */
+const SPAN_RE = /\s*<!-- project-posts:start[\s\S]*?<!-- project-posts:end -->/;
 for (const p of PROJECTS) {
   if (p.noSection) { sectionLog.push(p.slug + ": SKIPPED (page excluded from edits) — " + postsFor(p.slug).length + " posts exist"); continue; }
   const list = postsFor(p.slug);
   let html = read(p.page);
-  html = replaceMarked(html, ""); // clear any previous block first
+  if (SPAN_RE.test(html)) html = html.replace(SPAN_RE, ""); // clear any previous block first
   if (list.length) {
     const block = START + "\n" +
       '  <section class="project-posts" aria-labelledby="pp-title-' + p.slug + '">\n' +
@@ -126,7 +130,7 @@ for (const p of PROJECTS) {
       list.map(n => postItem(n, "../", null)).join("\n") + "\n" +
       "    </ul>\n  </section>\n  " + END;
     if (!html.includes("</main>")) throw new Error("no </main> in " + p.page);
-    html = html.replace("</main>", block + "\n  </main>");
+    html = html.replace("</main>", "\n  " + block + "\n  </main>");
     html = ensureCss(html, "../assets/project-posts.css");
     sectionLog.push(p.slug + ": " + list.length + " posts");
   } else {
@@ -165,8 +169,9 @@ for (const p of PROJECTS) {
   html = html.replace(new RegExp("\\s*" + NSTART.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[\\s\\S]*?" + NEND.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"), "");
   for (const n of notes) {
     if (!n.projects.length) continue;
-    const links = n.projects.map(s => '<a href="' + bySlug[s].page + '">' + esc(bySlug[s].name) + "</a>").join(" · ");
-    const block = "\n          " + NSTART + '<p class="note-projects">About: ' + links + "</p>" + NEND;
+    const links = n.projects.map(s => '<a class="np-chip" href="' + bySlug[s].page + '">' + esc(bySlug[s].name) + "</a>").join(" ");
+    const label = n.projects.length === 1 ? "Project:" : "Projects:";
+    const block = "\n          " + NSTART + '<p class="note-projects"><span class="np-label">' + label + "</span> " + links + "</p>" + NEND;
     const artRe = new RegExp('(<article class="note" id="' + n.id + '"[\\s\\S]*?)(\\s*</article>)');
     if (!artRe.test(html)) throw new Error("note article not found: " + n.id);
     html = html.replace(artRe, "$1" + block + "$2");
