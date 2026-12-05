@@ -21922,3 +21922,229 @@ body.t-gloss .era-medieval:hover .scrap p:last-of-type{margin-left:2px}
    4px while the hand is down on the band,
    on the press shape. */
 body.t-gloss .era-medieval:active .scrap p:last-of-type{margin-left:4px}
+
+/* ===== PASS 1701 — the pip rows step in from the left on band hover =====
+   Batch 86, queue item 3: the margin
+   channel's priced remainder, in probe85's
+   enumeration order — the left margins
+   first. probe85 held the pip rows' left
+   margin at 0px at rest and its simulation
+   moved glyph and box right by exactly the
+   press step, the box width narrowing by
+   the step on the auto width, the next row
+   riding +4px; probe86 re-verifies the side
+   flat on the band series and the sim at
+   +4px with the device scrollHeight equal
+   to its clientHeight. A +2px step on the
+   row-held-out hover shape. Clock restated
+   with margin-left .15s on the row's owning
+   shape, its computed union rewritten in
+   full. The line already sits on the RM
+   kill list. */
+body.t-gloss .era-fallout .pip-row{transition:background .12s steps(2,end),color .12s steps(2,end),box-shadow .15s ease,border-bottom-color .15s ease,line-height .15s ease,padding-left .15s ease,padding-top .15s ease,padding-bottom .15s ease,margin-left .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-row:not(:hover){margin-left:2px}
+
+/* ===== PASS 1702 — the pip rows step further in at the band press =====
+   Pass 1701's press step: margin-left 4px
+   while the hand is down on the band, on
+   the press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-row:not(:hover):not(:active){margin-left:4px}
+
+/* ===== PASS 1703 — the pane titles step in from the left on band hover =====
+   The pane titles' left margin rests at
+   0px; probe85's simulation moved glyph
+   and box right by exactly the press step,
+   the box width narrowing by the step;
+   probe86 re-verifies flat and the sim at
+   +4px, no device overflow. A +2px step on
+   the hover shape. Clock restated with
+   margin-left .18s on the owning shape, its
+   computed union rewritten in full. */
+body.t-gloss .era-fallout .pip-pane-title{transition:color .15s ease,text-shadow .15s ease,letter-spacing .18s ease,filter .15s ease,background-color .15s ease,word-spacing .18s ease,line-height .18s ease,text-indent .18s ease,padding-bottom .18s ease,padding-top .18s ease,padding-left .18s ease,margin-top .18s ease,margin-left .18s ease}
+body.t-gloss .era-fallout:hover .pip-pane-title{margin-left:2px}
+
+/* ===== PASS 1704 — the pane titles step further in at the band press =====
+   Pass 1703's press step: margin-left 4px
+   while the hand is down on the band, on
+   the press shape. */
+body.t-gloss .era-fallout:active .pip-pane-title{margin-left:4px}
+
+/* ===== PASS 1705 — the session rows step in from the left on band hover =====
+   The session rows' left margin rests at
+   0px on the visible DATA instance;
+   probe85's simulation moved glyph and box
+   right by exactly the press step, the box
+   width narrowing by the step; probe86
+   re-verifies flat and the sim at +4px. A
+   +2px step on the row-held-out hover
+   shape. Clock restated with margin-left
+   .18s on the owning shape, its computed
+   union rewritten in full. */
+body.t-gloss .era-fallout .pip-session-row{transition:background-color .12s steps(2,end),color .15s ease,text-shadow .15s ease,filter .15s ease,letter-spacing .18s ease,word-spacing .18s ease,line-height .18s ease,text-indent .18s ease,padding-bottom .18s ease,padding-top .18s ease,padding-left .18s ease,margin-left .18s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-session-row:not(:hover){margin-left:2px}
+
+/* ===== PASS 1706 — the session rows step further in at the band press =====
+   Pass 1705's press step: margin-left 4px
+   while the hand is down on the band, on
+   the press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-session-row:not(:hover):not(:active){margin-left:4px}
+
+/* ===== PASS 1707 — the log entry lines step in from the left on band hover =====
+   The entry lines' left margin rests at
+   0px; probe85's simulation moved glyph
+   and box right by exactly the press step,
+   the box width narrowing by the step, the
+   following line riding +4px; probe86
+   re-verifies flat and the sim at +4px. A
+   +2px step on the entry-held-out hover
+   shape. Clock restated with margin-left
+   .18s on the owning shape, its computed
+   union rewritten in full. */
+body.t-gloss .era-fallout .pip-entry p{transition:color .15s ease,text-shadow .15s ease,filter .15s ease,letter-spacing .18s ease,word-spacing .18s ease,line-height .18s ease,text-indent .18s ease,padding-left .18s ease,padding-top .18s ease,padding-bottom .18s ease,margin-left .18s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) p:not(.pip-entry-cta){margin-left:2px}
+
+/* ===== PASS 1708 — the log entry lines step further in at the band press =====
+   Pass 1707's press step: margin-left 4px
+   while the hand is down on the band, on
+   the press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) p:not(.pip-entry-cta){margin-left:4px}
+
+/* ===== PASS 1709 — the detail door lines step in from the left on band hover =====
+   The detail lines' left margin rests at
+   0px on the visible ITEMS instance;
+   probe85's simulation moved glyph and box
+   right by exactly the press step, the box
+   width narrowing by the step, the
+   following line riding +4px; probe86
+   re-verifies flat and the sim at +4px. A
+   +2px step on the hover shape. Clock
+   restated with margin-left .15s on the
+   owning shape, its computed union
+   rewritten in full. */
+body.t-gloss .era-fallout .pip-detail .door p{transition:color .15s ease,text-shadow .15s ease,filter .15s ease,word-spacing .15s ease,line-height .15s ease,text-indent .15s ease,padding-left .15s ease,padding-top .15s ease,padding-bottom .15s ease,margin-left .15s ease}
+body.t-gloss .era-fallout:hover .door:not(:hover) p{margin-left:2px}
+
+/* ===== PASS 1710 — the detail door lines step further in at the band press =====
+   Pass 1709's press step: margin-left 4px
+   while the hand is down on the band, on
+   the press shape. */
+body.t-gloss .era-fallout:active .door:not(:hover) p{margin-left:4px}
+
+/* ===== PASS 1711 — the readout text steps in from the left on band hover =====
+   The readout text's left margin rests at
+   0px; probe85's simulation moved glyph
+   and box right by exactly the press step,
+   the box width narrowing by the step;
+   probe86 re-verifies flat and the sim at
+   +4px, no device overflow. A +2px step on
+   the device-held-out hover shape. Clock
+   restated with margin-left .15s on the
+   owning shape, its computed union
+   rewritten in full. */
+body.t-gloss .era-fallout .pip-readout-text{transition:color .15s ease,text-shadow .15s ease,filter .15s ease,word-spacing .15s ease,line-height .15s ease,text-indent .15s ease,padding-left .15s ease,padding-top .15s ease,padding-bottom .15s ease,margin-left .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-readout-text{margin-left:2px}
+
+/* ===== PASS 1712 — the readout text steps further in at the band press =====
+   Pass 1711's press step: margin-left 4px
+   while the hand is down on the band, on
+   the press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-readout-text{margin-left:4px}
+
+/* ===== PASS 1713 — the card lines step in from the left on band hover =====
+   The card lines' left margin rests at
+   0px; probe85's simulation moved glyph
+   and box right by exactly the press step,
+   the box width narrowing by the step in
+   the grid's open flow; probe86 re-verifies
+   flat and the sim at +4px. A +2px step on
+   the card-held-out hover shape. Clock
+   restated with margin-left .18s on the
+   owning shape, its computed union
+   rewritten in full. */
+body.t-gloss .era-xp .card .line{transition:color .18s ease,text-shadow .18s ease,letter-spacing .18s ease,word-spacing .18s ease,line-height .18s ease,text-indent .18s ease,padding-left .18s ease,padding-top .18s ease,padding-bottom .18s ease,margin-left .18s ease}
+body.t-gloss .era-xp:hover .card:not(:hover) .line{margin-left:2px}
+
+/* ===== PASS 1714 — the card lines step further in at the band press =====
+   Pass 1713's press step: margin-left 4px
+   while the hand is down on the band, on
+   the press shape. */
+body.t-gloss .era-xp:active .card:not(:hover) .line{margin-left:4px}
+
+/* ===== PASS 1715 — the screed headline steps in from the left on band hover =====
+   The headline's left margin rests at
+   0px; probe85's simulation moved glyph
+   and box right by exactly the press step,
+   the box width narrowing by the step in
+   open flow; probe86 re-verifies flat and
+   the sim at +4px. A +2px step on the hover
+   shape. Clock restated with margin-left
+   .18s on the owning shape, its computed
+   union rewritten in full. The left
+   margins are exhausted here — every
+   enumerated family's left side is taken. */
+body.t-gloss .era-news .screed .big{transition:color .25s ease,letter-spacing .18s ease,text-shadow .18s ease,filter .18s ease,background-color .18s ease,border-bottom-color .18s ease,word-spacing .18s ease,padding-bottom .18s ease,padding-top .18s ease,padding-left .18s ease,margin-top .18s ease,margin-left .18s ease}
+body.t-gloss .era-news:hover .screed .big{margin-left:2px}
+
+/* ===== PASS 1716 — the screed headline steps further in at the band press =====
+   Pass 1715's press step: margin-left 4px
+   while the hand is down on the band, on
+   the press shape. */
+body.t-gloss .era-news:active .screed .big{margin-left:4px}
+
+/* ===== PASS 1717 — the pip rows step down from the top on band hover =====
+   Behind the left margins, the TOP margins
+   in enumeration order. The pip rows' top
+   margin rests at 0px; probe85's simulation
+   moved glyph and box down by exactly the
+   press step, the following rows riding
+   (each row's own margin adds in the
+   stack), the device growing with
+   scrollHeight equal to clientHeight — no
+   collapse ate the step; probe86
+   re-verifies flat and the sim at +4px. A
+   +2px step on the row-held-out hover
+   shape. Clock restated with margin-top
+   .15s on the row's owning shape, its
+   computed union rewritten in full. */
+body.t-gloss .era-fallout .pip-row{transition:background .12s steps(2,end),color .12s steps(2,end),box-shadow .15s ease,border-bottom-color .15s ease,line-height .15s ease,padding-left .15s ease,padding-top .15s ease,padding-bottom .15s ease,margin-left .15s ease,margin-top .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-row:not(:hover){margin-top:2px}
+
+/* ===== PASS 1718 — the pip rows step further down at the band press =====
+   Pass 1717's press step: margin-top 4px
+   while the hand is down on the band, on
+   the press shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-row:not(:hover):not(:active){margin-top:4px}
+
+/* ===== PASS 1719 — the detail door lines step down from the top on band hover =====
+   The detail lines' top margin rests at
+   13.5px; the pair prices relative to the
+   rest value. probe85's simulation
+   (13.5px to 17.5px) moved glyph and box
+   down by exactly the press step, the
+   following content riding, the device
+   growing with scrollHeight equal to
+   clientHeight — no collapse; probe86
+   re-verifies the side flat at 13.5px on
+   the band series and the sim at +4px. A
+   +2px step on the hover shape. Clock
+   restated with margin-top .15s on the
+   owning shape, its computed union
+   rewritten in full. Batch 86 closes
+   here: the margin channel's left side is
+   exhausted and its top side is two pairs
+   in; the remaining priced margin sides
+   (the session rows', scrap copy's and
+   card lines' top margins, then the
+   bottom margins on sibling displacement
+   and the tank hint's inverse bottom
+   margin) carry to the batch-87 queue.
+   Queue items 1, 2 and 4 stay census-only
+   in the batch section. */
+body.t-gloss .era-fallout .pip-detail .door p{transition:color .15s ease,text-shadow .15s ease,filter .15s ease,word-spacing .15s ease,line-height .15s ease,text-indent .15s ease,padding-left .15s ease,padding-top .15s ease,padding-bottom .15s ease,margin-left .15s ease,margin-top .15s ease}
+body.t-gloss .era-fallout:hover .door:not(:hover) p{margin-top:15.5px}
+
+/* ===== PASS 1720 — the detail door lines step further down at the band press =====
+   Pass 1719's press step: margin-top 17.5px
+   while the hand is down on the band, on
+   the press shape. */
+body.t-gloss .era-fallout:active .door:not(:hover) p{margin-top:17.5px}
