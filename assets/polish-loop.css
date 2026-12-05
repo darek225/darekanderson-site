@@ -18160,3 +18160,275 @@ body.t-gloss .era-doors:hover .door:not(:hover){transform:translateY(-1px)}
    the groundless containers' transforms,
    the sec-heads' transform). */
 body.t-gloss .era-doors:active .door:not(:hover):not(:active){transform:translateY(1px)}
+
+/* ===== PASS 1441 — the fallout entry lifts on band hover =====
+   Batch 73 census take, queue item 3: diag73
+   held the entry's transform at none through
+   both band states on the sec-head ground
+   (device unhovered) while its ground, frame
+   and shadow pairs step, and probe73b held it
+   flat at its own hover and press too. The
+   entry owns its face inside the device (its
+   filter stands killed batch 71, compounding
+   — a different channel; its ground steps).
+   A 1px lift as the band wakes, on the
+   entry family's device+entry guard shape
+   (16619). Clock restated with transform .2s
+   on 16618's shape, its computed union
+   rewritten in full. The entry already sits
+   on the RM kill list. (Proven on the
+   visible DATA-pane instance in after73:
+   the entry lives in the hidden DATA pane,
+   the batch-72 hidden-pane method.) */
+body.t-gloss .era-fallout .pip-entry{transition:background-color .15s ease,box-shadow .2s ease,border-bottom-color .2s ease,transform .2s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover){transform:translateY(-1px)}
+
+/* ===== PASS 1442 — the fallout entry settles at the band press =====
+   Pass 1441's press step: translateY(1px)
+   while the hand is down on the band, on the
+   press shape with both guards counted. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active){transform:translateY(1px)}
+
+/* ===== PASS 1443 — the statusbar lifts on band hover =====
+   Batch 73 census take: diag73 held the
+   statusbar's transform at none through both
+   band states while its shadow, ground and
+   frame pairs step, and probe73b held it
+   flat at its own states. The bar owns the
+   device's foot — its cells took their own
+   pairs (the selection cell's lift at
+   1435/1436 is a different shape at a
+   different scale, the strip/cells
+   precedent). A 1px lift as the band wakes,
+   on the statusbar family's device-guard
+   shape (16893). Clock restated with
+   transform .2s on 16892's shape, its
+   computed union rewritten in full. The bar
+   already sits on the RM kill list. */
+body.t-gloss .era-fallout .pip-statusbar{transition:box-shadow .2s ease,background-color .2s ease,border-top-color .2s ease,transform .2s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-statusbar{transform:translateY(-1px)}
+
+/* ===== PASS 1444 — the statusbar settles at the band press =====
+   Pass 1443's press step: translateY(1px)
+   while the hand is down on the band, on
+   the device-guard shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-statusbar{transform:translateY(1px)}
+
+/* ===== PASS 1445 — the readout lifts on band hover =====
+   Batch 73 census take: diag73 held the
+   pip readout's transform at none through
+   both band states while its shadow,
+   tracking, ground and frame pairs step,
+   and probe73b held it flat at its own
+   states. The readout owns its field inside
+   the device; a 1px lift as the band wakes,
+   on the readout family's device-guard
+   shape (8548). Clock restated with
+   transform .2s on 13838's shape, its
+   computed union rewritten in full. The
+   readout already sits on the RM kill
+   list. (Its text ground stands killed
+   batch 59 — a different channel.) */
+body.t-gloss .era-fallout .pip-readout{transition:box-shadow .2s ease,letter-spacing .18s ease,background-color .2s ease,transform .2s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-readout{transform:translateY(-1px)}
+
+/* ===== PASS 1446 — the readout settles at the band press =====
+   Pass 1445's press step: translateY(1px)
+   while the hand is down on the band, on
+   the device-guard shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-readout{transform:translateY(1px)}
+
+/* ===== PASS 1447 — the detail doors lift on band hover =====
+   Batch 73 census take: diag73 held the
+   detail doors' transform at none through
+   both band states while their shade,
+   frame and ground pairs step (1395's
+   phosphor shade among them). The doors
+   own their housings below the device; a
+   1px lift as the band wakes, on the shade
+   pair's shape (1395). No clock restate:
+   13720's union already carries transform
+   .14s. The doors already sit on the RM
+   kill list. (Their filter stays killed
+   batch 49 — a different channel.) */
+body.t-gloss .era-fallout:hover .door:not(:hover){transform:translateY(-1px)}
+
+/* ===== PASS 1448 — the detail doors settle at the band press =====
+   Pass 1447's press step: translateY(1px)
+   while the hand is down on the band, on
+   the press shape with both guards counted. */
+body.t-gloss .era-fallout:active .door:not(:hover):not(:active){transform:translateY(1px)}
+
+/* ===== PASS 1449 — the detail door number lifts on band hover =====
+   Batch 73 census take: diag73 + probe73c
+   held the detail door .no chip's transform
+   at none through both band states and at
+   its own states, while its filter, glow,
+   tracking and ground pairs step. The chip
+   is a leaf box that owns its face on the
+   door (the badge precedent — not a leaf
+   text line, so the leaf-geometry
+   discipline does not reach it); a 1px lift
+   as the band wakes, on the chip family's
+   door-guard shape (1115). Clock restated
+   with transform .15s on 15986's shape —
+   the pip-detail-scoped clock is the
+   winning one (it outranks 13419's
+   fallout-wide shape on specificity, the
+   after73 first-run diagnosis), its
+   computed union rewritten in full. The
+   chip already sits on the RM kill list. */
+body.t-gloss .era-fallout .pip-detail .door .no{transition:text-shadow .15s ease,color .15s ease,border-color .15s ease,transform .15s ease}
+body.t-gloss .era-fallout:hover .door:not(:hover) .no{transform:translateY(-1px)}
+
+/* ===== PASS 1450 — the detail door number settles at the band press =====
+   Pass 1449's press step: translateY(1px)
+   while the hand is down on the band, on
+   1116's press shape. */
+body.t-gloss .era-fallout:active .door:not(:hover) .no{transform:translateY(1px)}
+
+/* ===== PASS 1451 — the xp tabs box lifts on band hover =====
+   Batch 73 census take, queue item 4:
+   diag73 separated the .tabs box on the
+   transform channel for the first time —
+   none through both band states while its
+   frame, etched light and ground pairs step
+   (passes 942–945 own the frame), and
+   probe73b held it flat at its own states.
+   The box owns the tab strip's face; the
+   tabs inside keep their pressed-seat
+   discipline (their own rise is theirs).
+   A 1px lift as the band wakes, on the
+   stat's shape (the band ground sits
+   outside the box, the box held out).
+   Clock restated with transform .2s on
+   14151's shape, its computed union
+   rewritten in full. The box already sits
+   on the RM kill list. */
+body.t-gloss .era-xp .tabs{transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease,transform .2s ease}
+body.t-gloss .era-xp:hover .tabs:not(:hover){transform:translateY(-1px)}
+
+/* ===== PASS 1452 — the xp tabs box settles at the band press =====
+   Pass 1451's press step: translateY(1px)
+   while the hand is down on the band, on
+   the press shape with both guards counted. */
+body.t-gloss .era-xp:active .tabs:not(:hover):not(:active){transform:translateY(1px)}
+
+/* ===== PASS 1453 — the Start chip lifts on band hover =====
+   Batch 73 census take: diag73 held the
+   Start chip's transform at none through
+   both band states while its glow, shadow
+   and ground pairs step; probe73c read its
+   own press owning translateY(3px) (line
+   1660), guarded out on the press rung.
+   The chip is a leaf box inside the taskbar
+   (its lift at 1437/1438 is the bar's, at
+   band scale — the strip/cells precedent);
+   a 1px lift as the band wakes, on the
+   taskbar-guard shape. No clock restate:
+   its union already carries transform. The
+   chip already sits on the RM kill list. */
+body.t-gloss .era-xp:hover .xp-taskbar:not(:hover) .xp-start:not(:hover){transform:translateY(-1px)}
+
+/* ===== PASS 1454 — the Start chip settles at the band press =====
+   Pass 1453's press step: translateY(1px)
+   while the hand is down on the band, on
+   the press shape with all guards counted
+   (the chip's own +3px press stands down). */
+body.t-gloss .era-xp:active .xp-taskbar:not(:hover) .xp-start:not(:hover):not(:active){transform:translateY(1px)}
+
+/* ===== PASS 1455 — the tank wrap lifts on band hover =====
+   Batch 73 census take: diag73 held the
+   tank wrap's transform at none through
+   both band states, and probe73b held it
+   flat at its own hover and press. The
+   wrap is the tank's outer box; a 1px lift
+   as the band wakes, on the stat's shape.
+   Clock restated with transform .45s on
+   line 651's shape, its computed union
+   rewritten in full. The wrap already sits
+   on the RM kill list. (Its box-shadow
+   stands killed batch 70 on the documented
+   #tank.tank-wrap suppression — a paint
+   channel; geometry is a different
+   channel. fishtank.js untouched.) */
+.tank-wrap{transition:box-shadow .45s ease,transform .45s ease}
+body.t-gloss .era-aero:hover .tank-wrap:not(:hover){transform:translateY(-1px)}
+
+/* ===== PASS 1456 — the tank wrap settles at the band press =====
+   Pass 1455's press step: translateY(1px)
+   while the hand is down on the band, on
+   the press shape with both guards counted. */
+body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active){transform:translateY(1px)}
+
+/* ===== PASS 1457 — the tank frame lifts on band hover =====
+   Batch 73 census take: diag73 held the
+   tank frame's transform at none through
+   both band states while its shadow, frame
+   and filter pairs step on the wrap's own
+   states, and probe73b held it flat at its
+   own states. The frame owns the glass
+   face inside the wrap (the wrap's lift at
+   1455/1456 is the outer box's, at band
+   scale — the strip/cells precedent); a
+   1px lift as the band wakes, on the
+   wrap-guard shape. No clock restate: its
+   rest transition computes to all, which
+   already carries transform. The frame
+   already sits on the RM kill list. (Its
+   border press rung stays closed, killed
+   batches 44 and 48 — a different channel.) */
+body.t-gloss .era-aero:hover .tank-wrap:not(:hover) .tank-frame{transform:translateY(-1px)}
+
+/* ===== PASS 1458 — the tank frame settles at the band press =====
+   Pass 1457's press step: translateY(1px)
+   while the hand is down on the band, on
+   the wrap-guard shape. */
+body.t-gloss .era-aero:active .tank-wrap:not(:hover) .tank-frame{transform:translateY(1px)}
+
+/* ===== PASS 1459 — the w95 bevel button lifts on band hover =====
+   Batch 73 census take: diag73 held the
+   w95-b's transform at none through both
+   band states while its ground pair steps,
+   and probe73c held it flat at its own
+   hover and press. The bevel is a leaf box
+   inside the door card (the card's lift at
+   1439/1440 is the card's, at band scale —
+   the badge precedent); a 1px lift as the
+   band wakes, on the door-guard shape.
+   Clock restated with transform .15s on
+   3621's shape, its computed union
+   rewritten in full. The button already
+   sits on the RM kill list. (This is a
+   geometry pair, not the sheen/glow
+   family — the doors territory closure
+   stands untouched; its text-shadow stays
+   killed batch 63, its ink batch 66.) */
+body.t-gloss .era-doors .w95-b{transition:background .15s ease,transform .15s ease}
+body.t-gloss .era-doors:hover .door:not(:hover) .w95-b{transform:translateY(-1px)}
+
+/* ===== PASS 1460 — the w95 bevel button settles at the band press =====
+   Pass 1459's press step: translateY(1px)
+   while the hand is down on the band, on
+   the press shape with both guards counted.
+   Batch 73 closes: ten pairs land (the
+   fallout entry's lift, the statusbar's
+   lift, the readout's lift, the detail
+   doors' lift, the detail door number's
+   lift, the xp tabs box's lift, the Start
+   chip's lift, the tank wrap's lift, the
+   tank frame's lift, the w95 bevel
+   button's lift); queue item 3 is taken
+   in full, queue item 4 is taken, and
+   queue items 5 and 6 close on mechanism
+   evidence (the term li rows are leaf
+   rows — the rows precedent took tracking,
+   not lifts, and the li's own box is the
+   term, taken at 1425/1426; the counter
+   strip's ::after is the strip's own
+   cursor glyph — the strip's lift at
+   1429/1430 already moves it, so a pseudo
+   transform would double-move the glyph
+   against its own strip, and its ground
+   already closed batch 70 as blink-owned). */
+body.t-gloss .era-doors:active .door:not(:hover):not(:active) .w95-b{transform:translateY(1px)}
