@@ -1,0 +1,20 @@
+{
+ "after-390-book-fresh-view.png": {
+  "scrollY": 533,
+  "backTop": 2,
+  "h3Top": 66,
+  "navPos": "relative"
+ },
+ "after-390-offtheclock-fresh-view.png": {
+  "scrollY": 533,
+  "backTop": 2,
+  "h3Top": 115,
+  "navPos": "relative"
+ },
+ "after-1440-book-fresh-view.png": {
+  "scrollY": 493,
+  "backTop": 2,
+  "h3Top": 66,
+  "navPos": "relative"
+ }
+}
