@@ -42569,3 +42569,674 @@ never forced.
       sweeps, press feel, the swap
       flash's feel on a real click,
       live deck behaviour.
+
+## Batch 95 — the surface enumeration (2026-12-05)
+
+Batch 95 drafts NO pair. Its queue
+left items 1/2/4/6 census-only, the
+teletext text-decoration HOLD carried
+at item 3 with its owed mechanism
+sharpened at batch 94 (a witness for
+underline geometry, or an owner
+ruling), and one standing charge
+beyond the queue: enumerate any
+surface the censuses have NOT
+covered — pseudo-element channels,
+second-order combinations the
+single-channel censuses structurally
+missed, or elements added to the
+page since the early censuses —
+naming each candidate with its
+pricing rule in this log BEFORE
+drafting. The enumeration is this
+batch's record, shipped as such:
+no proven pair surfaced, no pass
+number is consumed, the next pass
+stays 1841. probe95 ran the queue
+censuses, the HOLD re-verification
+and the enumeration; after95 (13/0)
+asserts the controls. polish-loop.css
+and polish-loop.js are UNCHANGED;
+the only code artifact is eighteen
+new closure checks in
+polish-loop-harness.js (3284/0).
+
+Queue item 1 (the pip-tab own-state
+filter) stayed census/judgment only:
+probe95 and after95 read the tab's
+filter at none at rest with the band
+unhovered asserted in-sample; batch
+54's census stands, re-asserted
+batches 68–95; the pass-366 layering
+stays the device owner's call.
+
+Queue item 2 (the fallout device
+frame and tabs rule colour) stayed
+census/judgment only: probe95 and
+after95's true-rest census record
+the device at 3px solid
+rgb(58,95,58) and the tabs' bottom
+rule at 2px solid rgb(58,95,58),
+constant — not priced, not closed,
+no owner ruling.
+
+Queue item 4 (the fixed chrome's
+own-state geometry) stayed census/
+judgment only: probe95 reads the
+hire-pill, to-top, p3-orbit and
+cmdk-trigger at rest with transform,
+translate, rotate and scale all none
+and no animation; no band seat names
+itself for any of the four.
+
+Queue item 6 (the w95-ico's inset
+box-shadow and white background)
+stayed census only under the doors
+closure: probe95 and after95 read
+the inset shadow (rgb(154,154,154)
+-1px -1px inset) and the white
+ground at rest, constant.
+
+The teletext links' TEXT-DECORATION
+HOLD is re-verified ONCE and carried,
+not settled, not killed, not forced.
+probe95 section E repeats the batch-
+94 witness read exactly: all five
+teletext links rest text-underline-
+offset auto and text-decoration-
+thickness auto, and the combined
+absolute injection (offset 3px +
+thickness 2px together, transition:
+none) steps the computed values
+exactly and moves NO geometry
+witness — link rect, li rect,
+sibling li rect and first-line Range
+rect all byte-identical. The owed
+mechanism was checked against the
+rig itself: rig.js exports rect,
+Range and computed-style proof
+methods only — no pixel or
+screenshot witness for underline
+geometry exists in the rig, and no
+owner ruling was supplied this
+batch. The HOLD carries to batch 96
+on the same two named exits (a
+witness for underline geometry, or
+an owner ruling accepting an
+unwitnessed absolute step); no
+negative check beyond the scoped
+absence-of-draft record.
+
+THE SURFACE ENUMERATION. Every
+candidate below was named here with
+its pricing rule BEFORE any drafting
+(none was drafted); each was grep-
+checked against the whole log first
+(the pseudo channels and fourteen
+properties at zero mentions, the
+cursor property's 53 mentions all
+the text-caret idiom, a different
+surface):
+
+  PSEUDO-ELEMENT CHANNELS.
+
+  1. ::MARKER / LIST-STYLE. Rule:
+     colour and size steps priced
+     like the text channels on any
+     seat where a marker glyph
+     paints. Census (probe95 F1,
+     after95): five visible list-
+     items page-wide, all in the
+     teletext term, and EVERY one
+     rests list-style-type none —
+     no marker glyph paints anywhere
+     on the page; zero ::marker
+     rules in any loaded sheet. No
+     seat exists. The channel CLOSES
+     AT CENSUS.
+
+  2. ::SELECTION. Not a candidate:
+     TAKEN. Passes 1 and 40 own the
+     channel (sixteen ::selection
+     rules stand across the loaded
+     sheets, the per-band pairs
+     included). Re-verified only;
+     nothing drafted.
+
+  3. SCROLLBAR STYLING. Not a
+     candidate: TAKEN. Pass 2 owns
+     it (the webkit scrollbar pair
+     and the root scrollbar-color
+     stand in polish-loop.css; five
+     scrollbar rules across the
+     loaded sheets). Re-verified
+     only; nothing drafted.
+
+  4. ::PLACEHOLDER. Rule: colour
+     steps on visible-by-default
+     placeholder text. Census: two
+     ::placeholder rules exist in
+     shared sheets, but the home
+     page carries ZERO input or
+     textarea elements at rest (the
+     batch-94 form-tint zero-
+     instance read; the command-
+     palette input is not in the
+     rest DOM). Zero-instance. The
+     channel CLOSES AT CENSUS.
+
+  5. ::FIRST-LINE. Rule: text steps
+     priced on the first-line Range
+     witness per seat. Census: ZERO
+     ::first-line rules in any
+     loaded sheet, and the first
+     line's geometry is exactly the
+     first-line Range witness the
+     per-seat text channels
+     (line-height, text-indent,
+     letter-spacing, word-spacing,
+     font-size) already exhausted
+     seat by seat; its one styled
+     pseudo neighbour, ::first-
+     letter, is taken by the pass-13
+     drop cap (fourteen first-letter
+     rules stand in the sheets). No
+     pseudo seat exists apart from
+     the exhausted text channels.
+     The channel CLOSES AT CENSUS.
+
+  NEVER-MENTIONED PROPERTIES.
+
+  6. MIX-BLEND-MODE. Rule: mode
+     steps on non-normal rests.
+     Census: exactly ONE non-normal
+     rest page-wide (screen, on the
+     pass-owned caustic/light pool
+     family of passes 18/47/100),
+     and the property's rests are
+     keywords only — categorical,
+     the font-style mechanism, with
+     its only seat taken. The
+     channel CLOSES AT CENSUS.
+
+  7. TEXT-OVERFLOW. Rule: steps
+     priced on the rendered ellipsis
+     where a seat actually clips.
+     Census: twelve ellipsis seats
+     exist (the xp-name spans and
+     the xp-task, all nowrap/hidden)
+     and ZERO of them clip —
+     scrollWidth never exceeds
+     clientWidth on any seat, so
+     the ellipsis glyph the channel
+     would step never renders. The
+     channel CLOSES on the no-paint
+     read.
+
+  8. WRAP CHANNELS (overflow-wrap /
+     word-break / hyphens). Census:
+     every visible element rests
+     overflow-wrap normal, word-
+     break normal, hyphens manual —
+     keywords only, categorical; and
+     any step that changed wrapping
+     would re-wrap text, the box-
+     size displacement mechanism.
+     The channels CLOSE AT CENSUS.
+
+  9. FONT-FEATURE (font-feature-
+     settings / font-kerning).
+     Census: every visible element
+     rests font-feature-settings
+     normal and font-kerning auto.
+     Feature toggles are per-feature
+     on/off states with no graded
+     rung (categorical), and a
+     glyph-shape change is readable
+     by no geometry witness the
+     program owns (the Range-width
+     probe is retired). The channel
+     CLOSES AT CENSUS.
+
+  10. COLUMNS (column-count /
+      column-gap). Census: exactly
+      TWO column-count seats page-
+      wide — the screed's two-column
+      body and the readout's report
+      line (the second pass-45-
+      owned). Column-count is
+      categorical; a column-gap step
+      on the screed resizes and
+      re-wraps both columns, the
+      box-size mechanism; the
+      column-gap declarations
+      standing in polish-loop.css
+      are the gap channel's exhausted
+      pairs, a different channel.
+      The channel CLOSES AT CENSUS.
+
+  11. TEXT-DECORATION COLOUR/STYLE
+      (the HOLD family's remaining
+      sub-channels). Census: probe95
+      and after95 re-run batch 91's
+      seat census EXACTLY — twelve
+      rest underline seats in the
+      same three families: the doors
+      links x3 (in doors territory,
+      batch-91 channel closure), the
+      a.art links x4 (a phantom: no
+      text, no underline paints), the
+      teletext links x5 (under the
+      HOLD). No fourth family exists.
+      Nothing opens.
+
+  12. OBJECT-FIT. Census: rests are
+      fill on 495 visible elements
+      and cover on nine — the cover
+      seats are the xp card art
+      frames (art channel taken by
+      pass 8) and hero-fenced imgs.
+      Keywords only, categorical.
+      The channel CLOSES AT CENSUS.
+
+  13. ASPECT-RATIO. Census: the
+      non-auto rests are the bg/tank
+      canvases (device geometry),
+      the xp art frames at 4/3 (card
+      geometry) and intrinsic img
+      ratios. A ratio step IS a
+      width/height step — the box-
+      size mechanism, closed batch
+      94 on the sims. The channel
+      CLOSES as that mechanism
+      restated.
+
+  14. WILL-CHANGE. Census: six
+      non-auto rests page-wide — the
+      kit marquee track (animation-
+      owned, w2-marquee) and five
+      transform-carrying seats whose
+      transform channels are owned
+      or exhausted. Will-change is a
+      browser hint with NO paint or
+      geometry effect of its own;
+      there is nothing for a
+      designer's eye to catch. The
+      channel CLOSES on the
+      no-effect mechanism.
+
+  15. TAB-SIZE. Census: zero pre
+      elements on the page; every
+      visible element rests tab-size
+      8 under white-space normal,
+      where tab characters collapse.
+      No seat renders a tab. Zero-
+      instance. The channel CLOSES
+      AT CENSUS.
+
+  16. CURSOR (the mouse-pointer
+      property). Census: visible
+      rests are pointer on 120
+      elements, auto on 381, default
+      on 3 — keywords only, no
+      graded rung, categorical, the
+      font-style mechanism. (The
+      log's earlier cursor mentions
+      are the blinking text-caret
+      idiom, a different surface.)
+      The channel CLOSES AT CENSUS.
+
+  SECOND-ORDER COMBINATIONS. The
+  combinations the single-channel
+  censuses structurally missed were
+  enumerated and each constituent
+  closure's mechanism was read
+  against the combination before
+  drafting:
+
+  a. OFFSETS + BOX-SIZE on stretch-
+     anchored seats: an offset step
+     there IS the box-size mechanism
+     (batch-94 stretch-anchor read);
+     the combination inherits the
+     box-size closure unchanged.
+  b. TRANSFORM-ORIGIN + ROTATE/
+     SCALE: simmed (probe95 section
+     G): an origin step injected on
+     a rest xp card (transform none)
+     steps the computed origin from
+     285px 326.734px to 0px 0px and
+     moves NO rect — origin acts
+     only through a transform, and
+     on transform-carrying seats it
+     re-shapes an owned channel's
+     path (batch-94 interference
+     closure; rotate exhausted batch
+     93, scale closed batch 93).
+  c. BACKDROP-FILTER + FILTER: the
+     backdrop channel closed at
+     census batch 94 (three rests,
+     all chrome/tank-owned) and the
+     filter channel is closed per
+     seat across the ledger; no
+     unowned seat exists for the
+     pair to stand on.
+  d. TEXT-DECORATION OFFSET +
+     THICKNESS combined: this was
+     the batch-94 HOLD sim's own
+     shape and probe95 section E
+     re-ran it — both absolutes
+     injected together step the
+     computed values and still move
+     no witness. The combination is
+     inside the HOLD, not around it.
+  e. ::SELECTION COLOUR + GROUND as
+     a pair: that pair shape is the
+     taken passes 1/40 themselves.
+  f. MARGIN + PADDING on one seat,
+     and GAP on its second axis:
+     both channels exhausted per
+     seat (the compound-shift read
+     already prices padding-left +
+     text-indent additively where a
+     seat stood); a combination of
+     two exhausted channels on a
+     seat inherits both seats'
+     displacement and no-effect
+     reads.
+  No combination opens.
+
+  ELEMENTS ADDED SINCE THE EARLY
+  CENSUSES. probe95 section H's
+  inventory: the body's top level is
+  the skip link (pass 54), the kit
+  header and marquee (shared chrome),
+  the bg canvas (the bg lane's), the
+  android-hero section (hero fence),
+  the gloss band, the eight era
+  sections and the teletext footer —
+  nine era bands in all (after95
+  asserts the count) — the pip panes
+  inside the fallout device (device
+  territory, geometry closed batch
+  75), and the three fixed seats
+  (hire-pill, p3-orbit, to-top;
+  item-4 census) with the cmdk-
+  trigger in the header (item-4
+  census). Every component added
+  since the early censuses is one
+  of: shared chrome, another lane's
+  surface, hero-fenced, device
+  territory, or item-4 fixed chrome
+  already carried census-only. No
+  unenumerated band, component or
+  seat exists.
+
+With this enumeration the priced
+surface stands evidence-complete:
+batches 91–94 enumerated twenty-two
+channels and batch 95 adds the
+pseudo-element family (five
+channels: one closed on a zero-
+paint read, one zero-instance, one
+closed as the exhausted text
+channels restated, two TAKEN by
+passes 1/2/13/40), fourteen never-
+mentioned properties (all closed at
+census, on sims, or as a closed
+mechanism restated), the second-
+order combinations (all inheriting
+their constituents' closures, two
+of them simmed), and the element
+inventory (no unenumerated seat).
+Every channel and surface the
+program has ever named is now
+taken, exhausted, closed, or the
+one carried HOLD.
+
+Reduced motion: no clocks were
+created or restated this batch (no
+pair drafted), so no RM entries are
+owed; the harness's eighteen new
+checks are closure controls only.
+
+### Passes 1841– (none this batch)
+
+Batch 95 closes with zero passes:
+the proven subset of the frame is
+the enumeration itself. Queue items
+1, 2, 4 and 6 stayed census-only on
+their owners' standing instructions;
+the teletext HOLD was re-verified
+once and carries unforced; the
+surface enumeration closed every
+candidate on its own evidence,
+never forced. The home page's
+priced surface is evidence-complete.
+
+## Continuation state — after batch 95
+
+- Next pass number: 1841 (unchanged
+  — batch 95 consumed no numbers).
+
+- Standing proof methods: all prior
+  methods carry forward unchanged,
+  including the batch-94 witness rule
+  and stretch-anchor read. Batch 95
+  adds no new method; it records one
+  composition principle — SECOND-
+  ORDER COMPOSITION: a combination
+  of two channels on one seat
+  inherits each constituent
+  closure's mechanism unchanged
+  (no-effect + no-effect, a closed
+  mechanism restated, an owned
+  channel re-shaped), and a
+  combination opens only where a
+  constituent itself stands open on
+  that seat. Two combinations were
+  simmed, not just reasoned: the
+  decoration offset+thickness pair
+  (the HOLD sim shape, batches
+  94/95) and origin at rest
+  (probe95 section G).
+
+- New kills, closures and records
+  ledgered batch 95: THE PSEUDO-
+  ELEMENT FAMILY ENUMERATED —
+  ::marker/list-style CLOSED AT
+  CENSUS (five visible list-items,
+  all list-style-type none; no
+  marker paints), ::selection TAKEN
+  (passes 1/40, re-verified),
+  scrollbar TAKEN (pass 2, re-
+  verified), ::placeholder CLOSED
+  zero-instance (zero form controls
+  at rest), ::first-letter TAKEN
+  (pass 13), ::first-line CLOSED AT
+  CENSUS (zero rules; its witness
+  is the exhausted text channels'
+  first-line Range). FOURTEEN
+  NEVER-MENTIONED PROPERTIES
+  CLOSED — mix-blend-mode
+  (categorical; sole non-normal
+  seat the taken pool family),
+  text-overflow (no-paint: twelve
+  ellipsis seats, zero clip),
+  overflow-wrap / word-break /
+  hyphens (categorical; re-wrap is
+  the box-size mechanism),
+  font-feature-settings /
+  font-kerning (categorical;
+  witness rule besides), columns
+  (two seats: the screed under the
+  box-size mechanism, the readout
+  pass-45-owned), text-decoration
+  colour/style (batch-91 seat
+  census re-run exactly: doors
+  territory / art phantom / the
+  HOLD; no fourth family),
+  object-fit (categorical; cover
+  seats taken or fenced),
+  aspect-ratio (box-size restated),
+  will-change (no-effect: a hint
+  with no paint), tab-size (zero-
+  instance: no pre, no rendered
+  tab), cursor (categorical).
+  SECOND-ORDER COMBINATIONS CLOSED
+  on the composition principle
+  (six enumerated, two simmed).
+  ELEMENT INVENTORY COMPLETE: nine
+  era bands, hero-fenced hero,
+  shared chrome, other lanes'
+  surfaces, device territory and
+  item-4 fixed chrome — no
+  unenumerated seat. The teletext
+  text-decoration HOLD re-verified
+  once (combined sim; rig witness
+  inventory: no pixel/screenshot
+  witness exists in the rig) and
+  carried — not a kill, no negative
+  check beyond the scoped absence-
+  of-draft record. Census-only
+  records — the pip-tab filter
+  (item 1), the device frame and
+  tabs rule colour at true rest
+  (item 2), the fixed chrome's
+  own-state geometry (item 4), the
+  w95-ico inset shadow and white
+  ground (item 6). All closures are
+  asserted as controls in after95
+  (13/0) and as eighteen new checks
+  in the polish-loop harness
+  (3284/0).
+
+- Batch 96 candidate queue —
+  STANDING RE-VERIFICATION ONLY.
+  The priced surface is evidence-
+  complete; batch 96 drafts nothing
+  unless a re-verification count
+  moves or mechanism-overturning
+  evidence arrives. Ranked:
+
+  1. The pip-tab own-state filter —
+     re-verify the census read
+     (filter none, band unhovered);
+     still the device owner's item
+     (pass-366 territory), census/
+     judgment only unless the owner
+     rules.
+
+  2. The fallout device family's
+     frame and tabs rule COLOUR —
+     re-verify at true rest (device
+     3px solid rgb(58,95,58); tabs
+     2px bottom rule rgb(58,95,58)):
+     census/judgment only, no
+     pricing without an owner
+     ruling.
+
+  3. The teletext links'
+     text-decoration HOLD, carried
+     since batch 91, deepened at
+     batch 94, re-verified batch
+     95: re-verify the evidence
+     once (all five links auto/auto;
+     the combined sim moves no
+     witness) and carry it. It
+     settles only on a witness that
+     can read the underline's
+     rendered geometry, or on an
+     owner ruling accepting an
+     unwitnessed absolute step; it
+     is never forced and never
+     killed on absence of a witness.
+
+  4. The fixed chrome's own-state
+     geometry (hire-pill, to-top,
+     p3-orbit, cmdk-trigger) —
+     re-verify all-none at rest,
+     census/judgment only unless a
+     seat mechanism names itself.
+
+  5. The batch-95 drift counts —
+     re-verify the enumeration's
+     load-bearing numbers: visible
+     list-items all list-style-type
+     none (5), ellipsis seats
+     clipping (12 seats, 0
+     clipping), non-normal blend
+     rests (1, screen), column-
+     count seats (2: screed +
+     readout), rest underline seats
+     (12 = doors 3 + art 4 +
+     teletext 5), era bands (9),
+     form controls (0). A moved
+     count is mechanism-overturning
+     evidence for that surface only
+     and re-opens its enumeration;
+     an unmoved count closes the
+     batch as a re-verification
+     record.
+
+  6. The w95-ico's inset box-shadow
+     and white background — re-
+     verify census-only under the
+     doors closure.
+
+  7. Machines/scrap focus families
+     — still owner-gated, ledgered
+     specs stand.
+
+  8. Pass 287 — tagline-gated.
+
+  9. Dead-selector cleanup with
+     the sheets' owners (web2:451
+     excluded — alive).
+
+  10. study.html retag — the study
+      lane's.
+
+  11. The era-doors .no bar and
+      door cards' headings stay
+      closed territory for the
+      sheen/glow family while the
+      sheen fix stands; the .no
+      filter breath stays unpriced
+      under the same closure. (The
+      doors body lines' word-
+      spacing pair at 1559/1560,
+      its line-height pair at
+      1577/1578 and its text-indent
+      closure batch 81, the door
+      headings' word-spacing pair
+      at 1563/1564, and the detail
+      door headings' line-height
+      pair at 1585/1586 and
+      text-indent pair at 1605/1606
+      are text channels on their
+      own lines, outside the
+      closure's named scope.)
+
+  59. Batches 91–95's kills,
+      closures and records stand:
+      twenty-two channels enumerated
+      batches 91–94, the pseudo-
+      element family, fourteen
+      never-mentioned properties,
+      the second-order combinations
+      and the element inventory
+      enumerated batch 95 — every
+      one taken, exhausted, closed
+      or the one carried HOLD; the
+      witness rule, the stretch-
+      anchor read and the second-
+      order composition principle
+      recorded; queue items 1/2/4/6
+      census-only throughout.
+
+  60. Lived checks remain Darek's:
+      true 390px widths, real mouse
+      sweeps, press feel, the swap
+      flash's feel on a real click,
+      live deck behaviour.
