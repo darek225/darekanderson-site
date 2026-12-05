@@ -24679,3 +24679,570 @@ third clean).
       sweeps, press feel, the swap
       flash's feel on a real click,
       live deck behaviour.
+
+## Batch 69 — passes 1361–1380
+
+Method: diag69, a fresh full census on
+diag68's selectors (it ran to the
+batch-64 extras before a navigation
+killed the badge press read; the band
+census and every queue-relevant extra
+completed), then probe69 (the gloss
+sec-note identity: DOM enumeration +
+elementsFromPoint stack; the five
+sec-heads' shared construction; the
+stat's shadow across rest, band and own
+states; per-side constructions for the
+border-bearing containers), probe69b
+(never-targeted shapes per band,
+properly keyed, with extended channels;
+the fallout and medieval sec-titles'
+band states; the stat's focus and
+pop states), probe69c (band states for
+the never-censused shapes: the xp card
+internals, the tray clock, the start
+flag, the statusbar cells, the session
+family; the scrap heading underline's
+own-state range), probe69d (the log's
+construction, the card spines across
+all eleven skins, the quick-view's own
+states, the close glyph's band states)
+and probe69e (the session title's and
+statusbar cells' per-side borders, the
+entry cta's tracking, the detail door
+button's tracking), and after69. Every
+candidate was priced against the full
+kill ledger before drafting. Two
+candidates drafted on first reads were
+pulled on ledger evidence before any
+code was written: the taskbar sheen's
+missing hover rung and the tray clock's
+missing glow hover rung are both
+DELIBERATE press-only seats (pass 990's
+comment retargets the taskbar seat to
+press-only on its mechanism read; the
+pl-clock press at 8516 states its
+press-only seat on pass 716's
+precedent) — a documented seat choice
+is a closed item, and both stay as
+written. All rig scripts and outputs
+are kept in ~/workspace/polish-b69/.
+
+Queue item 1 (the pip-tab own-state
+filter) stayed census/judgment only,
+per the queue: after69's census control
+holds the tab's filter at none through
+rest, hover and press on the
+device-unhovered read; batch 54's census
+stands and the pass-366 layering stays
+the device owner's call — no pair
+written, none priced.
+
+Queue item 2 (the fallout device frame
+and tabs rule) stayed census/judgment
+only: after69's true-rest census
+(fallout scrolled off-screen, band
+unhoverable) records the device at 3px
+solid rgb(58,95,58) and the tabs' bottom
+rule at 2px solid rgb(58,95,58),
+constant — device-adjacent, not priced
+and not closed without an owner ruling.
+(The fallout SEC-TITLE plate's frame —
+band furniture in the sec-head, outside
+the device — is a different seat and is
+taken this batch at 1365/1366 on its
+own construction read; it does not
+touch the owner's items.)
+
+Queue item 3 (the gloss sec-note's
+census integrity) RESOLVES as a
+phantom: probe69's enumeration counts
+exactly five .sec-note elements in the
+document — source, xp, news, medieval,
+fallout — and ZERO inside .era-gloss,
+which also has no .sec-head; the gloss
+band's shapes are the burst, kicker,
+hero grid, headline, hero-sub, cta row
+and stats (the batch-35 note stands:
+the gloss band has no .sec-head, so
+its ground reads null). The census
+selector read null in diag67, diag68
+and probe68c because the element does
+not exist, and the elementsFromPoint
+stack at the hero-sub's centre confirms
+no note-shaped element sits anywhere in
+the band. Nothing is closed on a
+nonexistent element: the expected
+discipline closure is moot, the census
+line is retired as a phantom target,
+and after69 asserts the counts as a
+standing census-integrity control.
+
+Queue item 4 (the fallout sec-head's
+box-shadow) CLOSES, with its four
+sibling heads, as a discipline closure.
+Probe69's construction read is shared
+across all five era sec-heads: display
+flex, transparent ground, no image,
+shadow none, and children (the title
+plate, the note) that own their plates
+and shadows — the xp, medieval and
+fallout title plates carry rich taken
+shadows; the source plate owns its dark
+ground. A box-shadow or ground step on
+the head itself has no seat: the bar
+paints nothing of its own, so the step
+would shadow a transparent border box
+behind furniture that already owns its
+treatment. after69 asserts the fallout
+head's shadow and ground flat through
+both band states, and the news head's
+shadow flat, as controls; the harness
+carries the negative check for all
+five bands.
+
+Queue item 5 (the w95-ico's inset
+box-shadow and white background) stayed
+census only under the doors closure:
+after69's control holds both constant
+through both band states, unpriced.
+
+Judgment kills priced this batch:
+
+- The card body's spine/filter DIES.
+  Probe69d's enumeration across all
+  eleven cards: every skin's .body
+  carries its own spine colour inset
+  4px (andola green rgb(37,107,30),
+  backseat blue rgb(47,47,163), bookvera
+  red rgb(140,29,24), dowser blue
+  rgb(11,95,165), and eight more), flat
+  through both band states. No uniform
+  colour step exists that does not
+  overwrite a skin; a width step cannot
+  be written without naming a colour;
+  and a filter on the body would
+  compound over its children (the line,
+  the open link, the status chips),
+  whose own filter pairs step inside
+  it. after69 asserts the body's filter
+  flat and two skins' spine colours
+  unchanged as controls.
+
+- The start flag's quadrant grounds
+  DIE. Probe69c: the four quadrants'
+  brand colours (rgb(255,90,38),
+  rgb(127,186,0), rgb(0,84,227),
+  rgb(255,199,0)) hold flat through
+  both band states — but they sit under
+  the start button's own taken filter
+  pair, which already wakes the whole
+  button, quadrants included; a ground
+  step underneath would double-count
+  the parent's wake on brand constants.
+  after69 asserts the first quadrant's
+  ground constant as a control.
+
+Discipline closures extended this
+batch on probe69's identifications:
+the box-shadows of the statusbar name,
+count and clock cells, the session
+title and the session rows (flat none
+through both band states in after69's
+controls; text lines and their
+wrappers take grounds, not box
+shadows — the batch-68 leaf closure
+extended to the shapes the earlier
+censuses had not separated out). The
+sel cell is NOT in this closure: its
+inset glow is its own taken pair on
+the narrower .pip-sb-sel seat, and
+after69 asserts it still steps beside
+the new divider pair. The news
+sec-title's box-shadow joins batch
+62's source sec-title judgment on
+probe69b's read (none flat through
+both band states; a leaf heading).
+
+Ten census takes land, each priced on
+its own mechanism read: the session
+log's ground pair (1361/1362 — the
+log's ground held flat while its
+sibling list's identical ground steps;
+the list's own steps on the list's
+shape), the session log's frame pair
+(1363/1364 — probe69d's per-side read:
+a real 2px solid frame; the list
+frame's steps), the fallout title
+plate's frame pair (1365/1366 — every
+other channel on the plate steps; a
+real 2px frame at the device register,
+on band furniture outside the device),
+the session title's dashed rule pair
+(1367/1368 — probe69e's per-side read:
+a real 1px dashed bottom rule, the
+entry's dashed-rule settlement in its
+second instance), the statusbar cell
+dividers' pair (1369/1370 — pipboy.css:
+153/154: every cell after the first
+carries a real 1px solid left divider;
+the channel split from the cells'
+ink-mirror colours), the scrap
+heading's underline pair (1371/1372 —
+probe69c's range proof: 0% at rest,
+100% at the scrap's own hover; the
+band rungs take the gesture at band
+scale with both scrap guards, the
+reroll idiom), the hero stats' lift
+pair (1373/1374 — probe69: the shadow
+reads none at rest, band and own
+states; only the :focus-visible
+arrival carries the channel, guarded
+out on both rungs, and after69's focus
+control asserts the ring survives band
+hover), the brutal strip's frame pair
+(1375/1376 — a real 3px frame; the ink
+lifts as the paper warms; rung travel
+0.0194), the brutal cells' divider
+pair (1377/1378 — probe69b's
+enumeration: cells 0–2 carry the right
+divider, the last cell none) and the
+quick-view face pair (1379/1380 —
+probe69c: the button's ground held
+flat while the sibling pills' identical
+face steps; pass 381's read proves its
+own hover never touches the ground).
+
+One RM addition: a standalone rule for
+the session log placed before the kill
+block — the log was not on the kill
+list and computes "all" (the batch-68
+dots pattern); after69's RM section
+asserts all nine touched clocks dead
+under emulation.
+
+Suites (edited tree): polish 2290/0
+(2248 + 42 new), harness2 249/0,
+harness3 41/0, home-polish 29/29,
+bg 61/61, tank 11/11, work95 29/0,
+after69 66/0 on the final tree (one
+saved run at 64/1: the first run's
+sb-cell closure control asserted the
+sel cell's shadow flat, but the sel's
+inset glow is its own taken pair —
+the control was mis-scoped, not the
+code; it was re-scoped to the count
+cell with the sel's pair asserted
+stepping beside the new dividers, and
+the rerun is clean).
+
+## Continuation state — after batch 69
+
+- Next pass number: 1381.
+
+- Standing proof methods, added this
+  batch: (1) A documented press-only
+  (or hover-only) seat in a pass comment
+  is a closed item: a "missing rung"
+  candidate is priced against the pass
+  comments as ledger, not only against
+  computed reads — batch 69 pulled two
+  drafted rung completions (the taskbar
+  sheen's hover rung, pass 990's
+  deliberate press-only seat; the tray
+  clock's glow hover rung, the
+  deliberate press-only seat at 8516 on
+  pass 716's precedent) before any code
+  was written. (2) A census selector
+  that reads null across multiple
+  censuses is presumed a phantom until
+  a DOM enumeration proves otherwise:
+  count the shape document-wide and
+  per-band, and read the band's actual
+  shape list, before pricing anything
+  (the gloss sec-note: five notes in
+  the document, none in the gloss band,
+  which has no sec-head either). All
+  prior standing methods carry forward
+  unchanged.
+
+- New kills and closures ledgered
+  batch 69: judgment kills — the card
+  body's spine/filter (per-skin spine
+  colours; filter compounding over its
+  children), the start flag's quadrant
+  grounds (brand constants under the
+  start button's taken filter pair);
+  discipline closures — the five era
+  sec-heads' box-shadow and ground
+  (queue item 4; transparent flex bars,
+  children own their plates), the
+  statusbar name/count/clock cells',
+  the session title's and the session
+  rows' box-shadows (the sel cell
+  expressly excluded — its glow is a
+  taken pair), the news sec-title's
+  box-shadow (batch 62's source
+  judgment extended). Census integrity
+  — the gloss sec-note is a phantom
+  target, retired (queue item 3).
+  Census-only records — the pip-tab
+  filter (item 1), the device frame and
+  tabs rule at true rest (item 2), the
+  w95-ico inset shadow and white ground
+  (item 5); census note — batch 68's
+  caption sheen pair reaches the close
+  glyph (probe69d: white .7 to .8 to
+  .95, its red bottom shade read at
+  rest, the navy family shade at band
+  states, as shipped). All kills and
+  closures are asserted as controls in
+  after69 and carry standing negative
+  checks in the harness.
+
+- Batch 70 candidate queue, ranked:
+
+  1. The pip-tab own-state filter —
+     still the device owner's item
+     (pass-366 territory), census/
+     judgment only unless the owner
+     rules; batch 54's census stands,
+     re-asserted batches 68 and 69. Do
+     not price as a band pair.
+
+  2. The fallout device family's
+     frame and tabs rule — recorded
+     at true rest batches 68 and 69
+     (device 3px solid rgb(58,95,58);
+     tabs 2px bottom rule
+     rgb(58,95,58)): census/judgment
+     only, no pricing without an owner
+     ruling. (The sec-title plate's
+     frame was taken batch 69 as band
+     furniture; it is not this item.)
+
+  3. The session rows' letter-spacing
+     — priced batch 69 and deferred:
+     flat at 1px through both band
+     states (probe69c) on a proven own
+     text seat ("04:00 — Home", no
+     children), while its ink and glow
+     pairs step; its clock lacks
+     letter-spacing and would take a
+     restate. A small tracking pair in
+     the entry-lines register is the
+     candidate; it was held only for
+     slate space, not on mechanism.
+
+  4. The entry cta's letter-spacing —
+     priced batch 69 and deferred:
+     flat at 0.5px through both band
+     states AND both own states
+     (probe69e, own reads asserted
+     in-sample) on its own text seat;
+     its clock lacks letter-spacing.
+     The btn family's tracking register
+     is the candidate's pricing basis;
+     held for slate space alongside
+     item 3 (the two tracking pairs
+     are natural slate-mates).
+
+  5. The w95-ico's inset box-shadow
+     and white background — census
+     only under the doors closure
+     (batches 68 and 69 controls
+     stand).
+
+  6. Machines/scrap focus families —
+     still owner-gated, ledgered
+     specs stand.
+
+  7. Pass 287 — tagline-gated.
+
+  8. Dead-selector cleanup with the
+     sheets' owners (web2:451
+     excluded — alive). (The
+     .colophon rules read in batch
+     69's sweeps target an element
+     absent from index.html — noted
+     for the cleanup's owner, not
+     priced here.)
+
+  9. study.html retag — the study
+     lane's.
+
+  10. The era-doors .no bar and door
+      cards' headings stay closed
+      territory for the sheen/glow
+      family while the sheen fix
+      stands; the .no filter breath
+      stays unpriced under the same
+      closure. (The w95-b bevel
+      border and the w95-ico inset
+      shadow ride the same closure;
+      the ico's uniform border-color
+      settled batch 67, taken
+      1339/1340. The door h2a filter
+      joined the closure batch 68.)
+
+  11. The Pip-Boy tab press layering
+      (pass 366 vs pipboy.css load
+      order) — the device owner's
+      call, ledgered since batch 24.
+
+  12. The burst stays dead while
+      xmb-ui.css:136 stands.
+
+  13. The medieval .btn own-press
+      item stays closed as
+      rig-unprovable.
+
+  14. The tank-frame border press
+      rung stays CLOSED (killed
+      batches 44 and 48).
+
+  15. The fallout door filter stays
+      CLOSED (killed batch 49,
+      re-proven batches 52, 53, 54).
+
+  16. The tank-hint text-shadow
+      ground stays CLOSED (killed
+      batch 53).
+
+  17. The hero h1 text-shadow hover
+      rung stays CLOSED (killed
+      batch 55 on pass 664's
+      mechanism).
+
+  18. The door h3 text-shadow band
+      rung stays CLOSED (killed
+      batch 56). (Its INK settled
+      batch 65, taken 1285/1286.)
+
+  19. Batch 57's closures stand: the
+      door buttons' text-shadow band
+      rung (scope settled batch 62),
+      the tank-glass box-shadow, the
+      source readout filter. (The
+      readout's BORDER settled batch
+      66, taken 1307/1308.)
+
+  20. Batch 58's judgment kills
+      stand: the pip-sb-sel
+      letter-spacing, the source
+      row's letter-spacing and color,
+      the news screed's
+      letter-spacing, the xp card's
+      background, the doors door
+      card's letter-spacing.
+
+  21. Batch 59's kills stand: the
+      pip-readout-text ground, the
+      source row name/val grounds,
+      the tank-glass background, the
+      six gradient phantoms, the
+      pip-row ground, the groundless
+      containers (xp-btns, pip-tabs,
+      pip-session-list, foot-badges).
+
+  22. Batch 60's kills stand: the
+      body-copy ground family, the
+      xp name ground, the xp-bar and
+      xp sec-title gradient
+      phantoms, the sb-sel
+      children's grounds, the
+      teletext prompt ground (AA).
+
+  23. Batch 61's kills stand: the
+      doors door p ground, the
+      tank-frame/wrap/rivets grounds,
+      the medieval entry-no ground
+      (AA), the xp task ground (AA),
+      the taskbar-family gradient
+      phantoms, the blink and
+      tray-dot grounds, the
+      readout/entry label grounds
+      inside treated heads, the
+      scrap p ground, the term li
+      children's grounds, the
+      groundless containers
+      (doorsBox, w95Btns, medScraps,
+      xpGrid).
+
+  24. Batch 62's kills stand: the
+      hero kicker ground, the gloss
+      stat ground, the source
+      sec-title box-shadow judgment.
+      Scope settlements stand: the
+      fallout door .btn text-shadow
+      inside batch 57's closure;
+      batch 54's tank-hint box-shadow
+      kill re-drawn to wrap-engaged
+      states.
+
+  25. Batch 63's kill stands: the
+      w95-b text-shadow
+      (pseudo-glyph phantom).
+
+  26. Batch 64's kills stand: the
+      btn-yellow inks and the pip-row
+      name/no inks (floor inks).
+
+  27. Batch 65's kills stand: the
+      doors h2 a ink, the doors .no
+      ink, the xp tab ink (pressed
+      seat), the source row name ink,
+      the source sec-title ink, the
+      teletext term p ink, the xp
+      name ink, the xp start ink, the
+      doors body p ink (floor inks).
+
+  28. Batch 66's kills and closures
+      stand: the unpressed xp tab
+      ink, the xp task ink, the hero
+      kicker press rung, the gloss
+      stat b ink; the xp-b ink, the
+      w95-b ink, the five pip
+      container colours and the
+      teletext li colour (no-seat).
+
+  29. Batch 67's kills and closures
+      stand: the xp sec-note ink
+      (floor ink); the twenty-four
+      no-seat container colours; the
+      tray full-border scope
+      settlement.
+
+  30. Batch 68's kills and closures
+      stand: the scrap h3 and scrap
+      p filters, the brutal b filter,
+      the sb-sel children's filters
+      (judgment kills); the blink and
+      readout head filters (re-proven);
+      the leaf box-shadow discipline
+      closures; the door h2a filter
+      under the doors closure.
+
+  31. Batch 69's kills and closures
+      stand (above): the card body
+      spine/filter and the start flag
+      quadrant grounds (judgment
+      kills); the five sec-heads'
+      box-shadow and ground, the
+      statusbar name/count/clock
+      cells', session title's and
+      session rows' box-shadows, the
+      news sec-title's box-shadow
+      (discipline closures); the gloss
+      sec-note phantom retired
+      (census integrity); the two
+      deliberate press-only seats
+      (taskbar sheen, tray-clock glow)
+      re-asserted as closed by their
+      pass comments.
+
+  32. Lived checks remain Darek's:
+      true 390px widths, real mouse
+      sweeps, press feel, the swap
+      flash's feel on a real click,
+      live deck behaviour.
