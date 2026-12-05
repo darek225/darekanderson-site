@@ -151,13 +151,16 @@
     list.appendChild(a);
   })();
 
-  /* ---------- status marquee (real lines, same as the readouts) ---------- */
+  /* ---------- status marquee (real lines, same as the readouts) ----------
+     Dec 5 (Darek): real news only — launches, results, incidents, drawn
+     from the dated Field Notes. No small-project promo (Deal Snipers,
+     WildClash) and no job/version trivia in this sitewide slot. */
   var LINES = [
-    "<b>WILDCLASH ARENA</b> // TWO NEW SHORTS TODAY, 09:00 + 17:00 ET",
-    "<b>DEAL SNIPERS</b> // ONLY DEALS VERIFIED AGAINST PRICE HISTORY GET POSTED",
-    "<b>ANDOLA</b> // LATEST JOB: PATIO EXTENSION, OCT 2026",
-    "<b>FIELD NOTES</b> // NEWEST NOTE: NOV 2026",
-    "<b>BACKSEAT</b> // V0.9.14 IS THE CURRENT BUILD"
+    "<b>DOWSER</b> // 10,231,786 PROSPECTS, CENSUS-CERTIFIED NOV 17",
+    "<b>BOOKVERA</b> // PRODUCTION MODEL FLIPPED NOV 18, EARNED ON A 2,291-CASE RUN",
+    "<b>FIELD NOTES</b> // NOVEMBER: HANDS, A FLIP, AND TEN MILLION ROWS",
+    "<b>OFFSIDES+</b> // V1.3.2 SHIPPED NOV 16; FOSS BUILD DOWN TO 34.8 MB",
+    "<b>CAROLINA TRADE SITES</b> // LIVE SINCE OCT 15: $2,000 SITES FOR HOME SERVICE COMPANIES"
   ];
   var mq = document.createElement("div");
   mq.className = "kit-marquee";
