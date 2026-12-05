@@ -40493,3 +40493,646 @@ asserts the ten on the exact elements.
       sweeps, press feel, the swap
       flash's feel on a real click,
       live deck behaviour.
+
+## Batch 92 — passes 1821–1830 (2026-12-05)
+
+Queue item 1 (the pip-tab own-state
+filter) stayed census/judgment only:
+after92's control holds the tab's
+filter at none through rest, hover and
+press on the device-unhovered read;
+batch 54's census stands, re-asserted
+batches 68–92; the pass-366 layering
+stays the device owner's call — no pair
+written, none priced.
+
+Queue item 2 (the fallout device frame
+and tabs rule) stayed census/judgment
+only on its own channel: after92's
+true-rest census records the device at
+3px solid rgb(58,95,58) and the tabs'
+bottom rule at 2px solid
+rgb(58,95,58), constant — the colour
+is not priced and not closed without
+an owner ruling.
+
+Queue item 4 (the fixed chrome's
+own-state geometry) stayed census/
+judgment only: after92's census reads
+the hire-pill, to-top, p3-orbit and
+cmdk-trigger at rest; no band seat
+names itself for any of the four.
+
+Queue item 3 resolves first, in census
+order. The carried flat series owed
+for the three priced families ran in
+probe92: the term flat at 12px, the xp
+card flat at 8px 8px 4px 4px and the
+medieval scrap flat at 2px, each
+through rest, band hover and band
+press. The three pairs take at
+1821–1826. With them the
+BORDER-RADIUS channel is EXHAUSTED:
+every family on probe91's enumerated
+census is now taken or closed on its
+own sim or census read.
+
+The counter labels' VERTICAL-ALIGN
+pair, carried with its parent-
+displacement read owed, gets that read
+in probe92 — and CLOSES on it. The
++2px sim steps the computed value
+exactly and moves every label's glyph
+exactly −2px, but the parent cells
+shrink 0.3px in height (119.6 →
+119.3px on all four), the strip
+shrinks the same 0.3px, the next
+section rises 0.4px and the document
+height drops 1px: the line box itself
+recomputes, so the pair fails its own
+pricing precondition (the cell and the
+strip do not move). The vertical-align
+channel closes with its only priced
+candidate — a displacement closure,
+not a judgment kill; it reopens only
+on a seat whose parent provably does
+not move.
+
+The xp tabs' radius HOLD SETTLES on
+probe92's mechanism evidence: the
+chosen and unchosen tabs carry the
+IDENTICAL computed clock union
+(transform, filter, box-shadow,
+letter-spacing, border-color,
+text-shadow — all .15s) and the
+identical 3px radius at rest, and
+probe92 re-read both after a click
+flipped which tab is chosen — the
+union and radius are unchanged. Clock
+ownership is the single shared shape
+(the .tabs .tab restate), not
+state-split; the batch-91 HOLD's
+premise is overturned by the evidence,
+so the pair drafts on that shape.
+probe92b's flat series holds all four
+tabs at 3px through rest, band hover
+and band press, and probe91b's sim
+already stepped the computed radius by
+exactly +2px with rect, glyph and
+scroll dims unchanged (cap headroom
+wide: 3px against half the 28px
+height). The pair takes at 1827/1828.
+
+The teletext links' TEXT-DECORATION
+HOLD is re-verified, not settled:
+probe92 reads the term links' rest
+again — underline offset auto,
+thickness auto, no numeric rest to
+state relative steps against. No new
+relative-step mechanism for an auto
+rest presented itself; the HOLD
+carries to batch 93 with its owed
+mechanism named. No pair is forced
+and no negative check is written for
+it beyond the scoped absence-of-draft
+record in the harness.
+
+Behind the settled queue, batch 92
+runs its own ENUMERATION (probe92's
+census), six never-priced channels,
+each with its pricing rule stated
+BEFORE any drafting:
+
+(1) OBJECT-POSITION. Pricing rule: a
+pair prices per replaced-element
+family at −10/−20 percentage-point
+steps on one axis, only when a pinned-
+rect screenshot sim shows paint travel
+inside the element's frame with the
+img box, the frame box and the
+neighbours unchanged in size, and the
+side reads flat at the census rest
+through rest, band hover and band
+press. Census: exactly two seats —
+the hero imgs (cover, 50% 30%; behind
+the hero fence, census-only forever)
+and the xp card art imgs (cover, 50%
+50%, four visible instances).
+probe92c's sim on the art imgs stepped
+50% 50% → 50% 30% with img, frame and
+card boxes unchanged in size and
+96.7% of the pinned art-frame clip's
+pixels repainting — travel proven.
+The channel OPENS; its one unfenced
+pair takes at 1829/1830.
+
+(2) TEXT-TRANSFORM. Census: 201 leaves
+at none, 16 at uppercase. Its only
+step is a categorical case swap, not a
+graded relative rung — CLOSED AT
+CENSUS as a judgment, the font-style
+closure's sibling mechanism.
+
+(3) OPACITY. Census: every leaf
+resting below 1 is an entry/animation
+state (the sec-head children at 0
+pre-entry, the hero video and still at
+0), a hero-fence surface (the vignette
+at .97), or the tank hint at .82 whose
+opacity is bound up with its wrap
+states. No leaf rests at a graded
+static opacity on a band seat — the
+0-rests fail visible-by-default and
+the rest are animation- or fence-owned.
+CLOSED AT CENSUS.
+
+(4) Z-INDEX. Census: every numeric
+rest is positioned stacking furniture —
+hero plates (fenced), the tank frame
+(closed territory), the pip device,
+sec-heads, the tabs strip, the rubber
+stamp. A step changes no paint order
+where no sibling overlaps the leaf's
+box, and every seat sits in fenced or
+closed territory besides. CLOSED AT
+CENSUS on the no-effect mechanism.
+
+(5) FONT-STRETCH. Census: 100% on all
+217 leaves read — the loaded faces
+carry no stretch axis, so no graded
+step exists to price. CLOSED AT
+CENSUS.
+
+(6) INDEPENDENT ROTATE and INDEPENDENT
+SCALE. Census: rotate rests at none on
+every leaf; scale rests at 1 on the xp
+card only, a seat its transform pair
+already owns. Pricing either needs a
+per-family double-move audit against
+the transform pairs (the translate
+channel's discipline, applied to two
+fresh properties) — a batch of work on
+its own. Both are enumerated and
+CARRIED UNPRICED to batch 93; no pair
+is drafted this batch.
+
+Reduced motion: no new clocks were
+created — all five pairs restate
+existing clocks (the term, the card,
+the scrap, the tabs' shared shape,
+pass 8's art-img shape) — and all five
+targets already sit on the RM kill
+list (the term by its standalone rule;
+the card, scrap, tab and art img by
+main-block entries), so no new RM
+standalone rules were needed; after92's
+RM section asserts all five dead on the
+exact elements.
+
+### Passes 1821–1830 (one line each)
+
+- 1821/1822 — term border-radius
+  12px → 13px / 14px.
+- 1823/1824 — xp card border-radius
+  8px 8px 4px 4px → 9px 9px 5px 5px /
+  10px 10px 6px 6px (!important steps
+  over the base lock).
+- 1825/1826 — medieval scrap
+  border-radius 2px → 3px / 4px
+  (!important steps over the base
+  lock).
+- 1827/1828 — xp tab border-radius
+  3px → 4px / 5px (the batch-91 HOLD,
+  settled on the shared-clock
+  evidence).
+- 1829/1830 — xp card art img
+  object-position 50% 50% → 50% 40% /
+  50% 30% (the object-position channel
+  opened on the enumeration). Batch 92
+  closes here: five pairs taken — the
+  proven subset of the 20-pass frame,
+  honestly reported; the batch's other
+  candidates closed or held on their
+  own evidence (the vertical-align
+  pair on its displacement read, the
+  text-decoration HOLD re-verified and
+  carried, four enumerated channels
+  closed at census and two carried
+  unpriced), never forced.
+
+## Continuation state — after batch 92
+
+- Next pass number: 1831.
+
+- Standing proof methods: all prior
+  methods carry forward unchanged,
+  including the batch-91 radius pricing
+  rule and cap mechanism. Batch 92 adds
+  three records: (1) THE OBJECT-
+  POSITION PRICING RULE — a pair prices
+  per replaced-element family at
+  −10/−20pt steps on one axis, only
+  when a pinned-rect screenshot sim
+  shows paint travel inside the frame
+  with the img, frame and neighbour
+  boxes unchanged in size, and the side
+  reads flat at the census rest through
+  rest, band hover and band press.
+  (2) A HOLD SETTLES ON MECHANISM
+  EVIDENCE that overturns its premise:
+  the xp tabs' state-split-clock premise
+  fell to identical computed unions read
+  in both states across a state flip;
+  the settlement, the overturned premise
+  and the reads are recorded together.
+  (3) THE VERTICAL-ALIGN DISPLACEMENT
+  CLOSURE — a glyph-exact step whose
+  line box recomputes (parent and strip
+  move by a sub-pixel delta, siblings
+  follow) fails the channel's own
+  pricing precondition and closes the
+  pair; sub-pixel parent movement is
+  movement.
+
+- New kills, closures and records
+  ledgered batch 92: the BORDER-RADIUS
+  CHANNEL IS EXHAUSTED (its priced
+  remainder taken at 1821–1826: the
+  term, the xp card, the medieval
+  scrap, the card's and scrap's steps
+  carrying !important over their base
+  locks); the XP TABS' RADIUS HOLD IS
+  SETTLED AND TAKEN at 1827/1828 on the
+  shared-clock evidence; the VERTICAL-
+  ALIGN CHANNEL CLOSES on the counter
+  labels' parent-displacement read (the
+  readout name's inline-inapplicability
+  closure from batch 91 stands beside
+  it); the OBJECT-POSITION CHANNEL IS
+  OPENED on probe92's enumerated census
+  (its one unfenced pair taken at
+  1829/1830, the hero imgs fenced);
+  the TEXT-TRANSFORM, OPACITY, Z-INDEX
+  and FONT-STRETCH CHANNELS CLOSE AT
+  CENSUS on their stated mechanisms;
+  the INDEPENDENT ROTATE and
+  INDEPENDENT SCALE channels are
+  enumerated and carried unpriced. The
+  teletext links' text-decoration HOLD
+  is re-verified (auto/auto rest) and
+  carries — not a kill, no negative
+  check beyond the scoped absence-of-
+  draft record. Census-only records —
+  the pip-tab filter (item 1), the
+  device frame and tabs rule colour at
+  true rest (item 2), the fixed chrome's
+  own-state geometry (item 4), the
+  w95-ico inset shadow and white ground
+  (item 6). All kills are asserted as
+  controls in after92.
+
+- Batch 93 candidate queue, ranked:
+
+  1. The pip-tab own-state filter —
+     still the device owner's item
+     (pass-366 territory), census/
+     judgment only unless the owner
+     rules; batch 54's census stands,
+     re-asserted batches 68–92. Do
+     not price as a band pair.
+
+  2. The fallout device family's
+     frame and tabs rule COLOUR —
+     recorded at true rest batches
+     68–92 (device 3px solid
+     rgb(58,95,58); tabs 2px bottom
+     rule rgb(58,95,58)): census/
+     judgment only, no pricing
+     without an owner ruling.
+
+  3. The independent rotate and
+     independent scale channels,
+     enumerated batch 92 and carried
+     unpriced: a per-family census
+     with the double-move audit
+     against every family's transform
+     pairs first (a leaf whose
+     transform pair steps on the same
+     band shapes is a double-move
+     closure; a leaf with no transform
+     pair prices on its measured
+     rotation/scale step with box and
+     neighbours unchanged). Behind
+     them, the teletext links'
+     text-decoration HOLD, carried
+     with its owed mechanism named (a
+     priced relative-step mechanism
+     for an auto rest). Behind both,
+     no further channel is enumerated:
+     the queue then falls to census/
+     judgment items, and a new channel
+     opens only on an enumerated
+     census. The hero lines and the
+     gloss band's plate lines stay
+     behind the hero fence, census-only
+     forever, on every channel.
+
+  4. The fixed chrome's own-state
+     geometry (hire-pill, to-top,
+     p3-orbit, cmdk-trigger) —
+     census/judgment only unless a
+     seat mechanism names itself.
+     The p3-orbit's spinning svg is
+     animation-owned (p3-spin); the
+     kit marquee track is
+     animation-owned shared chrome
+     (w2-marquee) with no band seat —
+     both stay out of the pair system.
+
+  5. The pip-detail and pip-log
+     boxes' transforms — closed batch
+     73 as groundless containers in
+     the log's ledger; re-open only
+     on mechanism-overturning
+     evidence. (The pip pane's
+     geometry joined them batch 75.)
+
+  6. The w95-ico's inset box-shadow
+     and white background — census
+     only under the doors closure
+     (batches 68–92 controls stand).
+     (Its geometry closed batch 75 as
+     a double-move descendant.)
+
+  7. Machines/scrap focus families —
+     still owner-gated, ledgered
+     specs stand.
+
+  8. Pass 287 — tagline-gated.
+
+  9. Dead-selector cleanup with the
+     sheets' owners (web2:451
+     excluded — alive).
+
+  10. study.html retag — the study
+      lane's.
+
+  11. The era-doors .no bar and door
+      cards' headings stay closed
+      territory for the sheen/glow
+      family while the sheen fix
+      stands; the .no filter breath
+      stays unpriced under the same
+      closure. (The doors body lines'
+      word-spacing pair at 1559/1560,
+      its line-height pair at
+      1577/1578 and its text-indent
+      closure batch 81, the door
+      headings' word-spacing pair at
+      1563/1564, and the detail door
+      headings' line-height pair at
+      1585/1586 and text-indent pair
+      at 1605/1606 are text channels
+      on their own lines, outside the
+      closure's named scope — the
+      closure stands untouched. The
+      door .no bar's gap axes closed
+      batch 89 on the no-effect
+      mechanism — the layout channel
+      on its own seat, likewise
+      outside the closure's scope.
+      The door body copy's font-size
+      closed batch 90 on the
+      glyph-shortfall mechanism — the
+      font-size channel on its own
+      seat, likewise outside the
+      closure's scope.)
+
+  12. The Pip-Boy tab press layering
+      (pass 366 vs pipboy.css load
+      order) — the device owner's
+      call, ledgered since batch 24.
+
+  13. The burst stays dead while
+      xmb-ui.css:136 stands (revival
+      is the xmb lane's ruling).
+
+  14. The hero plates stay closed
+      (batch 74 enumeration
+      settlement); hero hover stays
+      deleted by Darek's order —
+      clicks only, no cursor-driven
+      hero behaviour of any kind.
+
+  15. The medieval .btn own-press
+      item stays closed as
+      rig-unprovable.
+
+  16. The tank-frame border press
+      rung stays CLOSED (killed
+      batches 44 and 48).
+
+  17. The fallout door filter stays
+      CLOSED (killed batch 49,
+      re-proven batches 52, 53, 54).
+
+  18. The tank-hint text-shadow
+      ground stays CLOSED (killed
+      batch 53). (Its font-size pair
+      at 1779/1780 is a text channel
+      on the wrap-unhovered band
+      shapes — the closure stands
+      untouched.)
+
+  19. The hero h1 text-shadow hover
+      rung stays CLOSED (killed
+      batch 55 on pass 664's
+      mechanism).
+
+  20. The door h3 text-shadow band
+      rung stays CLOSED (killed
+      batch 56).
+
+  21. Batch 57's closures stand: the
+      door buttons' text-shadow band
+      rung (scope settled batch 62),
+      the tank-glass box-shadow, the
+      source readout filter.
+
+  22. Batch 58's judgment kills
+      stand, AT THEIR READ SCOPE.
+
+  23. Batch 59's kills stand.
+
+  24. Batch 60's kills stand.
+
+  25. Batch 61's kills stand.
+
+  26. Batch 62's kills stand; its
+      scope settlements stand.
+
+  27. Batch 63's kill stands: the
+      w95-b text-shadow
+      (pseudo-glyph phantom).
+
+  28. Batch 64's kills stand: the
+      btn-yellow inks and the pip-row
+      name/no inks (floor inks).
+
+  29. Batch 65's kills stand (floor
+      inks, as ledgered).
+
+  30. Batch 66's kills and closures
+      stand.
+
+  31. Batch 67's kills and closures
+      stand.
+
+  32. Batch 68's kills and closures
+      stand.
+
+  33. Batch 69's kills and closures
+      stand.
+
+  34. Batch 70's kills and closures
+      stand.
+
+  35. Batch 71's kills and closures
+      stand.
+
+  36. Batch 72's kills and closures
+      stand.
+
+  37. Batch 73's kills and closures
+      stand.
+
+  38. Batch 74's kills and closures
+      stand.
+
+  39. Batch 75's kills and closures
+      stand — and the sec-titles'
+      word-spacing (judgment kill,
+      re-asserted batches 78–92).
+
+  40. Batch 76's kills and closures
+      stand.
+
+  41. Batch 77's kills and closures
+      stand.
+
+  42. Batch 78's kills, closures and
+      records stand.
+
+  43. Batch 79's kills, closures and
+      records stand.
+
+  44. Batch 80's kills, closures and
+      records stand.
+
+  45. Batch 81's kills, closures and
+      records stand.
+
+  46. Batch 82's kills, closures and
+      records stand: the text-indent
+      census EXHAUSTED; the padding
+      channel OPENED.
+
+  47. Batch 83's kills, closures and
+      records stand.
+
+  48. Batch 84's kills, closures and
+      records stand.
+
+  49. Batch 85's kills, closures and
+      records stand: the padding
+      channel EXHAUSTED; the margin
+      channel OPENED.
+
+  50. Batch 86's kills, closures and
+      records stand: the margin
+      channel's left side EXHAUSTED.
+
+  51. Batch 87's kills, closures and
+      records stand: the margin
+      channel's TOP side EXHAUSTED.
+
+  52. Batch 88's kills, closures and
+      records stand: the margin
+      channel EXHAUSTED; the gap
+      channel OPENED (seven pairs).
+
+  53. Batch 89's kills, closures and
+      records stand: the gap channel
+      EXHAUSTED; the font-weight
+      channel CLOSED AT CENSUS; the
+      font-size channel OPENED
+      (three pairs taken at
+      1775–1780) with the card lines
+      and screed paragraphs closed on
+      their sims.
+
+  54. Batch 90's kills, closures and
+      records stand: the font-size
+      channel EXHAUSTED (its last ten
+      pairs taken at 1781–1800) with
+      the door body copy, scrap
+      copy, term paragraph, screed
+      headline, study entry lines and
+      card h3 closed on their sims;
+      the terminal-seat and
+      device-proof readings of the
+      font-size rule recorded.
+
+  55. Batch 91's kills, closures and
+      records stand: the border-radius
+      channel OPENED on the batch's
+      six-channel enumeration (ten
+      pairs taken at 1801–1820, three
+      priced and carried) with the
+      cap and percentage closures,
+      the start-flag judgment, the
+      window-button census closure
+      and the closed-territory census
+      recorded; the text-decoration,
+      background-position,
+      outline-offset and font-style
+      channels closed at census or on
+      their sims; vertical-align
+      pricing one carried pair; the
+      xp tabs' radius and the
+      teletext links' text-decoration
+      held, not killed; the radius
+      pricing rule and the cap
+      mechanism recorded.
+
+  56. Batch 92's kills, closures and
+      records stand: the border-radius
+      channel EXHAUSTED (its remainder
+      taken at 1821–1826); the xp
+      tabs' radius HOLD settled on the
+      shared-clock evidence and taken
+      at 1827/1828; the vertical-align
+      channel CLOSED on the counter
+      labels' parent-displacement read;
+      the object-position channel
+      OPENED on the batch's six-channel
+      enumeration (its one unfenced
+      pair taken at 1829/1830, the
+      hero imgs fenced) with the
+      text-transform, opacity, z-index
+      and font-stretch channels closed
+      at census and the independent
+      rotate/scale channels enumerated
+      and carried unpriced; the
+      teletext text-decoration HOLD
+      re-verified and carried; the
+      object-position pricing rule,
+      the HOLD-settlement record and
+      the vertical-align displacement
+      closure recorded.
+
+  57. Lived checks remain Darek's:
+      true 390px widths, real mouse
+      sweeps, press feel, the swap
+      flash's feel on a real click,
+      live deck behaviour.
