@@ -149,21 +149,58 @@ const ALPHA_COUNT = `(() => {
   check("droplet field populated", st0.micros >= 40 && st0.drops >= 8, JSON.stringify(st0));
 
   const alphaBefore = await evalJs(ALPHA_COUNT);
-  const start = await evalJs(`window.__searchRain.forceRun()`);
+  /* release drops until one has headroom to descend (a bead released
+     10px above the bottom edge runs off before it can be tracked) */
+  let start = null;
+  for (let t = 0; t < 6; t++) {
+    const cand = await evalJs(`window.__searchRain.forceRun()`);
+    if (cand && (!start || cand.y < start.y)) start = cand;
+    if (start && start.y <= 560) break;
+    await sleep(250);
+  }
   check("forceRun released a droplet", !!start, "no sitting drop available");
   await shot("desktop-full-before-run");
   if (start) {
     const cx0 = Math.max(0, Math.min(1280 - 220, Math.floor(start.x - 110)));
     await compositeShot("run-f0", cx0, 0, 220, 800, 1);
+    /* track the released drop itself among all runners (the first
+       runner in array order may be a different, seeded one) */
     let maxY = start.y;
     for (let f = 1; f <= 5; f++) {
       await sleep(340);
-      const pos = await evalJs(`window.__searchRain.runnerPos()`);
+      const pos = await evalJs(`(() => {
+        const ps = window.__searchRain.allRunners();
+        let best = null;
+        ps.forEach(p => { if (Math.abs(p.x - ${start.x}) < 90 && (!best || p.y > best.y)) best = p; });
+        return best;
+      })()`);
       if (pos && pos.y > maxY) maxY = pos.y;
       await compositeShot("run-f" + f, cx0, 0, 220, 800, 1);
     }
     check("droplet ran down the pane", maxY > start.y + 40, "start=" + JSON.stringify(start) + " maxY=" + maxY);
   }
+
+  /* visibility floor (Dec 5 fix): a bead must have a real footprint.
+     Spawn one at a known point and measure the alpha>40 blob on the
+     canvas around it within ~150ms, before it travels. Pre-fix beads
+     (r<=3.4, sprite ~8.6px, faint) measured ~5px and failed this. */
+  const foot = await evalJs(`new Promise(res => {
+    const sp = window.__searchRain.spawnRun(640, 120, 5);
+    setTimeout(() => {
+      const c = window.__searchRain.canvas, x = c.getContext("2d");
+      const R = 34, x0 = Math.round(sp.x - R), y0 = Math.round(sp.y - R);
+      const d = x.getImageData(x0, y0, R * 2, R * 2).data;
+      let minx = 1e9, maxx = -1, miny = 1e9, maxy = -1;
+      for (let j = 0; j < R * 2; j++) for (let i = 0; i < R * 2; i++) {
+        if (d[(j * R * 2 + i) * 4 + 3] > 40) {
+          if (i < minx) minx = i; if (i > maxx) maxx = i;
+          if (j < miny) miny = j; if (j > maxy) maxy = j;
+        }
+      }
+      res({ w: maxx >= 0 ? maxx - minx + 1 : 0, h: maxy >= 0 ? maxy - miny + 1 : 0 });
+    }, 150);
+  })`);
+  check("bead footprint >= 10px wide (visibility floor)", foot.w >= 10, JSON.stringify(foot));
   await sleep(600);
   const alphaAfter = await evalJs(ALPHA_COUNT);
   check("wet trail laid (canvas ink grew)", alphaAfter > alphaBefore + 60, "before=" + alphaBefore + " after=" + alphaAfter);
@@ -217,6 +254,7 @@ const ALPHA_COUNT = `(() => {
   })()`);
   console.log("COVERAGE: " + JSON.stringify(cov));
   check("droplet-shadow coverage < 2% of pane (contrast p95-safe)", cov.darkFrac < 0.02, JSON.stringify(cov));
+  check("rain ink >= 2% of pane (visible, Dec 5 floor; pre-fix was 0.89%)", cov.inkFrac >= 0.02, JSON.stringify(cov));
 
   const ovDesk = await evalJs(`document.documentElement.scrollWidth - window.innerWidth`);
   check("desktop no horizontal overflow", ovDesk === 0, "overflow=" + ovDesk);

@@ -11,7 +11,12 @@
    rim, top specular, bottom caustic) so they read as water, not
    particles. Presentation only — never touches search behaviour.
    Pauses when the tab is hidden or the layer leaves the viewport.
-   prefers-reduced-motion: one static droplet field, no simulation. */
+   prefers-reduced-motion: one static droplet field, no simulation.
+   Dec 5 visibility retune: the first tuning rendered correctly but
+   below the visibility floor on the bright gradient (beads 3-9px at
+   low alpha, ink under 1% of the pane, measured) — bead scale,
+   sprite contrast, trail wetness and run cadence raised until the
+   rain reads at arm's length; physics model unchanged. */
 (function () {
   "use strict";
   var world = document.querySelector(".aqua-world");
@@ -33,23 +38,23 @@
   (function buildSprite() {
     var c = sprite.getContext("2d"), cx = SPR / 2, cy = SPR / 2;
     var g = c.createRadialGradient(cx + 2, cy + 5, 4, cx + 2, cy + 5, 46);
-    g.addColorStop(0, "rgba(3,48,78,0.50)");
-    g.addColorStop(0.7, "rgba(3,48,78,0.22)");
+    g.addColorStop(0, "rgba(3,48,78,0.62)");
+    g.addColorStop(0.7, "rgba(3,48,78,0.30)");
     g.addColorStop(1, "rgba(3,48,78,0)");
     c.fillStyle = g; c.fillRect(0, 0, SPR, SPR);
     c.beginPath(); c.arc(cx, cy, SRAD, 0, 6.2832);
     g = c.createRadialGradient(cx - 8, cy - 10, 3, cx, cy, SRAD);
-    g.addColorStop(0, "rgba(255,255,255,0.20)");
-    g.addColorStop(0.45, "rgba(205,238,252,0.08)");
-    g.addColorStop(0.78, "rgba(110,190,228,0.22)");
-    g.addColorStop(0.93, "rgba(235,250,255,0.38)");
-    g.addColorStop(1, "rgba(245,253,255,0.55)");
+    g.addColorStop(0, "rgba(255,255,255,0.26)");
+    g.addColorStop(0.45, "rgba(205,238,252,0.12)");
+    g.addColorStop(0.78, "rgba(110,190,228,0.30)");
+    g.addColorStop(0.93, "rgba(235,250,255,0.46)");
+    g.addColorStop(1, "rgba(245,253,255,0.62)");
     c.fillStyle = g; c.fill();
     /* dark refraction rim low on the bead — the edge that bends light
        away is what makes a droplet read against a bright background */
     c.beginPath();
     c.arc(cx, cy, SRAD - 1.6, Math.PI * 0.12, Math.PI * 0.88);
-    c.strokeStyle = "rgba(3,50,80,0.38)";
+    c.strokeStyle = "rgba(3,50,80,0.52)";
     c.lineWidth = 3.2; c.stroke();
     c.save();
     c.beginPath(); c.arc(cx, cy, SRAD, 0, 6.2832); c.clip();
@@ -80,8 +85,8 @@
   (function buildMicro() {
     var c = microSprite.getContext("2d");
     var g = c.createRadialGradient(MSPR / 2 - 1, MSPR / 2 - 1, 0.5, MSPR / 2, MSPR / 2, MSPR / 2);
-    g.addColorStop(0, "rgba(255,255,255,0.72)");
-    g.addColorStop(0.55, "rgba(220,245,255,0.30)");
+    g.addColorStop(0, "rgba(255,255,255,0.85)");
+    g.addColorStop(0.55, "rgba(220,245,255,0.38)");
     g.addColorStop(0.85, "rgba(240,252,255,0.42)");
     g.addColorStop(1, "rgba(240,252,255,0)");
     c.fillStyle = g; c.fillRect(0, 0, MSPR, MSPR);
@@ -103,12 +108,12 @@
 
   function newDrop(x, y, r) {
     return { x: x, y: y, r: r, run: false, vy: 0,
-             phase: rnd(0, 6.2832), releaseR: rnd(2.5, 4.1), seed: Math.random() };
+             phase: rnd(0, 6.2832), releaseR: rnd(4.2, 6.8), seed: Math.random() };
   }
-  function newMicro(x, y) { return { x: x, y: y, r: rnd(0.4, 1.4) }; }
+  function newMicro(x, y) { return { x: x, y: y, r: rnd(0.7, 2.0) }; }
 
   function stampTrail(x0, y0, x1, y1, wdt, alpha) {
-    tctx.strokeStyle = "rgba(233,248,255," + (alpha * 0.55) + ")";
+    tctx.strokeStyle = "rgba(233,248,255," + (alpha * 0.7) + ")";
     tctx.lineWidth = wdt * 1.7; tctx.lineCap = "round";
     tctx.beginPath(); tctx.moveTo(x0, y0); tctx.lineTo(x1, y1); tctx.stroke();
     tctx.strokeStyle = "rgba(240,252,255," + alpha + ")";
@@ -121,7 +126,7 @@
     for (var i = 0; i < steps; i++) {
       y += 14;
       var nx = x + Math.sin(y * 0.045 + ph) * 3.2;
-      stampTrail(px, py, nx, y, wdt, 0.028 * rnd(0.5, 1.1)); /* unevenly dried */
+      stampTrail(px, py, nx, y, wdt, 0.05 * rnd(0.5, 1.1)); /* unevenly dried */
       px = nx; py = y;
     }
   }
@@ -131,16 +136,20 @@
     var i;
     for (i = 0; i < microTarget; i++) micros.push(newMicro(rnd(0, W), rnd(0, H)));
     for (i = 0; i < dropTarget; i++) {
-      var d = newDrop(rnd(10, W - 10), rnd(10, H - 10), rnd(1.2, 3.4));
+      var d = newDrop(rnd(10, W - 10), rnd(10, H - 10), rnd(2.0, 5.4));
       if (i % 5 === 0) d.releaseR = d.r + rnd(0.05, 0.5); /* a few nearly ready */
       drops.push(d);
     }
     /* the pane is already rained-on when you arrive */
     for (i = 0; i < 2; i++) fakeTrail(rnd(W * 0.1, W * 0.9), rnd(0, H * 0.3), rnd(120, 320), rnd(1.1, 1.7));
-    var run = newDrop(rnd(W * 0.25, W * 0.75), rnd(H * 0.3, H * 0.55), 3.4);
+    var run = newDrop(rnd(W * 0.25, W * 0.75), rnd(H * 0.3, H * 0.55), 5.2);
     run.run = true; run.vy = 90;
     fakeTrail(run.x, Math.max(0, run.y - rnd(90, 180)), rnd(90, 180), run.r * 0.85);
     drops.push(run);
+    var run2 = newDrop(rnd(W * 0.1, W * 0.9), rnd(H * 0.05, H * 0.3), 4.6);
+    run2.run = true; run2.vy = 55;
+    fakeTrail(run2.x, Math.max(0, run2.y - rnd(60, 140)), rnd(60, 140), run2.r * 0.85);
+    drops.push(run2);
     lastRunAt = 0;
   }
 
@@ -156,8 +165,8 @@
     trailC.height = Math.round(canvas.height * TSCALE);
     tctx.setTransform(DPR * TSCALE, 0, 0, DPR * TSCALE, 0, 0);
     var area = W * H;
-    microTarget = clamp(Math.round(area / 11000), 50, 240);
-    dropTarget = clamp(Math.round(area / 52000), 8, 34);
+    microTarget = clamp(Math.round(area / 9500), 60, 260);
+    dropTarget = clamp(Math.round(area / 40000), 10, 40);
     if (first) { seedField(); return; }
     var i;
     for (i = 0; i < micros.length; i++) { micros[i].x *= sx; micros[i].y *= sy; }
@@ -182,7 +191,7 @@
     var addM = Math.min(microTarget - micros.length, Math.ceil(50 * dt) + 1);
     for (i = 0; i < addM; i++) micros.push(newMicro(rnd(0, W), rnd(0, H)));
     if (drops.length < dropTarget && Math.random() < dt * 0.8) {
-      drops.push(newDrop(rnd(8, W - 8), rnd(8, H - 8), rnd(1.1, 2.0)));
+      drops.push(newDrop(rnd(8, W - 8), rnd(8, H - 8), rnd(1.8, 3.2)));
     }
 
     /* trail drying */
@@ -204,17 +213,17 @@
         d.y += d.vy * dt;
         d.phase += dt * 0.35;
         d.x += Math.sin(d.y * 0.045 + d.phase) * (8 + d.r * 3.5) * dt;
-        stampTrail(px, py, d.x, d.y, d.r * 0.85, 0.055);
+        stampTrail(px, py, d.x, d.y, d.r * 0.85, 0.10);
         d.r -= dt * (0.10 + d.vy * 0.00045);        /* sheds water into the trail */
         if (Math.random() < d.vy * dt * 0.045 && micros.length < microTarget * 1.3) {
-          micros.push({ x: d.x + rnd(-d.r, d.r), y: d.y - d.r, r: rnd(0.5, 1.0) });
+          micros.push({ x: d.x + rnd(-d.r, d.r), y: d.y - d.r, r: rnd(0.8, 1.6) });
         }
         /* eats whatever it runs over */
         for (j = micros.length - 1; j >= 0; j--) {
           m = micros[j];
           var mdx = m.x - d.x, mdy = m.y - d.y;
           if (mdx * mdx + mdy * mdy < (d.r + m.r) * (d.r + m.r)) {
-            d.r = Math.min(5.2, Math.sqrt(d.r * d.r + m.r * m.r * 0.85));
+            d.r = Math.min(7.6, Math.sqrt(d.r * d.r + m.r * m.r * 0.85));
             micros.splice(j, 1);
           }
         }
@@ -223,16 +232,16 @@
           var o = drops[j];
           var odx = o.x - d.x, ody = o.y - d.y, orad = d.r + o.r * 0.7;
           if (odx * odx + ody * ody < orad * orad) {
-            d.r = Math.min(5.2, Math.sqrt(d.r * d.r + o.r * o.r * 0.85));
+            d.r = Math.min(7.6, Math.sqrt(d.r * d.r + o.r * o.r * 0.85));
             drops.splice(j, 1);
             if (j < i) i--;
           }
         }
-        if (d.r <= 1.5) { d.run = false; d.vy = 0; d.releaseR = rnd(2.5, 4.1); }
+        if (d.r <= 2.4) { d.run = false; d.vy = 0; d.releaseR = rnd(4.2, 6.8); }
         if (d.y - d.r > H) { drops.splice(i, 1); }
       } else {
         /* sitting: grows by condensation and by swallowing specks */
-        d.r += dt * 0.010 * (0.6 + d.seed);
+        d.r += dt * 0.016 * (0.6 + d.seed);
         for (j = micros.length - 1; j >= 0; j--) {
           m = micros[j];
           var sdx = m.x - d.x, sdy = m.y - d.y, srad = d.r + m.r + 0.6;
@@ -266,12 +275,12 @@
 
     /* keep the rain alive: if nothing has run for a while, the heaviest
        sitting bead lets go */
-    if (!anyRun && clock - lastRunAt > 7 && drops.length) {
+    if (!anyRun && clock - lastRunAt > 4.5 && drops.length) {
       var big = null;
       for (i = 0; i < drops.length; i++) {
         if (!drops[i].run && (!big || drops[i].r > big.r)) big = drops[i];
       }
-      if (big && big.r > 1.9) release(big);
+      if (big && big.r > 3.0) release(big);
     }
   }
 
@@ -283,7 +292,7 @@
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     var i, d;
     for (i = 0; i < micros.length; i++) {
-      var m = micros[i], s = m.r * 3.2;
+      var m = micros[i], s = m.r * 3.6;
       ctx.drawImage(microSprite, m.x - s / 2, m.y - s / 2, s, s);
     }
     for (i = 0; i < drops.length; i++) {
