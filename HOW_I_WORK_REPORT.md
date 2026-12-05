@@ -53,4 +53,5 @@ Method: read `local_his_voice_copy` skill, then grepped and read every spot that
 
 ## Verification
 - Diff is 3 files, 9 insertions / 8 deletions, exactly the changes above.
-- Live production byte check via Python requests after merge: see ship addendum below.
+- Ship record: branch commit `1252923`, pushed to origin/how-i-work; merged to main through a clean merge worktree (main checkout was occupied). Other lanes were pushing concurrently (buyout re-trigger, search-rain-fix), so the merge took three fetch-merge rounds; final main `4213fa1` contains `1252923` (ancestry verified). All changes confirmed intact after the auto-merges (grep counts on the merged tree: index.html 3x appended Door I sentence, 3x new meta phrase; story.html gloss + added paragraph; news.html gloss).
+- Live production byte check via Python requests: PASS on the second poll. www.darekanderson.me/, /story.html, and /news.html all serve the new text; "with AI as the builder" and "AI builds. I decide what gets built." no longer appear anywhere in the production bytes checked.
