@@ -48,6 +48,25 @@
    background, padding or --bandbg, which are the only channels
    taken here (ID specificity wins those channels outright). */
 
+/* ===== FULL-WIDTH WINDOW (Darek, Dec 5: "there's space on the side
+   of the screen") =====
+   The wall already bled edge to edge (the box-shadow trick above),
+   but the window floated in the middle of it: the generic section
+   rule (web2.css) caps every <section> at --pagew (1180px) centred
+   with 14px side padding, and pass3.css caps .tank-wrap itself at
+   1180px. Measured on the shipped page: at 1440 the frame ran
+   x 128->1312 (128px of bare wall each side); at 1920 it ran
+   x 368->1552 (368px each side). The fix takes this section out of
+   the page column entirely and lets the wrap run to the section's
+   edges, inset by exactly one rail width (--tw-rail, tank-window.css)
+   so the riveted frame's outer edge lands flush on the viewport
+   edge instead of the rails hanging half off-screen. fishtank.js
+   needs no change: its size() derives the canvas resolution from
+   the rendered width at a fixed 960:430 aspect, so the water just
+   scales. Scoped to #tank; every other band keeps its column. */
+#tank{max-width:none;margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+#tank .tank-wrap{max-width:none;margin:0 var(--tw-rail,16px)}
+
 #tank{
   --bandbg:#0a0d1a;
   padding-top:42px;
