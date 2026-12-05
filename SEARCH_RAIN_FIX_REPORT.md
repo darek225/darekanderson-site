@@ -104,6 +104,10 @@ difference is not subtle anymore.
 
 ## Ship record
 
-- Branch `search-rain-fix`, commit as darek225 (filled in below).
-- Live verification: production `assets/search-rain.js` sha256 matched
-  the shipped file (filled in below).
+- Branch `search-rain-fix`, code commit `12c7b26` (darek225), merged
+  to main at `d1c4c12` (one push was rejected because main moved under
+  the merge; re-merged onto the new main and pushed clean).
+- Live verification: production `assets/search-rain.js` sha256
+  `e4046a3babd7dce0…` matched the shipped file on the 4th poll (~1 min
+  after the push; the first polls still served the pre-fix
+  `063b6e08e3a0…`). No re-trigger commit was needed.
