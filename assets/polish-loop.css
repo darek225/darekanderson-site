@@ -15158,6 +15158,9 @@ body.t-gloss .era-aero:active .tank-wrap:not(:hover):not(:active) .tank-hint{box
 @media (prefers-reduced-motion:reduce){body.t-gloss .era-doors .w95-ico{transition:none!important}}
 @media (prefers-reduced-motion:reduce){body.t-gloss .era-xp .xp-tray .xp-tdot{transition:none!important}}
 @media (prefers-reduced-motion:reduce){body.t-gloss .era-fallout .pip-log{transition:none!important}}
+@media (prefers-reduced-motion:reduce){body.t-gloss .era-fallout .pip-tabs{transition:none!important}}
+@media (prefers-reduced-motion:reduce){body.t-gloss .era-gloss .cta-row .btn{transition:none!important}}
+@media (prefers-reduced-motion:reduce){body.t-gloss .era-xp .xp-flag{transition:none!important}}
 
 @media (prefers-reduced-motion:reduce){
   body.t-gloss #pip-session-list li,
@@ -18432,3 +18435,293 @@ body.t-gloss .era-doors:hover .door:not(:hover) .w95-b{transform:translateY(-1px
    against its own strip, and its ground
    already closed batch 70 as blink-owned). */
 body.t-gloss .era-doors:active .door:not(:hover):not(:active) .w95-b{transform:translateY(1px)}
+
+/* ===== PASS 1461 — the fallout device lifts on band hover =====
+   Batch 74 census take: diag74 held the
+   device's transform at none through both
+   band states on the sec-head ground and
+   probe74 held it flat at its own hover
+   and press too, while its shadow, frame
+   and ground pairs step. The device is the
+   band's owning box — every inner family
+   lifts inside it (the strip/cells
+   precedent: nested boxes at different
+   scales each take their geometry). A 1px
+   lift as the band wakes, on the device
+   family's own guard shape. Clock restated
+   with transform .25s on 13504's shape,
+   its computed union rewritten in full.
+   The device already sits on the RM kill
+   list. (Its frame's colour stays census
+   item 2 — a paint channel, not priced;
+   this pair moves the box, not the rule.) */
+body.t-gloss .era-fallout .pip-device{transition:box-shadow .25s ease,border-color .25s ease,background-color .25s ease,transform .25s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover){transform:translateY(-1px)}
+
+/* ===== PASS 1462 — the fallout device settles at the band press =====
+   Pass 1461's press step: translateY(1px)
+   while the hand is down on the band, on
+   the press shape with both guards counted. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover):not(:active){transform:translateY(1px)}
+
+/* ===== PASS 1463 — the pip tab row lifts on band hover =====
+   Batch 74 census take: diag74 separated
+   the .pip-tabs box on the transform
+   channel for the first time — none
+   through both band states, probe74 flat
+   at its own states. The row owns its
+   face: the 2px bottom rule is its frame
+   line (the xp tabs box precedent, taken
+   at 1451/1452 — a tab-row box that owns
+   a frame takes the lift). The rule's
+   COLOUR stays census item 2, not priced;
+   this pair is geometry only. No clock
+   existed (its transition computed to the
+   initial all/0s), so a clock is stated:
+   transform .2s. The row joins the RM
+   kill list as a standalone rule this
+   batch (it was not on the list). */
+body.t-gloss .era-fallout .pip-tabs{transition:transform .2s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-tabs{transform:translateY(-1px)}
+
+/* ===== PASS 1464 — the pip tab row settles at the band press =====
+   Pass 1463's press step: translateY(1px)
+   while the hand is down on the band, on
+   the device-guard shape. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-tabs{transform:translateY(1px)}
+
+/* ===== PASS 1465 — the quick-view button lifts on band hover =====
+   Batch 74 census take: the qv button
+   held band pairs for its spacing and
+   ground (7983, 17326) but no band
+   transform — its only lift was its own
+   hover (the card guard there excludes
+   the band seat). Diag74's card-body
+   enumeration held it flat at rest; it
+   is a leaf box on the card (the badge
+   precedent). A 1px lift as the band
+   wakes, on the letter-spacing pair's
+   shape. No clock restate: its union
+   already carries transform .15s. The
+   button already sits on the RM kill
+   list. */
+body.t-gloss .era-xp:hover .card:not(:hover) .qv{transform:translateY(-1px)}
+
+/* ===== PASS 1466 — the quick-view button settles at the band press =====
+   Pass 1465's press step: translateY(1px)
+   while the hand is down on the band, on
+   the ground pair's press shape (17348). */
+body.t-gloss .era-xp:active .card:not(:hover):not(:active) .qv{transform:translateY(1px)}
+
+/* ===== PASS 1467 — RE-ROLL lifts on band hover =====
+   Batch 74 census take: diag74 held the
+   reroll's transform at none through
+   both gloss band states and probe74
+   held it flat at its own hover and
+   press (its own seats are shadow, glow
+   and spacing — passes 141/142, 610/611,
+   646/647, 902/903, 977/978 — no own
+   transform seat exists to fight). The
+   button owns its face in the cta row;
+   a 1px lift as the band wakes, on the
+   filter pair's shape (11528). No clock
+   restate: 11527's union already carries
+   transform .16s. Held out while
+   .pl-casting is not needed — the spin
+   and casting states are class-driven
+   animations that own the transform
+   while they run, named here. The
+   button already sits on the RM kill
+   list. */
+body.t-gloss .era-gloss:hover .reroll:not(:hover){transform:translateY(-1px)}
+
+/* ===== PASS 1468 — RE-ROLL settles at the band press =====
+   Pass 1467's press step: translateY(1px)
+   while the hand is down on the band, on
+   978's press shape with both guards. */
+body.t-gloss .era-gloss:active .reroll:not(:hover):not(:active){transform:translateY(1px)}
+
+/* ===== PASS 1469 — the doors CTA lifts on band hover =====
+   Batch 74 census take: the cta-row's
+   #doors button held band pairs for its
+   spacing, glow, filter and shadow
+   (7209, 10540, 12275, 12923) but no
+   band transform — probe74 read its
+   transform flat at rest, its own hover
+   at -1px and its own press at +2px
+   (pass 5's seats, guarded out here).
+   A 1px lift as the band wakes, on the
+   shadow pair's shape (12923). No clock
+   restate: the shared .cta-row .btn
+   union at 12274 already carries
+   transform .16s. The button joins the
+   RM kill list as a standalone rule
+   this batch (the shared .cta-row .btn
+   shape was not on the list). */
+body.t-gloss .era-gloss:hover .cta-row a.btn[href="#doors"]:not(:hover):not(:focus-visible){transform:translateY(-1px)}
+
+/* ===== PASS 1470 — the doors CTA settles at the band press =====
+   Pass 1469's press step: translateY(1px)
+   while the hand is down on the band, on
+   12929's press shape. */
+body.t-gloss .era-gloss:active .cta-row a.btn[href="#doors"]:not(:hover):not(:focus-visible){transform:translateY(1px)}
+
+/* ===== PASS 1471 — the mailto CTA lifts on band hover =====
+   Batch 74 census take: the cta-row's
+   mailto button is the #doors button's
+   twin — band pairs for spacing, glow,
+   filter and shadow (7223, 10560, 12295,
+   12940), no band transform; diag74 held
+   it flat through both band states. A
+   1px lift as the band wakes, on the
+   shadow pair's shape (12940). No clock
+   restate: the shared union at 12274
+   carries transform. The shared shape
+   joins the RM kill list as a
+   standalone rule this batch (pass
+   1469's entry covers both buttons). */
+body.t-gloss .era-gloss:hover .cta-row a.btn[href^="mailto:"]:not(:hover):not(:focus-visible){transform:translateY(-1px)}
+
+/* ===== PASS 1472 — the mailto CTA settles at the band press =====
+   Pass 1471's press step: translateY(1px)
+   while the hand is down on the band, on
+   the mailto shadow pair's press shape. */
+body.t-gloss .era-gloss:active .cta-row a.btn[href^="mailto:"]:not(:hover):not(:focus-visible){transform:translateY(1px)}
+
+/* ===== PASS 1473 — the detail door button lifts on band hover =====
+   Batch 74 census take: diag74 +
+   probe74 held the detail door .btn's
+   transform at none in every read (its
+   rect is 0 at rest — it lives in the
+   hidden ITEMS pane; proven on the
+   visible instance in after74, the
+   batch-72 hidden-pane method). Its
+   band pairs cover shadow, spacing,
+   filter and ground (8007, 10385,
+   13401) — no band transform. The
+   button is a leaf box on the door (the
+   badge precedent; the door's own lift
+   at 1447/1448 is the housing's, at
+   band scale). Clock restated with
+   transform .2s on 15915's winning
+   shape (the pip-detail-scoped clock,
+   whose union probe74's computed read
+   matches exactly), rewritten in full.
+   The button already sits on the RM
+   kill list. */
+body.t-gloss .era-fallout .pip-detail .door .btn{transition:box-shadow .2s ease,filter .15s ease,text-shadow .2s ease,letter-spacing .2s ease,background-color .2s ease,color .15s ease,border-color .15s ease,transform .2s ease}
+body.t-gloss .era-fallout:hover .door:not(:hover) .btn{transform:translateY(-1px)}
+
+/* ===== PASS 1474 — the detail door button settles at the band press =====
+   Pass 1473's press step: translateY(1px)
+   while the hand is down on the band, on
+   10391's press shape. */
+body.t-gloss .era-fallout:active .door:not(:hover) .btn{transform:translateY(1px)}
+
+/* ===== PASS 1475 — the entry CTA button lifts on band hover =====
+   Batch 74 census take: probe74 held
+   the entry-cta .btn's transform at
+   none in every read (rect 0 at rest —
+   the hidden DATA pane; proven on the
+   visible instance in after74). Its
+   band pairs cover filter and shadow
+   (9630, 12839) — no band transform.
+   The button is a leaf box inside the
+   entry (the entry's lift at 1441/1442
+   is the entry box's, at band scale —
+   the badge precedent). A 1px lift as
+   the band wakes, on 9630's shape. No
+   clock restate: 17388's union already
+   carries transform .16s. The button
+   already sits on the RM kill list. */
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-entry:not(:hover) .pip-entry-cta .btn{transform:translateY(-1px)}
+
+/* ===== PASS 1476 — the entry CTA button settles at the band press =====
+   Pass 1475's press step: translateY(1px)
+   while the hand is down on the band, on
+   9636's press shape (the entry's own
+   :not(:active) stands the pair down
+   for the entry's own press). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-entry:not(:hover):not(:active) .pip-entry-cta .btn{transform:translateY(1px)}
+
+/* ===== PASS 1477 — the Start flag shifts on band hover =====
+   Batch 74 census take, on the
+   independent translate channel: diag74
+   held the flag's transform at a
+   constant skew matrix through both
+   band states — the skew is the flag's
+   geometry (pass3), so the transform
+   channel is owned and a translateY
+   restate would have to rewrite it.
+   The independent translate property
+   composes with the skew without
+   touching it, and diag74 held the
+   flag's translate at none. The flag
+   is the Start chip's glyph box (the
+   w95-b precedent: a glyph box inside
+   a taken parent takes its own band
+   step); the four quadrants move as
+   one mosaic, their grounds stay
+   closed batch 69. No clock existed
+   (transition computed to all/0s), so
+   a clock is stated: translate .18s.
+   The flag joins the RM kill list as
+   a standalone rule this batch. */
+body.t-gloss .era-xp .xp-start .xp-flag{transition:translate .18s ease}
+body.t-gloss .era-xp:hover .xp-taskbar:not(:hover) .xp-start:not(:hover) .xp-flag{translate:0 -1px}
+
+/* ===== PASS 1478 — the Start flag settles at the band press =====
+   Pass 1477's press step: translate
+   0 1px while the hand is down on the
+   band, on the start chip's press shape
+   with all guards counted (the chip's
+   own +3px press stands down). */
+body.t-gloss .era-xp:active .xp-taskbar:not(:hover) .xp-start:not(:hover):not(:active) .xp-flag{translate:0 1px}
+
+/* ===== PASS 1479 — the rubber ribbon shifts on band hover =====
+   Batch 74 census take, on the
+   independent translate channel: diag74's
+   series held the ribbon's transform in
+   motion — rotate(24deg) composed with
+   the w2-bob animation, which owns the
+   transform channel outright (an
+   animation overrides any band transform
+   declaration, so a transform pair here
+   would be dead text). The independent
+   translate property is not animated by
+   w2-bob and composes with the composed
+   transform; diag74 held the ribbon's
+   translate at none through both band
+   states. The ribbon is a sticker box
+   on the card (the badge precedent);
+   its shadow, spacing, filter and glow
+   band pairs already step (13207 and
+   kin). Clock restated with translate
+   .18s on 13206's shape, its computed
+   union rewritten in full. The ribbon
+   already sits on the RM kill list. */
+body.t-gloss .era-xp .card .rubber{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,box-shadow .18s ease,translate .18s ease}
+body.t-gloss .era-xp:hover .card:not(:hover) .rubber{translate:0 -1px}
+
+/* ===== PASS 1480 — the rubber ribbon settles at the band press =====
+   Pass 1479's press step: translate
+   0 1px while the hand is down on the
+   band, on 13214's press shape. Batch
+   74 closes: ten pairs land (the device
+   lift, the tab row lift, the qv lift,
+   the RE-ROLL lift, the two cta lifts,
+   the detail door button lift, the
+   entry CTA lift, the flag shift, the
+   ribbon shift); queue items 1 and 2
+   stay census-only, queue item 3
+   closes on mechanism evidence (the
+   burst is display:none under
+   xmb-ui.css:136 — no box, no transform
+   channel to price), and queue item 4
+   closes on the DOM enumeration (the
+   hero plates' transforms are
+   player-owned, animation-owned,
+   hidden, or hit-target seats — none
+   priceable, and hero hover stands
+   deleted by Darek's order). */
+body.t-gloss .era-xp:active .card:not(:hover) .rubber{translate:0 1px}

@@ -27404,3 +27404,630 @@ territory closure stands untouched).
       sweeps, press feel, the swap
       flash's feel on a real click,
       live deck behaviour.
+
+## Batch 74 — passes 1461–1480
+
+Method: diag74 (a hero DOM enumeration
+first, a 28-sample burst series spanning
+the full 26s spin cycle, the queue
+items 1/2/6 censuses, and a fresh
+transform census on the boxes the
+standard census never separated — the
+device, the tab row, the pane title, the
+items layout, the tray dots, the flag,
+the rubber ribbon, the tray clock, the
+hero grid), probe74 (own-state reads for
+the priced takes) and probe74b (full
+DOM enumerations of the news, medieval,
+teletext, doors and brutal bands plus a
+pseudo inventory), then after74. Every
+candidate was priced against the full
+kill ledger before drafting, pass
+comments included — the tray dots were
+struck from the draft slate on the
+batch-73 harness's own double-move
+check text before any code was written.
+All rig scripts and outputs are kept in
+~/workspace/polish-b74/.
+
+Queue item 1 (the pip-tab own-state
+filter) stayed census/judgment only:
+after74's control holds the tab's
+filter at none through rest, hover and
+press on the device-unhovered read;
+batch 54's census stands, re-asserted
+batches 68–74; the pass-366 layering
+stays the device owner's call — no pair
+written, none priced.
+
+Queue item 2 (the fallout device frame
+and tabs rule) stayed census/judgment
+only on its own channel: after74's
+true-rest census records the device at
+3px solid rgb(58,95,58) and the tabs'
+bottom rule at 2px solid rgb(58,95,58),
+constant — the colour is not priced
+and not closed without an owner ruling.
+(The device box's GEOMETRY at 1461/1462
+and the tab row's at 1463/1464 are
+different channels: they move the
+boxes, they do not step the rule's
+paint. The tab row owns its face
+through that rule — the xp tabs box
+precedent at 1451/1452.)
+
+Queue item 3 (the burst badge's
+transform) CLOSES as a kill on
+mechanism evidence: diag74's
+enumeration finds the burst as the
+.hero.era-gloss band's first child, and
+its 28-sample series (1s cadence,
+spanning the full 26s w2-spin cycle)
+holds it at display:none with a 0x0
+rect in every sample — xmb-ui.css:136
+(body.t-gloss .era-gloss .burst)
+removes the box entirely, so there is
+no transform channel to price: the
+computed transform reads none because
+there is no box, not because the
+channel is flat. The spin mechanism
+itself is doubly dead — web2's w2-spin
+on the element is superseded in the
+cascade by polish's own pl-burstpool
+animation (pass 41, filter-only), and
+the display rule removes the result
+either way. The burst stays dead while
+xmb-ui.css:136 stands; any revival is
+the xmb lane's ruling, not polish's.
+
+Queue item 4 (the hero plates'
+transforms) CLOSES on the DOM
+enumeration: #android-hero holds
+#ah-window > #ah-screen (transform a
+constant matrix(1.05,0,0,1.05,0,0) —
+the player's own scale, android-hero
+territory), #ah-gaze and the video/
+still/life stack (player), .ah-vig
+(opacity-animated overlay inside the
+screen), .ah-blend, nav.ah-menu
+(transform the identity matrix at
+rest, flat), .ah-dialog (display:none
+inline, player-driven), a.ah-scroll
+(transform in motion — diag74's 250ms
+series oscillates its Y between 0 and
+5.9px under p3-bob) and #xmb-clock
+(the xmb lane's). No plate prices:
+ah-scroll's channel is animation-
+owned; ah-screen's is the player's;
+ah-dialog has no box; ah-menu's flat
+identity is unpriceable because hero
+hover stands DELETED by Darek's order
+(clicks only — no cursor-driven hero
+behaviour of any kind) and a container
+:active transform would shift the
+menu's links mid-click, moving the
+hit target under the hand. Plates
+only was the queue's scope; the
+enumeration settles it — nothing
+inside #android-hero takes a polish
+geometry pair.
+
+Queue item 6 (the w95-ico's inset
+box-shadow and white background)
+stayed census only under the doors
+closure: after74 records the inset
+shadow at rgb(154,154,154) -1px -1px
+0px 0px inset and the ground at
+rgb(255,255,255), constant at rest,
+all three instances identical.
+
+Eight more census takes land, each
+priced on diag74/probe74's flat reads:
+the qv button's lift pair (band pairs
+existed for spacing and ground; its
+own hover seat is excluded by the
+card guard), RE-ROLL's lift pair (its
+own seats are shadow, glow and
+spacing — no transform seat exists),
+the two cta buttons' lift pairs (four
+band channels each, no band
+transform; their own pass-5 seats
+guarded out), the detail door
+button's lift pair and the entry CTA
+button's lift pair (both proven on
+their visible pane instances, the
+batch-72 hidden-pane method), and two
+pairs on the independent translate
+channel: the Start flag's shift (its
+transform is a constant skew matrix —
+pass3's geometry owns that channel;
+translate composes without touching
+it; the w95-b glyph precedent) and
+the rubber ribbon's shift (its
+transform is in motion under
+rotate(24deg) + the w2-bob animation,
+which owns the channel outright — a
+band transform would be dead text
+under the animation; translate is not
+animated by w2-bob and composes).
+Three of the batch's clocks join the
+RM kill list as standalone rules (the
+tab row, the shared cta .btn shape,
+the flag — none was on the list);
+the other seven ride standing
+entries. after74 passes 63/0 with no
+diagnosis needed — every phase
+engaged first-run, both hidden-pane
+families witnessed visible before
+their reads.
+
+## Continuation state — after batch 74
+
+- Next pass number: 1481.
+
+- Standing proof methods, added this
+  batch: (1) A display:none census is a
+  mechanism, not a flat read: when an
+  element enumerates at display:none
+  with a 0 rect across a series
+  spanning its full animation cycle,
+  its channels are dead, not flat —
+  name the killing rule (file:line)
+  before closing the item. (2) The
+  independent translate/rotate/scale
+  properties are separate channels
+  from transform: where transform is
+  owned by a static geometry (a skew)
+  or by a running animation (which
+  would override any declaration),
+  translate can still price — but
+  never where the transform channel
+  itself was KILLED on judgment (the
+  medieval scraps' transform kill
+  stands untouched; translate does not
+  reopen it). (3) A draft slate is
+  priced against the harness's
+  standing negative-check TEXT as well
+  as the log ledger: batch 73's
+  double-move check names the tray
+  dots, and that text struck them from
+  batch 74's draft before drafting.
+  All prior standing methods carry
+  forward unchanged.
+
+- New kills and closures ledgered
+  batch 74: judgment/mechanism kills —
+  the burst's transform (dead box
+  under xmb-ui.css:136, mechanism
+  named in the batch section), the
+  hero plates' transforms (enumeration
+  settlement: player-owned, animation-
+  owned, hidden, or hit-target seats;
+  hero hover stands deleted), the
+  hero-grid's transform (groundless
+  container), the kicker's transform
+  (leaf text line), the pane title's
+  transform (leaf heading — the
+  leaf-geometry discipline, its
+  box-shadow closed batch 71 on the
+  same discipline), the items
+  layout's transform (groundless
+  layout container), the session-empty
+  line's and readout head's transforms
+  (leaf lines inside taken boxes —
+  double-move), the xp tab's
+  transform (its own pressed rise owns
+  its geometry seat; a band lift
+  fights the pressed-seat discipline),
+  the tray dots' transform (batch
+  73's double-move children — re-
+  asserted as a control in after74),
+  the tray clock's transform (leaf
+  text inside the tray, whose own
+  transform closed batch 72), the
+  brutal cell figure's and label's
+  transforms (leaf text lines inside
+  the taken cell), the card h3's
+  transform (leaf heading inside the
+  taken body), the flag's and the
+  rubber ribbon's TRANSFORM channels
+  (owned — skew geometry and the
+  w2-bob animation respectively;
+  batch 74 moved only their
+  independent translate), the device
+  ::before's transform (the bezel
+  rivet layer is painted at the
+  frame's corners; moving it unseats
+  the rivets), the scrap ::after's
+  transform (pseudo-glyph under the
+  scrap's tilt — the counter-strip
+  ::after precedent), the readout
+  row ::after leader's transform (a
+  flex line whose dots must stay on
+  the row's baseline). Census-only
+  records — the pip-tab filter (item
+  1), the device frame and tabs rule
+  colour at true rest (item 2), the
+  w95-ico inset shadow and white
+  ground (item 6). All kills and
+  closures are asserted as controls
+  in after74 and carry standing
+  negative checks in the harness
+  where a check shape exists.
+
+- Batch 75 candidate queue, ranked:
+
+  1. The pip-tab own-state filter —
+     still the device owner's item
+     (pass-366 territory), census/
+     judgment only unless the owner
+     rules; batch 54's census stands,
+     re-asserted batches 68–74. Do
+     not price as a band pair.
+
+  2. The fallout device family's
+     frame and tabs rule COLOUR —
+     recorded at true rest batches
+     68–74 (device 3px solid
+     rgb(58,95,58); tabs 2px bottom
+     rule rgb(58,95,58)): census/
+     judgment only, no pricing
+     without an owner ruling. (The
+     boxes' geometry was taken batch
+     74 at 1461–1464 — a different
+     channel, settled.)
+
+  3. The independent translate
+     channel on the remaining
+     transform-owned boxes — census
+     first, one by one, each against
+     its owning mechanism: the
+     medieval entry-no (its transform
+     steps 5px to 0 between states —
+     owned by its settle, so
+     translate likely double-steps;
+     price only on a flat translate
+     series), the news stamp family
+     on the home page (diag74 found
+     no .stamp inside the home
+     screed — enumerate the band
+     first; the p3-stampin animation
+     owns transform where it exists),
+     the ah-scroll (hero — clicks
+     only, no cursor-driven behaviour;
+     census only unless a click-seat
+     mechanism names itself).
+
+  4. The pip-detail and pip-log
+     boxes' transforms — closed batch
+     73 as groundless containers in
+     the log's ledger; re-open only
+     on mechanism-overturning
+     evidence.
+
+  5. The w95-ico's inset box-shadow
+     and white background — census
+     only under the doors closure
+     (batches 68–74 controls stand).
+
+  6. Machines/scrap focus families —
+     still owner-gated, ledgered
+     specs stand.
+
+  7. Pass 287 — tagline-gated.
+
+  8. Dead-selector cleanup with the
+     sheets' owners (web2:451
+     excluded — alive). (The
+     .colophon rules noted batch 69
+     still stand for the cleanup's
+     owner.)
+
+  9. study.html retag — the study
+     lane's.
+
+  10. The era-doors .no bar and door
+      cards' headings stay closed
+      territory for the sheen/glow
+      family while the sheen fix
+      stands; the .no filter breath
+      stays unpriced under the same
+      closure. (The w95-b bevel
+      border and the w95-ico inset
+      shadow ride the same closure;
+      the ico's uniform border-color
+      settled batch 67, taken
+      1339/1340. The door h2a filter
+      joined the closure batch 68.
+      The door cards' transform pair
+      at 1439/1440, the w95-b
+      transform pair at 1459/1460 and
+      the device/tab-row geometry
+      pairs at 1461–1464 are geometry
+      pairs on their own boxes,
+      outside the sheen/glow family —
+      the closure is not re-drawn.)
+
+  11. The Pip-Boy tab press layering
+      (pass 366 vs pipboy.css load
+      order) — the device owner's
+      call, ledgered since batch 24.
+
+  12. The burst stays dead while
+      xmb-ui.css:136 stands (its
+      transform item closed batch 74
+      on the display:none mechanism;
+      revival is the xmb lane's
+      ruling).
+
+  13. The hero plates stay closed
+      (batch 74 enumeration
+      settlement); hero hover stays
+      deleted by Darek's order —
+      clicks only, no cursor-driven
+      hero behaviour of any kind.
+
+  14. The medieval .btn own-press
+      item stays closed as
+      rig-unprovable.
+
+  15. The tank-frame border press
+      rung stays CLOSED (killed
+      batches 44 and 48). (Its
+      transform pair at 1457/1458 is
+      a different channel.)
+
+  16. The fallout door filter stays
+      CLOSED (killed batch 49,
+      re-proven batches 52, 53, 54).
+
+  17. The tank-hint text-shadow
+      ground stays CLOSED (killed
+      batch 53).
+
+  18. The hero h1 text-shadow hover
+      rung stays CLOSED (killed
+      batch 55 on pass 664's
+      mechanism).
+
+  19. The door h3 text-shadow band
+      rung stays CLOSED (killed
+      batch 56). (Its INK settled
+      batch 65, taken 1285/1286.)
+
+  20. Batch 57's closures stand: the
+      door buttons' text-shadow band
+      rung (scope settled batch 62,
+      both instances named — the
+      entry-cta .btn and the detail
+      door .btn), the tank-glass
+      box-shadow, the source readout
+      filter. (The readout's BORDER
+      settled batch 66, taken
+      1307/1308; its scanline pitch
+      was taken batch 70 at 1399/1400,
+      its lift batch 71 at 1409/1410,
+      the pip readout's lift batch 73
+      at 1445/1446 and the detail/
+      entry-CTA buttons' lifts batch
+      74 at 1473–1476 — different
+      channels and different seats.)
+
+  21. Batch 58's judgment kills
+      stand: the pip-sb-sel
+      letter-spacing, the source
+      row's letter-spacing and color,
+      the news screed's
+      letter-spacing, the xp card's
+      background, the doors door
+      card's letter-spacing.
+
+  22. Batch 59's kills stand: the
+      pip-readout-text ground, the
+      source row name/val grounds,
+      the tank-glass background, the
+      six gradient phantoms, the
+      pip-row ground, the groundless
+      containers (xp-btns, pip-tabs,
+      pip-session-list, foot-badges).
+      (The pip-tabs GROUND kill
+      stands — batch 74's tab-row
+      lift is the geometry channel on
+      a box that owns its bottom-rule
+      face, not a ground step.)
+
+  23. Batch 60's kills stand: the
+      body-copy ground family, the
+      xp name ground, the xp-bar and
+      xp sec-title gradient
+      phantoms, the sb-sel
+      children's grounds, the
+      teletext prompt ground (AA).
+
+  24. Batch 61's kills stand: the
+      doors door p ground, the
+      tank-frame/wrap/rivets grounds,
+      the medieval entry-no ground
+      (AA), the xp task ground (AA),
+      the taskbar-family gradient
+      phantoms, the blink and
+      tray-dot grounds, the
+      readout/entry label grounds
+      inside treated heads, the
+      scrap p ground, the term li
+      children's grounds, the
+      groundless containers
+      (doorsBox, w95Btns, medScraps,
+      xpGrid).
+
+  25. Batch 62's kills stand: the
+      hero kicker ground, the gloss
+      stat ground, the source
+      sec-title box-shadow judgment.
+      Scope settlements stand: the
+      fallout door .btn text-shadow
+      inside batch 57's closure;
+      batch 54's tank-hint box-shadow
+      kill re-drawn to wrap-engaged
+      states.
+
+  26. Batch 63's kill stands: the
+      w95-b text-shadow
+      (pseudo-glyph phantom).
+
+  27. Batch 64's kills stand: the
+      btn-yellow inks and the pip-row
+      name/no inks (floor inks).
+
+  28. Batch 65's kills stand: the
+      doors h2 a ink, the doors .no
+      ink, the xp tab ink (pressed
+      seat), the source row name ink,
+      the source sec-title ink, the
+      teletext term p ink, the xp
+      name ink, the xp start ink, the
+      doors body p ink (floor inks).
+
+  29. Batch 66's kills and closures
+      stand: the unpressed xp tab
+      ink, the xp task ink, the hero
+      kicker press rung, the gloss
+      stat b ink; the xp-b ink, the
+      w95-b ink, the five pip
+      container colours and the
+      teletext li colour (no-seat).
+
+  30. Batch 67's kills and closures
+      stand: the xp sec-note ink
+      (floor ink); the twenty-four
+      no-seat container colours; the
+      tray full-border scope
+      settlement.
+
+  31. Batch 68's kills and closures
+      stand: the scrap h3 and scrap
+      p filters, the brutal b filter,
+      the sb-sel children's filters
+      (judgment kills); the blink and
+      readout head filters (re-proven);
+      the leaf box-shadow discipline
+      closures; the door h2a filter
+      under the doors closure.
+
+  32. Batch 69's kills and closures
+      stand: the card body spine/
+      filter and the start flag
+      quadrant grounds (judgment
+      kills); the five sec-heads'
+      box-shadow and ground, the
+      statusbar name/count/clock
+      cells', session title's and
+      session rows' box-shadows, the
+      news sec-title's box-shadow
+      (discipline closures); the gloss
+      sec-note phantom retired
+      (census integrity); the two
+      deliberate press-only seats
+      (taskbar sheen, tray-clock
+      glow) re-asserted as closed by
+      their pass comments. (The
+      flag's translate pair at
+      1477/1478 is a different
+      channel from the quadrant
+      grounds — it moves the whole
+      mosaic as one box, no quadrant
+      paint steps.)
+
+  33. Batch 70's kills and closures
+      stand: the rubber stamp's
+      ground, the counter strip
+      ::after's ground, the detail
+      doors' black-shade alpha step,
+      the tank wrap's box-shadow,
+      the tank canvas's filter
+      (judgment kills); the leaf
+      box-shadow discipline extended
+      to the row/readout/entry
+      children and the screed/card
+      paragraphs; the session-row
+      census-hold check narrowed
+      intent-preserving (scope
+      settlement). (Batch 70's rubber
+      stamp is the medieval stamp —
+      its ground kill stands; batch
+      74's ribbon is the XP cards'
+      .rubber, a different element,
+      and only its translate moved.)
+
+  34. Batch 71's kills and closures
+      stand: the source row's
+      border-left-color (settlement),
+      the xp tab's filter, the counter
+      label's filter, the scraps'
+      transform, the session
+      container's ground, the entry's
+      filter (judgment kills); the
+      stamp's and sb-sel's
+      background-size and the xp-b
+      text-shadow (phantom kills);
+      the leaf box-shadow discipline
+      extended to the sec-notes, pane
+      titles, sb-sel name/no,
+      session-empty line, fallout
+      door h3/p, source row name/val,
+      xp idx and screed big. (The
+      scraps' transform kill stands
+      untouched — batch 74's
+      translate pairs landed on the
+      flag and the ribbon, whose
+      transform channels were owned,
+      never killed.)
+
+  35. Batch 72's kills and closures
+      stand: the term paragraph's
+      filter, the screed big line's
+      transform, the xp idx's
+      transform, the card body's
+      transform, the tray's transform,
+      the groundless containers'
+      transforms, the sec-heads'
+      transform (judgment kills /
+      discipline closures).
+
+  36. Batch 73's kills and closures
+      stand: the term li rows'
+      transform, the counter strip
+      ::after's transform, the
+      double-move children (session
+      list, xp bar/btns, xp task,
+      entry head, statusbar text
+      cells, tank glass/rivets/hint,
+      doors .no — and the tray dots,
+      named in the batch-73 harness
+      check text), the pip row's
+      transform, the groundless
+      containers' remaining
+      transforms (judgment kills /
+      discipline closures).
+
+  37. Batch 74's kills and closures
+      stand (above): the burst's
+      transform, the hero plates'
+      transforms, the hero-grid's,
+      kicker's, pane title's, items
+      layout's, session-empty's,
+      readout head's, xp tab's, tray
+      dots', tray clock's, brutal
+      cell texts', card h3's, device
+      ::before's, scrap ::after's and
+      readout leader's transforms,
+      the flag's and ribbon's
+      transform channels (judgment
+      kills / discipline closures /
+      mechanism settlements).
+
+  38. Lived checks remain Darek's:
+      true 390px widths, real mouse
+      sweeps, press feel, the swap
+      flash's feel on a real click,
+      live deck behaviour.
