@@ -2499,5 +2499,65 @@ ok("batch-65 touched clocks die under reduced motion (eight targets by standing 
   && rm.includes("body.t-gloss .era-fallout .pip-row,")
   && rm.includes("body.t-gloss .era-xp .tab,"));
 
+/* ---------- batch 66 (passes 1301-1320) ---------- */
+ok("unpressed xp tab border deepens on band hover (pass 1301; queue item 3; unpressed tabs scoped in the selector; clock already carried border-color; the ink dies as a floor ink below)", css.includes(".era-xp:hover .tabs .tab[aria-pressed=\"false\"]:not(:hover){border-color:rgb(0,48,94)}"));
+ok("unpressed xp tab border deepens further at the band press (pass 1302)", css.includes(".era-xp:active .tabs .tab[aria-pressed=\"false\"]:not(:hover):not(:active){border-color:rgb(0,38,76)}"));
+ok("pass 1302 is stated after 1301's hover rung so the press wins the tie", css.indexOf(".era-xp:active .tabs .tab[aria-pressed=\"false\"]:not(:hover):not(:active){border-color") > css.indexOf(".era-xp:hover .tabs .tab[aria-pressed=\"false\"]:not(:hover){border-color"));
+ok("task clock restated with border-color (pass 1303, plain .18s clock)", css.includes(".era-xp .xp-task{transition:box-shadow .18s ease,filter .18s ease,text-shadow .18s ease,letter-spacing .18s ease,border-color .18s ease}"));
+ok("task leave-state clock restated with border-color (pass 1303, :not(.pl-pressed) .07s winner)", css.includes(".era-xp .xp-task:not(.pl-pressed){transition:box-shadow .07s ease,filter .07s ease,text-shadow .07s ease,border-color .07s ease}"));
+ok("task border deepens on band hover (pass 1303; queue item 4's channel split: the ink dies as a white floor ink below)", css.includes(".era-xp:hover .xp-task:not(:hover){border-color:rgba(0,20,80,.6)}"));
+ok("task border deepens further at the band press (pass 1304)", css.includes(".era-xp:active .xp-task:not(:hover):not(:active){border-color:rgba(0,20,80,.72)}"));
+ok("pass 1304 is stated after 1303's hover rung so the press wins the tie", css.indexOf(".era-xp:active .xp-task:not(:hover):not(:active){border-color") > css.indexOf(".era-xp:hover .xp-task:not(:hover){border-color"));
+ok("badge clock restated with border-color (pass 1305)", css.includes(".era-xp .card .badge{transition:transform .18s ease,box-shadow .18s ease,color .18s ease,letter-spacing .18s ease,text-shadow .18s ease,background-color .18s ease,border-color .18s ease}"));
+ok("badge border deepens on band hover (pass 1305; explicit channel: it did not follow the 1265/1266 ink steps)", css.includes(".era-xp:hover .card:not(:hover) .badge{border-color:rgb(24,107,45)}"));
+ok("badge border deepens further at the band press (pass 1306)", css.includes(".era-xp:active .card:not(:hover):not(:active) .badge{border-color:rgb(19,92,38)}"));
+ok("pass 1306 is stated after 1305's hover rung so the press wins the tie", css.indexOf(".era-xp:active .card:not(:hover):not(:active) .badge{border-color") > css.indexOf(".era-xp:hover .card:not(:hover) .badge{border-color"));
+ok("readout clock restated with border-color (pass 1307)", css.includes(".era-source .readout{transition:box-shadow .3s ease,background-color .3s ease,border-color .3s ease}"));
+ok("readout border brightens on band hover (pass 1307; its filter kill batch 57 and box-shadow closure are different channels)", css.includes(".era-source:hover .readout:not(:hover){border-color:rgb(110,110,110)}"));
+ok("readout border brightens further at the band press (pass 1308)", css.includes(".era-source:active .readout:not(:hover):not(:active){border-color:rgb(128,128,128)}"));
+ok("pass 1308 is stated after 1307's hover rung so the press wins the tie", css.indexOf(".era-source:active .readout:not(:hover):not(:active){border-color") > css.indexOf(".era-source:hover .readout:not(:hover){border-color"));
+ok("source sec-title clock restated with border-color (pass 1309)", css.includes(".era-source .sec-title{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,background-color .18s ease,border-color .18s ease}"));
+ok("source title plate border brightens on band hover (pass 1309; a plate that owns its ground, not a bare leaf heading; its box-shadow kill batch 62 and ink kill batch 65 are different channels)", css.includes(".era-source:hover .sec-title{border-color:rgb(110,110,110)}"));
+ok("source title plate border brightens further at the band press (pass 1310)", css.includes(".era-source:active .sec-title{border-color:rgb(128,128,128)}"));
+ok("pass 1310 is stated after 1309's hover rung so the press wins the tie", css.indexOf(".era-source:active .sec-title{border-color") > css.indexOf(".era-source:hover .sec-title{border-color"));
+ok("xp sec-title clock restated with border-color (pass 1311)", css.includes(".era-xp .sec-title{transition:letter-spacing .18s ease,text-shadow .18s ease,filter .18s ease,box-shadow .18s ease,border-color .18s ease}"));
+ok("xp title plate border deepens on band hover (pass 1311; travel 0.0150, the batch's thinnest margin over the 0.0141 floor; its ground phantom kill batch 60 is a different channel)", css.includes(".era-xp:hover .sec-title{border-color:rgb(0,14,110)}"));
+ok("xp title plate border deepens further at the band press (pass 1312)", css.includes(".era-xp:active .sec-title{border-color:rgb(0,10,84)}"));
+ok("pass 1312 is stated after 1311's hover rung so the press wins the tie", css.indexOf(".era-xp:active .sec-title{border-color") > css.indexOf(".era-xp:hover .sec-title{border-color"));
+ok("medieval sec-title clock restated with border-color (pass 1313)", css.includes(".era-medieval .sec-title{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,box-shadow .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease}"));
+ok("medieval title brass border deepens on band hover (pass 1313; 3px double frame, construction read probe66)", css.includes(".era-medieval:hover .sec-title{border-color:rgb(104,75,32)}"));
+ok("medieval title brass border deepens further at the band press (pass 1314)", css.includes(".era-medieval:active .sec-title{border-color:rgb(88,62,26)}"));
+ok("pass 1314 is stated after 1313's hover rung so the press wins the tie", css.indexOf(".era-medieval:active .sec-title{border-color") > css.indexOf(".era-medieval:hover .sec-title{border-color"));
+ok("scrap clock restated with border-color (pass 1315)", css.includes(".era-medieval .scrap{transition:transform .3s ease,box-shadow .3s ease,filter .3s ease,border-color .3s ease}"));
+ok("scrap brass border deepens on band hover (pass 1315; !important over the pass3.css:439 base border lock, standing base-lock rule)", css.includes(".era-medieval:hover .scrap:not(:hover){border-color:rgb(104,75,32)!important}"));
+ok("scrap brass border deepens further at the band press (pass 1316)", css.includes(".era-medieval:active .scrap:not(:hover):not(:active){border-color:rgb(88,62,26)!important}"));
+ok("pass 1316 is stated after 1315's hover rung so the press wins the tie", css.indexOf(".era-medieval:active .scrap:not(:hover):not(:active){border-color") > css.indexOf(".era-medieval:hover .scrap:not(:hover){border-color"));
+ok("pip-list clock restated with border-color (pass 1317)", css.includes(".era-fallout .pip-list{transition:box-shadow .2s ease,background-color .2s ease,border-color .2s ease}"));
+ok("pip-list frame brightens on band hover (pass 1317; queue item 8's channel split: its colour closes as no-seat below)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-list{border-color:rgb(74,120,74)}"));
+ok("pip-list frame brightens further at the band press (pass 1318)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-list{border-color:rgb(88,140,88)}"));
+ok("pass 1318 is stated after 1317's hover rung so the press wins the tie", css.indexOf(".era-fallout:active .pip-device:not(:hover) .pip-list{border-color") > css.indexOf(".era-fallout:hover .pip-device:not(:hover) .pip-list{border-color"));
+ok("pip-row clock restated with border-bottom-color (pass 1319; steps(2,end) entries verbatim)", css.includes(".era-fallout .pip-row{transition:background .12s steps(2,end),color .12s steps(2,end),box-shadow .15s ease,border-bottom-color .15s ease}"));
+ok("row separator deepens on band hover (pass 1319; the shorthand's other sides mirror the row colour, a derivative, not this channel)", css.includes(".era-fallout:hover .pip-device:not(:hover) .pip-row:not(:hover){border-bottom-color:rgba(58,95,58,.6)}"));
+ok("row separator deepens further at the band press (pass 1320)", css.includes(".era-fallout:active .pip-device:not(:hover) .pip-row:not(:hover):not(:active){border-bottom-color:rgba(58,95,58,.72)}"));
+ok("pass 1320 is stated after 1319's hover rung so the press wins the tie", css.indexOf(".era-fallout:active .pip-device:not(:hover) .pip-row:not(:hover):not(:active){border-bottom-color") > css.indexOf(".era-fallout:hover .pip-device:not(:hover) .pip-row:not(:hover){border-bottom-color"));
+ok("no color band rung reaches the unpressed xp tab ink (floor-ink kill, batch 66: rgb(17,17,17), travel 0.0056 < 0.0141; brightening drops AA from 14.38:1 and breaks the near-black register)", !/era-xp:(hover|active)[^{]*\.tab\[aria-pressed="false"\][^{]*\{[^}]*[{;]color:/.test(css));
+ok("no color band rung reaches the xp task ink (white floor-ink kill, batch 66: worst-case composite 2.53:1 under its own wash over the taskbar's lightest stop)", !/era-xp:(hover|active)[^{]*\.xp-task[^{]*\{[^}]*[{;]color:/.test(css));
+ok("no color press rung reaches the hero kicker ink (press-rung floor kill, batch 66: pass 521's hover rung already stands at full white; zero travel above it)", !/era-gloss:active[^{]*\.kicker\{[^}]*[{;]color:/.test(css));
+ok("no color band rung reaches the gloss stat b ink (white floor-ink kill, batch 66: flat white on the true-rest re-read; its burn is the text-shadow pair 693/656)", !/era-gloss:(hover|active)[^{]*\.stat:not\(:hover\):not\(:focus-visible\) b\{[^}]*[{;]color:/.test(css));
+ok("no color band rung reaches the xp-b ink (no-seat closure, batch 66: no own text node, pseudo content empty — the glyph is the button's own gradient face, batch 63's phantom posture)", !/era-xp:(hover|active)[^{]*\.xp-b[^{]*\{[^}]*[{;]color:/.test(css));
+ok("no color band rung reaches the w95-b ink (no-seat closure, batch 66: no own text node, ::after empty)", !/era-doors:(hover|active)[^{]*\.w95-b[^{]*\{[^}]*[{;]color:/.test(css));
+ok("no color band rung reaches the pip container colours (no-seat closures, batch 66: session/entry/list/readout/statusbar own text is whitespace only; children carry the text)", !/era-fallout:(hover|active)[^{]*\.pip-(session|entry|list|readout|statusbar)\{[^}]*[{;]color:/.test(css) && !/era-fallout:(hover|active)[^{]*\.pip-(session|entry|list|readout|statusbar):not\([^)]*\)\{[^}]*[{;]color:/.test(css));
+ok("no color band rung reaches the teletext li colour (no-seat closure, batch 66: no own text nodes at all; its b and a children are taken, 1269/1270)", !/era-teletext:(hover|active)[^{]*\.term li\{[^}]*[{;]color:/.test(css) && !/era-teletext:(hover|active)[^{]*\.term li:not\([^)]*\)\{[^}]*[{;]color:/.test(css));
+ok("batch-66 touched clocks die under reduced motion (all ten targets by standing kill-list entries; no new entries needed)", rm.includes("body.t-gloss .era-xp .tab,")
+  && rm.includes("body.t-gloss .era-xp .xp-task{transition:none!important}")
+  && rm.includes("body.t-gloss .era-xp .card .badge,")
+  && rm.includes("body.t-gloss .era-source .readout,")
+  && rm.includes("body.t-gloss .era-source .sec-title,")
+  && rm.includes("body.t-gloss .era-xp .sec-title,")
+  && rm.includes("body.t-gloss .era-medieval .sec-title,")
+  && rm.includes("body.t-gloss .era-medieval .scrap,")
+  && rm.includes("body.t-gloss .era-fallout .pip-list{transition:none!important}")
+  && rm.includes("body.t-gloss .era-fallout .pip-row,"));
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

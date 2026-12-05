@@ -16162,3 +16162,297 @@ body.t-gloss .era-xp:hover .tabs .tab[aria-pressed="true"]:not(:hover){border-co
    the log. */
 body.t-gloss .era-xp:active .tabs .tab[aria-pressed="true"]:not(:hover):not(:active){border-color:rgb(19,50,13)}
 
+
+/* ===== PASS 1301 — the unchosen tabs' border deepens on band hover =====
+   Batch 66, queue item 3, priced on probe66's
+   enumeration + band read: the unpressed tabs
+   (BUSINESS first) hold border-color rgb(0,60,116)
+   flat through both band states while their filter
+   pair stepped (brightness 1.06 / 1.1 in the same
+   read). Probe66's construction read confirms a
+   1px solid frame on all four sides, an explicit
+   channel, not a currentColor derivative (the ink
+   beside it is rgb(17,17,17)). The pair is scoped
+   to the unpressed tabs in the selector itself
+   ([aria-pressed="false"], the idx-identity guard;
+   the pressed tab's border pair is 1299/1300, a
+   different seat). Steps deepen along the Luna
+   blue register: rgb(0,48,94) as the band wakes —
+   total luminance travel 0.0258 across both rungs,
+   above the stamp's 0.0141 floor precedent, and
+   deepening only raises the frame's contrast
+   against the light gradient (8.46:1 at rest
+   toward 11.6:1). No clock restate: the tab's
+   computed clock already carries border-color
+   (probe66). The tab already sits on the RM kill
+   list. The unpressed tabs' INK dies this batch
+   as a floor ink (log): rgb(17,17,17), total
+   travel 0.0056 to black, brightening drops AA
+   from 14.4:1 and breaks the near-black register. */
+body.t-gloss .era-xp:hover .tabs .tab[aria-pressed="false"]:not(:hover){border-color:rgb(0,48,94)}
+
+/* ===== PASS 1302 — the unchosen tabs' border deepens further at the band press =====
+   Pass 1301's press step: rgb(0,38,76) while the
+   hand is down on the band, on the press shape
+   with both tab guards. */
+body.t-gloss .era-xp:active .tabs .tab[aria-pressed="false"]:not(:hover):not(:active){border-color:rgb(0,38,76)}
+
+/* ===== PASS 1303 — the task button's border deepens on band hover =====
+   Batch 66, queue item 4's channel split, priced
+   on probe66's stack + construction reads: the
+   task button sits first at its own centre over
+   the taskbar, own text node proven ("All of my
+   projects, in detail"), and carries an explicit
+   1px solid border rgba(0,20,80,.45) flat through
+   both band states while its shadow, filter and
+   text-shadow pairs stepped. Its INK dies this
+   batch as a white floor ink (log): worst-case
+   composite 2.52:1 — white over its own wash at
+   its strongest (.22) over the taskbar gradient's
+   lightest stop rgb(63,140,243) — brightening
+   travel zero, deepening drops AA further. The
+   border prices clean on its own read: deepening
+   the alpha to .6 as the band wakes; composite
+   luminance travel over the same lightest stop
+   is 0.0565 across both rungs, above the floor.
+   Both winning clocks are restated with
+   border-color: the plain .18s clock and the
+   :not(.pl-pressed) .07s leave-state clock
+   (8852), which is the computed winner at rest.
+   The task already sits on the RM kill list. */
+body.t-gloss .era-xp .xp-task{transition:box-shadow .18s ease,filter .18s ease,text-shadow .18s ease,letter-spacing .18s ease,border-color .18s ease}
+body.t-gloss .era-xp .xp-task:not(.pl-pressed){transition:box-shadow .07s ease,filter .07s ease,text-shadow .07s ease,border-color .07s ease}
+body.t-gloss .era-xp:hover .xp-task:not(:hover){border-color:rgba(0,20,80,.6)}
+
+/* ===== PASS 1304 — the task button's border deepens further at the band press =====
+   Pass 1303's press step: rgba(0,20,80,.72) while
+   the hand is down on the band, on the press
+   shape with both task guards. The task's own
+   hover/press filter seats (306/307) and its
+   :target pressed look (308) carry no border
+   and stay sovereign behind the guards. */
+body.t-gloss .era-xp:active .xp-task:not(:hover):not(:active){border-color:rgba(0,20,80,.72)}
+
+/* ===== PASS 1305 — the badge's border deepens on band hover =====
+   Batch 66 census take. Diag66: the card badge's
+   border-color held rgb(29,122,53) flat through
+   both band states while its ink pair stepped
+   (1265/1266) — and the border did NOT follow
+   the ink down, proving it an explicit channel,
+   not a currentColor derivative. Probe66's
+   construction read confirms a 1px solid frame
+   on all four sides. Steps are the badge ink's
+   own (1265/1266): rgb(24,107,45) as the band
+   wakes — total luminance travel 0.0651 across
+   both rungs, above the floor. Clock restated
+   with border-color .18s added to 14059's union.
+   The badge already sits on the RM kill list. */
+body.t-gloss .era-xp .card .badge{transition:transform .18s ease,box-shadow .18s ease,color .18s ease,letter-spacing .18s ease,text-shadow .18s ease,background-color .18s ease,border-color .18s ease}
+body.t-gloss .era-xp:hover .card:not(:hover) .badge{border-color:rgb(24,107,45)}
+
+/* ===== PASS 1306 — the badge's border deepens further at the band press =====
+   Pass 1305's press step: rgb(19,92,38) while the
+   hand is down on the band, on the press shape
+   with both card guards — the endpoint is pass
+   552's card-press ink, the badge frame landing
+   where its ink lands. */
+body.t-gloss .era-xp:active .card:not(:hover):not(:active) .badge{border-color:rgb(19,92,38)}
+
+/* ===== PASS 1307 — the readout's border brightens on band hover =====
+   Batch 66 census take. Diag66: the readout's
+   border-color held rgb(90,90,90) flat through
+   both band states. Probe66's construction read
+   confirms a 1px solid frame on all four sides —
+   the console's box owns its frame. (Its filter
+   died batch 57 and its box-shadow is a closed
+   channel; the border is a different channel,
+   priced here on its own read.) Steps brighten
+   the grey frame against the band's dark ground:
+   rgb(110,110,110) as the band wakes — total
+   luminance travel 0.1137 across both rungs.
+   Clock restated with border-color .3s added to
+   14098's clock. The readout already sits on
+   the RM kill list. */
+body.t-gloss .era-source .readout{transition:box-shadow .3s ease,background-color .3s ease,border-color .3s ease}
+body.t-gloss .era-source:hover .readout:not(:hover){border-color:rgb(110,110,110)}
+
+/* ===== PASS 1308 — the readout's border brightens further at the band press =====
+   Pass 1307's press step: rgb(128,128,128) while
+   the hand is down on the band, on the press
+   shape with both readout guards. */
+body.t-gloss .era-source:active .readout:not(:hover):not(:active){border-color:rgb(128,128,128)}
+
+/* ===== PASS 1309 — the source title plate's border brightens on band hover =====
+   Batch 66 census take. Diag66: the source
+   sec-title's border-color held rgb(90,90,90)
+   flat through both band states. Probe66's
+   construction read: the title is a plate, not
+   a bare leaf heading — display block, padding
+   4px 16px 6px, own dark ground rgb(22,22,22),
+   and a 1px solid frame on all four sides. A
+   box that owns its ground takes border steps
+   under the container discipline (its box-shadow
+   judgment kill, batch 62, is a different
+   channel; its ink died batch 65, also a
+   different channel). Steps are the readout
+   frame's (1307/1308): rgb(110,110,110) as the
+   band wakes, travel 0.1137. Clock restated
+   with border-color .18s added to 13955's
+   clock. The title already sits on the RM
+   kill list. */
+body.t-gloss .era-source .sec-title{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,background-color .18s ease,border-color .18s ease}
+body.t-gloss .era-source:hover .sec-title{border-color:rgb(110,110,110)}
+
+/* ===== PASS 1310 — the source title plate's border brightens further at the band press =====
+   Pass 1309's press step: rgb(128,128,128) while
+   the hand is down on the band, on the plain
+   band shape its shadow and tracking pairs use. */
+body.t-gloss .era-source:active .sec-title{border-color:rgb(128,128,128)}
+
+/* ===== PASS 1311 — the xp title plate's border deepens on band hover =====
+   Batch 66 census take. Diag66: the xp
+   sec-title's border-color held rgb(0,19,140)
+   flat through both band states. Probe66's
+   construction read confirms a 1px solid frame
+   on all four sides. (Its ground died batch 60
+   as a gradient phantom — a different channel;
+   the frame is explicit.) Steps deepen the
+   navy frame along its own register:
+   rgb(0,14,110) as the band wakes — total
+   luminance travel 0.0150 across both rungs,
+   above the stamp's 0.0141 floor precedent,
+   the thinnest margin this batch, recorded
+   as read; deepening raises the frame's
+   contrast against the band's blue (4.31:1
+   at rest toward 5.42:1). Clock restated with
+   border-color .18s added to 12783's clock.
+   The title already sits on the RM kill list. */
+body.t-gloss .era-xp .sec-title{transition:letter-spacing .18s ease,text-shadow .18s ease,filter .18s ease,box-shadow .18s ease,border-color .18s ease}
+body.t-gloss .era-xp:hover .sec-title{border-color:rgb(0,14,110)}
+
+/* ===== PASS 1312 — the xp title plate's border deepens further at the band press =====
+   Pass 1311's press step: rgb(0,10,84) while the
+   hand is down on the band, on the plain band
+   shape its tracking pair uses (5745's idiom). */
+body.t-gloss .era-xp:active .sec-title{border-color:rgb(0,10,84)}
+
+/* ===== PASS 1313 — the medieval title's brass border deepens on band hover =====
+   Batch 66 census take. Diag66: the medieval
+   sec-title's border-color held rgb(122,90,40)
+   flat through both band states while its ink,
+   glow, tracking and ground pairs stepped.
+   Probe66's construction read confirms a 3px
+   double frame on all four sides — the title's
+   brass rule is a real channel. Steps deepen
+   the brass against its own paper ground
+   rgb(243,229,189): rgb(104,75,32) as the band
+   wakes — rung travels 0.0353 / 0.0248, total
+   0.0601, above the floor. Clock restated with
+   border-color .18s added to the winning
+   clock's union (15426). The title already
+   sits on the RM kill list. */
+body.t-gloss .era-medieval .sec-title{transition:text-shadow .18s ease,letter-spacing .18s ease,filter .18s ease,box-shadow .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease}
+body.t-gloss .era-medieval:hover .sec-title{border-color:rgb(104,75,32)}
+
+/* ===== PASS 1314 — the medieval title's brass border deepens further at the band press =====
+   Pass 1313's press step: rgb(88,62,26) while
+   the hand is down on the band, on the plain
+   band shape its glow pair uses. */
+body.t-gloss .era-medieval:active .sec-title{border-color:rgb(88,62,26)}
+
+/* ===== PASS 1315 — the scrap's brass border deepens on band hover =====
+   Batch 66 census take. Diag66: the scrap's
+   border-color held rgb(122,90,40) flat through
+   both band states while its lift, glow and
+   copy pairs stepped. Probe66's construction
+   read confirms the same 3px double brass
+   frame as the title's (1313) on all four
+   sides. The frame is locked in the base
+   sheet (pass3.css:439, border shorthand with
+   !important), so the steps carry !important
+   at higher specificity under the standing
+   base-lock rule (after66's first run caught
+   the plain rungs flat; the fix follows the
+   rule, no check's intent changed). Steps are
+   the title's: rgb(104,75,32) as the band
+   wakes, on the scrap held-out shape its
+   shadow pair uses (7470's idiom). Clock
+   restated with border-color .3s added to
+   11203's clock. The scrap already sits on
+   the RM kill list. */
+body.t-gloss .era-medieval .scrap{transition:transform .3s ease,box-shadow .3s ease,filter .3s ease,border-color .3s ease}
+body.t-gloss .era-medieval:hover .scrap:not(:hover){border-color:rgb(104,75,32)!important}
+
+/* ===== PASS 1316 — the scrap's brass border deepens further at the band press =====
+   Pass 1315's press step: rgb(88,62,26) while
+   the hand is down on the band, on the press
+   shape with both scrap guards. */
+body.t-gloss .era-medieval:active .scrap:not(:hover):not(:active){border-color:rgb(88,62,26)!important}
+
+/* ===== PASS 1317 — the session list's frame brightens on band hover =====
+   Batch 66 census take, queue item 8's channel
+   split. Probe66's separating read proves the
+   pip-list's colour is a no-seat container
+   (own text nodes whitespace only; its rows
+   carry the text) — the colour closes this
+   batch as a no-seat closure (log). Its frame
+   prices on its own read: diag66 holds
+   border-color rgb(58,95,58) flat through both
+   band states, and probe66's construction read
+   confirms a 2px solid frame on all four sides.
+   Steps brighten the frame along the device
+   green register: rgb(74,120,74) as the band
+   wakes — rung travels 0.0599 / 0.0616, total
+   0.1215. Clock restated with border-color
+   .2s added to 14397's clock. The list already
+   sits on the RM kill list. */
+body.t-gloss .era-fallout .pip-list{transition:box-shadow .2s ease,background-color .2s ease,border-color .2s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-list{border-color:rgb(74,120,74)}
+
+/* ===== PASS 1318 — the session list's frame brightens further at the band press =====
+   Pass 1317's press step: rgb(88,140,88) while
+   the hand is down on the band, on the device
+   held-out shape its shadow pair uses
+   (13307/13314's idiom). */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-list{border-color:rgb(88,140,88)}
+
+/* ===== PASS 1319 — the rows' separator deepens on band hover =====
+   Batch 66 census take. Probe66's construction
+   read on the unselected row: the row's top,
+   right and left borders are none; the bottom
+   border is 1px solid rgba(58,95,58,.45) — the
+   rows' separator rule, flat through both band
+   states in diag66 (the shorthand's other sides
+   merely mirror the row's colour, stepped by
+   1297/1298 — a derivative, not this channel).
+   Steps deepen the separator's alpha: .6 as
+   the band wakes. Composite luminance travel
+   0.0255 over the device ground rgb(10,18,10)
+   and 0.1635 over the selected row's lit
+   ground — the rule darkens against both.
+   Clock restated with border-bottom-color
+   .15s added to 13328's stepped clock, its
+   steps(2,end) entries verbatim. The row
+   already sits on the RM kill list. */
+body.t-gloss .era-fallout .pip-row{transition:background .12s steps(2,end),color .12s steps(2,end),box-shadow .15s ease,border-bottom-color .15s ease}
+body.t-gloss .era-fallout:hover .pip-device:not(:hover) .pip-row:not(:hover){border-bottom-color:rgba(58,95,58,.6)}
+
+/* ===== PASS 1320 — the rows' separator deepens further at the band press =====
+   Pass 1319's press step: rgba(58,95,58,.72)
+   while the hand is down on the band, on the
+   press shape with both row guards. Batch 66
+   closes: ten border pairs land on the census's
+   flat frames (the unchosen tabs, the task
+   button, the badge, the readout, three title
+   plates, the scrap, the session list, the
+   rows' separator); four inks die as floor
+   inks (the unchosen tabs', the task button's,
+   the kicker's press rung, the stat figure's),
+   two inks close as no-seat (the caption
+   glyphs, the doors window buttons), six
+   container colours close as no-seat (the
+   session family and the teletext li), and
+   the stat label/source inks settle as
+   already taken (787/788, 692/655) on the
+   true-rest re-read. */
+body.t-gloss .era-fallout:active .pip-device:not(:hover) .pip-row:not(:hover):not(:active){border-bottom-color:rgba(58,95,58,.72)}
