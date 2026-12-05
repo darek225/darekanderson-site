@@ -60631,3 +60631,33 @@ complete.
       sweeps, press feel, the swap
       flash's feel on a real click,
       live deck behaviour.
+
+## Ship record — batch 145
+
+  Batch commit 206bb8436713b791499ee1bf8c047e61260e23fe
+  on polish-loop (authored as darek225
+  <darek225@users.noreply.github.com>), on top of
+  b2d01aa (batch 144 ship-record commit). Fresh fetch
+  of origin/main verified with git ls-remote at
+  5e4eb6c4c7855c241c8e3faf7512071b3fa48521 (batch 144
+  final main). Fresh detached worktree
+  ~/workspace/polish-b145/merge-wt built on that head;
+  merge of polish-loop (206bb84) authored as darek225
+  produced merge commit
+  34ee3d834f09e0c912e760cb0a6cf5a53f846a1c. Harness
+  re-run on the merged tree before push: polish-loop
+  harness 3284/0. Push clean on the first attempt;
+  main confirmed at 34ee3d8 via git ls-remote. No
+  force-push. Live verification via Python requests
+  with cache-busting: cycle 1, home 200, live
+  assets/polish-loop.css sha256
+  e08e131d3e9834f12337505b2f287d9dcd37291d649a3c9f75a851f59516dc1b
+  byte-matched the shipped sha; no deploy stall, no
+  re-trigger commit needed. The pre-existing unstaged
+  work95-captures/*.png modifications in the polish
+  worktree and the main checkout's unstaged
+  work/wildclash.html modification were left untouched
+  and never staged. This ship-record commit is merged
+  and pushed to main the same way; final main hash is
+  recorded by the report to the coordinator (the hash
+  cannot be self-referenced inside this commit).
