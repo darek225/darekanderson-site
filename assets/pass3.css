@@ -20,8 +20,15 @@
    is ever visible; the clip swap happens underneath it. */
 #ah-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .45s linear;z-index:2;pointer-events:none}
 #ah-still.ah-on{opacity:1}
-/* bottom blend: hero melts into the gloss band below (no hard seam) */
-.ah-blend{position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(180deg,rgba(143,212,255,0),#8fd4ff);z-index:2;pointer-events:none}
+/* bottom blend: hero melts into the gloss band below (no hard seam).
+   The melt target was #8fd4ff, the light aqua the gloss band sat on
+   before BG v2; the band now floats on the dark PS3 wave, so the blend
+   stranded a bright cyan slab at the window's base — trapped under the
+   sticky kit-top mid-scroll it read as a stray "Contact" strip
+   (mobile-chrome fix, 2026-12-06). Retargeted to the wave's own base
+   navy (#04060f, drawBase's top stop): the hero still melts, into the
+   ground it actually stands on. */
+.ah-blend{position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(180deg,rgba(4,6,15,0),#04060f);z-index:2;pointer-events:none}
 #ah-video{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;background:#dfe9f2}
 @media(max-width:700px){ #ah-window{height:100svh} }
 .ah-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 42%,transparent 55%,rgba(10,25,40,.28) 100%),linear-gradient(180deg,rgba(240,248,255,.14),transparent 22%,transparent 78%,rgba(10,25,40,.22))}
@@ -362,10 +369,13 @@ body>.to-top{position:fixed!important;left:auto;right:14px;bottom:70px;z-index:9
 /* -- 1. GLOSS (Frutiger Aero hero): glass orbs + glass stat pills -- */
 .era-gloss{overflow:visible}
 .era-gloss::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:
-   radial-gradient(120px 120px at 88% 30px,rgba(255,255,255,.5),rgba(255,255,255,0) 70%),
-   radial-gradient(70px 70px at 6% 120px,rgba(255,255,255,.45),rgba(255,255,255,0) 70%),
-   radial-gradient(46px 46px at 78% 210px,rgba(255,255,255,.4),rgba(255,255,255,0) 70%)}
+  /* mobile-chrome fix (2026-12-06): the three white radial "glass orbs"
+     that used to hang here (120px at 88%/30px, 70px at 6%/120px, 46px at
+     78%/210px) painted as milky blobs straight over the headline and
+     lede — Darek's screenshot shows them eating the text. Orbs gone;
+     what remains is one flat top sheen, no spots, nothing pooled behind
+     readable text. */
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 45%)}
 .era-gloss>*{position:relative;z-index:1}
 .era-gloss .stat{background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(190,235,255,.55));
   border:1.5px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,inset 0 -10px 18px rgba(80,180,240,.25),0 8px 20px rgba(10,90,160,.25)}
@@ -699,6 +709,10 @@ body.t-xp .entry-no{background:#000080;padding:3px 8px}
    every page, every scroll position — no per-spot offsets. */
 body>.p3-orbit,body>.to-top,body>.hire-pill{transition:opacity .25s ease}
 body>.p3-orbit.p3-chrome-clear,body>.hire-pill.p3-chrome-clear{opacity:.1!important}
+/* mobile-chrome fix (2026-12-06): a ghosted badge still ate the click
+   meant for the button under it (the WORK WITH ME tap in Darek's
+   screenshot). Cleared means hands-off, like .to-top. */
+body>.p3-orbit.p3-chrome-clear{pointer-events:none!important}
 body>.to-top.p3-chrome-clear{opacity:0!important;pointer-events:none!important}
 @media (prefers-reduced-motion:reduce){
   body>.p3-orbit,body>.to-top,body>.hire-pill{transition:none}

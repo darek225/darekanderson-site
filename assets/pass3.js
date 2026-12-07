@@ -181,7 +181,13 @@ window.__p3Test={components:function(){return comps.slice();},log:function(){ret
      only: the hero menu's text lives in <a> rows, invisible to the tag
      list below — the orbit badge sat on the menu's 03 row at phone
      widths without ever fading. */
-  var TEXT_SEL = "p, h1, h2, h3, h4, h5, li, td, th, .card, .door, .stat, .sec-title, .kicker, .prompt, .row, .note, .index-card, .job-card";
+  /* Mobile-chrome fix (2026-12-06): links and buttons join the candidate
+     set. The list named text containers but never the interactive tags
+     themselves, so the badge sat at full opacity on the gloss band's CTA
+     row — Darek's screenshot has it eating the W of WORK WITH ME (an
+     <a class="btn">, invisible to the old list). A rect test still gates
+     every fade: the chrome only ghosts when it truly covers something. */
+  var TEXT_SEL = "p, h1, h2, h3, h4, h5, li, td, th, a, button, .card, .door, .stat, .sec-title, .kicker, .prompt, .row, .note, .index-card, .job-card";
   /* Mobile pass (2026-12-02): at <=700px the hero menu joins the
      candidate set (see the .ah-menu note at SEL). Desktop keeps the
      original candidate list exactly. */
@@ -191,12 +197,19 @@ window.__p3Test={components:function(){return comps.slice();},log:function(){ret
     chrome = Array.prototype.filter.call(document.querySelectorAll(SEL), function(e){
       return e.parentElement === document.body;
     });
-    var sel = (window.matchMedia && window.matchMedia("(max-width: 700px)").matches) ? TEXT_SEL_MOBILE : TEXT_SEL;
+    var mobile = window.matchMedia && window.matchMedia("(max-width: 700px)").matches;
+    var sel = mobile ? TEXT_SEL_MOBILE : TEXT_SEL;
     cands = Array.prototype.filter.call(document.querySelectorAll(sel), function(e){
       if (!e.textContent || !e.textContent.trim()) return false;
       if (e.closest(SEL)) return false;
       if (e.closest("[aria-hidden='true']")) return false;
       if (e.closest(".kit-top, .site-nav, .pop-veil")) return false;
+      /* The Detroit menu stays exempt at desktop width (the guard's
+         standing contract: .ah-menu joins the candidate set only via
+         TEXT_SEL_MOBILE at <=700px). Without this, the new a/button
+         candidates ghost the badge over the menu links at rest on
+         desktop — home-polish D1 caught exactly that. */
+      if (!mobile && e.closest(".ah-menu")) return false;
       return true;
     });
   }
