@@ -98,8 +98,11 @@ change being its bottom 110px now fades to dark navy instead of light cyan.
   above). polish-loop suite: 3284/0.
 - Copy/facts untouched (CSS/JS chrome logic only); content visible by
   default; no new text of any kind.
-- Live verification: see the merge commit + production byte check below
-  (filled in at ship time).
+- Live verification: merged to main as `baecb96` and pushed; production
+  byte check via Python requests confirmed all five fix markers live in
+  www.darekanderson.me/assets/pass3.css (dark blend, flat sheen, cleared-
+  badge pointer-events) and pass3.js (`a, button` candidates, `.ah-menu`
+  desktop exclusion) on the second poll, ~30s after the push.
 
 ## Captures
 
