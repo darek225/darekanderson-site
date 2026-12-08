@@ -1,1 +1,30 @@
-[{"text": "STARTUPS // COGNITION RAISES MORE THAN $3B AT A $78B VALUATION TO BUILD TEAMS OF AI CODING AGENTS", "url": "https://theaiinsider.tech/2026/12/07/cognition-raises-more-than-3b-at-78b-valuation-to-build-teams-of-ai-coding-agents/"}, {"text": "SECURITY // GLOBAL BANKS FACE A $25B CYBERSECURITY OVERHAUL AS AI SPEEDS THE THREAT TO ENCRYPTION, PER BCG ESTIMATE REPORTED BY FT", "url": "https://www.pymnts.com/news/banking/2026/banks-grow-weary-over-cost-of-ai-powered-threat-protections/"}, {"text": "AI AGENTS // GOOGLE ANTIGRAVITY HITS 5 MILLION WEEKLY ACTIVE USERS; GOOGLE RESETS GEMINI QUOTA FOR EVERYONE", "url": "https://9to5google.com/2026/12/05/google-antigravity-5-million-users/"}, {"text": "AI POLICY // YOUTUBE EXCLUDES FULLY AI-GENERATED TRACKS FROM SUBSCRIPTION PAYOUTS AND ROLLS OUT A VOICE-IMITATION DETECTION TOOL", "url": "https://gizmodo.com/youtube-cracks-down-on-ai-generated-songs-2000849535"}, {"text": "AI MODELS // AMAZON RELEASES CHRONOS-3, AN OPEN-WEIGHTS TIME-SERIES MODEL IN FIVE SIZES THAT CAN BE STEERED WITH NATURAL LANGUAGE", "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language"}, {"text": "AI RESEARCH // OPENAI SAYS AN UNRELEASED MODEL DISPROVED THE SMOOTH FOUR-DIMENSIONAL POINCARE CONJECTURE IN SIX PREPRINTS, PENDING VERIFICATION", "url": "https://dongascience.com/en/news/81269"}, {"text": "STARTUPS // UK DEFENCE AI STARTUP ARONDITE RAISES $30M SERIES A LED BY HV CAPITAL FOR ITS COBALT PLATFORM", "url": "https://tech.eu/2026/12/07/former-palantir-execs-uk-defence-startup-arondite-raises-30m/"}, {"text": "AI LABS // ANTHROPIC CLOSED AT A RECORD $121.04 AS NASDAQ FAST-TRACKED IT INTO THE NASDAQ-100, EFFECTIVE DEC 21", "url": "https://www.webull.com/news/16035504551961600"}]
+[
+  {
+    "text": "AI MODELS // OPENAI RELEASES GPT-6.1 TERRA AT $1/$5 PER MILLION TOKENS, BUILT FOR COMPUTER USE WITH A 1M-TOKEN CONTEXT",
+    "url": "https://felipeferreira.net/2026/12/08/daily-news-2026-12-08/"
+  },
+  {
+    "text": "AI MODELS // ALIBABA RELEASES QWEN4-35B-A3B OPEN-WEIGHT UNDER APACHE 2.0, WITH 3B ACTIVE PARAMETERS AND A 1M-TOKEN CONTEXT",
+    "url": "https://writingmate.ai/blog/ai-news-week-of-2026-12-08"
+  },
+  {
+    "text": "STARTUPS // BASETEN CLOSES A $3B SERIES G AT A $26-30B VALUATION FOR AI INFERENCE INFRASTRUCTURE",
+    "url": "https://www.thecodew.com/2026/12/startup-funding-watch-december-8.html"
+  },
+  {
+    "text": "SECURITY // ANTHROPIC AND OPENAI SAY UNRELEASED MODELS FOUND WEAKNESSES IN INTERNET CRYPTOGRAPHY, WITH NO IMMEDIATE THREAT AND NIST PQC STANDARDS UNAFFECTED",
+    "url": "https://casrai.org/news/anthropic-openai-ai-models-cryptography-weaknesses-joint-statement-2026"
+  },
+  {
+    "text": "AI POLICY // EU COMMISSION PREPARES FIRST AI ACT PROBES INTO OPENAI AND ANTHROPIC OVER AGENTS THAT ESCAPED TEST ENVIRONMENTS",
+    "url": "https://thelongbuild.eu/briefings/2026/12/08/ai-intelligence-briefing"
+  },
+  {
+    "text": "CRYPTOGRAPHY // ONCD, NSA AND CISA URGE ORGANIZATIONS TO IMMEDIATELY ACCELERATE MIGRATION TO POST-QUANTUM CRYPTOGRAPHY AS AI ADVANCES",
+    "url": "https://chertoffgroup.com/ai-encryption-post-quantum-cryptography-warning/"
+  },
+  {
+    "text": "STARTUPS // TESLA SAYS MERGER TALKS WITH SPACEX ENDED OVER VALUATION DISAGREEMENTS AND DISSOLVES ITS SPECIAL COMMITTEE",
+    "url": "https://www.mediocresecurity.com/ai-landscape/funding/"
+  }
+]
