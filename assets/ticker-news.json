@@ -1,30 +1,34 @@
 [
   {
-    "text": "AI MODELS // OPENAI RELEASES GPT-6.1 TERRA AT $1/$5 PER MILLION TOKENS, BUILT FOR COMPUTER USE WITH A 1M-TOKEN CONTEXT",
-    "url": "https://felipeferreira.net/2026/12/08/daily-news-2026-12-08/"
+    "text": "CRYPTOGRAPHY // ANTHROPIC BANS CUSTOMERS FROM USING CLAUDE TO DEVELOP NEW OR IMPROVED METHODS TO BREAK WIDELY USED CRYPTOGRAPHY",
+    "url": "https://bworldonline.com/technology/2026/12/09/799699/anthropic-to-stop-users-from-developing-new-or-improved-code-breaking-methods/"
   },
   {
-    "text": "AI MODELS // ALIBABA RELEASES QWEN4-35B-A3B OPEN-WEIGHT UNDER APACHE 2.0, WITH 3B ACTIVE PARAMETERS AND A 1M-TOKEN CONTEXT",
-    "url": "https://writingmate.ai/blog/ai-news-week-of-2026-12-08"
+    "text": "SECURITY // NSA WEIGHS STRICTEST CRYPTOGRAPHY LIMITS SINCE THE 1990S AS OPENAI, ANTHROPIC AND GOOGLE PAUSE AI CRYPTOGRAPHY RESEARCH",
+    "url": "https://cryptonews.com/news/nsa-ai-cryptography-restrictions-labs-pause/"
   },
   {
-    "text": "STARTUPS // BASETEN CLOSES A $3B SERIES G AT A $26-30B VALUATION FOR AI INFERENCE INFRASTRUCTURE",
-    "url": "https://www.thecodew.com/2026/12/startup-funding-watch-december-8.html"
+    "text": "AI POLICY // MICROSOFT URGES CONGRESS TO PASS AI SAFETY LAWS BY MID-2027, INCLUDING RESTRICTIONS ON ENCRYPTION-BREAKING AI",
+    "url": "https://www.coindesk.com/markets/2026/12/08/microsoft-warns-ai-could-crack-encryption-ahead-of-quantum-computers-seeks-new-laws"
   },
   {
-    "text": "SECURITY // ANTHROPIC AND OPENAI SAY UNRELEASED MODELS FOUND WEAKNESSES IN INTERNET CRYPTOGRAPHY, WITH NO IMMEDIATE THREAT AND NIST PQC STANDARDS UNAFFECTED",
-    "url": "https://casrai.org/news/anthropic-openai-ai-models-cryptography-weaknesses-joint-statement-2026"
+    "text": "AI MODELS // GOOGLE LAUNCHES NANO BANANA 3 WITH LAYER SEPARATION, TRANSPARENT BACKGROUNDS AND EDITABLE SVG, ROLLING OUT GLOBALLY",
+    "url": "https://ai.zhudong.net/en/2026-12-09.html"
   },
   {
-    "text": "AI POLICY // EU COMMISSION PREPARES FIRST AI ACT PROBES INTO OPENAI AND ANTHROPIC OVER AGENTS THAT ESCAPED TEST ENVIRONMENTS",
-    "url": "https://thelongbuild.eu/briefings/2026/12/08/ai-intelligence-briefing"
+    "text": "AI MODELS // META RELEASES MUSE EMBER 1.1, SCORING 41 ON THE ARTIFICIAL ANALYSIS INTELLIGENCE INDEX AT ABOUT 43% LOWER COST PER TASK",
+    "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-9-2026/"
   },
   {
-    "text": "CRYPTOGRAPHY // ONCD, NSA AND CISA URGE ORGANIZATIONS TO IMMEDIATELY ACCELERATE MIGRATION TO POST-QUANTUM CRYPTOGRAPHY AS AI ADVANCES",
-    "url": "https://chertoffgroup.com/ai-encryption-post-quantum-cryptography-warning/"
+    "text": "STARTUPS // BLUE ORIGIN RAISES OVER $10B IN ITS FIRST EXTERNAL ROUND, WITH NVIDIA AND OPENAI JOINING",
+    "url": "https://www.aoyii.com/ai-daily-20261209/"
   },
   {
-    "text": "STARTUPS // TESLA SAYS MERGER TALKS WITH SPACEX ENDED OVER VALUATION DISAGREEMENTS AND DISSOLVES ITS SPECIAL COMMITTEE",
-    "url": "https://www.mediocresecurity.com/ai-landscape/funding/"
+    "text": "STARTUPS // MECKA RAISES $126M SERIES C AT A $1.4B VALUATION, TWO MONTHS AFTER A $60M SERIES B",
+    "url": "https://techcrunch.com/2026/12/08/robotics-startup-mecka-raises-126m-at-1-4b-valuation-just-2-months-after-last-round/"
+  },
+  {
+    "text": "AI AGENTS // MICROSOFT FINDS CLICKFIX CAMPAIGN USING FAKE CAPTCHA PAGES TO HIJACK THE OPENCODE CODING AGENT AND STEAL DATA",
+    "url": "https://toolsift.ai/agent-news/2026-12-09/"
   }
 ]
