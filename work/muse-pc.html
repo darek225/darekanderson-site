@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://www.darekanderson.me/assets/og/og-muse-pc.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="../assets/web2.css"><link rel="stylesheet" href="../assets/pass2.css"><link rel="stylesheet" href="../assets/pass3.css"><link rel="stylesheet" href="../assets/project-posts.css"><link rel="stylesheet" href="../assets/alive.css">
+<link rel="stylesheet" href="../assets/web2.css"><link rel="stylesheet" href="../assets/pass2.css"><link rel="stylesheet" href="../assets/pass3.css"><link rel="stylesheet" href="../assets/project-posts.css"><link rel="stylesheet" href="../assets/alive.css"><link rel="stylesheet" href="../assets/imagery2.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -91,10 +91,11 @@
         <div class="double-rule" aria-hidden="true"></div>
       </div>
       <p class="project-stamp"><span class="stamp stamp-large">LIVE ON HIS PC</span></p>
+      <p class="project-link"><a href="https://github.com/darek225/muse-pc-app">github.com/darek225/muse-pc-app</a></p>
     </header>
 
     <figure class="photo-frame specimen-art">
-      <img src="../assets/og/og-muse-pc.jpg" alt="Muse PC: title card" width="1200" height="630" loading="eager" decoding="async">
+      <img src="../assets/screenshots/muse-pc.jpg" alt="Muse PC main window: chat with Muse, a running Blender render job, and an authorization card awaiting approval" width="1280" height="800" loading="eager" decoding="async">
     </figure>
 
     <aside class="index-card" aria-label="Case file index card">
@@ -103,13 +104,15 @@
         <div><dt>STATUS</dt><dd>LIVE ON HIS PC</dd></div>
         <div><dt>CONTENTS</dt><dd>Built · What broke · How I judge it · Results</dd></div>
         <div><dt>FILED</dt><dd>NOV 2026</dd></div>
+        <div><dt>SOURCE</dt><dd><a href="https://github.com/darek225/muse-pc-app">github.com/darek225/muse-pc-app</a></dd></div>
       </dl>
     </aside>
 
     <div class="case-tabs" data-tabs>
-      <section class="tab-panel" id="panel-built">
+      <section class="tab-panel ix-clear" id="panel-built">
         <h2 class="case-label">BUILT</h2>
-        <p>A Tauri desktop app on the PC, paired to Muse over a Cloudflare relay (a Worker with a Durable Object room), live since November 19, 2026. The relay replaced a Tailscale-only path, so the link works from any network, not just the home one. A first attempt the same week, a polling runner, was retired the day it shipped in favor of this event-driven design.</p><p>Capability order is deliberate: command line and APIs first, then scripting, then MCP in both directions, then structured GUI control through UI Automation, and raw input last. Input can batch up to 50 steps under one approval. Long jobs run under supervision with output buffers, so a job can be tailed, written to, and killed mid-run.</p>
+        <figure class="ix-inset ix-inset-square ix-frame-news"><img src="../assets/img/muse-pc-mark.webp" alt="The Muse PC mark: an orange arc over two nodes on a dark field" width="780" height="780" loading="lazy" decoding="async"></figure>
+        <p>A Tauri desktop app on the PC, paired to Muse over a Cloudflare relay (a Worker with a Durable Object room), live since November 19, 2026. The relay replaced a Tailscale-only path, so the link works from any network, not just the home one. A first attempt the same week, a polling runner, was retired the day it shipped in favor of this event-driven design.</p><p>Capability order is deliberate: command line and APIs first, then scripting, then MCP in both directions, then structured GUI control through UI Automation, and raw input last. Input can batch up to 50 steps under one approval. Long jobs run under supervision with output buffers, so a job can be tailed, written to, and killed mid-run.</p><p>Consequential actions sit behind approval cards, and everything the link does lands in an audit log. Credentials are filled at the point of use, so Muse never sees a password. The link idles at about 0.0% CPU. The source is public: <a href="https://github.com/darek225/muse-pc-app">github.com/darek225/muse-pc-app</a>.</p>
       </section>
       <section class="tab-panel" id="panel-broke">
         <h2 class="case-label">WHAT BROKE</h2>
