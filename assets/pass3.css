@@ -551,6 +551,8 @@ body.t-gloss .era-xp .card.skin-neverreteach{background:#fdf6dd!important}
 body.t-gloss .era-xp .card.skin-continuous{background:#efeafd!important}
 body.t-gloss .era-xp .card.skin-musepc{background:#eafaf0!important}
 body.t-gloss .era-xp .card.skin-frontier{background:#f2f6e2!important}
+body.t-gloss .era-xp .card.skin-subboard{background:#fdf3dd!important}
+body.t-gloss .era-xp .card.skin-longrun{background:#e9f2fd!important}
 body.t-gloss .era-xp .card .body{background-repeat:repeat}
 body.t-gloss .era-xp .skin-andola .body{background-image:var(--leather);box-shadow:inset 4px 0 0 #256b1e}
 body.t-gloss .era-xp .skin-backseat .body{background-image:var(--scanlines);box-shadow:inset 4px 0 0 #2f2fa3}
@@ -563,6 +565,8 @@ body.t-gloss .era-xp .skin-neverreteach .body{background-image:var(--linen);box-
 body.t-gloss .era-xp .skin-continuous .body{background-image:var(--concrete);box-shadow:inset 4px 0 0 #4b2ea8}
 body.t-gloss .era-xp .skin-musepc .body{background-image:var(--metal);box-shadow:inset 4px 0 0 #a34400}
 body.t-gloss .era-xp .skin-frontier .body{background-image:var(--topo);box-shadow:inset 4px 0 0 #556b1e}
+body.t-gloss .era-xp .skin-subboard .body{background-image:var(--linen);box-shadow:inset 4px 0 0 #a35b00}
+body.t-gloss .era-xp .skin-longrun .body{background-image:var(--ledger);box-shadow:inset 4px 0 0 #8a6d00}
 body.t-gloss .era-xp .skin-andola .idx,body.t-gloss .era-xp .skin-andola .open{color:#256b1e}
 body.t-gloss .era-xp .skin-backseat .idx,body.t-gloss .era-xp .skin-backseat .open{color:#2f2fa3}
 body.t-gloss .era-xp .skin-bookvera .idx,body.t-gloss .era-xp .skin-bookvera .open{color:#8c1d18}
@@ -574,9 +578,11 @@ body.t-gloss .era-xp .skin-neverreteach .idx,body.t-gloss .era-xp .skin-neverret
 body.t-gloss .era-xp .skin-continuous .idx,body.t-gloss .era-xp .skin-continuous .open{color:#4b2ea8}
 body.t-gloss .era-xp .skin-musepc .idx,body.t-gloss .era-xp .skin-musepc .open{color:#a34400}
 body.t-gloss .era-xp .skin-frontier .idx,body.t-gloss .era-xp .skin-frontier .open{color:#556b1e}
+body.t-gloss .era-xp .skin-subboard .idx,body.t-gloss .era-xp .skin-subboard .open{color:#a35b00}
+body.t-gloss .era-xp .skin-longrun .idx,body.t-gloss .era-xp .skin-longrun .open{color:#8a6d00}
 body.t-gloss .era-xp .skin-bookvera h3,body.t-gloss .era-xp .skin-neverreteach h3{font-family:Georgia,'Times New Roman',serif}
 body.t-gloss .era-xp .skin-backseat h3,body.t-gloss .era-xp .skin-dowser h3,body.t-gloss .era-xp .skin-snipers h3,
-body.t-gloss .era-xp .skin-continuous h3,body.t-gloss .era-xp .skin-musepc h3,body.t-gloss .era-xp .skin-frontier h3{font-family:'IBM Plex Mono',monospace}
+body.t-gloss .era-xp .skin-continuous h3,body.t-gloss .era-xp .skin-musepc h3,body.t-gloss .era-xp .skin-frontier h3,body.t-gloss .era-xp .skin-subboard h3,body.t-gloss .era-xp .skin-longrun h3{font-family:'IBM Plex Mono',monospace}
 body.t-gloss .card .idx{opacity:1}
 
 /* --- P4. CONTRAST REPAIRS (sweep item B): theme vars + direct-on-bg text.

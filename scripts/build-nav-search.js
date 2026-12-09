@@ -55,6 +55,8 @@ const PROJECTS = [
   { slug: "continuous-ai",       name: "Continuous AI",       page: "work/continuous-ai.html",       pats: [/\bContinuous AI\b/i] },
   { slug: "neverreteach",        name: "NeverReteach",        page: "work/neverreteach.html",        pats: [/\bNeverReteach\b/i] },
   { slug: "wildclash",           name: "WildClash",           page: "work/wildclash.html",           pats: [/\bWildClash\b/i] },
+  { slug: "subboard",            name: "SubBoard",            page: "work/subboard.html",            pats: [/\bSubBoard\b/i] },
+  { slug: "longrun-bench",       name: "LongRun Bench",       page: "work/longrun-bench.html",       pats: [/\bLongRun Bench\b/i] },
 ];
 const bySlug = Object.fromEntries(PROJECTS.map(p => [p.slug, p]));
 

@@ -473,6 +473,39 @@
      "url": "notes.html#note-wildclash-floor-vanished"
     }
    ]
+  },
+  "subboard": {
+   "name": "SubBoard",
+   "page": "work/subboard.html",
+   "posts": []
+  },
+  "longrun-bench": {
+   "name": "LongRun Bench",
+   "page": "work/longrun-bench.html",
+   "posts": [
+    {
+     "id": "note-october-2026-roundup",
+     "date": "OCT 2026",
+     "title": "October 2026: everything at once",
+     "tags": [
+      "business",
+      "bookkeeping",
+      "ai",
+      "building"
+     ],
+     "url": "notes.html#note-october-2026-roundup"
+    },
+    {
+     "id": "note-longrun-bench",
+     "date": "OCT 19, 2026",
+     "title": "LongRun Bench: a benchmark for long agent runs",
+     "tags": [
+      "ai",
+      "research"
+     ],
+     "url": "notes.html#note-longrun-bench"
+    }
+   ]
   }
  },
  "notes": {
@@ -512,7 +545,8 @@
   "note-october-2026-roundup": [
    "dowser",
    "bookvera",
-   "carolina-trade-sites"
+   "carolina-trade-sites",
+   "longrun-bench"
   ],
   "note-background-result-claim": [],
   "note-wildclash-floor-vanished": [
@@ -535,7 +569,9 @@
   "note-deal-snipers-deterministic": [
    "deal-snipers"
   ],
-  "note-longrun-bench": [],
+  "note-longrun-bench": [
+   "longrun-bench"
+  ],
   "note-cts-goes-live": [
    "andola",
    "carolina-trade-sites"

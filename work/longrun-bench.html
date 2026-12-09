@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1420">
+<title>LongRun Bench: Darek Anderson</title>
+<meta name="description" content="LongRun Bench: the benchmark for long, multi-step AI agent runs, with weighted rubrics, partial credit, and a signature-verifying leaderboard. The case file: built, what broke, how it is judged, results.">
+<link rel="canonical" href="https://www.darekanderson.me/work/longrun-bench.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Darek Anderson">
+<meta property="og:title" content="LongRun Bench: the case file">
+<meta property="og:description" content="Every benchmark measures single answers. LongRun Bench measures the run: long, multi-step agent work, graded against public weighted rubrics. Open source, public.">
+<meta property="og:url" content="https://www.darekanderson.me/work/longrun-bench.html">
+<meta property="og:image" content="https://www.darekanderson.me/assets/og/og-longrun-bench.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LongRun Bench: the case file">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Darek_225">
+<meta name="twitter:title" content="LongRun Bench: the case file">
+<meta name="twitter:description" content="The benchmark for long, multi-step AI agent runs: tasks, not questions; weighted rubrics; gaming-resistant. Open source, public.">
+<meta name="twitter:image" content="https://www.darekanderson.me/assets/og/og-longrun-bench.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&amp;family=Courier+Prime:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/web2.css"><link rel="stylesheet" href="../assets/pass2.css"><link rel="stylesheet" href="../assets/pass3.css"><link rel="stylesheet" href="../assets/project-posts.css"><link rel="stylesheet" href="../assets/alive.css"><link rel="stylesheet" href="../assets/imagery2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "LongRun Bench: the case file",
+  "url": "https://www.darekanderson.me/work/longrun-bench.html",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Darek Anderson",
+    "url": "https://www.darekanderson.me/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Darek Anderson",
+      "item": "https://www.darekanderson.me/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Project Updates",
+      "item": "https://www.darekanderson.me/updates.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "LongRun Bench: the case file",
+      "item": "https://www.darekanderson.me/work/longrun-bench.html"
+    }
+  ]
+}
+</script>
+</head>
+<body class="t-catalog">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="page">
+
+  <header class="site-nav">
+    <a class="nav-brand" href="../index.html">Darek Anderson</a>
+    <nav class="nav-links" aria-label="Site">
+      <a class="nav-link active" href="../index.html#work" aria-current="page">Work</a>
+      <a class="nav-link" href="../notes.html">Notes</a>
+      <a class="nav-link" href="../study.html">Study</a>
+      <a class="nav-link" href="../story.html">Story</a>
+      <a class="nav-link" href="../contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+  <article class="project">
+    <header class="project-head">
+      <div class="opener">
+        <p class="entry-no">EXP-13</p>
+        <h1 class="chapter-title">LongRun Bench</h1>
+        <p class="chapter-gloss">Every existing AI benchmark measures single answers: one prompt, one response, one score. That is not how people actually use AI. Real usage is a 40-step run: research, try, fail, recover, verify, deliver. I built LongRun Bench to measure the actual job, because I needed it to evaluate my own continuous AI work and nothing like it existed.</p>
+        <div class="double-rule" aria-hidden="true"></div>
+      </div>
+      <p class="project-stamp"><span class="stamp stamp-large">PUBLIC, OPEN SOURCE</span></p>
+      <p class="project-link"><a href="https://github.com/darek225/longrun-bench">github.com/darek225/longrun-bench</a></p>
+    </header>
+
+    <figure class="photo-frame specimen-art">
+      <img src="../assets/og/og-longrun-bench.jpg" alt="LongRun Bench: title card" width="1200" height="630" loading="eager" decoding="async">
+    </figure>
+
+    <aside class="index-card" aria-label="Case file index card">
+      <p class="index-card-head">INDEX CARD · EXP-13</p>
+      <dl class="index-card-rows">
+        <div><dt>STATUS</dt><dd>PUBLIC, OPEN SOURCE (MIT)</dd></div>
+        <div><dt>CONTENTS</dt><dd>Built · What broke · How I judge it · Results</dd></div>
+        <div><dt>FILED</dt><dd>OCT 2026</dd></div>
+        <div><dt>SOURCE</dt><dd><a href="https://github.com/darek225/longrun-bench">github.com/darek225/longrun-bench</a></dd></div>
+      </dl>
+    </aside>
+
+    <div class="case-tabs" data-tabs>
+      <section class="tab-panel ix-clear" id="panel-built">
+        <h2 class="case-label">BUILT</h2>
+        <p>Tasks, not questions. Each task is a long, multi-step job (research and write, repair a codebase, plan under constraints) with a public weighted rubric, school-project style. Partial credit everywhere; no pass/fail. The bank holds 85 tasks.</p><p>The unit under test is the agent profile, not the raw model: bare (raw API, no tools), standard (a fixed harness toolset), or native (the product as shipped), and scores never mix across profiles. One harness standard runs every profile, so a score means the same thing whoever earned it. Levels scale the run: Sprint under 20 steps, Marathon 20 to 100, Ultra past 100 steps with persistent memory, and Ultra runs can pause and resume across sessions with cumulative budgets.</p><p>Grading is an LLM judge with calibration machinery, and the leaderboard verifies what it publishes: signature-verifying ingestion, server-side check replay, a verification lottery, and staked disputes. There are two boards, an official one run under controlled conditions and a community one for self-run results, marked unverified.</p>
+      </section>
+      <section class="tab-panel" id="panel-broke">
+        <h2 class="case-label">WHAT BROKE</h2>
+        <p>Single-answer benchmarks cannot see the failures that matter in real agent work: the drift at step 30, the recovery that never happens, the delivery nobody verified. A model can top a question benchmark and still fall apart across a long run. The other failure is gaming: a fixed, public test set gets trained on. LongRun Bench draws its task parameters at run time, versions its task sets, and holds out canary tasks to detect training on the test set, then publishes the generalization gap.</p>
+      </section>
+      <section class="tab-panel" id="panel-judge">
+        <h2 class="case-label">HOW I JUDGE IT</h2>
+        <p>The bench has to pass its own standard before it grades anyone else. The full 85-task bank cleared its validation sweep 85 of 85 with a discrimination index of 1.0. Judge scores run through calibration machinery rather than being trusted raw, and every design decision, including the unglamorous ones, is written down in the repo&rsquo;s decision log.</p>
+      </section>
+      <section class="tab-panel" id="panel-results">
+        <h2 class="case-label">RESULTS</h2>
+        <p>Phase 2 completed October 20, 2026: the standard harness, provider adapters and bring-your-own-key runner, the protocol server, the calibrated judge, the full task bank, and the verifying leaderboard. The phase 3 and 4 systems are built on top: an enterprise API for score history and head-to-head comparisons, monthly official run tooling, and the session layer for Ultra runs. LongRun Bench is what earned my invite to AI Lounge, an invite-only community of AI builders. What remains is not code: real vendor evaluations, the human judge-calibration panel, and a community submitting and verifying scores. The repo is public under MIT: <a href="https://github.com/darek225/longrun-bench">github.com/darek225/longrun-bench</a>.</p>
+      </section>
+    </div>
+  </article>
+    <nav class="case-nav" aria-label="More case files"><a href="subboard.html">&larr; SubBoard</a><a class="case-nav-all" href="../index.html#work">All case files</a><a href="../index.html#work">All case files &rarr;</a></nav>
+  
+  <!-- project-posts:start (generated by scripts/build-nav-search.js) -->
+  <section class="project-posts" aria-labelledby="pp-title-longrun-bench">
+    <h2 class="pp-title" id="pp-title-longrun-bench">Posts about LongRun Bench</h2>
+    <p class="pp-sub">2 posts from <a href="../notes.html">Field Notes</a> mention LongRun Bench by name.</p>
+    <ul class="pp-list">
+      <li class="pp-item">
+        <p class="pp-meta"><time>OCT 2026</time> · <span class="pp-tags">#business #bookkeeping #ai #building</span></p>
+        <h3 class="pp-head"><a href="../notes.html#note-october-2026-roundup">October 2026: everything at once</a></h3>
+        <p class="pp-excerpt">October is not over. Today is October 20 and this month already has more in it than September did, so I am writing the roundup now instead of waiting. The bookkeeping product got…</p>
+      </li>
+      <li class="pp-item">
+        <p class="pp-meta"><time>OCT 19, 2026</time> · <span class="pp-tags">#ai #research</span></p>
+        <h3 class="pp-head"><a href="../notes.html#note-longrun-bench">LongRun Bench: a benchmark for long agent runs</a></h3>
+        <p class="pp-excerpt">Most benchmarks test an AI on one short task. People use agents on long jobs: dozens of steps, tool calls, errors, recovery. On October 19 I specced a benchmark for that and open…</p>
+      </li>
+    </ul>
+  </section>
+  <!-- project-posts:end -->
+  </main>
+
+  <footer class="chapter ch-contact" id="contact" aria-labelledby="contact-title">
+    <div class="opener">
+      <p class="entry-no">CONTACT</p>
+      <h2 class="chapter-title" id="contact-title">Contact</h2>
+      <p class="chapter-gloss">Get in touch.</p>
+      <div class="double-rule" aria-hidden="true"></div>
+    </div>
+    <div class="chapter-body">
+      <p>Darek Anderson, Matthews, North Carolina.</p>
+      <ul class="contact-list">
+        <li><span class="link-label">Email:</span> <a href="mailto:darek.m.anderson@gmail.com">darek.m.anderson@gmail.com</a></li>
+        <li><span class="link-label">LinkedIn:</span> <a href="https://www.linkedin.com/in/darek-anderson-012110329">linkedin.com/in/darek-anderson-012110329</a></li>
+        <li><span class="link-label">GitHub:</span> <a href="https://github.com/darek225">github.com/darek225</a></li>
+        <li><span class="link-label">Notes feed:</span> <a href="../notes.xml">RSS</a></li>
+        <li><span class="link-label">X:</span> <a href="https://x.com/Darek_225">@Darek_225</a></li>
+      </ul>
+    </div>
+
+    <nav class="foot-nav" aria-label="Site"><a href="../index.html">Home</a><a href="../index.html#work">Work</a><a href="../notes.html">Notes</a><a href="../study.html">Study</a><a href="../story.html">Story</a><a href="../resume.html">Resume</a><a href="#">Back to top</a></nav>
+  </footer>
+
+
+</div><!-- /.page -->
+<script src="../assets/enhance.js" defer></script>
+<script src="../assets/kit.js" defer></script><script src="../assets/pass3.js" defer></script><script src="../assets/alive.js" defer></script>
+<script src="../assets/interactive-bg.js"></script><script src="../assets/toys.js"></script></body>
+</html>
