@@ -353,7 +353,7 @@
     if (once("w2-welcome")) {
       setTimeout(function () {
         openPop("notice", "WELCOME // FIRST TIME HERE?", "Darek Anderson, Matthews, NC.",
-          "<p>I run a landscaping business and ship software with AI as the builder. This site is the record: 11 case files, field notes, and a resume. Every page is designed differently, on purpose.</p>",
+          "<p>I run a landscaping business and ship software with AI as the builder. This site is the record: 13 case files, field notes, and a resume. Every page is designed differently, on purpose.</p>",
           [{ label: "SEE THE WORK", href: "#work", cls: "btn-green", fn: null },
            { label: "WORK WITH ME", cls: "btn-yellow", fn: function () { setTimeout(openContact, 60); } },
            { label: "JUST LOOKING", cls: "btn-ghost" }]);
