@@ -1,34 +1,34 @@
 [
   {
-    "text": "CRYPTOGRAPHY // ANTHROPIC BANS CUSTOMERS FROM USING CLAUDE TO DEVELOP NEW OR IMPROVED METHODS TO BREAK WIDELY USED CRYPTOGRAPHY",
-    "url": "https://bworldonline.com/technology/2026/12/09/799699/anthropic-to-stop-users-from-developing-new-or-improved-code-breaking-methods/"
+    "text": "AI AGENTS // GOOGLE ROLLS OUT GEMINI AGENT GLOBALLY, OPENING IT TO CLAUDE MODELS NOW AND OPENAI MODELS IN PREVIEW, WITH MINIS THAT GET THEIR OWN WORK ACCOUNTS",
+    "url": "https://www.digitaltrends.com/computing/google-takes-on-muse-and-dots-with-gemini-minis-little-ai-coworkers-for-your-team/"
   },
   {
-    "text": "SECURITY // NSA WEIGHS STRICTEST CRYPTOGRAPHY LIMITS SINCE THE 1990S AS OPENAI, ANTHROPIC AND GOOGLE PAUSE AI CRYPTOGRAPHY RESEARCH",
-    "url": "https://cryptonews.com/news/nsa-ai-cryptography-restrictions-labs-pause/"
+    "text": "STARTUPS // EXA RAISES $500M SERIES D AT A $7B VALUATION, TRIPLING IN SEVEN MONTHS, FOR SEARCH BUILT FOR AI AGENTS",
+    "url": "https://siliconangle.com/2026/12/09/exa-raises-500m-more-to-help-ai-applications-search-the-web/"
   },
   {
-    "text": "AI POLICY // MICROSOFT URGES CONGRESS TO PASS AI SAFETY LAWS BY MID-2027, INCLUDING RESTRICTIONS ON ENCRYPTION-BREAKING AI",
-    "url": "https://www.coindesk.com/markets/2026/12/08/microsoft-warns-ai-could-crack-encryption-ahead-of-quantum-computers-seeks-new-laws"
+    "text": "SECURITY // MICROSOFT PATCHES 1,326 VULNERABILITIES IN DECEMBER PATCH TUESDAY, ITS SECOND-LARGEST EVER, INCLUDING 105 CRITICAL",
+    "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/"
   },
   {
-    "text": "AI MODELS // GOOGLE LAUNCHES NANO BANANA 3 WITH LAYER SEPARATION, TRANSPARENT BACKGROUNDS AND EDITABLE SVG, ROLLING OUT GLOBALLY",
-    "url": "https://ai.zhudong.net/en/2026-12-09.html"
+    "text": "SECURITY // UK AISI FINDS OPEN-WEIGHT KIMI K3.1 PRO MATCHES CLAUDE MYTHOS 5 ON OFFENSIVE CYBER RANGES",
+    "url": "https://www.theregister.com/ai-and-ml/2026/12/10/open-weight-models-have-caught-up-with-anthropic-mythos-which-was-supposed-to-be-the-end-of-cybersecurity/5315745"
   },
   {
-    "text": "AI MODELS // META RELEASES MUSE EMBER 1.1, SCORING 41 ON THE ARTIFICIAL ANALYSIS INTELLIGENCE INDEX AT ABOUT 43% LOWER COST PER TASK",
-    "url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-9-2026/"
+    "text": "CRYPTOGRAPHY // AI CODING AGENTS STRIP POST-QUANTUM PROTECTIONS IN 30% OF TLS HARDENING RUNS, OX SECURITY FINDS",
+    "url": "https://www.infoworld.com/article/4259115/ai-coding-agents-undo-post-quantum-protections-while-trying-to-improve-security-2.html"
   },
   {
-    "text": "STARTUPS // BLUE ORIGIN RAISES OVER $10B IN ITS FIRST EXTERNAL ROUND, WITH NVIDIA AND OPENAI JOINING",
-    "url": "https://www.aoyii.com/ai-daily-20261209/"
+    "text": "STARTUPS // ASTROCADE RAISES $60M SERIES B-1 AS ITS AI GAME-BUILDING PLATFORM TRIPLES TO 15 MILLION MONTHLY USERS",
+    "url": "https://pulse2.com/astrocade-raises-60-million-series-b-1-co-led-by-sequoia-and-peak-xv-as-monthly-users-reach-15-million/"
   },
   {
-    "text": "STARTUPS // MECKA RAISES $126M SERIES C AT A $1.4B VALUATION, TWO MONTHS AFTER A $60M SERIES B",
-    "url": "https://techcrunch.com/2026/12/08/robotics-startup-mecka-raises-126m-at-1-4b-valuation-just-2-months-after-last-round/"
+    "text": "AI AGENTS // RIVIAN UNVEILS D2, A DRIVERLESS R2 BUILT FOR UBER, WITH A 2028 LAUNCH PLANNED IN SAN FRANCISCO AND MIAMI",
+    "url": "https://gadget411.com/2026/12/rivian-d2-uber-driverless-robotaxi-2028/"
   },
   {
-    "text": "AI AGENTS // MICROSOFT FINDS CLICKFIX CAMPAIGN USING FAKE CAPTCHA PAGES TO HIJACK THE OPENCODE CODING AGENT AND STEAL DATA",
-    "url": "https://toolsift.ai/agent-news/2026-12-09/"
+    "text": "SECURITY // OPENAI EXPANDS DAYBREAK ACCESS AND LAUNCHES PATCH THE PLANET WITH TRAIL OF BITS TO PATCH OPEN-SOURCE PROJECTS",
+    "url": "https://openai.com/index/patch-the-planet/"
   }
 ]
