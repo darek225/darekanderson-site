@@ -1,34 +1,34 @@
 [
   {
-    "text": "AI AGENTS // GOOGLE ROLLS OUT GEMINI AGENT GLOBALLY, OPENING IT TO CLAUDE MODELS NOW AND OPENAI MODELS IN PREVIEW, WITH MINIS THAT GET THEIR OWN WORK ACCOUNTS",
-    "url": "https://www.digitaltrends.com/computing/google-takes-on-muse-and-dots-with-gemini-minis-little-ai-coworkers-for-your-team/"
+    "text": "AI // DEEPSEEK SEEKS $250B VALUATION IN SHANGHAI IPO, AIMING TO FILE BY EARLY FEBRUARY",
+    "url": "https://www.reuters.com/commentary/breakingviews/chinas-vc-push-ups-stakes-deepseek-ipo-2026-12-11/"
   },
   {
-    "text": "STARTUPS // EXA RAISES $500M SERIES D AT A $7B VALUATION, TRIPLING IN SEVEN MONTHS, FOR SEARCH BUILT FOR AI AGENTS",
-    "url": "https://siliconangle.com/2026/12/09/exa-raises-500m-more-to-help-ai-applications-search-the-web/"
+    "text": "AI AGENTS // ANTHROPIC RELEASES CLAUDE DUET, ITS PROACTIVE AGENT, WITH NO WAITLIST IN MORE THAN 150 COUNTRIES",
+    "url": "https://9to5mac.com/2026/12/10/claude-duet-drops-waitlist-expands-to-more-than-150-countries/"
   },
   {
-    "text": "SECURITY // MICROSOFT PATCHES 1,326 VULNERABILITIES IN DECEMBER PATCH TUESDAY, ITS SECOND-LARGEST EVER, INCLUDING 105 CRITICAL",
-    "url": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/"
+    "text": "STARTUPS // ROGO RAISES $400M SERIES E AT A $3.75B VALUATION AS ARR PASSES $100M",
+    "url": "https://www.prnewswire.com/news-releases/rogo-raises-400-million-series-e-surpasses-100-million-in-arr-302963302.html"
   },
   {
-    "text": "SECURITY // UK AISI FINDS OPEN-WEIGHT KIMI K3.1 PRO MATCHES CLAUDE MYTHOS 5 ON OFFENSIVE CYBER RANGES",
-    "url": "https://www.theregister.com/ai-and-ml/2026/12/10/open-weight-models-have-caught-up-with-anthropic-mythos-which-was-supposed-to-be-the-end-of-cybersecurity/5315745"
+    "text": "SECURITY // RUNLAYER RAISES $90M SERIES B AT AN $850M VALUATION TO GOVERN AI AGENTS AND MCP CONNECTORS",
+    "url": "https://techcrunch.com/2026/12/10/runlayer-nabs-90m-from-iconiq-satya-nadella-and-mustafa-suleyman/"
   },
   {
-    "text": "CRYPTOGRAPHY // AI CODING AGENTS STRIP POST-QUANTUM PROTECTIONS IN 30% OF TLS HARDENING RUNS, OX SECURITY FINDS",
-    "url": "https://www.infoworld.com/article/4259115/ai-coding-agents-undo-post-quantum-protections-while-trying-to-improve-security-2.html"
+    "text": "AI // NVIDIA PROPOSES RENTING VERA RUBIN SYSTEMS TO REGIONAL CLOUDS INSTEAD OF SELLING THEM, TO LIMIT CHIP SMUGGLING",
+    "url": "https://www.trendforce.com/news/2026/12/11/news-nvidia-eyes-shift-to-ai-hardware-rentals-for-regional-clouds-whats-at-stake-for-neoclouds-and-team-green/"
   },
   {
-    "text": "STARTUPS // ASTROCADE RAISES $60M SERIES B-1 AS ITS AI GAME-BUILDING PLATFORM TRIPLES TO 15 MILLION MONTHLY USERS",
-    "url": "https://pulse2.com/astrocade-raises-60-million-series-b-1-co-led-by-sequoia-and-peak-xv-as-monthly-users-reach-15-million/"
+    "text": "AI // GOOGLE LAUNCHES GEMINI TRANSCRIBE 1 AND TRANSCRIBE LIVE 1 SPEECH-TO-TEXT MODELS, COVERING 93 AND 88 LANGUAGES",
+    "url": "https://mobile.androidauthority.com/google-gemini-transcribe-live-1-transcribe-1-3745377/"
   },
   {
-    "text": "AI AGENTS // RIVIAN UNVEILS D2, A DRIVERLESS R2 BUILT FOR UBER, WITH A 2028 LAUNCH PLANNED IN SAN FRANCISCO AND MIAMI",
-    "url": "https://gadget411.com/2026/12/rivian-d2-uber-driverless-robotaxi-2028/"
+    "text": "REGULATION // UK COURT OF APPEAL DISMISSES GETTY APPEAL, RULES STABLE DIFFUSION WEIGHTS ARE NOT AN INFRINGING COPY",
+    "url": "https://www.finnegan.com/en/insights/blogs/european-ip-blog/getty-images-v-stability-ai-uk-court-of-appeal-dismisses-secondary-copyright-infringement-appeal.html"
   },
   {
-    "text": "SECURITY // OPENAI EXPANDS DAYBREAK ACCESS AND LAUNCHES PATCH THE PLANET WITH TRAIL OF BITS TO PATCH OPEN-SOURCE PROJECTS",
-    "url": "https://openai.com/index/patch-the-planet/"
+    "text": "AI // BLACK FOREST LABS ACQUIRES MIMIC ROBOTICS IN A NINE-FIGURE DEAL, FORMING BLACK FOREST LABS ROBOTICS",
+    "url": "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics"
   }
 ]
