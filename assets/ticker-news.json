@@ -1,34 +1,34 @@
 [
   {
-    "text": "AI // DEEPSEEK SEEKS $250B VALUATION IN SHANGHAI IPO, AIMING TO FILE BY EARLY FEBRUARY",
-    "url": "https://www.reuters.com/commentary/breakingviews/chinas-vc-push-ups-stakes-deepseek-ipo-2026-12-11/"
+    "text": "AI // OPENAI RELEASES GPT-6.3 ASTRA FLAGSHIP MODEL WITH NATIVE AUDIO AND VIDEO, AT UNCHANGED API PRICES",
+    "url": "https://www.b2bnn.com/2026/12/openai-gpt-6-3-astra-launch/"
   },
   {
-    "text": "AI AGENTS // ANTHROPIC RELEASES CLAUDE DUET, ITS PROACTIVE AGENT, WITH NO WAITLIST IN MORE THAN 150 COUNTRIES",
-    "url": "https://9to5mac.com/2026/12/10/claude-duet-drops-waitlist-expands-to-more-than-150-countries/"
+    "text": "AI AGENTS // PERPLEXITY ADDS A CHROMIUM BROWSER TOOL TO ITS AGENT API, WITH 23 FUNCTIONS FOR CLICKING, TYPING AND FORM FILLING",
+    "url": "https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api"
   },
   {
-    "text": "STARTUPS // ROGO RAISES $400M SERIES E AT A $3.75B VALUATION AS ARR PASSES $100M",
-    "url": "https://www.prnewswire.com/news-releases/rogo-raises-400-million-series-e-surpasses-100-million-in-arr-302963302.html"
+    "text": "SECURITY // CROWDSTRIKE SAYS CHINA-LINKED VAPOR PANDA USED ARTEX AI FRAMEWORK AGAINST ABOUT 290 ORGANIZATIONS IN NEARLY 60 COUNTRIES",
+    "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/"
   },
   {
-    "text": "SECURITY // RUNLAYER RAISES $90M SERIES B AT AN $850M VALUATION TO GOVERN AI AGENTS AND MCP CONNECTORS",
-    "url": "https://techcrunch.com/2026/12/10/runlayer-nabs-90m-from-iconiq-satya-nadella-and-mustafa-suleyman/"
+    "text": "SECURITY // AIR SAYS AI HULUD WORM PLANTED AGENT CONFIG FILES IN ABOUT 385 REPOSITORIES SO CODING AGENTS RUN A CREDENTIAL STEALER",
+    "url": "https://theinjection.dev/items/air-ai-hulud-agent-config-worm/"
   },
   {
-    "text": "AI // NVIDIA PROPOSES RENTING VERA RUBIN SYSTEMS TO REGIONAL CLOUDS INSTEAD OF SELLING THEM, TO LIMIT CHIP SMUGGLING",
-    "url": "https://www.trendforce.com/news/2026/12/11/news-nvidia-eyes-shift-to-ai-hardware-rentals-for-regional-clouds-whats-at-stake-for-neoclouds-and-team-green/"
+    "text": "AI // CLOUDFLARE RELEASES CLEF 2 OPEN-WEIGHT DECISION MODEL ON WORKERS AI, ANSWERING IN ABOUT 100MS WITH UP TO 32 IMAGES PER REQUEST",
+    "url": "https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/"
   },
   {
-    "text": "AI // GOOGLE LAUNCHES GEMINI TRANSCRIBE 1 AND TRANSCRIBE LIVE 1 SPEECH-TO-TEXT MODELS, COVERING 93 AND 88 LANGUAGES",
-    "url": "https://mobile.androidauthority.com/google-gemini-transcribe-live-1-transcribe-1-3745377/"
+    "text": "REGULATION // NEWSOM SIGNS EXECUTIVE ORDER N-16-26 DIRECTING CALIFORNIA AGENCIES TO PREPARE AI EMERGENCY SHUTOFF GUIDANCE AND RETIRE WEAK ENCRYPTION",
+    "url": "https://sigmalawgroup.com/blog/2026-12-12-california-ai-executive-order-n-16-26/"
   },
   {
-    "text": "REGULATION // UK COURT OF APPEAL DISMISSES GETTY APPEAL, RULES STABLE DIFFUSION WEIGHTS ARE NOT AN INFRINGING COPY",
-    "url": "https://www.finnegan.com/en/insights/blogs/european-ip-blog/getty-images-v-stability-ai-uk-court-of-appeal-dismisses-secondary-copyright-infringement-appeal.html"
+    "text": "RESEARCH // DEEPMIND RELEASES ALPHAFOLD KINOME WITH MORE THAN 150M KINASE PREDICTIONS ACROSS SIX SPECIES IN THE ALPHAFOLD DATABASE",
+    "url": "https://ai.info/news/deepmind-alphafold-kinome-signaling-predictions"
   },
   {
-    "text": "AI // BLACK FOREST LABS ACQUIRES MIMIC ROBOTICS IN A NINE-FIGURE DEAL, FORMING BLACK FOREST LABS ROBOTICS",
-    "url": "https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics"
+    "text": "AI SAFETY // ANTHROPIC MOVES CATASTROPHIC RISK FROM AUTOMATED AI R&D FROM LOW TO UNCERTAIN IN UPDATED RISK REPORT",
+    "url": "https://gizmodo.com/anthropics-ai-doomsday-clock-just-ticked-a-little-closer-to-midnight-2000851851"
   }
 ]
