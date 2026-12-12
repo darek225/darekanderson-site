@@ -294,12 +294,12 @@
 
   /* ---------- source popups (tap a number, get its source) ---------- */
   var SOURCES = {
-    files: ["SOURCE // CASE FILES", "Eleven case files.",
+    files: ["SOURCE // CASE FILES", "Thirteen case files.",
       "<p>Every project on this page has its own case file: Built, What broke, How I judge it, Results.</p>"],
     business: ["SOURCE // THE WORK", "One operating business.",
       "<p>Andola Landscape Services: a commercial and residential landscaping company in the Charlotte area. The case file has the details.</p>"],
-    systems: ["SOURCE // THE WORK", "Ten software systems.",
-      "<p>Backseat, Bookvera, Dowser, Carolina Trade Sites, Deal Snipers, WildClash Arena, NeverReteach, Continuous AI, Muse PC, and Frontier. Each one has its own case file below.</p>"]
+    systems: ["SOURCE // THE WORK", "Twelve software systems.",
+      "<p>Backseat, Bookvera, Dowser, Carolina Trade Sites, Deal Snipers, WildClash Arena, NeverReteach, Continuous AI, Muse PC, Frontier, SubBoard, and LongRun Bench. Each one has its own case file below.</p>"]
   };
   document.querySelectorAll("[data-pop]").forEach(function (el) {
     el.addEventListener("click", function () {
@@ -315,7 +315,7 @@
     "bookvera": ["Bookvera", "IN DEVELOPMENT", "An AI bookkeeping plugin for QuickBooks Online that keeps small-business books clean in the background.", "work/bookvera.html"],
     "dowser": ["DOWSER", "IN DEVELOPMENT", "An AI outbound engine that finds prospects and turns cold outreach into booked meetings.", "work/dowser.html"],
     "carolina-trade-sites": ["Carolina Trade Sites", "IN DEVELOPMENT", "Productized website design for Charlotte home-service companies, built by AI and audited by humans.", "work/carolina-trade-sites.html"],
-    "deal-snipers": ["DEAL SNIPERS", "PIPELINE PAUSED", "A multi-agent system that hunts deep discounts, verifies them against price history, and posts the real ones. Posting is paused at the Amazon wall; the scout still watches.", "work/deal-snipers.html"],
+    "deal-snipers": ["DEAL SNIPERS", "RETIRED", "A multi-agent system that hunted deep discounts, verified them against price history, and posted the real ones. Retired in December 2026: it never produced an Amazon order.", "work/deal-snipers.html"],
     "neverreteach": ["NeverReteach", "LIVE, OPEN SOURCE", "A self-building memory wiki for AI coding agents. Teach each lesson once; it files itself and loads on every future project.", "work/neverreteach.html"],
     "continuous-ai": ["CONTINUOUS AI", "IN DEVELOPMENT", "A new kind of AI that runs continuously instead of in turns, with persistent state. First job: drive a PC screen.", "work/continuous-ai.html"],
     "muse-pc": ["Muse PC", "LIVE, ON HIS PC", "A desktop app that gives Muse hands on Darek's PC: command line, scripting, and GUI control over a relay that works from any network.", "work/muse-pc.html"],
