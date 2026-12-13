@@ -21,11 +21,19 @@
       "destination": "https://tools-ashen-tau.vercel.app/settleup/"
     },
     {
+      "source": "/settleup/",
+      "destination": "https://tools-ashen-tau.vercel.app/settleup/"
+    },
+    {
       "source": "/settleup/:path*",
       "destination": "https://tools-ashen-tau.vercel.app/settleup/:path*"
     },
     {
       "source": "/quotesheet",
+      "destination": "https://tools-ashen-tau.vercel.app/quotesheet/"
+    },
+    {
+      "source": "/quotesheet/",
       "destination": "https://tools-ashen-tau.vercel.app/quotesheet/"
     },
     {
@@ -37,11 +45,19 @@
       "destination": "https://tools-ashen-tau.vercel.app/subtally/"
     },
     {
+      "source": "/subtally/",
+      "destination": "https://tools-ashen-tau.vercel.app/subtally/"
+    },
+    {
       "source": "/subtally/:path*",
       "destination": "https://tools-ashen-tau.vercel.app/subtally/:path*"
     },
     {
       "source": "/owedboard",
+      "destination": "https://tools-ashen-tau.vercel.app/owedboard/"
+    },
+    {
+      "source": "/owedboard/",
       "destination": "https://tools-ashen-tau.vercel.app/owedboard/"
     },
     {
@@ -53,11 +69,19 @@
       "destination": "https://tools-ashen-tau.vercel.app/mileagemate/"
     },
     {
+      "source": "/mileagemate/",
+      "destination": "https://tools-ashen-tau.vercel.app/mileagemate/"
+    },
+    {
       "source": "/mileagemate/:path*",
       "destination": "https://tools-ashen-tau.vercel.app/mileagemate/:path*"
     },
     {
       "source": "/crewday",
+      "destination": "https://tools-ashen-tau.vercel.app/crewday/"
+    },
+    {
+      "source": "/crewday/",
       "destination": "https://tools-ashen-tau.vercel.app/crewday/"
     },
     {
@@ -69,11 +93,19 @@
       "destination": "https://tools-ashen-tau.vercel.app/pantrypar/"
     },
     {
+      "source": "/pantrypar/",
+      "destination": "https://tools-ashen-tau.vercel.app/pantrypar/"
+    },
+    {
       "source": "/pantrypar/:path*",
       "destination": "https://tools-ashen-tau.vercel.app/pantrypar/:path*"
     },
     {
       "source": "/shiftswap",
+      "destination": "https://tools-ashen-tau.vercel.app/shiftswap/"
+    },
+    {
+      "source": "/shiftswap/",
       "destination": "https://tools-ashen-tau.vercel.app/shiftswap/"
     },
     {
@@ -85,11 +117,19 @@
       "destination": "https://tools-ashen-tau.vercel.app/rotafair/"
     },
     {
+      "source": "/rotafair/",
+      "destination": "https://tools-ashen-tau.vercel.app/rotafair/"
+    },
+    {
       "source": "/rotafair/:path*",
       "destination": "https://tools-ashen-tau.vercel.app/rotafair/:path*"
     },
     {
       "source": "/warrantywallet",
+      "destination": "https://tools-ashen-tau.vercel.app/warrantywallet/"
+    },
+    {
+      "source": "/warrantywallet/",
       "destination": "https://tools-ashen-tau.vercel.app/warrantywallet/"
     },
     {
@@ -101,11 +141,19 @@
       "destination": "https://tools-ashen-tau.vercel.app/freezelist/"
     },
     {
+      "source": "/freezelist/",
+      "destination": "https://tools-ashen-tau.vercel.app/freezelist/"
+    },
+    {
       "source": "/freezelist/:path*",
       "destination": "https://tools-ashen-tau.vercel.app/freezelist/:path*"
     },
     {
       "source": "/meterread",
+      "destination": "https://tools-ashen-tau.vercel.app/meterread/"
+    },
+    {
+      "source": "/meterread/",
       "destination": "https://tools-ashen-tau.vercel.app/meterread/"
     },
     {
@@ -117,11 +165,19 @@
       "destination": "https://tools-ashen-tau.vercel.app/whohasit/"
     },
     {
+      "source": "/whohasit/",
+      "destination": "https://tools-ashen-tau.vercel.app/whohasit/"
+    },
+    {
       "source": "/whohasit/:path*",
       "destination": "https://tools-ashen-tau.vercel.app/whohasit/:path*"
     },
     {
       "source": "/domaindocket",
+      "destination": "https://tools-ashen-tau.vercel.app/domaindocket/"
+    },
+    {
+      "source": "/domaindocket/",
       "destination": "https://tools-ashen-tau.vercel.app/domaindocket/"
     },
     {
@@ -133,11 +189,19 @@
       "destination": "https://tools-ashen-tau.vercel.app/rentsplit/"
     },
     {
+      "source": "/rentsplit/",
+      "destination": "https://tools-ashen-tau.vercel.app/rentsplit/"
+    },
+    {
       "source": "/rentsplit/:path*",
       "destination": "https://tools-ashen-tau.vercel.app/rentsplit/:path*"
     },
     {
       "source": "/sleepshift",
+      "destination": "https://tools-ashen-tau.vercel.app/sleepshift/"
+    },
+    {
+      "source": "/sleepshift/",
       "destination": "https://tools-ashen-tau.vercel.app/sleepshift/"
     },
     {
@@ -149,11 +213,19 @@
       "destination": "https://tools-ashen-tau.vercel.app/streaksheet/"
     },
     {
+      "source": "/streaksheet/",
+      "destination": "https://tools-ashen-tau.vercel.app/streaksheet/"
+    },
+    {
       "source": "/streaksheet/:path*",
       "destination": "https://tools-ashen-tau.vercel.app/streaksheet/:path*"
     },
     {
       "source": "/gymlog",
+      "destination": "https://tools-ashen-tau.vercel.app/gymlog/"
+    },
+    {
+      "source": "/gymlog/",
       "destination": "https://tools-ashen-tau.vercel.app/gymlog/"
     },
     {
@@ -165,11 +237,19 @@
       "destination": "https://tools-ashen-tau.vercel.app/pricewatch/"
     },
     {
+      "source": "/pricewatch/",
+      "destination": "https://tools-ashen-tau.vercel.app/pricewatch/"
+    },
+    {
       "source": "/pricewatch/:path*",
       "destination": "https://tools-ashen-tau.vercel.app/pricewatch/:path*"
     },
     {
       "source": "/focusledger",
+      "destination": "https://tools-ashen-tau.vercel.app/focusledger/"
+    },
+    {
+      "source": "/focusledger/",
       "destination": "https://tools-ashen-tau.vercel.app/focusledger/"
     },
     {
