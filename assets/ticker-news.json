@@ -1,34 +1,30 @@
 [
   {
-    "text": "AI // OPENAI RELEASES GPT-6.3 ASTRA FLAGSHIP MODEL WITH NATIVE AUDIO AND VIDEO, AT UNCHANGED API PRICES",
-    "url": "https://www.b2bnn.com/2026/12/openai-gpt-6-3-astra-launch/"
+    "text": "AI // OPENAI GPT-6.3 ASTRA DEBUTS SECOND ON AGENT ARENA AT 1385 POINTS IN MAX SETTING, AT $4.00 MEDIAN COST PER TASK VS $10.99 FOR CLAUDE FABLE 5.2",
+    "url": "https://www.eyssen.ai/blog/latest-ai-news-35/latest-ai-news-december-12-2026-649"
   },
   {
-    "text": "AI AGENTS // PERPLEXITY ADDS A CHROMIUM BROWSER TOOL TO ITS AGENT API, WITH 23 FUNCTIONS FOR CLICKING, TYPING AND FORM FILLING",
-    "url": "https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api"
+    "text": "AI AGENTS // ANTHROPIC LAUNCHES CLAUDE DUET GLOBALLY, DROPPING ITS WAITLIST IN MORE THAN 150 COUNTRIES FOR PRO, MAX, ULTRA AND TEAM PLANS",
+    "url": "https://9to5mac.com/2026/12/10/claude-duet-drops-waitlist-expands-to-more-than-150-countries/"
   },
   {
-    "text": "SECURITY // CROWDSTRIKE SAYS CHINA-LINKED VAPOR PANDA USED ARTEX AI FRAMEWORK AGAINST ABOUT 290 ORGANIZATIONS IN NEARLY 60 COUNTRIES",
-    "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/"
+    "text": "SECURITY // SALESFORCE IN TALKS TO ACQUIRE AI AGENT SECURITY STARTUP NOMA SECURITY FOR UP TO $1.7 BILLION, CTECH REPORTS",
+    "url": "https://www.calcalistech.com/ctechnews/article/ankmtuatz"
   },
   {
-    "text": "SECURITY // AIR SAYS AI HULUD WORM PLANTED AGENT CONFIG FILES IN ABOUT 385 REPOSITORIES SO CODING AGENTS RUN A CREDENTIAL STEALER",
-    "url": "https://theinjection.dev/items/air-ai-hulud-agent-config-worm/"
+    "text": "STARTUPS // SIERRA TOPS DECEMBER 12 FUNDING WITH A $1.75 BILLION RAISE, LARGEST OF 40 ROUNDS TOTALLING ABOUT $4.4 BILLION",
+    "url": "https://cutoffreport.com/posts/ai-startup-funding-roundup-2026-12-12"
   },
   {
-    "text": "AI // CLOUDFLARE RELEASES CLEF 2 OPEN-WEIGHT DECISION MODEL ON WORKERS AI, ANSWERING IN ABOUT 100MS WITH UP TO 32 IMAGES PER REQUEST",
-    "url": "https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/"
+    "text": "AI // COHERE RELEASES TRANSCRIBE 2 AND TRANSCRIBE 2 NANO OPEN-WEIGHT SPEECH MODELS UNDER APACHE 2.0, IN 14 LANGUAGES",
+    "url": "https://docs.cohere.com/changelog/transcribe-2"
   },
   {
-    "text": "REGULATION // NEWSOM SIGNS EXECUTIVE ORDER N-16-26 DIRECTING CALIFORNIA AGENCIES TO PREPARE AI EMERGENCY SHUTOFF GUIDANCE AND RETIRE WEAK ENCRYPTION",
-    "url": "https://sigmalawgroup.com/blog/2026-12-12-california-ai-executive-order-n-16-26/"
+    "text": "REGULATION // 42 ATTORNEYS GENERAL OPPOSE CHARACTER.AI BANKRUPTCY SALE OF CHAT HISTORIES FROM MORE THAN 21 MILLION US ACCOUNTS, WITH A HEARING SET FOR THE WEEK OF DECEMBER 14",
+    "url": "https://www.jdsupra.com/legalnews/implications-of-multistate-opposition-6336579/"
   },
   {
-    "text": "RESEARCH // DEEPMIND RELEASES ALPHAFOLD KINOME WITH MORE THAN 150M KINASE PREDICTIONS ACROSS SIX SPECIES IN THE ALPHAFOLD DATABASE",
-    "url": "https://ai.info/news/deepmind-alphafold-kinome-signaling-predictions"
-  },
-  {
-    "text": "AI SAFETY // ANTHROPIC MOVES CATASTROPHIC RISK FROM AUTOMATED AI R&D FROM LOW TO UNCERTAIN IN UPDATED RISK REPORT",
-    "url": "https://gizmodo.com/anthropics-ai-doomsday-clock-just-ticked-a-little-closer-to-midnight-2000851851"
+    "text": "AI AGENTS // RUNLAYER RAISES $90 MILLION SERIES B LED BY ICONIQ TO SECURE AND GOVERN ENTERPRISE AI AGENTS, ITS THIRD ROUND IN 12 MONTHS",
+    "url": "https://www.runlayer.com/blog/series-b"
   }
 ]
