@@ -1,83 +1,83 @@
 {
-  "pulledAt": "2026-12-07T14:25:33.711Z",
+  "pulledAt": "2026-12-14T14:25:27.182Z",
   "source": "Spotify via /opt/hatch/bin/spotify-api (saved albums, saved artists' albums, Liked Songs)",
   "featuredTrack": {
-    "title": "Biscuits For Smut",
-    "artist": "Helmet",
-    "spotifyUrl": "https://open.spotify.com/track/18hQBshq6PncOwt4LRCA05?si=L9zNXP8VSjWdfm1Jygy3Vw",
-    "spotifyUri": "spotify:track:18hQBshq6PncOwt4LRCA05"
+    "title": "Rivet Head",
+    "artist": "Chemlab",
+    "spotifyUrl": "https://open.spotify.com/track/4Za3uFAhTi3abDIo60oQJm?si=OTNhm4NAQKiTot6PPwdg4g",
+    "spotifyUri": "spotify:track:4Za3uFAhTi3abDIo60oQJm"
   },
   "savedAlbums": [
     {
       "artist": "Metallica",
       "album": "...And Justice for All (Remastered)",
-      "spotifyUrl": "https://open.spotify.com/album/4Cn4T0onWhfJZwWVzU5a2t?si=5t1fdLkFSNGV-kKlK-Qhdg",
+      "spotifyUrl": "https://open.spotify.com/album/4Cn4T0onWhfJZwWVzU5a2t?si=HFycYz0XSXeO5NUu0s6g0g",
       "spotifyUri": "spotify:album:4Cn4T0onWhfJZwWVzU5a2t"
     },
     {
       "artist": "Stevie Ray Vaughan",
       "album": "Texas Flood (Legacy Edition)",
-      "spotifyUrl": "https://open.spotify.com/album/1AL5oXZRtTc8PyhcTwg4xQ?si=lMwOPCKVTLG-jP1rvjlSpw",
+      "spotifyUrl": "https://open.spotify.com/album/1AL5oXZRtTc8PyhcTwg4xQ?si=leSH38oYQPO3EoGfPBYEfQ",
       "spotifyUri": "spotify:album:1AL5oXZRtTc8PyhcTwg4xQ"
     },
     {
       "artist": "Ratt",
       "album": "Out of the Cellar",
-      "spotifyUrl": "https://open.spotify.com/album/6P3Fqm7z9wr5GeatpVZ5ut?si=a_uXzcNzRPWi6Cp5NmsGuw",
+      "spotifyUrl": "https://open.spotify.com/album/6P3Fqm7z9wr5GeatpVZ5ut?si=ayCUQX4DQ92s8nsJiJaDtg",
       "spotifyUri": "spotify:album:6P3Fqm7z9wr5GeatpVZ5ut"
     },
     {
       "artist": "Various Artists",
       "album": "Heavy Metal Soundtrack",
-      "spotifyUrl": "https://open.spotify.com/album/6FFHZZvoagWTsyp1M80gaR?si=ZkBlZgTrRtaUnH01yCkqrw",
+      "spotifyUrl": "https://open.spotify.com/album/6FFHZZvoagWTsyp1M80gaR?si=vETuDZQSQBC3GVciB4VfQw",
       "spotifyUri": "spotify:album:6FFHZZvoagWTsyp1M80gaR"
     },
     {
       "artist": "Ozzy Osbourne",
       "album": "Tribute",
-      "spotifyUrl": "https://open.spotify.com/album/5d47ow5T5G4UqZBS4g61dH?si=0nFpqn2fTdCthazsnPL2tw",
+      "spotifyUrl": "https://open.spotify.com/album/5d47ow5T5G4UqZBS4g61dH?si=BCNX0yctSt2UT7DnEVk4wQ",
       "spotifyUri": "spotify:album:5d47ow5T5G4UqZBS4g61dH"
     },
     {
       "artist": "Van Halen",
       "album": "The Best of Both Worlds",
-      "spotifyUrl": "https://open.spotify.com/album/4O7PQY7R5d5gUV8hftZHHT?si=51x5XKWSR2aO53xNQAMm4A",
+      "spotifyUrl": "https://open.spotify.com/album/4O7PQY7R5d5gUV8hftZHHT?si=_oX3f9hXR9uSTYaN_ONLJA",
       "spotifyUri": "spotify:album:4O7PQY7R5d5gUV8hftZHHT"
     },
     {
       "artist": "Dire Straits",
       "album": "Sultans of Swing - the Very Best of Dire Straits",
-      "spotifyUrl": "https://open.spotify.com/album/3Rk48nd3gDgBIq0uYT98AS?si=iNUTDRsnSKiCFQnNHMHhYA",
+      "spotifyUrl": "https://open.spotify.com/album/3Rk48nd3gDgBIq0uYT98AS?si=DGVg2dXQROe5fIEppzTW4Q",
       "spotifyUri": "spotify:album:3Rk48nd3gDgBIq0uYT98AS"
     },
     {
       "artist": "Pantera",
       "album": "The Pantera Collection",
-      "spotifyUrl": "https://open.spotify.com/album/6pfF43eBQDn99X1fC7MnXv?si=orSwcZt0R8Go2n4c5pY82Q",
+      "spotifyUrl": "https://open.spotify.com/album/6pfF43eBQDn99X1fC7MnXv?si=zt56N_9sRs-GhesbZ0S7QQ",
       "spotifyUri": "spotify:album:6pfF43eBQDn99X1fC7MnXv"
     },
     {
       "artist": "Pantera",
       "album": "1990-2000: A Decade of Domination",
-      "spotifyUrl": "https://open.spotify.com/album/7IzR8IX4l5uqo6RVCq3yWb?si=ow-MfubHTYKX5K_Kg47iYg",
+      "spotifyUrl": "https://open.spotify.com/album/7IzR8IX4l5uqo6RVCq3yWb?si=IsgX5D3rQgiRPDBjKSvAgA",
       "spotifyUri": "spotify:album:7IzR8IX4l5uqo6RVCq3yWb"
     },
     {
       "artist": "Pantera",
       "album": "The Best of Pantera: Far Beyond the Great Southern Cowboy's Vulgar Hits",
-      "spotifyUrl": "https://open.spotify.com/album/2pEiQl69yF4PZDXIBoZjaH?si=EnX9VqI-T7uZFPTRGW2K4w",
+      "spotifyUrl": "https://open.spotify.com/album/2pEiQl69yF4PZDXIBoZjaH?si=pMOFf0cST-qs343wV9jcAg",
       "spotifyUri": "spotify:album:2pEiQl69yF4PZDXIBoZjaH"
     },
     {
       "artist": "Metallica",
       "album": "Kill 'Em All (Deluxe Remaster)",
-      "spotifyUrl": "https://open.spotify.com/album/7GttoSWxEi5lZvIWeSrh6n?si=HI_EwRPiRIWt4CZGRNksHQ",
+      "spotifyUrl": "https://open.spotify.com/album/7GttoSWxEi5lZvIWeSrh6n?si=5Epalx78TnGmHvlCso5UDQ",
       "spotifyUri": "spotify:album:7GttoSWxEi5lZvIWeSrh6n"
     },
     {
       "artist": "Twisted Sister",
       "album": "A Twisted Christmas",
-      "spotifyUrl": "https://open.spotify.com/album/0NokM2CRbGwVjhS7J1nyAC?si=7srZnoxuTD-lWEpiPkSR6g",
+      "spotifyUrl": "https://open.spotify.com/album/0NokM2CRbGwVjhS7J1nyAC?si=CEQIYo4HQaqVV8xwGNG7Ag",
       "spotifyUri": "spotify:album:0NokM2CRbGwVjhS7J1nyAC"
     }
   ],
@@ -85,274 +85,274 @@
     {
       "artist": "Metallica",
       "album": "ReLoad (Remastered Deluxe Box Set)",
-      "spotifyUrl": "https://open.spotify.com/album/7c5QXpljIbMDB59ugMhu7Z?si=tIF2W4TgQsKfIvVSYfLQUA",
+      "spotifyUrl": "https://open.spotify.com/album/7c5QXpljIbMDB59ugMhu7Z?si=1gPsFKc3RyKDZpkwua2ztQ",
       "spotifyUri": "spotify:album:7c5QXpljIbMDB59ugMhu7Z"
     },
     {
       "artist": "Metallica",
       "album": "ReLoad (Remastered)",
-      "spotifyUrl": "https://open.spotify.com/album/18WDVWMNnIoN4BhI7MARoO?si=BcKVWvq7TYyUTqeDdMjTaA",
+      "spotifyUrl": "https://open.spotify.com/album/18WDVWMNnIoN4BhI7MARoO?si=UiKfReWyQbWlHnU9a6XdHQ",
       "spotifyUri": "spotify:album:18WDVWMNnIoN4BhI7MARoO"
     },
     {
       "artist": "Metallica",
       "album": "72 Seasons",
-      "spotifyUrl": "https://open.spotify.com/album/70uejEPPRPSLBrTRdfghP5?si=KANvnSaVSiCJVjilJyeghw",
+      "spotifyUrl": "https://open.spotify.com/album/70uejEPPRPSLBrTRdfghP5?si=bYTiM0JARiGUhNKjXkHrDg",
       "spotifyUri": "spotify:album:70uejEPPRPSLBrTRdfghP5"
     },
     {
       "artist": "Metallica",
       "album": "S&M2",
-      "spotifyUrl": "https://open.spotify.com/album/4vxkHVyS6D66Rwt0mpz0cS?si=deJuwiIUQmiAltQIeQLoBg",
+      "spotifyUrl": "https://open.spotify.com/album/4vxkHVyS6D66Rwt0mpz0cS?si=qFGTguiXQUeColTUdy9tOA",
       "spotifyUri": "spotify:album:4vxkHVyS6D66Rwt0mpz0cS"
     },
     {
       "artist": "Metallica",
       "album": "Helping Hands...Live & Acoustic at The Masonic",
-      "spotifyUrl": "https://open.spotify.com/album/3KESkLVC8ivaWmZAoDinoc?si=5nWQZJpzRdiCNnwczYPFlg",
+      "spotifyUrl": "https://open.spotify.com/album/3KESkLVC8ivaWmZAoDinoc?si=Rio_p_jwToS7_BCHNQLXgA",
       "spotifyUri": "spotify:album:3KESkLVC8ivaWmZAoDinoc"
     }
   ],
   "likedTracks": [
     {
+      "title": "Rivet Head",
+      "artist": "Chemlab",
+      "spotifyUrl": "https://open.spotify.com/track/4Za3uFAhTi3abDIo60oQJm?si=OTNhm4NAQKiTot6PPwdg4g",
+      "spotifyUri": "spotify:track:4Za3uFAhTi3abDIo60oQJm"
+    },
+    {
+      "title": "Elephant Man",
+      "artist": "Chemlab",
+      "spotifyUrl": "https://open.spotify.com/track/4PMHkrf9ayWjUTABPic16Y?si=FE_jdzuRSmanC_pa0tWs3w",
+      "spotifyUri": "spotify:track:4PMHkrf9ayWjUTABPic16Y"
+    },
+    {
+      "title": "Neurozone",
+      "artist": "Chemlab",
+      "spotifyUrl": "https://open.spotify.com/track/2lv1xGAotBqrDFZV7lv2MN?si=N_ybKRXnTHm5IeUDLBTMBA",
+      "spotifyUri": "spotify:track:2lv1xGAotBqrDFZV7lv2MN"
+    },
+    {
+      "title": "Suicide Jag",
+      "artist": "Chemlab",
+      "spotifyUrl": "https://open.spotify.com/track/2gLshCrZurldn2lsffRS5q?si=CUqXJoPJQNumeoPn0e6yEg",
+      "spotifyUri": "spotify:track:2gLshCrZurldn2lsffRS5q"
+    },
+    {
+      "title": "Loud Love",
+      "artist": "Soundgarden",
+      "spotifyUrl": "https://open.spotify.com/track/1UIZd9Xwvuv7aoYHTC4irP?si=o5FWz3XKTkOD5p9Eok4MOw",
+      "spotifyUri": "spotify:track:1UIZd9Xwvuv7aoYHTC4irP"
+    },
+    {
+      "title": "Very Ape",
+      "artist": "Nirvana",
+      "spotifyUrl": "https://open.spotify.com/track/0hUit24g1EIoATdKYWUiRj?si=3R1sFq-IQkCNhcUuIr01eg",
+      "spotifyUri": "spotify:track:0hUit24g1EIoATdKYWUiRj"
+    },
+    {
+      "title": "Insanity",
+      "artist": "Praga Khan",
+      "spotifyUrl": "https://open.spotify.com/track/0wi3X6yZQT3ozfE9w7F0Qn?si=5LzVrENeR6yJii-m5GYgog",
+      "spotifyUri": "spotify:track:0wi3X6yZQT3ozfE9w7F0Qn"
+    },
+    {
+      "title": "Djentrify",
+      "artist": "Acumen Nation",
+      "spotifyUrl": "https://open.spotify.com/track/79Gk4O5uAJv4nrWSQU5MCZ?si=_43j5PZFRpivKdm78kMOpQ",
+      "spotifyUri": "spotify:track:79Gk4O5uAJv4nrWSQU5MCZ"
+    },
+    {
+      "title": "Codeine, Glue, And You",
+      "artist": "Chemlab",
+      "spotifyUrl": "https://open.spotify.com/track/1OpFVbO4Har1i5E34Tx9jQ?si=FjKIh6MHQm6WzTAJq3XkDQ",
+      "spotifyUri": "spotify:track:1OpFVbO4Har1i5E34Tx9jQ"
+    },
+    {
+      "title": "Queener",
+      "artist": "Acumen Nation",
+      "spotifyUrl": "https://open.spotify.com/track/6MQ0E6uaDH76iz5H6vjB7R?si=oEny6eYuTA-sjtTposMHKg",
+      "spotifyUri": "spotify:track:6MQ0E6uaDH76iz5H6vjB7R"
+    },
+    {
+      "title": "Blew",
+      "artist": "Nirvana",
+      "spotifyUrl": "https://open.spotify.com/track/7pETV41GUutaZ6KMHMAYIH?si=cDDgfOoLSn6WmrkFKCxBkQ",
+      "spotifyUri": "spotify:track:7pETV41GUutaZ6KMHMAYIH"
+    },
+    {
+      "title": "Your Pain Is Mine Now",
+      "artist": "Title Fight",
+      "spotifyUrl": "https://open.spotify.com/track/1g1zQE8KtgrkGmid0PKtjm?si=Hlj-dMCrQl6evmBPnID30A",
+      "spotifyUri": "spotify:track:1g1zQE8KtgrkGmid0PKtjm"
+    },
+    {
+      "title": "In-A-Gadda-Da-Vida - 2006 Remaster Full-Length",
+      "artist": "Iron Butterfly",
+      "spotifyUrl": "https://open.spotify.com/track/1exUq8aG2OMbSeZeTwz06k?si=pXbMLdsVQ2yDnowVfO03WA",
+      "spotifyUri": "spotify:track:1exUq8aG2OMbSeZeTwz06k"
+    },
+    {
+      "title": "Evil Ways",
+      "artist": "Santana",
+      "spotifyUrl": "https://open.spotify.com/track/4JFG8RLpi8m0xhjYmstb38?si=n8pk_pfAT8iIsxlwrCx0OA",
+      "spotifyUri": "spotify:track:4JFG8RLpi8m0xhjYmstb38"
+    },
+    {
+      "title": "Blue Snow",
+      "artist": "Orange Goblin",
+      "spotifyUrl": "https://open.spotify.com/track/0c2Bm6c4vyIUesTzfFZA1b?si=rKe-WmwNRsy_YLSxaTt-ew",
+      "spotifyUri": "spotify:track:0c2Bm6c4vyIUesTzfFZA1b"
+    },
+    {
+      "title": "Rotor",
+      "artist": "Tad",
+      "spotifyUrl": "https://open.spotify.com/track/1hwrtGGPswj4MWBvM2WwA9?si=yXOX5fejSqmbCB-FijIPkw",
+      "spotifyUri": "spotify:track:1hwrtGGPswj4MWBvM2WwA9"
+    },
+    {
+      "title": "Bad Mouth",
+      "artist": "Fugazi",
+      "spotifyUrl": "https://open.spotify.com/track/1MkqBhP5byDttRYtZsDC6p?si=m7faAj-wRAGNUeon8qjqCw",
+      "spotifyUri": "spotify:track:1MkqBhP5byDttRYtZsDC6p"
+    },
+    {
+      "title": "Merciless Death",
+      "artist": "Dark Angel",
+      "spotifyUrl": "https://open.spotify.com/track/7bQqbbtZkaeCj4U14mYPR3?si=spL3F9a_SBGx65I4nHKw1w",
+      "spotifyUri": "spotify:track:7bQqbbtZkaeCj4U14mYPR3"
+    },
+    {
+      "title": "Monkeys Rule",
+      "artist": "S.O.D. Stormtroopers of Death",
+      "spotifyUrl": "https://open.spotify.com/track/13dNfNZVpiMPFDXeNLomOM?si=UcSmI-7tRiO3jZd4uDi-dg",
+      "spotifyUri": "spotify:track:13dNfNZVpiMPFDXeNLomOM"
+    },
+    {
+      "title": "Jesus Hitler",
+      "artist": "Carnivore",
+      "spotifyUrl": "https://open.spotify.com/track/0CSw45i35lEqM3KMSnHgMe?si=lOH9YkMITYyfjefYGG7rWw",
+      "spotifyUri": "spotify:track:0CSw45i35lEqM3KMSnHgMe"
+    },
+    {
+      "title": "Violence",
+      "artist": "Primer 55",
+      "spotifyUrl": "https://open.spotify.com/track/08JbtnuCGaq1hAiaBM8LhR?si=IUlkna7MTt2sxu9p5wVy1g",
+      "spotifyUri": "spotify:track:08JbtnuCGaq1hAiaBM8LhR"
+    },
+    {
+      "title": "Race War",
+      "artist": "Carnivore",
+      "spotifyUrl": "https://open.spotify.com/track/6URqRHqeTGxYlsEPn2nFdh?si=FhwdQyxKQ6Km9k9ZsRjMKw",
+      "spotifyUri": "spotify:track:6URqRHqeTGxYlsEPn2nFdh"
+    },
+    {
+      "title": "Above Me",
+      "artist": "Gruntruck",
+      "spotifyUrl": "https://open.spotify.com/track/4Oo4TFMGymBByz6fWwsDAB?si=K-oGC37NSranR2kuedWf4w",
+      "spotifyUri": "spotify:track:4Oo4TFMGymBByz6fWwsDAB"
+    },
+    {
+      "title": "I Heard It Through The Grapevine - Remix",
+      "artist": "California Raisins",
+      "spotifyUrl": "https://open.spotify.com/track/0H0c83rsyf6Fnl3uBX7ryZ?si=5Z_ln--RR9GELbPEWGPjMg",
+      "spotifyUri": "spotify:track:0H0c83rsyf6Fnl3uBX7ryZ"
+    },
+    {
+      "title": "I Heard It Through the Grapevine",
+      "artist": "California Raisins",
+      "spotifyUrl": "https://open.spotify.com/track/7h8pY1wZR9J0JqH1f61eNY?si=fg0PCV_pT5qpxLUSfvKGJQ",
+      "spotifyUri": "spotify:track:7h8pY1wZR9J0JqH1f61eNY"
+    },
+    {
+      "title": "I Heard It Through The Grapevine",
+      "artist": "California Raisins",
+      "spotifyUrl": "https://open.spotify.com/track/52brWprjBmxF4fzdikzIpI?si=VraoYLm0SNKDQ4kL1M8CUQ",
+      "spotifyUri": "spotify:track:52brWprjBmxF4fzdikzIpI"
+    },
+    {
+      "title": "Changing",
+      "artist": "Witch",
+      "spotifyUrl": "https://open.spotify.com/track/2mCM32Ifp8eNfD7gNFjVzG?si=rPH9GAT_Rl-6G-jTAepZ1A",
+      "spotifyUri": "spotify:track:2mCM32Ifp8eNfD7gNFjVzG"
+    },
+    {
+      "title": "Weak Life",
+      "artist": "Toke",
+      "spotifyUrl": "https://open.spotify.com/track/1IT7hDr5I1xK9lSTsyWnFy?si=jrhp2r-TTaiTautpbKPqFQ",
+      "spotifyUri": "spotify:track:1IT7hDr5I1xK9lSTsyWnFy"
+    },
+    {
+      "title": "Swingin'",
+      "artist": "John Anderson",
+      "spotifyUrl": "https://open.spotify.com/track/3OYbmTwwQ1dTnGyKmgc1Mt?si=Qmza6882TiWdAUTvtpgqaA",
+      "spotifyUri": "spotify:track:3OYbmTwwQ1dTnGyKmgc1Mt"
+    },
+    {
+      "title": "Machine Action",
+      "artist": "Gruntruck",
+      "spotifyUrl": "https://open.spotify.com/track/1e78sNPCgJjuuOO61wXLbd?si=L5rZKfcfTECEllnFHGAtSg",
+      "spotifyUri": "spotify:track:1e78sNPCgJjuuOO61wXLbd"
+    },
+    {
+      "title": "Mexicola",
+      "artist": "Queens of the Stone Age",
+      "spotifyUrl": "https://open.spotify.com/track/4NK1A89eLfNQPCoOLxLCSl?si=a1q7GTcrSoCeUg5-mX3-Qw",
+      "spotifyUri": "spotify:track:4NK1A89eLfNQPCoOLxLCSl"
+    },
+    {
       "title": "Biscuits For Smut",
       "artist": "Helmet",
-      "spotifyUrl": "https://open.spotify.com/track/18hQBshq6PncOwt4LRCA05?si=L9zNXP8VSjWdfm1Jygy3Vw",
+      "spotifyUrl": "https://open.spotify.com/track/18hQBshq6PncOwt4LRCA05?si=XMNCoj2ETPC8TFIKMhu4yw",
       "spotifyUri": "spotify:track:18hQBshq6PncOwt4LRCA05"
     },
     {
       "title": "Look To Your Orb For The Warning",
       "artist": "Monster Magnet",
-      "spotifyUrl": "https://open.spotify.com/track/5WQLx09gJM4Dsf65C9hAhI?si=-EuLG7gVTzW5CIc4V-oUGw",
+      "spotifyUrl": "https://open.spotify.com/track/5WQLx09gJM4Dsf65C9hAhI?si=OcioJsAJSGSkBcAOgf06uw",
       "spotifyUri": "spotify:track:5WQLx09gJM4Dsf65C9hAhI"
     },
     {
       "title": "T'sain",
       "artist": "Jackson Bentley",
-      "spotifyUrl": "https://open.spotify.com/track/2lmQCAnSwwOy5rDgQeOgTz?si=g9wZ5qTZRSyVkysAJ6tQCA",
+      "spotifyUrl": "https://open.spotify.com/track/2lmQCAnSwwOy5rDgQeOgTz?si=VtXxt6sZS6CcLxESJsIxRQ",
       "spotifyUri": "spotify:track:2lmQCAnSwwOy5rDgQeOgTz"
     },
     {
       "title": "Riviera Paradise",
       "artist": "Stevie Ray Vaughan",
-      "spotifyUrl": "https://open.spotify.com/track/4LSu0MjxfmqMgEJf4GMnlU?si=ATky8__oTvWRGZ74ho9ktg",
+      "spotifyUrl": "https://open.spotify.com/track/4LSu0MjxfmqMgEJf4GMnlU?si=L0mKvZDxSUWz1Nk744tW2g",
       "spotifyUri": "spotify:track:4LSu0MjxfmqMgEJf4GMnlU"
     },
     {
       "title": "Mr. Banker - Demo Version",
       "artist": "Lynyrd Skynyrd",
-      "spotifyUrl": "https://open.spotify.com/track/208UR4sdGeLvcpnvnnraXB?si=X9tJvSFTQQiX3hth2WpllA",
+      "spotifyUrl": "https://open.spotify.com/track/208UR4sdGeLvcpnvnnraXB?si=lnQpBQzMQDKxX_KdP052RQ",
       "spotifyUri": "spotify:track:208UR4sdGeLvcpnvnnraXB"
     },
     {
       "title": "The Lemon Song - 1993 Remaster",
       "artist": "Led Zeppelin",
-      "spotifyUrl": "https://open.spotify.com/track/5qbVkwfy0RYGFA6hAiIL90?si=iCcUGd-pSQqGzlDpIJSp4w",
+      "spotifyUrl": "https://open.spotify.com/track/5qbVkwfy0RYGFA6hAiIL90?si=J-PNda2BTSes4tVZenSvzQ",
       "spotifyUri": "spotify:track:5qbVkwfy0RYGFA6hAiIL90"
     },
     {
       "title": "Spiderbaby (Yeah-Yeah-Yeah)",
       "artist": "White Zombie",
-      "spotifyUrl": "https://open.spotify.com/track/69R4dcujpMJX5SUARXKOHi?si=29xgiNiATeuiILK5ivK3QQ",
+      "spotifyUrl": "https://open.spotify.com/track/69R4dcujpMJX5SUARXKOHi?si=AOYQ2O_oQbSthSx0vOXCrw",
       "spotifyUri": "spotify:track:69R4dcujpMJX5SUARXKOHi"
     },
     {
       "title": "Wheels of Confusion / The Straightener - 2014 Remaster",
       "artist": "Black Sabbath",
-      "spotifyUrl": "https://open.spotify.com/track/0zALOXEZdMLsuFAW8P8PUC?si=LUw62DfnT5mCsmdxSCzvYw",
+      "spotifyUrl": "https://open.spotify.com/track/0zALOXEZdMLsuFAW8P8PUC?si=k3ey2vsfTIy0dlhcH29rNA",
       "spotifyUri": "spotify:track:0zALOXEZdMLsuFAW8P8PUC"
     },
     {
       "title": "Payback",
       "artist": "Flaw",
-      "spotifyUrl": "https://open.spotify.com/track/3Kkne6Nu39gjQ6ax7QjjIt?si=o7vs6IPoRPKY5G4IZ8igoQ",
+      "spotifyUrl": "https://open.spotify.com/track/3Kkne6Nu39gjQ6ax7QjjIt?si=fLX9iOW8R7ypUN2ztdQM1A",
       "spotifyUri": "spotify:track:3Kkne6Nu39gjQ6ax7QjjIt"
-    },
-    {
-      "title": "God Is Dead?",
-      "artist": "Black Sabbath",
-      "spotifyUrl": "https://open.spotify.com/track/3IKJNHnVZ2bXGjAFBJiUYo?si=2CZmSRsUS36Cd-t-4X98JQ",
-      "spotifyUri": "spotify:track:3IKJNHnVZ2bXGjAFBJiUYo"
-    },
-    {
-      "title": "Warp Asylum",
-      "artist": "White Zombie",
-      "spotifyUrl": "https://open.spotify.com/track/2MA9Qh9M1gzoE4HgCVLmac?si=_k6i16bLRbiVB_ZPEbkKfg",
-      "spotifyUri": "spotify:track:2MA9Qh9M1gzoE4HgCVLmac"
-    },
-    {
-      "title": "Teet",
-      "artist": "Melvins",
-      "spotifyUrl": "https://open.spotify.com/track/4V5thGHF69Tbpyr2GXyz8P?si=wJhQ9u7EQh-UP2HgGkBtQw",
-      "spotifyUri": "spotify:track:4V5thGHF69Tbpyr2GXyz8P"
-    },
-    {
-      "title": "Busy Child",
-      "artist": "The Crystal Method",
-      "spotifyUrl": "https://open.spotify.com/track/43F49A8ReVXhH7l0jGMViS?si=zILewu9WS4q88Ki7aa-vvQ",
-      "spotifyUri": "spotify:track:43F49A8ReVXhH7l0jGMViS"
-    },
-    {
-      "title": "Serial Thrilla",
-      "artist": "The Prodigy",
-      "spotifyUrl": "https://open.spotify.com/track/22KnVhB8fkH8Sb9lYVKHzr?si=qSqpY3hsTxqFgxE6_coD_A",
-      "spotifyUri": "spotify:track:22KnVhB8fkH8Sb9lYVKHzr"
-    },
-    {
-      "title": "Weight of the World",
-      "artist": "Toke",
-      "spotifyUrl": "https://open.spotify.com/track/245aEyt9ySO1diJCkFW1bL?si=iDrqKQoGReiULstfX2EGtg",
-      "spotifyUri": "spotify:track:245aEyt9ySO1diJCkFW1bL"
-    },
-    {
-      "title": "What Happens When You Turn the Devil Down",
-      "artist": "The Mystery Lights",
-      "spotifyUrl": "https://open.spotify.com/track/4nRGHjBSIDRHw1sqDXLOTX?si=OJXwZhRBTtmswGyTyG7w-Q",
-      "spotifyUri": "spotify:track:4nRGHjBSIDRHw1sqDXLOTX"
-    },
-    {
-      "title": "The Botanist",
-      "artist": "Sleep",
-      "spotifyUrl": "https://open.spotify.com/track/26WqmyC0tGDqgydemksM4M?si=madlAujWQfas5DruDxKLVw",
-      "spotifyUri": "spotify:track:26WqmyC0tGDqgydemksM4M"
-    },
-    {
-      "title": "I'm Above",
-      "artist": "Mad Season",
-      "spotifyUrl": "https://open.spotify.com/track/4DEgaHi4Idghq1TL04Sljf?si=0E-P6GqSTw-2kWU1SXHuBg",
-      "spotifyUri": "spotify:track:4DEgaHi4Idghq1TL04Sljf"
-    },
-    {
-      "title": "Johnny B. Goode - 2002 Remaster",
-      "artist": "Peter Tosh, John Benitez",
-      "spotifyUrl": "https://open.spotify.com/track/5uPYEStMW3KsXnnLV7iCTw?si=YoHZRNw4QIqIb8P5jabzIw",
-      "spotifyUri": "spotify:track:5uPYEStMW3KsXnnLV7iCTw"
-    },
-    {
-      "title": "Don't Let Me Be Misunderstood",
-      "artist": "The Animals",
-      "spotifyUrl": "https://open.spotify.com/track/4zzY7s6PKnMFIQ3ZNfHzGh?si=2PBSPfYZRmqm38KF9ijicQ",
-      "spotifyUri": "spotify:track:4zzY7s6PKnMFIQ3ZNfHzGh"
-    },
-    {
-      "title": "You Never Can Tell",
-      "artist": "Chuck Berry",
-      "spotifyUrl": "https://open.spotify.com/track/6FT83pFXKhDlXDsNJFAHWz?si=zBGx8ee7TTihCqPiSdZkxQ",
-      "spotifyUri": "spotify:track:6FT83pFXKhDlXDsNJFAHWz"
-    },
-    {
-      "title": "99 Luftballons - Remastered 2024",
-      "artist": "Nena",
-      "spotifyUrl": "https://open.spotify.com/track/3NM2GsEUdDq2QYqXOMXZZW?si=BW-E5ct1RG2MSzo-KO7lcw",
-      "spotifyUri": "spotify:track:3NM2GsEUdDq2QYqXOMXZZW"
-    },
-    {
-      "title": "I'm a Believer - Single Version",
-      "artist": "The Monkees, Andrew Sandoval",
-      "spotifyUrl": "https://open.spotify.com/track/79DmrvvaYqqL56oAZUQroo?si=FPrMdyyTSySaIF67dZCh7w",
-      "spotifyUri": "spotify:track:79DmrvvaYqqL56oAZUQroo"
-    },
-    {
-      "title": "Just the Two of Us",
-      "artist": "Grover Washington, Jr., Bill Withers",
-      "spotifyUrl": "https://open.spotify.com/track/5fdNHVZHbWB1AaXk4RBGVD?si=CyH7tKZ4Ta6FbyKcecRZOQ",
-      "spotifyUri": "spotify:track:5fdNHVZHbWB1AaXk4RBGVD"
-    },
-    {
-      "title": "Golden Brown",
-      "artist": "The Stranglers",
-      "spotifyUrl": "https://open.spotify.com/track/5GpfyJrKHJI36jDKtQiyGN?si=w2A7r9A7TTCJR3esqGuCSA",
-      "spotifyUri": "spotify:track:5GpfyJrKHJI36jDKtQiyGN"
-    },
-    {
-      "title": "Goin' Up The Country",
-      "artist": "Canned Heat",
-      "spotifyUrl": "https://open.spotify.com/track/6MmEhuhrGUoMgfOzwqMyn5?si=zpXhvEqjR4qOE74JO1DqPg",
-      "spotifyUri": "spotify:track:6MmEhuhrGUoMgfOzwqMyn5"
-    },
-    {
-      "title": "Put Your Head on My Shoulder",
-      "artist": "Paul Anka",
-      "spotifyUrl": "https://open.spotify.com/track/7eqNATKM78MkWP6aHGXHEV?si=roIl-j0NTJi8k3B5x3djFg",
-      "spotifyUri": "spotify:track:7eqNATKM78MkWP6aHGXHEV"
-    },
-    {
-      "title": "People Are Strange",
-      "artist": "The Doors",
-      "spotifyUrl": "https://open.spotify.com/track/1Jmqubf9kGkWeYQXQKImL5?si=GO7Yj-ybSxijoh2oU6f4sQ",
-      "spotifyUri": "spotify:track:1Jmqubf9kGkWeYQXQKImL5"
-    },
-    {
-      "title": "Forever",
-      "artist": "The Little Dippers",
-      "spotifyUrl": "https://open.spotify.com/track/6KknhggJ4EgpzlEDy19yWv?si=q_IXi5VQRNewejNTst-9LA",
-      "spotifyUri": "spotify:track:6KknhggJ4EgpzlEDy19yWv"
-    },
-    {
-      "title": "Sappy - 2013 Mix",
-      "artist": "Nirvana",
-      "spotifyUrl": "https://open.spotify.com/track/32nM8rM8ILds5jX7qHghNB?si=hd39KR3yRyeWIEKEesuR-w",
-      "spotifyUri": "spotify:track:32nM8rM8ILds5jX7qHghNB"
-    },
-    {
-      "title": "Throat Locust",
-      "artist": "Tad",
-      "spotifyUrl": "https://open.spotify.com/track/4duKYWKr0XMTMRcUzP2SKm?si=A0EQ4AGfQCquiTCVuLuYOQ",
-      "spotifyUri": "spotify:track:4duKYWKr0XMTMRcUzP2SKm"
-    },
-    {
-      "title": "Writhe",
-      "artist": "Kyuss",
-      "spotifyUrl": "https://open.spotify.com/track/0ZDXI91Cf66bJRs3oG12xt?si=plLWv59fSpirZYcqXlPTlw",
-      "spotifyUri": "spotify:track:0ZDXI91Cf66bJRs3oG12xt"
-    },
-    {
-      "title": "Oh Me - Live",
-      "artist": "Nirvana",
-      "spotifyUrl": "https://open.spotify.com/track/2vfCSwToh0Am0O4zgHXfn7?si=ognbBHiWSRqyYU0Ln6EvPQ",
-      "spotifyUri": "spotify:track:2vfCSwToh0Am0O4zgHXfn7"
-    },
-    {
-      "title": "Just Bought the Farm",
-      "artist": "Tad",
-      "spotifyUrl": "https://open.spotify.com/track/50iTjs34QlA6f91Wv0HH8p?si=z29P27kgTUKQvsYqP7_uJw",
-      "spotifyUri": "spotify:track:50iTjs34QlA6f91Wv0HH8p"
-    },
-    {
-      "title": "Driver's Seat",
-      "artist": "Sniff 'n' The Tears",
-      "spotifyUrl": "https://open.spotify.com/track/0NJ2bXPlMzP7MIz2Bmr7g3?si=GV9wbjKAS2un-ZON1KZHJw",
-      "spotifyUri": "spotify:track:0NJ2bXPlMzP7MIz2Bmr7g3"
-    },
-    {
-      "title": "Gardenia",
-      "artist": "Kyuss",
-      "spotifyUrl": "https://open.spotify.com/track/18EkFrYFOGyFK52iiWY8No?si=Zn5WlqfQS4KPFNJ4kSD-Yg",
-      "spotifyUri": "spotify:track:18EkFrYFOGyFK52iiWY8No"
-    },
-    {
-      "title": "The Stranger",
-      "artist": "Billy Joel",
-      "spotifyUrl": "https://open.spotify.com/track/6ByRaaLxtbMFyIzQob2nDT?si=5d9lARiVQ5yt1SJJm0eztw",
-      "spotifyUri": "spotify:track:6ByRaaLxtbMFyIzQob2nDT"
-    },
-    {
-      "title": "Mirror Mirror",
-      "artist": "Candlemass",
-      "spotifyUrl": "https://open.spotify.com/track/2Z7WL5Dh8Iy59oi5tivCFz?si=8kDVEizIRP6vjNOMwRiYZg",
-      "spotifyUri": "spotify:track:2Z7WL5Dh8Iy59oi5tivCFz"
-    },
-    {
-      "title": "Footprints",
-      "artist": "Warning",
-      "spotifyUrl": "https://open.spotify.com/track/1FTw1aQ2yVuDjaAh9QLl6d?si=jwumg7xwTfe7yqAiYsjHIw",
-      "spotifyUri": "spotify:track:1FTw1aQ2yVuDjaAh9QLl6d"
-    },
-    {
-      "title": "After All (The Dead) - 2008 Remaster",
-      "artist": "Black Sabbath",
-      "spotifyUrl": "https://open.spotify.com/track/6ZxjM0zNlmlgJc88N2oVrm?si=spAI6izpREG0dhmFTA9G3A",
-      "spotifyUri": "spotify:track:6ZxjM0zNlmlgJc88N2oVrm"
     }
   ]
 }
