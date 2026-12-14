@@ -1,30 +1,34 @@
 [
   {
-    "text": "AI // OPENAI GPT-6.3 ASTRA DEBUTS SECOND ON AGENT ARENA AT 1385 POINTS IN MAX SETTING, AT $4.00 MEDIAN COST PER TASK VS $10.99 FOR CLAUDE FABLE 5.2",
-    "url": "https://www.eyssen.ai/blog/latest-ai-news-35/latest-ai-news-december-12-2026-649"
+    "text": "AI // OPENAI PUBLISHES 12 MATH MANUSCRIPTS INCLUDING A PROPOSED EXTENDED RIEMANN HYPOTHESIS PROOF",
+    "url": "https://ai-podium.com/ai-news-top-10-14-december-2026/"
   },
   {
-    "text": "AI AGENTS // ANTHROPIC LAUNCHES CLAUDE DUET GLOBALLY, DROPPING ITS WAITLIST IN MORE THAN 150 COUNTRIES FOR PRO, MAX, ULTRA AND TEAM PLANS",
-    "url": "https://9to5mac.com/2026/12/10/claude-duet-drops-waitlist-expands-to-more-than-150-countries/"
+    "text": "RESEARCH // GOOGLE DEEPMIND RELEASES ALPHAFOLD KINOME WITH MORE THAN 150 MILLION KINASE PREDICTIONS ACROSS SIX SPECIES",
+    "url": "https://www.techtimes.com/articles/332490/20261211/alphafold-kinome-debuts-median-kinase-shortlist-falls-33-12-weights-unreleased.htm"
   },
   {
-    "text": "SECURITY // SALESFORCE IN TALKS TO ACQUIRE AI AGENT SECURITY STARTUP NOMA SECURITY FOR UP TO $1.7 BILLION, CTECH REPORTS",
-    "url": "https://www.calcalistech.com/ctechnews/article/ankmtuatz"
+    "text": "AI INFRASTRUCTURE // CHIP-BACKED AI FINANCING REACHES $232 BILLION, INCLUDING $98 BILLION ARRANGED BY BROADCOM FOR CHIPS LEASED TO ANTHROPIC",
+    "url": "https://chase-dream.cn/en/digests/ai-20261214-am/"
   },
   {
-    "text": "STARTUPS // SIERRA TOPS DECEMBER 12 FUNDING WITH A $1.75 BILLION RAISE, LARGEST OF 40 ROUNDS TOTALLING ABOUT $4.4 BILLION",
-    "url": "https://cutoffreport.com/posts/ai-startup-funding-roundup-2026-12-12"
+    "text": "SECURITY // LEDGER CONFIRMS BIASED NONCE FLAW IN BITCOIN APP BEFORE 2.6.0, EXPOSING TAPROOT PRIVATE KEYS FROM HISTORICAL SIGNATURES",
+    "url": "https://media.gcsa.com/en-US/news-3732305"
   },
   {
-    "text": "AI // COHERE RELEASES TRANSCRIBE 2 AND TRANSCRIBE 2 NANO OPEN-WEIGHT SPEECH MODELS UNDER APACHE 2.0, IN 14 LANGUAGES",
-    "url": "https://docs.cohere.com/changelog/transcribe-2"
+    "text": "AI // NVIDIA MOVES OVERSEAS VERA RUBIN SYSTEMS TO LEASE-ONLY, RETAINING OWNERSHIP AND TRACKING GPUS WITH FLEET INTELLIGENCE",
+    "url": "https://diesignal.com/articles/nvidia-shifts-overseas-ai-chip-sales-to-lease-only-model"
   },
   {
-    "text": "REGULATION // 42 ATTORNEYS GENERAL OPPOSE CHARACTER.AI BANKRUPTCY SALE OF CHAT HISTORIES FROM MORE THAN 21 MILLION US ACCOUNTS, WITH A HEARING SET FOR THE WEEK OF DECEMBER 14",
-    "url": "https://www.jdsupra.com/legalnews/implications-of-multistate-opposition-6336579/"
+    "text": "STARTUPS // ZAINAR RAISES $190 MILLION AT A $3.5 BILLION VALUATION TO TURN 5G AND WI-FI NETWORKS INTO POSITIONING SYSTEMS",
+    "url": "https://siliconangle.com/2026/12/10/zainar-reels-in-190m-to-track-robots-location-with-wireless-networks/"
   },
   {
-    "text": "AI AGENTS // RUNLAYER RAISES $90 MILLION SERIES B LED BY ICONIQ TO SECURE AND GOVERN ENTERPRISE AI AGENTS, ITS THIRD ROUND IN 12 MONTHS",
-    "url": "https://www.runlayer.com/blog/series-b"
+    "text": "AI AGENTS // GOOGLE OPENS GEMINI AGENT TO BUSINESSES WORLDWIDE, WITH CLAUDE MODELS BY ADMIN OPT-IN AND OPENAI MODELS DUE IN PREVIEW",
+    "url": "https://i10x.ai/news/gemini-agent-global-rollout-minis-claude-openai-models-workspace"
+  },
+  {
+    "text": "CRYPTOGRAPHY // ANTHROPIC BARS USING CLAUDE TO DEVELOP NEW METHODS FOR BREAKING WIDELY USED CRYPTOGRAPHY",
+    "url": "https://talkingfingers.net/news/weekly-2026-12-13/"
   }
 ]
