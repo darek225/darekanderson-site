@@ -255,6 +255,318 @@
     {
       "source": "/focusledger/:path*",
       "destination": "https://tools-ashen-tau.vercel.app/focusledger/:path*"
+    },
+    {
+      "source": "/simple-accounting",
+      "destination": "https://tools-ashen-tau.vercel.app/simple-accounting/"
+    },
+    {
+      "source": "/simple-accounting/",
+      "destination": "https://tools-ashen-tau.vercel.app/simple-accounting/"
+    },
+    {
+      "source": "/simple-accounting/:path*",
+      "destination": "https://tools-ashen-tau.vercel.app/simple-accounting/:path*"
+    },
+    {
+      "source": "/tools/simple-accounting",
+      "destination": "https://tools-ashen-tau.vercel.app/simple-accounting/"
+    },
+    {
+      "source": "/tools/simple-accounting/",
+      "destination": "https://tools-ashen-tau.vercel.app/simple-accounting/"
+    },
+    {
+      "source": "/tools/simple-accounting/:path*",
+      "destination": "https://tools-ashen-tau.vercel.app/simple-accounting/:path*"
+    },
+    {
+      "source": "/bills-and-utilities",
+      "destination": "https://tools-ashen-tau.vercel.app/bills-and-utilities/"
+    },
+    {
+      "source": "/bills-and-utilities/",
+      "destination": "https://tools-ashen-tau.vercel.app/bills-and-utilities/"
+    },
+    {
+      "source": "/bills-and-utilities/:path*",
+      "destination": "https://tools-ashen-tau.vercel.app/bills-and-utilities/:path*"
+    },
+    {
+      "source": "/tools/bills-and-utilities",
+      "destination": "https://tools-ashen-tau.vercel.app/bills-and-utilities/"
+    },
+    {
+      "source": "/tools/bills-and-utilities/",
+      "destination": "https://tools-ashen-tau.vercel.app/bills-and-utilities/"
+    },
+    {
+      "source": "/tools/bills-and-utilities/:path*",
+      "destination": "https://tools-ashen-tau.vercel.app/bills-and-utilities/:path*"
+    },
+    {
+      "source": "/gig-and-freelance-income",
+      "destination": "https://tools-ashen-tau.vercel.app/gig-and-freelance-income/"
+    },
+    {
+      "source": "/gig-and-freelance-income/",
+      "destination": "https://tools-ashen-tau.vercel.app/gig-and-freelance-income/"
+    },
+    {
+      "source": "/gig-and-freelance-income/:path*",
+      "destination": "https://tools-ashen-tau.vercel.app/gig-and-freelance-income/:path*"
+    },
+    {
+      "source": "/tools/gig-and-freelance-income",
+      "destination": "https://tools-ashen-tau.vercel.app/gig-and-freelance-income/"
+    },
+    {
+      "source": "/tools/gig-and-freelance-income/",
+      "destination": "https://tools-ashen-tau.vercel.app/gig-and-freelance-income/"
+    },
+    {
+      "source": "/tools/gig-and-freelance-income/:path*",
+      "destination": "https://tools-ashen-tau.vercel.app/gig-and-freelance-income/:path*"
+    },
+    {
+      "source": "/creator-audio-and-podcast",
+      "destination": "https://tools-ashen-tau.vercel.app/creator-audio-and-podcast/"
+    },
+    {
+      "source": "/creator-audio-and-podcast/",
+      "destination": "https://tools-ashen-tau.vercel.app/creator-audio-and-podcast/"
+    },
+    {
+      "source": "/creator-audio-and-podcast/:path*",
+      "destination": "https://tools-ashen-tau.vercel.app/creator-audio-and-podcast/:path*"
+    },
+    {
+      "source": "/tools/creator-audio-and-podcast",
+      "destination": "https://tools-ashen-tau.vercel.app/creator-audio-and-podcast/"
+    },
+    {
+      "source": "/tools/creator-audio-and-podcast/",
+      "destination": "https://tools-ashen-tau.vercel.app/creator-audio-and-podcast/"
+    },
+    {
+      "source": "/tools/creator-audio-and-podcast/:path*",
+      "destination": "https://tools-ashen-tau.vercel.app/creator-audio-and-podcast/:path*"
+    },
+    {
+      "source": "/writers-manuscript-kit",
+      "destination": "https://tools-ashen-tau.vercel.app/writers-manuscript-kit/"
+    },
+    {
+      "source": "/writers-manuscript-kit/",
+      "destination": "https://tools-ashen-tau.vercel.app/writers-manuscript-kit/"
+    },
+    {
+      "source": "/writers-manuscript-kit/:path*",
+      "destination": "https://tools-ashen-tau.vercel.app/writers-manuscript-kit/:path*"
+    },
+    {
+      "source": "/tools/writers-manuscript-kit",
+      "destination": "https://tools-ashen-tau.vercel.app/writers-manuscript-kit/"
+    },
+    {
+      "source": "/tools/writers-manuscript-kit/",
+      "destination": "https://tools-ashen-tau.vercel.app/writers-manuscript-kit/"
+    },
+    {
+      "source": "/tools/writers-manuscript-kit/:path*",
+      "destination": "https://tools-ashen-tau.vercel.app/writers-manuscript-kit/:path*"
+    },
+    {
+      "source": "/developer-toolbox",
+      "destination": "https://tools-ashen-tau.vercel.app/developer-toolbox/"
+    },
+    {
+      "source": "/developer-toolbox/",
+      "destination": "https://tools-ashen-tau.vercel.app/developer-toolbox/"
+    },
+    {
+      "source": "/developer-toolbox/:path*",
+      "destination": "https://tools-ashen-tau.vercel.app/developer-toolbox/:path*"
+    },
+    {
+      "source": "/tools/developer-toolbox",
+      "destination": "https://tools-ashen-tau.vercel.app/developer-toolbox/"
+    },
+    {
+      "source": "/tools/developer-toolbox/",
+      "destination": "https://tools-ashen-tau.vercel.app/developer-toolbox/"
+    },
+    {
+      "source": "/tools/developer-toolbox/:path*",
+      "destination": "https://tools-ashen-tau.vercel.app/developer-toolbox/:path*"
+    },
+    {
+      "source": "/study-and-flashcards",
+      "destination": "https://tools-ashen-tau.vercel.app/study-and-flashcards/"
+    },
+    {
+      "source": "/study-and-flashcards/",
+      "destination": "https://tools-ashen-tau.vercel.app/study-and-flashcards/"
+    },
+    {
+      "source": "/study-and-flashcards/:path*",
+      "destination": "https://tools-ashen-tau.vercel.app/study-and-flashcards/:path*"
+    },
+    {
+      "source": "/tools/study-and-flashcards",
+      "destination": "https://tools-ashen-tau.vercel.app/study-and-flashcards/"
+    },
+    {
+      "source": "/tools/study-and-flashcards/",
+      "destination": "https://tools-ashen-tau.vercel.app/study-and-flashcards/"
+    },
+    {
+      "source": "/tools/study-and-flashcards/:path*",
+      "destination": "https://tools-ashen-tau.vercel.app/study-and-flashcards/:path*"
+    },
+    {
+      "source": "/personal-logs-and-trackers",
+      "destination": "https://tools-ashen-tau.vercel.app/personal-logs-and-trackers/"
+    },
+    {
+      "source": "/personal-logs-and-trackers/",
+      "destination": "https://tools-ashen-tau.vercel.app/personal-logs-and-trackers/"
+    },
+    {
+      "source": "/personal-logs-and-trackers/:path*",
+      "destination": "https://tools-ashen-tau.vercel.app/personal-logs-and-trackers/:path*"
+    },
+    {
+      "source": "/tools/personal-logs-and-trackers",
+      "destination": "https://tools-ashen-tau.vercel.app/personal-logs-and-trackers/"
+    },
+    {
+      "source": "/tools/personal-logs-and-trackers/",
+      "destination": "https://tools-ashen-tau.vercel.app/personal-logs-and-trackers/"
+    },
+    {
+      "source": "/tools/personal-logs-and-trackers/:path*",
+      "destination": "https://tools-ashen-tau.vercel.app/personal-logs-and-trackers/:path*"
+    },
+    {
+      "source": "/schedules-and-team-operations",
+      "destination": "https://tools-ashen-tau.vercel.app/schedules-and-team-operations/"
+    },
+    {
+      "source": "/schedules-and-team-operations/",
+      "destination": "https://tools-ashen-tau.vercel.app/schedules-and-team-operations/"
+    },
+    {
+      "source": "/schedules-and-team-operations/:path*",
+      "destination": "https://tools-ashen-tau.vercel.app/schedules-and-team-operations/:path*"
+    },
+    {
+      "source": "/tools/schedules-and-team-operations",
+      "destination": "https://tools-ashen-tau.vercel.app/schedules-and-team-operations/"
+    },
+    {
+      "source": "/tools/schedules-and-team-operations/",
+      "destination": "https://tools-ashen-tau.vercel.app/schedules-and-team-operations/"
+    },
+    {
+      "source": "/tools/schedules-and-team-operations/:path*",
+      "destination": "https://tools-ashen-tau.vercel.app/schedules-and-team-operations/:path*"
+    },
+    {
+      "source": "/data-and-csv-tools",
+      "destination": "https://tools-ashen-tau.vercel.app/data-and-csv-tools/"
+    },
+    {
+      "source": "/data-and-csv-tools/",
+      "destination": "https://tools-ashen-tau.vercel.app/data-and-csv-tools/"
+    },
+    {
+      "source": "/data-and-csv-tools/:path*",
+      "destination": "https://tools-ashen-tau.vercel.app/data-and-csv-tools/:path*"
+    },
+    {
+      "source": "/tools/data-and-csv-tools",
+      "destination": "https://tools-ashen-tau.vercel.app/data-and-csv-tools/"
+    },
+    {
+      "source": "/tools/data-and-csv-tools/",
+      "destination": "https://tools-ashen-tau.vercel.app/data-and-csv-tools/"
+    },
+    {
+      "source": "/tools/data-and-csv-tools/:path*",
+      "destination": "https://tools-ashen-tau.vercel.app/data-and-csv-tools/:path*"
+    },
+    {
+      "source": "/bill-overlap",
+      "destination": "https://tools-ashen-tau.vercel.app/bill-overlap/"
+    },
+    {
+      "source": "/bill-overlap/",
+      "destination": "https://tools-ashen-tau.vercel.app/bill-overlap/"
+    },
+    {
+      "source": "/bill-overlap/:path*",
+      "destination": "https://tools-ashen-tau.vercel.app/bill-overlap/:path*"
+    },
+    {
+      "source": "/tools/bill-overlap",
+      "destination": "https://tools-ashen-tau.vercel.app/bill-overlap/"
+    },
+    {
+      "source": "/tools/bill-overlap/",
+      "destination": "https://tools-ashen-tau.vercel.app/bill-overlap/"
+    },
+    {
+      "source": "/tools/bill-overlap/:path*",
+      "destination": "https://tools-ashen-tau.vercel.app/bill-overlap/:path*"
+    },
+    {
+      "source": "/gig-ledger",
+      "destination": "https://tools-ashen-tau.vercel.app/gig-ledger/"
+    },
+    {
+      "source": "/gig-ledger/",
+      "destination": "https://tools-ashen-tau.vercel.app/gig-ledger/"
+    },
+    {
+      "source": "/gig-ledger/:path*",
+      "destination": "https://tools-ashen-tau.vercel.app/gig-ledger/:path*"
+    },
+    {
+      "source": "/tools/gig-ledger",
+      "destination": "https://tools-ashen-tau.vercel.app/gig-ledger/"
+    },
+    {
+      "source": "/tools/gig-ledger/",
+      "destination": "https://tools-ashen-tau.vercel.app/gig-ledger/"
+    },
+    {
+      "source": "/tools/gig-ledger/:path*",
+      "destination": "https://tools-ashen-tau.vercel.app/gig-ledger/:path*"
+    },
+    {
+      "source": "/span-stats",
+      "destination": "https://tools-ashen-tau.vercel.app/span-stats/"
+    },
+    {
+      "source": "/span-stats/",
+      "destination": "https://tools-ashen-tau.vercel.app/span-stats/"
+    },
+    {
+      "source": "/span-stats/:path*",
+      "destination": "https://tools-ashen-tau.vercel.app/span-stats/:path*"
+    },
+    {
+      "source": "/tools/span-stats",
+      "destination": "https://tools-ashen-tau.vercel.app/span-stats/"
+    },
+    {
+      "source": "/tools/span-stats/",
+      "destination": "https://tools-ashen-tau.vercel.app/span-stats/"
+    },
+    {
+      "source": "/tools/span-stats/:path*",
+      "destination": "https://tools-ashen-tau.vercel.app/span-stats/:path*"
     }
   ],
   "redirects": [
