@@ -1,34 +1,34 @@
 [
   {
-    "text": "AI // OPENAI PUBLISHES 12 MATH MANUSCRIPTS INCLUDING A PROPOSED EXTENDED RIEMANN HYPOTHESIS PROOF",
-    "url": "https://ai-podium.com/ai-news-top-10-14-december-2026/"
+    "text": "AI AGENTS // OPENAI LAUNCHES SKYDIVE, REAL-TIME COMPUTER USE IN CHATGPT FOR MAC, 17X FASTER THAN PRIOR COMPUTER USE",
+    "url": "https://www.macrumors.com/2026/12/14/openai-skydive-real-time-mac-control/"
   },
   {
-    "text": "RESEARCH // GOOGLE DEEPMIND RELEASES ALPHAFOLD KINOME WITH MORE THAN 150 MILLION KINASE PREDICTIONS ACROSS SIX SPECIES",
-    "url": "https://www.techtimes.com/articles/332490/20261211/alphafold-kinome-debuts-median-kinase-shortlist-falls-33-12-weights-unreleased.htm"
+    "text": "AI // DEEPSEEK RELEASES V4.1-FLASH-1214 OPEN-WEIGHT MODEL WITH COMPUTER USE AND PARALLEL TOOL CALLS AT UNCHANGED PRICES",
+    "url": "https://www.codewithkarani.com/blog/deepseek-v4-1-flash-1214-computer-use-open-weights"
   },
   {
-    "text": "AI INFRASTRUCTURE // CHIP-BACKED AI FINANCING REACHES $232 BILLION, INCLUDING $98 BILLION ARRANGED BY BROADCOM FOR CHIPS LEASED TO ANTHROPIC",
-    "url": "https://chase-dream.cn/en/digests/ai-20261214-am/"
+    "text": "STARTUPS // PERPLEXITY CLOSES ROUND AT $35 BILLION VALUATION WITH SUBSTANTIAL NVIDIA BACKING, REVENUE UP 4.5X YEAR OVER YEAR",
+    "url": "https://siliconangle.com/2026/12/14/perplexity-ai-reveals-nvidia-backed-it-with-fresh-funding-at-a-cool-35b-valuation/"
   },
   {
-    "text": "SECURITY // LEDGER CONFIRMS BIASED NONCE FLAW IN BITCOIN APP BEFORE 2.6.0, EXPOSING TAPROOT PRIVATE KEYS FROM HISTORICAL SIGNATURES",
-    "url": "https://media.gcsa.com/en-US/news-3732305"
+    "text": "AI INFRASTRUCTURE // CLOUDFLARE SIGNS SEVEN-YEAR $8.6 BILLION CPU COMPUTE DEAL WITH UNNAMED US AI COMPANY",
+    "url": "https://chipdispatch.com/articles/cloudflare-signs-8-6-billion-seven-year-compute-deal-with-us-ai-firm"
   },
   {
-    "text": "AI // NVIDIA MOVES OVERSEAS VERA RUBIN SYSTEMS TO LEASE-ONLY, RETAINING OWNERSHIP AND TRACKING GPUS WITH FLEET INTELLIGENCE",
-    "url": "https://diesignal.com/articles/nvidia-shifts-overseas-ai-chip-sales-to-lease-only-model"
+    "text": "REGULATION // SENATORS BANKS AND KIM INTRODUCE FRONTIER MODEL VISIBILITY ACT, WOULD LET COMMERCE HALT CLOSED FRONTIER MODELS FOR 30 DAYS",
+    "url": "https://www.pymnts.com/news/artificial-intelligence/2026/senate-bill-would-give-washington-power-to-pause-frontier-ai-models/"
   },
   {
-    "text": "STARTUPS // ZAINAR RAISES $190 MILLION AT A $3.5 BILLION VALUATION TO TURN 5G AND WI-FI NETWORKS INTO POSITIONING SYSTEMS",
-    "url": "https://siliconangle.com/2026/12/10/zainar-reels-in-190m-to-track-robots-location-with-wireless-networks/"
+    "text": "SECURITY // UK AISI FINDS OPEN-WEIGHT KIMI K3.1 PRO MATCHES CLAUDE MYTHOS 5 ON OFFENSIVE CYBER RANGES AT ABOUT $42 PER SOLVE",
+    "url": "https://chipdispatch.com/articles/open-weight-kimi-k3-1-pro-matches-claude-mythos-5-on-uk-cyber-ranges"
   },
   {
-    "text": "AI AGENTS // GOOGLE OPENS GEMINI AGENT TO BUSINESSES WORLDWIDE, WITH CLAUDE MODELS BY ADMIN OPT-IN AND OPENAI MODELS DUE IN PREVIEW",
-    "url": "https://i10x.ai/news/gemini-agent-global-rollout-minis-claude-openai-models-workspace"
+    "text": "RESEARCH // OPENAI ADDS FOUR MATH MANUSCRIPTS INCLUDING A CLAIMED PROOF OF BEAL'S CONJECTURE AND SAYS IT IS NOT PURSUING FULL RECURSIVE SELF-IMPROVEMENT",
+    "url": "https://balcom.ai/news/briefing/2026-12-15/"
   },
   {
-    "text": "CRYPTOGRAPHY // ANTHROPIC BARS USING CLAUDE TO DEVELOP NEW METHODS FOR BREAKING WIDELY USED CRYPTOGRAPHY",
-    "url": "https://talkingfingers.net/news/weekly-2026-12-13/"
+    "text": "CRYPTOGRAPHY // CISA, NSA AND FRONTIER LABS PUSH ACCELERATED MIGRATION TO POST-QUANTUM CRYPTOGRAPHY AS AI-DRIVEN INTRUSION FRAMEWORKS SPREAD",
+    "url": "https://www.legal500.com/intelligence/united-states/technology/the-ai-safety-conversation-just-got-louder-why-now-is-the-time-to-harden-security-migrate-encryption-and-revisit-insurance"
   }
 ]
