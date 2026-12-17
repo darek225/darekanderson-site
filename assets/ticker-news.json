@@ -1,34 +1,34 @@
 [
   {
-    "text": "AI AGENTS // OPENAI LAUNCHES SKYDIVE, REAL-TIME COMPUTER USE IN CHATGPT FOR MAC, 17X FASTER THAN PRIOR COMPUTER USE",
-    "url": "https://www.macrumors.com/2026/12/14/openai-skydive-real-time-mac-control/"
+    "text": "SECURITY // GOOGLE LAUNCHES GEMINI TITANIUM CYBER MODEL, FIVE RESEARCH GROUPS REPORT MORE THAN 100 ZERO-DAYS IN 48 HOURS OF TESTING",
+    "url": "https://www.helpnetsecurity.com/2026/12/17/google-gemini-titanium-cyber-defense-model/"
   },
   {
-    "text": "AI // DEEPSEEK RELEASES V4.1-FLASH-1214 OPEN-WEIGHT MODEL WITH COMPUTER USE AND PARALLEL TOOL CALLS AT UNCHANGED PRICES",
-    "url": "https://www.codewithkarani.com/blog/deepseek-v4-1-flash-1214-computer-use-open-weights"
+    "text": "AI // PERPLEXITY RELEASES HYDRA 1 FLASH, 321B OPEN-WEIGHT MODEL TRAINED FOR MULTI-AGENT WEB RESEARCH UNDER MIT LICENSE",
+    "url": "https://gpujournal.ai/story/perplexity-hydra-1-flash-open-weights-dec-16"
   },
   {
-    "text": "STARTUPS // PERPLEXITY CLOSES ROUND AT $35 BILLION VALUATION WITH SUBSTANTIAL NVIDIA BACKING, REVENUE UP 4.5X YEAR OVER YEAR",
-    "url": "https://siliconangle.com/2026/12/14/perplexity-ai-reveals-nvidia-backed-it-with-fresh-funding-at-a-cool-35b-valuation/"
+    "text": "STARTUPS // DATABRICKS RAISES $4 BILLION AT $236 BILLION VALUATION, REVENUE RUN-RATE PASSES $8 BILLION",
+    "url": "https://www.pymnts.com/news/investment-tracker/2026/databricks-valuation-hits-236-billion-with-new-funding/"
   },
   {
-    "text": "AI INFRASTRUCTURE // CLOUDFLARE SIGNS SEVEN-YEAR $8.6 BILLION CPU COMPUTE DEAL WITH UNNAMED US AI COMPANY",
-    "url": "https://chipdispatch.com/articles/cloudflare-signs-8-6-billion-seven-year-compute-deal-with-us-ai-firm"
+    "text": "ROBOTICS // PHYSICAL INTELLIGENCE RAISES $1.5 BILLION AT $20.6 BILLION VALUATION AND LAUNCHES PI 1 ROBOT MODEL",
+    "url": "https://www.reuters.com/technology/physical-intelligence-launches-new-model-after-raising-15-billion-new-round-2026-12-16/"
   },
   {
-    "text": "REGULATION // SENATORS BANKS AND KIM INTRODUCE FRONTIER MODEL VISIBILITY ACT, WOULD LET COMMERCE HALT CLOSED FRONTIER MODELS FOR 30 DAYS",
-    "url": "https://www.pymnts.com/news/artificial-intelligence/2026/senate-bill-would-give-washington-power-to-pause-frontier-ai-models/"
+    "text": "AI AGENTS // REPLIT ACQUIRES CLINE, OPEN-SOURCE CODING AGENT WITH 15 MILLION DOWNLOADS, CODE STAYS APACHE 2.0",
+    "url": "https://neuricon.dev/news/1898"
   },
   {
-    "text": "SECURITY // UK AISI FINDS OPEN-WEIGHT KIMI K3.1 PRO MATCHES CLAUDE MYTHOS 5 ON OFFENSIVE CYBER RANGES AT ABOUT $42 PER SOLVE",
-    "url": "https://chipdispatch.com/articles/open-weight-kimi-k3-1-pro-matches-claude-mythos-5-on-uk-cyber-ranges"
+    "text": "REGULATION // FOUR STATE ATTORNEYS GENERAL SUE NINE AI LABS, SEEK HALT TO HIGH-RISK MODEL TRAINING PENDING INDEPENDENT SAFETY REVIEW",
+    "url": "https://foxbusiness.com/fox-news-tech/states-sue-openai-google-meta-spacex-cap-ai-computing-power"
   },
   {
-    "text": "RESEARCH // OPENAI ADDS FOUR MATH MANUSCRIPTS INCLUDING A CLAIMED PROOF OF BEAL'S CONJECTURE AND SAYS IT IS NOT PURSUING FULL RECURSIVE SELF-IMPROVEMENT",
-    "url": "https://balcom.ai/news/briefing/2026-12-15/"
+    "text": "SECURITY // CYERA RAISES $1 BILLION AT $20 BILLION VALUATION TO BUILD SECURITY PLATFORM FOR AI AGENTS",
+    "url": "https://www.cyera.com/blog/building-agentic-enterprise-security-brain"
   },
   {
-    "text": "CRYPTOGRAPHY // CISA, NSA AND FRONTIER LABS PUSH ACCELERATED MIGRATION TO POST-QUANTUM CRYPTOGRAPHY AS AI-DRIVEN INTRUSION FRAMEWORKS SPREAD",
-    "url": "https://www.legal500.com/intelligence/united-states/technology/the-ai-safety-conversation-just-got-louder-why-now-is-the-time-to-harden-security-migrate-encryption-and-revisit-insurance"
+    "text": "CRYPTOGRAPHY // NSA URGES IMMEDIATE POST-QUANTUM MIGRATION AFTER AI MODELS FIND WEAKNESSES IN DEPLOYED ELLIPTIC-CURVE CRYPTOGRAPHY",
+    "url": "https://dev.to/shierve/is-elliptic-curve-cryptography-breaking-the-state-of-cryptography-part-1-epe"
   }
 ]
