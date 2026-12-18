@@ -506,6 +506,16 @@
      "url": "notes.html#note-longrun-bench"
     }
    ]
+  },
+  "switchyard": {
+   "name": "Switchyard",
+   "page": "work/switchyard.html",
+   "posts": []
+  },
+  "excision": {
+   "name": "Excision",
+   "page": "work/excision.html",
+   "posts": []
   }
  },
  "notes": {

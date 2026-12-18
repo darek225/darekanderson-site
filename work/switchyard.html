@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b04">
+<title>Switchyard: Darek Anderson</title>
+<meta name="description" content="Switchyard: a universal connector for frontier AI models running parallel specialist lanes, interconnected through one registry, self-hosted on the user's own machines. The case file: built, what broke, how it is judged, results.">
+<link rel="canonical" href="https://www.darekanderson.me/work/switchyard.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Darek Anderson">
+<meta property="og:title" content="Switchyard: the case file">
+<meta property="og:description" content="A universal seamless connector for multiple frontier models doing parallel specialist lanes, agents interconnected through a registry, Tailscale as the default transport. Working MVP, in development, not released.">
+<meta property="og:url" content="https://www.darekanderson.me/work/switchyard.html">
+<meta property="og:image" content="https://www.darekanderson.me/assets/og/og-switchyard.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Switchyard: the case file">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Darek_225">
+<meta name="twitter:title" content="Switchyard: the case file">
+<meta name="twitter:description" content="A universal seamless connector for multiple frontier models doing parallel specialist lanes, self-hosted, Tailscale as the default transport. Working MVP, in development.">
+<meta name="twitter:image" content="https://www.darekanderson.me/assets/og/og-switchyard.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;700&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/web2.css"><link rel="stylesheet" href="../assets/pass2.css"><link rel="stylesheet" href="../assets/pass3.css"><link rel="stylesheet" href="../assets/project-posts.css"><link rel="stylesheet" href="../assets/alive.css"><link rel="stylesheet" href="../assets/imagery2.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Switchyard: the case file",
+  "url": "https://www.darekanderson.me/work/switchyard.html",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Darek Anderson",
+    "url": "https://www.darekanderson.me/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Darek Anderson",
+      "item": "https://www.darekanderson.me/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Project Updates",
+      "item": "https://www.darekanderson.me/updates.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Switchyard: the case file",
+      "item": "https://www.darekanderson.me/work/switchyard.html"
+    }
+  ]
+}
+</script>
+</head>
+<body class="t-switchyard">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="page">
+
+  <header class="site-nav">
+    <a class="nav-brand" href="../index.html">Darek Anderson</a>
+    <nav class="nav-links" aria-label="Site">
+      <a class="nav-link active" href="../index.html#work" aria-current="page">Work</a>
+      <a class="nav-link" href="../notes.html">Notes</a>
+      <a class="nav-link" href="../study.html">Study</a>
+      <a class="nav-link" href="../story.html">Story</a>
+      <a class="nav-link" href="../contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+  <article class="project">
+    <header class="project-head">
+      <div class="opener">
+        <p class="entry-no">EXP-14</p>
+        <h1 class="chapter-title">Switchyard</h1>
+        <p class="chapter-gloss">A universal seamless connector for multiple frontier AI models. The models run in parallel as specialist lanes, each on independent work, interconnected through one registry, with the owner in control. It is built to be self-hosted: anyone installs it on their own infrastructure, quickly, never on Darek&rsquo;s. A working MVP exists. It is not released.</p>
+        <div class="double-rule" aria-hidden="true"></div>
+      </div>
+      <p class="project-stamp"><span class="stamp stamp-large">IN DEVELOPMENT</span></p>
+    </header>
+
+    <figure class="photo-frame specimen-art">
+      <img src="../assets/screenshots/switchyard-status.jpg" alt="Switchyard UI build (pre-release): the Status screen, showing connection state and what needs the owner" width="1280" height="911" loading="eager" decoding="async">
+    </figure>
+
+    <aside class="index-card" aria-label="Case file index card">
+      <p class="index-card-head">INDEX CARD · EXP-14</p>
+      <dl class="index-card-rows">
+        <div><dt>STATUS</dt><dd>IN DEVELOPMENT · WORKING MVP, NOT RELEASED</dd></div>
+        <div><dt>CONTENTS</dt><dd>Built · What broke · How I judge it · Results</dd></div>
+        <div><dt>FILED</dt><dd>DEC 2026</dd></div>
+      </dl>
+    </aside>
+
+    <div class="case-tabs" data-tabs>
+      <section class="tab-panel ix-clear" id="panel-built">
+        <h2 class="case-label">BUILT</h2>
+        <figure class="ix-inset ix-inset-square ix-frame-news"><img src="../assets/screenshots/switchyard-agents.jpg" alt="Switchyard UI build (pre-release): the Agents screen, listing who can connect and what each one may do" width="1280" height="911" loading="lazy" decoding="async"></figure>
+        <p>One registry interconnects every connected agent. Principals, the agents and people allowed in, are created from the console only, and work is handed out under per-phase leases, so parallel specialist lanes run independent tasks at the same time instead of debating one problem. The value is routing: each task goes to the model best at it.</p><p>Transport is Tailscale by default: the owner&rsquo;s own pipe, with no third-party free tier in the middle. Setup is three steps (install, sign into Tailscale, connect the first agent), and the bar is that a complete beginner can finish it without instructions, or it is too complicated.</p><p>Switchyard absorbs Muse PC&rsquo;s desktop hands, so every connected agent gets the same screen, mouse, and shell capability Muse has on the PC. Restrictions are owner-raisable defaults, never ceilings, and an owner full-control tier is a first-class setting. The interface is a six-screen console: Status, Agents, Tasks, Approvals, Setup, Settings. The screenshots on this page are that UI build, pre-release; its buttons are inert.</p>
+      </section>
+      <section class="tab-panel" id="panel-broke">
+        <h2 class="case-label">WHAT BROKE</h2>
+        <p>The first transport was a Cloudflare relay, the pattern Muse PC&rsquo;s link used. It broke under ordinary use: on Dec 17, 2026 the relay was returning HTTP 500 after the account passed the Durable Objects free-tier daily limit (100,000 rows written), and that evening&rsquo;s work sheets could not run. The fix was architectural rather than a patch: the default transport moved to Tailscale.</p><p>The registry&rsquo;s first independent grading (SY-L0.2) failed one criterion: a refused POST to a revoked or rotated credential could get a connection reset instead of a clean 401, because the error was written before the request body was read. The closure repair drained the body in a bounded way first. On regrade, the grader&rsquo;s own probe refused 150 of 150 POSTs with complete JSON 401 responses and zero resets.</p>
+      </section>
+      <section class="tab-panel" id="panel-judge">
+        <h2 class="case-label">HOW I JUDGE IT</h2>
+        <p>Every gate is graded by an independent evaluator against criteria written before the build; the builder never grades its own work. Closed so far: SY-L0.1, the native exam, final leg passed Dec 15, 2026. SY-L0.2, the registry, closed after the closure repair above (verification passed 3 of 3 full passes). SY-L0.4, 43 of 43 checks. SY-L1.1, the gateway template, closed with a gated leg: the real deploy is the owner&rsquo;s call, not the builder&rsquo;s. SY-L1.2, 24 of 24, against a documented-semantics host stub; a real-host smoke is still owed. SY-L0.5, closed with limits: a private-plugin route is setup-eligible on the owner&rsquo;s ChatGPT plan, the connection itself not proven.</p>
+      </section>
+      <section class="tab-panel" id="panel-results">
+        <h2 class="case-label">RESULTS</h2>
+        <p>A working MVP, in development, not released. The installer is unsigned and its install exam is still open. Still owed before a release: the L1.2 real-host smoke, the install exam, and the remaining execution sheets (the Tailscale transport switch, the NSIS install exam, the Rust sync agent&rsquo;s first run on Windows, UI integration), which wait on a shell path to the PC. Status as of Dec 18, 2026.</p>
+      </section>
+    </div>
+  </article>
+    <nav class="case-nav" aria-label="More case files"><a href="longrun-bench.html">&larr; LongRun Bench</a><a class="case-nav-all" href="../index.html#work">All case files</a><a href="excision.html">Excision &rarr;</a></nav>
+  </main>
+
+  <footer class="chapter ch-contact" id="contact" aria-labelledby="contact-title">
+    <div class="opener">
+      <p class="entry-no">CONTACT</p>
+      <h2 class="chapter-title" id="contact-title">Contact</h2>
+      <p class="chapter-gloss">Get in touch.</p>
+      <div class="double-rule" aria-hidden="true"></div>
+    </div>
+    <div class="chapter-body">
+      <p>Darek Anderson, Matthews, North Carolina.</p>
+      <ul class="contact-list">
+        <li><span class="link-label">Email:</span> <a href="mailto:darek.m.anderson@gmail.com">darek.m.anderson@gmail.com</a></li>
+        <li><span class="link-label">LinkedIn:</span> <a href="https://www.linkedin.com/in/darek-anderson-012110329">linkedin.com/in/darek-anderson-012110329</a></li>
+        <li><span class="link-label">GitHub:</span> <a href="https://github.com/darek225">github.com/darek225</a></li>
+        <li><span class="link-label">Notes feed:</span> <a href="../notes.xml">RSS</a></li>
+        <li><span class="link-label">X:</span> <a href="https://x.com/Darek_225">@Darek_225</a></li>
+      </ul>
+    </div>
+
+    <nav class="foot-nav" aria-label="Site"><a href="../index.html">Home</a><a href="../index.html#work">Work</a><a href="../notes.html">Notes</a><a href="../study.html">Study</a><a href="../story.html">Story</a><a href="../resume.html">Resume</a><a href="#">Back to top</a></nav>
+  </footer>
+
+
+</div><!-- /.page -->
+<script src="../assets/enhance.js" defer></script>
+<script src="../assets/kit.js" defer></script><script src="../assets/pass3.js" defer></script><script src="../assets/alive.js" defer></script>
+<script src="../assets/interactive-bg.js"></script><script src="../assets/toys.js"></script></body>
+</html>

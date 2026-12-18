@@ -1024,3 +1024,19 @@ body.t-gloss .era-xp .sec-title{
    layout shift in both states (proven in SKIP_LINK_REPORT.md). */
 body>.skip-link{position:absolute!important}
 body>.skip-link:focus{position:fixed!important;z-index:400!important}
+
+/* ===== content-refresh (Dec 18, 2026): Switchyard + Excision case-file themes =====
+   New body classes only; no existing page uses them, so nothing else can shift.
+   Switchyard: OG-Xbox green on near-black, sleek. Excision: black/blood horror. */
+body.t-switchyard{--bg:#070b04;--panel:#0e1507;--panel2:#131d0a;--ink:#e9f6da;--muted:#a9c48d;--accent:#9be81e;--accent2:#c8ff6e;--line:#3d5a1e;--link:#c8ff6e;--rad:2px;--fd:'Work Sans',Verdana,sans-serif;--fb:Verdana,Geneva,sans-serif;--fm:'IBM Plex Mono',monospace;background:#070b04;background-image:radial-gradient(90% 60% at 50% 0%,rgba(120,200,30,.10),transparent 60%),var(--noise)}
+body.t-switchyard .chapter-title{color:#fff;font-weight:300}
+body.t-switchyard .tab-panel,body.t-switchyard .index-card{background:#0e1507;border:1px solid #3d5a1e;border-left:5px solid #9be81e;box-shadow:8px 8px 0 rgba(0,0,0,.4);color:#e9f6da}
+body.t-switchyard .index-card-head,body.t-switchyard .index-card-rows dt{color:#9be81e}
+body.t-switchyard .site-nav{background:#0a0f05;border-bottom:2px solid #9be81e}
+body.t-switchyard .nav-brand{color:#fff}
+body.t-excision{--bg:#0a0505;--panel:#150b0b;--panel2:#1c0f0f;--ink:#ece0d8;--muted:#b39a90;--accent:#c93325;--accent2:#ff7a5c;--line:#5a2d24;--link:#ff9a80;--rad:0;--fd:'Archivo Black',Arial,sans-serif;--fb:Verdana,Geneva,sans-serif;--fm:'IBM Plex Mono',monospace;background:#0a0505;background-image:radial-gradient(80% 50% at 50% 0%,rgba(160,25,15,.12),transparent 60%),var(--noise)}
+body.t-excision .chapter-title{color:#f4e9e2;letter-spacing:1px}
+body.t-excision .tab-panel,body.t-excision .index-card{background:#150b0b;border:1px solid #5a2d24;border-left:5px solid #c93325;box-shadow:8px 8px 0 rgba(0,0,0,.5);color:#ece0d8}
+body.t-excision .index-card-head,body.t-excision .index-card-rows dt{color:#ff7a5c}
+body.t-excision .site-nav{background:#0d0606;border-bottom:2px solid #c93325}
+body.t-excision .nav-brand{color:#f4e9e2}

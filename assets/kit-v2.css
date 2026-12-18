@@ -590,3 +590,9 @@ body.m-study .scrap:nth-child(3) h3{font-family:'Special Elite',var(--mono);font
 .skin-longrun{background:#0a1420;color:#dceeff}
 .skin-longrun .art{background:linear-gradient(0deg,transparent 0 58%,rgba(255,215,106,.85) 58% calc(58% + 3px),transparent calc(58% + 3px)),repeating-linear-gradient(90deg,transparent 0 34px,rgba(255,215,106,.4) 34px 36px),#0a1420}
 .skin-longrun h3 a{font-family:var(--pix);font-size:30px;color:#ffd76a}
+.skin-switchyard{background:#070b04;color:#e9f6da}
+.skin-switchyard .art{background:linear-gradient(rgba(155,232,30,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(155,232,30,.10) 1px,transparent 1px),radial-gradient(circle at 50% 120%,rgba(155,232,30,.4),transparent 55%),#070b04;background-size:24px 24px,24px 24px,100% 100%}
+.skin-switchyard h3 a{font-family:var(--mono);font-weight:700;font-size:19px;color:#9be81e;letter-spacing:2px;text-transform:uppercase}
+.skin-excision{background:#0a0505;color:#ece0d8}
+.skin-excision .art{background:radial-gradient(80% 60% at 50% 0%,rgba(160,25,15,.22),transparent 60%),repeating-linear-gradient(180deg,transparent 0 10px,rgba(201,51,37,.16) 10px 11px),#0a0505}
+.skin-excision h3 a{font-family:var(--pix);font-size:30px;color:#ff7a5c}

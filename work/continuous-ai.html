@@ -109,7 +109,7 @@
     <div class="case-tabs" data-tabs>
       <section class="tab-panel" id="panel-built">
         <h2 class="case-label">BUILT</h2>
-        <p>The design is layered and native, not a wrapper over a turn-based model. Three layers run at different timescales over one persistent state: a fast layer (GLA), and tactical and deliberative layers (Gated DeltaNet) with an exact 1024-token window, a size locked by measurement in the first workstream, not picked by feel. The layers update each other continuously in both directions; there are no text prompts and no request-response turns between them.</p><p>Perception starts from a frozen SigLIP2 embedding space, with DINOv2 patches for verification. Training runs on free compute pools (Kaggle GPU, TPU, and CPU sessions) under a standing rule: when a layer stops improving, the work moves to the next layer instead of waiting.</p>
+        <p>The design is layered and native, not a wrapper over a turn-based model. Three layers run at different timescales over one persistent state: a fast layer (GLA), and tactical and deliberative layers (Gated DeltaNet) with an exact 1024-token window, a size locked by measurement in the first workstream, not picked by feel. The layers update each other continuously in both directions; there are no text prompts and no request-response turns between them.</p><p>Perception starts from a frozen SigLIP2 embedding space, with DINOv2 patches for verification. Training ran on free compute pools (Kaggle GPU, TPU, and CPU sessions) under a standing rule: when a layer stops improving, the work moves to the next layer instead of waiting. Training has since moved in-loop (the policy trains inside the closed loop and learns from its own errors, instead of imitating recordings) and onto Darek&rsquo;s laptop; see Results.</p>
       </section>
       <section class="tab-panel" id="panel-broke">
         <h2 class="case-label">WHAT BROKE</h2>
@@ -121,8 +121,9 @@
       </section>
       <section class="tab-panel" id="panel-results">
         <h2 class="case-label">RESULTS</h2>
-        <p>In development. The first real task for the screen-control layer is modeling an object in Blender. One longer training run at the larger model size is the last lever for workstream 2; after it, the build moves to the next layer either way, and the earlier layers get improved later.</p>
-        <p>Update, Dec 1, 2026: two more workstreams have closed since the report above: WS6 is closed, and WS10 closed with a pass. Layer 1 works except on exact transform amounts. Layer 3&rsquo;s planning core passes. Layer 2 is still a hand-built tracker stand-in. Grading is still per run, against bars written before the build.</p>
+        <p>Update, Dec 18, 2026: the servo verdict landed on Dec 12. SERVO PASS: 177 of 250 pooled, against a bar of 50 of 250 (per-set 36, 36, 39, 34, 32; fidelity 1.0). The wall was never the policy&rsquo;s decisions; it was the learned numeric amounts. Transform amounts are a servo/tracker function at decode time, not something the network predicts. The formal control record closed Dec 15: control pooled exactly 23 of 250, action accuracy 0.802, combined bar-1 score 1.0, no void condition.</p>
+        <p>Stage C takes the stack to the real screen on Darek&rsquo;s laptop (RTX 4070, Blender 5.2.1), under a 20 GB storage cap with datasets held cloud-side. The first real-screen exam scored tools-allowed 6 of 10 and clicks-only 0 of 10. Diagnosis found the binding constraint is the training recipe, not focus or budget: the expert answer key was wrong exactly where the student fails, and rounds were restarting from the same weights. The fix (a 3D-correct expert, no reinforcement of agreed no-op ticks, rounds that accumulate) is built and tested; its launch is staged. The autonomous overnight training loop stays off, on Darek&rsquo;s order, and the next direction is his call.</p>
+        <p>The project is open source (standing commitment, Dec 18, 2026).</p>
       </section>
     </div>
   </article>

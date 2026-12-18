@@ -57,6 +57,8 @@ const PROJECTS = [
   { slug: "wildclash",           name: "WildClash",           page: "work/wildclash.html",           pats: [/\bWildClash\b/i] },
   { slug: "subboard",            name: "SubBoard",            page: "work/subboard.html",            pats: [/\bSubBoard\b/i] },
   { slug: "longrun-bench",       name: "LongRun Bench",       page: "work/longrun-bench.html",       pats: [/\bLongRun Bench\b/i] },
+  { slug: "switchyard",          name: "Switchyard",          page: "work/switchyard.html",          pats: [/\bSwitchyard\b/i] },
+  { slug: "excision",            name: "Excision",            page: "work/excision.html",            pats: [/\bExcision\b/i] },
 ];
 const bySlug = Object.fromEntries(PROJECTS.map(p => [p.slug, p]));
 
