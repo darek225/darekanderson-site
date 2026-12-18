@@ -1,0 +1,518 @@
+[
+ {
+  "slug": "STORE",
+  "overflowX": 0,
+  "scrollH": 8897,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "All",
+   "top": 179,
+   "bottom": 200,
+   "inFold": true
+  },
+  "h1": "Free Online Tools",
+  "title": "Free Online Tools: 20 Small Tools for Money, Work, Home and Study",
+  "errors": [
+   "Failed to load resource: the server responded with a status of 404 (File not found)",
+   "Failed to load resource: the server responded with a status of 404 (File not found)",
+   "Failed to load resource: the server responded with a status of 404 (File not found)",
+   "Failed to load resource: the server responded with a status of 404 (File not found)",
+   "Failed to load resource: the server responded with a status of 404 (File not found)"
+  ]
+ },
+ {
+  "slug": "settleup",
+  "overflowX": 0,
+  "scrollH": 3861,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Copy the settlement",
+   "top": 510,
+   "bottom": 550,
+   "inFold": true
+  },
+  "h1": "SettleUp",
+  "title": "SettleUp: Split Shared Expenses and See Who Pays Whom",
+  "errors": []
+ },
+ {
+  "slug": "quotesheet",
+  "overflowX": 0,
+  "scrollH": 2324,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Print or save as PDF",
+   "top": 191,
+   "bottom": 233,
+   "inFold": true
+  },
+  "h1": "QuoteSheet",
+  "title": "QuoteSheet: Make a Clean Customer Quote in Minutes",
+  "errors": []
+ },
+ {
+  "slug": "subtally",
+  "overflowX": 0,
+  "scrollH": 2366,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Per month",
+   "top": 539,
+   "bottom": 579,
+   "inFold": true
+  },
+  "h1": "SubTally",
+  "title": "SubTally: Find Every Subscription in Your Bank Statement",
+  "errors": []
+ },
+ {
+  "slug": "shiftswap",
+  "overflowX": 0,
+  "scrollH": 3217,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Re-check",
+   "top": 563,
+   "bottom": 603,
+   "inFold": true
+  },
+  "h1": "ShiftSwap",
+  "title": "ShiftSwap: Schedule Checker for Double Bookings and Short Rest",
+  "errors": []
+ },
+ {
+  "slug": "owedboard",
+  "overflowX": 0,
+  "scrollH": 5876,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Copy this draft",
+   "top": 2156,
+   "bottom": 2196,
+   "inFold": false
+  },
+  "h1": "OwedBoard",
+  "title": "OwedBoard: Overdue Invoice Tracker With Reminder Drafts",
+  "errors": []
+ },
+ {
+  "slug": "mileagemate",
+  "overflowX": 0,
+  "scrollH": 1455,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Build the report",
+   "top": 513,
+   "bottom": 561,
+   "inFold": true
+  },
+  "h1": "MileageMate",
+  "title": "MileageMate: Mileage Log Totals and Business Miles Deduction",
+  "errors": []
+ },
+ {
+  "slug": "whohasit",
+  "overflowX": 0,
+  "scrollH": 3588,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Build the report",
+   "top": 2849,
+   "bottom": 2897,
+   "inFold": false
+  },
+  "h1": "WhoHasIt",
+  "title": "WhoHasIt: Equipment Checkout Tracker, Who Has What and What Is Overdue",
+  "errors": []
+ },
+ {
+  "slug": "rentsplit",
+  "overflowX": 0,
+  "scrollH": 2594,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Split the rent",
+   "top": 1832,
+   "bottom": 1880,
+   "inFold": false
+  },
+  "h1": "RentSplit",
+  "title": "RentSplit: Split Rent Fairly by Room Size and Square Footage",
+  "errors": []
+ },
+ {
+  "slug": "pricewatch",
+  "overflowX": 0,
+  "scrollH": 4969,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "All",
+   "top": 542,
+   "bottom": 572,
+   "inFold": true
+  },
+  "h1": "PriceWatch Local",
+  "title": "PriceWatch Local: Track Store Prices, Find the Cheapest per Unit",
+  "errors": []
+ },
+ {
+  "slug": "crewday",
+  "overflowX": 0,
+  "scrollH": 3091,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Print this page",
+   "top": 231,
+   "bottom": 273,
+   "inFold": true
+  },
+  "h1": "CrewDay Sheet",
+  "title": "CrewDay Sheet: Printable Day Sheet Maker for Field Crews",
+  "errors": []
+ },
+ {
+  "slug": "rotafair",
+  "overflowX": 0,
+  "scrollH": 3201,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Build the rota",
+   "top": 2456,
+   "bottom": 2504,
+   "inFold": false
+  },
+  "h1": "RotaFair",
+  "title": "RotaFair: Build a Fair Rotation Schedule That Shares the Jobs Evenly",
+  "errors": []
+ },
+ {
+  "slug": "pantrypar",
+  "overflowX": 0,
+  "scrollH": 3422,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Build the shortfall list",
+   "top": 2683,
+   "bottom": 2731,
+   "inFold": false
+  },
+  "h1": "PantryPar",
+  "title": "PantryPar: Stock Shortfall List, What to Order to Get Back to Par",
+  "errors": []
+ },
+ {
+  "slug": "warrantywallet",
+  "overflowX": 0,
+  "scrollH": 3866,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Check warranties",
+   "top": 3154,
+   "bottom": 3202,
+   "inFold": false
+  },
+  "h1": "WarrantyWallet",
+  "title": "WarrantyWallet: Track Warranty Expiry Dates Before They Run Out",
+  "errors": []
+ },
+ {
+  "slug": "freezelist",
+  "overflowX": 0,
+  "scrollH": 3931,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Build the use-first list",
+   "top": 3192,
+   "bottom": 3240,
+   "inFold": false
+  },
+  "h1": "FreezeList",
+  "title": "FreezeList: Freezer Inventory Tracker, Use Food Before It Expires",
+  "errors": []
+ },
+ {
+  "slug": "meterread",
+  "overflowX": 0,
+  "scrollH": 3578,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Usage",
+   "top": 713,
+   "bottom": 749,
+   "inFold": true
+  },
+  "h1": "MeterRead",
+  "title": "MeterRead: Utility Meter Log Calculator for Usage, Cost, and Spikes",
+  "errors": []
+ },
+ {
+  "slug": "sleepshift",
+  "overflowX": 0,
+  "scrollH": 2309,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Bedtimes",
+   "top": 606,
+   "bottom": 646,
+   "inFold": true
+  },
+  "h1": "SleepShift",
+  "title": "SleepShift: Sleep Log Summary With Bedtime and Wake Time Spread",
+  "errors": []
+ },
+ {
+  "slug": "streaksheet",
+  "overflowX": 0,
+  "scrollH": 3771,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Build the report",
+   "top": 3133,
+   "bottom": 3181,
+   "inFold": false
+  },
+  "h1": "StreakSheet",
+  "title": "StreakSheet: Habit Streak Tracker From a Plain Text Log",
+  "errors": []
+ },
+ {
+  "slug": "gymlog",
+  "overflowX": 0,
+  "scrollH": 3268,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Compute totals",
+   "top": 2654,
+   "bottom": 2702,
+   "inFold": false
+  },
+  "h1": "GymLog Totals",
+  "title": "GymLog Totals: Workout Log Volume, Best Sets, and PR Progression",
+  "errors": []
+ },
+ {
+  "slug": "focusledger",
+  "overflowX": 0,
+  "scrollH": 3007,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Build report",
+   "top": 2294,
+   "bottom": 2342,
+   "inFold": false
+  },
+  "h1": "FocusLedger",
+  "title": "FocusLedger: Focus Time Totals From a Plain Text Log",
+  "errors": []
+ },
+ {
+  "slug": "domaindocket",
+  "overflowX": 0,
+  "scrollH": 2923,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Build the report",
+   "top": 2184,
+   "bottom": 2232,
+   "inFold": false
+  },
+  "h1": "DomainDocket",
+  "title": "DomainDocket: Domain Renewal Tracker With Due Dates and Yearly Cost",
+  "errors": []
+ },
+ {
+  "slug": "simple-accounting",
+  "overflowX": 0,
+  "scrollH": 3176,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Download from GitHub",
+   "top": 850,
+   "bottom": 888,
+   "inFold": false
+  },
+  "h1": "Simple Accounting and Small Business",
+  "title": "Simple Accounting Tools for Small Business: Free Collection",
+  "errors": []
+ },
+ {
+  "slug": "bills-and-utilities",
+  "overflowX": 0,
+  "scrollH": 2199,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Open the BillOverlap page",
+   "top": 608,
+   "bottom": 654,
+   "inFold": true
+  },
+  "h1": "Bills and Utilities",
+  "title": "Bills and Utilities: Free Tool Collection by Darek Anderson",
+  "errors": []
+ },
+ {
+  "slug": "gig-and-freelance-income",
+  "overflowX": 0,
+  "scrollH": 1240,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Open the GigLedger page",
+   "top": 467,
+   "bottom": 511,
+   "inFold": true
+  },
+  "h1": "Gig and Freelance Income",
+  "title": "Gig and Freelance Income: Free Tool Collection by Darek Anderson",
+  "errors": []
+ },
+ {
+  "slug": "creator-audio-and-podcast",
+  "overflowX": 0,
+  "scrollH": 4465,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Download from GitHub",
+   "top": 694,
+   "bottom": 734,
+   "inFold": true
+  },
+  "h1": "Creator Audio and Podcast",
+  "title": "Creator Audio and Podcast: Free Tool Collection by Darek Anderson",
+  "errors": []
+ },
+ {
+  "slug": "writers-manuscript-kit",
+  "overflowX": 0,
+  "scrollH": 3505,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Download from GitHub",
+   "top": 668,
+   "bottom": 708,
+   "inFold": true
+  },
+  "h1": "Writer's Manuscript Kit",
+  "title": "Writer's Manuscript Kit: Free Tool Collection by Darek Anderson",
+  "errors": []
+ },
+ {
+  "slug": "developer-toolbox",
+  "overflowX": 0,
+  "scrollH": 4251,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Download from GitHub",
+   "top": 628,
+   "bottom": 664,
+   "inFold": true
+  },
+  "h1": "Developer Toolbox",
+  "title": "Developer Toolbox: Free Tool Collection by Darek Anderson",
+  "errors": []
+ },
+ {
+  "slug": "study-and-flashcards",
+  "overflowX": 0,
+  "scrollH": 1007,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Download from GitHub",
+   "top": 555,
+   "bottom": 599,
+   "inFold": true
+  },
+  "h1": "Study and Flashcards",
+  "title": "Study and Flashcards: Free Tool Collection by Darek Anderson",
+  "errors": []
+ },
+ {
+  "slug": "personal-logs-and-trackers",
+  "overflowX": 0,
+  "scrollH": 2829,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Download from GitHub",
+   "top": 691,
+   "bottom": 731,
+   "inFold": true
+  },
+  "h1": "Personal Logs and Trackers",
+  "title": "Personal Logs and Trackers: Free Tool Collection by Darek Anderson",
+  "errors": []
+ },
+ {
+  "slug": "schedules-and-team-operations",
+  "overflowX": 0,
+  "scrollH": 2606,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Download from GitHub",
+   "top": 704,
+   "bottom": 744,
+   "inFold": true
+  },
+  "h1": "Schedules and Team Operations",
+  "title": "Schedules and Team Operations: Free Tool Collection by Darek Anderson",
+  "errors": []
+ },
+ {
+  "slug": "data-and-csv-tools",
+  "overflowX": 0,
+  "scrollH": 1217,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Open the SpanStats page",
+   "top": 562,
+   "bottom": 604,
+   "inFold": true
+  },
+  "h1": "Data and CSV Tools",
+  "title": "Data and CSV Tools: Free Tool Collection by Darek Anderson",
+  "errors": []
+ },
+ {
+  "slug": "bill-overlap",
+  "overflowX": 0,
+  "scrollH": 4022,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Download BillOverlap from GitHub",
+   "top": 3728,
+   "bottom": 3778,
+   "inFold": false
+  },
+  "h1": "BillOverlap",
+  "title": "BillOverlap: Compare Two Monthly Bill Histories in One Report",
+  "errors": []
+ },
+ {
+  "slug": "gig-ledger",
+  "overflowX": 0,
+  "scrollH": 4139,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Download GigLedger from GitHub",
+   "top": 3825,
+   "bottom": 3873,
+   "inFold": false
+  },
+  "h1": "GigLedger",
+  "title": "GigLedger: Gig Income History Report, Sources, Streaks, Dead Spots",
+  "errors": []
+ },
+ {
+  "slug": "span-stats",
+  "overflowX": 0,
+  "scrollH": 4605,
+  "innerH": 844,
+  "firstBtn": {
+   "text": "Download SpanStats from GitHub",
+   "top": 3704,
+   "bottom": 3752,
+   "inFold": false
+  },
+  "h1": "SpanStats",
+  "title": "SpanStats: Media Loudness Drift and Excursion Report",
+  "errors": []
+ }
+]
