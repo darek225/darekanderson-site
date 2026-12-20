@@ -1,34 +1,34 @@
 [
   {
-    "text": "REGULATION // US COMMERCE DEPARTMENT ADDS 47 ENTITIES ACROSS 12 DESTINATIONS TO EXPORT BLACKLIST, MOST OVER ADVANCED COMPUTING AND CHIP DIVERSION RISKS",
-    "url": "https://ai.info/news/commerce-47-entities-export-blacklist-ai-chips"
+    "text": "FUNDING // NVIDIA, MICROSOFT AND AMAZON IN TALKS TO INVEST UP TO $60 BILLION IN OPENAI, WITH NVIDIA UP TO $30 BILLION AND TERM SHEETS CLOSE",
+    "url": "https://ai.dosa.dev/blog/today-in-ai-2026-12-20"
   },
   {
-    "text": "RESEARCH // ANTHROPIC PUBLISHES CLAUDE CONJECTURES, 270 AI-GENERATED BIOLOGY DISCOVERIES FROM CLAUDE AGENT TEAMS, WITH UP TO $100 MILLION IN VALIDATION GRANTS",
-    "url": "https://byobot.ai/ai-news/ai-daily-newsstand-december-19-2026"
+    "text": "AI // META RELEASES MUSE GLIMMER 1.5, A 30B OPEN-WEIGHT LOCAL AGENT MODEL FOR A SINGLE CONSUMER GPU UNDER APACHE 2.0",
+    "url": "https://daimonia.ai/ai-news/2026-12-20/"
   },
   {
-    "text": "AI // GOOGLE LAUNCHES GEMINI HELIUM WITH 1M-TOKEN CONTEXT AT $1.50 PER MILLION INPUT TOKENS, CUTTING LIVE CODING COSTS UP TO 30 PERCENT",
-    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+    "text": "AI // NVIDIA RELEASES NEMOTRON-LABS CASCADE-3, AN OPEN 30B MOE CODING MODEL WITH ABOUT 3B ACTIVE PARAMETERS PER TOKEN",
+    "url": "https://ai.dosa.dev/blog/today-in-ai-2026-12-20"
   },
   {
-    "text": "AI // OPENAI MAKES GPT-LIVE-1.2 DEFAULT IN CHATGPT FOR PAID PLANS, ADDING FULL-DUPLEX LIVE VIDEO AND SCREEN SHARING",
-    "url": "https://ai.info/news/openai-gpt-live-1-2-full-duplex-video"
+    "text": "STARTUPS // PHYSICAL INTELLIGENCE RAISES OVER $1.5 BILLION AT A $20.6 BILLION VALUATION, TAKING TOTAL FUNDING PAST $3.5 BILLION",
+    "url": "https://daimonia.ai/ai-news/2026-12-20/"
   },
   {
-    "text": "AI // MISTRAL RELEASES MISTRAL 5 NANO AND FLASH AS OPEN-WEIGHT PREVIEWS DEVELOPED WITH NVIDIA, FLASH AT 422B PARAMETERS WITH 24B ACTIVE",
-    "url": "https://ai.info/news/mistral-5-nano-flash-open-weight-preview"
+    "text": "SECURITY // PALO ALTO NETWORKS TO ACQUIRE CLUTCH SECURITY TO MAP AI AGENT KEYS, TOKENS AND IDENTITIES INSIDE PRISMA AIRS",
+    "url": "https://explainx.ai/blog/palo-alto-networks-clutch-security-ai-agent-identities-prisma-airs-idira-500-million-reported-december-2026"
   },
   {
-    "text": "STARTUPS // ROBLOX ACQUIRES CUSTOMUSE AND FLOWSTATE FOR AI 3D ASSET CREATION AND VIDEO INTELLIGENCE IN ROBLOX STUDIO",
-    "url": "https://about.roblox.com/newsroom/2026/12/roblox-expands-ai-capabilities-through-acquisition-of-customuse-and-flowstate"
+    "text": "SECURITY // COGNITION ACQUIRES CRYPTO SECURITY FIRM ZELLIC AND ITS AUTONOMOUS APPSEC AGENT V12, TERMS UNDISCLOSED",
+    "url": "https://www.insightex.si/news/devin-maker-cognition-buys-crypto-security-firm-zellic-in-second-cyber-deal"
   },
   {
-    "text": "CRYPTOGRAPHY // GITHUB AI SCAN ADDS ALERTS FOR WEAK AND CLASSICAL CRYPTOGRAPHY TO SUPPORT POST-QUANTUM MIGRATION REVIEW",
-    "url": "https://blog.github.com/changelog/2026-12-18-ai-scan-support-for-cryptographic-strength-and-pqc-migration-alerts-public-previ/?utm_source=next-f9.com&utm_medium=referral"
+    "text": "REGULATION // WORLD AI COOPERATION ORGANIZATION BEGINS SUBSTANTIVE OPERATIONS IN SHANGHAI, ADOPTS RULES AND APPOINTS FIRST SECRETARY-GENERAL",
+    "url": "https://ai.zhudong.net/en/2026-12-20.html"
   },
   {
-    "text": "AI AGENTS // STRIPE LAUNCHES VAULT TO STORE CARD CREDENTIALS AND PROVISION AGENTIC TOKENS FOR AGENT-INITIATED PAYMENTS ACROSS VISA AND MASTERCARD",
-    "url": "https://stripe.com/blog/introducing-stripe-vault"
+    "text": "RESEARCH // DEEPSEEK PUBLISHES FIRST 3FS SYSTEM PAPER, DISCLOSING ABOUT 1 EIB OF MULTI-CLUSTER STORAGE AND 95-PLUS PERCENT KV-CACHE HIT RATES",
+    "url": "https://ai.zhudong.net/en/2026-12-20.html"
   }
 ]
