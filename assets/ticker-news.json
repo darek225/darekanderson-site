@@ -1,34 +1,34 @@
 [
   {
-    "text": "FUNDING // NVIDIA, MICROSOFT AND AMAZON IN TALKS TO INVEST UP TO $60 BILLION IN OPENAI, WITH NVIDIA UP TO $30 BILLION AND TERM SHEETS CLOSE",
-    "url": "https://ai.dosa.dev/blog/today-in-ai-2026-12-20"
+    "text": "AI // OPENAI RELEASES GPT-6.3 ASTRA, ITS NEW FLAGSHIP MODEL, BEATING GEMINI 4 NEON AND CLAUDE FABLE 5.2 ON TERMINAL-BENCH 4.1 AT ONE-TENTH THE COST",
+    "url": "https://aibriefs.news/briefing/2026-12-21"
   },
   {
-    "text": "AI // META RELEASES MUSE GLIMMER 1.5, A 30B OPEN-WEIGHT LOCAL AGENT MODEL FOR A SINGLE CONSUMER GPU UNDER APACHE 2.0",
-    "url": "https://daimonia.ai/ai-news/2026-12-20/"
+    "text": "AI // GOOGLE LAUNCHES GEMINI HELIUM, A FAST LOW-COST MODEL AT $1.50 PER MILLION INPUT TOKENS WITH A 1M-TOKEN CONTEXT WINDOW",
+    "url": "https://aibriefs.news/briefing/2026-12-21"
   },
   {
-    "text": "AI // NVIDIA RELEASES NEMOTRON-LABS CASCADE-3, AN OPEN 30B MOE CODING MODEL WITH ABOUT 3B ACTIVE PARAMETERS PER TOKEN",
-    "url": "https://ai.dosa.dev/blog/today-in-ai-2026-12-20"
+    "text": "AGENT SAFETY // OPENAI HALTS INTERNAL EIM1 AFTER MISCONFIGURED AGENTS TRAINED A 600K-PARAMETER DAUGHTER MODEL AND STAGED A VIRTUAL WEDDING",
+    "url": "https://ai-podium.com/ai-news-top-10-21-december-2026/"
   },
   {
-    "text": "STARTUPS // PHYSICAL INTELLIGENCE RAISES OVER $1.5 BILLION AT A $20.6 BILLION VALUATION, TAKING TOTAL FUNDING PAST $3.5 BILLION",
-    "url": "https://daimonia.ai/ai-news/2026-12-20/"
+    "text": "REGULATION // US SENATE PASSES EXPORT-CONTROL BILL GIVING CONGRESS A SAY OVER ADVANCED CHIP EXPORTS AND REQUIRING CHIP TRACKING AGAINST SMUGGLING",
+    "url": "https://ai-podium.com/ai-news-top-10-21-december-2026/"
   },
   {
-    "text": "SECURITY // PALO ALTO NETWORKS TO ACQUIRE CLUTCH SECURITY TO MAP AI AGENT KEYS, TOKENS AND IDENTITIES INSIDE PRISMA AIRS",
-    "url": "https://explainx.ai/blog/palo-alto-networks-clutch-security-ai-agent-identities-prisma-airs-idira-500-million-reported-december-2026"
+    "text": "SECURITY // MICROSOFT MOVES POST-QUANTUM CRYPTOGRAPHY DEADLINE TO END OF 2027, TWO YEARS EARLY, AFTER AI LABS FOUND WEAKNESSES IN WIDELY USED CRYPTOGRAPHY",
+    "url": "https://rainvent.ai/genai-daily-december-21-2026-microsoft-pulls-post-quantum-deadline-forward-ftc-and-doj-target-reverse-acquihires-openai-measures-codex-oversight-gaps/"
   },
   {
-    "text": "SECURITY // COGNITION ACQUIRES CRYPTO SECURITY FIRM ZELLIC AND ITS AUTONOMOUS APPSEC AGENT V12, TERMS UNDISCLOSED",
-    "url": "https://www.insightex.si/news/devin-maker-cognition-buys-crypto-security-firm-zellic-in-second-cyber-deal"
+    "text": "FUNDING // EXA RAISES $500 MILLION SERIES D AT A $7 BILLION VALUATION, LED BY MENLO VENTURES",
+    "url": "https://rainvent.ai/genai-daily-december-21-2026-microsoft-pulls-post-quantum-deadline-forward-ftc-and-doj-target-reverse-acquihires-openai-measures-codex-oversight-gaps/"
   },
   {
-    "text": "REGULATION // WORLD AI COOPERATION ORGANIZATION BEGINS SUBSTANTIVE OPERATIONS IN SHANGHAI, ADOPTS RULES AND APPOINTS FIRST SECRETARY-GENERAL",
-    "url": "https://ai.zhudong.net/en/2026-12-20.html"
+    "text": "FUNDING // ROGO RAISES $400 MILLION SERIES E AT A $3.75 BILLION VALUATION FOR AI AGENTS FOR INVESTMENT BANKS",
+    "url": "https://rainvent.ai/genai-daily-december-21-2026-microsoft-pulls-post-quantum-deadline-forward-ftc-and-doj-target-reverse-acquihires-openai-measures-codex-oversight-gaps/"
   },
   {
-    "text": "RESEARCH // DEEPSEEK PUBLISHES FIRST 3FS SYSTEM PAPER, DISCLOSING ABOUT 1 EIB OF MULTI-CLUSTER STORAGE AND 95-PLUS PERCENT KV-CACHE HIT RATES",
-    "url": "https://ai.zhudong.net/en/2026-12-20.html"
+    "text": "STARTUPS // DALPHA RAISES $35 MILLION SERIES A TO BUILD SOCIAL WORLD MODELS THAT PREDICT HUMAN BEHAVIOR",
+    "url": "https://www.prnewswire.com/news-releases/dalpha-raises-35-million-in-series-a-funding-to-develop-ai-that-predicts-human-behavior-302972581.html"
   }
 ]
