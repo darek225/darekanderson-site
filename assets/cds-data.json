@@ -1,38 +1,8 @@
 {
-  "builtAt": "2026-12-14T14:37:51.874Z",
+  "builtAt": "2026-12-21T14:33:13.561Z",
   "source": "iTunes Search API (30s previews); album set = hand-picked seeds + Darek's Spotify (saved albums, saved artists, recent Liked Songs)",
-  "featured": {
-    "label": "TOP SONG THIS WEEK",
-    "title": "Rivet Head",
-    "artist": "Chemlab",
-    "album": "Burn Out At the Hydrogen Bar",
-    "genre": "Electronic",
-    "spotifyUrl": "https://open.spotify.com/track/4Za3uFAhTi3abDIo60oQJm?si=OTNhm4NAQKiTot6PPwdg4g",
-    "pulledAt": "2026-12-14T14:25:27.182Z"
-  },
+  "featured": null,
   "albums": [
-    {
-      "artist": "Chemlab",
-      "album": "Rivet Head",
-      "year": 1993,
-      "genre": "Electronic",
-      "genreRaw": "Electronic",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m08/d09/h18/mzi.pzvezyfp.tif/600x600bb.jpg",
-      "note": "",
-      "source": "spotify",
-      "spotifyUrl": "https://open.spotify.com/track/4Za3uFAhTi3abDIo60oQJm?si=OTNhm4NAQKiTot6PPwdg4g",
-      "featured": true,
-      "badge": "TOP SONG THIS WEEK",
-      "singleOf": "Burn Out At the Hydrogen Bar",
-      "tracks": [
-        {
-          "n": 1,
-          "title": "Rivet Head",
-          "ms": 231867,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/95/aa/98/95aa9857-c597-6439-cc50-d177e91f7132/mzaf_17869820243387507329.plus.aac.p.m4a"
-        }
-      ]
-    },
     {
       "artist": "Stone Temple Pilots",
       "album": "Core (Remastered)",
@@ -498,7 +468,7 @@
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/90/a2/00/90a20023-aaff-c9ff-6e25-ca068047bcf3/0075678014369.jpg/600x600bb.jpg",
       "note": "",
       "source": "spotify",
-      "spotifyUrl": "https://open.spotify.com/album/6P3Fqm7z9wr5GeatpVZ5ut?si=ayCUQX4DQ92s8nsJiJaDtg",
+      "spotifyUrl": "https://open.spotify.com/album/6P3Fqm7z9wr5GeatpVZ5ut?si=nx1fCQloRdWbBylR5p04XQ",
       "tracks": [
         {
           "n": 1,
@@ -571,7 +541,7 @@
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/b1/a7/ec/b1a7ec27-4b65-8f21-79fa-f78b23aa2568/603497891078.jpg/600x600bb.jpg",
       "note": "",
       "source": "spotify",
-      "spotifyUrl": "https://open.spotify.com/album/4O7PQY7R5d5gUV8hftZHHT?si=_oX3f9hXR9uSTYaN_ONLJA",
+      "spotifyUrl": "https://open.spotify.com/album/4O7PQY7R5d5gUV8hftZHHT?si=m75Q3Wu-SI2ak1yHAFY2-Q",
       "tracks": [
         {
           "n": 1,
@@ -800,7 +770,7 @@
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d8/7e/bc/d87ebc70-fc46-e1f4-a512-7bfae0688d84/mzi.twornnld.jpg/600x600bb.jpg",
       "note": "",
       "source": "spotify",
-      "spotifyUrl": "https://open.spotify.com/album/3Rk48nd3gDgBIq0uYT98AS?si=DGVg2dXQROe5fIEppzTW4Q",
+      "spotifyUrl": "https://open.spotify.com/album/3Rk48nd3gDgBIq0uYT98AS?si=1Hzk5TIlTHqPdv6dA8sIJA",
       "tracks": [
         {
           "n": 1,
@@ -909,7 +879,7 @@
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Features124/v4/73/06/19/73061928-34a2-6462-963a-039203d507fe/dj.cloeijsr.png/600x600bb.jpg",
       "note": "",
       "source": "spotify",
-      "spotifyUrl": "https://open.spotify.com/album/7GttoSWxEi5lZvIWeSrh6n?si=5Epalx78TnGmHvlCso5UDQ",
+      "spotifyUrl": "https://open.spotify.com/album/7GttoSWxEi5lZvIWeSrh6n?si=ou-ImtzaThKn1XVaADmmWw",
       "tracks": [
         {
           "n": 1,
@@ -982,7 +952,7 @@
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/83/e5/ef/83e5effa-fa22-7833-ef04-b379387534e6/0603497844739.jpg/600x600bb.jpg",
       "note": "",
       "source": "spotify",
-      "spotifyUrl": "https://open.spotify.com/album/0NokM2CRbGwVjhS7J1nyAC?si=CEQIYo4HQaqVV8xwGNG7Ag",
+      "spotifyUrl": "https://open.spotify.com/album/0NokM2CRbGwVjhS7J1nyAC?si=gDm12Q75QS-cELoobabrug",
       "tracks": [
         {
           "n": 1,
@@ -1061,7 +1031,7 @@
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1a/f7/d9/1af7d9a7-e25a-61fd-35cb-33794518ff91/810083963488.png/600x600bb.jpg",
       "note": "",
       "source": "spotify",
-      "spotifyUrl": "https://open.spotify.com/album/7c5QXpljIbMDB59ugMhu7Z?si=1gPsFKc3RyKDZpkwua2ztQ",
+      "spotifyUrl": "https://open.spotify.com/album/7c5QXpljIbMDB59ugMhu7Z?si=QoYNikYbR2idSZJCjEPjYw",
       "tracks": [
         {
           "n": 1,
@@ -1152,7 +1122,7 @@
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/f7/50/56/f75056b7-d390-d215-51c5-3695dc6fe468/810083961095.png/600x600bb.jpg",
       "note": "",
       "source": "spotify",
-      "spotifyUrl": "https://open.spotify.com/album/70uejEPPRPSLBrTRdfghP5?si=bYTiM0JARiGUhNKjXkHrDg",
+      "spotifyUrl": "https://open.spotify.com/album/70uejEPPRPSLBrTRdfghP5?si=l4yShmEyQgW8r7mRQa17ug",
       "tracks": [
         {
           "n": 1,
@@ -1237,7 +1207,7 @@
       "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d4/8a/52/d48a5231-de0a-9c3d-761a-ee27137260d1/858978005998.png/600x600bb.jpg",
       "note": "",
       "source": "spotify",
-      "spotifyUrl": "https://open.spotify.com/album/3KESkLVC8ivaWmZAoDinoc?si=Rio_p_jwToS7_BCHNQLXgA",
+      "spotifyUrl": "https://open.spotify.com/album/3KESkLVC8ivaWmZAoDinoc?si=ZeTzaqj-QP6K7BqAnrrD_g",
       "tracks": [
         {
           "n": 1,
@@ -1310,194 +1280,6 @@
           "title": "Hardwired (Live at the Masonic, San Francisco, CA - Nov. 3rd, 2018)",
           "ms": 260969,
           "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/10/1d/e6/101de6bf-ec00-1a14-ec37-d6bddaee45c9/mzaf_16600969735968517510.plus.aac.p.m4a"
-        }
-      ]
-    },
-    {
-      "artist": "Chemlab",
-      "album": "Burn Out At the Hydrogen Bar",
-      "year": 1993,
-      "genre": "Electronic",
-      "genreRaw": "Electronic",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/y2005/m08/d09/h18/mzi.pzvezyfp.tif/600x600bb.jpg",
-      "note": "",
-      "source": "spotify",
-      "spotifyUrl": null,
-      "tracks": [
-        {
-          "n": 1,
-          "title": "First Suture",
-          "ms": 38107,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c3/5e/f6/c35ef6e8-aec2-abe4-3ea3-65e8def3694c/mzaf_4164731895308951117.plus.aac.p.m4a"
-        },
-        {
-          "n": 2,
-          "title": "Codeine, Glue, and You",
-          "ms": 285800,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/41/46/00/414600ee-34b8-9995-a370-9d984259e29c/mzaf_13912378300950192512.plus.aac.p.m4a"
-        },
-        {
-          "n": 3,
-          "title": "Suicide Jag",
-          "ms": 289587,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/19/63/89/196389bc-181c-d97e-9a3d-a662668e3761/mzaf_17715243740833313436.plus.aac.p.m4a"
-        },
-        {
-          "n": 4,
-          "title": "Second Suture",
-          "ms": 10267,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/95/36/cf/9536cf74-7c1c-aaa5-5c8d-8813580561c3/mzaf_16929175633093998350.plus.aac.p.m4a"
-        },
-        {
-          "n": 5,
-          "title": "Chemical Halo",
-          "ms": 290440,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/76/47/83/764783bd-1512-93e9-9088-558ba0236b03/mzaf_3004486992997640376.plus.aac.p.m4a"
-        },
-        {
-          "n": 6,
-          "title": "Neurozone",
-          "ms": 357440,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/75/4c/ab/754cabe9-9f94-f877-3975-b89ba1616201/mzaf_4592989908951588831.plus.aac.p.m4a"
-        },
-        {
-          "n": 7,
-          "title": "Elephant Man",
-          "ms": 249653,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/87/36/91/87369144-ce5e-b2ae-b6ad-554cb7276ac8/mzaf_14493107788067483296.plus.aac.p.m4a"
-        },
-        {
-          "n": 8,
-          "title": "Third Suture",
-          "ms": 71227,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e3/6c/a6/e36ca67f-9d81-8031-798e-585e77e52eca/mzaf_8403395818109232780.plus.aac.p.m4a"
-        },
-        {
-          "n": 9,
-          "title": "Rivet Head",
-          "ms": 231867,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/95/aa/98/95aa9857-c597-6439-cc50-d177e91f7132/mzaf_17869820243387507329.plus.aac.p.m4a"
-        },
-        {
-          "n": 10,
-          "title": "Derailer",
-          "ms": 304547,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ae/07/cd/ae07cd06-ea4d-974f-9975-df68ea87285a/mzaf_9888803095159064239.plus.aac.p.m4a"
-        },
-        {
-          "n": 11,
-          "title": "Fourth Suture",
-          "ms": 17773,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/98/48/38/98483891-53e6-d744-0e8e-8d7031176809/mzaf_4199459675651682339.plus.aac.p.m4a"
-        },
-        {
-          "n": 12,
-          "title": "Summer of Hate",
-          "ms": 406520,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fd/35/27/fd352756-792c-df2d-6f21-b96ff1fb59ce/mzaf_18223993449651662820.plus.aac.p.m4a"
-        },
-        {
-          "n": 13,
-          "title": "Final Suture",
-          "ms": 26333,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a3/a4/f1/a3a4f1fa-bdab-933d-0550-45791ed5bac2/mzaf_16635270396613027834.plus.aac.p.m4a"
-        },
-        {
-          "n": 14,
-          "title": "Chemical Halo (Martin Atkins Mix)",
-          "ms": 305280,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cd/8e/ae/cd8eae95-e018-d56b-60be-9f9e8baf1e09/mzaf_3761372636725621270.plus.aac.p.m4a"
-        },
-        {
-          "n": 15,
-          "title": "Suicide Jag (Mark Blasquez Mix)",
-          "ms": 314307,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/88/81/dd/8881ddbe-01ca-367c-8bcb-a4a77c291ce8/mzaf_3510669282132142852.plus.aac.p.m4a"
-        }
-      ]
-    },
-    {
-      "artist": "Soundgarden",
-      "album": "Louder Than Love",
-      "year": 1989,
-      "genre": "Rock",
-      "genreRaw": "Hard Rock",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/7f/17/4f/7f174f0c-4762-8298-e84f-568ec680d4c2/00602557008388.rgb.jpg/600x600bb.jpg",
-      "note": "",
-      "source": "spotify",
-      "spotifyUrl": null,
-      "tracks": [
-        {
-          "n": 1,
-          "title": "Ugly Truth",
-          "ms": 326375,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1d/f3/30/1df33077-2855-cb7b-3fd2-bef364048e3c/mzaf_10535247536841365581.plus.aac.p.m4a"
-        },
-        {
-          "n": 2,
-          "title": "Hands All Over",
-          "ms": 360286,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/65/e3/19/65e31923-74ed-7ad8-2faa-2891ea8eb864/mzaf_15500970872209985919.plus.aac.p.m4a"
-        },
-        {
-          "n": 3,
-          "title": "Gun",
-          "ms": 282627,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bd/fd/2d/bdfd2d47-ca70-775f-9b57-9f2c8b18cb63/mzaf_3747004398559469785.plus.aac.p.m4a"
-        },
-        {
-          "n": 4,
-          "title": "Power Trip",
-          "ms": 251726,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c2/ce/25/c2ce256e-a224-a479-fe40-8f4b3af02f66/mzaf_2892901744757683322.plus.aac.p.m4a"
-        },
-        {
-          "n": 5,
-          "title": "Get On the Snake",
-          "ms": 223684,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/61/63/5c/61635c6c-52b8-c7c1-31d4-6ccb14587fc4/mzaf_772782811638729057.plus.aac.p.m4a"
-        },
-        {
-          "n": 6,
-          "title": "Full On Kevin's Mom",
-          "ms": 217515,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5e/85/a1/5e85a13e-f44d-9297-efd7-1a96030071e4/mzaf_10616636429540465568.plus.aac.p.m4a"
-        },
-        {
-          "n": 7,
-          "title": "Loud Love",
-          "ms": 297072,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/35/d6/ad/35d6ad5e-03a3-77d5-518a-2870eab4f8bf/mzaf_4485180778336223440.plus.aac.p.m4a"
-        },
-        {
-          "n": 8,
-          "title": "I Awake",
-          "ms": 260992,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ec/9a/d1/ec9ad15b-5989-e1f2-1ba9-2b80cc01eb6c/mzaf_13878178868228399968.plus.aac.p.m4a"
-        },
-        {
-          "n": 9,
-          "title": "No Wrong No Right",
-          "ms": 288703,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f5/3b/ed/f53bed60-9491-503b-4567-7f161a5a80d6/mzaf_10508793936704019244.plus.aac.p.m4a"
-        },
-        {
-          "n": 10,
-          "title": "Uncovered",
-          "ms": 271904,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ee/82/04/ee82049b-e73d-db10-079f-6e8af9bbc4d6/mzaf_6966549837776520683.plus.aac.p.m4a"
-        },
-        {
-          "n": 11,
-          "title": "Big Dumb Sex",
-          "ms": 251229,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c3/87/08/c38708d0-94ea-fca1-094e-c8962f5fc98b/mzaf_12291984569281362155.plus.aac.p.m4a"
-        },
-        {
-          "n": 12,
-          "title": "Full On (Reprise)",
-          "ms": 162691,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/27/4a/9a/274a9a61-1aaf-a210-8153-46061f79c150/mzaf_16275955472610473145.plus.aac.p.m4a"
         }
       ]
     },
@@ -1587,857 +1369,991 @@
       ]
     },
     {
-      "artist": "Praga Khan",
-      "album": "Pragamatic (Remastered)",
-      "year": 1998,
-      "genre": "Electronic",
-      "genreRaw": "Electronic",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/1a/d7/f4/1ad7f4e4-918e-803c-5b2a-9a075a7369b2/060768801622_cover.jpg/600x600bb.jpg",
+      "artist": "Steely Dan",
+      "album": "Aja",
+      "year": 1977,
+      "genre": "Rock",
+      "genreRaw": "Rock",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/c2/3c/54/c23c5414-20d1-7aea-f0f5-187974c58d65/23UMGIM79990.rgb.jpg/600x600bb.jpg",
       "note": "",
       "source": "spotify",
       "spotifyUrl": null,
       "tracks": [
         {
           "n": 1,
-          "title": "Luv U Still",
-          "ms": 328133,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/31/13/63/311363ab-8314-4e7a-8584-9694d07ed19a/mzaf_8500972375628228902.plus.aac.p.m4a"
+          "title": "Black Cow",
+          "ms": 310107,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4f/87/0f/4f870f48-4fc1-c688-777c-20dc3d022c1d/mzaf_2514224850675340364.plus.aac.p.m4a"
         },
         {
           "n": 2,
-          "title": "Remove the Armour",
-          "ms": 170627,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/c1/66/9e/c1669eb1-1185-dbe6-5f8c-58e7edf83f35/mzaf_12159359804973705453.plus.aac.p.m4a"
+          "title": "Aja",
+          "ms": 477926,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bb/30/75/bb30757f-2753-cdd4-ea14-f9ba41105fd6/mzaf_11994845331987705264.plus.aac.p.m4a"
         },
         {
           "n": 3,
-          "title": "I Want You",
-          "ms": 224640,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/b4/6d/24/b46d248b-bf7d-2c42-b221-2699a009c814/mzaf_13324895010032441147.plus.aac.p.m4a"
+          "title": "Deacon Blues",
+          "ms": 455498,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7d/8b/cb/7d8bcb40-06ac-011d-04ca-a410eb75e625/mzaf_3669432319389931140.plus.aac.p.m4a"
         },
         {
           "n": 4,
-          "title": "Insanity",
-          "ms": 239533,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/bc/f1/5f/bcf15f9f-2535-6a66-ce85-656afb9c0eae/mzaf_1625437436609649870.plus.aac.p.m4a"
+          "title": "Peg",
+          "ms": 237066,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6e/6a/fe/6e6afe03-4de1-e257-291e-d7737f283aa9/mzaf_16291204637208970374.plus.aac.p.m4a"
         },
         {
           "n": 5,
-          "title": "Look at Me Now",
-          "ms": 268000,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/b1/8f/2a/b18f2ae3-99f4-6966-e0c1-836905f1ed59/mzaf_8752120051835758462.plus.aac.p.m4a"
+          "title": "Home At Last",
+          "ms": 335038,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/85/38/d0/8538d05b-84bb-c8e9-5967-ac36098115e4/mzaf_15840531212540405236.plus.aac.p.m4a"
         },
         {
           "n": 6,
-          "title": "My Mind Is My Enemy",
-          "ms": 251960,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/de/db/4a/dedb4af1-3e61-d5cd-8ef4-dcb176a6bc09/mzaf_1943621473248102239.plus.aac.p.m4a"
+          "title": "I Got The News",
+          "ms": 307583,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3b/72/fe/3b72fe52-5cbb-88a0-5694-2b2c7f36c7a0/mzaf_71173421241313865.plus.aac.p.m4a"
         },
         {
           "n": 7,
-          "title": "Injected with a Poison",
-          "ms": 306373,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/9d/86/9c/9d869cc1-728b-546b-f4cf-cf47b06e3c8d/mzaf_15657238128358825950.plus.aac.p.m4a"
-        },
-        {
-          "n": 8,
-          "title": "Independence",
-          "ms": 232213,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/00/47/6d/00476dec-c94b-f5b0-de53-a0cdd6f679bd/mzaf_3517762407647227112.plus.aac.p.m4a"
-        },
-        {
-          "n": 9,
-          "title": "City of a Thousand Sins",
-          "ms": 409760,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/c1/50/92/c150924a-689f-e717-29ee-2c69ddf16343/mzaf_3606151939326276922.plus.aac.p.m4a"
-        },
-        {
-          "n": 10,
-          "title": "No Sense at All",
-          "ms": 429133,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/b6/e7/13/b6e7134a-0c37-3a5f-326f-9cca3523fcbf/mzaf_1790660033661205902.plus.aac.p.m4a"
-        },
-        {
-          "n": 11,
-          "title": "Stoned on Your Love",
-          "ms": 276827,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview128/v4/c4/8b/62/c48b62d3-1321-2d4c-621c-6de6cd48319b/mzaf_7978873988098300191.plus.aac.p.m4a"
-        },
-        {
-          "n": 12,
-          "title": "Wasting My Time",
-          "ms": 204040,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/cd/1f/8c/cd1f8c0a-8d39-8dec-02fc-296a23f7aa85/mzaf_3222694465799336547.plus.aac.p.m4a"
-        },
-        {
-          "n": 13,
-          "title": "Jazz Trippin'",
-          "ms": 267467,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/33/bc/28/33bc2878-eb03-574c-29b3-d1d29fa4ead7/mzaf_7661174431291118649.plus.aac.p.m4a"
-        },
-        {
-          "n": 14,
-          "title": "Gun Buck",
-          "ms": 373347,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/87/6d/c9/876dc930-138c-07a1-98e4-47c28cfc489a/mzaf_7398330732166527782.plus.aac.p.m4a"
-        },
-        {
-          "n": 15,
-          "title": "Double Function",
-          "ms": 340147,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview118/v4/56/f5/5f/56f55ff3-c36a-202a-ca76-8f041f74d436/mzaf_2980353230019839343.plus.aac.p.m4a"
+          "title": "Josie",
+          "ms": 273506,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/58/9f/8a/589f8a2d-fb87-da98-ac1f-351394d73588/mzaf_12249412735371544488.plus.aac.p.m4a"
         }
       ]
     },
     {
-      "artist": "Acumen Nation",
-      "album": "Territory Means the Universe",
+      "artist": "Steve Miller Band",
+      "album": "Fly Like an Eagle",
+      "year": 1976,
+      "genre": "Rock",
+      "genreRaw": "Rock",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/58/bc/73/58bc732d-8566-9626-f8da-2d9e54a3356e/13UMGIM43075.rgb.jpg/600x600bb.jpg",
+      "note": "",
+      "source": "spotify",
+      "spotifyUrl": null,
+      "tracks": [
+        {
+          "n": 1,
+          "title": "Space Intro",
+          "ms": 75063,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b3/92/0e/b3920e35-b6fc-e410-1eba-f184b84609b1/mzaf_6362516137391459682.plus.aac.p.m4a"
+        },
+        {
+          "n": 2,
+          "title": "Fly Like an Eagle",
+          "ms": 282693,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1c/2a/86/1c2a86bb-c0e9-4354-6258-aa9e1e565429/mzaf_9913827085492080955.plus.aac.p.m4a"
+        },
+        {
+          "n": 3,
+          "title": "Wild Mountain Honey",
+          "ms": 289973,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1a/b9/48/1ab948aa-891b-e43f-6502-ea02b11c293e/mzaf_14435118602868631478.plus.aac.p.m4a"
+        },
+        {
+          "n": 4,
+          "title": "Serenade",
+          "ms": 191067,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4a/e5/40/4ae54039-e63c-3b88-39ec-102301ce0074/mzaf_18414056651665703916.plus.aac.p.m4a"
+        },
+        {
+          "n": 5,
+          "title": "Dance, Dance, Dance",
+          "ms": 137400,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fd/80/63/fd8063da-a721-80e1-bf49-028b0f2e31f9/mzaf_17500318911488931177.plus.aac.p.m4a"
+        },
+        {
+          "n": 6,
+          "title": "Mercury Blues",
+          "ms": 223027,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/54/12/9b/54129b42-8c88-e9f8-fd3b-6a4744dcde42/mzaf_1973739793235773258.plus.aac.p.m4a"
+        },
+        {
+          "n": 7,
+          "title": "Take the Money and Run",
+          "ms": 170173,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/38/7c/c4/387cc424-8a5c-ee4b-29e2-95463c70e19e/mzaf_8542341225472786518.plus.aac.p.m4a"
+        },
+        {
+          "n": 8,
+          "title": "Rock'n Me",
+          "ms": 187067,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b1/d7/b9/b1d7b9bb-489f-15e2-5a44-d5f6826d3585/mzaf_3505824623918979114.plus.aac.p.m4a"
+        },
+        {
+          "n": 9,
+          "title": "You Send Me",
+          "ms": 162360,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/99/88/2a/99882a79-afdf-2589-cc32-4c2a7b70fbdd/mzaf_3938437656721748742.plus.aac.p.m4a"
+        },
+        {
+          "n": 10,
+          "title": "Blue Odyssey",
+          "ms": 50431,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4c/03/4d/4c034d99-0ce1-aed3-cfdb-a6e72dc70f21/mzaf_7654379831499752935.plus.aac.p.m4a"
+        },
+        {
+          "n": 11,
+          "title": "Sweet Maree",
+          "ms": 256807,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7b/7b/6c/7b7b6c52-e635-4585-b8f7-fc51f1e10367/mzaf_12031953318668246643.plus.aac.p.m4a"
+        },
+        {
+          "n": 12,
+          "title": "The Window",
+          "ms": 256933,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d5/4d/66/d54d66c8-9342-6380-94d8-15470d74ab8e/mzaf_16176270154589911021.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "artist": "America",
+      "album": "View from the Ground",
+      "year": 1982,
+      "genre": "Rock",
+      "genreRaw": "Rock",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/9a/cf/03/9acf0303-24fb-5d5b-70cb-079d76388197/00724381849750.jpg/600x600bb.jpg",
+      "note": "",
+      "source": "spotify",
+      "spotifyUrl": null,
+      "tracks": [
+        {
+          "n": 1,
+          "title": "You Can Do Magic",
+          "ms": 237467,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b6/f5/fe/b6f5fe3a-d32a-38f1-973b-e3fb78dea2b9/mzaf_2964620063416915473.plus.aac.p.m4a"
+        },
+        {
+          "n": 2,
+          "title": "Never Be Lonely",
+          "ms": 239467,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f1/6b/d8/f16bd837-7b23-4137-2897-7ae7848ea843/mzaf_13214017870485976448.plus.aac.p.m4a"
+        },
+        {
+          "n": 3,
+          "title": "You Girl",
+          "ms": 213493,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7a/ec/74/7aec7428-8f74-c1d6-aa23-ec5b91c6316a/mzaf_17813560976581619266.plus.aac.p.m4a"
+        },
+        {
+          "n": 4,
+          "title": "Inspector Mills",
+          "ms": 312600,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/67/cb/4c/67cb4cb3-6183-d036-9b11-bc7e92d479b0/mzaf_18336116602519249899.plus.aac.p.m4a"
+        },
+        {
+          "n": 5,
+          "title": "Love on the Vine",
+          "ms": 201040,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3d/12/26/3d1226be-714f-2b86-6ce2-e130cb174ede/mzaf_142722594401537569.plus.aac.p.m4a"
+        },
+        {
+          "n": 6,
+          "title": "Desperate Love",
+          "ms": 239200,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6c/fa/07/6cfa07ab-1ea1-d332-913d-7380b7a00389/mzaf_11909834773311950102.plus.aac.p.m4a"
+        },
+        {
+          "n": 7,
+          "title": "Right Before Your Eyes",
+          "ms": 233400,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/25/c5/51/25c551c6-3d7d-a712-162a-212c3015ee40/mzaf_3041423778551684276.plus.aac.p.m4a"
+        },
+        {
+          "n": 8,
+          "title": "Jody",
+          "ms": 237093,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/96/4b/09/964b09e9-41c3-b57f-264e-43311499fe72/mzaf_17156306154371673976.plus.aac.p.m4a"
+        },
+        {
+          "n": 9,
+          "title": "Sometimes Lovers",
+          "ms": 277733,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8e/2b/d5/8e2bd5c2-bf7d-5550-5a9e-84fab5aa64f8/mzaf_1486739253578107428.plus.aac.p.m4a"
+        },
+        {
+          "n": 10,
+          "title": "Even the Score",
+          "ms": 216867,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0a/ae/2a/0aae2a79-4951-58eb-7101-f49c2cfb2827/mzaf_13022362217571590098.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "artist": "pist.on",
+      "album": "Number One",
       "year": 1996,
       "genre": "Rock",
       "genreRaw": "Rock",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/24/3e/2a/mzi.dnturznb.jpg/600x600bb.jpg",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/74/50/f3/mzi.ejksidlz.jpg/600x600bb.jpg",
       "note": "",
       "source": "spotify",
       "spotifyUrl": null,
       "tracks": [
         {
           "n": 1,
-          "title": "Stone Farm",
-          "ms": 361400,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music5/v4/d9/b3/a5/d9b3a535-9ff5-4c97-347b-e7f49420bf2b/mzaf_2658249650947001582.plus.aac.p.m4a"
+          "title": "Parole",
+          "ms": 222760,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/af/54/15/af541507-eadd-8dbe-59dd-9a80d4e98442/mzaf_2687123752055700946.plus.aac.p.m4a"
         },
         {
           "n": 2,
-          "title": "Djentrify",
-          "ms": 249293,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music7/v4/29/43/e0/2943e0a0-bcf6-1174-ac99-1633fe66c617/mzaf_5173685830586624706.plus.aac.p.m4a"
+          "title": "Turbulent",
+          "ms": 217173,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4f/85/01/4f850134-b551-c896-ee20-c38d4b38c199/mzaf_4062908501631478132.plus.aac.p.m4a"
         },
         {
           "n": 3,
-          "title": "Candy Prowled",
-          "ms": 298467,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music5/v4/22/e9/5b/22e95b4c-9855-b64a-609b-885eb52c790b/mzaf_9055823749537089397.plus.aac.p.m4a"
+          "title": "Grey Flap",
+          "ms": 237893,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/41/2b/4d/412b4d5a-fec5-b248-daa6-6b63ede9ad9a/mzaf_4242152197313315217.plus.aac.p.m4a"
         },
         {
           "n": 4,
-          "title": "You Deal With This",
-          "ms": 374893,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music5/v4/d5/d0/7a/d5d07a97-0b90-dfaa-ac28-61ce08dd6768/mzaf_8910411260022934953.plus.aac.p.m4a"
+          "title": "Shoplifters of the World Unite",
+          "ms": 149573,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/43/ea/ee/43eaee5e-20cd-0785-a168-ec7f259e480f/mzaf_18271426082409056756.plus.aac.p.m4a"
         },
         {
           "n": 5,
-          "title": "Queener",
-          "ms": 264893,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music5/v4/e9/57/c7/e957c743-3ae2-eaed-3018-cbc95ce045b2/mzaf_7046110521799385614.plus.aac.p.m4a"
+          "title": "I Am No One",
+          "ms": 319827,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e7/30/0a/e7300aff-cd24-cb8c-07e3-80c812a5ec41/mzaf_4146601914428287414.plus.aac.p.m4a"
         },
         {
           "n": 6,
-          "title": "Nothing Changes",
-          "ms": 275600,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music1/v4/e2/83/ce/e283ce90-97b3-30da-a6af-ffc9699c746f/mzaf_2844013073672070518.plus.aac.p.m4a"
+          "title": "Eight Sides",
+          "ms": 230533,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/15/8c/a4/158ca469-d623-b0cd-a60a-5f4f1609c14e/mzaf_11157190538357537744.plus.aac.p.m4a"
         },
         {
           "n": 7,
-          "title": "Mister Sandman I Am",
-          "ms": 224773,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music1/v4/17/41/d4/1741d44c-05c9-5b51-226e-5fa1ca720d47/mzaf_3378021183694345597.plus.aac.p.m4a"
+          "title": "I Am Afraid of Life",
+          "ms": 279173,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/36/98/67/3698678e-0fb5-eacb-be9d-1c35108e9b10/mzaf_13241097144671910542.plus.aac.p.m4a"
         },
         {
           "n": 8,
-          "title": "Crazy Stalked Eyes",
-          "ms": 495227,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music2/v4/71/13/83/71138339-f1e4-34ee-3f48-6db3850fbfaf/mzaf_1501643962629568134.plus.aac.p.m4a"
+          "title": "Electra Complex",
+          "ms": 176360,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ad/fa/91/adfa9168-f088-a284-d744-b86e59c99d1d/mzaf_3636140257106713869.plus.aac.p.m4a"
         },
         {
           "n": 9,
-          "title": "Fuckface",
-          "ms": 338053,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2a/0f/48/2a0f4887-1086-8b34-ecbc-ee1f3bef2d67/mzaf_13235467420971679185.plus.aac.p.m4a"
+          "title": "Down and Out",
+          "ms": 222707,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b7/1c/57/b71c5739-0833-171f-8864-4e17b306dac6/mzaf_18209156224338575350.plus.aac.p.m4a"
         },
         {
           "n": 10,
-          "title": "Mike (Thyroid Mix)",
-          "ms": 276467,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music7/v4/4f/d2/12/4fd2129e-6069-b465-943a-d790a52009d7/mzaf_3185548240912490242.plus.aac.p.m4a"
+          "title": "Mix Me With Blood",
+          "ms": 172093,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/87/ed/78/87ed78fd-7bd3-00ff-8c39-8b72f6edb349/mzaf_11501980754431187085.plus.aac.p.m4a"
         },
         {
           "n": 11,
-          "title": "Mike (Remix)",
-          "ms": 295400,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music1/v4/2f/26/f8/2f26f868-45ca-d0bd-0fb5-2c71da8a9a15/mzaf_2799719638458427658.plus.aac.p.m4a"
+          "title": "My Feet",
+          "ms": 207040,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/57/e8/08/57e80879-a1da-2788-1167-860e4f522693/mzaf_16156240709438822562.plus.aac.p.m4a"
         },
         {
           "n": 12,
-          "title": "Queener (Remix)",
-          "ms": 385733,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music5/v4/5a/c1/5c/5ac15c6d-c464-cbe4-a3d9-24f7efdbcd39/mzaf_5642156821802247397.plus.aac.p.m4a"
+          "title": "Exit Wound",
+          "ms": 297200,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/24/7a/85/247a8561-e75d-34a4-7cae-9110069e347c/mzaf_18009286374383962283.plus.aac.p.m4a"
         }
       ]
     },
     {
-      "artist": "Nirvana",
-      "album": "Bleach (Deluxe Edition)",
-      "year": 1989,
+      "artist": "George Harrison",
+      "album": "All Things Must Pass (2014 Remaster)",
+      "year": 1970,
       "genre": "Rock",
-      "genreRaw": "Alternative",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/71/fc/61/71fc6147-fa50-2e25-4e42-db8b45e345ab/Nirvana_Bleach_20th_1425px.jpg/600x600bb.jpg",
+      "genreRaw": "Rock",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/32/2a/f4/322af42a-41fd-f52f-e1ee-dc7502bd4bba/0602547025340.jpg/600x600bb.jpg",
       "note": "",
       "source": "spotify",
       "spotifyUrl": null,
       "tracks": [
         {
           "n": 1,
-          "title": "Blew",
-          "ms": 174134,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/66/84/bc/6684bc3e-5489-790c-3d7a-34077958a521/mzaf_3328555961553098218.plus.aac.p.m4a"
+          "title": "I'd Have You Anytime (2014 Remaster)",
+          "ms": 177433,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/16/19/2f/16192f4f-4f32-eaf6-b655-06fff82d14fe/mzaf_423772026178114630.plus.aac.p.m4a"
         },
         {
           "n": 2,
-          "title": "Floyd the Barber",
-          "ms": 138048,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bc/de/c3/bcdec3c7-8acc-d446-303b-16fbbf9d1409/mzaf_12840359449265216120.plus.aac.p.m4a"
+          "title": "My Sweet Lord (2014 Remaster)",
+          "ms": 281232,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cf/21/e6/cf21e622-28ac-3549-7af0-7800b249e612/mzaf_17193142723658128294.plus.aac.p.m4a"
         },
         {
           "n": 3,
-          "title": "About a Girl",
-          "ms": 168429,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ab/c3/53/abc3530f-b20e-d2fd-5a65-850d55a63cc7/mzaf_1500446081507195602.plus.aac.p.m4a"
+          "title": "Wah-Wah (2014 Remaster)",
+          "ms": 337750,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ec/db/50/ecdb50f8-de87-4566-e8af-fa95728d93d8/mzaf_13966638556442092952.plus.aac.p.m4a"
         },
         {
           "n": 4,
-          "title": "School",
-          "ms": 162116,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ad/b6/59/adb65940-47e9-42cf-0749-d1d69dceba03/mzaf_10780845647586364687.plus.aac.p.m4a"
+          "title": "Isn't It a Pity (2014 Remaster)",
+          "ms": 430877,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2d/68/2e/2d682e8b-0575-c461-3dd5-aece917ee008/mzaf_11194733180627999180.plus.aac.p.m4a"
         },
         {
           "n": 5,
-          "title": "Love Buzz",
-          "ms": 215203,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/76/3e/a4/763ea4db-c94c-0eca-2a4c-e41983c49136/mzaf_7151630705816679830.plus.aac.p.m4a"
+          "title": "What Is Life (2014 Remaster)",
+          "ms": 264406,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/83/db/d5/83dbd54f-13f4-3bca-0e20-453e702f7c88/mzaf_13004518361342646680.plus.aac.p.m4a"
         },
         {
           "n": 6,
-          "title": "Paper Cuts",
-          "ms": 246139,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/57/e6/3d/57e63ddb-22cd-50c7-343b-9c7f510e94ca/mzaf_15027516662442043014.plus.aac.p.m4a"
+          "title": "If Not for You (2014 Remaster)",
+          "ms": 210726,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d4/8b/ad/d48badc4-bc0b-32e4-4aba-48df72659f40/mzaf_1799362081210221979.plus.aac.p.m4a"
         },
         {
           "n": 7,
-          "title": "Negative Creep",
-          "ms": 175745,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/00/7d/a6/007da6bf-6d86-7237-c86f-5a3828fcf7a4/mzaf_3243581910914977063.plus.aac.p.m4a"
+          "title": "Behind That Locked Door (2014 Remaster)",
+          "ms": 186952,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cb/7f/1a/cb7f1a5e-2215-00dc-d8da-e985deab2f3d/mzaf_10339641842286714963.plus.aac.p.m4a"
         },
         {
           "n": 8,
-          "title": "Scoff",
-          "ms": 250252,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/45/40/44/45404493-6ee6-bacd-a1fa-fe2dcf81d095/mzaf_9763652627333645739.plus.aac.p.m4a"
+          "title": "Let It Down (2014 Remaster)",
+          "ms": 298164,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a3/7a/e5/a37ae5d0-607b-ac95-656f-5b7066b36d9a/mzaf_11198727898626467865.plus.aac.p.m4a"
         },
         {
           "n": 9,
-          "title": "Swap Meet",
-          "ms": 183068,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/31/e0/a2/31e0a29c-e1ad-3e23-a067-e214d32cf052/mzaf_3320857995975854344.plus.aac.p.m4a"
+          "title": "Run of the Mill (2014 Remaster)",
+          "ms": 171699,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/82/41/12/82411265-f4d4-0ab6-1f7e-c712a6f1f03d/mzaf_4110754295773457489.plus.aac.p.m4a"
         },
         {
           "n": 10,
-          "title": "Mr. Moustache",
-          "ms": 203929,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c5/56/bf/c556bf53-c4bd-cc16-7d4a-c894bf4d3b69/mzaf_3298873323945093828.plus.aac.p.m4a"
+          "title": "I Live for You (2014 Remaster)",
+          "ms": 217746,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/89/e3/d2/89e3d20e-82f5-9f7d-7874-135372da11c6/mzaf_5195770571156330537.plus.aac.p.m4a"
         },
         {
           "n": 11,
-          "title": "Sifting",
-          "ms": 322529,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c6/e3/e0/c6e3e011-25e1-a4d1-7d8c-a7b8f1e1b498/mzaf_16624602644759938771.plus.aac.p.m4a"
+          "title": "Beware of Darkness ((1st Version Recorded at Abbey Road) [2014 Remaster])",
+          "ms": 202055,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/57/2b/f4/572bf451-34e2-525d-8d5a-b1b7c06c19e9/mzaf_14283415035848011364.plus.aac.p.m4a"
         },
         {
           "n": 12,
-          "title": "Big Cheese",
-          "ms": 222320,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/71/19/1f/71191f6b-bea0-3447-5c36-30177ff2ca04/mzaf_10153497598661500451.plus.aac.p.m4a"
+          "title": "Let It Down ((Original Guitar and Vocal) [2014 Remaster])",
+          "ms": 235827,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/57/7a/e3/577ae3c6-a94b-4c01-ce0e-b94947229ac1/mzaf_8859636498578379251.plus.aac.p.m4a"
         },
         {
           "n": 13,
-          "title": "Downer",
-          "ms": 103745,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/61/3c/5e/613c5e72-b6b9-39ac-6b9c-349e93140fd7/mzaf_8870998652021723252.plus.aac.p.m4a"
+          "title": "What Is Life ((Backing Track) [2014 Remaster])",
+          "ms": 267593,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/15/2f/60/152f6037-2023-0446-8f56-c830eb590241/mzaf_17911247769907680780.plus.aac.p.m4a"
         },
         {
           "n": 14,
-          "title": "Intro (Live at Pine Street Theatre)",
-          "ms": 52820,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6f/98/52/6f98521c-2a18-da45-0e0c-43e8f0a4827c/mzaf_9508010661943892416.plus.aac.p.m4a"
+          "title": "My Sweet Lord (2000) [2014 Remaster]",
+          "ms": 295357,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b5/1b/cf/b51bcfb1-23a1-a57a-7205-26d3876aa02f/mzaf_16916077960659353896.plus.aac.p.m4a"
         },
         {
           "n": 15,
-          "title": "School (Live at Pine Street Theatre)",
-          "ms": 156287,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2a/4f/21/2a4f21a3-d9e7-7fe9-5f24-4c035f3080f4/mzaf_16153444714578136991.plus.aac.p.m4a"
+          "title": "Beware of Darkness (2014 Remaster)",
+          "ms": 231144,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/49/61/df/4961dfbd-7770-9095-9163-e515f1718677/mzaf_8976606387516116342.plus.aac.p.m4a"
         },
         {
           "n": 16,
-          "title": "Floyd the Barber (Live at Pine Street Theatre)",
-          "ms": 136874,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/51/97/6d/51976de4-3998-2599-2204-8e29b2d18bf4/mzaf_15596987380629261227.plus.aac.p.m4a"
+          "title": "Apple Scruffs (2014 Remaster)",
+          "ms": 186896,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fb/83/2c/fb832cb2-015c-25fc-4724-0cb311fade5b/mzaf_5166526562696907492.plus.aac.p.m4a"
         },
         {
           "n": 17,
-          "title": "Dive (Live at Pine Street Theatre)",
-          "ms": 222432,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b1/db/96/b1db9674-c56f-e7f6-8ccd-bdb5b6a32b1e/mzaf_7888380579440356753.plus.aac.p.m4a"
+          "title": "Ballad of Sir Frankie Crisp (Let It Roll) [2014 Remaster]",
+          "ms": 228372,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/23/8e/36/238e3627-ff6d-b214-90d8-0b0a535ea93e/mzaf_17618863935484692189.plus.aac.p.m4a"
         },
         {
           "n": 18,
-          "title": "Love Buzz (Live at Pine Street Theatre)",
-          "ms": 177761,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3e/a0/71/3ea0711b-da20-6395-0086-4be605531142/mzaf_7941485862883127071.plus.aac.p.m4a"
+          "title": "Awaiting on You All (2014 Remaster)",
+          "ms": 168045,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cc/f0/fd/ccf0fd9d-9a80-ecee-22d5-e36e232e6f2f/mzaf_15688032874721556596.plus.aac.p.m4a"
         },
         {
           "n": 19,
-          "title": "Spank Thru (Live at Pine Street Theatre)",
-          "ms": 179283,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/48/be/e7/48bee70c-735d-0c95-5b52-655f4d20a6f1/mzaf_5194109095411311018.plus.aac.p.m4a"
+          "title": "All Things Must Pass (2014 Remaster)",
+          "ms": 226867,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/02/7b/3d/027b3de1-5ec1-e362-d357-383a394db9e4/mzaf_14447062632706465077.plus.aac.p.m4a"
         },
         {
           "n": 20,
-          "title": "Molly's Lips (Live at Pine Street Theatre)",
-          "ms": 135840,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/70/a5/d2/70a5d28b-4c0d-870a-42f9-d2e8af428d63/mzaf_11090128342805537946.plus.aac.p.m4a"
+          "title": "I Dig Love (2014 Remaster)",
+          "ms": 297295,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/86/e6/f4/86e6f42f-9719-7f86-a3b9-2b69b6411efb/mzaf_2668126576799669867.plus.aac.p.m4a"
         },
         {
           "n": 21,
-          "title": "Sappy (Live at Pine Street Theatre)",
-          "ms": 199200,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4c/ad/13/4cad1332-6e74-fca2-3711-7762f47c53a2/mzaf_623885523120892671.plus.aac.p.m4a"
+          "title": "Art of Dying (2014 Remaster)",
+          "ms": 218802,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/43/6a/b3/436ab3b9-0f4c-a74e-8275-c210bdadc958/mzaf_626885726775809006.plus.aac.p.m4a"
         },
         {
           "n": 22,
-          "title": "Scoff (Live at Pine Street Theatre)",
-          "ms": 232627,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9d/3c/28/9d3c2832-349e-c41e-8982-35f0adf03100/mzaf_2316223545662133596.plus.aac.p.m4a"
+          "title": "Isn't It a Pity ((Version Two) [2014 Remaster])",
+          "ms": 288008,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/07/95/ed/0795ed1d-b213-4797-f02d-c7b00dd6368a/mzaf_8680401372063639201.plus.aac.p.m4a"
         },
         {
           "n": 23,
-          "title": "About a Girl (Live at Pine Street Theatre)",
-          "ms": 147939,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5b/bd/c4/5bbdc4ee-f129-8c56-5403-fd339da87f6e/mzaf_8724852856908237585.plus.aac.p.m4a"
+          "title": "Hear Me Lord (2014 Remaster)",
+          "ms": 349814,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/22/03/3e/22033e23-2fab-fd4f-5c6a-7be8b3082c27/mzaf_5059699933554571609.plus.aac.p.m4a"
         },
         {
           "n": 24,
-          "title": "Been a Son (Live at Pine Street Theatre)",
-          "ms": 120559,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b4/e0/b1/b4e0b1e7-2d47-cd87-083a-3da2468a8965/mzaf_2433317436565247988.plus.aac.p.m4a"
+          "title": "It's Johnny's Birthday (2014 Remaster)",
+          "ms": 49426,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3a/e4/68/3ae468ee-09f3-e0ff-763d-cf7d9ba79299/mzaf_27652156937865642.plus.aac.p.m4a"
         },
         {
           "n": 25,
-          "title": "Blew (Live at Pine Street Theatre)",
-          "ms": 270173,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b4/c8/e5/b4c8e5ff-83bd-8ee5-f334-199f37017fd2/mzaf_5897582733148156189.plus.aac.p.m4a"
+          "title": "Plug Me In (2014 Remaster)",
+          "ms": 199703,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5a/19/23/5a192360-432f-f38c-0899-e50148a70d36/mzaf_11806817026243371420.plus.aac.p.m4a"
+        },
+        {
+          "n": 26,
+          "title": "I Remember Jeep (2014 Remaster)",
+          "ms": 488181,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/52/49/8b/52498b08-50fe-68c1-49bd-c44fc4191ca7/mzaf_10147072777949917378.plus.aac.p.m4a"
+        },
+        {
+          "n": 27,
+          "title": "Thanks for the Pepperoni (2014 Remaster)",
+          "ms": 332267,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/53/f1/54/53f15441-3466-4c2f-572e-102a96edc1ad/mzaf_8751874824725763800.plus.aac.p.m4a"
+        },
+        {
+          "n": 28,
+          "title": "Out of the Blue (2014 Remaster)",
+          "ms": 673706,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d1/3b/e2/d13be28a-0e77-3104-9997-222ae9b9c554/mzaf_17300815938588639763.plus.aac.p.m4a"
         }
       ]
     },
     {
-      "artist": "Title Fight",
-      "album": "Hyperview",
-      "year": 2015,
-      "genre": "Rock",
-      "genreRaw": "Punk",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d2/11/3e/d2113e48-6044-cbd8-132a-1d8225ba5877/artwork.jpg/600x600bb.jpg",
-      "note": "",
-      "source": "spotify",
-      "spotifyUrl": null,
-      "tracks": [
-        {
-          "n": 1,
-          "title": "Murder Your Memory",
-          "ms": 156720,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/72/c4/54/72c454b6-d902-66f2-8e1f-106692eb3f21/mzaf_3769913506950697980.plus.aac.p.m4a"
-        },
-        {
-          "n": 2,
-          "title": "Chlorine",
-          "ms": 188307,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5b/b8/80/5bb880c0-ecbb-677e-6e24-b38e0d05280a/mzaf_6597355413324427850.plus.aac.p.m4a"
-        },
-        {
-          "n": 3,
-          "title": "Hypernight",
-          "ms": 176307,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a6/c2/bd/a6c2bd55-a98b-be0e-0b2f-5fb8f9899fda/mzaf_851492554059078401.plus.aac.p.m4a"
-        },
-        {
-          "n": 4,
-          "title": "Mrahc",
-          "ms": 131627,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6c/a3/e9/6ca3e948-440b-41a3-6bd5-65589c6442c1/mzaf_12381592585261750158.plus.aac.p.m4a"
-        },
-        {
-          "n": 5,
-          "title": "Your Pain Is Mine Now",
-          "ms": 243787,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7e/d9/d0/7ed9d056-a7c6-3f4f-bb4f-b2143248f851/mzaf_17576029638474040079.plus.aac.p.m4a"
-        },
-        {
-          "n": 6,
-          "title": "Rose Of Sharon",
-          "ms": 170227,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e6/bf/85/e6bf856f-30d9-5751-491d-884ce0a80cfd/mzaf_8348062783121075764.plus.aac.p.m4a"
-        },
-        {
-          "n": 7,
-          "title": "Trace Me Onto You",
-          "ms": 242827,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e2/ab/d3/e2abd331-228a-be5a-6227-b933f5a103ee/mzaf_5158954127645750662.plus.aac.p.m4a"
-        },
-        {
-          "n": 8,
-          "title": "Liar's Love",
-          "ms": 206733,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/16/d1/de/16d1de2e-870c-76d5-cafc-2f57f59eb69d/mzaf_10433580241184507944.plus.aac.p.m4a"
-        },
-        {
-          "n": 9,
-          "title": "Dizzy",
-          "ms": 261467,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fe/ae/2f/feae2f44-c0e9-e7e0-cc59-c18946888449/mzaf_5278063813136270118.plus.aac.p.m4a"
-        },
-        {
-          "n": 10,
-          "title": "New Vision",
-          "ms": 134427,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/39/34/4d/39344d35-666a-7ea6-b402-ef048e111ce8/mzaf_7405312237597249505.plus.aac.p.m4a"
-        }
-      ]
-    },
-    {
-      "artist": "Santana",
-      "album": "Ultimate Santana",
-      "year": 2007,
+      "artist": "Melvins",
+      "album": "A Senile Animal",
+      "year": 2006,
       "genre": "Rock",
       "genreRaw": "Rock",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/5d/cc/48/5dcc4850-35e3-239a-3fde-dbade47cddfe/886970629324.jpg/600x600bb.jpg",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/60/0b/9b/600b9b6e-c32c-b3ca-5a59-67fc994e1827/64581.jpg/600x600bb.jpg",
       "note": "",
       "source": "spotify",
       "spotifyUrl": null,
       "tracks": [
         {
           "n": 1,
-          "title": "Into the Night (feat. Chad Kroeger)",
-          "ms": 222440,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9e/ff/ce/9effce77-ee46-24ea-41d9-90367df0ca04/mzaf_13850875698873063941.plus.aac.p.m4a"
+          "title": "The Talking Horse",
+          "ms": 160493,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/29/60/50/29605039-1504-b5c0-4aef-bd623d40f78a/mzaf_3979304883440199999.plus.aac.p.m4a"
         },
         {
           "n": 2,
-          "title": "This Boy's Fire (feat. Jennifer Lopez & Baby Bash)",
-          "ms": 210200,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6f/20/f9/6f20f915-4626-7095-c958-d8afb1e220e9/mzaf_4254653679765828977.plus.aac.p.m4a"
+          "title": "Blood Witch",
+          "ms": 164760,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d9/16/9f/d9169ffe-5d7b-03a0-c356-476c84877972/mzaf_13145804609441339728.plus.aac.p.m4a"
         },
         {
           "n": 3,
-          "title": "Smooth (feat. Rob Thomas)",
-          "ms": 295987,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ac/77/6b/ac776b92-9955-683b-b3c2-3d0aca3ce8f1/mzaf_13380279657797242913.plus.aac.p.m4a"
+          "title": "Civilized Worm",
+          "ms": 357133,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/37/8a/de/378ade66-46c1-918d-e42d-4880cb015ba4/mzaf_4386530134966169690.plus.aac.p.m4a"
         },
         {
           "n": 4,
-          "title": "Maria Maria (feat. The Product G&B) [Radio Mix]",
-          "ms": 262160,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/16/fb/f0/16fbf015-42a1-3e72-4fed-5b2061a66181/mzaf_4926380160597954731.plus.aac.p.m4a"
+          "title": "A History of Drunks",
+          "ms": 139720,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/41/d5/c0/41d5c069-41e7-a7a0-37d4-d5dc3bf3df84/mzaf_6348301431096563425.plus.aac.p.m4a"
         },
         {
           "n": 5,
-          "title": "Oye Como Va",
-          "ms": 258240,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/98/1f/25/981f2559-37b4-d249-4ab9-8fbbba391bd3/mzaf_17889077170191008167.plus.aac.p.m4a"
+          "title": "Rat Faced Granny",
+          "ms": 160707,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f5/03/bb/f503bbf6-571a-71f3-5bd9-70bc523cc93a/mzaf_2515757917530504980.plus.aac.p.m4a"
         },
         {
           "n": 6,
-          "title": "Black Magic Woman",
-          "ms": 195867,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4c/45/1e/4c451eb7-c206-f7a0-0ae5-2fe57fef594d/mzaf_10221550734197786187.plus.aac.p.m4a"
+          "title": "The Hawk",
+          "ms": 154707,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3e/50/ba/3e50ba99-babd-bb59-fdaa-4fad736529d5/mzaf_7591782523804991389.plus.aac.p.m4a"
         },
         {
           "n": 7,
-          "title": "Evil Ways",
-          "ms": 235813,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ae/6f/57/ae6f5713-449c-20f5-3669-e44c771205d6/mzaf_2675737261861707703.plus.aac.p.m4a"
+          "title": "You've Never Been Right",
+          "ms": 149987,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a3/f7/4f/a3f74ffc-f59f-c32a-62d6-10e35d3e905d/mzaf_9257111681557761618.plus.aac.p.m4a"
         },
         {
           "n": 8,
-          "title": "Corazón Espinado (feat. Maná, Maná & Santana)",
-          "ms": 275267,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a0/d7/b6/a0d7b68c-09eb-fd8b-77ec-0bcdabe30fb2/mzaf_1398348043018979625.plus.aac.p.m4a"
+          "title": "A History of Bad Men",
+          "ms": 402573,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c6/7c/01/c67c011e-e41d-46e9-58c8-e48f30ad7f36/mzaf_8994857830637868833.plus.aac.p.m4a"
         },
         {
           "n": 9,
-          "title": "Europa (Earth's Cry Heaven's Smile)",
-          "ms": 305947,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/37/49/8e/37498ea9-9045-2336-2bfc-48b518a34fb7/mzaf_15076418387678650987.plus.aac.p.m4a"
+          "title": "The Mechanical Bride",
+          "ms": 385787,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8a/dd/7f/8add7fa8-dffd-98db-6c07-6dff845a6197/mzaf_8085837673463431284.plus.aac.p.m4a"
         },
         {
           "n": 10,
-          "title": "The Game of Love (feat. Tina Turner)",
-          "ms": 262387,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/78/6b/f4/786bf48c-ac52-dd49-a4d1-fdc958cb0481/mzaf_16307378842872040361.plus.aac.p.m4a"
+          "title": "A Vast Filthy Prison",
+          "ms": 404627,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d6/13/92/d61392b2-1272-44d0-6319-75325b894f4a/mzaf_10239963356846879982.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "artist": "Flymore",
+      "album": "Millenium IV V",
+      "year": 2009,
+      "genre": "Rock",
+      "genreRaw": "Alternative",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/7e/cc/c3/7eccc3d0-c19c-b554-f010-6033c2dd56bf/859706574557_cover.jpg/600x600bb.jpg",
+      "note": "",
+      "source": "spotify",
+      "spotifyUrl": null,
+      "tracks": [
+        {
+          "n": 1,
+          "title": "Intro",
+          "ms": 101657,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5c/c7/df/5cc7df79-9c2b-df75-8059-f9738651a40a/mzaf_8838618761706534859.plus.aac.p.m4a"
+        },
+        {
+          "n": 2,
+          "title": "Misunderstanding",
+          "ms": 278063,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8d/8c/b9/8d8cb9de-ad10-b0ae-8c0a-6ac9b6473bfe/mzaf_12750675404575460668.plus.aac.p.m4a"
+        },
+        {
+          "n": 3,
+          "title": "Wake Up",
+          "ms": 247000,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e3/75/62/e375627b-7b85-f55a-a277-6b160fb76d42/mzaf_14806861490179226413.plus.aac.p.m4a"
+        },
+        {
+          "n": 4,
+          "title": "All the Time I Bled",
+          "ms": 176500,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e1/a5/0d/e1a50df3-39dd-de58-f6b8-aada1084fd27/mzaf_3295313605107940672.plus.aac.p.m4a"
+        },
+        {
+          "n": 5,
+          "title": "My Last Goodbay",
+          "ms": 290000,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/17/32/ab/1732ab90-d11e-93de-a310-737660e9d7e0/mzaf_17885553063219902831.plus.aac.p.m4a"
+        },
+        {
+          "n": 6,
+          "title": "I Will Still Sing",
+          "ms": 224781,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9b/6b/1b/9b6b1bf6-81ed-7913-df65-a9659100bbef/mzaf_8942253029355444879.plus.aac.p.m4a"
+        },
+        {
+          "n": 7,
+          "title": "Queen of the Damned",
+          "ms": 286688,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b3/12/84/b3128443-dfa5-bb1d-f57a-0d5862d15d3c/mzaf_10659470143493851992.plus.aac.p.m4a"
+        },
+        {
+          "n": 8,
+          "title": "Nothing Personal",
+          "ms": 227688,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/54/ac/da/54acda5c-b417-664c-8da8-ee7a043f8dc5/mzaf_2593066202899136781.plus.aac.p.m4a"
+        },
+        {
+          "n": 9,
+          "title": "Insane",
+          "ms": 207344,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0e/31/0c/0e310c79-3fd2-b3f6-e308-28369c8e7cd9/mzaf_3986418820748598499.plus.aac.p.m4a"
+        },
+        {
+          "n": 10,
+          "title": "Hold On",
+          "ms": 192781,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/68/10/99/681099ed-f95c-b382-2257-c706af5ad491/mzaf_4139523463908747034.plus.aac.p.m4a"
         },
         {
           "n": 11,
-          "title": "Put Your Lights On (feat. Everlast)",
-          "ms": 285653,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/88/e8/09/88e8091a-5cfc-77ba-a316-f25d4a922811/mzaf_11700151085977267039.plus.aac.p.m4a"
+          "title": "Live It Up",
+          "ms": 217031,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/70/cd/96/70cd96b2-4378-f4db-11ac-1566674c2a6a/mzaf_6499520837286777573.plus.aac.p.m4a"
         },
         {
           "n": 12,
-          "title": "Why Don't You & I (feat. Alex Band of the Calling) [Alt. Version]",
-          "ms": 231387,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/10/1f/1e/101f1ed9-f2ce-3016-aa6f-2a07ab73c63b/mzaf_3965193286360992180.plus.aac.p.m4a"
+          "title": "My Destination",
+          "ms": 163656,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/40/25/f4/4025f4ed-c945-5d67-9c25-83028c1a7596/mzaf_5471573407626108563.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "artist": "Lifer",
+      "album": "Lifer",
+      "year": 2001,
+      "genre": "Rock",
+      "genreRaw": "Alternative",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/7d/7a/70/7d7a70cf-8e19-30b0-08d8-867ca43102a3/00044001412424.rgb.jpg/600x600bb.jpg",
+      "note": "",
+      "source": "spotify",
+      "spotifyUrl": null,
+      "tracks": [
+        {
+          "n": 1,
+          "title": "My Room",
+          "ms": 230027,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/6a/46/ab/6a46aba2-93e6-9251-a3be-1f24e54b602e/mzaf_17553812656895252930.plus.aac.p.m4a"
+        },
+        {
+          "n": 2,
+          "title": "Ugly",
+          "ms": 202800,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/13/4e/95/134e9526-9d8c-1f6a-2482-1188c99202e5/mzaf_7890587945963910191.plus.aac.p.m4a"
+        },
+        {
+          "n": 3,
+          "title": "Boring",
+          "ms": 226800,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview118/v4/c1/b9/23/c1b923a5-adcd-a3a5-3a3a-df675a073d7e/mzaf_903791665138702362.plus.aac.p.m4a"
+        },
+        {
+          "n": 4,
+          "title": "Swallow",
+          "ms": 257733,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/80/aa/70/80aa70d8-db5e-c69a-e3f7-887820237698/mzaf_9116312686865826488.plus.aac.p.m4a"
+        },
+        {
+          "n": 5,
+          "title": "No Need",
+          "ms": 231267,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/f4/98/1b/f4981b64-20a6-aa27-d731-c666c08b9ca4/mzaf_6851608475589991942.plus.aac.p.m4a"
+        },
+        {
+          "n": 6,
+          "title": "Parade",
+          "ms": 160827,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview128/v4/19/f3/88/19f388f2-4cd9-599f-3b3c-7beef7489273/mzaf_1845800507337396976.plus.aac.p.m4a"
+        },
+        {
+          "n": 7,
+          "title": "New",
+          "ms": 222573,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/ad/04/76/ad047687-503d-ac80-33b8-ee8ea7af09e9/mzaf_17299760841032186977.plus.aac.p.m4a"
+        },
+        {
+          "n": 8,
+          "title": "Disbelief",
+          "ms": 191360,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/eb/cf/10/ebcf10d8-539d-5fab-6178-6a222d26f895/mzaf_2580549720162748367.plus.aac.p.m4a"
+        },
+        {
+          "n": 9,
+          "title": "Blurred",
+          "ms": 278507,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/19/ac/de/19acde2e-0b61-2f16-6c55-f455cc3b68cf/mzaf_7680662977712671099.plus.aac.p.m4a"
+        },
+        {
+          "n": 10,
+          "title": "Heave",
+          "ms": 188627,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/ba/df/bd/badfbd27-def0-6692-f51d-0332ed0cb906/mzaf_17749271390976810367.plus.aac.p.m4a"
+        },
+        {
+          "n": 11,
+          "title": "Not Like You",
+          "ms": 236600,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/f4/df/ac/f4dfac3d-7b3b-ae01-e3f2-2c2747526fad/mzaf_13563805819716233716.plus.aac.p.m4a"
+        },
+        {
+          "n": 12,
+          "title": "Breathless",
+          "ms": 282867,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview118/v4/45/18/ce/4518cee1-7511-ed56-0536-e40b0195bf99/mzaf_8444491548473724172.plus.aac.p.m4a"
         },
         {
           "n": 13,
-          "title": "Everybody's Everything",
-          "ms": 212027,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a8/9a/40/a89a409a-91e7-92ac-7860-1dea403ce239/mzaf_15860765087895611819.plus.aac.p.m4a"
+          "title": "Perfect (w/ Silence)",
+          "ms": 462373,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/11/b3/83/11b383e0-d7ce-10b8-a780-1fea80ad0374/mzaf_12344486171760200372.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "artist": "Flaw",
+      "album": "Through the Eyes",
+      "year": 2001,
+      "genre": "Rock",
+      "genreRaw": "Rock",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/b0/04/86/b004867f-5e3f-ef0f-6ad5-1d908b1931d4/00602577027963.rgb.jpg/600x600bb.jpg",
+      "note": "",
+      "source": "spotify",
+      "spotifyUrl": null,
+      "tracks": [
+        {
+          "n": 1,
+          "title": "Only the Strong",
+          "ms": 260707,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3d/10/3d/3d103d26-b082-6034-74de-67562862d557/mzaf_1738453787202510225.plus.aac.p.m4a"
+        },
+        {
+          "n": 2,
+          "title": "Payback",
+          "ms": 241720,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/88/e7/f3/88e7f343-0685-98af-35f3-5df8af6277b4/mzaf_16862795919975109188.plus.aac.p.m4a"
+        },
+        {
+          "n": 3,
+          "title": "My Letter",
+          "ms": 275613,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e8/73/d3/e873d3d7-7d44-367e-c75e-6fec62200e90/mzaf_1752666240585291738.plus.aac.p.m4a"
+        },
+        {
+          "n": 4,
+          "title": "Get Up Again",
+          "ms": 176600,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a7/d5/df/a7d5dfc3-a117-2b30-8ced-c04cd2e0d5fb/mzaf_16206888507796267167.plus.aac.p.m4a"
+        },
+        {
+          "n": 5,
+          "title": "Whole",
+          "ms": 232160,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d9/88/31/d9883195-bc2c-609a-3f66-e38ca1f8dd8a/mzaf_3507654879154767370.plus.aac.p.m4a"
+        },
+        {
+          "n": 6,
+          "title": "Amendment",
+          "ms": 320360,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4f/07/ae/4f07aeda-6bf6-3e1d-390a-32e0788d092a/mzaf_4743665781960142904.plus.aac.p.m4a"
+        },
+        {
+          "n": 7,
+          "title": "Scheme",
+          "ms": 228000,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c1/14/f8/c114f813-e8c5-9568-8317-73b7efd73865/mzaf_14247323150228528399.plus.aac.p.m4a"
+        },
+        {
+          "n": 8,
+          "title": "What I Have to Do",
+          "ms": 340547,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fd/31/fa/fd31fa7e-31c9-962a-5ee1-2392d2b0bccc/mzaf_9821062270669308464.plus.aac.p.m4a"
+        },
+        {
+          "n": 9,
+          "title": "Inner Strength",
+          "ms": 222960,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6c/0e/ec/6c0eec1d-1907-975e-5339-fa958c21a698/mzaf_16348393256311466249.plus.aac.p.m4a"
+        },
+        {
+          "n": 10,
+          "title": "Best I Am",
+          "ms": 276040,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e1/b9/86/e1b986b8-bc56-2927-92dc-cce9dbb9865e/mzaf_17626091214852601267.plus.aac.p.m4a"
+        },
+        {
+          "n": 11,
+          "title": "Out of Whack",
+          "ms": 227933,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3d/75/8e/3d758e00-1ea7-be52-ce0d-3be394dcc5e5/mzaf_9235461541128818766.plus.aac.p.m4a"
+        },
+        {
+          "n": 12,
+          "title": "Reliance",
+          "ms": 206333,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d1/bc/d9/d1bcd90d-4117-d14b-511e-d9e5856058a6/mzaf_6762696523311709063.plus.aac.p.m4a"
+        },
+        {
+          "n": 13,
+          "title": "One More Time (Acoustic Version)",
+          "ms": 667267,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/dd/bf/0f/ddbf0fb0-de24-7894-2495-4e0ef419099a/mzaf_13740948542144714086.plus.aac.p.m4a"
+        }
+      ]
+    },
+    {
+      "artist": "Snot",
+      "album": "Get Some",
+      "year": 1997,
+      "genre": "Rock",
+      "genreRaw": "Hard Rock",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/39/7a/19/397a191a-31e6-7aa2-c174-443f3e537e79/00720642511022.rgb.jpg/600x600bb.jpg",
+      "note": "",
+      "source": "spotify",
+      "spotifyUrl": null,
+      "tracks": [
+        {
+          "n": 1,
+          "title": "Snot",
+          "ms": 201933,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/69/8f/6a/698f6aa0-fde9-acb6-f804-b85ca13b043f/mzaf_1703737493170342440.plus.aac.p.m4a"
+        },
+        {
+          "n": 2,
+          "title": "Stoopid",
+          "ms": 232427,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6e/05/a3/6e05a3cd-20fe-a258-548c-029aa5617791/mzaf_3035328360832478519.plus.aac.p.m4a"
+        },
+        {
+          "n": 3,
+          "title": "Joy Ride",
+          "ms": 145600,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/90/4e/ed/904eedbc-e56c-3bdb-6e4e-cc3e2e671c9d/mzaf_10039164208567962602.plus.aac.p.m4a"
+        },
+        {
+          "n": 4,
+          "title": "The Box",
+          "ms": 205000,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/39/14/f9/3914f92b-12c2-49c1-926d-f4af2af9eb83/mzaf_10473044524125145419.plus.aac.p.m4a"
+        },
+        {
+          "n": 5,
+          "title": "Snooze Button",
+          "ms": 256867,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/24/8c/23/248c2351-f277-9c64-20fa-e55b3ff4ffdb/mzaf_12742258942373180463.plus.aac.p.m4a"
+        },
+        {
+          "n": 6,
+          "title": "313",
+          "ms": 145333,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5c/e5/44/5ce54460-6851-d8a2-a472-3cbb7ef2f91f/mzaf_18046754041932481827.plus.aac.p.m4a"
+        },
+        {
+          "n": 7,
+          "title": "Get Some",
+          "ms": 295840,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/44/fa/2e/44fa2e41-8994-ee06-8d45-da799cd42fd2/mzaf_3310705243727046580.plus.aac.p.m4a"
+        },
+        {
+          "n": 8,
+          "title": "Deadfall",
+          "ms": 139360,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0f/af/7c/0faf7cb5-c46f-50f0-4918-4d9ae8bd9d7d/mzaf_802440329305653146.plus.aac.p.m4a"
+        },
+        {
+          "n": 9,
+          "title": "I Jus' Lie",
+          "ms": 213907,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f0/35/5f/f0355f99-b53b-2cf8-b63e-f0f096615ffa/mzaf_483895348233077493.plus.aac.p.m4a"
+        },
+        {
+          "n": 10,
+          "title": "Get Some O'Deez",
+          "ms": 57893,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/96/e9/2a/96e92a35-52b9-ce62-7326-5667f7500aae/mzaf_10071138297420373050.plus.aac.p.m4a"
+        },
+        {
+          "n": 11,
+          "title": "Unplugged",
+          "ms": 250600,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a1/c3/c2/a1c3c26f-439b-29d4-2c83-196e275a1d54/mzaf_16540427372330138739.plus.aac.p.m4a"
+        },
+        {
+          "n": 12,
+          "title": "Tecato",
+          "ms": 269573,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0b/cc/fc/0bccfc49-9f50-e035-1fea-e685c0939f9a/mzaf_7937219750737426394.plus.aac.p.m4a"
+        },
+        {
+          "n": 13,
+          "title": "Mr. Brett",
+          "ms": 133467,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/93/3e/1a/933e1a3d-83ad-8eb5-bb36-58d674a8a7c5/mzaf_16818115485194561794.plus.aac.p.m4a"
         },
         {
           "n": 14,
-          "title": "Just Feel Better (feat. Steven Tyler)",
-          "ms": 252307,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a3/2f/35/a32f35be-bb5a-6fc3-3c63-6e7d77af879c/mzaf_8459767390472549624.plus.aac.p.m4a"
+          "title": "Get Some Keez",
+          "ms": 166133,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5a/15/f1/5a15f122-2ed1-c57c-9741-610f5529a871/mzaf_367795509778237424.plus.aac.p.m4a"
         },
         {
           "n": 15,
-          "title": "Samba Pa' Ti",
-          "ms": 285347,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ec/ca/6b/ecca6bbe-b710-08e2-1e20-bf4ac2cfa0c0/mzaf_1241882786687388738.plus.aac.p.m4a"
-        },
-        {
-          "n": 16,
-          "title": "No One to Depend On",
-          "ms": 333933,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/52/f0/94/52f09499-c7a8-46b7-6dd4-df2fb7dbfc13/mzaf_14384952263633490684.plus.aac.p.m4a"
-        },
-        {
-          "n": 17,
-          "title": "The Game of Love (feat. Michelle Branch) [Main/Radio Mix]",
-          "ms": 254213,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f6/d7/b6/f6d7b60b-e09d-a28e-653f-69737d09aeb1/mzaf_8779345646219510073.plus.aac.p.m4a"
-        },
-        {
-          "n": 18,
-          "title": "Interplanetary Party",
-          "ms": 246733,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8b/81/38/8b813876-3048-9033-e92e-00f0e76ba27e/mzaf_11573532403972992092.plus.aac.p.m4a"
+          "title": "My Balls",
+          "ms": 177733,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/66/b9/c9/66b9c9a5-8419-1492-d9fc-17155cd054b6/mzaf_5594384441237764694.plus.aac.p.m4a"
         }
       ]
     },
     {
-      "artist": "Orange Goblin",
-      "album": "Time Travelling Blues",
-      "year": 1998,
+      "artist": "Electric Wizard",
+      "album": "Dopethrone",
+      "year": 2000,
       "genre": "Metal",
       "genreRaw": "Metal",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9a/1d/13/9a1d1317-dbd3-adef-306d-5c2302123eb3/192562457320.jpg/600x600bb.jpg",
+      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/fe/4b/76/fe4b76d0-7545-d93b-8ffc-5c2dc0702298/889176384448.jpg/600x600bb.jpg",
       "note": "",
       "source": "spotify",
       "spotifyUrl": null,
       "tracks": [
         {
           "n": 1,
-          "title": "Blue Snow",
-          "ms": 263147,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ad/66/a4/ad66a404-942e-99c3-9272-c410bb4e80d8/mzaf_8244239498021202331.plus.aac.p.m4a"
+          "title": "Vinum Sabbathi",
+          "ms": 185493,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d9/db/44/d9db4451-ecf3-0f38-36aa-a5d012be6ad8/mzaf_1088244305741937238.plus.aac.p.m4a"
         },
         {
           "n": 2,
-          "title": "Solarishpere",
-          "ms": 369627,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cf/48/05/cf4805f2-fb46-3337-4819-a5ab7f376050/mzaf_1236175462091102787.plus.aac.p.m4a"
+          "title": "Funeralopolis",
+          "ms": 523333,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/77/c3/40/77c340e4-18eb-c68e-010a-57f7eb2e8dac/mzaf_16643407208726953721.plus.aac.p.m4a"
         },
         {
           "n": 3,
-          "title": "Shine",
-          "ms": 416947,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bc/08/03/bc0803ba-b046-82ae-76f0-196ce01e5c02/mzaf_14810433607891466591.plus.aac.p.m4a"
+          "title": "Weird Tales / Electric Frost / Golgotha / Altar of Melektaus",
+          "ms": 904693,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/25/be/79/25be798b-a2d9-b824-1881-567f828f98ff/mzaf_8469680320304072892.plus.aac.p.m4a"
         },
         {
           "n": 4,
-          "title": "The Man Who Invented Time",
-          "ms": 228827,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9a/29/2a/9a292af0-112d-c57b-b6f2-ca74515e992c/mzaf_12277988321622039405.plus.aac.p.m4a"
+          "title": "Barbarian",
+          "ms": 389467,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/11/b3/8b/11b38b62-cc8f-3aa6-eb13-f23819d1f9cc/mzaf_9719080465685527553.plus.aac.p.m4a"
         },
         {
           "n": 5,
-          "title": "Diesel (Phunt)",
-          "ms": 166440,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d8/fe/ab/d8feab26-baec-cc4b-9370-bb81ce764fac/mzaf_7912127254714080982.plus.aac.p.m4a"
+          "title": "I, The Witchfinder",
+          "ms": 664040,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/19/b4/fa/19b4fac5-67b4-9326-fd03-78d0f4387282/mzaf_7971132814731792340.plus.aac.p.m4a"
         },
         {
           "n": 6,
-          "title": "Snail Hook",
-          "ms": 348827,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/17/31/00/173100f5-5015-a56d-e44c-21ceca03a4df/mzaf_9141924012058243414.plus.aac.p.m4a"
+          "title": "The Hills Have Eyes",
+          "ms": 46627,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/03/2c/ea/032ceaa0-f43e-aed2-baa3-e3023abb785c/mzaf_13146739890358537212.plus.aac.p.m4a"
         },
         {
           "n": 7,
-          "title": "Nuclear Guru",
-          "ms": 376000,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/43/13/91/4313910a-b8ab-11fa-97b4-8f5d53566d4c/mzaf_14806112028831095961.plus.aac.p.m4a"
+          "title": "We Hate You",
+          "ms": 308507,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8a/da/f6/8adaf673-e837-4db2-63c9-baebe0cf5080/mzaf_9596486435997109840.plus.aac.p.m4a"
         },
         {
           "n": 8,
-          "title": "Lunarville 7, Airlock 3",
-          "ms": 271400,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/9b/ea/21/9bea21c5-e570-748b-b186-8f30d86072d1/mzaf_11160744507129234642.plus.aac.p.m4a"
+          "title": "Dopethrone",
+          "ms": 636227,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6e/7c/55/6e7c556f-2344-3f36-9437-000f3cff29ef/mzaf_1427410217017418865.plus.aac.p.m4a"
         },
         {
           "n": 9,
-          "title": "Time Travelling Blues",
-          "ms": 401787,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6f/e8/2e/6fe82ebf-d92d-9a5e-b5d5-27b35d9ca5f6/mzaf_591384094728880353.plus.aac.p.m4a"
-        },
-        {
-          "n": 10,
-          "title": "Nuclear Guru (Man's Ruin Version) [Bonus Track]",
-          "ms": 406627,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e5/e0/80/e5e080a3-4730-41c7-acd8-5ab892b18863/mzaf_10851237802066170714.plus.aac.p.m4a"
-        },
-        {
-          "n": 11,
-          "title": "Blue Snow (Live at the BBC, Maida Vale Studios) [Bonus Track]",
-          "ms": 242960,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fb/7f/ef/fb7fef3c-2337-6f5a-133b-0de30b8059a4/mzaf_770533199857434355.plus.aac.p.m4a"
-        },
-        {
-          "n": 12,
-          "title": "Hand of Doom (Man's Ruin Version) [Bonus Track]",
-          "ms": 424027,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/21/af/b2/21afb201-a1ef-e1ed-b89b-35c3337bf0f2/mzaf_10658883788835942922.plus.aac.p.m4a"
-        }
-      ]
-    },
-    {
-      "artist": "TAD",
-      "album": "Inhaler",
-      "year": 1993,
-      "genre": "Rock",
-      "genreRaw": "Alternative",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/01/d7/52/01d75236-069c-7b22-5012-2c1f8e27d495/mzi.ygxilqks.jpg/600x600bb.jpg",
-      "note": "",
-      "source": "spotify",
-      "spotifyUrl": null,
-      "tracks": [
-        {
-          "n": 1,
-          "title": "Grease Box",
-          "ms": 233373,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2c/ca/ae/2ccaae7e-4331-f5e1-7189-14c2834a2b77/mzaf_6262805943180803110.plus.aac.p.m4a"
-        },
-        {
-          "n": 2,
-          "title": "Throat Locust",
-          "ms": 244627,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/de/40/64/de406465-c555-c27f-5dbb-0d277e7e90c3/mzaf_17670353504157004936.plus.aac.p.m4a"
-        },
-        {
-          "n": 3,
-          "title": "Leafy Incline",
-          "ms": 210533,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d9/9f/56/d99f5682-e416-f450-e73f-f586c216accc/mzaf_16016290571715429137.plus.aac.p.m4a"
-        },
-        {
-          "n": 4,
-          "title": "Luminol",
-          "ms": 282707,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/17/f0/02/17f002d1-b1b6-8efb-b8e4-70654d93c31c/mzaf_18220169377401468158.plus.aac.p.m4a"
-        },
-        {
-          "n": 5,
-          "title": "Ulcer",
-          "ms": 276933,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d2/79/19/d279192d-ec6b-12a9-c5d4-5c02fc7a4457/mzaf_469023034597553576.plus.aac.p.m4a"
-        },
-        {
-          "n": 6,
-          "title": "Lycanthrope",
-          "ms": 214400,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/73/58/cf/7358cf32-c894-90a6-8581-2aedddfe0c8e/mzaf_4874408519993857540.plus.aac.p.m4a"
-        },
-        {
-          "n": 7,
-          "title": "Just Bought the Farm",
-          "ms": 255467,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/29/7a/e9/297ae9e8-41d3-3bfc-0ea1-f07f1d10955c/mzaf_9749582149680666765.plus.aac.p.m4a"
-        },
-        {
-          "n": 8,
-          "title": "Rotor",
-          "ms": 243960,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c0/62/ba/c062baa2-3d88-a5f6-231a-dfa15d83e5d2/mzaf_4060483533866070939.plus.aac.p.m4a"
-        },
-        {
-          "n": 9,
-          "title": "Paregoric",
-          "ms": 252707,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ec/04/43/ec044316-111a-414a-2b16-66d0b5bfe4af/mzaf_10438479030443218438.plus.aac.p.m4a"
-        },
-        {
-          "n": 10,
-          "title": "Pansy",
-          "ms": 168533,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a2/d6/31/a2d6315e-6820-0f93-4ed4-2bc9209d985f/mzaf_3857973099765769097.plus.aac.p.m4a"
-        },
-        {
-          "n": 11,
-          "title": "Gouge",
-          "ms": 200333,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/56/fd/cd/56fdcd84-fd6e-bcee-9920-4dad06ac4d7b/mzaf_6837505810929702696.plus.aac.p.m4a"
-        }
-      ]
-    },
-    {
-      "artist": "Fugazi",
-      "album": "13 Songs",
-      "year": 1989,
-      "genre": "Rock",
-      "genreRaw": "Alternative",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/57/63/ce/5763ce8a-c306-dea5-0dd3-39293b4e94a4/dj.exghwciw.jpg/600x600bb.jpg",
-      "note": "",
-      "source": "spotify",
-      "spotifyUrl": null,
-      "tracks": [
-        {
-          "n": 1,
-          "title": "Waiting Room",
-          "ms": 173267,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/81/91/fc/8191fcaa-d494-50c9-b179-d5551a545c70/mzaf_9462945907711992899.plus.aac.p.m4a"
-        },
-        {
-          "n": 2,
-          "title": "Bulldog Front",
-          "ms": 173427,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1f/64/a9/1f64a90e-e055-9d45-b451-bb963456c875/mzaf_15753824188946137678.plus.aac.p.m4a"
-        },
-        {
-          "n": 3,
-          "title": "Bad Mouth",
-          "ms": 155627,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d2/74/e8/d274e856-c7b2-262f-6a34-b34f317530c0/mzaf_4411282423533648038.plus.aac.p.m4a"
-        },
-        {
-          "n": 4,
-          "title": "Burning",
-          "ms": 159667,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/28/3d/8c/283d8cd8-75a8-6248-41fc-fbe5e5c929d3/mzaf_7320099070040531242.plus.aac.p.m4a"
-        },
-        {
-          "n": 5,
-          "title": "Give Me the Cure",
-          "ms": 178280,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e3/1a/16/e31a16ce-b05d-bf78-0285-90f79dad6a5f/mzaf_11112937057991906673.plus.aac.p.m4a"
-        },
-        {
-          "n": 6,
-          "title": "Suggestion",
-          "ms": 284147,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2c/ab/e7/2cabe7a2-e51e-436d-b02b-01fca7f636ec/mzaf_3951683172251034548.plus.aac.p.m4a"
-        },
-        {
-          "n": 7,
-          "title": "Glue Man",
-          "ms": 263787,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2a/9c/a7/2a9ca751-ee98-3b68-957e-8f84c234deb1/mzaf_8890130017086077267.plus.aac.p.m4a"
-        },
-        {
-          "n": 8,
-          "title": "Margin Walker",
-          "ms": 150467,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a1/bf/e6/a1bfe687-c495-aaa4-0940-b781b3c3f745/mzaf_3163822043160874020.plus.aac.p.m4a"
-        },
-        {
-          "n": 9,
-          "title": "And the Same",
-          "ms": 207093,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8e/cc/24/8ecc2448-f80f-d463-efa2-2d6aabe03325/mzaf_12734877326025213309.plus.aac.p.m4a"
-        },
-        {
-          "n": 10,
-          "title": "Burning Too",
-          "ms": 170880,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/af/3f/cb/af3fcb96-3de0-01b3-e732-13d95d4aa0f3/mzaf_11837352045430192596.plus.aac.p.m4a"
-        },
-        {
-          "n": 11,
-          "title": "Provisional",
-          "ms": 137720,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/68/42/0b/68420ba3-68a2-b224-4dd6-707ca2f94084/mzaf_16850665023318208628.plus.aac.p.m4a"
-        },
-        {
-          "n": 12,
-          "title": "Lockdown",
-          "ms": 130560,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/79/18/18/791818f0-8f6e-bfdf-9950-17074594a384/mzaf_2588707194054945207.plus.aac.p.m4a"
-        },
-        {
-          "n": 13,
-          "title": "Promises",
-          "ms": 242120,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/aa/58/36/aa5836e5-6fda-772a-5d0e-c93ca90d8724/mzaf_4228579484899060344.plus.aac.p.m4a"
-        }
-      ]
-    },
-    {
-      "artist": "Dark Angel",
-      "album": "Darkness Descends",
-      "year": 1986,
-      "genre": "Metal",
-      "genreRaw": "Metal",
-      "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/92/cb/5f/92cb5fd0-ca76-92d8-c21f-a16e33e1c5ac/886445156768.jpg/600x600bb.jpg",
-      "note": "",
-      "source": "spotify",
-      "spotifyUrl": null,
-      "tracks": [
-        {
-          "n": 1,
-          "title": "Darkness Descends",
-          "ms": 347093,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/30/33/6b/30336b84-1335-412d-13e4-c4d8ff8af264/mzaf_11039745579024132266.plus.aac.p.m4a"
-        },
-        {
-          "n": 2,
-          "title": "The Burning of Sodom",
-          "ms": 194107,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/f7/60/f6/f760f67d-1c76-014d-3e21-77fdc6af22b1/mzaf_7206477738415789380.plus.aac.p.m4a"
-        },
-        {
-          "n": 3,
-          "title": "Hunger of the Undead",
-          "ms": 253680,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/30/f8/e7/30f8e707-88c7-7727-d396-ac9ba461a591/mzaf_16893215520979477050.plus.aac.p.m4a"
-        },
-        {
-          "n": 4,
-          "title": "Merciless Death",
-          "ms": 242333,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/c5/59/db/c559db8c-00ef-589a-a130-a9fad5ae6e6e/mzaf_13727049421281935678.plus.aac.p.m4a"
-        },
-        {
-          "n": 5,
-          "title": "Death Is Certain (Life Is Not)",
-          "ms": 252813,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/db/bb/43/dbbb4303-464e-2004-7692-02bebace00b6/mzaf_2775155470984977490.plus.aac.p.m4a"
-        },
-        {
-          "n": 6,
-          "title": "Black Prophecies",
-          "ms": 507413,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/2d/f7/cd/2df7cdea-a62e-9c20-00c0-80efdc257b06/mzaf_17763121278014830304.plus.aac.p.m4a"
-        },
-        {
-          "n": 7,
-          "title": "Perish in Flames",
-          "ms": 289507,
-          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/8f/b2/9d/8fb29d2f-8384-fbee-ab91-dbcdb7cc0b51/mzaf_17956026378180830320.plus.aac.p.m4a"
+          "title": "Mind Transferal",
+          "ms": 896440,
+          "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f0/ae/98/f0ae9862-c7b4-5187-58c9-675a62e73068/mzaf_14309063638787241092.plus.aac.p.m4a"
         }
       ]
     }
