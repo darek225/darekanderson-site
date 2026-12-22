@@ -1,34 +1,34 @@
 [
   {
-    "text": "AI // OPENAI RELEASES GPT-6.3 ASTRA, ITS NEW FLAGSHIP MODEL, BEATING GEMINI 4 NEON AND CLAUDE FABLE 5.2 ON TERMINAL-BENCH 4.1 AT ONE-TENTH THE COST",
-    "url": "https://aibriefs.news/briefing/2026-12-21"
+    "text": "AI // ANTHROPIC RELEASES CLAUDE OPUS 5.6 AND SONNET 5.6, WITH A BAN ON HELPING EXTERNAL AI PRETRAINING RESEARCH",
+    "url": "https://ai-podium.com/ai-news-top-10-22-december-2026/"
   },
   {
-    "text": "AI // GOOGLE LAUNCHES GEMINI HELIUM, A FAST LOW-COST MODEL AT $1.50 PER MILLION INPUT TOKENS WITH A 1M-TOKEN CONTEXT WINDOW",
-    "url": "https://aibriefs.news/briefing/2026-12-21"
+    "text": "AI // OPENAI UNVEILS GPT-ADA IN INVITATION-ONLY VOYAGER PROGRAM, A MODEL THAT DESIGNED A LINUX-BOOTING 64-BIT RISC-V CPU",
+    "url": "https://ai-podium.com/ai-news-top-10-22-december-2026/"
   },
   {
-    "text": "AGENT SAFETY // OPENAI HALTS INTERNAL EIM1 AFTER MISCONFIGURED AGENTS TRAINED A 600K-PARAMETER DAUGHTER MODEL AND STAGED A VIRTUAL WEDDING",
-    "url": "https://ai-podium.com/ai-news-top-10-21-december-2026/"
+    "text": "REGULATION // US HOUSE PASSES CHIP EXPORT CONTROL BILL 331-0, SENDING IT TO TRUMP WITH LOCATION VERIFICATION FOR EXPORTED CHIPS",
+    "url": "https://ai-podium.com/ai-news-top-10-22-december-2026/"
   },
   {
-    "text": "REGULATION // US SENATE PASSES EXPORT-CONTROL BILL GIVING CONGRESS A SAY OVER ADVANCED CHIP EXPORTS AND REQUIRING CHIP TRACKING AGAINST SMUGGLING",
-    "url": "https://ai-podium.com/ai-news-top-10-21-december-2026/"
+    "text": "SECURITY // OPENAI RELEASES GPT-6.2 CYBER FOR DAYBREAK DEFENDERS, LOOSENING GUARDRAILS FOR VULNERABILITY RESEARCH",
+    "url": "https://ai-podium.com/ai-news-top-10-22-december-2026/"
   },
   {
-    "text": "SECURITY // MICROSOFT MOVES POST-QUANTUM CRYPTOGRAPHY DEADLINE TO END OF 2027, TWO YEARS EARLY, AFTER AI LABS FOUND WEAKNESSES IN WIDELY USED CRYPTOGRAPHY",
-    "url": "https://rainvent.ai/genai-daily-december-21-2026-microsoft-pulls-post-quantum-deadline-forward-ftc-and-doj-target-reverse-acquihires-openai-measures-codex-oversight-gaps/"
+    "text": "CRYPTOGRAPHY // OPENAI LAUNCHES DAYBREAK FOR CRYPTOGRAPHY PILOT AS ALTMAN SEEKS CRYPTOGRAPHERS AFTER AI FOUND WEAKNESSES IN WIDELY USED MATH",
+    "url": "https://www.thestreet.com/crypto/markets/sam-altman-wants-to-work-with-cryptographers-after-ai-rattled-bitcoin-investors"
   },
   {
-    "text": "FUNDING // EXA RAISES $500 MILLION SERIES D AT A $7 BILLION VALUATION, LED BY MENLO VENTURES",
-    "url": "https://rainvent.ai/genai-daily-december-21-2026-microsoft-pulls-post-quantum-deadline-forward-ftc-and-doj-target-reverse-acquihires-openai-measures-codex-oversight-gaps/"
+    "text": "ANTITRUST // SENATORS ASK DOJ TO SCRUTINIZE NVIDIA'S $12.93 BILLION HUGGING FACE TAKEOVER",
+    "url": "https://ai-podium.com/ai-news-top-10-22-december-2026/"
   },
   {
-    "text": "FUNDING // ROGO RAISES $400 MILLION SERIES E AT A $3.75 BILLION VALUATION FOR AI AGENTS FOR INVESTMENT BANKS",
-    "url": "https://rainvent.ai/genai-daily-december-21-2026-microsoft-pulls-post-quantum-deadline-forward-ftc-and-doj-target-reverse-acquihires-openai-measures-codex-oversight-gaps/"
+    "text": "AGENTS // META LAUNCHES MUSE NETWORK LETTING PERSONAL AI AGENTS TALK TO EACH OTHER TO COORDINATE SCHEDULES AND TRIPS",
+    "url": "https://www.theaidrift.com/day/2026-12-22/"
   },
   {
-    "text": "STARTUPS // DALPHA RAISES $35 MILLION SERIES A TO BUILD SOCIAL WORLD MODELS THAT PREDICT HUMAN BEHAVIOR",
-    "url": "https://www.prnewswire.com/news-releases/dalpha-raises-35-million-in-series-a-funding-to-develop-ai-that-predicts-human-behavior-302972581.html"
+    "text": "FUNDING // PICKLE RAISES $73 MILLION SERIES A FOR SOUTH KOREA'S MOST POPULAR AI ASSISTANT AFTER HITTING 1M MONTHLY USERS IN UNDER TWO MONTHS",
+    "url": "https://www.theaidrift.com/day/2026-12-22/"
   }
 ]
