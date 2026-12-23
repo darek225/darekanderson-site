@@ -137,3 +137,8 @@
 }
 .drawer-tab:hover { color: var(--text); background: var(--paper); z-index: 2; }
 .month-drawer { border-bottom: 2px solid var(--ink); }
+
+/* hire pass (Dec 2026): project drawer buttons + the narrow class */
+.project-drawer .drawer-btn { cursor: pointer; font: inherit; }
+.project-drawer .drawer-btn[aria-pressed="true"] { color: var(--text); background: var(--paper); z-index: 2; }
+.note.is-proj-out { display: none; }

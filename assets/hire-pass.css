@@ -1,0 +1,55 @@
+/* THE SHORT LIST (hire pass, Dec 2026): the hirer fast path on the home page.
+   Detroit/gloss family: deep navy ground, chamfered glass plates, cyan edge.
+   Static band: no animation, so reduced-motion needs nothing extra. */
+.era-shortlist{
+  --sl-bg:#04060f;
+  --sl-panel:rgba(16,28,52,.88);
+  --sl-edge:#8fd4ff;
+  --sl-ink:#eaf4ff;
+  --sl-mut:#9db8d6;
+  background:
+    radial-gradient(720px 300px at 85% -40px, rgba(90,160,255,.20), rgba(90,160,255,0) 70%),
+    linear-gradient(180deg,#060a18 0%, var(--sl-bg) 30%, #03040a 100%);
+  border-top:1px solid rgba(143,212,255,.35);
+  border-bottom:1px solid rgba(143,212,255,.35);
+}
+.era-shortlist .sec-title{
+  color:var(--sl-ink);
+  font-family:'IBM Plex Mono',monospace;
+  letter-spacing:2px;
+}
+.era-shortlist .sec-title::after{
+  content:""; display:block; height:4px; width:180px; margin-top:8px;
+  background:var(--sl-edge);
+}
+.era-shortlist .sec-note{ color:var(--sl-mut); font-weight:600; }
+.sl-grid{
+  display:grid; gap:14px;
+  grid-template-columns:repeat(4, 1fr);
+}
+.sl-card{
+  background:var(--sl-panel);
+  border:1px solid rgba(143,212,255,.45);
+  clip-path:polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  padding:16px 16px 14px;
+  color:var(--sl-ink);
+}
+.sl-card .sl-tag{
+  font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:700;
+  letter-spacing:1.5px; color:var(--sl-edge); margin:0 0 8px;
+}
+.sl-card h3{ margin:0 0 8px; font-size:21px; letter-spacing:.5px; }
+.sl-card h3 a{ color:var(--sl-ink); text-decoration:none; }
+.sl-card h3 a:hover{ color:var(--sl-edge); text-decoration:underline; }
+.sl-card p{ margin:0 0 10px; font-size:14px; line-height:1.45; color:var(--sl-mut); }
+.sl-card .open{
+  font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:700;
+  color:var(--sl-edge); text-decoration:none; letter-spacing:1px;
+}
+.sl-card .open:hover{ text-decoration:underline; }
+.sl-cta{ display:flex; gap:12px; flex-wrap:wrap; margin-top:16px; }
+@media (max-width:1000px){ .sl-grid{ grid-template-columns:repeat(2, 1fr); } }
+@media (max-width:560px){
+  .sl-grid{ grid-template-columns:1fr; }
+  .sl-cta .btn{ flex:1 1 auto; text-align:center; }
+}

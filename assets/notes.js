@@ -76,3 +76,68 @@
   });
   filter.parentNode.insertBefore(nav, filter);
 })();
+
+/* Project drawer (hire pass, Dec 2026): a BY PROJECT row above the tag
+   filter, built from the live DOM (the per-note project chips the builder
+   injects), so counts stay true as notes are added. Picking a project
+   narrows the feed to notes filed under it via .is-proj-out, independent
+   of the tag filter's .is-filtered-out. With JS off the feed is whole. */
+(function () {
+  "use strict";
+  var notes = Array.prototype.slice.call(document.querySelectorAll("article.note"));
+  if (!notes.length) return;
+  var projects = [], seen = {};
+  notes.forEach(function (note) {
+    var slugs = {};
+    note.querySelectorAll(".note-projects .np-chip").forEach(function (chip) {
+      var href = chip.getAttribute("href") || "";
+      var slug = href.split("/").pop().replace(/\.html$/, "");
+      if (!slug || slugs[slug]) return;
+      slugs[slug] = true;
+      if (!seen[slug]) { seen[slug] = { slug: slug, name: chip.textContent.replace(/\s+/g, " ").trim(), count: 0 }; projects.push(seen[slug]); }
+      seen[slug].count++;
+    });
+    note.setAttribute("data-projects", Object.keys(slugs).join(" "));
+  });
+  if (!projects.length) return;
+  projects.sort(function (a, b) { return b.count - a.count || a.name.localeCompare(b.name); });
+  var filter = document.querySelector(".note-filter");
+  if (!filter) return;
+  var nav = document.createElement("nav");
+  nav.className = "month-drawer project-drawer";
+  nav.setAttribute("aria-label", "Notes by project");
+  var label = document.createElement("span");
+  label.className = "drawer-label";
+  label.textContent = "BY PROJECT:";
+  nav.appendChild(label);
+  var status = document.getElementById("notes-filter-status");
+  function makeBtn(text, slug) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "drawer-tab drawer-btn";
+    b.setAttribute("data-project", slug);
+    b.setAttribute("aria-pressed", slug === "all" ? "true" : "false");
+    b.textContent = text;
+    b.addEventListener("click", function () {
+      nav.querySelectorAll(".drawer-btn").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true");
+      var visible = 0;
+      notes.forEach(function (note) {
+        var out = slug !== "all" && (note.getAttribute("data-projects") || "").split(/\s+/).indexOf(slug) === -1;
+        note.classList.toggle("is-proj-out", out);
+        if (!out && !note.classList.contains("is-filtered-out")) visible++;
+      });
+      if (status) status.textContent = slug === "all" ? "" : ("Showing " + visible + " notes filed under " + b.getAttribute("data-name") + ".");
+    });
+    return b;
+  }
+  var all = makeBtn("ALL · " + notes.length, "all");
+  all.setAttribute("data-name", "all projects");
+  nav.appendChild(all);
+  projects.forEach(function (p) {
+    var b = makeBtn(p.name.toUpperCase() + " · " + p.count, p.slug);
+    b.setAttribute("data-name", p.name);
+    nav.appendChild(b);
+  });
+  filter.parentNode.insertBefore(nav, filter);
+})();
