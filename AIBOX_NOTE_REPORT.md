@@ -62,4 +62,9 @@ The notes page seed line still reads "…deep dives from August to November 2026
 
 ## Live verification
 
-(Filled after merge + push: production bytes checked via Python requests for the note on notes.html, the RSS item in notes.xml, the Continuous AI listing, and the search-index entry.)
+- Branch commit `0d1f99e`, merged to main as `f7918b6` (ls-remote confirmed `f7918b6` at refs/heads/main).
+- Production byte check via Python requests, poll 2 of 2 (~45 s after push, no re-trigger needed): **ALL LIVE** —
+  - `www.darekanderson.me/notes.html` serves `id="note-ai-box"`, "The AI Box", the full body text, and the Continuous AI chip href.
+  - `www.darekanderson.me/notes.xml` serves the `#note-38` item.
+  - `www.darekanderson.me/work/continuous-ai.html` lists the note ("2 posts").
+  - `www.darekanderson.me/assets/search-index.json` contains the `note-ai-box` entry.
