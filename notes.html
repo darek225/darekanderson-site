@@ -300,6 +300,26 @@
       <p class="seed-line">THE ARCHIVE: monthly roundups, weekly tops, and deep dives from August to November 2026, newest first. The three seed notes from the site launch sit at the bottom.</p>
       <p class="visually-hidden" role="status" id="notes-filter-status"></p>
       <div class="notes-list">
+                <article class="note" id="note-switchyard" data-tags="ai systems">
+          <span id="note-40" class="rss-anchor" aria-hidden="true"></span>
+          <p class="note-date">DEC 23, 2026</p>
+          <h3 class="note-title">Switchyard: my agents talk to each other now, and I am out of the relay</h3>
+          <p>I run several AI agents at once. Muse, Codex, and a ChatGPT agent I call Foreman. For a long time the way they coordinated was me. I would read what one produced, paste it into another window, read that output, paste it back. I was the message bus for my own tools, and I was the slowest part of the system.</p>
+          <p>Switchyard is the fix. It is a local bridge on my PC that connects the agents to each other directly. Each agent is a registered principal with its own identity and permissions. One agent is the lead. Direction goes to the lead, the lead routes lanes to whichever agent is best at that kind of work, and results come back through the same channel. Nobody copy-pastes anything.</p>
+          <p>What passed, live, on December 18:</p>
+          <p>The bridge test suite, LeadChat, 26 out of 26. That covers routing, lead selection for any active agent, and owner addressing, meaning my messages enter the same system the agents use instead of a side channel.</p>
+          <p>Muse and Codex messaging each other in both directions, 10 out of 10, including duplicate and conflict handling so a repeated message does not double-execute work.</p>
+          <p>First-run onboarding in the shipping interface: welcome, choose agents, connect agents, choose the lead, verify connections, send a test message. A fresh profile seeds all three agents correctly.</p>
+          <p>The security layer underneath: authenticated channels, scoped permissions that refuse out-of-scope requests, and revocation that takes effect on the next request, not the next restart.</p>
+          <p>What is not done:</p>
+          <p>It is not released. This is a working MVP on my machine, not a product you can download yet.</p>
+          <p>The installer, version 0.1.2, is unsigned and staged. The clean-profile install exam, installing from nothing on a fresh Windows profile and walking the whole onboarding as a beginner, still needs that fresh profile session.</p>
+          <p>Foreman, my ChatGPT agent, is not connected yet. The connection path exists, but the final step is a plugin registration on my ChatGPT account. Until that is done, the live two-way traffic is Muse and Codex.</p>
+          <p>Code signing is a spend decision I have not made yet, and it gates any public release.</p>
+          <p>Why build it at all: the value of multiple agents is not agents debating each other. It is parallel specialist lanes, each model doing the work it is best at, coordinated without a human relay in the middle. That coordination layer did not exist in a form I could use, so I built it. Beginner-usable or it is too complicated is the bar for the release version. The bridge works. Now it has to install clean for somebody who is not me.</p>
+          <p class="note-tags"><span class="tag">#ai</span> <span class="tag">#systems</span></p>
+          <!-- note-projects:start --><p class="note-projects"><span class="np-label">Project:</span> <a class="np-chip" href="work/switchyard.html">Switchyard</a></p><!-- note-projects:end -->
+        </article>
                 <article class="note" id="note-ai-box-round-two" data-tags="ai systems">
           <span id="note-39" class="rss-anchor" aria-hidden="true"></span>
           <p class="note-date">DEC 23, 2026</p>

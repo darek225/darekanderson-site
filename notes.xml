@@ -5,7 +5,14 @@
     <link>https://darekanderson.com/notes.html</link>
     <description>Short notes from the work: what AI is actually good for.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 23 Dec 2026 15:10:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 16:05:00 GMT</lastBuildDate>
+    <item>
+      <title>Switchyard: my agents talk to each other now, and I am out of the relay</title>
+      <link>https://darekanderson-site.vercel.app/notes.html#note-40</link>
+      <guid isPermaLink="true">https://darekanderson-site.vercel.app/notes.html#note-40</guid>
+      <pubDate>Wed, 23 Dec 2026 16:05:00 GMT</pubDate>
+      <description>I run several AI agents at once. Muse, Codex, and a ChatGPT agent I call Foreman. For a long time the way they coordinated was me: I was the message bus for my own tools, and the slowest part of the system. Switchyard is a local bridge on my PC that connects the agents to each other directly. Each agent is a registered principal with its own identity and permissions. One agent is the lead; direction goes to the lead, the lead routes lanes to whichever agent is best at that kind of work, and results come back through the same channel. What passed, live, on December 18: the bridge test suite (LeadChat) 26 out of 26, covering routing, lead selection, and owner addressing; Muse and Codex messaging each other in both directions 10 out of 10, including duplicate and conflict handling; first-run onboarding in the shipping interface, with a fresh profile seeding all three agents correctly; and the security layer underneath, authenticated channels, scoped permissions, and revocation that takes effect on the next request. What is not done: it is not released, this is a working MVP on my machine. The installer, version 0.1.2, is unsigned and staged, and the clean-profile install exam still needs a fresh Windows profile session. Foreman is not connected yet; the final step is a plugin registration on my ChatGPT account, so the live two-way traffic is Muse and Codex. Code signing is a spend decision I have not made yet, and it gates any public release. Why build it: the value of multiple agents is parallel specialist lanes, each model doing the work it is best at, coordinated without a human relay in the middle. That layer did not exist in a form I could use, so I built it.</description>
+    </item>
     <item>
       <title>The AI box, round two: 29.6 tok/s on a 1070 Ti, and 22.6 at 128k context</title>
       <link>https://darekanderson-site.vercel.app/notes.html#note-39</link>
