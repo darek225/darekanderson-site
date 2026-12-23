@@ -72,3 +72,7 @@ The home work grid's 3-way filter (ALL / BUSINESS / SOFTWARE / LIVE, single-cate
 - Overflow: 0 at 390 and 1280 on index, notes, resume (probe-measured).
 - Content visible by default everywhere added; the Short List band is static (no animation to gate); reduced-motion unaffected.
 - Production byte verification: see the live-check addendum below.
+
+## Live verification addendum
+
+Merged to main as `b7d819a` (the only merge conflict was the generated search index, resolved by re-running `scripts/build-nav-search.js` on the merged tree: 287 entries; origin/main had advanced mid-lane with the aibox-note merge, which this merge sits on top of). Production verified via Python requests, 18/18 PASS: og-index-v2.jpg byte-identical to the local build; home serves THE SHORT LIST, the 15 case-file stat, the v2 og:image, and the 129-videos WildClash stat; resume serves all five new entries plus the Deal Snipers / WildClash / Andola / OSHA corrections; notes95.css serves both filter rules; notes.js serves the project drawer; hire-pass.css live; search index contains the new resume text.
