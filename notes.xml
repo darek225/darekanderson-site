@@ -5,7 +5,14 @@
     <link>https://darekanderson.com/notes.html</link>
     <description>Short notes from the work: what AI is actually good for.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 20 Nov 2026 22:30:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 22:30:00 GMT</lastBuildDate>
+    <item>
+      <title>The AI Box</title>
+      <link>https://darekanderson-site.vercel.app/notes.html#note-38</link>
+      <guid isPermaLink="true">https://darekanderson-site.vercel.app/notes.html#note-38</guid>
+      <pubDate>Tue, 22 Dec 2026 22:30:00 GMT</pubDate>
+      <description>I&#x27;ve wanted to do this for a while. I&#x27;ve had this gaming computer since 2018, and I retired it a few years ago. Now there&#x27;s real utility for it again, so it&#x27;s coming back as an AI box. Here&#x27;s how far it&#x27;s gotten. The box runs local models through a router with seats: a fast seat for quick work, a smart seat running Qwen4, about 25.8 tokens a second at short context and 12.2 at the full 128k context, and an uncensored seat kept behind a flag for when the aligned model refuses something. The workload it exists for is Continuous AI, my training and eval program. The hardware is aging, but it&#x27;s still very capable for stuff like this. The whole job is pushing it to its limits and optimizing the software itself, looking in every nook and cranny to get any percentage difference. On the CPU, 4000 MHz wouldn&#x27;t hold, so it stepped back to 3800, and 3900 at 1.40V is going in as a live trial, with the training program itself as the test. Speculative decoding and a DP4A patch comparison are in progress. What really set me off to do it now: Anthropic and OpenAI are restricting levels of intelligence to large entities, or whoever they deem fit. OpenAI is already saying a tier is enterprise-only, and Anthropic is doing similar. The bubble of being able to pay $20 a month and get frontier-level intelligence is over. It&#x27;s not sustainable, and these companies have to become profitable now. And they don&#x27;t want us to do our own research and come up with breakthrough technologies, because they could just do that all in house themselves and make even more money.</description>
+    </item>
     <item>
       <title>This site got an editor</title>
       <link>https://darekanderson-site.vercel.app/notes.html#note-37</link>
