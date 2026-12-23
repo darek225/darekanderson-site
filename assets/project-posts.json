@@ -410,6 +410,16 @@
    "page": "work/continuous-ai.html",
    "posts": [
     {
+     "id": "note-ai-box",
+     "date": "DEC 22, 2026",
+     "title": "The AI Box",
+     "tags": [
+      "ai",
+      "systems"
+     ],
+     "url": "notes.html#note-ai-box"
+    },
+    {
      "id": "note-november-2026-roundup",
      "date": "NOV 20, 2026",
      "title": "November 2026: hands, a flip, and ten million rows",
@@ -519,6 +529,9 @@
   }
  },
  "notes": {
+  "note-ai-box": [
+   "continuous-ai"
+  ],
   "note-site-editor": [],
   "note-november-2026-roundup": [
    "dowser",
