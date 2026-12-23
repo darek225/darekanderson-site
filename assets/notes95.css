@@ -206,3 +206,9 @@ body.t-forum .nr-reset:active{
 @media (max-width:700px){
   body.t-forum .nr-btn,body.t-forum .nr-reset{min-height:44px}
 }
+
+/* Hire pass (Dec 2026): the narrow rules for both note filters live here
+   because notes.html actually loads this sheet. The tag filter's rule sat
+   only in main-v20.css, which this page never loads, so filtering toggled
+   a class nothing styled and the feed never narrowed. */
+.note.is-filtered-out, .note.is-proj-out { display: none; }

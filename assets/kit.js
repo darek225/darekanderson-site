@@ -294,7 +294,7 @@
 
   /* ---------- source popups (tap a number, get its source) ---------- */
   var SOURCES = {
-    files: ["SOURCE // CASE FILES", "Thirteen case files.",
+    files: ["SOURCE // CASE FILES", "Fifteen case files.",
       "<p>Every project on this page has its own case file: Built, What broke, How I judge it, Results.</p>"],
     business: ["SOURCE // THE WORK", "One operating business.",
       "<p>Andola Landscape Services: a commercial and residential landscaping company in the Charlotte area. The case file has the details.</p>"],
@@ -353,7 +353,7 @@
     if (once("w2-welcome")) {
       setTimeout(function () {
         openPop("notice", "WELCOME // FIRST TIME HERE?", "Darek Anderson, Matthews, NC.",
-          "<p>I run a landscaping business and ship software with AI as the builder. This site is the record: 13 case files, field notes, and a resume. Every page is designed differently, on purpose.</p>",
+          "<p>I run a landscaping business and ship software with AI as the builder. This site is the record: 15 case files, field notes, and a resume. Every page is designed differently, on purpose.</p>",
           [{ label: "SEE THE WORK", href: "#work", cls: "btn-green", fn: null },
            { label: "WORK WITH ME", cls: "btn-yellow", fn: function () { setTimeout(openContact, 60); } },
            { label: "JUST LOOKING", cls: "btn-ghost" }]);
