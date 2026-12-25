@@ -1,34 +1,34 @@
 [
   {
-    "text": "SAFETY // OPENAI NOW REQUIRES AN APPROVED SAFETY CASE FOR EVERY RESEARCH JOB THAT USES INFERENCE, AND REPORTED 41+ PAUSES IN FRONTIER RUNS FROM SEPTEMBER TO NOVEMBER",
-    "url": "https://ai.info/daily/2026-12-24"
+    "text": "AI // XAI SWITCHES GROK 4.8 TO A 1.8T LOOPED MODEL, BETA AFTER CHRISTMAS, AND STARTS TRAINING A 3.6T LOOPED MODEL",
+    "url": "https://www.nxtwardlabs.com/newsletter/daily/2026-12-25/musk-switches-grok-4-8-looped-model"
   },
   {
-    "text": "SECURITY // IVANTI TOOK ITS COMMERCIAL CLOUD ITSM OFFLINE AFTER AN AI-ASSISTED ATTACK REACHED A DATABASE OF CUSTOMER INTEGRATION CREDENTIALS",
-    "url": "https://ai.info/daily/2026-12-24"
+    "text": "AI // TENCENT RELEASES HY4.1 FLASH OPEN WEIGHTS, 220B TOTAL PARAMETERS WITH A 1M TOKEN CONTEXT",
+    "url": "https://www.nxtwardlabs.com/newsletter/daily/2026-12-25/musk-switches-grok-4-8-looped-model"
   },
   {
-    "text": "AI // Z.AI OPEN-SOURCES GLM-5.4, A 754B MULTIMODAL MOE FLAGSHIP AND FIRST LOOP TRANSFORMER, WITH DAY-0 VLLM AND SGLANG SUPPORT",
-    "url": "https://atlasnote.ai/en/brief/2026-12-24-daily"
+    "text": "BUSINESS // COHERE AND ALEPH ALPHA COMPLETE THEIR SOVEREIGN AI COMBINATION AFTER ALL REQUIRED REGULATORY APPROVALS",
+    "url": "https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination"
   },
   {
-    "text": "AI // MICROSOFT ROLLS OUT CLAUDE OPUS 5.6 AND SONNET 5.6 ACROSS COPILOT, WORD, EXCEL AND POWERPOINT",
-    "url": "https://ai.info/daily/2026-12-24"
+    "text": "BUSINESS // SK HYNIX COMMITS $10 BILLION TO AN AI AND SEMICONDUCTOR FUND, PAID IN QUARTERLY INSTALLMENTS THROUGH 2027",
+    "url": "https://www.theregister.com/systems/2026/12/24/south-korean-memory-giant-sk-hynix-earmarks-10b-for-ai-expansion/5318424"
   },
   {
-    "text": "BUSINESS // SK HYNIX COMMITS $10 BILLION TO A NEW AI AND SEMICONDUCTOR FUND, TO BE PAID IN QUARTERLY INSTALLMENTS DURING 2027",
-    "url": "https://daily.rclabs.in/trackers/funding"
+    "text": "AGENTS // OPENAI REPORTS RESEARCHERS NOW AVERAGE 5.7 AGENT WORKDAYS PER DAY IN ITS UPDATED RESEARCH ACCELERATION REPORT",
+    "url": "https://agentdex.app/news/2026-12-25/"
   },
   {
-    "text": "SECURITY // PALO ALTO NETWORKS AGREES TO BUY TERRA SECURITY FOR ABOUT $550 MILLION, ADDING AI AGENTS THAT SIMULATE CYBERATTACKS TO FIND FLAWS",
-    "url": "https://daily.rclabs.in/trackers/funding"
+    "text": "BUSINESS // ELEPHANTECH CLOSES ITS 11.1 BILLION YEN SERIES F TO SCALE AI SERVER HARDWARE SUPPLY",
+    "url": "https://www.nxtwardlabs.com/newsletter/daily/2026-12-25/musk-switches-grok-4-8-looped-model"
   },
   {
-    "text": "BUSINESS // MUJIN EXTENDS ITS SERIES D BY $168 MILLION FOR FACTORY AND WAREHOUSE ROBOTICS, LIFTING TOTAL FUNDING TO $579 MILLION",
-    "url": "https://agentdex.app/news/2026-12-24/"
+    "text": "CRYPTO // BUTTER NETWORK ROUTER V3 EXPLOIT DRAINS ABOUT $3.2 MILLION FROM ABOUT 179 WALLETS ACROSS FIVE CHAINS",
+    "url": "https://trustscrypto.com/security-us-session-roundup-2026-12-24"
   },
   {
-    "text": "CRYPTO // PARIBU COVERS A $13.6 MILLION HOT-WALLET LOSS AFTER 39 UNAUTHORIZED TRANSFERS IN 12 MINUTES, WITHDRAWALS RESTORED",
-    "url": "https://theonchaindiary.com/articles/paribu-hot-wallet-hack/"
+    "text": "SECURITY // ONYX HALTS ITS BRIDGE AFTER AN EXPLOIT INVOLVING OVER 6 BILLION XCN, REPORTING 99.85% CONTAINED",
+    "url": "https://trustscrypto.com/security-us-session-roundup-2026-12-24"
   }
 ]
