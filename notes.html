@@ -300,6 +300,21 @@
       <p class="seed-line">THE ARCHIVE: monthly roundups, weekly tops, and deep dives from August to November 2026, newest first. The three seed notes from the site launch sit at the bottom.</p>
       <p class="visually-hidden" role="status" id="notes-filter-status"></p>
       <div class="notes-list">
+                <article class="note" id="note-magnitude-pascal" data-tags="ai systems">
+          <span id="note-41" class="rss-anchor" aria-hidden="true"></span>
+          <p class="note-date">DEC 30, 2026</p>
+          <h3 class="note-title">Magnitude runs on Pascal now (preliminary results)</h3>
+          <p>Magnitude is an inference engine whose CUDA kernels start at sm_80. A GTX 1070 Ti is sm_61, a 2017 Pascal card, so on this machine Magnitude could only run through its Vulkan fallback. I spent the last stretch porting its CUDA path to Pascal: re-forming the kernels that assume up to 228 KB of shared memory per block so they fit inside Pascal's 49,152-byte ceiling, one kernel family at a time, on the test box in the corner (Ryzen 7 1700X, EVGA 1070 Ti, 8 GB).</p>
+          <p>It works. The native CUDA build loads Qwen4-35B-A3B, a 35B mixture-of-experts model in UD-Q4_K_M, and serves it end to end. Preliminary measured results:</p>
+          <p>Outputs from the model are unaffected by the port: the same answers it gives on hardware the engine was built for, at Pascal speeds.</p>
+          <p>Needle retrieval at 128k context, a fact hidden in 128k of text and then asked back: all passed.</p>
+          <p>Decode: 8.77 tok/s at 64k context, 8.40 tok/s at 128k.</p>
+          <p>Decode over a 15-minute soak: 10.1 tok/s average. Prefill at 128k: 21.2 tok/s.</p>
+          <p>What is not done: an intermittent failure where short-prompt sampling occasionally produces a nonfinite distribution and the request dies. It is narrowed to one write site in the attention output path, every value feeding that write has been measured finite, and the current round of the hunt is checking the write's addressing. Until that is fixed and the full test gate re-runs clean, these numbers are preliminary and the engine is not in production here.</p>
+          <p>For scale: Strata, an engine built Pascal-first, does about 40 tok/s on the same card and holds the production seat. This port was never about beating it today. It proves the native path runs, and it unlocks Magnitude's own Elastic Quant formats, which are next in line to test. If speed work happens after the fix, the lever is DP4A, the integer dot-product instruction set I already ported into llama.cpp for this card. That port is public, and its first slice is an open pull request upstream.</p>
+          <p>The port's record is at <a href="https://github.com/darek225/magnitude-pascal-port">github.com/darek225/magnitude-pascal-port</a>, and the full three-engine benchmark table is in the <a href="https://github.com/darek225/pascal-kit">Pascal Inference Kit</a>.</p>
+          <p class="note-tags"><span class="tag">#ai</span> <span class="tag">#systems</span></p>
+        </article>
                 <article class="note" id="note-switchyard" data-tags="ai systems">
           <span id="note-40" class="rss-anchor" aria-hidden="true"></span>
           <p class="note-date">DEC 23, 2026</p>
